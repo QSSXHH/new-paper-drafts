@@ -1,0 +1,377 @@
+% Independent v0.21 module, following eq:chen-subhalf-shared-crt and
+% the example of sec:chen-adaptive-rough-cores.
+% Exact identity and parameter checks:
+% python -I check_chen_signed_fibres_asymmetric_vaughan.py
+
+\subsection{Signed cofactor sums and an asymmetric Vaughan reduction}
+\label{sec:chen-signed-cofactor-fibres}
+
+For \(m\ge1\), \(U>1\) and \(0\le T<U\), write
+\[
+ C_{U,T}(m)=\sum_{\substack{e\mid m\\T<e\le U}}\mu(e),
+ \qquad H_A(y)=\sum_{\substack{a\mid A\\a\le y}}\mu(a).
+\]
+For \(T\ge U\) put \(C_{U,T}(m)=0\).
+Here and below a fibre means that \(n,r,k\) are fixed
+while the left cofactor \(e\) ranges over its complete
+allowed set.
+
+\begin{lemma}\label{lem:chen-cofactor-fibre}
+Let \(M\) be the square-free product of the primes \(p\mid m\)
+with \(p\le U\). If \(M=AB\), then
+\begin{equation}\label{eq:chen-cofactor-fibre}
+ C_{U,T}(m)=\sum_{d\mid B}\mu(d)
+                      \bigl[H_A(U/d)-H_A(T/d)\bigr].
+\end{equation}
+For \(A>1\) the two bracket terms can occur only when
+\(U/A<d\le U\) and \(T/A<d\le T\), respectively.
+For instance, if \(A=p\) is prime, their difference is
+\(\mathbf1_{U/p<d\le U}-\mathbf1_{T/p<d\le T}\).
+\end{lemma}
+
+\begin{proof}
+Only square-free \(e\mid M\) contribute. Write \(e=ad\),
+\(a\mid A\), \(d\mid B\) and use multiplicativity of
+\(\mu\). When \(A>1\), the sum \(H_A(y)\) vanishes for
+\(y<1\) and for \(y\ge A\).
+\end{proof}
+
+In \eqref{eq:chen-subhalf-shared-crt} the exact lower cutoff
+in the fibre is \(T=N^{1-\sigma}/(rk)\). The value of
+\(\widetilde\lambda_N(k)\), including restriction to the
+adaptive complement, is common to the whole fibre.
+In the actual six-prime box of
+Section~\ref{sec:chen-adaptive-rough-cores}, write the
+left primes as \(r_0,e_0,\ell\), and \(n=r_0e_0\ell a\).
+The only choices of the prime \(r>U=N^{1/4}\) dividing
+\(n\) are \(r_0,\ell\). For either choice the other large
+prime is above \(U\) and has no effect on the cofactor.
+Uniformly on the fixed exponent bands, \(T\) has exponent
+near \(.198-\sigma\) or \(.207-\sigma\), respectively.
+Every divisor of \(a\) is below \(T\). All the divisors
+\(e_0d\) with \(d\mid a\) are above \(T\) and at most \(U\),
+since \(e_0a<N^{.233}\). Thus the complete signed sum is
+\[
+           C_{U,T}(n/r)
+          =-\sum_{d\mid a}\mu(d)=0 .
+\]
+Here \(a>1\) and \(e_0\nmid a\) by their strictly separated
+sizes. The completion does not reintroduce any term paid
+by the earlier direct split, the long-prime proposition,
+or the smooth-quotient proposition. The former two depend
+on \(r,m=n/r,k\). In the latter the new quotient has
+smooth part at most \(a\) and the same threshold
+\(Y>N^{.023}\). The cancellation is an identity on the
+actual remaining support, including all digit phases.
+
+For a boundary example keep \(k\) on the same right box
+and take left prime exponents \((r_0,e_0,\ell,a)\) near
+\((.389,.245,.355,.011)\). Now \(e_0 a>U\), while
+\(T<e_0\le U\) for both possible prime \(r\).
+The only allowed cofactor is \(e_0\), so both fibres
+equal \(-1\). These are strict inequalities in a
+positive-width exponent region. The upper cutoff is
+active in this example.
+
+\begin{proposition}\label{prop:chen-small-prime-cofactor-edge}
+In the complete cofactor sum of
+\eqref{eq:chen-subhalf-shared-crt}, keep the terms for which
+\(m=n/r\) has a prime divisor at most \(\log N\), and mark
+its least prime \(p\). Keep an arbitrary integer interval
+\(I\subset[2,N-1]\) and additive twist on \(n\).
+Up to a uniform power error,
+the resulting signed sum equals the upper-edge expression
+\begin{equation}\label{eq:chen-small-prime-cofactor-edge}
+ -\!\!\!\sum_{\substack{
+         r>U,\ r\ {\rm prime},\ k,\ T<U\\
+         p\le\log N,\ p\ {\rm prime}\\
+         U/p<d\le U,\ p\nmid d}}
+  \widetilde\lambda_N(k)\mu(d)\log r
+  \sum_{\substack{n\in I,\ n>rU\\
+                  rpd\mid n,\ n\equiv N\pmod k\\
+                  (n,NW_p)=1}}
+           \frac{g_N(n)\mathrm e(\xi n)}{\log n},
+\end{equation}
+where \(T=N^{1-\sigma}/(rk)\) and
+\(W_p=\prod_{\ell<p,\ \ell\ {\rm prime}}\ell\).
+Here \(k\) can be further restricted by any predicate
+on the right divisor, including the adaptive complement.
+\end{proposition}
+
+\begin{proof}
+Only \(T<U\) has a nonempty original fibre. Its complete
+cofactor sum uses square-free divisors of the \(U\)-small
+radical of \(m\). The marked \(p\le\log N<U\) belongs to
+that radical. In Lemma~\ref{lem:chen-cofactor-fibre} take
+\(A=p\). Its other divisor \(d\) is coprime to \(p\),
+and the condition \(d\mid m\) together with \(p\mid m\)
+is exactly \(pd\mid m\). The two resulting terms have
+\(U/p<d\le U\) and \(T/p<d\le T\), with opposite signs.
+Because \(r>U\) is prime, it is coprime to \(W_p\).
+Thus the least-prime requirement within \(m\) becomes
+\(p\mid m\) and \((n,W_p)=1\). This marks each fibre once
+and gives the inner restrictions in
+\eqref{eq:chen-small-prime-cofactor-edge}. The coefficient
+\(\widetilde\lambda_N(k)\) is unchanged throughout.
+
+For the lower edge, fix \(r,p,d,k\). A compatible pair
+of divisibilities has \((rpd,k)=1\) since \((k,N)=1\).
+It therefore selects one class modulo
+\[
+            rpd k\le p N^{1-\sigma}\le
+                          N^{1-\sigma+o(1)} .
+\]
+The condition \((n,NW_p)=1\) can be completed by additive
+characters. Indeed expand it over \(a\mid\operatorname{rad}(NW_p)\)
+and write \(1_{a\mid n}\) as an average of the \(a\) additive
+characters. The total absolute coefficient sum is at most
+\(\tau(N)2^{\pi(\log N)}=N^{o(1)}\), uniformly in \(p\).
+The original cutoff \(n>rU\) is an integer interval
+condition, and \(1/\log n\) is handled by partial
+summation. For each modulus \(rpd k\) the number of
+factorizations into the four indicated variables is
+divisor bounded. The strict full-level arbitrary-residue
+Type~I estimate \eqref{eq:metric-type-one} therefore pays
+the entire lower edge with a power saving. This leaves
+the upper edge with the original overall sign in
+\eqref{eq:chen-small-prime-cofactor-edge}.
+\end{proof}
+
+\begin{proposition}\label{prop:chen-asymmetric-vaughan}
+Use the strict full-level Type~I and unit-class full-square
+Type~II hypotheses of
+Proposition~\ref{prop:chen-full-square-budget}.
+Let \(\lambda_N(k)\) be the actual adaptive remaining
+coefficient, or its restriction to any family of \(k\)
+with \(k\le N^\kappa\), for fixed \(\kappa<1/2\).
+Fix \(U=N^\upsilon\), \(V=N^\nu\) and \(\delta,\epsilon>0\)
+with
+\[
+ \nu>\max(\upsilon,\kappa+\delta),\qquad
+ \upsilon+\nu+\kappa<1,\qquad
+ \epsilon+\delta<\sigma.
+\]
+For an integer interval \(I\subseteq[2,N-1]\) and
+\(\xi\in\mathbb R\) put
+\[
+ {\cal P}_N(I,\xi)=
+ \sum_{\substack{p\in I\\p\ {\rm prime}}}
+    g_N(p)\mathrm e(\xi p)\sum_{k\mid N-p}\lambda_N(k).
+\]
+Then, for fixed cutoffs, uniformly in \(N,I,\xi\),
+\begin{align}
+ {\cal P}_N(I,\xi)
+  &=
+ \sum_k\lambda_N(k)
+  \sum_{\substack{r>V,\ r\ {\rm prime},\ U<m\le kN^\delta\\
+                  n=rm\in I,\ n\ge N^{1-\epsilon}\\
+                  n\equiv N\pmod k,\ (n,N)=1}}
+  \frac{\log r}{\log n}\,g_N(n)\mathrm e(\xi n)
+                         (\mu_{>U}*1)(m)
+  +O(N^{1-c})                                      \label{eq:chen-asymmetric-vaughan}
+\end{align}
+for some \(c>0\). In these terms \(rk>N^{1-\sigma}\).
+In particular, if \(1<M\le U\) for the square-free
+product \(M\) of the \(U\)-small primes of \(m\),
+the whole cofactor sum in
+\eqref{eq:chen-asymmetric-vaughan} vanishes.
+\end{proposition}
+
+\begin{proof}
+Insert \(\Lambda(n)\) in place of the prime indicator
+and use partial summation at the end. Remove the tuples
+with \((n,N)>1\) and the range \(n<N^{1-\epsilon}\)
+at power-saving cost, using the divisor bound. Apply
+Vaughan's identity with Möbius parameter \(U\) and
+von Mangoldt parameter \(V\). The summand
+\(\Lambda_{\le V}(n)\) costs \(N^{\nu+o(1)}\).
+The two Type~I terms have divisor \(a\le UV\).
+At fixed \(a,k\), combine \(a\mid n\) and
+\(n\equiv N\bmod k\). They give a single residue of
+period \(ak\le N^{\upsilon+\nu+\kappa}\) whenever
+compatible. The at most divisor multiplicity, interval
+and coprimality completions and partial summation are
+as in \eqref{eq:chen-subhalf-shared-crt}.
+The arbitrary-residue full-level Type~I estimate pays
+these terms with a power saving.
+
+The last Vaughan term has \(r>V,\ m>U\) and the
+coefficient \(\Lambda(r)(\mu_{>U}*1)(m)\).
+Use the full-square estimate in the unit class
+\(N\bmod k\) for \(m>kN^\delta\). Both legs exceed
+\(kN^\delta\) since \(V>N^{\kappa+\delta}\).
+Dyadic partitioning, with coefficient supports chosen
+independently for each \(k\), preserves a strict gap
+in the shorter length. The divisor bounds for both
+coefficients are \(N^{o(1)}\). Higher prime powers
+in \(r>V\) cost \(O(N^{1-\nu/2+o(1)})\).
+Partial summation in \(n\) now gives
+\eqref{eq:chen-asymmetric-vaughan}.
+
+For the remaining tuples,
+\[
+        rk=\frac{nk}{m}\ge N^{1-\epsilon-\delta}
+                                             >N^{1-\sigma}.
+\]
+Thus all \(e\mid m\) with \(e\le U\) meet the
+joint-modulus cutoff. Since \(m>U\), the identity
+\((\mu_{>U}*1)(m)=-C_{U,0}(m)\) holds. If \(1<M\le U\),
+this last sum is \(\sum_{e\mid M}\mu(e)=0\).
+\end{proof}
+
+Equation~\eqref{eq:chen-asymmetric-vaughan} gives a
+different exact expression for the same prime sum.
+In a fixed right box with \(\kappa\) just above \(.413\),
+one may take \(\nu>\kappa\) and \(\upsilon<1-2\kappa\)
+with strict margins. The left prime \(r\) then exceeds
+the entire right box. The small-\(r\) terms of the
+symmetric representation are absent from this
+expression, which retains only a long prime and a
+short complementary factor \(m\).
+
+\begin{proposition}\label{prop:chen-asymmetric-smooth-branch}
+In \eqref{eq:chen-asymmetric-vaughan} take
+\(N^{\mu_-}\le m\le N^{\mu_+}\). Suppose some fixed
+\(b>0\) satisfies
+\begin{equation}\label{eq:chen-asymmetric-smooth-margins}
+ \kappa+\mu_++2b<1,\qquad \mu_-+b>\kappa+\delta,
+ \qquad b<1-\epsilon-\mu_+ .
+\end{equation}
+Assume additionally
+\[
+ 2\kappa+\upsilon+2\delta+\epsilon<1,\qquad
+ \kappa+\delta-\frac{1-\epsilon-\mu_+}{2}<\upsilon .
+\]
+The portion with \(U\)-smooth part of \(m\) at least \(U\)
+has size \(O(N^{1-c})\) uniformly in \(N,I,\xi\).
+\end{proposition}
+
+\begin{proof}
+It suffices to estimate the sum before division by \(\log n\),
+uniformly on all product intervals. Put \(\Lambda(r)\) back
+in place of \(\log r\) on primes, with a power error. Open
+\(\Lambda(r)\) by Vaughan's identity with both parameters
+\(N^b\), leaving \(m\) and its true coefficient fixed.
+The small term is empty by
+\eqref{eq:chen-asymmetric-smooth-margins}.
+The Type~I terms use a short divisor \(a_0\le N^{2b}\).
+At fixed \(a_0,m,k\), the modulus is \(a_0mk\), hence strictly
+below the full Type~I level. The cut \(r>V\) is an interval
+cut \(n>mV\), and the smoothness condition depends only on
+the fixed \(m\). Interval and coprimality completion and the
+divisor bound give a power saving.
+
+The remaining term has \(r=st\), with \(s,t>N^b\).
+Set \(v=\max(s,t)\), \(w=\min(s,t)\) with a fixed tie
+convention, and take dyadic boxes \(K\le k<2K\),
+\(S\le v<2S\). Let \(Y=2KN^\delta/S\).
+When \(Y\le1\), use \(a=1\), \(z=m\);
+\(v\) and \(wz\) both exceed \(kN^\delta\).
+When \(Y>1\), order the prime factors of \(m\) increasingly,
+with multiplicity, and choose the shortest prefix \(a\)
+whose product is at least \(Y\). Since
+\[
+ v\ge N^{(1-\epsilon-\mu_+)/2},
+\]
+one has \(Y<U\) for large \(N\) by the last stated
+inequality. The smooth part of \(m\) supplies this prefix
+with \(P^+(a)\le U\). Put \(z=m/a\), and use
+\((A,B)=(va,wz)\). Then
+\[
+ A\ge 2KN^\delta,\qquad A<4K U N^\delta,\qquad
+ B\ge \frac{N^{1-\epsilon}}{4K U N^\delta}.
+\]
+Both legs have length \(\gg K N^\delta\).
+
+We next preserve the actual coefficient of \(m=az\)
+under this split. Write
+\((\mu_{>U}*1)(m)=-\sum_{e\mid m,e\le U}\mu(e)\).
+For square-free \(e\), allocate \(e_a=(e,a)\) to
+the first factor and \(e_z=e/e_a\) to the second.
+Among decompositions \(e_a\mid a,\ e_z\mid z\),
+this allocation is characterized by
+\(P^-(e_z)>P^+(a)\). Indeed the sorted prefix \(a\)
+can share with \(z\) only its last prime. Use
+\(P^+(1)=1\), \(P^-(1)=N+1\).
+This convention also covers \(a=1\).
+The sign is then \(-\mu(e_a)\mu(e_z)\) and the
+cut \(e_a e_z\le U\) is a comparison between the two
+legs. For \(Y>1\) the prefix tests \(a/P^+(a)<Y\le a\)
+and \(P^+(a)\le P^-(z)\) are exact, including tied primes.
+For \(Y\le1\) set \(a=1\) directly.
+The interval conditions on \(m=az\), including \(m\le kN^\delta\),
+the test on its smooth part,
+and \(r=vw>V\) also separate by integer comparisons.
+For the smooth part, its complete prime powers in \(m\)
+are the product of the corresponding parts of \(a,z\).
+
+Expanding these finitely many comparisons by finite
+Fourier series costs \((\log N)^{O(1)}\) in absolute
+coefficients. The coefficients on \(A\) and \(B\)
+are obtained by summing the indicated divisors in each
+factorization, with divisor-bound loss. The sign of
+\(\lambda_N(k)\) is kept and the class is
+\(N\bmod k\). The product interval and the unit
+condition remain exact. Dyadic size boxes with
+the displayed length margins permit the full-square
+estimate with a fixed \(\eta<1\) close to one.
+Summing the estimates and applying partial summation
+proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{cor:chen-asymmetric-semiprime-remainder}
+For every fixed \(1/3\le\kappa<2/5\), the portion
+of the actual right weight on \(k\le N^\kappa\)
+admits an asymmetric choice for which
+\eqref{eq:chen-asymmetric-vaughan} reduces, up to a
+power error, to the terms with \(m\) prime, with the
+coefficient \((\mu_{>U}*1)(m)=-1\).
+\end{corollary}
+
+\begin{proof}
+Choose
+\[
+       \max(\kappa/2,3\kappa-1)<\upsilon<1-2\kappa .
+\]
+These strict inequalities are possible since \(\kappa<2/5\).
+Take \(\nu\) just above \(\kappa\) and then choose
+\(\epsilon,\delta\) sufficiently small.
+Now \(m\le N^{\kappa+\delta}<U^2\).
+If \(m\) has no prime factor at most \(U\), it must
+be prime because \(m>U\).
+If its \(U\)-small radical is in \((1,U]\),
+the cofactor sum vanishes.
+If that radical exceeds \(U\), the whole \(U\)-smooth
+part is above \(U\). Cover
+\([\upsilon,\kappa+\delta]\) by finitely many narrow
+exponent boxes. Because \(\upsilon>3\kappa-1\),
+one can choose \(b\) separately on each box to satisfy
+\eqref{eq:chen-asymmetric-smooth-margins}.
+The other two strict inequalities of
+Proposition~\ref{prop:chen-asymmetric-smooth-branch}
+follow by taking the margins small, from
+\(\upsilon<1-2\kappa\) and
+\(\upsilon>(3\kappa-1)/2\). The proposition pays
+the entire last branch.
+\end{proof}
+
+The smooth-branch estimate also removes part of the
+right range above \(2/5\). For example take
+\[
+ (\kappa,\upsilon,\nu,\delta,\epsilon)
+      =(.414,.171,.4145,.0002,.0003).
+\]
+For fixed narrow boxes with \(\log_N m>.2424\)
+by a fixed margin, the smooth-branch hypotheses
+hold. For a right box near the original negative
+\((q;p)=(.312;.055)\), one may take
+\((\kappa,\upsilon,\nu,\delta)=(.368,.261,.369,.0005)\).
+In this box the remaining prime pair with exponents
+\((r,m)=(.690,.310)\) has \(rk\) of exponent \(1.057\).
+The signed coefficient in the corollary is nonzero.
+Neither the direct split nor the cofactor cancellation
+pays this prime-pair branch. The identities and the
+power estimates above reduce the support of the
+required signed estimate. The surviving prime-pair
+sum and the untreated larger right moduli still
+require a bound at the scale of the Chen budget.

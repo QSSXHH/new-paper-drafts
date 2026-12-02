@@ -1,0 +1,316 @@
+\subsection{Digit-window detection with bounded partial quotients}
+\label{sec:bounded-digit-detection}
+
+Let \(\alpha=[0;a_1,a_2,\ldots]\) have partial quotients bounded
+by \(K_0\), with convergents \(p_j/q_j\). Set
+\(E_j=q_j\alpha-p_j\) and \(e_j=|E_j|\).
+Use the unshifted rotation coordinate \(n\alpha\bmod 1\) and
+write \(Z_k(x)\) for the sum of the digits of indices \(<k\)
+in this coding. In particular \(Z_k(n\alpha)\) is the corresponding
+truncated integer digit sum, with the convention on the initial
+digit from the Ostrowski expansion.
+
+The detection parallelograms in \cite[Chapters~4 and~6]{dms-fibonacci}
+have a version in terms of consecutive convergent errors. For
+\(b\ge2\), define
+\[
+ A_b(x,y)=x(E_b,E_{b-1})+y(q_b,q_{b-1}).
+\]
+Its determinant has absolute value one. Applying \(A_b\) to
+\[
+ (q_b,-E_b),\qquad (q_{b-1},-E_{b-1})
+\]
+gives the two signed coordinate vectors. These therefore
+generate the inverse image of \(\Z^2\).
+
+For a legal low word \(v<q_b\) let \(\iota_v\) indicate that
+its digit at \(b-1\) is positive. Write \(J_b(\iota_v)\) for
+its tail interval, with endpoints \(-E_b,-E_{b-1}-\iota_v E_b\).
+The resulting true circle intervals
+\(v\alpha+J_b(\iota_v)\bmod1\) partition the circle. Its endpoints
+have orbit labels \(v-q_b,v-q_{b-1}-\iota_v q_b\), both negative.
+If \(n\) has low word \(v\), write \(n\alpha=v\alpha+y\bmod1\);
+then \(y\) is interior to \(J_b(\iota_v)\), and
+\[
+ (nE_b,nE_{b-1})= A_b(v,y)\pmod{\Z^2}.
+\]
+Thicken each such set by taking \(x\in[v-\tfrac12,v+\tfrac12)\).
+The images of these strips form a tiling of the torus up to
+their boundaries. Indeed two points with the same image have
+difference in \(A_b^{-1}\Z^2\), so their \(x\) values differ by
+an integer. Their fractional offsets inside their two strips
+agree. If their words are \(v,v'\), the relation
+\(y-y'\equiv-(v-v')\alpha\bmod1\) forces equality in the
+circle coding. Distinct interiors cannot meet, and the
+strip areas sum to one.
+
+A prescribed digit word on \([a,b)\), \(2\le a<b\), fixes
+\(\iota_v\) and permits a consecutive interval of low words:
+its length is \(q_a\) or \(q_{a-1}\) depending on whether the
+first prescribed digit is below its cap or equals it.
+Thus its exact detection set is a parallelogram \(P\)
+obtained by combining those strips. It has area \(\asymp q_a/q_b\).
+Every nonnegative integer is tested in the interior of the
+strip corresponding to its word. The two edge lengths are
+\(O(1)\); their directions have angle separated from zero
+and \(\pi\) uniformly in the depth. Indeed their basis
+vectors have determinant of modulus one and norms
+\(\asymp q_b^{-1},\asymp q_b\).
+
+\begin{lemma}\label{lem:bounded-digit-discrepancy}
+Let \(d\sim D\) range over the integers in \([D,2D)\) and sample
+\(n=a_0+jd\) for \(0\le j<T\), with \(a_0\in\Z_{\ge0}\).
+For a fixed legal word in \([a,b)\), the mean over \(d\) of the
+absolute discrepancy between its sample frequency and \(|P|\)
+is bounded by
+\[
+ \ll \left(D^{-1}+T^{-1/4}+q_b^{-1/2}
+                 +\frac{q_b}{D\sqrt T}\right)\log^2(2T).
+\]
+If one jointly tests membership of \(n\alpha\) in a circle interval
+\(J\), the corresponding discrepancy from \(|P||J|\) is bounded
+by
+\[
+ \ll \left(D^{-1}+T^{-1/4}+q_b^{-1/4}\right)\log^3(2T)
+               +\frac{q_b}{D\sqrt T}\log^2(2T).
+\]
+These bounds hold with the supremum over \(a_0,J\), and even
+over the legal word of the specified window, taken separately
+inside each \(d\)-average. Constants depend only on \(K_0\).
+\end{lemma}
+
+\begin{proof}
+Apply the parallelotope discrepancy inequality
+\cite[Theorem~3.13]{dms-fibonacci} with the two fixed edge
+directions, and with the third coordinate direction for \(P\times J\).
+At cutoff \(L\) the frequency weights sum to \(O(\log^j(2L))\)
+in dimension \(j\). To see this, group the integer frequencies
+by the unit boxes containing their scalar products with the
+edge directions. Uniform nonsingularity bounds the number in
+each box and the reciprocal weights give \(j\) harmonic sums.
+Translations of the start, the word and the interval do not
+change this bound.
+
+For a frequency of height at most \(L\), with first two coordinates
+\((h_1,h_2)\ne(0,0)\), put \(\omega=h_1E_b+h_2E_{b-1}\).
+If there is no third coordinate frequency then
+\[
+ (Lq_b)^{-1}\ll|\omega|\ll L/q_b.
+\]
+Indeed \(E_{b-1}/E_b\) is the negative complete quotient
+\(-[a_{b+1};a_{b+2},\ldots]\), uniformly badly approximable,
+and \(e_b\asymp1/q_b\).
+For \(P_0\ge1\) the real intervals where \(\|d\omega\|\le P_0/T\)
+cover at most \(O(DL/q_b+1)\) components, each containing
+\(O(P_0 L q_b/T+1)\) possible integers. Bound the normalized
+geometric sum by one there and by \(O(1/P_0)\) elsewhere.
+For \(L\le\sqrt T\) take \(P_0\asymp\sqrt T/L\). The resulting
+normalized mean of the geometric sums is
+\[
+ \ll L/\sqrt T+L/q_b+q_b/(D\sqrt T)+D^{-1}.
+\]
+The estimate is also valid when \(L>\sqrt T\) by the unit bound.
+Choose \(L\asymp\min(T^{1/4},q_b^{1/2})\) for the first conclusion.
+
+With a nonzero third coordinate \(h_3\), write
+\(\omega=h_1E_b+h_2E_{b-1}+h_3\alpha\).
+For \(1\le j\le L\), bad approximation gives
+\(\|jh_3\alpha\|\gg L^{-2}\), and the perturbation is
+\(O(L^2/q_b)\). Take \(L\asymp\min(T,q_b)^{1/4}\)
+with sufficiently small comparison constant.
+Then \(\|j\omega\|\gg L^{-2}\).
+Two indices \(d\) at distance at most \(L\) cannot both
+have \(\|d\omega\|\le cL/T\), by the triangle inequality
+and this lower bound. The exceptional indices have proportion
+\(O(L^{-1}+D^{-1})\); on the others the normalized geometric
+sum is \(O(L^{-1})\).
+The frequencies with \(h_3=0\) retain the two-dimensional bound
+at the new choice of \(L\).
+Substituting in the discrepancy inequality gives the result.
+Small cutoffs are covered by the unit bound.
+\end{proof}
+
+In one dimension the mean interval discrepancy is
+\(O(T^{-1/2}\log(2DT))\).
+In fact Erdős--Turán at cutoff \(L\) uses the average of
+\(\min(T,\|hd\alpha\|^{-1})\) for each \(1\le h\le L\).
+Enlarge the sampled \(hd\)'s to the whole interval \([hD,2hD)\).
+Bad approximation separates their rotation points from one another
+and from zero by \(\gg(hD)^{-1}\).
+Their reciprocal distances therefore sum to \(O(hD\log(2hD))\).
+Taking \(L\asymp\sqrt T\) gives the claim.
+
+\subsection{An arithmetic transfer from uniform reflected \(U^8\)}
+\label{sec:bounded-high-type-one}
+
+For the fixed phase pair in \(g_N\), assume the uniform
+reflected Fourier input of Theorem~\ref{thm:arith-type-one} and
+suppose also that for some \(\sigma_0>0\)
+\begin{equation}\label{eq:bounded-high-type-one-input}
+ \sup_{U\in\mathbb T}
+ \left\|\e\bigl(\theta_1 Z_k(x)+\theta_2 Z_k(U-x)\bigr)
+                            \right\|_{U^8(\mathbb T)}^{256}
+       \ll q_k^{-\sigma_0}.
+\end{equation}
+This holds for fixed nontrivial phase pairs in Fibonacci
+numeration and in \([0;\overline{1,2}]\) by the preceding results.
+
+\begin{theorem}\label{thm:bounded-high-type-one}
+Under these hypotheses and bounded partial quotients,
+for every \(\vartheta<25/43\) and fixed \(B_0\ge0\),
+there exists \(c>0\) such that for \(H\ge2\)
+\[
+ \sup_{N\ge H-1}
+ \sum_{d\le H^\vartheta}\tau(d)^{B_0}\max_{b\bmod d}
+ \sup_{\substack{I\subset[0,N],\,|I|=H\\\xi\in\R}}
+ \left|\sum_{\substack{n\in I\\n\equiv b\bmod d}}
+             g_N(n)\e(\xi n)\right|
+       \ll H^{1-c}.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the progression averages \({\cal A}\) in the proof
+of Theorem~\ref{thm:fibonacci-type-one-high}, with length \(T\)
+and step scale \(D=T^\rho\).
+We give the alterations to that argument, including the full
+set of scale inequalities. Work uniformly in
+\(1/2\le\rho\le\rho_*<25/18\).
+
+The five digit windows are \([c_i,c_{i-1})\),
+\(c_0=\lambda,c_5=\nu\), with lower and upper augmented
+cutoffs \(a_i<c_i\) and \(b_i>c_{i-1}\).
+Choose \(q_\lambda\asymp D R T^\zeta\) with \(R=T^r\)
+and \(Q=q_\nu\asymp T^\delta\).
+Let the ratios \(q_{c_i}/q_{a_i}\) and \(q_{b_i}/q_{c_{i-1}}\)
+be \(\asymp T^\zeta\); the bounds on \(q_{j+1}/q_j\)
+permit all these choices up to constant factors.
+Take auxiliary shifts \(k\) in \([0,B)\) with the zero word
+on \([a_i,b_i)\) in \(kd\), where \(B=T^{1-v}\).
+Integer rounding has no effect on the estimates.
+
+The carry argument is unchanged when expressed in actual
+words. For the lower margin fix the full high word from
+\(c_i\) onward. Subdivide its integer interval by fixing
+digits from \(a_i+6\) onward and forbid the two extreme subwords
+for each possible cap condition at \(c_i\).
+The shortest child interval has length \(q_{a_i+5}>q_{a_i}\).
+The difference of the two low words below \(a_i\) of \(kd,k'd\)
+has magnitude less than \(q_{a_i}\), so it does not leave the
+parent interval outside the forbidden words. For the upper
+margin subdivide the true cylinder of a fixed parent low word
+below \(c_{i-1}\) to depth \(b_i-6\).
+Forbid the two extreme subwords for each possible positivity
+of the terminal parent digit. The high-word difference has
+rotation displacement at most
+\(\sum_{j\ge b_i} a_{j+1}e_j=e_{b_i-1}+e_{b_i}\).
+The shortest child has length at least \(e_{b_i-6}\),
+which is larger, since \(e_j>2e_{j+2}\).
+The first, lower perturbation preserves the word in the
+upper margin. This proves preservation of the middle window
+under the combined shift \((k-k')d\).
+The same comparison with the opposite shift holds in the
+reflected argument. There are uniformly bounded forbidden
+lists, each word having density \(O(T^{-\zeta})\)
+by the area formula above.
+
+The first short differencing loses
+\(O(R^{-1}+RD/q_\lambda+R/T)\) by the high-word boundary count.
+The five additional differences have truncation cost \(O((R+B)/T)\).
+Lemma~\ref{lem:bounded-digit-discrepancy} in dimension two
+bounds the mean exceptional digit proportion at all vertices by
+\[
+ \ll T^{-\zeta}+\left(T^{-1/4}+Q^{-1/2}
+        +q_\lambda T^\zeta/(D\sqrt T)+D^{-1}\right)\log^2(2T).
+\]
+The uniformity in the progression start permits the same count
+on every ascending or descending valid vertex interval.
+Low-digit approximation is done only at valid vertices, after
+which the circle sum extends to the whole progression length.
+The surviving circle function \(f\) is the one in
+\eqref{eq:bounded-high-type-one-input} at \(k=\nu\), \(U=N\alpha\).
+It has \(O(Q)\) jumps, uniformly in \(U\).
+Replacing the base and first shift by circle integrals costs
+\(O(Q(T^{-1/2}+R^{-1/2})\log(2DT))\).
+As before the Cauchy--Schwarz on the base average introduces
+one more uniform direction.
+
+Write \(q_{c_{i-1}}/q_{c_i}\asymp T^{w_i}\).
+The auxiliary zero mask has measure
+\(\beta_i\asymp T^{-w_i-2\zeta}\).
+Apply the three-dimensional bound to the first four windows.
+For a test of variation \(O(Q)\) the normalized mean error is
+\begin{equation}\label{eq:bounded-high-early}
+ \ll Q T^{w_i+2\zeta}
+ \left[\left(D^{-1}+B^{-1/4}+q_{b_i}^{-1/4}\right)
+               \log^3(2B)+\frac{q_{b_i}}{D\sqrt B}\log^2(2B)\right].
+\end{equation}
+This uses the actual empirical normalization on steps with
+mass within half of \(\beta_i\); the complementary steps
+are paid for by the same bound on the mass discrepancy.
+The circle intervals may be translated by each fixed \(k'd\alpha\).
+
+In the fifth window the zero mask in the rotation variable
+is the union of the \(q_{a_5}\) depth-\(b_5\) true cylinders
+for the words \(0\le v_0<q_{a_5}\).
+They are translates of the same true interval.
+The one-dimensional mean discrepancy therefore gives error
+\[
+ \ll (Q+q_{a_5})T^{w_5+2\zeta}B^{-1/2}\log(2DB)
+\]
+in conditional integration over that union.
+The centers are separated by \(\gg q_{a_5}^{-1}\) by bad
+approximation. The Lipschitz argument from
+Theorem~\ref{thm:fibonacci-type-one-high} applies to a translate
+of this union with \(Q/q_{a_5}\asymp T^\zeta\).
+There are six uniform directions at this point. The square
+of the last correlation introduces the final shift and
+a second base difference. Its integral is
+\(\|f\|_{U^8}^{256}\), not requiring any higher uniformity input.
+Thus the last main term in the bound on \({\cal A}^{128}\)
+is \(O(T^{\zeta/2}\|f\|_{U^8}^{64})\).
+All steps use the same \(N\) and the same cutoff on both legs.
+
+To choose the scales, fix \(e>0\) small and take a vector
+\[
+ v^*=\left(\tfrac14,\tfrac14,\tfrac29(1-e),
+                               \tfrac16(1-e),\tfrac12\right).
+\]
+Its sum \(W_0\) can be chosen greater than \(\rho_*\).
+For each of its first four entries, the suffix sum strictly
+exceeds four times that entry.
+Take \(w_i=(\rho+r+\zeta-\delta)v_i^*/W_0\), with margins
+and cutoffs as prescribed above. With sufficiently small
+\(r,v,\delta,\zeta>0\), each early \(w_i\) is bounded away
+from \(1/4\), \(w_5\) from \(1/2\), and
+\(\sum_{j\ge i}w_j-4w_i\) from zero for \(i<5\).
+All these bounds are uniform in \(1/2\le\rho\le\rho_*\).
+Choose \(\delta<r/2\) and
+\(\zeta<\min(\delta/2,\sigma_0\delta/4)\),
+and both small enough for
+\[
+ \sum_{j\ge i}w_j-4w_i>3\delta+7\zeta \qquad(i<5).
+\]
+The latter is exactly the condition for the term \(q_{b_i}^{-1/4}\)
+in \eqref{eq:bounded-high-early}. The \(D^{-1}\) term there uses
+\(\rho\ge1/2\); the term \(q_{b_i}/(D\sqrt B)\) uses
+\(q_{b_i}\ll D T^{r+2\zeta}\).
+The comparison with \(B^{-1/4}\) uses \(w_i<1/4\)
+with the stated slack, and the last-window error uses \(w_5<1/2\).
+All other errors and the \(U^8\) main term now save a fixed
+power. Taking the \(128\)-th root proves \({\cal A}\ll T^{-c_1}\).
+
+For a given \(\vartheta<25/43\) choose \(\rho_*\) between
+\(\max(1/2,\vartheta/(1-\vartheta))\) and \(25/18\) if
+\(\vartheta>0\); smaller \(\vartheta\) follows by monotonicity.
+Use Theorem~\ref{thm:arith-type-one} for \(D\le H^{2/5}\).
+For larger \(D\), decompose each residue-class progression
+into dyadic blocks. With \(T_0=H/D\), discard the blocks shorter
+than \(T_0^{1-\epsilon_0}\) at total cost \(O(D T_0^{1-\epsilon_0})\).
+Choose \(\epsilon_0>0\) with
+\(\vartheta/((1-\vartheta)(1-\epsilon_0))<\rho_*\).
+Each retained \(T\) then satisfies \(T^{1/2}\le D\le T^{\rho_*}\)
+for large \(H\). The progression estimate applies, and dyadic counts
+and the fixed divisor weight cost only \(H^{o(1)}\).
+This proves the assertion.
+\end{proof}

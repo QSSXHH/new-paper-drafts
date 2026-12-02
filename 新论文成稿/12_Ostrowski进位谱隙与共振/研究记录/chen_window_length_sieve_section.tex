@@ -1,0 +1,132 @@
+\subsection{Sifted upper bounds at the scale of the window}
+\label{sec:chen-window-length-sieve}
+
+\begin{lemma}[Local rotation discrepancy]
+\label{lem:chen-local-window-discrepancy}
+Let \(\alpha\) have bounded partial quotients, \(b\ge1\) be an
+integer, \(I\) be an interval on the unit circle of length \(l>0\),
+and \(T\ge1\) be an integer. Uniformly in \(x\),
+\[
+ \left|\sum_{t=0}^{T-1}{\bf1}_I(x+tb\alpha)-Tl\right|
+          \ll_\alpha b\log(2+Tl).
+\]
+The same bound holds for a union of boundedly many intervals,
+using its total Haar measure in place of \(l\).
+\end{lemma}
+
+\begin{proof}
+All partial quotients of \(b\alpha\bmod1\) are \(O_\alpha(b)\),
+since \(\|ub\alpha\|\gg_\alpha (ub)^{-1}\).
+Write its convergent denominators as \(Q_j\), and let \(Q_k\)
+be the first at least \(l^{-1}\).
+Then \(lQ_k\ll_\alpha b\).
+A block of length \(Q_j\) has absolute discrepancy \(O(1)\):
+comparison with its convergent mesh only changes membership
+within \(O(Q_j^{-1})\) of the two endpoints.
+Expand \(T\) in convergent lengths, retaining the blocks with
+\(Q_j\ge Q_k\). Each scale contributes \(O_\alpha(b)\) blocks.
+Since the \(Q_j\) grow at least geometrically every two indices,
+there are \(O(\log(2+Tl))\) retained scales.
+The remaining segment has length less than \(Q_k\).
+Completing it to one full \(Q_k\)-block bounds its count by
+\(lQ_k+O(1)\), and its expected count by \(lQ_k\).
+Summation proves the assertion.
+\end{proof}
+
+Use \(z=N^{.082}\), \(d\), \(\mathcal M\), and \(\mathcal M_q\)
+as in Theorem~\ref{thm:chen-actual-overlap-upper}.
+Fix a sufficiently small absolute constant \(\eta>0\), and put
+\[
+ \mathcal B_N(T)=\frac{1+T}{\log^2(2+T)}
+       \prod_{\substack{2<\ell<(2+T)^\eta\\\ell\mid N}}
+                         \frac{\ell-1}{\ell-2},
+ \qquad T_0=N\mathcal M,\qquad T_q=N\mathcal M_q/q .
+\]
+The product is over primes and is one if empty.
+
+\begin{theorem}[Upper bounds with local logarithms]
+\label{thm:chen-local-window-sieve}
+Uniformly for all sufficiently large even \(N\) and all prescribed
+classes, we have
+\[
+ \begin{split}
+ R_{z,d}(N;a,b)&\ll_{\alpha,m_0} \mathcal B_N(T_0),\\
+ R(N;a,b)&\ll_{\alpha,m_0}
+    (1+\log\log(4+T_0))\mathcal B_N(T_0)
+        +\sum_{\substack{q\mid d\\q\ {\rm prime},\ q\nmid N}}
+                 \mathcal B_N(T_q).
+ \end{split}
+\]
+In particular, for each fixed \(\epsilon>0\), the rough upper bound
+is \(O_{\alpha,m_0,\epsilon}(\mathcal L_N\mathcal M)\)
+throughout \(\mathcal M\ge N^{-1+\epsilon}\).
+\end{theorem}
+
+\begin{proof}
+As before it suffices to impose the colour prescriptions modulo \(d\).
+In the double-unit sector set \(T=T_0\),
+\(D=(2+T)^{1/8}\), and \(Y=(2+T)^\eta\).
+Choose \(\eta\) small enough for the dimension-two upper
+fundamental lemma with level \(D\) and threshold \(Y\)
+\cite[Chapter~4]{diamond-halberstam-sieve}. Then \(Y<z\)
+for large \(N\). Apply the sieve to \(j(N-qj)\) for \(q=1\)
+as in Theorem~\ref{thm:chen-actual-overlap-upper}.
+It covers the rough representations beyond the \(O(Y)\)
+possibilities with prime \(p<Y\).
+
+To bound all double-unit representations, the same \(q=1\) sieve
+covers the right sides with no prime factor below \(Y\).
+Prime right sides below \(Y\) cost \(O(Y)\).
+For each remaining semiprime choose its least prime factor \(q<Y\)
+and sieve \(j(N-qj)\), where \(j\) is the other prime.
+The cases with \(j<Y\) or \(p<Y\) cost \(O(Y^2)\) in all.
+The case \(q\mid N\) has \(p=q<Y\).
+
+For \(j\equiv u\bmod d\) with \(u,N-qu\) units and for each
+sieve modulus \(h\), the eligible root progressions in \(j\)
+have step \(dh\), as in the preceding upper bound.
+Put \(r=N-qu\bmod d\).
+Their rotation step is \(-qh\alpha\) and their expected occupancy
+is \(N\mu(K_{r,N}(a,b))/(qdh)\le T\).
+Lemma~\ref{lem:chen-local-window-discrepancy} bounds the
+discrepancy per root by \(O_{\alpha,m_0}(qh\log(2+T))\).
+Summing the divisor-bounded weights and root multiplicities over
+\(h\le D\) and \(q<Y\) gives
+\(O_{\alpha,m_0}((2+T)^{1/4+2\eta+o(1)})\).
+This, and \(O(Y^2)\), are bounded by a constant times
+\(\mathcal B_N(T)\), since \(\eta\) is small and the product
+in \(\mathcal B_N\) is at least one.
+
+By the local root counts and Mertens estimates used above,
+the dimension-two sieve product at \(Y\) is bounded by
+\[
+ \frac{C_d}{\log^2(2+Y)}
+       \prod_{\substack{2<\ell<Y\\\ell\mid N}}
+                         \frac{\ell-1}{\ell-2}.
+\]
+Here a prime \(q\nmid N\) changes one factor by at most two.
+For \(q=1\) the leading occupancy is \(T/d\).
+For primes \(q<Y\) coprime to \(d\), it is \(T/(qd)\),
+by the double-unit bijection. The harmonic sum in \(q\) gives
+the factor \(1+\log\log(4+T)\).
+
+Prime summands dividing the fixed \(d\), prime right sides
+dividing \(d\), and right sides made of two prime factors
+both dividing \(d\) contribute \(O_d(1)\).
+In the other nondouble-unit cases write \(v=qj\) with
+a fixed prime \(q\mid d\) and a prime \(j\) coprime to \(d\).
+If \(q\mid N\) this is already exceptional since \(p=q\).
+For each remaining \(q\) apply the identical argument with
+\(T=T_q\) and the resulting \(D,Y\), keeping this \(q\) fixed.
+The total expected occupancy is \(T_q/d\), and the discrepancy
+still costs \(O_{\alpha,m_0}(qh\log(2+T_q))\) per root.
+There is no harmonic loss for these fixed factors.
+For bounded \(T\) the same estimates have absolute bounded
+errors, or follow directly from the discrepancy at \(h=1\).
+This proves both displayed bounds.
+
+If \(T_0\ge N^\epsilon\), then \(\log(2+T_0)\gg_\epsilon\log N\).
+The singular product at \(Y\) is at most its value at \(z\),
+which is comparable to \((\log N)V_N(z)\).
+The last assertion follows.
+\end{proof}

@@ -1,0 +1,679 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[bookmarks=false,colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\z}{\mathsf{z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\gN}{g^{N}_{\lambda}}
+\newcommand{\fN}{f_{N}}
+\newcommand{\fNl}{f_{N,\lambda}}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\Dl}{\Delta}
+
+\title{Primes $p<N$ and the Zeckendorf sum of digits of $N-p$}
+\author{draft}
+\date{\today}
+
+\begin{document}
+
+
+
+\begin{abstract}
+Let $\z(n)$ be the sum of the digits of $n$ in the Zeckendorf (Fibonacci) numeration system. We prove that there is an absolute
+constant $c>0$ such that
+\[
+\sum_{p<N}\e\bigl(\vartheta\,\z(N-p)\bigr)\ll(\log N)^4\,N^{1-c\nrm{\vartheta}^2}
+\]
+uniformly for $N\ge2$ and $\vartheta\in\R$. Consequently, for every $m\ge2$ the values $\z(N-p)$, $p<N$ prime, are equidistributed
+modulo $m$ with a power saving that is uniform in $N$, and every sufficiently large $N$ can be written as $p+n$ with
+$\z(n)\equiv a\pmod m$, for every residue class $a$. The unreflected sum $\sum_{p\le x}\e(\vartheta\z(p))$ was estimated by
+Drmota, M\"ullner and Spiegelhofer \cite{DMS}. The map $n\mapsto N-n$ is not a digit complement followed by a shift in
+the Zeckendorf system, and it is not a bounded-delay transducer from the least significant digit. Nevertheless, the method of
+\cite{DMS} transfers to it. The reason is that Zeckendorf digits are detected through the rotation $n\mapsto n\gamma$ on the circle,
+and there $n\mapsto N-n$ becomes the isometry $x\mapsto N\gamma-x$. The Type~I input is the level-of-distribution theorem of \cite{DMS},
+which already covers the progressions $\{N-rt\}$. The Type~II input is a reflected version of \cite[Theorem~2.7]{DMS}, proved here,
+together with a carry lemma along progressions. The same method gives the shifted sums $\sum_{p\le x}\e(\vartheta\z(p+h))$,
+uniformly in $h\ge0$.
+\end{abstract}
+
+\maketitle
+
+\section{Results}\label{sec:results}
+
+Let $\gamma=(1+\sqrt5)/2$ and let $F_0=0$, $F_1=1$, $F_{i+1}=F_i+F_{i-1}$. Every integer $n\ge0$ has a unique Zeckendorf expansion
+$n=\sum_{i\ge2}\delta_i(n)F_i$ with $\delta_i(n)\in\{0,1\}$ and $\delta_i(n)\delta_{i+1}(n)=0$, and $\z(n)=\sum_{i\ge2}\delta_i(n)$.
+We write $\e(x)=e^{2\pi ix}$ and $\nrm{x}$ for the distance from $x$ to the nearest integer. The letter $p$ denotes primes in this
+section and in Section~\ref{sec:proof}; in Sections~\ref{sec:typeI} and~\ref{sec:typeII} the letters $p,p',q$ are integer variables, as
+in \cite[Lemma~2.3]{DMS}.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $c>0$ such that, uniformly for integers $N\ge2$ and real $\vartheta$,
+\begin{equation}\label{eq:main}
+\sum_{p<N}\e\bigl(\vartheta\,\z(N-p)\bigr)\ll(\log N)^4\,N^{1-c\nrm{\vartheta}^2},
+\end{equation}
+with an absolute implied constant.
+\end{theorem}
+
+\begin{corollary}\label{cor:mod}
+For every $m\ge2$, uniformly for $N\ge2$ and $a\in\Z$,
+\[
+\#\{p<N:\ \z(N-p)\equiv a\pmod m\}=\frac{\pi(N-1)}m+O\bigl((\log N)^4N^{1-c/m^2}\bigr).
+\]
+\end{corollary}
+
+\begin{corollary}\label{cor:rep}
+For every $m\ge2$ there is an effective $N_0(m)$ such that every integer $N\ge N_0(m)$ can be written, for every $a\in\Z$, as $N=p+n$
+with $p$ prime and $\z(n)\equiv a\pmod m$.
+\end{corollary}
+
+\begin{theorem}[shifts]\label{thm:shift}
+There is an absolute constant $c>0$ such that, uniformly for integers $h\ge0$, real $x\ge2$ and real $\vartheta$,
+\[
+\sum_{p\le x}\e\bigl(\vartheta\,\z(p+h)\bigr)\ll(\log x)^4\,x^{1-c\nrm{\vartheta}^2}.
+\]
+In particular $\#\{p\le x:\ \z(p+h)\equiv a\pmod m\}=\pi(x)/m+O((\log x)^4x^{1-c/m^2})$ uniformly in $h\ge0$ and $a\in\Z$.
+\end{theorem}
+\begin{proof}
+Run the proof of Theorem~\ref{thm:main} with $f_h(n)=\e(\vartheta\z(n+h))$ in place of $\fN$. Three things change.
+\begin{itemize}
+\item \emph{Type~I.} The integers $rt+h$ with $w\le r\le X/t$ form a progression modulo $t$ in an interval contained in $[h,h+X]$, and
+Theorem~\ref{thm:LoD} is uniform in the position of the interval.
+\item \emph{Detection.} $\z_\lambda(n+h)=g_\lambda(n\gamma+h\gamma)$ for all $n\ge0$. This is a shift of the circle, so (i)--(iii) of
+Lemma~\ref{lem:refl} hold for $x\mapsto g_\lambda(x+h\gamma)$, by the same proof.
+\item \emph{Carries.} Use Lemma~\ref{lem:carryAP} with $(A,\sigma)=(h,+1)$, i.e.\ $n_m=h+pm$.
+\end{itemize}
+Since $f_h(n)$ is defined for all $n\ge0$, Step~0 may even use the completion of \cite[Lemma~6.8]{DMS}, as in \cite{DMS}.
+\end{proof}
+
+\begin{remark}[what is not proved]\label{rem:local}
+The local law $\#\{p<N:\z(N-p)=k\}$, the analogue of \cite[Theorem~1.2]{DMS}, would also need a reflected version of
+\cite[Proposition~2.2]{DMS}. That proposition approximates the digits by a Markov chain, and here the top digits of $N-p$ are
+constrained by $N$. We do not treat it.
+\end{remark}
+
+\subsection{Reflection versus shift}\label{subsec:why}
+In base $q$, if $0\le n<q^K$, then $q^K-1-n$ is the digit complement of $n$ and $s_q(q^K-1-n)=K(q-1)-s_q(n)$. Hence $N-n$ is a
+complement followed by a shift, and estimates that hold uniformly in shifts handle the reflection. The Zeckendorf system has no complement:
+\begin{itemize}
+\item $D(y)=\z(y)+\z(F_K-1-y)$, $0\le y<F_K$, is not constant. It takes the values $5,6,7$ for $K=12$, the values $7,\dots,10$ for $K=16$,
+and the values $9,\dots,12$ for $K=20$. Nor is it an affine function of the counts of digit patterns of length $\le4$: the best such
+fit has maximal error $0.67$, $0.97$ and $1.19$ respectively.
+\item From the least significant end, the map $y\mapsto F_K-1-y$ (or $n\mapsto N-n$) is not a bounded-delay transducer. Already the
+last output digit depends on all input digits. From the most significant end it is a sequential transducer with look-ahead~$2$.
+\end{itemize}
+Both facts are in Appendix~\ref{app:num}. What replaces the complement is the detection map. By \cite[Lemma~4.1]{DMS} the
+lowest $\lambda-2$ digits of $n$ are a function of $n\gamma\bmod1$, given by a partition of the circle into $F_\lambda$ arcs. On the
+circle, $n\mapsto N-n$ becomes $x\mapsto N\gamma-x$, an isometry that maps arcs to arcs (Lemma~\ref{lem:refl}). Every Fourier-analytic
+step of \cite{DMS} is invariant under this isometry. The carries, which are not local in the exact sense, are local in measure,
+exactly as for a shift (Lemmas~\ref{lem:high} and~\ref{lem:carryAP}; Appendix~\ref{app:num}, Table~\ref{tab:amb}).
+
+\subsection{Plan}
+Section~\ref{sec:inputs} collects the inputs from \cite{DMS}. Section~\ref{sec:circle} proves the reflection lemma and a carry lemma
+along progressions. Section~\ref{sec:typeI} treats the Type~I sums, and Section~\ref{sec:typeII} proves the reflected Type~II estimate
+(Proposition~\ref{prop:typeII}). Section~\ref{sec:proof} assembles Theorem~\ref{thm:main}. Section~\ref{sec:remarks} contains remarks,
+and Appendix~\ref{app:num} the numerics.
+
+\section{Inputs from \cite{DMS}}\label{sec:inputs}
+Page references \cite[p.\,$n$]{DMS} are to the arXiv version~2 of \cite{DMS}; numbered results are cited with its numbering.
+
+\subsection{Detection of digits}
+For $\lambda\ge2$ put $v(n,\lambda)=\sum_{2\le i<\lambda}\delta_i(n)F_i$ and $\z_\lambda(n)=\z(v(n,\lambda))=\sum_{2\le i<\lambda}\delta_i(n)$
+\cite[(4.1), (4.2)]{DMS}.
+
+\begin{lemma}[{\cite[Lemma~4.1]{DMS}}]\label{lem:41}
+Let $\lambda\ge2$ and put
+\[
+\widetilde A^{(0)}_\lambda=(-1)^\lambda(-\gamma^{-(\lambda-1)},\gamma^{-\lambda}),\qquad\widetilde A^{(1)}_\lambda=(-1)^\lambda(-\gamma^{-(\lambda+1)},\gamma^{-\lambda}).
+\]
+Let $A_\lambda(u)=u\gamma+\widetilde A^{(0)}_\lambda$ for
+$0\le u<F_{\lambda-1}$, $A_\lambda(u)=u\gamma+\widetilde A^{(1)}_\lambda$ for $F_{\lambda-1}\le u<F_\lambda$. For all integers
+$0\le u<F_\lambda$ and $n\ge0$,
+\[
+v(n,\lambda)=u\iff n\gamma\in A_\lambda(u)+\Z .
+\]
+The open sets $A_\lambda(u)+\Z$, $0\le u<F_\lambda$, are pairwise disjoint, and their union is $\R$ minus a discrete set. The point
+$n\gamma$ never lies in that discrete set when $n\ge0$. The lengths are $|\widetilde A^{(0)}_\lambda|=\gamma^{2-\lambda}$ and
+$|\widetilde A^{(1)}_\lambda|=\gamma^{1-\lambda}$.
+\end{lemma}
+
+Let $g_\lambda:\R\to\Z$ be the $1$-periodic function equal to $\z(u)$ on $A_\lambda(u)+\Z$, extended to the discrete exceptional set
+by right limits. Then
+\begin{equation}\label{eq:zg}
+\z_\lambda(n)=g_\lambda(n\gamma)\qquad(n\ge0),
+\end{equation}
+which is \cite[(2.7), (5.4)]{DMS}. The definition in \cite[(5.4)]{DMS} sums over $2\le i\le\lambda$, so that function is our
+$g_{\lambda+1}$. This index shift is harmless because $F_{\lambda+1}\asymp F_\lambda$. Since $F_\lambda\le\gamma^{\lambda-1}$,
+every arc has length at most $\gamma^{2-\lambda}\le\gamma/F_\lambda$.
+
+\subsection{Gowers norms}
+For $f:\T\to\mathbb C$ integrable, $\Dl(f;y)(x)=f(x)\overline{f(x+y)}$ \cite[(5.1)]{DMS}, and
+\[
+\nrm{f}_{U^s(\T)}^{2^s}=\int_{[0,1]}\int_{[0,1]^s}\prod_{\varepsilon\in\{0,1\}^s}\mathcal C^{|\varepsilon|}f\Bigl(x+\sum_{i}\varepsilon_iy_i\Bigr)\,
+\mathrm d(y_1,\dots,y_s)\,\mathrm dx ,
+\]
+with $\mathcal C$ complex conjugation \cite[p.\,44]{DMS}.
+
+\begin{theorem}[{\cite[Theorem~5.7 with $s=3$, and (2.8)]{DMS}}]\label{thm:gowers}
+There is an absolute constant $c_2\in(0,1)$ such that
+\begin{equation}\label{eq:G}
+\nrm{\e(\vartheta g_\lambda)}_{U^3(\T)}\ll F_\lambda^{-c_2\nrm{\vartheta}^2}
+\end{equation}
+uniformly for $\lambda\ge2$ and $\vartheta\in\R$.
+\end{theorem}
+
+\subsection{Vaughan's identity}
+\begin{lemma}[{\cite[Lemma~2.3]{DMS}, \cite[p.\,142]{Dav}}]\label{lem:vaughan}
+Let $f:\N\to\mathbb C$ with $|f(n)|\le1$. For all $X,U,V\ge2$ with $UV\le X$,
+\[
+\sum_{n\le X}f(n)\Lambda(n)\ll U+S_{\mathrm I}+S_{\mathrm{II}},
+\]
+where $S_{\mathrm I}=(\log X)\sum_{t\le UV}\max_w\bigl|\sum_{w\le r\le X/t}f(rt)\bigr|$ and
+\[
+S_{\mathrm{II}}=\sqrt X(\log X)^3\max_{\substack{U\le M\le X/V\\ V\le q\le X/M}}\Bigl(\sum_{V<p\le X/M}\Bigl|
+\sum_{\substack{M<m\le 2M\\ m\le\min(X/p,X/q)}}f(mp)\overline{f(mq)}\Bigr|\Bigr)^{1/2}.
+\]
+The implied constant is absolute. Only values $f(n)$ with $n\le X$ occur.
+\end{lemma}
+
+\subsection{Level of distribution}
+\begin{theorem}[{\cite[Theorem~2.4]{DMS}}]\label{thm:LoD}
+Let $\varepsilon>0$. There are $c_1=c_1(\varepsilon)>0$ and $C=C(\varepsilon)$ such that for all $\vartheta\in\R$ and real $x\ge1$
+\[
+\sum_{1\le d\le x^{1-\varepsilon}}\ \max_{\substack{y,z\ge0\\ z-y\le x}}\ \max_{0\le a<d}\Bigl|\sum_{\substack{y\le n<z\\ n\equiv a\ (d)}}
+\e(\vartheta\z(n))\Bigr|\le C(\log^+x)^{11/4}x^{1-c_1\nrm{\vartheta}^2}.
+\]
+\end{theorem}
+The maximum is over all $y,z\ge0$. The progression may therefore sit anywhere on the half-line, and its position does not enter the
+bound. We use the statement as given.
+
+\subsection{Tools used verbatim}\label{subsec:tools}
+From \cite{DMS} we use the following without change:
+\begin{itemize}
+\item van der Corput's inequality on a finite interval of $\Z$ (Lemma~6.6);
+\item Koksma's inequality (Theorem~3.17, from \cite[Ch.~2, Theorem~5.1]{KN});
+\item the discrepancy bound $KD_K(c+k\alpha)\ll a\log^+K$ for $\alpha$ with partial quotients $\le a$ (Theorem~3.1). By
+Lemma~3.2 the partial quotients of $r\gamma$ are $O(|r|)$, and those of $\gamma$ are equal to~$1$;
+\item Vaaler's polynomials (Theorem~3.3);
+\item Lemma~3.23, the bound for double sums of $\min(U,|\sin\pi(an+b)/m|^{-1})$;
+\item the estimate $\sum_{n\le T}\tau(n)^2\ll T(\log T)^3$ (6.33);
+\item Lemmas~5.1 and~5.2 (Gowers norms of an arbitrary integrable function $f$ with $\nrm f_\infty\le1$);
+\item Corollary~3.20 (sums of a Lipschitz function along a sequence).
+\end{itemize}
+The shift $c$ in the discrepancy bound costs a factor at most~$2$, since $D_K(c+x_k)\le2D_K(x_k)$.
+
+\section{The reflection on the detection circle, and carries}\label{sec:circle}
+
+\begin{lemma}[reflected detection]\label{lem:refl}
+Let $N\ge0$ and $\lambda\ge2$ be integers and put $\gN(x)=g_\lambda(N\gamma-x)$.
+\begin{enumerate}
+\item[(i)] $\z_\lambda(N-n)=\gN(n\gamma)$ for all integers $0\le n\le N$.
+\item[(ii)] $\gN$ is $1$-periodic and takes the constant value $\z(u)$ on the open set $N\gamma-A_\lambda(u)+\Z$, $0\le u<F_\lambda$. These
+$F_\lambda$ sets are pairwise disjoint arcs of length $\le\gamma^{2-\lambda}\le\gamma/F_\lambda$, and their union has discrete complement.
+Hence $\gN$ and $\e(\vartheta\gN)$ have at most $F_\lambda$ discontinuities in every half-open interval of length~$1$. At each
+discontinuity $\gN$ equals its left limit, and the jumps of $\e(\vartheta\gN)$ have modulus $\le2$.
+\item[(iii)] $\nrm{\e(\vartheta\gN)}_{U^s(\T)}=\nrm{\e(\vartheta g_\lambda)}_{U^s(\T)}$ for all $s\ge1$ and $\vartheta\in\R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $N-n\ge0$, \eqref{eq:zg} gives $\z_\lambda(N-n)=g_\lambda((N-n)\gamma)=g_\lambda(N\gamma-n\gamma)=\gN(n\gamma)$. The identity is
+exact, because $(N-n)\gamma$ is never an endpoint (Lemma~\ref{lem:41}). (ii) The map $x\mapsto N\gamma-x$ is an isometric involution of
+$\R/\Z$ that maps arcs to arcs of the same length. Right limits of $g_\lambda$ become left limits of $\gN$. (iii) In the integral
+defining $\nrm{f}_{U^s}^{2^s}$, substitute $(x,y_1,\dots,y_s)\mapsto(N\gamma-x,-y_1,\dots,-y_s)$. This is a measure-preserving
+bijection of $\T^{s+1}$, and it turns $f(x+\sum\varepsilon_iy_i)$ into $f^\ast(x+\sum\varepsilon_iy_i)$ with $f^\ast(t)=f(N\gamma-t)$.
+Take $f=\e(\vartheta g_\lambda)$, so that $f^\ast=\e(\vartheta\gN)$.
+\end{proof}
+
+\begin{remark}
+Only (i)--(iii) of Lemma~\ref{lem:refl} are used about $\gN$ in Section~\ref{sec:typeII}. The same three statements hold for
+$g_\lambda(x+h\gamma)$ with $h\ge0$, by the same proof; this is used for Theorem~\ref{thm:shift}.
+\end{remark}
+
+For $\lambda\ge3$ let $Z_\lambda=\{y\in\Z_{\ge0}:\delta_i(y)=0\ \text{for } 2\le i<\lambda\}$, and let
+$H_\lambda(n)=n-v(n,\lambda)=\sum_{i\ge\lambda}\delta_i(n)F_i$ be the high part of $n$.
+
+\begin{lemma}[high part]\label{lem:high}
+Let $\lambda\ge3$.
+\begin{enumerate}
+\item[(a)] $H_\lambda(n)=\max(Z_\lambda\cap[0,n])$ for every $n\ge0$.
+\item[(b)] Distinct elements of $Z_\lambda$ differ by at least $F_{\lambda-1}$.
+\item[(c)] If $0\le a<b$ and $(a,b]\cap Z_\lambda=\emptyset$, then $\delta_i(a)=\delta_i(b)$ for all $i\ge\lambda$, and so
+$\z(b)-\z(a)=\z_\lambda(b)-\z_\lambda(a)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use a standard fact: if two Zeckendorf digit strings first differ (reading from the top) at index $j$, the one with $\delta_j=1$ is the
+larger integer. Indeed, an admissible sum of $F_i$ with $2\le i<j$ is at most $F_j-1$.
+
+(a) $h=H_\lambda(n)$ has the admissible expansion $\sum_{i\ge\lambda}\delta_i(n)F_i$, so $h\in Z_\lambda$ and $h\le n$. Let $y\in Z_\lambda$
+with $h<y$. Since $y=H_\lambda(y)$, the digits of $y$ at indices $\ge\lambda$ differ from those of $h$. They do not compare smaller,
+since $y>h$, so they compare larger. Those of $h$ are the digits of $n$ at indices $\ge\lambda$, so the first index where $y$ and $n$
+differ is $\ge\lambda$, and there $y$ has the digit~$1$. Hence $y>n$.
+
+(b) Let $h\in Z_\lambda$ and $1\le\ell<F_{\lambda-1}$. The expansion of $\ell$ uses only indices $\le\lambda-2$, and the expansion of $h$
+uses only indices $\ge\lambda$. Their union is admissible, so it is the expansion of $h+\ell$. It has a nonzero digit at an index
+$<\lambda$, so $h+\ell\notin Z_\lambda$.
+
+(c) By (a), $H_\lambda(b)=\max(Z_\lambda\cap[0,b])=\max(Z_\lambda\cap[0,a])=H_\lambda(a)$. The digits of $a$ and $b$ at indices $\ge\lambda$
+are those of $H_\lambda(a)=H_\lambda(b)$. Finally $\z(n)=\z_\lambda(n)+\z(H_\lambda(n))$.
+\end{proof}
+
+\begin{lemma}[carry lemma along progressions]\label{lem:carryAP}
+Let $\lambda\ge3$, $p\ge1$ and $r\ne0$ be integers, let $A\in\Z$ and $\sigma\in\{1,-1\}$, put $n_m=A+\sigma pm$, and let $J$ be a set of
+$K$ consecutive integers such that $n_m\ge0$ and $n_{m+r}\ge0$ for $m\in J$. Then
+\[
+\#\bigl\{m\in J:\ \z(n_{m+r})-\z(n_m)\ne\z_\lambda(n_{m+r})-\z_\lambda(n_m)\bigr\}\le|r|\Bigl(\frac{p(K+|r|)}{F_{\lambda-1}}+1\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $I_m$ for the half-open interval $(\min(n_m,n_{m+r}),\max(n_m,n_{m+r})]$, of length $p|r|$. By Lemma~\ref{lem:high}(c), every
+exceptional $m$ has some $y\in Z_\lambda\cap I_m$. For fixed $y$, the condition $y\in I_m$ says that $\sigma pm$ lies in a fixed
+half-open interval of length $p|r|$. Since $\sigma pm\in p\Z$, at most $|r|$ values of $m$ satisfy it. All the $I_m$, $m\in J$, lie in
+one half-open interval of length $p(K-1+|r|)$. By Lemma~\ref{lem:high}(b) that interval contains at most $p(K+|r|)/F_{\lambda-1}+1$
+elements of $Z_\lambda$.
+\end{proof}
+
+With $(A,\sigma)=(0,1)$ this is the carry statement along $n=pm$ that \cite[p.\,84]{DMS} draws from \cite[Lemma~6.7]{DMS}. That lemma
+counts exceptions among all $n<N$, not along a progression. We use $(A,\sigma)=(N,-1)$, i.e.\ $n_m=N-pm$.
+
+\section{Type I}\label{sec:typeI}
+
+\begin{proposition}[, from Theorem~\ref{thm:LoD}]\label{prop:typeI}
+Let $0<\varepsilon<1/6$. There are $c_1=c_1(\varepsilon)>0$ and $C=C(\varepsilon)$ such that for all integers $N\ge X\ge2$ and
+$\vartheta\in\R$,
+\[
+S^N_{\mathrm I}:=(\log X)\sum_{t\le X^{2/3+2\varepsilon}}\max_w\Bigl|\sum_{\max(1,w)\le r\le X/t}\e\bigl(\vartheta\z(N-rt)\bigr)\Bigr|
+\le C(\log X)^{15/4}X^{1-c_1\nrm{\vartheta}^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $t$ and $w$. As $r$ runs over the integers in $[\max(1,w),X/t]$, the number $n=N-rt$ runs over all $n\equiv N\pmod t$ with
+$y\le n<z$, where
+\[
+y=N-\lfloor X/t\rfloor t,\qquad z=N-\lceil\max(1,w)\rceil t+1 .
+\]
+Here $y\ge N-X\ge0$, $z-y\le X-t+1\le X$, and the residue is $a=N\bmod t\in[0,t)$. Apply Theorem~\ref{thm:LoD} with $x=X$, $d=t$ and
+$\varepsilon'=1/3-2\varepsilon>0$ in place of $\varepsilon$, so that $D=X^{1-\varepsilon'}=X^{2/3+2\varepsilon}$. This bounds
+$\sum_t\max_w|\cdot|$ by $C(\log^+X)^{11/4}X^{1-c_1\nrm\vartheta^2}$, and the factor $\log X$ gives the exponent $15/4$. This is the
+proof of \cite[Corollary~2.6]{DMS}, with the residue class $N\bmod t$ in place of $0$ and the interval $[N-X,N]$ in place of $[0,N]$.
+Theorem~\ref{thm:LoD} allows both, because it takes the maximum over $a$ and over $y,z\ge0$.
+\end{proof}
+
+\section{Type II: the reflected version of \cite[Theorem~2.7]{DMS}}\label{sec:typeII}
+
+For integers $N\ge0$ and $0\le n\le N$ put $\fN(n)=\e(\vartheta\z(N-n))$ and $\fNl(n)=\e(\vartheta\z_\lambda(N-n))=\e(\vartheta\gN(n\gamma))$,
+the last equality by Lemma~\ref{lem:refl}(i).
+
+\begin{proposition}[]\label{prop:typeII}
+Let $c_2$ be as in \eqref{eq:G}. For all integers $N\ge X\ge2$, all reals $U,V\ge2$ with $UV\le X$, and all $\vartheta\in\R$,
+\begin{multline*}
+S^N_{\mathrm{II}}(X,U,V):=\sqrt X(\log X)^3\max_{\substack{U\le M\le X/V\\ V\le q\le X/M}}\Bigl(\sum_{V<p\le X/M}\Bigl|
+\sum_{\substack{M<m\le 2M\\ m\le\min(X/p,X/q)}}\fN(mp)\overline{\fN(mq)}\Bigr|\Bigr)^{1/2}\\
+\ll X(\log^+X)^5\Bigl(V^{-c_2\nrm\vartheta^2/54}+\frac{X^{1/2+c_2\nrm\vartheta^2/54}}{U^{3/4+c_2\nrm\vartheta^2/54}}\Bigr)^{1/2}.
+\end{multline*}
+The implied constant depends at most on $c_2$, and in particular not on $N$.
+\end{proposition}
+
+All arguments $N-mp$ and $N-mq$ lie in $[N-X,N]\subset[0,N]$. The bound is the right-hand side of \cite[(2.9)]{DMS}. The proof follows
+\cite[\S7.2]{DMS} and is organised in Steps~0--8. Table~\ref{tab:map} lists which displays of \cite[\S7.2]{DMS} change. Throughout
+we fix $M$ and $q$, and we may assume $\nrm\vartheta\le1/2$.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}p{0.32\textwidth}p{0.10\textwidth}p{0.50\textwidth}@{}}
+\toprule
+\cite[\S7.2]{DMS} & here & change\\
+\midrule
+(7.2): dyadic split, Lemma~6.8, twist $\e(\xi m)$ & Step 0 & no completion; the $m$-range $I(p,q)$ keeps the cut $m\le\min(X/p,X/q)$\\
+p.\,84, display~1 (Cauchy--Schwarz, van der Corput) & Step 1 & van der Corput on $I(p,q)$; positivity of the van der Corput form; no twist\\
+p.\,84, display~2 (carry, Lemma~6.7) & Step 2 & Lemma~\ref{lem:carryAP} with $(A,\sigma)=(N,-1)$; applied to the $p$-factor only\\
+p.\,84, display~3 ($S_0^4$, $S_1$) & Step 3 & $p$-range depends on $m$; new $m$-range $J_r(p,p')$, an interval\\
+p.\,85 ($S_2$, $V_0^1$, Koksma) & Step 4 & $g_\lambda\to\gN$; Koksma on the block $J_r(p,p')$; factor $|J|/M\le1$\\
+p.\,85 bottom -- p.\,87 top ($S_2'$, Vaaler, $y=px$) & Step 5 & none, given Lemma~\ref{lem:refl}(ii)\\
+p.\,87 ($S_1$, Cauchy--Schwarz in $p$), pp.\,87--88 ($S_3$) & Step 6 & none ($S_3$ does not involve $g$)\\
+pp.\,88--89 ($S_4$, Lemmas~5.1, 5.2, Cor.~3.20) & Step 7 & $g_\lambda\to\gN$; Lemma~\ref{lem:refl}(ii),(iii)\\
+pp.\,89--90 (parameters) & Step 8 & none\\
+\bottomrule
+\end{tabular}
+\caption{Changes relative to \cite[\S7.2]{DMS}.}\label{tab:map}
+\end{table}
+
+\subsection*{Step 0 (replaces (7.2))}
+Split $V<p\le X/M$ into at most $\log X$ ranges $M_1<p\le2M_1$ with $V/2\le M_1\le X/M$. Then
+\[
+S^N_{\mathrm{II}}(X,U,V)\le\sqrt X(\log X)^3\max_{M,q,M_1}\bigl(\log X\cdot S^N_0\bigr)^{1/2},\qquad
+S^N_0=\sum_{M_1<p\le2M_1}\Bigl|\sum_{m\in I(p,q)}\fN(pm)\overline{\fN(qm)}\Bigr|,
+\]
+where $I(p,q)=\{m\in\Z:M<m\le\min(2M,X/p,X/q)\}$. \cite{DMS} complete the $m$-range to $(M,2M]$ with Lemma~6.8. That would require
+$\fN(n)$ for $n>X$, possibly for $n>N$, where $\z(N-n)$ is undefined. We keep the cut instead. This saves the factor $\log M$ and the
+twist $\e(\xi m)$, which in \cite{DMS} disappears at Step~1 anyway.
+
+\subsection*{Step 1 (replaces p.\,84, display 1)}
+Let $1\le R\le M$ and $a_m=\fN(pm)\overline{\fN(qm)}$. Put
+\[
+\Phi_p(m,r)=\fN(p(m+r))\overline{\fN(pm)},\qquad \Psi_q(m,r)=\overline{\fN(q(m+r))}\fN(qm),
+\]
+so that $a_{m+r}\overline{a_m}=\Phi_p(m,r)\Psi_q(m,r)$ and $|\Psi_q|=1$. Let $I_r(p,q)=\{m:m,m+r\in I(p,q)\}$. Lemma~6.6 on the
+interval $I(p,q)$ gives $|\sum_{m\in I(p,q)}a_m|^2\le\frac{|I(p,q)|+R-1}{R}T_p$, where
+$T_p=\sum_{|r|<R}(1-\frac{|r|}R)\sum_{m\in I_r(p,q)}a_{m+r}\overline{a_m}$. Here $T_p\ge0$, because
+$RT_p=\sum_k|\sum_{0\le j<R}a_{k-j}|^2$ with $a$ extended by $0$ outside $I(p,q)$. Hence the $p$-dependent factor may be replaced by
+$\frac{M+R-1}R\le\frac{2M}R$. With Cauchy--Schwarz over $p$, and separating $r=0$,
+\begin{equation}\label{eq:step1}
+\frac{(S^N_0)^2}{(MM_1)^2}\le\frac2R+\frac2R\sum_{0<|r|<R}\frac1{MM_1}\Bigl|\sum_{M_1<p\le2M_1}\ \sum_{m\in I_r(p,q)}\Phi_p(m,r)\Psi_q(m,r)\Bigr|.
+\end{equation}
+There is no twist and no extension of the $m$-range, so the error $O(M_1^2M(M+R^2)/R)$ of \cite{DMS} becomes the term $2/R$.
+
+\subsection*{Step 2 (replaces the carry step, p.\,84, display 2)}
+For $m\in I_r(p,q)$ we have $pm,p(m+r)\in[0,X]$, so $N-pm\ge0$ and $N-p(m+r)\ge0$. Lemma~\ref{lem:carryAP} with $A=N$, $\sigma=-1$,
+$J=I_r(p,q)$ and $K\le M$ shows the following. Except for at most $|r|(2M_1(M+|r|)/F_{\lambda-1}+1)$ values of $m$,
+\[
+\Phi_p(m,r)=\Phi^\lambda_p(m,r):=\fNl(p(m+r))\overline{\fNl(pm)} .
+\]
+We leave $\Psi_q$ unchanged. The exceptions contribute to \eqref{eq:step1} at most
+\[
+\frac2R\sum_{0<|r|<R}\frac{2}{MM_1}\sum_{M_1<p\le2M_1}|r|\Bigl(\frac{2M_1(M+R)}{F_{\lambda-1}}+1\Bigr)\ll\frac{M_1R}{F_\lambda}+\frac RM ,
+\]
+which is the error term of \cite{DMS}. Next exchange the sums over $p$ and $m$. Since $m,m+r\in I(p,q)$ holds if and only if
+$m\in I^{(q)}_r:=\{m:m,m+r\in(M,\min(2M,X/q)]\}$ and $p\,(m+\max(r,0))\le X$, we get
+\begin{gather*}
+\sum_p\sum_{m\in I_r(p,q)}\Phi^\lambda_p\Psi_q=\sum_{m\in I^{(q)}_r}\Psi_q(m,r)\sum_{p\in P_r(m)}\Phi^\lambda_p(m,r),\\
+P_r(m)=\Bigl\{M_1<p\le2M_1:\ p\le\frac X{m+\max(r,0)}\Bigr\}.
+\end{gather*}
+Now bound $|\Psi_q|\le1$ and enlarge $I^{(q)}_r$ to $I^\ast_r=\{m:m,m+r\in(M,2M]\}$. For every $m\in I^\ast_r$ and $p\in P_r(m)$ all
+arguments stay in $[0,X]$. This gives
+\begin{equation}\label{eq:step2}
+\frac{(S^N_0)^2}{(MM_1)^2}\ll\frac1R\sum_{0<|r|<R}\frac1M\sum_{m\in I^\ast_r}\Bigl|\frac1{M_1}\sum_{p\in P_r(m)}\Phi^\lambda_p(m,r)\Bigr|
++O\Bigl(\frac{M_1R}{F_\lambda}+\frac1R+\frac RM\Bigr).
+\end{equation}
+
+\subsection*{Step 3 (replaces p.\,84, display 3)}
+The weights $\frac1R\sum_{0<|r|<R}\frac1M\sum_{m\in I^\ast_r}$ have total mass $\le2$. Cauchy--Schwarz over $(r,m)$ and expansion
+of the square give
+\begin{gather*}
+\frac{(S^N_0)^4}{(MM_1)^4}\ll S^N_1+\frac{(M_1R)^2}{F_\lambda^2}+\frac1{R^2}+\frac{R^2}{M^2},\\
+S^N_1=\frac1R\sum_{0<|r|<R}\frac1{M_1^2}\sum_{M_1<p,p'\le2M_1}\Bigl|\frac1M\sum_{m\in J_r(p,p')}\Phi^\lambda_p(m,r)\overline{\Phi^\lambda_{p'}(m,r)}\Bigr|,
+\end{gather*}
+with $J_r(p,p')=\{m\in I^\ast_r:\max(p,p')\,(m+\max(r,0))\le X\}$. This is a set of at most $M$ consecutive integers, because
+$I^\ast_r$ is an interval and the extra condition is an upper bound on $m$. $S^N_1$ is the $S_1$ of \cite{DMS} with $q$ renamed $p'$
+and $(M,2M]$ replaced by $J_r(p,p')$.
+
+\subsection*{Step 4 (replaces p.\,85, $S_2$ and the Koksma step)}
+Let $m\in J_r(p,p')$. Then $pm,p(m+r),p'm,p'(m+r)\in[0,X]$, and Lemma~\ref{lem:refl}(i) gives
+\[
+\Phi^\lambda_p(m,r)=\overline{G_{p,r}(m\gamma)},\qquad G_{p,r}(x):=\Dl\bigl(\e(\vartheta\gN);pr\gamma\bigr)(px).
+\]
+Put $G=\overline{G_{p,r}}\,G_{p',r}$. By Lemma~\ref{lem:refl}(ii), $\Dl(\e(\vartheta\gN);y)$ has at most $2F_\lambda$ jumps per period,
+each of modulus $\le2$. Hence $V_0^1(G)\le4(p+p')F_\lambda\le16M_1F_\lambda$. This is the bound $2(p+q)F_\lambda$ of
+\cite[p.\,85]{DMS}, up to the factor $2$ for the jump size. Write $J_r(p,p')=\{m_0+1,\dots,m_0+K\}$ with $K\le M$. Koksma's inequality applied to the points
+$\{m_0\gamma+k\gamma\}$, $1\le k\le K$, together with $KD_K(m_0\gamma+k\gamma)\le2KD_K(k\gamma)\ll\log^+K$, gives
+\[
+\Bigl|\frac1M\sum_{m\in J_r(p,p')}G(m\gamma)\Bigr|=\frac KM\Bigl|\int_0^1G+O\bigl(V_0^1(G)D_K\bigr)\Bigr|
+\le|S'_2|+O\Bigl(\frac{M_1F_\lambda\log^+M}M\Bigr),
+\]
+where $S'_2=\int_0^1G(x)\,\mathrm dx$.
+This is \cite[p.\,85]{DMS} with $D_M(\gamma)\ll\log^+M/M$. The block $J_r(p,p')$ enters only through the factor $K/M\le1$ and the
+shift $m_0\gamma$ of the points. Neither affects the bound, and from here on the $m$-range plays no role.
+
+\subsection*{Step 5 (p.\,85 bottom -- p.\,87 top, unchanged)}
+$G_{p',r}$ is constant on the cells $I$ of the common refinement of the partition in Lemma~\ref{lem:refl}(ii) and its translate by
+$-p'r\gamma$, pulled back by $x\mapsto p'x$. Before the pull-back there are at most $2F_\lambda$ cells, each of length $\le\gamma/F_\lambda$.
+These are the only properties used in \cite[pp.\,85--87]{DMS}: the values $v_I$, the Vaaler approximation of $\chi_{[p'x\in I]}$ with
+$|a_h(I,H)|\le\min(\ell_I,1/(\pi|h|))\ll\min(1/F_\lambda,1/|h|)$, and $\sum_I\int B_{I,H}\ll F_\lambda/H$. The substitution $y=px$ holds
+for every $1$-periodic integrable $\Phi$:
+\[
+\int_0^1\e(hp'x)\Phi(px)\,\mathrm dx=\frac1p\sum_{n=0}^{p-1}\e\Bigl(\frac{hp'n}p\Bigr)\int_0^1\e\Bigl(\frac{hp'y}p\Bigr)\Phi(y)\,\mathrm dy .
+\]
+With $\Phi=\Dl(\e(\vartheta\gN);pr\gamma)$ we therefore obtain the bound of \cite[p.\,87, first display]{DMS} with $g_\lambda$ replaced
+by $\gN$ and $q$ by $p'$:
+\[
+|S'_2|\ll F_\lambda\sum_{|h|\le H}\min\Bigl(\frac1{F_\lambda},\frac1{|h|}\Bigr)\frac1p\min\Bigl(p,\Bigl|\sin\frac{\pi hp'}p\Bigr|^{-1}\Bigr)
+\max_{\alpha\in\R}\Bigl|\int_0^1\e(\alpha y)\Dl(\e(\vartheta\gN);pr\gamma)(y)\,\mathrm dy\Bigr|+\frac{F_\lambda}H .
+\]
+
+\subsection*{Step 6 (p.\,87 -- p.\,88, unchanged)}
+In $S^N_1$ the variables $p,p'$ run over the full range $(M_1,2M_1]$, because the cut was absorbed in Step~4. Cauchy--Schwarz over $p$
+separates the sum $S_3$ of \cite[p.\,87]{DMS}, which contains no $g$ and is bounded as there by Lemma~3.23 and (6.33), from
+\[
+S^N_4=\frac1R\sum_{0<|r|<R}\frac1{M_1}\Bigl(\sum_{M_1<p\le2M_1}\max_{\alpha}\Bigl|\int_0^1\e(\alpha y)\Dl(\e(\vartheta\gN);rp\gamma)(y)\,\mathrm dy\Bigr|^2\Bigr)^{1/2}.
+\]
+
+\subsection*{Step 7 (pp.\,88--89, with $\gN$)}
+The chain on \cite[p.\,88]{DMS} uses Cauchy--Schwarz over $r$, a change of variables, and $|\e(\alpha z)|=1$. It applies to every
+$1$-bounded $1$-periodic function and gives
+\[
+(S^N_4)^2\ll\frac1{M_1}\int_0^1\frac1R\sum_{0<|r|<R}\frac1{M_1}\sum_{M_1<p\le2M_1}\Bigl|\int_0^1\Dl\bigl(\Dl(\e(\vartheta\gN);z);rp\gamma\bigr)(x)\,\mathrm dx\Bigr|\,\mathrm dz .
+\]
+Lemma~5.2 of \cite{DMS} applies to $f=\e(\vartheta\gN)$. Lemma~\ref{lem:refl}(ii) makes $F(y)=\int_0^1\Dl(\Dl(\e(\vartheta\gN);z);y)(x)\,\mathrm dx$
+Lipschitz with constant $O(F_\lambda)$. Lemma~5.1 gives $\int_0^1|F|^2=\nrm{\Dl(\e(\vartheta\gN);z)}_{U^2}^4$. The discrepancy bound
+$D_{M_1}(r\gamma)\ll|r|\log^+M_1/M_1$ does not involve $N$. Corollary~3.20 then gives, as on \cite[p.\,89]{DMS} and assuming
+$RF_\lambda/M_1\ge1$,
+\[
+M_1(S^N_4)^2\ll\Bigl(\nrm{\e(\vartheta\gN)}^2_{U^3(\T)}F_\lambda\frac{R\log^+M_1}{M_1}\Bigr)^{1/3}
+=\Bigl(\nrm{\e(\vartheta g_\lambda)}^2_{U^3(\T)}F_\lambda\frac{R\log^+M_1}{M_1}\Bigr)^{1/3},
+\]
+the equality by Lemma~\ref{lem:refl}(iii).
+
+\subsection*{Step 8 (pp.\,89--90, unchanged)}
+Steps~2--7 reproduce, with the same error terms, the bound for $S_0^4/(MM_1)^4$ on \cite[p.\,89]{DMS} in terms of
+$\nrm{\e(\vartheta g_\lambda)}_{U^3}$. We use the same parameters: $H=M/M_1+O(1)$, $R=M_1^\rho+O(1)$, $\lambda$ with
+$F_\lambda\asymp M_1^{1+2\rho}$, and $\rho=c_2\nrm\vartheta^2/27$, together with \eqref{eq:G}. They give
+\[
+S^N_0\ll MM_1(\log^+M)(\log^+M_1)\Bigl(M_1^{-c_2\nrm\vartheta^2/54}+\frac{M_1^{1/2+c_2\nrm\vartheta^2/54}}{M^{1/4}}\Bigr).
+\]
+We bound the two terms at their own endpoints, with $c'=c_2\nrm\vartheta^2/54$, $V/2\le M_1\le X/M$ and $M\ge U$:
+\[
+M_1^{-c'}\le2V^{-c'},\qquad\frac{M_1^{1/2+c'}}{M^{1/4}}\le\frac{X^{1/2+c'}}{M^{3/4+c'}}\le\frac{X^{1/2+c'}}{U^{3/4+c'}} .
+\]
+The first term decreases with $M_1$, so the remark on \cite[p.\,90]{DMS} that the right side increases with $M_1$ applies to the second
+term only; this costs at most a factor~$2$. Inserting the bound into Step~0 proves Proposition~\ref{prop:typeII}, because
+$\sqrt X(\log X)^3(\log X\cdot X(\log X)^2)^{1/2}\le X(\log X)^5$.\qed
+
+\begin{remark}[on \cite{DMS} itself]\label{rem:qfactor}
+On \cite[p.\,84]{DMS} both factors are truncated with Lemma~6.7, and the stated error is $O(M_1R/F_\lambda)$. In \cite{DMS} $q$ ranges
+over $[V,N/M]$, not over $(M_1,2M_1]$, so truncating the $q$-factor along $n=qm$ would cost $\asymp qR/F_\lambda$. This need not be
+small. The truncation is not needed: the next display uses only $|\Delta(\overline{f_\lambda};qr)(qm)|\le1$. The argument of Step~2,
+which truncates only the $p$-factor, therefore also applies to \cite[Theorem~2.7]{DMS}.
+
+The same kind of step occurs in the proof of \cite[Theorem~2.4]{DMS}: in \cite[(6.27)]{DMS} Lemma~6.7, which counts exceptions among all
+$n<N$, is applied along the progression $nd+a$. Lemma~\ref{lem:carryAP} with $(A,\sigma,p)=(a,+1,d)$ gives at most
+$|r|(d(N+|r|)/F_{\lambda-1}+1)$ exceptions. Averaged over $1\le r<R$ and divided by $N$, this is the error $RD/F_\lambda+R/N$ of $E_0$ there,
+so the statement of \cite[Theorem~2.4]{DMS} is not affected.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main} and of the corollaries}\label{sec:proof}
+
+\begin{lemma}[partial summation; cf.\ {\cite[Lemme~11]{MR10}}, {\cite[\S2.5.4]{DMS}}]\label{lem:ps}
+Let $N\ge3$ and let $f:\N\to\mathbb C$ satisfy $|f|\le1$. Then
+\[
+\Bigl|\sum_{p\le N}f(p)\Bigr|\le\frac2{\log N}\max_{2\le t\le N}\Bigl|\sum_{n\le t}\Lambda(n)f(n)\Bigr|+O(\sqrt N).
+\]
+\end{lemma}
+\begin{proof}
+Let $S(t)=\sum_{p\le t}f(p)\log p$. Then $S(t)=\sum_{n\le t}\Lambda(n)f(n)+O(\sqrt t\log t)$, and
+$\sum_{p\le N}f(p)=\frac{S(N)}{\log N}+\int_2^N\frac{S(t)}{t\log^2t}\,\mathrm dt$. Split the integral at $\sqrt N$. On $[2,\sqrt N]$ use
+$|S(t)|\le t$, and on $[\sqrt N,N]$ use $\int_{\sqrt N}^N\frac{\mathrm dt}{t\log^2t}=\frac1{\log N}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We may assume $\nrm\vartheta\le1/2$ and $N$ large. Fix $N$ and let $2^{12}\le X\le N$. Apply Lemma~\ref{lem:vaughan} with $f=\fN$,
+$U=X^{3/4}$ and $V=X^{1/12}$; this is $\varepsilon=1/12$ in Proposition~\ref{prop:typeI}, and $UV=X^{5/6}\le X$. Only values
+$\fN(n)$ with $n\le X\le N$ occur. By Propositions~\ref{prop:typeI} and~\ref{prop:typeII}, with $c'=c_2\nrm\vartheta^2/54\le1/216$,
+\[
+\sum_{n\le X}\Lambda(n)\e(\vartheta\z(N-n))\ll X^{3/4}+(\log X)^{15/4}X^{1-c_1\nrm\vartheta^2}
++X(\log X)^5\bigl(X^{-c'/12}+X^{-1/16+c'/4}\bigr)^{1/2}.
+\]
+Here $X^{1/2+c'}/U^{3/4+c'}=X^{-1/16+c'/4}\le X^{-0.06}$. Since $\nrm\vartheta^2\le1/4$, we have
+$X^{3/4}\le X^{1-\nrm\vartheta^2}$ and $X^{-0.03}\le X^{-0.12\nrm\vartheta^2}$. Hence the left side is
+$\ll(\log X)^5X^{1-c_3\nrm\vartheta^2}$, uniformly in $N\ge X$, with $c_3=\min(1,c_1(1/12),c_2/1296)$. For $X<2^{12}$ the bound holds trivially. Now apply
+Lemma~\ref{lem:ps} to $f(n)=\fN(n)$ for $n\le N-1$ and $f(n)=0$ for $n\ge N$. Then $\sum_{n\le t}\Lambda(n)f(n)$ equals the sum above
+for $t\le N-1$, and differs from it by at most $\log N$ for $t=N$. This gives \eqref{eq:main} with $c=\min(c_3,1/4)$;
+the term $O(\sqrt N)$ is $\le N^{1-2\nrm\vartheta^2}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:mod} and~\ref{cor:rep}]
+By orthogonality,
+\[
+\#\{p<N:\z(N-p)\equiv a\ (m)\}=\frac1m\sum_{j=0}^{m-1}\e\Bigl(-\frac{ja}m\Bigr)\sum_{p<N}\e\Bigl(\frac jm\z(N-p)\Bigr).
+\]
+The term $j=0$ is $\pi(N-1)/m$. For $j\ne0$ we have $\nrm{j/m}\ge1/m$, and Theorem~\ref{thm:main} applies. Corollary~\ref{cor:rep} follows, because
+$\pi(N-1)/m\gg N/(m\log N)$ exceeds the error term once $N\ge N_0(m)$, and $N_0(m)$ is effective since $c$ and the implied constant are.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\subsection*{The structural reason}
+In both base $q$ and Zeckendorf, the digits are coded by a homomorphism $\iota:\Z\to G$ into a compact abelian group. For base $q$,
+$G=\Z_q$ and the digit cylinders are balls. For Zeckendorf (and, more generally, Ostrowski expansions), $G=\R/\Z$ with $\iota(n)=n\gamma$,
+and the digit cylinders are arcs (Lemma~\ref{lem:41}). On $G$ the map $n\mapsto N-n$ becomes $x\mapsto\iota(N)-x$. This is an isometric
+involution, and it maps cylinders to cylinders. The method of \cite{DMS} (Koksma on $\{m\gamma\}$, Vaaler, Gowers norms on $\T$)
+is invariant under the isometries of $\T$. Lemma~\ref{lem:refl} records exactly this, and Lemma~\ref{lem:carryAP} records the
+measure-locality of carries, which is the same for $n\mapsto N-n$ as for $n\mapsto n+h$. In base $q$ the involution happens to equal
+``complement, then add''. In Zeckendorf it is a reflection of the circle. In both cases the Fourier analysis pays nothing for it.
+
+\subsection*{Comparison with the binary Goldbach problem}
+For primes, the analogous coding is by residue classes, i.e.\ into $\widehat\Z$. There $N-p$ is again $x\mapsto N-x$, an isometry.
+The binary problem is hard for a different reason: it needs the two-point correlation $\Lambda(n)\Lambda(N-n)$, which no one-point
+equidistribution on a compact group controls. In Theorem~\ref{thm:main} the second factor is digital, and the one-point estimates
+(Type~I and Type~II after Vaughan's identity) suffice. The reflection is therefore not the source of the difficulty on the digital side.
+
+\subsection*{Where a reflection would cost something}
+A reflection would cost something for digit systems whose detection is not a group rotation, for example non-Pisot $\beta$-expansions,
+or systems whose odometer is not an isometric extension of a rotation. It would also cost something for weights that have only
+multiplicative structure. Other Ostrowski systems with bounded partial quotients should behave like Zeckendorf, provided the inputs
+of \cite{DMS} are available for them. We have not checked this.
+
+\appendix
+
+\section{Numerical data}\label{app:num}
+All computations are exact integer computations, apart from the 50-digit check in A.2 and the floating-point FFT in A.4.
+
+\subsection*{A.1 Structure of the reflection}
+\emph{Complement.} For $D(y)=\z(y)+\z(F_K-1-y)$ on $0\le y<F_K$:
+\begin{itemize}
+\item $K=12$: values $5,6,7$ with multiplicities $32,104,8$;
+\item $K=16$: values $7,\dots,10$ with multiplicities $128,688,170,1$;
+\item $K=20$: values $9,\dots,12$ with multiplicities $512,4096,2072,85$.
+\end{itemize}
+The best affine fit by counts of digit patterns of length $\le4$ has maximal error $0.67$, $0.97$ and $1.19$ respectively.
+
+\emph{Exact locality.} For $y\mapsto F_K-1-y$ with $24$-digit inputs ($K=26$), the last $1$, $2$, $4$ or $6$ output digits are not determined by
+any proper suffix of the input. The first $1,2,4,6$ output digits are determined by the first $3,2,6,8$ input digits. For
+$n\mapsto N-n$ with three random $N$ and $24$-digit inputs, $18$--$20$ input digits are needed for exact suffix determination. The
+odometer $y\mapsto y+1$ rewrites up to $11$ digits below $F_{22}$.
+
+\emph{Locality in measure.} Table~\ref{tab:amb} gives the fraction of $n$ whose last $6+j$ digits do not determine the last $6$ digits
+of the image, for $4\cdot10^5$ random $n<2^{21}$, a random $N\in[2^{21},2^{22})$ and a random shift $h$.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$j$ & 0 & 2 & 4 & 6 & 8 & 10\\
+\midrule
+$n\mapsto N-n$ & 0.932 & 0.447 & 0.171 & 0.043 & 0.015 & 0.009\\
+$n\mapsto n+h$ & 1.000 & 0.447 & 0.171 & 0.065 & 0.015 & 0.000\\
+$\gamma^{-j}$ & 1.000 & 0.382 & 0.146 & 0.056 & 0.021 & 0.008\\
+\bottomrule
+\end{tabular}
+\caption{Ambiguous fraction for reflection and shift; both decay like $\gamma^{-j}$.}\label{tab:amb}
+\end{table}
+
+\subsection*{A.2 Checks of the lemmas}
+\begin{itemize}
+\item Lemma~\ref{lem:high}(a): $H_\lambda(n)=\max(Z_\lambda\cap[0,n])$ for all $n<F_{26}=121393$ and $3\le\lambda\le14$. For (b), the
+minimal gap of $Z_\lambda$ equals $F_{\lambda-1}$ in each case.
+\item Lemma~\ref{lem:carryAP} with $(A,\sigma)=(N,-1)$, in $400$ random cases ($N<2^{22}$, $p<400$, $r<60$, $6\le\lambda<18$, $K<4000$):
+every exceptional $m$ had a crossing of $Z_\lambda$, and the ratio of the crossing count to the bound was at most $0.72$.
+\item Lemma~\ref{lem:41} as transcribed, and its reflected form $\{N\gamma-n\gamma\}\in A_\lambda(v(N-n,\lambda))+\Z$, in $50$-digit
+arithmetic for $3000$ random $(n,N,\lambda)$ with $n,N-n<10^{12}$ and $\lambda<30$: no failures.
+\end{itemize}
+
+\subsection*{A.3 Type II sums}
+Table~\ref{tab:typeII} gives the mean, over $6$ random $N\in[2^{21},2^{22})$ with $X=N$ and a random $q\in(M_1,2M_1]$, of
+\[
+B=\frac1{M_1M}\sum_{M_1<p\le2M_1}\Bigl|\sum_{M<m\le\min(2M,X/p,X/q)}\e\bigl(\vartheta(\z(N-pm)-\z(N-qm))\bigr)\Bigr|.
+\]
+It is compared with the unreflected sum ($\z(pm)-\z(qm)$) and with independent uniform phases. The excess over the random model is
+the diagonal $p=q$, which contributes about $1/M_1$ when the cut is inactive.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\vartheta$ & $(M,M_1)$ & reflected & unreflected & random phases\\
+\midrule
+$1/2$ & $(2^{12},2^{7})$ & 0.0208 & 0.0205 & 0.0141\\
+$1/2$ & $(2^{13},2^{8})$ & 0.0025 & 0.0025 & 0.0016\\
+$1/2$ & $(2^{14},2^{7})$ & 0.0033 & 0.0033 & 0.0017\\
+$1/3$ & $(2^{12},2^{7})$ & 0.0217 & 0.0211 & 0.0141\\
+$1/3$ & $(2^{13},2^{8})$ & 0.0025 & 0.0026 & 0.0019\\
+$1/3$ & $(2^{14},2^{7})$ & 0.0043 & 0.0043 & 0.0021\\
+\bottomrule
+\end{tabular}
+\caption{Reflected and unreflected Type~II sums agree to within $3\%$. In the last configuration the cut $m\le X/p$ is active.}\label{tab:typeII}
+\end{table}
+
+\subsection*{A.4 The theorem in the range $N<2^{22}$}
+For every $N\in[2^{20},2^{22})$ we computed $r_a(N)=\#\{p<N:\z(N-p)\equiv a\ (m)\}/\pi(N-1)$ by FFT convolution.
+\begin{itemize}
+\item $m=2$: mean $0.50000$, range $[0.4923,0.5075]$, maximal deviation $0.0077$. For $k=12,\dots,21$ the maximal deviation
+over $N\in[2^k,2^{k+1})$ is $0.056$, $0.053$, $0.040$, $0.029$, $0.020$, $0.017$, $0.013$, $0.010$, $0.0077$, $0.0056$.
+\item No local obstruction: the mean of $r_0$ is $0.5000$ (to within $3\cdot10^{-4}$) in every class of $N$ modulo $2$, $3$, $4$
+and $5$, in both classes of $\z(N)\bmod2$, and for every pattern of the last four Zeckendorf digits of $N$.
+\item $m=3$: means $0.33434,0.33275,0.33292$ and maximal deviation $0.0077$. The bias of about $10^{-3}$ is of the size of the
+Gaussian term $\exp(-2\pi^2\sigma^2\nrm{1/3}^2\log_\gamma N)\approx2\cdot10^{-3}$, $\sigma^2=\gamma^3/(\gamma^2+1)^3$
+\cite[Proposition~2.2]{DMS}.
+\end{itemize}
+Table~\ref{tab:exp} compares $|\sum_{p<N}\e(\vartheta\z(N-p))|/\pi(N-1)$ with the unreflected $|\sum_{p<N}\e(\vartheta\z(p))|/\pi(N-1)$
+over $N\in[2^{21},2^{22})$. For small $\vartheta$, both are dominated by the Gaussian factor and agree with it. For $\vartheta=1/2$,
+the reflected sum is at the level of square-root fluctuations, $\pi(2^{22})^{-1/2}=0.0018$.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\vartheta$ & reflected mean / max & unreflected mean / max & Gaussian factor at $2^{22}$\\
+\midrule
+$1/2$ & 0.0016 / 0.0111 & 0.0005 / 0.0015 & $<10^{-4}$\\
+$1/3$ & 0.0024 / 0.0103 & 0.0027 / 0.0036 & 0.0020\\
+$1/4$ & 0.0283 / 0.0404 & 0.0284 / 0.0318 & 0.0303\\
+$1/10$ & 0.5753 / 0.5904 & 0.5691 / 0.5782 & 0.5715\\
+$1/20$ & 0.8715 / 0.8769 & 0.8691 / 0.8725 & 0.8695\\
+\bottomrule
+\end{tabular}
+\caption{Normalised exponential sums for $N\in[2^{21},2^{22})$.}\label{tab:exp}
+\end{table}
+
+The programs used for these computations are available from the author.
+
+\section*{Acknowledgements}
+AI systems (Claude, Anthropic) assisted with parts of this work, including the search for arguments, the checking of proofs and the computations. The author takes full responsibility for the content.
+
+\begin{thebibliography}{DMS}
+\bibitem{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Graduate Texts in Mathematics \textbf{74}, Springer, 2000.
+\bibitem{DMS} M.~Drmota, C.~M\"ullner and L.~Spiegelhofer, \emph{Primes as sums of Fibonacci numbers}, Mem.\ Amer.\ Math.\ Soc.\
+\textbf{305} (2025), no.~1537; arXiv:2109.04068. Page references are to arXiv version~2.
+\bibitem{KN} L.~Kuipers and H.~Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley, 1974.
+\bibitem{MR10} C.~Mauduit and J.~Rivat, \emph{Sur un probl\`eme de Gelfond : la somme des chiffres des nombres premiers}, Ann.\ of
+Math.\ \textbf{171} (2010), 1591--1646.
+\end{thebibliography}
+
+\end{document}

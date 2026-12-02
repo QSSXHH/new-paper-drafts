@@ -1,0 +1,113 @@
+\subsection{Upper bounds with the same rotation overlap}
+\label{sec:chen-actual-overlap-upper}
+
+Use the notation of Theorem~\ref{thm:chen-actual-overlap-lower}
+and put \(M_0=d\) and \(z=N^{.082}\). Write
+\(\mathcal M=\mathcal M_N(a,b;d)\) and
+\(\mathcal L_N=NV_N(z)/\log N\), with \(V_N\) as in
+Section~\ref{sec:chen-full-square-budget}.
+For a prime \(q\mid d\) with \(q\nmid N\), put
+\[
+ \mathcal M_q=\sum_{\substack{u\bmod d\\(u(N-qu),d)=1}}
+                \mu(K_{N-qu,N}(a,b)).
+\]
+This measure allows a single fixed prime factor of \(d\) on
+the right-hand side.
+
+\begin{theorem}[Rough and unrestricted upper bounds]
+\label{thm:chen-actual-overlap-upper}
+Uniformly for even \(N\) and both digit classes, the rough count obeys
+\begin{equation}\label{eq:chen-actual-overlap-upper}
+     R_{z,d}(N;a,b)\ll_{\alpha,m_0}
+                      \mathcal L_N\mathcal M+N^{1/2}.
+\end{equation}
+If \(R(N;a,b)\) permits all representations \(p+P_2\), then
+\[
+ R(N;a,b)\ll_{\alpha,m_0}
+ \mathcal L_N\left((1+\log\log N)\mathcal M+
+        \sum_{\substack{q\mid d\\q\ {\rm prime},\ q\nmid N}}
+                 \frac{\mathcal M_q}{q}\right)+N^{1/2}.
+\]
+In particular, for some fixed \(\delta_0>0\),
+\(R_{z,d}(N;a,b)\asymp_{\alpha,m_0}\mathcal L_N\mathcal M\)
+whenever \(\mathcal M\ge N^{-\delta_0}\).
+\end{theorem}
+
+\begin{proof}
+Retain only the digit prescriptions modulo \(d\), a necessary
+condition in both counts. Write \(p=N-qj\) and use \(q=1\)
+for the rough count. For every nonrough semiprime choose its
+least prime factor \(q<z\). If \(q\mid N\) then \(p=q\), which
+costs at most \(O(\log N)\) representations.
+The representations with \(v<z\) prime cost at most \(z\).
+Take a dimension-two upper sieve on \(j(N-qj)\)
+of level \(D=N^{1/8}\) and sifting threshold \(Y=D^{1/s_0}<z\),
+where \(s_0\) is a sufficiently large fixed constant.
+In the rough case both \(j=N-p\) and \(N-j=p\) pass this sieve
+except for primes \(p<Y\). In the semiprime case \(j\) and \(p\)
+are primes and pass except for primes below \(Y\).
+All such discarded or exceptional cases cost \(O(zY+z+\log N)\).
+For sufficiently large \(N\), the remaining \(j\) in the rough
+case, and the remaining prime \(j\) in the semiprime case,
+are units modulo \(d\). The prime \(N-qj\) is a unit as well.
+
+Fix \(u\bmod d\) with \((u(N-qu),d)=1\) and put \(r=N-qu\bmod d\).
+For a squarefree \(h\le D\) supported outside \(d\), let
+\(\rho_q(h)\) count the roots of \(j(N-qj)=0\bmod h\).
+Every root gives via the Chinese remainder theorem one
+progression in \(j\) of step \(dh\). On it the normalized
+rotation coordinate of \(p\) has step \(-qh\alpha\).
+The bad-approximation constant for \(qh\alpha\) is at least
+\(c_\alpha/(qh)\). Its partial quotients are thus
+\(O_\alpha(qh)\), and decomposition into convergent-length
+blocks gives interval discrepancy \(O_\alpha(qh\log N)\).
+Indeed a block of one convergent length has bounded absolute
+discrepancy and each digit of the decomposition is
+\(O_\alpha(qh)\). There are \(O(\log N)\) such digits.
+The overlap \(K_{r,N}(a,b)\) has boundedly many components.
+The progression count on \(0<j<N/q\), with this overlap,
+is therefore
+\[
+   \mu(K_{r,N}(a,b))\,\frac{N\rho_q(h)}{qdh}
+        +O_{\alpha,m_0}\bigl(\rho_q(h)qh\log N\bigr).
+\]
+True orbit points avoid the endpoints as in the proof of
+Theorem~\ref{thm:chen-actual-overlap-lower}.
+
+For \(\ell\nmid qN\) there are two roots and otherwise there
+is one, since \((q,N)=1\) includes \(q=1\).
+There is always one root at \(2\) because \(N\) is even.
+Consequently the sieve dimension is at most two, with
+a uniform dimension constant. Use the upper fundamental
+lemma \cite[Chapter~4]{diamond-halberstam-sieve} on the
+primes outside \(d\). The absolute sieve weights are
+divisor bounded, so summing the displayed errors over
+\(h\le D\), over \(u\), and over \(q=1\) and primes \(q<z\)
+costs \(O((1+z)^2 D^2 N^{o(1)})=O(N^{1/2})\).
+The upper sieve product satisfies
+\[
+ \prod_{\substack{\ell<Y\\\ell\nmid d}}
+     \Bigl(1-\frac{\rho_q(\ell)}{\ell}\Bigr)
+            \ll_d \frac{V_N(z)}{\log N}.
+\]
+For this, use
+\(1-2/\ell=(1-1/\ell)(1-1/(\ell-1))\) off \(qN\)
+and \(1-\rho_q(\ell)/\ell=1-1/\ell\) on \(N\).
+The exceptional prime \(q\nmid N\) is odd and changes the
+product by at most two. Fixed primes of \(d\) affect only
+the constant. Ordinary Mertens estimates compare the
+products at \(Y\) and \(z\), fixed positive powers of \(N\).
+
+If \(q\) is coprime to \(d\), the allowed \(u\) map
+bijectively to the double-unit classes \(r\).
+The result with \(q=1\) gives
+\eqref{eq:chen-actual-overlap-upper}.
+Summing over the other \(q\)'s coprime to \(d\) costs
+at most \(O(1+\log\log N)\) by the harmonic prime sum.
+Each fixed \(q\mid d\) contributes \(\mathcal M_q/q\)
+on the scale \(\mathcal L_N\).
+The final assertion follows by combining with the lower
+bound, taking \(\delta_0\) smaller than its saving exponent
+and \(1/2\), and using
+\(\mathcal L_N\gg N/(\log N)^2\).
+\end{proof}

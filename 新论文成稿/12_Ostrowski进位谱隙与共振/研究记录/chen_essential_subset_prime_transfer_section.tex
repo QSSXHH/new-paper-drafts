@@ -1,0 +1,538 @@
+% Independent module. Insert after the quartic prime approximation.
+\subsubsection{Subset constraints in a direct prime expansion}
+\label{sec:chen-essential-subset-prime-transfer}
+
+Keep \(v(n)=(n+1)\theta\), \(u_N=(N+2)\theta\), the two fixed
+unit classes \(r,s\) modulo the even integer \(D\), and the
+notation \(\mathcal E,\|\cdot\|_K\) of
+Section~\ref{sec:chen-signed-semiprime-reduction}.
+Assume the fixed angle \(\theta\) has type one in exponent.
+The number of components and the lengths divided by \(w\)
+of the arc unions \(I,J,K\) remain bounded.
+Fix a shell truncation \(x\ge X^{1-\lambda}\) with
+\(0<\lambda\le1/100\).
+On these retained dyadic shells \((x,2x]\), let \(\pi_*(n)\)
+be \(\log n\) times the prime indicator, and take all weights
+to vanish outside them.
+
+\begin{theorem}[A signed residual from the direct von Mangoldt expansion]
+\label{thm:chen-essential-subset-transfer}
+Let \(1/4<\beta\le29/100\) be fixed and
+\(X^{-\beta}/A(X)\le w\le1\), with \(A(X)\ge1\) and
+\(\log A(X)=o(\log X)\).
+For any sufficiently small fixed \(\varepsilon>0\) put
+\[
+ u=\beta+\varepsilon,\qquad v_0=1-2\beta-\varepsilon,\qquad
+ \ell=v_0-u .
+\]
+For \(4\le k\le7\) consider an ordered factorization
+\(z_1\cdots z_k=n\) on a retained shell.
+For \(J\subseteq\{1,\ldots,k\}\), write \(z_J=\prod_{j\in J}z_j\).
+Use a factorization in the following sum precisely when
+\begin{enumerate}
+\item every \(z_i\) has least prime \(>x^\ell\), with \(z_i>1\);
+\item every \(z_J\) is either \(<x^u\) or \(>x^{v_0}\),
+and \(z_i<x^u\) for every individual slot;
+\item for every \(i\) there is a subset \(J\) omitting \(i\)
+such that \(z_J<x^u\) and \(z_{J\cup\{i\}}>x^{v_0}\).
+\end{enumerate}
+Set
+\begin{equation}\label{eq:chen-essential-subset-residue}
+ R_{u,v_0}(n)=
+       (\log n)\sum_{k=4}^7 \frac{(-1)^{k-1}}{k}
+       \sum_{\substack{z_1\cdots z_k=n\\
+                        \text{\rm the indicated constraints}}}1 .
+\end{equation}
+Then \(n\) in this residual has between four and seven prime
+factors, counted with multiplicity. Uniformly in all prescribed
+arc positions,
+\begin{equation}\label{eq:chen-essential-subset-signed-proxy}
+ \|\mathcal E(\pi_*-R_{u,v_0},\pi_*-R_{u,v_0})\|_K=o(X^2w^2).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{The selected and unselected subsets.}
+Apply the order-eight generalized Vaughan identity
+\cite[\S2]{heath-brown-generalized-vaughan-identity} to
+\(\Lambda(n)\) on each shell, using cutoff \(2x\).
+In its order-\(j\) term there are \(j\) M\"obius slots of
+size at most \((2x)^{1/8}\), and \(j\) plain slots, with
+the logarithm on the first plain slot.
+We may take \(\varepsilon\) small enough that
+\begin{equation}\label{eq:chen-essential-subset-parameter-gates}
+ \ell>1/8,\qquad u<1/3,\qquad v_0>2/5,\qquad
+ \max\bigl((4u-1)/3,\ 3u-2v_0\bigr)<1/8.
+\end{equation}
+As before, if some factor is at least \(x^u\), keep the
+first one as a plain long variable of a Type I sum.
+The product of the other variables is \(O(x^{1-u})\).
+Once those variables are fixed, the long slot is restricted
+to an interval, and its possible logarithm is handled by
+partial summation. Next, if some subset has product in
+\([x^u,x^{v_0}]\), use the first such subset as the short
+leg of a Type II sum. The exact exclusion of earlier
+subsets is a fixed finite family of product comparisons.
+The finite Fourier comparison from
+Section~\ref{sec:chen-quartic-prime-sieve} gives separated
+coefficients at logarithmic cost.
+
+In the remaining tuples every variable is \(<x^u\) and
+every subset product is either \(<x^u\) (low) or \(>x^{v_0}\)
+(high). These high subsets form an upward closed family.
+Call a slot essential if adjoining it changes a low
+subset to a high subset. Each essential slot is \(>x^\ell\),
+by dividing the witnessing high product by its low
+predecessor. In particular every essential slot is plain.
+The empty subset is low and the full subset is high since
+\(n>x>x^{v_0}\), so an increasing chain gives at least one
+essential slot.
+Adjoining or deleting any nonessential slot preserves
+whether a subset is high. Remove all such slots from
+the index set and let \(d\) be their product. Write
+\(m_1,\ldots,m_k\) for the ordered essential variables
+and \(\mathcal H\) for the upward closed family of high
+subsets of those indices. Put \(m_J=\prod_{j\in J}m_j\).
+The exact constraints are
+\begin{equation}\label{eq:chen-essential-subset-gates}
+     d\,m_J<x^u\quad(J\notin\mathcal H),
+       \qquad m_J>x^{v_0}\quad(J\in\mathcal H).
+\end{equation}
+Every index has a low-to-high witness in \(\mathcal H\),
+since the original witness can have every nonessential
+slot deleted. The empty set and all singletons are low.
+Conversely \eqref{eq:chen-essential-subset-gates},
+together with those properties of the specified family,
+makes the given \(m_i\)'s essential and every unused
+slot nonessential. In fact a subset of unused factors
+has product between \(1\) and \(d\), so every original
+subset remains on the side assigned to its essential
+indices. This reasoning uses the product \(d\) alone.
+
+Multiplying the singleton constraints gives
+\(d^{k-1}n<x^{ku}\), so \(k\ge4\).
+Also \(x^{k\ell}<n\le2x\) gives \(k\le7\).
+For \(k=4\) the singleton bounds give \(d<x^{(4u-1)/3}\).
+For \(k\ge5\) some pair must be low: if all were high,
+their product would give \(\prod_i m_i>x^{kv_0/2}>2x\)
+for large \(x\). A low pair and \(m_i>x^\ell\) give
+\(d<x^{u-2\ell}=x^{3u-2v_0}\).
+Hence every M\"obius cutoff is inactive on the nonessential
+slots in this part of the expansion.
+
+\emph{Combining the coefficients and pairing divisors.}
+For each \(k\) keep its ordered essential plain slots,
+then sum the unused slots of the generalized Vaughan
+identity. In its order-\(j\) term, the number of ways
+to choose the essential slots is
+\(\binom{j-1}{k-1}\) if the first plain slot is essential,
+and \(\binom{j-1}{k}\) otherwise.
+The first case has small-factor convolution \(\mu^{*k}(d)\);
+the other has convolution \((\mu^{*(k+1)}*\log)(d)\).
+The respective alternating binomial sums over \(j=1,\ldots,8\)
+are \((-1)^{k-1}\) and \((-1)^k\). Indeed extend the
+binomial polynomials in \(j-1\) to \(j=0\) and use
+vanishing of the eighth finite difference of degree
+at most seven.
+Using \(\mu*\log=\Lambda\) and
+\((\mu^{*k}*\Lambda)(d)=-\mu^{*k}(d)\log d/k\),
+then averaging over the \(k\) essential slots, gives
+\[
+              \frac{(-1)^{k-1}}{k}(\log n)\,\mu^{*k}(d).
+\]
+For this symmetry the families \(\mathcal H\) are summed
+together and relabelled with their slots. All product
+cuts and the phase on \(n\) are invariant.
+
+Expand \(\mu^{*k}(d)\) into one \(d_i\) per slot, with
+\(d=\prod_i d_i\), and let \(z_i=d_i m_i\).
+For fixed \(z_i\) and \(\mathcal H\),
+\eqref{eq:chen-essential-subset-gates} reads
+\[
+ \left(\prod_{i\notin J}d_i\right)z_J<x^u
+       \quad(J\notin\mathcal H),\qquad
+ z_J>x^{v_0}\prod_{i\in J}d_i
+       \quad(J\in\mathcal H).
+\]
+Both kinds of gate are downward closed on the divisors
+\(d_i\mid z_i\).
+If \(p=P^-(n)\le x^\ell\), choose the first slot \(i\) with
+\(p\mid z_i\), and pair \(d_i\) prime to \(p\) with \(p d_i\).
+Only a term whose successor fails a gate survives. In it
+\(p\nmid d_i\), so \(m_i=p t\).
+At a failed low gate on \(J\) we have \(i\notin J\) and
+\[
+                  x^u\le p d m_J\le x^{v_0}.
+\]
+Use that product as the short leg, inserting \(p\) from
+\(m_i\) into it. At a failed high gate on \(J\) we have
+\(i\in J\) and
+\[
+                  x^u\le m_J/p\le x^{v_0}.
+\]
+Use that product as the short leg, moving \(p\) to the
+other leg. In either case the inequalities follow from
+the original strict gate, the failed new gate, and
+\(p\le x^{v_0-u}\).
+There is no additional minimum-slot-size condition
+to test, because every essential slot has a low-to-high
+witness in the fixed family.
+
+The first failed gate makes this a disjoint partition.
+For earlier slots both factors \(d_j,m_j\) have least
+prime \(>p\), and for later slots both have least
+prime \(\ge p\). In the chosen slot impose
+\(P^-(d_i)>p,\ P^-(t)\ge p\).
+These are finite comparisons between the integer label
+\(p\) and one-variable least-factor labels.
+Every remaining comparison is a product or ratio test
+in a bounded number of variables.
+Use finite comparison Fourier expansions before
+grouping, as in the proof of
+Theorem~\ref{thm:chen-quartic-prime-sieve}.
+The variable \(p\) is retained with its actual prime
+coefficient in the indicated leg. No absolute sum over
+its possible values is needed.
+Thus all such paired remainders are Type II with short
+leg in \([x^u,x^{v_0}]\).
+
+When \(P^-(n)>x^\ell\), the bound \(d<x^{1/8}<x^\ell\)
+forces \(d=1\), leaving exactly
+\eqref{eq:chen-essential-subset-residue}.
+Since \(\ell>1/8\), \(n\le2x\) has at most seven prime
+factors on this support. All its slots are \(>1\), so
+there are at least four. In particular
+\(|R_{u,v_0}(n)|\ll \log n\), with an absolute constant,
+by counting the ordered partitions of those at most
+seven prime factors.
+We have obtained an exact separated expansion of
+\(\Lambda-R_{u,v_0}\).
+
+\emph{Transfer for the separated weight.}
+Take
+\[
+\begin{split}
+ H&=\lceil X^{\beta+\varepsilon/4}\rceil,\qquad
+ P_0=X^{(1-\beta)/3-\varepsilon},\qquad
+ P_1=X^{\beta+\varepsilon/2},\\
+ \tau&=1+\varepsilon/100 .
+\end{split}
+\]
+Use the Type I estimate
+\eqref{eq:chen-quartic-general-type-i} with short product
+length \(O(X^{1-u})\). Away from the translated arcs of
+height \(P\le P_1\), it gives a bound
+\(X^{o(1)}(X/P+X^{1-u}+\sqrt X)\).
+For Type II the long variable is \(M\ll X^{1-u}\) and
+the short one \(L\ll X^{v_0}\). Thus the ordinary
+single-harmonic bound at \(P\le P_1\) is
+\(X^{1+o(1)}P^{-1/2}\).
+At \(P_1\) the Type II parameters
+\(X/P_1,M,HL\) save powers over \(Xw\), as do the Type I
+terms. The term \((HML)^{\tau/(\tau+1)}\) is
+\(O(X^{0.65})\) for sufficiently small \(\varepsilon\),
+whereas \(Xw\ge X^{0.71-o(1)}\).
+
+The middle angular arcs use the plane bound and the
+ordinary supremum at \(P_0\).
+In exponent notation \(p_i=\log_X P_i\) and
+\(h=\beta+\varepsilon/4\), their strict conditions are
+\[
+ h+3p_1-1<p_0,\qquad p_1+\tau(h+p_1)<1.
+\]
+The first holds because \(4\beta-1<(1-\beta)/3\) for
+\(\beta\le29/100\), with fixed slack before perturbation.
+For the low multiplicity and two-low repulsion,
+\(h+3p_0<1\) and \(\tau h+(\tau+2)p_0<1\).
+For localized completion one uses
+\(p_1-\beta>0\) and \(h+2p_1+2(\tau-1)<1\).
+All these inequalities hold for sufficiently small
+\(\varepsilon\) in the stated range.
+Thus the proof of
+\eqref{eq:chen-sieve-proxy-local-completion} and
+\eqref{eq:chen-sieve-proxy-transfer} applies, including to
+this signed weight.
+Gaussian smoothing at width \(X^{-\beta-\varepsilon/8}\)
+and boundary strips of width \(X^{-\beta-\varepsilon/16}\)
+give the same sharp-arc conclusion by integer rotation
+discrepancy, since all coefficients have divisor growth.
+The actual prime powers in \(\Lambda-\pi_*\) number
+\(O(X^{1/2+o(1)})\), which saves a power even against the
+scale \(Xw\). They can be removed in physical space.
+This proves \eqref{eq:chen-essential-subset-signed-proxy}.
+\end{proof}
+
+\begin{corollary}[A single positive four-prime residual through \(2/7\)]
+\label{cor:chen-essential-subset-positive-quartic}
+For every fixed \(1/4<\beta\le2/7\) under the preceding
+assumptions, define
+\begin{equation}\label{eq:chen-essential-subset-pure-quartic}
+ Q_\beta(n)=6\log n\,
+     {\bf1}_{\{n\ {\rm is\ a\ product\ of\ four\ distinct\ primes},\
+                   P^+(n)\le x^\beta\}}
+\end{equation}
+on the retained shell \((x,2x]\).
+Then
+\begin{equation}\label{eq:chen-essential-subset-critical-proxy}
+      \|\mathcal E(\pi_*+Q_\beta,\pi_*+Q_\beta)\|_K=o(X^2w^2).
+\end{equation}
+In the range of Theorem~\ref{thm:chen-quartic-prime-sieve},
+\(\mathcal E(Q_\beta,\pi_*)+\mathcal E(\pi_*,Q_\beta)
++\mathcal E(Q_\beta,Q_\beta)\) can replace its whole signed
+correction modulo \(o(X^2w^2)\) in the norm \(\|\cdot\|_K\).
+\end{corollary}
+
+\begin{proof}
+Repeated primes have negligible mass throughout the stated
+range.
+Indeed \(n=t m\) with distinguished square
+\(t=p^2\le x^{2u}\) and \(p>x^\ell\).
+Use the positive interval argument of
+Theorem~\ref{thm:chen-quartic-prime-sieve}, with
+harmonic cutoff \(X^{\beta+\varepsilon/4}\), after
+bounding the cofactor multiplicity by \(X^{o(1)}\).
+The nonconstant term has power saving by
+\(\tau(\beta+\varepsilon/4+2u)<1\), and the reciprocal
+mass of the distinguished squares has power saving.
+
+If \(\beta<2/7\), choose \(\varepsilon\) sufficiently small
+that \(2\ell>u\). Every pair of essential slots is then
+high, so \(k=4\), and all four surviving \(z_i\)'s are prime.
+After summing the \(24\) orders, the signed coefficient
+in \eqref{eq:chen-essential-subset-residue} is \(-6\log n\)
+on the distinct primes.
+If all four primes satisfy \(p_i\le x^\beta\), the shell
+condition forces
+\[
+     p_i\ge x^{1-3\beta},\qquad p_i p_j\ge x^{1-2\beta}.
+\]
+Consequently all these tuples occur in the strict
+approximation, with coefficient \(-6\log n\).
+The excess four-prime weight can occur only when some
+prime lies in \((x^\beta,x^u)\).
+
+At \(\beta=2/7\), the same inclusion holds.
+Any remaining \(n\) with at least five prime factors
+has either a composite slot at \(k=4\), or a low pair
+of slots at \(k\ge5\), since \(kv_0/2>1\) for \(k\ge5\).
+A prime in a composite slot belongs to
+\((x^\ell,x^{u-\ell})\), because its complementary
+factor is at least \(x^\ell\).
+In a low pair each slot must be below \(x^{u-\ell}\)
+and above \(x^\ell\). For small \(\varepsilon\),
+\(u-\ell<2\ell\) at this endpoint, so those slots are
+prime. Thus every such excess at the endpoint has a
+prime in
+\((x^{1/7-2\varepsilon},x^{1/7+3\varepsilon})\).
+These are the only extra prime strips needed.
+
+For any of these strips the reciprocal sum of its
+primes is \(O(\varepsilon)+o_\varepsilon(1)\) uniformly
+in the retained shells, by Mertens' theorem.
+Fix the indicated outer prime, use the bound
+\(C\log n\) for the whole residual, and majorize the
+rough cofactor with a dimension-one Selberg square
+at \(B_0=X^{1/20}\).
+The sieve primes are below the true least primes.
+Vaaler expansion groups \(h'p[d_1,d_2]\) and the
+nonconstant term saves a power. For instance the
+cutoffs \(H'= \lceil X^{\beta+1/1000}\rceil\) and
+\(\tau'=1+10^{-5}\), independent of \(\varepsilon\),
+give
+\(\tau'(\beta+1/1000+u+1/10)<1\)
+for all sufficiently small \(\varepsilon\).
+The endpoint term and the constant error \(O(X^{1+o(1)}/H')\)
+also save a power relative to \(Xw\).
+The unwindowed analogue uses the same main term.
+Thus each excess has absolute mass
+\(O(\varepsilon Xw)+o_\varepsilon(Xw)\) on every
+arc union of length \(O(w)\), and ordinary mass
+\(O(\varepsilon X)+o_\varepsilon(X)\).
+The constants in these two linear bounds are uniform
+for small \(\varepsilon\), since the sieve cutoff and
+type estimate were fixed independently of \(\varepsilon\).
+
+Both \(\pi_*\) and \(|R_{u,v_0}|\) are bounded by
+\(C\log n\) on a fixed rough support, whose angular and
+ordinary masses are \(O(Xw)\) and \(O(X)\) by the same
+one-dimensional square. In the angular pair sum use
+the angular masses of the two factors independently.
+In the ordinary pair sum, use the ordinary mass of the
+first factor and the angular mass of the second in
+\(K-v(n)\), with \(\sup G\ll w\).
+Therefore the change in the target norm is at most
+\(O(\varepsilon X^2w^2)+o_\varepsilon(X^2w^2)\).
+Apply Theorem~\ref{thm:chen-essential-subset-transfer},
+pass to the limit superior as \(X\to\infty\),
+and then let \(\varepsilon\downarrow0\).
+This proves the result at the exact cutoff \(x^\beta\).
+The statement about the earlier correction follows by
+bilinearity and the existing transferred proxy.
+\end{proof}
+
+\begin{corollary}[A thinner uniform positive band]
+\label{cor:chen-essential-subset-positive-band}
+In Corollary~\ref{cor:chen-essential-subset-positive-quartic}
+take \(0<\delta=\beta-1/4\le1/6000\) and \(\lambda=\delta\).
+Where \(G(u_N)\gg w\), outside \(o(Xw)\) admissible targets,
+\begin{equation}\label{eq:chen-essential-subset-relative}
+ \frac{|R_{I,J}(N)-G(u_N)W(N)|}{G(u_N)W(N)}
+       \le 34680000\,\delta^2+o(1).
+\end{equation}
+In particular this gives \(\gg Xw/(\log X)^2\) ordered
+prime pairs at the good targets for
+\(\beta=1/4+1/6000\) and \(w\ge X^{-\beta}/A(X)\).
+\end{corollary}
+
+\begin{proof}
+Every prime in \(Q_\beta\) is in
+\([x^{1-3\beta},x^\beta]\), with reciprocal sum at most
+\(17\delta\) for large \(X\), since
+\(\log(\beta/(1-3\beta))\le4\delta/(1-3\beta)<17\delta\).
+The fixed-target upper square of
+Theorem~\ref{thm:chen-quartic-prime-sieve} applies with
+outer product of the first two primes at most \(X^{2\beta}\)
+and \(B_0=X^{3/25}\).
+For each outer ordered pair the other pair has at most
+two orders with coefficient \((\log n)/4\) each.
+The two weights in a pair can therefore be bounded
+by \((\log X)/2\) and \(6\log X\) on the required rough
+support for the corresponding sieve.
+The CRT roots remain \(0,N(p_1p_2)^{-1}\), coalescing
+at primes dividing \(N\).
+With \(H'=\lceil X^{1/4+5\delta/4}\rceil\) and
+\(\tau'=1+\delta/100\), the grouped nonzero-frequency
+bound has exponent apart from \(w\) at most
+\[
+                  \tau'(99/100+13\delta/4)<1.
+\]
+The progression endpoint uses \(2\beta+6/25<1\)
+and the constant term uses \(wH'\ge X^{\delta/4-o(1)}\).
+The fixed-target weight gain in each leg is therefore
+bounded by
+\(5000(1/2)6(17\delta)^2XG(u_N)\mathfrak S_D(N)+o(Xw)\),
+both in the angular pair count and in the ordinary
+pair count multiplied by \(G(u_N)\).
+Use their opposite signs and the two-leg nonnegative
+maximum as in Theorem~\ref{thm:chen-quartic-prime-sieve}.
+
+For the ordinary lower bound one can use the parameters
+of Theorem~\ref{thm:chen-essential-subset-transfer}
+with \(\varepsilon=\delta\), for which
+\(P_1w\ge X^{\delta/2-o(1)}\) and
+\(HP_1^2X^{2(\tau-1)}/X=X^{-1/4+427\delta/100+o(1)}\).
+Thus the fixed-progression ordinary major arcs and localized
+completion give \(W(N)\ge X\mathfrak S_D(N)/4\) outside
+\(o(Xw)\) targets, with the same polylogarithmic minor-arc
+argument and singular-series tail as before.
+The smaller omitted primes make uniform \(o(Xw)\) and
+\(o(X)\) errors in the angular and ordinary counts,
+respectively, from the shell truncation and integer
+rotation discrepancy.
+Equation~\eqref{eq:chen-essential-subset-critical-proxy}
+then gives \eqref{eq:chen-essential-subset-relative}.
+At \(\delta=1/6000\) its right-hand constant is
+\(289/300\).
+\end{proof}
+
+\begin{proposition}[Genuine higher-factor regions above \(2/7\)]
+\label{prop:chen-essential-subset-higher-factors}
+For fixed \(2/7<\beta\le29/100\) in
+Theorem~\ref{thm:chen-essential-subset-transfer}, there are
+open regions of true prime exponent tuples with exactly
+five, six, and seven distinct primes, respectively, on which
+\(R_{u,v_0}(n)/\log n\) is \(6,30,90\).
+The corresponding pure quartic core has coefficient \(-6\).
+\end{proposition}
+
+\begin{proof}
+For \(a=2,1,0\), take \(a\) primes of exponent near \(2/7\)
+and \(7-2a\) primes of exponent near \(1/7\), so the
+respective total numbers are five, six, and seven.
+Take the neighborhoods small at fixed \(\beta,\varepsilon\)
+and impose the actual shell product.
+Since \(u>2/7\), \(v_0<3/7\), and \(\ell<1/7\),
+every subset of these exponents with lattice total at
+most \(2/7\) is below \(u\), and every subset with lattice
+total at least \(3/7\) is above \(v_0\), with strict gaps.
+Eligible partitions of the primes into slots therefore
+consist precisely of merging disjoint pairs among the
+\(7-2a\) smaller primes.
+All other factors remain single.
+Every slot in such a partition is essential.
+A slot near \(2/7\) can be appended to a singleton near
+\(1/7\). A slot near \(1/7\) can be appended to a slot
+near \(2/7\), or to two other small slots when all slots
+are small. In each case this witnesses a low-to-high move.
+The remaining number of singleton small primes is odd,
+so the first witness is always available for a big slot.
+
+If there are \(s=7-2a\) small primes, the number of
+ways to merge \(j\) disjoint pairs is
+\(s!/((s-2j)!2^j j!)\), leaving \(k=7-a-j\) slots.
+Those \(k\) slots have \(k!\) orders with coefficient
+\((-1)^{k-1}/k\) each.
+The three totals are
+\[
+ 24-18=6,\qquad -120+240-90=30,\qquad
+ 720-2520+2520-630=90.
+\]
+For four primes of exponent near \(1/4\), only singleton
+slots are allowed and the coefficient is \(-6\).
+All these neighborhoods have positive relative volume
+in the shell exponent simplex, since the displayed
+inequalities have strict slack and the lattice centers
+lie on the hyperplane of exponent sum one.
+Choosing the last prime in \((x/\prod_{i<j}p_i,
+2x/\prod_{i<j}p_i]\) produces actual products in the
+shell, by the prime number theorem, also in any fixed
+compatible unit class. This proves the claims for
+true prime factorizations.
+\end{proof}
+
+For a fixed \(\beta>1/4\), the quartic proxy leaves a signed
+comparison with \(Q_\beta\). Its logarithmic exponent support
+is the simplex \(\sum_i(\beta-t_i)=4\beta-1\), up to
+the shell error \(O(1/\log x)\). The higher-factor calculation
+shows that a pure quartic approximation with these subset
+cuts ceases to account for all the signed residual above \(2/7\).
+
+For a single gate interval \([u,v_0]\) valid for the
+windowed Type II argument, the balanced quartic region
+\(t_i\) near \(1/4\) remains in the signed residual.
+The singleton exponents are below \(\beta\) and the
+pair exponents exceed \(1-2\beta\) on an open box.
+The estimate for \(M\) in the one-slot grouping and
+the estimate for \(HL\) in the two-slot grouping
+both exhaust the far-arc budget there.
+The residual has coefficient \(-6\log n\) on every
+such box irrespective of the permissible order in the
+generalized Vaughan identity. A vanishing relative
+error at a fixed exponent beyond \(1/4\) therefore
+requires a signed estimate on genuine quartic support.
+
+Ford--Maynard's
+\href{https://arxiv.org/abs/2407.14368}{On the theory of prime-producing sieves},
+Definition~4.3, Theorem~2.6 and Section~8.1, gives the
+corresponding exponent geometry for the general sieve
+line \((\gamma,\theta,\nu)=(1-\beta,\beta,1-3\beta)\).
+Their one-sequence lower comparison up to \(2/7\) has
+optimal loss \(64(\beta-1/4)^2+O((\beta-1/4)^3)\)
+near \(1/4\) in its stated class of positive comparison
+sequences. The signed expansion above gives arithmetic
+coefficients on the actual product support and proves
+a two-window \(L^1\) transfer for the resulting proxy
+at a fixed type-one angle.
+
+For comparison, Matom\"aki, Pandey, Pliego, Ter\"av\"ainen
+and Wang's
+\href{https://arxiv.org/abs/2610.09567}{Higher order uniformity of the primes and cancellation of the M\"obius function in shorter intervals}
+gives logarithmic savings in nilsequence comparisons
+on additive intervals. Its Theorems 1.6 and 1.7
+treat the divisor functions \(d_k\) for \(k\ge5\)
+and \(E_2\) on additive intervals of length at least
+\(X^{19/35+\epsilon}\).
+A transfer from those estimates to the quartic
+comparison here would also have to retain the prime
+factor windows and sum the rotation harmonics.
+

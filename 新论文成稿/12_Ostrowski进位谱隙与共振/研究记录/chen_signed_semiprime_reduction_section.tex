@@ -1,0 +1,504 @@
+% Independent module. Insert after the pointwise sieve-defect subsection.
+\subsubsection{A signed reduction to the balanced semiprime range}
+\label{sec:chen-signed-semiprime-reduction}
+
+Keep the fixed even modulus \(D\), the two unit classes \(r,s\bmod D\),
+and the type-one angle of
+Theorem~\ref{thm:chen-pointwise-sieve-defects}. Fix \(0<\delta\le10^{-7}\),
+put \(\beta=1/4+\delta\), and take \(w\ge X^{-\beta}/A(X)\) as there.
+Use bounded unions \(I,J,K\) of arcs of length \(O(w)\), with arbitrary
+prescribed positions. Set \(v(n)=(n+1)\theta\), \(u_N=(N+2)\theta\),
+and \(G={\bf1}_I*{\bf1}_J\). The norm \(\|\cdot\|_K\) below is the
+sum of absolute values over \(X/2<N\le X\), \(N\equiv r+s\bmod D\),
+\(u_N\in K\). For two weights \(A,B\) on \(1\le n\le X\), use
+\[
+ \mathcal E(A,B)(N)=
+ \sum_{\substack{n+m=N\\ n\equiv r,\ m\equiv s\bmod D}}
+ A(n)B(m)\bigl[{\bf1}_I(v(n)){\bf1}_J(v(m))-G(u_N)\bigr].
+\]
+Thus the first weight is always tied to \(r,I\). Write \(\pi_*\) for the
+logarithmically weighted primes on the retained dyadic shells
+\((x,2x]\), \(x\ge X^{1-\delta}\). Put
+\[
+ a=\tfrac14+3\delta,\qquad b=\tfrac12-6\delta,\qquad
+ c=\tfrac14-10\delta,\qquad b_* = 1-2\beta=\tfrac12-2\delta.
+\]
+The original approximation is
+\(\rho=\pi_*+d_{\mathrm{lo}}+d_{\mathrm{hi}}\), where the two
+nonnegative composite weights are \(\log n\) on the respective
+true least-factor ranges \([x^c,x^a)\) and \((x^b,\sqrt{2x}]\).
+All weights defined below vanish off the retained shells. For
+\(0\le\eta\le\delta\), let \(h_\eta\) be \(d_{\mathrm{hi}}\)
+restricted to \(P^-(n)>x^{b_*-\eta}\), and write \(h=h_0\).
+
+\begin{theorem}[Reduction with the true least factor retained]
+\label{thm:chen-signed-semiprime-reduction}
+On the shell \((x,2x]\) define the nonnegative weight
+\begin{equation}\label{eq:chen-signed-semiprime-two-small}
+ e(n)=(\log n)
+ \sum_{\substack{p,q\ {\rm prime},\ x^c\le p<x^a,\ q<p\\
+                    pq>x^b,\ pq\mid n}}
+          {\bf1}_{P^-(n/(pq))\ge q}.
+\end{equation}
+Put \(\sigma_\eta=\pi_*+h_\eta-e\), \(f_\eta=h_\eta-e\),
+and \(f=f_0\). Then uniformly in the prescribed arcs,
+\begin{equation}\label{eq:chen-signed-semiprime-new-proxy}
+ \|\mathcal E(A,B)\|_K=o(X^2w^2)
+       \qquad(A,B\in\{\rho,\sigma_\eta\})
+\end{equation}
+for every fixed \(0\le\eta\le\delta\).
+With \(d=\rho-\pi_*\) and
+\(\mathcal C=\mathcal E(d,\rho)+\mathcal E(\rho,d)-\mathcal E(d,d)\),
+one has
+\begin{align}
+ \big\|\mathcal C-\mathcal E(f,\pi_*)-\mathcal E(\pi_*,f)
+                    -\mathcal E(f,f)\big\|_K
+     &=o(X^2w^2),\label{eq:chen-signed-semiprime-exact}\\
+ \big\|\mathcal C-\mathcal E(h,\pi_*)-\mathcal E(\pi_*,h)\big\|_K
+     &\ll \delta^2 X^2w^2+o(X^2w^2).
+       \label{eq:chen-signed-semiprime-first-order}
+\end{align}
+The constants multiplying \(\delta^2\) are bounded as
+\(\delta\downarrow0\), with \(D\) and the arc-size constants fixed.
+Every \(n\) carrying \(h\) is \(pq\) with primes \(q\ge p>x^{b_*}\).
+The least-factor interval \((x^b,x^{b_*}]\) has been absorbed into
+the transferable weight in \eqref{eq:chen-signed-semiprime-new-proxy}.
+\end{theorem}
+
+\begin{proof}
+We first expand the original lower excess
+\[
+ \frac{d_{\mathrm{lo}}(n)}{\log n}
+   =\sum_{\substack{x^c\le p<x^a,\ p\mid n\\p\ {\rm prime}}}
+             {\bf1}_{P^-(n/p)\ge p}.
+\]
+For each \(p\), use inclusion--exclusion on the distinct primes
+below \(p\) dividing \(n/p\), ordered in decreasing order. Stop a
+chosen subset at the first prefix \(d'\) with \(pd'>x^a\).
+This is the expansion in
+\eqref{eq:chen-prescribed-first-crossing} with the initial factor
+\(p\). The terms before crossing have \(pd'\le x^a\), coefficient
+\(\mu(d')\), and a plain long factor. A crossing prefix has
+\[
+ pd'>x^a,\qquad pd'/P^-(d')\le x^a,
+ \qquad
+ \mu(d'){\bf1}_{P^-(n/(pd'))\ge P^-(d')}.
+\]
+The last expression is its coefficient, since the rest of the
+descending inclusion--exclusion sums exactly the roughness test.
+
+If a crossing prefix lies above \(x^b\), then
+\(q=P^-(d')>x^{b-a}\). Were \(d'\) to contain another prime,
+\(pd'/q\ge x^{c+b-a}>x^a\) since \(c+b-2a=1/4-22\delta>0\).
+Consequently \(d'=q<p\) and the signed contribution from all such
+crossings is \(-e(n)\). In \eqref{eq:chen-signed-semiprime-two-small}
+the true least factor of \(n\) is therefore \(q\), including when
+\(q\mid n/(pq)\). Also \(b+3(b-a)>1\), so \(n/(pq)\) has at most two
+prime factors for large \(X\), counted with multiplicity. In
+particular \(0\le e(n)\le6\log n\).
+The remaining expansion is \(g=d_{\mathrm{lo}}+e\), with short
+Type I length at most \(x^a\) and crossing lengths in \((x^a,x^b]\).
+For the whole subinterval \(x^c\le p\le x^{b-a}\) even the first
+crossing stays at most \(x^b\).
+
+In separating the comparisons in \(g\), first apply the finite
+Fourier expansion of the integer comparison to \(P^-(d')\) and
+\(P^-(n/(pd'))\). Only then group the factor \(l=pd'\).
+For each of the resulting terms this makes the short coefficient
+a sum over \(p,d'\) with product \(l\), with the phase already
+attached to \(d'\). This step preserves the actual support even
+when distinct such pairs have the same product. The coefficient
+has divisor growth and the comparison costs \(O(\log X)\).
+Split the \(\log n\) weight between the two factors.
+
+For \(0<\eta\le\delta\), the weight \(d_{\mathrm{hi}}-h_\eta\)
+is the true semiprime sum \(n=pq\), \(q\ge p\), with shorter
+prime in \((x^b,x^{b_*-\eta}]\). Its ordering comparison also
+separates by finite Fourier expansion. In particular
+\(\sigma_\eta=\rho-g-(d_{\mathrm{hi}}-h_\eta)\) is a
+linear combination of separated Type I/II sums. The Type I short
+length is at most \(x^a\), with a plain long factor before the
+logarithm is split, so the geometric-sum estimate gives
+\(X^{o(1)}(X/P+\sqrt X)\) for these terms. The Type II boxes have
+\(ML\asymp x\), \(M\ge L\), \(M\ll X^{1-a}\) and
+\(L\ll X^{b_*-\eta}\).
+For the arithmetic Fourier estimates use the same
+\(\tau=1+\delta/100,\ P_0=X^{1/4-\delta},\
+P_1=X^{1/4+2\delta}\) as in
+\eqref{eq:chen-pointwise-sieve-parameters}, but take
+\(H=\lceil X^{\beta+\eta/4}\rceil\).
+Smoothing at width \(X^{-\beta-\eta/8}\), with boundary width
+\(X^{-\beta-\eta/16}\), gives the same negligible tails as there.
+The new term \(HL\) in
+\eqref{eq:chen-windowed-off-angular} is
+\(O(X^{1-\beta-3\eta/4})\); \(X/P_1\) and \(M\) have strict
+savings over \(Xw\) from the old parameters. The other
+far, middle and low arc inequalities of
+\eqref{eq:chen-pointwise-sieve-proxy-transfer} only improve when
+\(H\) decreases. In the localized ordinary completion the
+nonzero-mode bound requires only \(wH\ge X^{\eta/4-o(1)}\);
+all its other terms are unchanged or decrease.
+The estimates apply to two different separated weights in the
+two legs, by the same Cauchy--Schwarz and Parseval arguments of
+\eqref{eq:chen-sieve-proxy-transfer}. For the passage to sharp
+arcs with signs, use the absolute error on each boundary strip.
+There are \(O(X^{1-\beta-\eta/16}+X^{1-1/\tau+o(1)})\)
+integers in such a strip, uniformly in its position. There is
+only one possible partner for each of them at fixed \(N\).
+Divisor bounds and the bound \(O(X^{1+o(1)})\) for the ordinary
+convolution give error \(o(Xw)\) at each \(N\).
+This proves \eqref{eq:chen-signed-semiprime-new-proxy} for fixed
+\(\eta>0\).
+
+We record the upper bounds used to remove \(\eta\) and to estimate
+the ordinary and angular errors. The outer reciprocal mass in
+\eqref{eq:chen-signed-semiprime-two-small} is at most \(600\delta^2\)
+for large \(X\), uniformly over retained shells. Indeed the
+coordinates \((u,v)=(\log p,\log q)/\log x\) satisfy
+\[
+ b/2<u<a,\qquad b-u<v<u.
+\]
+This triangle has area \((a-b/2)^2=36\delta^2\), and
+\(uv\ge a(b-a)\). The limiting prime reciprocal measure on it is
+\(du\,dv/(uv)\), by the prime number theorem or Mertens' theorem
+and rectangular approximation. Its mass is at most
+\(36\delta^2/[a(b-a)]<600\delta^2\).
+The outer reciprocal mass of \(h_\eta\) is \(O(\delta+\eta)\),
+and that of \(h_\eta-h\) is \(O(\eta)\), with the constants
+independent of the positive fixed \(\eta\). For \(h\) one can
+use \(5\delta\), since the limiting mass is
+\(\log((1/2)/b_*)=-\log(1-4\delta)<5\delta\).
+
+Here is the sieve estimate for all of these assertions about
+weights in arcs. Their outer variable is \(\ell=p\) or \(\ell=pq\)
+as appropriate, and \(n=\ell m\). The prime factors of every
+\(\ell\), and of every allowed \(m\), exceed \(B_0=X^{3/25}\)
+for large \(X\). In the one-variable count after fixing \(\ell\),
+use the dimension-one Selberg square from
+\eqref{eq:chen-prescribed-selberg-normalization} for \(m\),
+omitting primes dividing \(D\). To bound arbitrary weights by
+\(\log X\) on the rough retained support one can use \(\ell=1\)
+and sieve \(n\) directly. In each case a least common multiple
+\(j\le B_0^2\) supplies one root before combining it with the
+fixed progression. Vaaler expansion and grouping the full integer
+\(k=h'\ell j\) for the nonzero harmonic \(h'\) work as in
+\eqref{eq:chen-pointwise-sieve-rotation-error}. The same grouping
+works in dimension two for \(m(N-\ell m)\), when the other
+weight is supported on the rough retained integers.
+For each prime \(\mathfrak p\nmid D\) below \(B_0\) the two roots
+are \(0,N\ell^{-1}\bmod\mathfrak p\) and coalesce exactly
+when \(\mathfrak p\mid N\). The number of roots, the number of
+coefficient pairs for each \(j\), and representations of \(k\)
+are all divisor-bounded. In either calculation the total error
+before multiplying by powers of \(\log X\) is
+\[
+ \ll X^{o(1)}
+   \bigl(X/H+wB_0^2X^{2a}+w(HX^{2a}B_0^2)^\tau\bigr)=o(Xw).
+\]
+Here one may use the original \(H=\lceil X^{\beta+\delta/4}\rceil\).
+The last exponent apart from \(w\) is
+\((1+\delta/100)(99/100+29\delta/4)<1\).
+For \(w=1\) the estimate also gives the unwindowed assertion.
+The interval for \(m\) has length at most \(x/\ell\) and the
+root counts are independent of \(\ell\), so the main terms
+give the corresponding reciprocal masses times the angular
+length. In dimension one the normalizer is
+\((\varphi(D)/D)\log B_0+O_D(1)\). In dimension two use
+\eqref{eq:chen-pointwise-sieve-normalizer}. In particular, for a
+weight \(j_*\) bounded by \(C_*\log X\) on the rough support,
+an angular count with \(e\) in one leg and \(j_*\) in the
+other is at most
+\begin{equation}\label{eq:chen-signed-semiprime-pointwise-sieve}
+ 5000\,C_* (600\delta^2)\,XG(u_N)\mathfrak S_D(N)+o(Xw).
+\end{equation}
+The same estimate holds for the ordinary count after multiplying
+by \(G(u_N)\). With \(h\) in place of \(e\), one can replace
+\(600\delta^2\) by \(5\delta\). The factor \(5000\) uses
+\(36/(3/25)^2=2500\) and
+\(\mathfrak S_D(N)\ge D\Sigma_{(D)}(N)/(2\varphi(D)^2)\).
+
+In particular let \(B_A\) denote one of the one-variable mass
+factors \(1,\ O(\delta+\eta),\ O(\eta),\ O(\delta^2)\)
+for a bounded rough weight, \(h_\eta\), \(h_\eta-h\), or \(e\),
+respectively, with the appropriate fixed log bound. For any arc
+union \(L_0\) of length \(O(w)\) and bounded component count, the
+one-variable bounds just proved give angular mass
+\(O(B_A Xw)+o(Xw)\) on \(L_0\), and ordinary mass
+\(O(B_A X)+o(X)\). For the angular sum over targets bound the
+two legs by their respective masses on \(I\) and \(J\).
+In the ordinary sum, hold the first integer \(n\) fixed and
+bound the other mass on \(K-v(n)\). Since \(\sup G=O(w)\), this proves
+\begin{equation}\label{eq:chen-signed-semiprime-mass-product}
+ \|\mathcal E(A,B)\|_K\ll B_A B_B X^2w^2+o(X^2w^2).
+\end{equation}
+It applies also with absolute majorants for signed weights.
+Apply it to \(h_\eta-h\) and any of the uniformly bounded rough
+weights to compare \(\sigma_\eta\) with \(\sigma_0\).
+Take the limit superior as \(X\to\infty\) at fixed \(\eta>0\),
+and then let \(\eta\downarrow0\), giving
+\eqref{eq:chen-signed-semiprime-new-proxy} at \(\eta=0\).
+This limiting argument is uniform in all three arc positions.
+
+By bilinearity,
+\(\mathcal C=\mathcal E(\rho,\rho)-\mathcal E(\pi_*,\pi_*)\).
+Using \(\sigma_0=\pi_*+f\) and
+\eqref{eq:chen-signed-semiprime-new-proxy} gives
+\eqref{eq:chen-signed-semiprime-exact}. Every term with an \(e\)
+leg and the double-\(h\) term are bounded by
+\eqref{eq:chen-signed-semiprime-mass-product} with cost
+\(O(\delta^2 X^2w^2)+o(X^2w^2)\). This proves
+\eqref{eq:chen-signed-semiprime-first-order}.
+\end{proof}
+
+\begin{corollary}[An explicit improved comparison with the prime main term]
+\label{cor:chen-signed-semiprime-relative}
+Under the hypotheses of
+Theorem~\ref{thm:chen-pointwise-sieve-defects}, on a positive
+overlap band and outside \(o(Xw)\) admissible targets,
+\[
+ \frac{|R_{I,J}(N)-G(u_N)W(N)|}{G(u_N)W(N)}
+       \le 200000\delta+192000000\delta^2+o(1).
+\]
+\end{corollary}
+
+\begin{proof}
+The positive weight \(j_*=\pi_*+h\) is bounded by \(\log X\).
+In the angular convolution, passing from \(\pi_*\) to \(j_*\)
+costs at most the two nonnegative upper bounds for \(h\)
+against \(j_*\), each with \(C_*=1\) and mass \(5\delta\)
+in \eqref{eq:chen-signed-semiprime-pointwise-sieve}.
+The same holds for the ordinary convolution multiplied by \(G\).
+The two changes enter the discrepancy with opposite signs,
+so the cost is at most \(50000\delta\,XG\mathfrak S_D+o(Xw)\).
+Passing from \(j_*\) to \(\sigma_0=j_*-e\) costs an
+additional \(48000000\delta^2\,XG\mathfrak S_D+o(Xw)\):
+apply \eqref{eq:chen-signed-semiprime-pointwise-sieve} in each
+convolution to the two \(e,j_*\) terms and to \(e,e\)
+with \(C_*=6\). Now use
+\eqref{eq:chen-signed-semiprime-new-proxy}, the small-prime
+trimming, and \(W(N)\ge X\mathfrak S_D(N)/4\) from
+Theorem~\ref{thm:chen-pointwise-sieve-defects}. The \(L^1\)
+little-oh gives a pointwise \(o(Xw)\) off \(o(Xw)\) targets.
+\end{proof}
+
+\begin{proposition}[Localization of the signed correction in Fourier space]
+\label{prop:chen-signed-semiprime-small-low-arcs}
+Fix \(0<\eta\le\delta\) and \(0<\gamma\le1/20\).
+Use the same \(H,P_0,P_1\) as in the proof of
+Theorem~\ref{thm:chen-signed-semiprime-reduction} for this \(\eta\),
+and put \(P_{\mathrm f}=X^\gamma\).
+For \(j=r,s\) let \(S_{A,j}(\xi)=\sum_{n\equiv j\bmod D}
+ A(n)\e(n\xi)\). Let \(c_{j,k}\) be the degree-\(H\) smoothed
+angular coefficients, including the phase from \(v(n)\), for
+\(I\) or \(J\) as appropriate. Set
+\begin{align*}
+ M_{A,j}^{(P)}(\xi)&=
+ \sum_{\substack{|k|\le H\\\xi+k\theta\in\mathfrak P_P}}
+         c_{j,k} S_{A,j}(\xi+k\theta),\\
+ V_{A,j}(\xi)&=
+ \sum_{\substack{|k|\le H\\\xi+k\theta\notin\mathfrak P_{P_1}}}
+         c_{j,k} S_{A,j}(\xi+k\theta).
+\end{align*}
+Then up to an error of norm \(o(X^2w^2)\), \(\mathcal C(N)\) is
+the \(N\)-th additive Fourier coefficient of
+\begin{equation}\label{eq:chen-signed-semiprime-exact-fourier}
+ V_{f_\eta,r}M_{\pi_*,s}^{(P_{\mathrm f})}
+ +M_{\pi_*,r}^{(P_{\mathrm f})}V_{f_\eta,s}
+ -V_{f_\eta,r}V_{f_\eta,s}.
+\end{equation}
+An alternative exact reduction up to the same type of error is the
+Fourier coefficient of
+\(V_{f_\eta,r}M_{\sigma_\eta,s}^{(P_{\mathrm f})}
+ +M_{\sigma_\eta,r}^{(P_{\mathrm f})}V_{f_\eta,s}\)
+minus \(\mathcal E(f_\eta,f_\eta)(N)\). In this latter form the
+subtracted physical-space term has norm
+\(O(\delta^2X^2w^2)+o(X^2w^2)\).
+\end{proposition}
+
+\begin{proof}
+The ordinary one-harmonic bound
+\eqref{eq:chen-sieve-proxy-single-fourier} holds for all of
+\(\pi_*,h_\eta,e,\sigma_\eta,f_\eta\) and both unit progressions.
+For \(h_\eta\) use the actual bilinear form in the two primes
+with one ordering comparison. For \(e\) group \(pq\) against
+\(m=n/(pq)\), attaching the comparison phase to \(q\) before
+grouping. The shorter variable can now reach \(O(\sqrt X)\),
+but \(M\ll X^{1-a}\) still holds: for \(e\) the two lengths
+are at most \(O(X^{2a})\) and \(O(X^{1-b})\).
+The Type I terms of \(\sigma_\eta\) retain their separate
+geometric-sum estimate. The Type II single-harmonic calculation
+has no \(HL\) term, and so gives the asserted bound at all
+heights through \(P_1\), including those used for the low and
+middle arcs below.
+The estimates for \(\pi_*\) follow as well by subtracting
+\(f_\eta\) from \(\sigma_\eta\).
+Each witness has the bound
+\eqref{eq:chen-sieve-proxy-witness-fourier}.
+The same proof of
+\eqref{eq:chen-sieve-proxy-local-completion} therefore applies
+to any two of these one-harmonic sums.
+
+Write \(T_{A,j}\) for the entire smoothed sum and
+\(U_{A,j}=T_{A,j}-M_{A,j}^{(P_0)}\).
+The \(L^2\) bounds for \(T,M^{(P)}\) with \(P\le P_0\), and hence
+for \(U\), are \(O(X^{(1+o(1))/2}w^{1/2})\) by
+Parseval and the low shifted multiplicity \(X^{o(1)}\).
+In a product \(T_{A,r}T_{B,s}\) the \(M^{(P_0)}M^{(P_0)}\)
+terms complete to the ordinary main term. This uses the
+unequal low-witness bound and the equal-harmonic completion
+exactly as in \eqref{eq:chen-sieve-proxy-transfer}, with the
+ordinary one-harmonic bounds just verified.
+For the other products, if one \(M^{(P_0)}\) factor uses
+height outside \(\mathfrak P_{P_{\mathrm f}}\), its supremum
+is \(O(wX^{1-\gamma/2+o(1)})\). With the \(L^2\) bound
+for \(U\), its product has squared norm
+\(O(X^{3-\gamma+o(1)}w^3)\). Thus one may use \(M^{(P_{\mathrm f})}\)
+in the two mixed products.
+
+For \(\sigma_\eta\), \(U_{\sigma_\eta}\) has a power-saving
+supremum \(O(X^{1-\omega}w)\) by the separated-window calculation
+above, with \(\omega>0\) at fixed \(\eta,\delta\).
+In the remaining products we can replace
+\(U_{\pi_*}=U_{\sigma_\eta}-U_{f_\eta}\) by \(-U_{f_\eta}\).
+The intermediate part \(U_{f_\eta}-V_{f_\eta}\), hitting
+\(\mathfrak P_{P_1}\setminus\mathfrak P_{P_0}\), has supremum
+\(O(wX^{7/8+33\delta/8+o(1)})\) by the same plane count
+as in \eqref{eq:chen-pointwise-sieve-proxy-transfer}.
+For the products with this part, even the bound
+\(\|V_{f_\eta}\|_2^2\ll X^{1+29\delta/8+o(1)}w\)
+suffices. The latter follows by bounding the full sum and the
+shifted \(\mathfrak P_{P_1}\) sum separately by Parseval and
+the plane multiplicity \(X^{29\delta/8+o(1)}\).
+All the discarded products have squared norm
+\(O(X^{3-\omega'}w^3)\) for some fixed \(\omega'>0\).
+Restrict their coefficients to \(K\), with \(O(Xw)\) targets,
+and apply Cauchy--Schwarz to get \(o(X^2w^2)\).
+Sharp smoothing errors are paid as in the preceding proof.
+The sign in \eqref{eq:chen-signed-semiprime-exact-fourier}
+is from
+\(\mathcal C=\mathcal E(\rho,\rho)-\mathcal E(\pi_*,\pi_*)\).
+For the alternative reduction expand with
+\(\sigma_\eta=\pi_*+f_\eta\), and leave
+\(-\mathcal E(f_\eta,f_\eta)\) in physical space.
+\end{proof}
+
+On the support of \(M^{(P_{\mathrm f})}\), the single witness
+\(\ell\) with \(\xi+\ell\theta\in\mathfrak P_{P_{\mathrm f}}\)
+is the only harmonic in \(\mathfrak P_{P_1}\).
+Indeed two distinct harmonics, with respective reduced
+denominators \(q\ll_D P_{\mathrm f}\) and \(q'\ll_D P_1\),
+would imply
+\[
+ 1\ll_{\theta,D} H^\tau(P_{\mathrm f}P_1)^{\tau+1}/X.
+\]
+This contradicts the parameters even at \(\gamma=1/20\).
+Writing \(\xi+\ell\theta=a/q+z\), the hard factor \(V_{f_\eta,j}\)
+on this support is exactly the one-leg centered sum
+\[
+ T_{f_\eta,j}(\xi)-c_{j,\ell}S_{f_\eta,j}(a/q+z).
+\]
+In particular a sufficient power-saving input for both mixed
+terms, for any fixed \(\omega>0\), is
+\begin{equation}\label{eq:chen-signed-semiprime-one-leg-test}
+ \left|\sum_{\substack{n\le y\\n\equiv j\bmod D}} f_\eta(n)\,
+  \e(an/q)\bigl({\bf1}_L(v(n))-|L|\bigr)\right|
+       \ll X^{1-\omega}w
+\end{equation}
+uniformly for \(y\le X\), \(q\ll_D X^\gamma\), and all subarcs
+\(L\) of length \(O(w)\), provided \(\gamma\) and the smoothing
+power are small compared with \(\omega\).
+Partial summation in \(n\) costs \(1+X|z|\ll X^\gamma\).
+Partial summation within each smoothed arc costs
+\(O(1+|\ell|w)\).
+For this implication one may redo the Fourier proof with adaptive
+\(H=\lceil w^{-1}X^\zeta\rceil\), where
+\(0<\zeta<\min(\eta/8,\omega/4)\), and smooth at width
+\(wX^{-\zeta/2}\) with margins \(wX^{-\zeta/4}\).
+Then \(H\le X^{\beta+\eta/4}\) for large \(X\), the previous
+energy bounds only improve, \(wH\ll X^\zeta\), and the smooth
+interval weight is an average of translates of intervals of
+length \(O(w)\) with a superpolynomially small Gaussian tail.
+Thus \eqref{eq:chen-signed-semiprime-one-leg-test} gives a
+power-saving supremum on the required rational supports.
+The quadratic signed term in
+\eqref{eq:chen-signed-semiprime-exact-fourier} still requires an
+estimate at a fixed \(\delta>0\).
+
+\paragraph{A narrow harmonic-difference estimate.}
+For the balanced semiprime and the \(e\) boxes, the
+unequal-harmonic part of the positive Cauchy envelope
+\eqref{eq:chen-windowed-bilinear-cauchy} with
+\(0<|k-k'|\le K_0\) is bounded by
+\begin{equation}\label{eq:chen-signed-semiprime-close-harmonics}
+ X^{o(1)} MLw\bigl(K_0L+M+(K_0ML)^{\tau/(\tau+1)}\bigr).
+\end{equation}
+Indeed fix \(d=l-l'\) and \(k\), and apply
+Lemma~\ref{lem:chen-windowed-reciprocal-rotation} with
+shift \(d(\xi+k\theta)\) to the integers
+\((k-k')l'\), of modulus at most \(O(K_0 L)\).
+Each nonzero integer has divisor-bounded multiplicity.
+As in \eqref{eq:chen-windowed-off-angular} use
+\(\sup|c_{j,k'}|\ll w\) and \(\sum|c_{j,k}|\ll X^{o(1)}\).
+Here \(M\ll X^{1/2+6\delta}\) and \(L\ll \sqrt X\).
+For any fixed \(0<\zeta<1/10\),
+\(K_0=X^{1/2-\beta-\zeta}\) makes
+\eqref{eq:chen-signed-semiprime-close-harmonics} power
+smaller than \(X^2w^2\). This bounds the corresponding component
+of the envelope even for large individual harmonics.
+
+\paragraph{A balanced-box lower bound for the positive envelope.}
+Take a single arc of length \(w=X^{-\beta}\). For the smoothed
+weight, \(|c_{j,k}|\gg w\) for \(1\le k\le c_0/w\) with a
+fixed small \(c_0>0\), by the interval Fourier formula.
+Take \(x=X/4\). Choose two fixed positive-proportion intervals
+of lengths \(L,M\asymp\sqrt x\) below and above \(\sqrt x\),
+respectively, whose products all lie in \((x,2x]\).
+For example the factors divided by \(\sqrt x\) can lie in
+\([4/5,9/10]\) and \([7/5,3/2]\).
+The prime pairs in these intervals are actual terms of \(h\).
+One may fix any compatible unit classes for the two primes in
+the prescribed class of their product. The prime number theorem
+leaves \(\gg_D L/\log X\) short primes and
+\(\gg_D M/\log X\) long primes. At a point of a shifted arc of
+height \(P_{\mathrm f}\), all but its one matched harmonic
+are in the far set, by the uniqueness above.
+Select \(k,k'\) in two separated blocks of lengths
+\(\asymp 1/w\) inside \([1,c_0/w]\), discarding this one harmonic.
+They then have \(|k-k'|\gg 1/w\).
+Since \(\mathcal D_M\ge1\), the portion of the positive
+envelope for these choices is at least
+\[
+ \gg_D \frac{M}{\log X}
+           \left(\frac{L}{\log X}\right)^2 w^2(w^{-1})^2
+       \gg_D X^{3/2}(\log X)^{-3}.
+\]
+Here one can use the long coefficient \(1\) on the long primes
+and the \(\log p\) part of \(\log(pq)\) on the short primes.
+This exceeds the squared window scale \(X^2w^2\) by a power at
+fixed \(\delta>0\). The bound is for the positive envelope
+after opening Cauchy.
+
+\paragraph{Positive mass of the remaining mixed comparison.}
+Suppose that \(K\) contains an arc of length \(\asymp w\) on
+which \(G\gg w\). On the shell \((x,2x]\) with \(x=X/4\),
+restrict the least prime of \(h\) to
+\([x^{1/2-3\delta/2},x^{1/2-\delta/2}]\).
+For each such prime \(p\), the second factor is prime in
+\((x/p,2x/p]\), in the fixed class \(rp^{-1}\bmod D\), and exceeds
+\(p\). The prime number theorem in fixed progressions and
+Mertens' theorem give total \(h\) mass \(\gg_D\delta X\) in
+this shell and class. For each such integer \(n\), the primes
+\(m\in(X/4,X/2]\) of the other class with
+\(v(m)\in K-v(n)\) have total logarithmic weight \(\gg Xw\)
+by Proposition~\ref{prop:chen-prescribed-single-prime}, using
+the stated subarc. They satisfy \(X/2<n+m\le X\).
+Consequently
+\begin{equation}\label{eq:chen-signed-semiprime-real-mass}
+ \sum_{\substack{X/2<N\le X,\ N\equiv r+s\bmod D\\u_N\in K}}
+    G(u_N) W_{h,\pi_*}(N)\gg_D \delta X^2w^2.
+\end{equation}
+This proves a first-order cost for an absolute estimate of the
+ordinary mixed summand on a positive band. Also when \(r=s\)
+and \(I=J\), exchange of the summation variables gives
+\(\mathcal E(h,\pi_*)=\mathcal E(\pi_*,h)\) exactly.
+

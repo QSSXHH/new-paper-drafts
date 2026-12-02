@@ -1,0 +1,366 @@
+% Independent v0.28 module. Insert before the fixed-shift obstruction.
+% Exact check: python -I -B -X utf8 check_cap_gcd_all_order_reflection.py
+
+\subsection{A joint cap gcd test for reflection at every fixed order}
+\label{sec:joint-cap-gcd-reflection}
+
+Use \(q_i,c_i,E_i,e_i,Z_k\) and \(F_{k,U}\) as in
+Section~\ref{sec:structural-reflected-cubes}. In particular
+\(c_i=a_{i+1}\) with ordinary convergent indexing. For a positive
+integer \(g\), write
+\[
+ \Lambda_g=\max\bigl(\|g\theta_1\|,\|g\theta_2\|\bigr).
+\]
+Fix \(s\ge2\), a cap bound \(A\), and \(L\ge2\).
+Use \(P,P_A,T,Z,g_t,b_t,h_t,u_t\) from
+Section~\ref{sec:structural-reflected-cubes}.
+For a window beginning at \(\mu\), set
+\begin{equation}\label{eq:joint-cap-window}
+ \begin{gathered}
+  u=u_\mu,\qquad r=u+Z,\qquad t_{\mathrm e}=r+2,\\
+  j_*=r+Z+4,\qquad v=j_*+L+2,\qquad
+  B=v-\mu+Z+T=96+32P+4L+2P_A .
+ \end{gathered}
+\end{equation}
+Call the window admissible if all its caps are at most
+\(A\) and each of the following four cap lists has gcd
+dividing \(g\):
+\begin{equation}\label{eq:joint-cap-bands}
+ \begin{split}
+  &c_\ell,\quad u_t+4\le\ell<u_t+4+L
+                        \quad(t=u,t_{\mathrm e},v),\\
+  &c_i,\quad j_*\le i<j_*+L .
+ \end{split}
+\end{equation}
+
+\begin{theorem}\label{thm:joint-cap-gcd-reflection}
+For any irrational \(\alpha\), let \(J_s(k)\) count the largest
+number of disjoint admissible windows in \([2,k)\).
+There is an effective \(c_{A,L,g,s}>0\) such that
+\begin{equation}\label{eq:joint-cap-gcd-power}
+ \sup_{U\in\mathbb T}\|F_{k,U}\|_{U^s(\mathbb T)}^{2^s}
+       \le \exp\bigl(-c_{A,L,g,s}\Lambda_g^2J_s(k)\bigr).
+\end{equation}
+The phase changes in an admissible window hold for each
+incoming cylinder product and each allowed outgoing tuple.
+Caps outside an admissible window may be arbitrary.
+\end{theorem}
+
+\begin{proof}
+\textit{The zero pairing.}
+Suppose, at one of the three depths \(t\) in
+\eqref{eq:joint-cap-bands}, that
+\begin{equation}\label{eq:joint-cap-near-low-orbit}
+ U=C_0\alpha+Y_U\pmod1,\qquad
+ C_0\in\mathbb Z,\quad |C_0|\le q_t,\qquad
+ |Y_U|\le2e_{t+Z-1}.
+\end{equation}
+Choose any \(\ell\) in the corresponding band and put
+\(D=\ell+4\). Use the complementary words
+\begin{equation}\label{eq:joint-cap-complementary}
+\begin{aligned}
+ X^+&=q_\ell,&
+ H^+&=c_{\ell+3}q_{\ell+3}+c_{\ell+1}q_{\ell+1},\\
+ X^-&=q_\ell+q_{\ell+2},&
+ H^-&=(c_{\ell+3}-1)q_{\ell+3}
+         +c_{\ell+2}q_{\ell+2}+(c_\ell-1)q_\ell+q_{\ell-1}.
+\end{aligned}
+\end{equation}
+All four words are legal. In \(H^-\), a positive digit at
+\(\ell\) or \(\ell+3\) is below its cap. The saturated
+digit at \(\ell+2\) has a vacant predecessor.
+The continuant recurrence gives \(X^\pm+H^\pm=q_D\).
+The two \(X\)-minima are both \(\ell\), while the two
+\(H\)-minima are \(\ell+1\) and \(\ell-1\), respectively.
+
+Put \(d=q_{h_t}\) and use the same repeated middle
+increment \(d\) in all step coordinates in both refinements.
+Insert \(q_{g_t}+X^\pm-sd\) in the base coordinate.
+These are legal extensions of arbitrary incoming words.
+Indeed \(sd<q_{u_t-1}\), and the signed rotation of
+\(X^\pm-sd\) is of absolute value at most
+\((s+3)e_{h_t}<e_{b_t}\). This bound also holds when
+\(X^\pm\) is exchanged with \(H^\pm\), using
+\(H^\pm=q_D-X^\pm\).
+The true prefix of \(X^\pm-sd\) below \(b_t\) is
+therefore zero. The common guard \(q_{g_t}\) and every
+incoming word fit below the first possible nonzero digit.
+
+At a vertex of layer \(j\), put \(Y_j=(s-j)d\),
+\(B_0=q_{g_t}+\sum_i\varepsilon_i b_i^{\rm in}\), and
+\(B'_0=B_0-C_0\). Both \(B_0,B'_0\) lie in
+\((0,q_{g_t+2})\subset(0,d)\). The two integer labels
+are
+\[
+              X^\pm-Y_j+B_0,\qquad H^\pm+Y_j-B'_0 .
+\]
+For a high word \(V\) of minimum index \(m\), a borrow
+by \(0<R<q_a\) with \(a<m\) and \(a\equiv m\pmod 2\)
+has the legal representation
+\begin{equation}\label{eq:joint-cap-borrow-identity}
+ V-R=(V-q_m)+\sum_{\substack{a<i<m\\i\equiv a+1\ (2)}}c_i q_i
+                      +(q_a-R).
+\end{equation}
+The bridge telescopes to \(q_m-q_a\).
+A digit remaining at \(m\) is below its cap and the
+bottom word ends below \(a\).
+Thus the bridge contributes the digit sum of its displayed
+caps, and all other contributions are those of
+\(V-q_m\) and \(q_a-R\).
+
+For \(j<s\), the forward label borrows by \(Y_j-B_0>0\)
+and the reflected label appends the common positive lower
+word \(Y_j-B'_0\). For \(j=s\), the forward label appends
+\(B_0\) and the reflected label borrows by \(B'_0\).
+The appended words are smaller than \(q_{\ell-2}\).
+Use \(a\in\{u_t,u_t+1\}\) of the required parity for
+both members on each side. Then \(q_a>sd\), \(a<\ell-1\),
+and all labels stay below \(q_D\).
+For the original choice of \(X,H\) the forward bridge
+difference vanishes. The reflected bridge difference
+at layer \(s\) is the extra cap \(c_\ell\), since the
+two reflected minima are \(\ell\pm1\).
+The differences of the high count terms are constant
+in \(j\) and cancel in the signed cube sum.
+We obtain \((-1)^s(0,c_\ell)\), and exchanging \(X,H\)
+gives \((-1)^s(-c_\ell,0)\).
+
+For the real tails set \(w=D+1,\ \nu=w+T,\ p=w+2P+2\).
+Insert the same unit guard at \(p\) and the same
+prescribed terminal digit \(\tau_i\) at \(\nu-1\)
+in each coordinate in both refinements.
+The tail \(y_i\) at depth \(w\) satisfies
+\[
+ |y_i-E_p|\le(A+1)e_{\nu-1}\le e_p/64 .
+\]
+Its orientation is \((-1)^w\).
+Here \(p\le t+Z-8\), so \(|Y_U|<e_p/4\).
+Each selected sum \(Y_\varepsilon=\sum_i\varepsilon_i y_i\)
+lies between \(63e_p/64\) and \(2(s+2)e_p<e_D/4\)
+in the common orientation. The forward residual tail
+\(Y_\varepsilon\) and the reflected residual
+\(-E_D+Y_U-Y_\varepsilon\) therefore lie strictly in
+the true zero interval \(\mathcal J_w(0)\).
+This proves the phase ratios for the actual full tails,
+in every terminal group.
+
+\medskip\noindent\textit{An interior target and its two endpoints.}
+Use the first and last target-prefix branches of
+Theorem~\ref{thm:structural-reflected-cubes}
+at the cut \(r=u+Z\). In those two branches the target
+satisfies \eqref{eq:joint-cap-near-low-orbit} at \(t=u\).
+Otherwise its word \(C_L\) below \(r\) satisfies
+\[
+     q_{u-1}\le C_L\le M-1-q_{u-1},
+\]
+where \(M=q_r\) or \(q_{r-1}\) according to whether the
+target digit at \(r\) is below its cap or maximal.
+If all target digits on \([v,v+Z)\) are zero, then
+\eqref{eq:joint-cap-near-low-orbit} holds at \(t=v\).
+In the remaining case choose a positive target digit \(m\)
+in this interval. Set \(w=m+1\) and write
+\(U=C\alpha+Y_U\) using the true target prefix at \(w\).
+Then \(|Y_U|\le e_m\) and its residual is in the closure
+of \(\mathcal J_w(1)\).
+
+Consider the true depth-\((r+1)\) cylinder containing
+\(C\alpha\). If its distance to either endpoint is
+at most \(2e_{j_*}\), use that endpoint's integer
+label \(C_0\). If \(V<q_{r+1}\) is its low label
+and \(\iota\) is its terminal positivity bit, the
+endpoint labels are \(V-q_{r+1}\) and
+\(V-q_r-\iota q_{r+1}\).
+Both have absolute value at most \(q_{r+2}\).
+Thus
+\[
+   U=C_0\alpha+Y'_U,\qquad
+   |Y'_U|\le2e_{j_*}+e_m<3e_{j_*}<2e_{t_{\mathrm e}+Z-1}.
+\]
+All representatives are taken in the local cylinder chart.
+The last bound uses \(j_*-(t_{\mathrm e}+Z-1)=3\)
+and \(e_j>2e_{j+2}\). This is the zero case at
+\(t=t_{\mathrm e}\).
+
+If the distances to both endpoints exceed \(2e_{j_*}\),
+then for every \(i\in[j_*,j_*+L)\) both shifts
+\(-E_{i+1}\) and \(-E_{i+1}+E_i\) stay in that cylinder.
+Indeed their magnitudes are less than \(2e_i\le2e_{j_*}\).
+Thus \(T_+=C-q_{i+1}\) and \(T_-=T_++q_i\)
+keep the common digits through \(r\), for either physical
+parity of \(i\). Write them as \(T_\pm=H_\pm+C_L\)
+with \(H_\pm\) supported on indices at least \(r\)
+and sharing their first high digit.
+Here \(m\ge i+2\) by \eqref{eq:joint-cap-window}.
+
+\medskip\noindent\textit{Interior axes.}
+Use the interior carry pairings of
+Theorem~\ref{thm:structural-reflected-cubes} at any such \(i\).
+For clarity, take \(d=q_{h_\mu}\) and \(Y_j=(s-j)d\).
+Their forward active labels before common low corrections are
+\[
+    W_j^+=q_{i+1}-Y_j,\qquad
+    W_j^-=q_{i+1}-q_i-Y_j .
+\]
+For \(j<s\), the lower part \(q_{i-1}-Y_j\) is below
+\(q_{i-1}\). The top digit at \(i\) increases from
+\(c_i-1\) to \(c_i\) legally. At \(j=s\) it carries
+once and the digit-count difference becomes \(1-c_i\).
+A common incoming lower word, of size less than \(d\)
+and below \(q_{i-2}\), preserves those differences.
+The reflected labels are \(H_\pm+(C_L+Y_j-B_1)\),
+where \(B_1\) is the incoming sum.
+The parenthesized word lies in \([0,M)\), so their
+digit-count difference is constant. This yields
+\((-1)^{s+1}(c_i,0)\).
+
+For the mirror pairing, let \(C'_0\) be the target word
+below \(\mu+1\), and take \(G=q_{b_\mu}\) or \(q_{b_\mu+1}\)
+with the sign of \(-G\alpha\) modulo integers pointing
+toward the farther endpoint of the true zero cylinder
+containing \((C-C'_0)\alpha\) at depth \(\mu+1\).
+The shift moves its distance from both endpoints to
+at least the magnitude of the shift. The two subsequent
+shifts from \(T_\pm\) are smaller than that distance.
+Consequently \(T_\pm-C'_0-G\) have zero digits below
+\(\mu+1\) and concatenate with the incoming base.
+The reflected labels become
+\(W_{s-j}^\pm+(C'_0+G-B_1)\), with the last term
+between zero and \(d\).
+Their difference is \(1\) except for \(j=0\), where
+it is \(1-c_i\). On the forward side the difference
+is constant, since the shared low correction
+\(C_L+B_1+jd-C'_0-G\) lies in \([0,M)\).
+This gives the other axis \((0,-c_i)\).
+
+In both interior pairings the labels on each side
+are positive and smaller than \(q_w\).
+For the forward pairing their sum is \(C\) and
+the forward label is smaller than \(q_{i+2}\le C\).
+For the mirror pairing the base is positive and
+\(T_-\le C-q_{i-1}\), while the extra correction
+is smaller than \(q_{i-1}\).
+Apply the terminal guard of
+Theorem~\ref{thm:structural-reflected-cubes}
+with the orientation that moves \(Y_U\) inward.
+It gives a tail of matching sign and magnitude
+at most \(e_{w+1}/2\) at all vertices. Both tails then
+lie in the common narrower interval \(\mathcal J_w(1)\).
+Their complete remaining digits agree between the
+paired products. The preceding argument works for
+every \(i\) in the last band of \eqref{eq:joint-cap-bands}.
+
+\medskip\noindent\textit{Iteration.}
+Each of the four branches thus has two coordinate
+axes with coefficients from its cap list.
+Since its gcd divides \(g\), a bounded integer combination
+of coefficients in each list gives \(g\).
+The bound on the sum of absolute coefficients depends
+only on \(A,g\), by the finiteness of the distinct subsets
+of \(\{1,\ldots,A\}\).
+At least one witness therefore has phase distance
+\(\gg_{A,g}\Lambda_g\).
+It works in every actual terminal tuple and has
+identical remaining coordinate tails in the two children.
+All witness depths are at most \(\mu+B\).
+The same normalized maximum argument as in
+Theorem~\ref{thm:structural-reflected-cubes} now gives
+\eqref{eq:joint-cap-gcd-power}, since the number of children
+in a terminal group is at most \((A+1)^{(s+1)B}\).
+\end{proof}
+
+\begin{corollary}\label{cor:joint-cap-chen-examples}
+Suppose \(\log q_k=O_\alpha(k)\), \(\log a_k=o(k)\),
+and for every fixed \(s\ge2\) the corresponding window
+count satisfies \(J_s(k)\gg_{\alpha,s}k\), with the same
+integer \(g\). For every fixed \(m_0\) coprime to \(g\),
+the conclusion of Corollary~\ref{cor:chen-full-rosser-digital-chen}
+holds in the digits of \(\alpha\).
+In particular every eventually periodic expansion admits the
+conclusion for fixed moduli coprime to the gcd of the periodic
+tail. Given positive integers \(a,b\), it also holds with
+\(g=\gcd(a,b)\) for arbitrary concatenations of \((a,b)\)
+and \((b,a)\). This includes the \((2,3),(3,2)\) family in
+all fixed moduli, as well as the purely periodic
+\([0;\overline{1,2}]\). For the Pell system it holds in every
+fixed odd modulus.
+\end{corollary}
+
+\begin{proof}
+The stated growth and window bounds turn
+\eqref{eq:joint-cap-gcd-power} into the required power
+at every fixed order for \(\Lambda_g>0\).
+The true paired-tail transfer to the integer setting is
+as in Corollary~\ref{cor:structural-reflected-cubes-applications}.
+For \((m_0,g)=1\), every nontrivial phase pair of modulus
+\(m_0\) has \(\Lambda_g>0\).
+The strict Type~I theorem and the full-square and
+nested-cofactor Type~II theorems therefore apply with
+the same parameters as in the true Rosser argument.
+Their geometric modulus conditions are unchanged.
+
+For a periodic tail take \(L\) to be the maximum of two
+and its period length. Each such band in the tail contains
+an entire period, so its cap gcd is \(g\).
+In the arbitrary two-block concatenations each band of four
+contains both \(a\) and \(b\).
+Alternating caps \(1,2\) have \(g=1\) and \(L=2\), including
+the half diagonal and half antidiagonal phases.
+For constant cap two take \(A=g=2,L=2\).
+\end{proof}
+
+\begin{proposition}[Periodic digit moduli]
+\label{prop:period-cap-even-target-obstruction}
+For \(\alpha=[0;\overline{a_1,\ldots,a_h}]\), put
+\(g=\gcd(a_1,\ldots,a_h)\). The fixed-target assertion in all
+prescribed pairs of digit classes holds when \((m_0,g)=1\).
+If \(d=(m_0,g)>1\), there are infinitely many even targets
+for which every prescribed pair whose class sum is different
+from \(-2\) modulo \(d\) is empty, even among all nonnegative
+integer representations.
+\end{proposition}
+
+\begin{proof}
+The positive assertion is Corollary~\ref{cor:joint-cap-chen-examples}.
+For the obstruction, every partial quotient is divisible by \(g\).
+The continuant recurrence gives \(p_j+q_j\equiv1\pmod g\),
+starting at both indices zero and one. By \eqref{eq:floor}, this yields
+\[
+ z_\alpha(n)\equiv n+\lfloor(n+1)\alpha\rfloor\pmod g .
+\]
+Take \(N=q_j-2\). For \(1\le r<q_j\) the integers
+\(\lfloor r\alpha\rfloor\) and
+\(\lfloor(q_j-r)\alpha\rfloor\) equal their rational
+convergent counterparts. Indeed their nonzero rational
+fractional parts are at least \(1/q_j\) from both
+endpoints, and each perturbation has magnitude smaller
+than \(1/q_j\). The two floors sum to \(p_j-1\).
+Taking \(r=n+1\) gives
+\[
+       z_\alpha(n)+z_\alpha(N-n)
+               \equiv N+p_j-1\equiv -2\pmod g
+        \qquad(0\le n\le N).
+\]
+There are infinitely many even \(q_j\). If all partial quotients
+are even, take odd \(j\). Otherwise odd partial quotients
+occur infinitely often. If all sufficiently late \(q_j\)
+were odd, the recurrence at such an odd partial quotient
+would give an even \(q_j\), a contradiction.
+This proves the claimed absence of digit classes.
+\end{proof}
+
+On the same target subsequence, if both phases are
+integer multiples of \(1/g\), let \(\Delta\) be the
+difference of their representatives in \([0,1)\).
+Up to a constant of modulus one, after twisting by
+\(-\Delta(1+\alpha)\) the reflected phase equals
+\(\mathrm e(-\Delta\{(n+1)\alpha\})\).
+Its normalized magnitude tends to
+\(\bigl|\int_0^1\mathrm e(-\Delta x)\,dx\bigr|>0\),
+since \(|\Delta|<1\).
+Thus these modes also present an actual Fourier
+obstruction, including both the diagonal and
+antidiagonal resonant pairs. The bounded-type
+Haar-to-additive implication of
+Section~\ref{sec:nonperiodic-reflected-gowers} then
+rules out uniform Haar power saving at every fixed
+order \(s\ge2\) for these modes.

@@ -1,0 +1,1690 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,bookmarks=false]{hyperref}
+\usepackage{tcolorbox}
+\newtcolorbox{resultbox}{colback=black!5,colframe=black!5,boxrule=0pt,arc=0pt,left=6pt,right=6pt,top=1pt,bottom=3pt,
+  before skip=\baselineskip,after skip=\baselineskip}
+\newenvironment{resbox}{}{}
+\setcounter{tocdepth}{1}
+\usepackage[title,titletoc]{appendix}
+\newcommand{\paperMSC}{\par\medskip\noindent\textit{2020 Mathematics Subject Classification.} 11P32, 11N05, 11A63, 11B85, 11L20.}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmAp}{Theorem A$'$}
+\newtheorem*{corApp}{Corollary A$''$}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{corC}{Corollary C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\e}{\mathrm e}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\fS}{\mathfrak S}
+\newcommand{\fM}{\mathfrak M}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\tbMa}{\mathfrak M}
+\newcommand{\tbmi}{\mathfrak m}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bep}{\boldsymbol\epsilon}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+
+\title{Primes with automatic conditions:\\ powers of two and Piatetski-Shapiro sequences}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study two thin variants of the Goldbach problem with digital conditions on the primes. First, assuming the generalized Riemann
+hypothesis for Dirichlet $L$-functions, every sufficiently large even integer $N$ is a sum $p+p'+2^{k_1}+\dots+2^{k_K}$ with $K=62000$,
+where the primes $p,p'$ have prescribed values of the Thue--Morse sequence; for the binary problem $N=p+p'$ with these conditions there
+are infinitely many exceptions $N=2^M$. For general automatic sequences, again under GRH, we bound the number of representations from
+below by a structured main term, and we show that for $2$-automatic sequences $a,b$ such that the primes with $a(p)=c$ and those with
+$b(p)=c'$ have positive lower relative density, every sufficiently large even $N$ is $p+p'$ plus a bounded number of powers of two,
+with primes $p,p'$ such that $a(p)=c$ and $b(p')=c'$. Second, for $1<c<1+\varepsilon_0$ the Thue--Morse sequence takes the values
+$\pm1$ equally often on the Piatetski-Shapiro primes $p=\lfloor n^c\rfloor$, with a power saving; the same holds for
+$\e(\theta s_q(p))$ whenever $(q-1)\theta\notin\Z$ and for the Rudin--Shapiro sequence, and, for every irrational $\alpha>1$, along
+the primes in the Beatty sequence $\lfloor\alpha n+\beta\rfloor$ (with a power saving when $\alpha$ has finite irrationality type).
+The first part rests on the structure theory of automatic sequences and on a circle method for the resulting cell functions, with a
+minor arc bound and a major arc asymptotic valid for every $N$; the second part rests on a bilinear estimate for digital functions
+that tolerates a smooth non-linear phase.
+\paperMSC
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Gelfond's problem on the digit sum of primes, solved by Mauduit and Rivat \cite{MR10}, and its extensions to the Rudin--Shapiro
+sequence \cite{MR15} and to all automatic sequences \cite{Mu17} show that the primes are independent of digital structure, up to
+explicit local corrections. Parts~I and~II of the series on the Goldbach problem for automatic sequences \cite{I,II} use this for
+additive problems: representations $N=p+p'$ with $a(p)=c$ and $b(p')=c'$ for automatic sequences $a,b$, for almost all $N$ in
+Part~I, and Chen's theorem with a digital condition on the prime in Part~II. We cite \cite{I} and \cite{II} as Part~I and Part~II.
+
+Here we consider two thin variants. In the first, the binary problem is relaxed by a bounded number of powers of two, as in Linnik's
+approximation to Goldbach's problem; this gives results for \emph{every} large even $N$. In the second, the prime itself runs over a
+thin set, the Piatetski-Shapiro sequence $\lfloor n^c\rfloor$ or a Beatty sequence. The two parts are independent and can be read
+separately. Both rest on exponential sums of digital functions along the primes with an additional phase: a linear one in the first
+part, where the sums are only needed on the small set where the exponential sum over the powers of two is large, and a smooth
+non-linear one in the second.
+
+\subsection{Primes and powers of two}\label{la:sec:stmt}
+Linnik showed that every large even integer is a sum of two primes and a bounded number $K$ of powers of two; the known values of $K$
+are recalled in \S\ref{sec:intro:lit}. We impose digital conditions on the two primes. Throughout the first part we use the
+following notation.
+$N$ is a large even integer, $K\ge2$ is fixed, and
+\[
+L=\Bigl\lfloor\log_2\frac N{K\log N}\Bigr\rfloor,\qquad G(\alpha)=\sum_{k=1}^L\e(2^k\alpha),\qquad
+n_{\mathbf k}=N-2^{k_1}-\dots-2^{k_K}\quad(\mathbf k\in[1,L]^K).
+\]
+So $N(1-1/\log N)\le n_{\mathbf k}\le N$ and $n_{\mathbf k}$ is even. For $0<\lambda<1$ put
+\[
+\cA_\lambda=\{\alpha\in[0,1):\ |G(\alpha)|\ge\lambda L\},\qquad
+I(\lambda)=\tfrac{1+\lambda}2\log(1+\lambda)+\tfrac{1-\lambda}2\log(1-\lambda),\qquad \gamma(\lambda)=\frac{I(\lambda)}{\log2}.
+\]
+$\gamma$ increases from $0$ to $1$ on $[0,1)$. $t(n)=(-1)^{s_2(n)}$ is the Thue--Morse sequence. We write
+\[
+S(\alpha)=\sum_{2<p\le N}\log p\,\e(p\alpha),\qquad T(\alpha)=\sum_{2<p\le N}t(p)\log p\,\e(p\alpha),\qquad
+I_2=\int_0^1|S(\alpha)G(\alpha)|^2\,d\alpha .
+\]
+$C_0=\prod_{p>2}(1-(p-1)^{-2})=0.66016\ldots$ and $\fS(n)=2C_0\prod_{p\mid n,\ p>2}\frac{p-1}{p-2}$ for even $n$.
+
+For signs $\epsilon_1,\epsilon_2\in\{\pm1\}$ let
+\[
+r_K(N)=\sum_{\mathbf k\in[1,L]^K}\ \sum_{\substack{p+p'=n_{\mathbf k},\ p,p'>2\\ t(p)=\epsilon_1,\ t(p')=\epsilon_2}}\log p\,\log p' .
+\]
+
+\begin{resultbox}
+\begin{theorem}[Thue--Morse Linnik--Goldbach]\label{la:thm:TM}
+Assume GRH for Dirichlet $L$-functions. Let $\sigma>0$ be such that the input \textup{(U$_t$)} of \S\ref{la:sec:inputs} holds,
+let $0<\lambda<1$ with $\gamma(\lambda)>1-2\sigma$, and let
+\[
+K>2+\frac{\log\bigl((2+|\epsilon_1+\epsilon_2|)c_I/(2C_0)\bigr)}{\log(1/\lambda)} ,
+\]
+with $c_I$ the constant of \textup{(I2)}. Then $r_K(N)\ge c\,NL^K$ for every sufficiently large even $N$, with $c=c(K,\lambda)>0$.
+With $\sigma=2.35\cdot10^{-4}$ and $c_I=10.93$ one may take $K=62000$ for every $(\epsilon_1,\epsilon_2)$, and $K=49500$ if
+$\epsilon_1=-\epsilon_2$. So every large even $N$ is
+\[
+N=p+p'+2^{k_1}+\dots+2^{k_K},\qquad t(p)=\epsilon_1,\ t(p')=\epsilon_2,\qquad K=62000 .
+\]
+\end{theorem}
+\end{resultbox}
+
+The value $\sigma=2.35\cdot10^{-4}$ is the exponent that Mauduit--Rivat \cite[Theorem~1]{MR15} (equivalently M\"ullner's Theorem~4.3)
+gives for $t$ (\S\ref{la:sec:inputs}). The binary problem has exceptions here: for $N=2^M$ with $(-1)^M=\epsilon_1\epsilon_2$ there is
+no representation $N=p+p'$ with $p$ odd, $t(p)=\epsilon_1$, $t(p')=\epsilon_2$, since $t(n)t(2^M-n)=(-1)^{M+1}$ for odd $n$. After
+adding powers of two these exceptions are gone.
+
+\begin{remark}[GRH]\label{la:rmk:grh}
+In Theorem~\ref{la:thm:TM}, GRH enters only through the classical major arcs \textup{(I1)}. An unconditional version
+should follow from Gallagher's treatment of the major arcs with a possible exceptional zero, since only moduli up to $N^{\delta}$ with
+$\delta$ slightly larger than $2\sigma$ are needed.
+\end{remark}
+
+For general automatic sequences $a,b$ the same argument, again under GRH, bounds the number of representations from below by a
+structured main term, which depends only on the structured parts of $a$ and $b$ in the decomposition of Part~I, minus an error of
+relative size $3c_I\lambda^{K-2}$ (Theorem~\ref{la:thm:gen}). The rigid exceptions of the binary problem, such as $N=2^M$ above, come
+from the non-degenerate parts and do not enter the main term. Obstructions that come from congruences or from the leading digits do
+enter it. For $2$-automatic sequences, a bounded number of further powers of two, of arbitrary size, moves $N$ into a good residue
+class modulo a power of $2$ and a good window of leading digits, while the odd moduli are averaged by the powers of two themselves
+(Sections~\ref{la:sec:obs}--\ref{la:sec:steer}). This gives the following theorem.
+
+\begin{resultbox}
+\begin{theorem}\label{thm:intro:base2}
+Assume GRH for Dirichlet $L$-functions. Let $a,b$ be $2$-automatic sequences and $c,c'$ values such that the primes $p$ with $a(p)=c$
+and the primes $p$ with $b(p)=c'$ both have positive lower relative density among all primes. There is $K_*=K_*(a,b,c,c')$ such that
+every sufficiently large even $N$ is
+\[
+N=p+p'+2^{k_1}+\dots+2^{k_{K'}}\quad\text{with primes }p,p',\quad k_i\ge1,\quad K'\le K_*,\quad a(p)=c,\ b(p')=c' .
+\]
+\end{theorem}
+\end{resultbox}
+
+This is Theorem~\ref{la:thm:steer} together with Lemma~\ref{la:lmm:H}, applied with $w=w_0(a,b)$. Only the parity obstruction remains:
+an odd $N$ would need $p=2$ or $p'=2$. The value of $K_*$ is not explicit; for Thue--Morse no steering is needed, and
+Theorem~\ref{la:thm:TM} gives $K=62000$. In Theorem~\ref{thm:intro:base2}, GRH enters through the major arc estimate of
+Lemma~\ref{tbp:lmm:major}, for moduli up to $N^{1/20}$; Remark~\ref{la:rmk:grh} concerns Theorem~\ref{la:thm:TM} only.
+
+\subsection{Piatetski-Shapiro and Beatty primes}\label{sec:intro:ps}
+We write $\e(y)=\exp(2\pi iy)$, $\|y\|$ for the distance to the nearest integer, and $\psi(y)=y-\lfloor y\rfloor-\frac12$.
+Further, $t(n)=(-1)^{s_2(n)}$ is the Thue--Morse sequence and $r(n)=(-1)^{e_{11}(n)}$ the Rudin--Shapiro sequence, where
+$e_{11}(n)$ counts the (possibly overlapping) blocks $11$ in the binary expansion of $n$. For $c>1$ put $\gamma=1/c$,
+$\cP_c=\{\lfloor n^c\rfloor:n\ge1\}$ and $\pi_c(x)=\#\{p\le x:p\in\cP_c\}$. As in Part~II, $a\sim A$ means $A\le a<2A$.
+
+\begin{definition}\label{ps:def:adm}
+A function $f:\Z_{\ge0}\to\mathbb C$ is \emph{admissible} if $f=\e(\theta s_q(\cdot))$ for some base $q\ge2$ and some real
+$\theta$ with $(q-1)\theta\notin\Z$. Thue--Morse is the case $q=2$, $\theta=\frac12$.
+\end{definition}
+
+\begin{resultbox}
+\begin{thmAp}
+For every admissible $f$ there is $\varepsilon_0=\varepsilon_0(f)\in(0,\frac1{400}]$ such that for every $c\in(1,1+\varepsilon_0)$
+\[
+\sum_{p\le x,\ p\in\cP_c}f(p)\ll_{c,f}x^{\gamma-\varepsilon_0}\qquad(x\ge2).
+\]
+\end{thmAp}
+\end{resultbox}
+
+\begin{resultbox}
+\begin{thmA}[Thue--Morse along Piatetski-Shapiro primes]
+Let $\varepsilon_0=\varepsilon_0(t)$. For $c\in(1,1+\varepsilon_0)$ and $\epsilon\in\{1,-1\}$,
+\[
+\#\{p\le x:\ p\in\cP_c,\ t(p)=\epsilon\}=\tfrac12\pi_c(x)+O_c(x^{\gamma-\varepsilon_0}).
+\]
+Consequently $\#\{p\le x: p\in\cP_c,\ t(p)=\epsilon\}\sim x^\gamma/(2\log x)$ and $\#\{n\le X:\lfloor n^c\rfloor\text{ prime},\
+t(\lfloor n^c\rfloor)=\epsilon\}\sim X/(2c\log X)$.
+\end{thmA}
+\end{resultbox}
+
+\begin{resultbox}
+\begin{corApp}
+Let $q\ge2$ and $m\ge2$ with $\gcd(m,q-1)=1$. There is $\varepsilon_0(q,m)>0$ such that for $c\in(1,1+\varepsilon_0)$ and every
+$a\in\Z$,
+$\#\{p\le x:\ p\in\cP_c,\ s_q(p)\equiv a\ (\mathrm{mod}\ m)\}=\frac1m\pi_c(x)+O_c(x^{\gamma-\varepsilon_0})$.
+\end{corApp}
+\end{resultbox}
+
+\begin{resultbox}
+\begin{thmB}[Beatty primes]
+Let $f$ be admissible, $\alpha>1$ irrational, $\beta\in\R$, and $\mathcal B=\{\lfloor\alpha n+\beta\rfloor:n\ge1\}$.
+\begin{enumerate}
+\item[(i)] $\sum_{p\le x,\,p\in\mathcal B}f(p)=o(\pi(x))$. In particular
+  $\#\{p\le x:p\in\mathcal B,\ t(p)=\epsilon\}=\pi(x)/(2\alpha)+o(\pi(x))$.
+\item[(ii)] Suppose $\|h/\alpha\|\ge C_\alpha h^{-\tau}$ for all integers $h\ge1$, for some $\tau\ge1$ and $C_\alpha>0$. Then
+  $\sum_{p\le x,\,p\in\mathcal B}f(p)\ll_{f,\alpha}x^{1-\delta}$ with $\delta=\min(2\varepsilon_0(f),1/(\tau+1))$.
+\end{enumerate}
+\end{thmB}
+\end{resultbox}
+
+\begin{resultbox}
+\begin{corC}[Rudin--Shapiro]
+Theorem~A$'$ (hence the analogue of Theorem~A) and Theorem~B hold for $f=r$, with some absolute $\varepsilon_0(r)>0$.
+\end{corC}
+\end{resultbox}
+
+Corollary~C rests on the state-function form of Proposition~T in Part~II (Propositions~14.6 and~14.7 there); see
+\S\ref{ps:sec:RS}.
+
+\subsection{Earlier work}\label{sec:intro:lit}
+\emph{Powers of two.}
+Linnik's theorem: Linnik (1951, 1953), Gallagher \cite{Gal}, Liu--Liu--Wang ($K=54000$), Heath-Brown--Puchta \cite{HBP} ($K=7$ under
+GRH, $13$ unconditionally), Pintz--Ruzsa ($K=8$ under GRH, 2003; $K=8$ unconditionally, 2020), Johnston--Trudgian \cite{JT} ($K=6$ under GRH),
+Li--Liu \cite{LL} ($K=6$ unconditionally, $5$ under GRH; preprint). Variants with other sparse sets (Fibonacci and Lucas numbers, Sun
+2026) and with prime powers (Waring--Goldbach--Linnik) exist. We found no Linnik--Goldbach result with digital conditions on the primes
+(Thue--Morse, digit sums, missing digits, Piatetski-Shapiro primes) and no Romanov-type result with such conditions. The digital inputs are Mauduit--Rivat \cite{MR10,MR15} and M\"ullner (Theorem~M of Part~I,
+arXiv:1602.03042).
+
+\emph{Piatetski-Shapiro and Beatty primes.}
+\begin{itemize}
+\item \emph{Mauduit--Rivat} \cite{MR10} prove that $s_q(p)$ is equidistributed in residue classes, and that
+  \[\sum_{n\le x}\Lambda(n)\e(\theta s_q(n)+\vartheta n)\ll x^{1-\sigma}\]
+  uniformly in $\vartheta$ when $(q-1)\theta\notin\Z$. This is the case $h=0$ of Proposition~\ref{ps:prp:Lambda} below (we reprove it with a much smaller exponent, through Part~II). The
+  new point here is the non-linear phase $hn^\gamma$, which is what the restriction to $\cP_c$ produces.
+\item \emph{Müllner--Spiegelhofer} \cite{MS} (normality of $t$ along $\lfloor n^c\rfloor$, $1<c<3/2$) and \emph{Spiegelhofer} \cite{Spi}
+  (level of distribution of $t$; asymptotic for $t(\lfloor n^c\rfloor)$, $1<c<2$) evaluate the digital function at the
+  non-linear argument $\lfloor n^c\rfloor$ and do not involve primes. In our problem the argument is $p$ itself, and the
+  Piatetski-Shapiro condition enters only through the smooth weights $\e(hp^\gamma)$. Neither problem contains the other.
+\item \emph{Deshouillers, Drmota, Müllner, Shubin and Spiegelhofer} (arXiv 2211.01422) treat synchronising automatic
+  sequences along Piatetski-Shapiro sequences, including a prime number theorem for $a(\lfloor p^c\rfloor)$ (for synchronizing $a$ and every non-integer $c>1$, their
+  Theorem~1.4). There the prime
+  is fed into a non-linear map before the digits are read, which is a different problem.
+
+\item Digit sums along $\lfloor n^c\rfloor$ with $k$-free conditions (Ayachi--Wannes--Zouari, Proc.\ Romanian Acad.\
+  Ser.~A~26 (2025)) involve no primes. Maier--Rassias (Commun.\ Contemp.\ Math.\ 25 (2023)) combine two Piatetski-Shapiro
+  primes with a third, missing-digit prime in the ternary Goldbach problem. The digit condition is on a different prime.
+\item The Piatetski-Shapiro prime number theorem $\pi_c(x)\sim x^\gamma/\log x$ is \cite{PS53} for $1<c<12/11$. The asymptotic is
+  now known up to $c<2817/2426$ \cite{RS01}; a 2025 preprint (arXiv 2505.10391) claims $c<6/5$. We use it only
+  for the ``$\sim$'' statements in Theorem~A.
+
+\end{itemize}
+We found no result on $a(p)$ for $p$ running over Piatetski-Shapiro primes, nor on digital functions
+along Beatty primes.
+
+\subsection{Piatetski-Shapiro primes: method and constants}\label{ps:sec:method}
+\begin{enumerate}
+\item \emph{Reduction} (\S\ref{ps:sec:red}). Expand $\mathbf 1_{\cP_c}(p)=(p+1)^\gamma-p^\gamma+\psi(-(p+1)^\gamma)-\psi(-p^\gamma)$
+  with Vaaler's polynomial of length $H=x^{1-\gamma+\delta}$.
+  \begin{itemize}
+  \item The twisted part needs $\sum_{P<p\le y}f(p)\e(hp^\gamma)\ll P^{1-\eta_A}$ for $1\le|h|\le H$.
+  \item The majorant part does not involve $f$. Since it is a sum of non-negative terms, it may be extended from primes to all
+    integers; the second derivative test then bounds it (Lemma~\ref{ps:lmm:M}). The classical Piatetski-Shapiro prime sums
+    are therefore \emph{not} needed.
+  \end{itemize}
+\item \emph{Prime sums} (\S\ref{ps:sec:Lambda}). Use Vaughan's identity with $U=V=x^{1/5}$.
+  \begin{itemize}
+  \item Type~I sums with $a\le x^{\xi_f}$ are handled by local linearisation and a uniform short-interval Fourier bound for $f$
+    (Lemma~\ref{ps:lmm:I0}).
+  \item All other sums are bilinear with both variables $\ge x^{\xi_f}/2$. They go through Theorem~\ref{ps:thm:IIphi}, which is
+    Part~II's Theorem~8.2 (at $D=1$) with a phase.
+  \end{itemize}
+\item \emph{The phase} (\S\ref{ps:sec:Tphi}). Part~II's Proposition~T (Prop.~6.3) with a phase in the class $\cP_3(N)$ holds with
+  the same exponent. Only Lemma~6.6 changes, through Lemma~\ref{ps:lmm:PC}.
+\end{enumerate}
+
+\emph{Dependence of the constants.}
+\begin{itemize}
+\item $\eta(\varepsilon;f)$ is the exponent of Part~II, Proposition~6.3. It depends on $\varepsilon$, $q$ and $f$ (through
+  $C_0=\lceil400/\varepsilon\rceil$ (not the constant $C_0$ of \S\ref{la:sec:stmt}), $J$, $\gamma_0$ and the constants of (A3)).
+\item $\eta'(\varepsilon;f)=\eta/5$ (Theorem~\ref{ps:thm:IIphi}).
+\item $\sigma_f$ is the exponent of the short-interval Fourier bound (Lemma~\ref{ps:lmm:Gq}); $\xi_f=\min(\frac1{20},\sigma_f/5)$.
+\item $\eta_A(f)=\min(\eta'(\xi_f/2;f)/2,\ \xi_f/2,\ \frac1{100})$ (Proposition~\ref{ps:prp:Lambda}).
+\item $\varepsilon_0(f)=\eta_A/4$, and the exponent saving in Theorem~A$'$ is $\delta=\varepsilon_0$ for every $c$.
+\end{itemize}
+None of these depends on $\gamma$, $h$ or the linear coefficient $\vartheta$. The phase enters Proposition~T only through
+membership in $\cP_3(N)$, and the extra error is $C_\varepsilon x^{-391}$, uniformly over that class
+(Lemma~\ref{ps:lmm:vdcphi}). The dependence on $c$ in ``$\ll_c$'' comes only from the factor $(1-\gamma)^{-1/2}$ in
+Lemma~\ref{ps:lmm:M}, and from the size of $x$ beyond which the estimates hold.
+
+\subsection{Piatetski-Shapiro primes: external inputs}\label{ps:sec:inputs}
+Besides Part~II we use only textbook facts.
+\begin{itemize}
+\item Vaaler's lemma \cite[Thm.~A.6]{GK};
+\item the second derivative test \cite[Thm.~2.2]{GK}, also \cite[Thm.~5.9]{Ti};
+\item the truncated Perron formula \cite[Ch.~17, first lemma]{Dav}, as quoted in Part~II, proof of Theorem~5.3, Step~3;
+\item Vaughan's identity (derived in Lemma~\ref{ps:lmm:vaughan});
+\item for Theorem~B(i) only, Vinogradov's theorem that $\sum_{p\le x}\e(p\theta)=o(\pi(x))$ for irrational $\theta$ \cite{Vin}, see
+  \cite[Ch.~25]{Dav};
+\item for the ``$\sim$'' statements in Theorem~A only, \cite{PS53}.
+\end{itemize}
+
+\subsection{Organisation}\label{sec:intro:org}
+Section~\ref{sec:prelim} recalls the structure decomposition of Part~I and proves, at a level that grows with $X$, a minor arc bound
+(Lemma~\ref{tbp:lmm:minor}) and, under GRH, a major arc asymptotic valid for every $N$ (Lemma~\ref{tbp:lmm:major}).
+Sections~\ref{la:sec:G}--\ref{la:sec:steer} prove Theorems~\ref{la:thm:TM} and~\ref{thm:intro:base2}: the large values of the
+exponential sum over the powers of two (Section~\ref{la:sec:G}), the inputs (Section~\ref{la:sec:inputs}), the Thue--Morse case
+(Section~\ref{la:sec:proofTM}), the master inequality for general automatic sequences (Section~\ref{la:sec:gen}), the local
+obstructions (Section~\ref{la:sec:obs}) and the steering argument (Section~\ref{la:sec:steer}). The point of the first part is that
+the non-degenerate part of a digital condition never has to be controlled for an individual $N$: the factor $|G|^K$ damps it off the
+set where $|G|$ is large, and this set is so small that a uniform bound for the exponential sum along the primes suffices on it
+(Remark~\ref{la:rmk:reuse}). Sections~\ref{ps:sec:red}--\ref{ps:sec:proofs} prove Theorems~A$'$, A, B and Corollaries~A$''$, C.
+Section~\ref{sec:concl} discusses the size of the constants, the numerical checks and some open questions, and
+Appendix~\ref{app:files} lists the ancillary files.
+
+\section{Preliminaries: the structure of automatic sequences}\label{sec:prelim}
+
+\subsection{Notation from Part~I}\label{sec:prelim:not}
+We recall the notation of Part~I, \S5. Let $k\ge2$, let $a,b$ be $k$-automatic and $c,c'$ values, and let $w\ge w_0(a,b)$, the largest
+prime factor of $M_0(a)M_0(b)$, with the integers $M_0$ of Part~I, Theorem~4.1. Put $W=W_w=\prod_{\ell\le w}\ell$,
+$\omega_1(n)=\mathbf 1[n\text{ prime}]$ and, for $n\ge2$, $\omega_2(n)=\frac W{\phi(W)}\frac{\mathbf 1[(n,W)=1]}{\log n}$. Let
+$\psi_a=\mathbf 1[a=c]$, $\psi_b=\mathbf 1[b=c']$ and
+\[
+R_j(N)=\sum_{\substack{n_1+n_2=N\\ n_1,n_2\ge2}}\omega_j(n_1)\omega_j(n_2)\psi_a(n_1)\psi_b(n_2)\qquad(j=1,2).
+\]
+Then $R_1(N)=R(N)$ is the number of representations $N=p+p'$ with $a(p)=c$ and $b(p')=c'$, and $M_w(N)=\fS_w(N)R_2(N)$ is the main
+term of Part~I, Definition~2.1, where $\fS_w(N)=\prod_{\ell>w}\bigl(1+c_\ell(N)/(\ell-1)^2\bigr)$ is the singular series over the primes
+$\ell>w$, and $Z_N(w)$ is the local count of that definition.
+
+A \emph{cell} of modulus $Q$ in $[2,X)$ is a set $\kappa=I\cap\{n\equiv r\ (\mathrm{mod}\ Q)\}$ with $I\subseteq[2,X)$ an interval, and
+a \emph{cell function} is a finite combination $\sum_\kappa\phi_\kappa\mathbf 1_\kappa$ with disjoint cells and $0\le\phi_\kappa\le1$.
+Proposition~5.5 of Part~I writes $\psi_a=\Phi_a+U_a+E_a$ on $[2,X)$, where $\Phi_a$ is a cell function, $U_a$ is a bounded combination of
+non-degenerate representations, with exponential sums $\sum_n\omega_j(n)U_a(n)\e(n\alpha)$ that are $O(X^{1-\sigma_1})$ uniformly in
+$\alpha$, and $E_a$ vanishes outside a set $\mathcal B_a$ of small weight; by construction $E_a=\psi_a$ and $\Phi_a=U_a=0$ on
+$\mathcal B_a$. There the two levels $\lambda_1,\lambda_2$ of the construction (the number of leading digits read and the length of the
+synchronizing block) are fixed; below they grow like $\log X$. For two cell functions put $R^\Phi_j=(\omega_j\Phi_a)*(\omega_j\Phi_b)$,
+as in Part~I, Proposition~5.6. For a pair of cells $(\kappa,\kappa')$ of modulus $Q$ and $Q^*=\mathrm{lcm}(Q,W)$, $G_j(N;\kappa,\kappa')$
+is the count of Part~I, Lemma~5.8, $\rho_{\kappa\kappa'}(N)$ is the number of admissible classes modulo $Q^*$ and
+$\mathcal J_{\kappa\kappa'}(N)$ the logarithmic weight of its proof; $A_r(q,a)$ is defined in Part~I, \S5.5, and Lemma~5.7 of Part~I
+evaluates the singular series formed with it. Theorem~M is M\"ullner's prime number theorem for automatic sequences \cite{Mu17}, in
+the form uniform in additive twists stated in Part~I.
+GRH means the generalized Riemann
+hypothesis for Dirichlet $L$-functions; we use it only in the form
+\begin{equation}\label{tbp:eq:grh}
+\pi(y;m,s)=\frac{\mathrm{li}(y)}{\phi(m)}+O\bigl(y^{1/2}\log(my)\bigr)\qquad(y\ge2,\ (s,m)=1),
+\end{equation}
+uniformly in $m$, for moduli $m\le X^{1/5}$. This follows from $\psi(y;m,s)=y/\phi(m)+O(y^{1/2}\log^2y)$ for $m\le y$ \cite[Ch.~20]{Dav}
+by partial summation; for $m>y$ it is trivial.
+
+What the first part needs beyond Part~I is a circle method for the whole cell functions, whose major arc estimate holds for
+\emph{every} $N$ and uses moduli up to $X^{1/20}$; in Part~I the cells are treated one by one, for almost all $N$. We give it in the
+rest of this section, with proofs, for levels $\lambda_1=\lambda_2\asymp\log X$, the setting of Theorem~\ref{la:thm:gen}. A fixed level
+suffices for the theorems of this paper (Remark~\ref{la:rmk:fixed}); the same proofs then apply with fewer cells. Only the decomposition (i)--(iii)
+of \S\ref{tbp:sec:par}, the model formula~\eqref{tbp:eq:model} and Lemmas~\ref{tbp:lmm:minor} and~\ref{tbp:lmm:major} are used later.
+In this section and in \S\ref{la:sec:genproof} the letter $c$ denotes also the parameter $c=\frac1{100}\min(\sigma_1,\delta_0)$ of
+\S\ref{tbp:sec:par}; the values of $a$ and $b$ are always written $c,c'$ together.
+\subsection{What changes against Part~I}\label{tbp:sec:idea}
+Two features of the proof of Theorem~5.1 of Part~I change here.
+\begin{itemize}
+\item The small part $E$ of Proposition~5.5 of Part~I has relative weight $\theta_0^{\lambda_1}+k^{-\eta\lambda_2}$ with fixed $\lambda_i$. We
+now take $\lambda_i\asymp c\log X$. The weight becomes $X^{-c_2}$, the number of cells $X^{O(c)}$ and the modulus $Q$ of the cells $X^{O(c)}$.
+\item Lemma~5.8 of Part~I was applied cell pair by cell pair, with Siegel--Walfisz. With $X^{O(c)}$ cells this is too wasteful.
+Instead we run the circle method once for the whole cell functions. The structured frequencies are the fractions whose denominator
+divides $Q^*m$ with $m\le P$; they form the major arcs. On the remaining arcs the cell function is expanded in additive characters
+modulo $Q$, and every shifted frequency is a minor arc for Vinogradov's estimate.
+\end{itemize}
+
+\subsection{Parameters and the decomposition}\label{tbp:sec:par}
+Let $\sigma_1>0$ be the exponent of Proposition~5.5(ii) of Part~I, and $\theta_0<1$, $\eta>0$ the constants of (5) and~(4) of Part~I, each taken as the worse of the values for $a$ and for $b$. Let $k$ denote the base of
+Proposition~3.1 of Part~I for the sequence in question, and put $\mu=\min(\log(1/\theta_0)/\log k,\ \eta)$ (again the
+minimum over $a$ and $b$; we may and do assume $\eta\le1$, so that $\mu\le1$). Put
+\[
+\delta_0=\tfrac1{40},\qquad P=X^{\delta_0},\qquad c=\tfrac1{100}\min(\sigma_1,\delta_0),\qquad \lambda_1=\lambda_2=\lfloor c\log_kX\rfloor .
+\]
+In the proof of Proposition~5.5 of Part~I all bounds are explicit in $\lambda_1,\lambda_2$. The constants come from Theorem~M (uniform
+in $q$, $R$ and the frequency; here $R_\beta\le X^{O(1)}$ grows with $\lambda_1$, which this uniformity allows), from (5) and~(4) of Part~I, and from the boundedly many data $(i,q_1,D)$ and coefficients $|\widehat\psi(D)|\le1$. Two inputs are stated in
+\S4.2 of Part~I for a fixed modulus and are used here for the moduli $k^{\lambda_2}$ and $ek^{\lambda_2}$, $e\mid W$; both hold
+uniformly in the modulus $Q'$:
+\begin{itemize}
+\item (W1) holds with an absolute implied constant for all $Q'\le|I|$: if $|I|\ge Q'X^{1/2}$, Brun--Titchmarsh gives
+$\le2|I|/(\phi(Q')\log(|I|/Q'))\le4|I|/(\phi(Q')\log X)$, and otherwise the count is $\le|I|/Q'+1\le X^{1/2}+1$;
+\item Proposition~4.5 of Part~I, with the twist $\e(n\alpha)$, holds uniformly in $Q'$, since the congruence $n\equiv b\ (Q')$ is
+detected by the average $Q'^{-1}\sum_{t\bmod Q'}\e(t(n-b)/Q')$, which turns it into a supremum over shifted frequencies at no cost.
+\end{itemize}
+So, with these $\lambda_i$, for $X\ge X_0$:
+\begin{enumerate}
+\item[(i)] $\Phi_a$ is a cell function of modulus $Q_a=k^{\lambda_2}D_a\le X^cD_a$; on each of the at most $k^{\lambda_1}\le X^c$ intervals $I_\beta$
+it is $g_\beta(n\bmod Q_a)$ with $0\le g_\beta\le1$;
+\item[(ii)] $\sup_\alpha|\sum_n\omega_j(n)U_a(n)\e(n\alpha)|\ll k^{\lambda_1+\lambda_2}X^{1-\sigma_1}\le X^{1-\sigma_1/2}$;
+\item[(iii)] $\sum_{n\in\mathcal B_a}\omega_j(n)\ll X^{1-c_2}$ with $c_2=c\mu/2$, since
+$(\theta_0^{\lambda_1}+k^{-\eta\lambda_2})X/\log X+k^{\lambda_1+\lambda_2}X^{1/2}\ll X^{1-2c_2}$.
+\end{enumerate}
+The same holds for $b$. Let $Q=\mathrm{lcm}(Q_a,Q_b)$ and $Q^*=\mathrm{lcm}(Q,W)$. Refining the classes, $\Phi_a$ and $\Phi_b$ are cell
+functions of modulus $Q$, on each $I_\beta$ of the form $g_\beta(n\bmod Q)$, and for $X\ge X_0$
+\[
+Q\le Q^*\le X^{3c},\qquad \tau(Q^*)\le X^{c},\qquad \#\{\text{cells of }\Phi_a\},\ \#\{\text{cells of }\Phi_b\}\le X^{4c}.
+\]
+
+\subsection{The cells: the model}\label{tbp:sec:model}
+For a pair of cells $(\kappa,\kappa')$, the count $G_2(N;\kappa,\kappa')$ is computed elementarily, as in the proof of
+Lemma~5.8 of Part~I: $G_2=(W/\phi(W))^2\rho_{\kappa\kappa'}(N)\mathcal J_{\kappa\kappa'}(N)/Q^*+O(Q^*)$. Summing over the $\le X^{8c}$ pairs,
+\begin{equation}\label{tbp:eq:model}
+R^\Phi_2(N)=\Bigl(\frac W{\phi(W)}\Bigr)^2\frac1{Q^*}\sum_{\kappa,\kappa'}\phi_\kappa\phi'_{\kappa'}\rho_{\kappa\kappa'}(N)\mathcal J_{\kappa\kappa'}(N)+O(X^{11c})
+\qquad\text{for every }N .
+\end{equation}
+
+\subsection{The cells: the primes}\label{tbp:sec:primes}
+Let $S(\alpha)=\sum_{n<X}\omega_1(n)\Phi_a(n)\e(n\alpha)$ and $S'$ the same for $\Phi_b$; then $R^\Phi_1(N)=\int_0^1SS'\e(-N\alpha)\,d\alpha$. Let
+$\mathfrak Q$ be the set of $q=q_1m$ with $q_1\mid Q^*$ and $m\le P$, and let $\tbMa^*$ be the union of the arcs $|\alpha-a/q|\le P/X$ with
+$q\in\mathfrak Q$, $(a,q)=1$; let $\tbmi^*$ be the rest. Since $q\le Q^*P\le X^{2\delta_0}$, distinct fractions are $\ge X^{-4\delta_0}$ apart, so the
+arcs are disjoint. There are at most $\tau(Q^*)P$ denominators, each $\le Q^*P$, so
+\begin{equation}\label{tbp:eq:measure}
+|\tbMa^*|\le\frac{2\tau(Q^*)Q^*P^3}X\le X^{-1+3\delta_0+5c}.
+\end{equation}
+
+\begin{lemma}[minor arcs]\label{tbp:lmm:minor}
+$\sup_{\alpha\in\tbmi^*}|S(\alpha)|\ll X^{1-\delta_0/4}$, unconditionally.
+\end{lemma}
+
+\begin{proof}
+On $I_\beta$ write $g_\beta(n\bmod Q)=\sum_{t\bmod Q}\hat g_\beta(t)\e(tn/Q)$. By Cauchy--Schwarz, Parseval and $0\le g_\beta\le1$,
+\[
+\sum_t|\hat g_\beta(t)|\le Q^{1/2}\Bigl(\sum_t|\hat g_\beta(t)|^2\Bigr)^{1/2}\le Q^{1/2}.
+\]
+So
+\[
+|S(\alpha)|\le\sum_\beta\sum_t|\hat g_\beta(t)|\Bigl|\sum_{p\in I_\beta}\e\bigl(p(\alpha+t/Q)\bigr)\Bigr| .
+\]
+Fix $t$, and let $b/q$ be given by Dirichlet's theorem: $q\le X/P$, $|\alpha+t/Q-b/q|\le P/(qX)$. If $q\le P$, then $\alpha$ lies within $P/X$ of
+$b/q-t/Q$, whose reduced denominator $q'$ divides $qQ$; then $q'=(q',Q)\cdot q'/(q',Q)$ with $(q',Q)\mid Q^*$ and $q'/(q',Q)\mid q$, so
+$q'\in\mathfrak Q$. This contradicts $\alpha\in\tbmi^*$. Hence $P<q\le X/P$, and
+Vinogradov's estimate \cite[Ch.~25]{Dav} with partial summation over the interval gives $\sum_{p\in I_\beta}\e(p(\alpha+t/Q))\ll XP^{-1/2}(\log X)^5$.
+Summing, $|S(\alpha)|\ll k^{\lambda_1}Q^{1/2}XP^{-1/2}(\log X)^5\le X^{1-\delta_0/2+3c}(\log X)^5\ll X^{1-\delta_0/4}$.
+\end{proof}
+
+\begin{lemma}[major arcs]\label{tbp:lmm:major}
+Assume GRH. For every $N\le X$,
+\[
+\int_{\tbMa^*}SS'\e(-N\alpha)\,d\alpha=\fS_w(N)\bigl(R^\Phi_2(N)+O(X^{11c})\bigr)+O(X^{1-\delta_0/4}).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Approximation.} Let $\alpha=a/q+\beta\in\tbMa^*$ and let $\kappa=I\cap\{n\equiv r\ (Q)\}$ be a cell. Split $p\in\kappa$ into classes $s$ modulo
+$[q,Q]\le X^{2\delta_0}$. By \eqref{tbp:eq:grh} and partial summation,
+$\sum_{p\in\kappa}\e(p\alpha)=A_r(q,a)V_I(\beta)+O([q,Q]X^{1/2+\varepsilon}(1+|\beta|X))$, with $A_r$ as in \S5.5 of Part~I and
+$V_I(\beta)=\sum_{n\in I}\e(n\beta)/\log n$; the at most $\omega([q,Q])$ primes dividing $[q,Q]$ are included in the error. Summing over
+the $\le X^{4c}$ cells,
+\[
+S(\alpha)=\sum_\kappa\phi_\kappa A_{r_\kappa}(q,a)V_{I_\kappa}(\beta)+O(X^{1/2+4c+3\delta_0+\varepsilon}).
+\]
+Write $S=S_0+E_S$ with $S_0$ the main term, and $S'=S'_0+E_{S'}$ likewise. Then $SS'-S_0S'_0=E_SS'+S_0E_{S'}$, and $|S'|,|S_0|\le2X$. By
+\eqref{tbp:eq:measure}, integrating over $\tbMa^*$ costs
+\[
+O\bigl(X\cdot X^{1/2+4c+3\delta_0+\varepsilon}\cdot X^{-1+3\delta_0+5c}\bigr)=O\bigl(X^{1/2+6\delta_0+9c+\varepsilon}\bigr),
+\]
+which is $O(X^{1-\delta_0/2})$.
+
+\emph{The main term.} The remaining integral is
+\[
+\sum_{\kappa,\kappa'}\phi_\kappa\phi'_{\kappa'}\sum_{q\in\mathfrak Q}\sum_{(a,q)=1}A_{r_\kappa}(q,a)A_{r'_{\kappa'}}(q,a)\e(-Na/q)
+\int_{|\beta|\le P/X}V_{I_\kappa}(\beta)V_{J_{\kappa'}}(\beta)\e(-N\beta)\,d\beta .
+\]
+The $\beta$-integral is $\mathcal J_{\kappa\kappa'}(N)+O(X/P)$, since $|V_I(\beta)|\ll\nrm\beta^{-1}$. In the
+notation of the proof of Lemma~5.7 of Part~I, $A_r(q,a)$ vanishes unless $q=q_1q_2$ with $q_1\mid Q^*$ and $q_2$ squarefree and prime to
+$W$, and then $A_r(q,a)=A_r(q_1,a_1)\mu(q_2)/\phi(q_2)$. By Parseval on $\Z/Q^*$,
+\[
+\sum_{q_1\mid Q^*}\sum_{(a_1,q_1)=1}|A_r(q_1,a_1)|^2=Q^*\sum_s|f_r(s)|^2=\frac{W/\phi(W)}{\phi(Q)}\le\frac W{\phi(W)}
+\]
+if $r$ is a reduced class modulo $Q$, and $0$ otherwise. Such a $q=q_1q_2$ lies in $\mathfrak Q$ if and only if $q_2\le P$, since
+$(q_2,Q^*)=1$. Hence the terms with $q_2\le P$ give the full singular series of Lemma~5.7 of Part~I up to
+\[
+\sum_{q_2>P}\frac{\mu^2(q_2)|c_{q_2}(N)|}{\phi(q_2)^2}\ll\frac{\tau(N)(\log\log X)^2}P\ll X^{-\delta_0/2},
+\]
+while the other $q\in\mathfrak Q$ contribute nothing; also $\sum_{q\in\mathfrak Q}\sum_a|A_rA_{r'}|\ll\log X$. With Lemma~5.7 of Part~I, the main term
+is therefore
+\[
+\fS_w(N)\Bigl(\frac W{\phi(W)}\Bigr)^2\frac1{Q^*}\sum_{\kappa,\kappa'}\phi_\kappa\phi'_{\kappa'}\rho_{\kappa\kappa'}(N)\mathcal J_{\kappa\kappa'}(N)
++O\bigl(X^{8c}(X^{1-\delta_0/2}+X\log X/P)\bigr),
+\]
+and \eqref{tbp:eq:model} turns it into $\fS_w(N)(R^\Phi_2(N)+O(X^{11c}))$. Since $8c<\delta_0/4$, the errors are $O(X^{1-\delta_0/4})$.
+\end{proof}
+
+\section{\texorpdfstring{The large values of $G$}{The large values of G}}\label{la:sec:G}
+
+\begin{lemma}\label{la:lmm:meas}
+For $L\ge1$, $0<\lambda<1$ and every integer $J\ge3$,
+\[
+\mathrm{meas}\,\cA_\lambda\le J\exp\bigl(-L\,I(\lambda\cos(\pi/J))\bigr).
+\]
+Consequently $\mathrm{meas}\,\cA_\lambda\ll_{\lambda,K}N^{-\gamma(\lambda)}(\log N)^{2}$ for the $L$ of \S\ref{la:sec:stmt}.
+\end{lemma}
+
+\begin{proof}
+If $|G(\alpha)|\ge\lambda L$, write $G(\alpha)=|G(\alpha)|\e(\varphi)$ and pick $j\in\{0,\dots,J-1\}$ with $\|\varphi-j/J\|\le1/(2J)$. Then
+$\mathrm{Re}(G(\alpha)\e(-j/J))\ge\lambda'L$ with $\lambda'=\lambda\cos(\pi/J)$. So it suffices to show, for each $\theta\in\R$,
+\[
+\mathrm{meas}\Bigl\{\alpha:\ \sum_{k=1}^L\cos\bigl(2\pi(2^k\alpha-\theta)\bigr)\ge\lambda'L\Bigr\}\le e^{-L\,I(\lambda')} .
+\]
+Let $\tau>0$ and $\phi(x)=\exp(\tau\cos(2\pi(x-\theta)))$. By Markov's inequality the measure is at most
+$e^{-\tau\lambda'L}\int_0^1\prod_{k=1}^L\phi(2^k\alpha)\,d\alpha$. Let $Pg(y)=\frac12\bigl(g(\frac y2)+g(\frac{y+1}2)\bigr)$ on $1$-periodic
+functions; then $\int_0^1g(\alpha)h(2\alpha)\,d\alpha=\int_0^1(Pg)(y)h(y)\,dy$. Put $\mathcal Lg=P(\phi g)$. Since $\alpha\mapsto2\alpha$
+preserves Lebesgue measure on $\R/\Z$, and by induction on the number of factors,
+\[
+\int_0^1\prod_{k=1}^L\phi(2^k\alpha)\,d\alpha=\int_0^1\prod_{k=0}^{L-1}\phi(2^k\alpha)\,d\alpha=\int_0^1(\mathcal L^L\mathbf 1)(y)\,dy .
+\]
+As $\phi>0$, $\|\mathcal Lg\|_\infty\le\|g\|_\infty\sup_y\frac12(\phi(\frac y2)+\phi(\frac{y+1}2))$, and
+$\frac12(\phi(\frac y2)+\phi(\frac{y+1}2))=\cosh\bigl(\tau\cos(\pi y-2\pi\theta)\bigr)\le\cosh\tau$. Hence the measure is at most
+$\exp(-L(\tau\lambda'-\log\cosh\tau))$, and $\tau=\operatorname{artanh}\lambda'$ gives $\tau\lambda'-\log\cosh\tau=I(\lambda')$.
+
+For the consequence take $J=L$: $I$ is increasing with $I'(x)=\frac12\log\frac{1+x}{1-x}$, so $I(\lambda\cos(\pi/L))\ge I(\lambda)-O_\lambda(L^{-2})$,
+and $e^{-L I(\lambda)}=2^{-L\gamma(\lambda)}\le(2K\log N/N)^{\gamma(\lambda)}$.
+\end{proof}
+
+\begin{remark}
+This is the Chernoff bound for the ``coin model'' $\cos(2\pi2^k\alpha)\in\{\pm1\}$. It is not sharp (Monte Carlo at $L=22$ gives
+measures smaller by factors $10^2$--$10^3$; \texttt{linnik\_measure.log}); Heath-Brown--Puchta and Li--Liu use sharper versions. We
+only need $\gamma(\lambda)\to1$ as $\lambda\to1$, which this gives with $1-\gamma(\lambda)\sim\frac{1-\lambda}{2\log2}\log\frac{2e}{1-\lambda}$.
+\end{remark}
+
+\section{Inputs}\label{la:sec:inputs}
+
+\begin{itemize}
+\item[(U$_t$)] For some $\sigma>0$,
+\[
+\sup_{\theta\in\R}\Bigl|\sum_{n\le x}\Lambda(n)t(n)\e(\theta n)\Bigr|\ll x^{1-\sigma}.
+\]
+This holds by Mauduit--Rivat \cite[Theorem~1]{MR15} applied to $f=t$ (carry property; Fourier property with
+$\gamma_t(\ell)=\lfloor\ell/2\rfloor\log_2(3\sqrt3/4)$), equivalently M\"ullner's Theorem~4.3 (arXiv:1602.03042) as read in the Supplement of
+Part~II. The bound is $(\log x)^{c_t}x\,2^{-\gamma_t(2\lfloor\log_2x/80\rfloor)/20}$, which gives every $\sigma<\log_2(3\sqrt3/4)/1600=2.359\cdot10^{-4}$.
+\item[(I1)] (GRH; classical major arcs.) Let $P=N^{1/10}$ and $\fM=\bigcup_{q\le P}\bigcup_{(a,q)=1}\{\alpha:\ \|\alpha-a/q\|\le P/(qN)\}$. Then
+uniformly for even $n\in[N/2,N]$, $\int_{\fM}S(\alpha)^2\e(-n\alpha)\,d\alpha=\fS(n)n+O(N^{9/10+\varepsilon})$, where
+$\fS(n)=\sum_q\mu^2(q)c_q(n)/\phi(q)^2$. \emph{Proof.} Under GRH, $\theta(y;q,b)=y/\phi(q)+O(y^{1/2}\log^2(qy))$ for $(b,q)=1$; by partial
+summation, for $\alpha=a/q+\beta\in\fM$, $S(\alpha)=\frac{\mu(q)}{\phi(q)}v(\beta)+O(qN^{1/2}(1+|\beta|N)\log^2N)=\frac{\mu(q)}{\phi(q)}v(\beta)+O(P^2N^{1/2}\log^2N)$,
+with $v(\beta)=\sum_{m\le N}\e(m\beta)$. Since $|S|,|v|\le2N$ and $\mathrm{meas}\,\fM\le2P^2/N$, replacing $S^2$ by $\frac{\mu^2(q)}{\phi(q)^2}v^2$ costs
+$O(P^4N^{1/2}\log^2N)$. Extending the $\beta$-integral to $\R/\Z$ costs $\ll qN/P$ per $q$, in total
+$\ll\frac NP\sum_{q\le P}\frac{q(q,n)}{\phi(q)^2}\ll N^{1+\varepsilon}/P$, the completed integral is $n-1$, and the tail $\sum_{q>P}$ of $\fS(n)$ is
+$\ll N^\varepsilon/P$. (This is also the case $a=b\equiv1$, $w=2$ of Lemma~\ref{tbp:lmm:major}.)
+\item[(I1$'$)] (Vinogradov, unconditional.) $\sup_{\alpha\notin\fM}|S(\alpha)|\ll NP^{-1/2}(\log N)^4$ \cite[Ch.~25]{Dav}.
+\item[(I2)] $I_2\le(c_I+o(1))NL^2$. Writing $I_2=L\sum_p\log^2p+\sum_{\nu\ne\mu}\sum_{p-p'=2^\nu-2^\mu}\log p\log p'$, the diagonal is
+$(\log2+o(1))NL^2$, and the Selberg sieve, uniform in $0<|h|\le N$ \cite[Thm.~3.11]{HR}, bounds the inner sum by
+$(C_{\rm s}+o(1))\fS(h)N$ with $C_{\rm s}=4$. The average of $\fS(2^\nu-2^\mu)$ over $\nu\ne\mu\le L$ tends to $2C_0R_0$, with
+$C_0R_0=1.27844\ldots$ (as used by Johnston--Trudgian and Li--Liu; we recomputed $1.27847$, \texttt{linnik\_R0.log}). So
+$c_I=\log2+8C_0R_0\le10.93$. With the sieve constant $C_{\rm s}=3.3907$ quoted by Li--Liu one gets $c_I\le9.37$.
+\end{itemize}
+
+\begin{lemma}[comparison]\label{la:lmm:comp}
+If $f$ is supported on the primes $\le N$ and $|f|\le1$, then
+$\int_0^1|S_f(\alpha)G(\alpha)|^2d\alpha\le I_2$, where $S_f(\alpha)=\sum_pf(p)\log p\,\e(p\alpha)$.
+\end{lemma}
+
+\begin{proof}
+$\int_0^1|S_fG|^2=\sum_hr(h)\sum_{p-p'=h}f(p)\overline{f(p')}\log p\log p'$ with $r(h)=\#\{(\nu,\mu):\ 2^\mu-2^\nu=h\}\ge0$; each inner sum
+is bounded in modulus by the same sum with $f=1$.
+\end{proof}
+
+The lemma holds for complex $f$; only the non-negativity of the inner sums for $f=1$ is used.
+
+This is the only place where the minor arcs of the digital problem are compared with the classical ones, and it costs nothing.
+
+\section{Proof of Theorem~\ref{la:thm:TM}}\label{la:sec:proofTM}
+
+For odd $p$, $\mathbf 1[t(p)=\epsilon]=\frac12(1+\epsilon t(p))$. So with $S_i=\frac12(S+\epsilon_iT)$,
+\[
+\begin{split}
+r_K(N)&=\int_0^1S_1S_2G^K\e(-N\alpha)\,d\alpha\\
+&=\frac14\Bigl(r^{\rm cl}_K(N)+(\epsilon_1+\epsilon_2)\int_0^1STG^K\e(-N\alpha)\,d\alpha
++\epsilon_1\epsilon_2\int_0^1T^2G^K\e(-N\alpha)\,d\alpha\Bigr),
+\end{split}
+\]
+where $r^{\rm cl}_K(N)=\int_0^1S^2G^K\e(-N\alpha)\,d\alpha$ is the classical count. Write $\cA=\cA_\lambda$. By Lemma~\ref{la:lmm:meas},
+$\mathrm{meas}\,\cA\le N^{-\gamma+o(1)}$ with $\gamma=\gamma(\lambda)>1-2\sigma$.
+
+\emph{The classical count.} By (I1), since $n_{\mathbf k}$ is even and $\fS(n_{\mathbf k})\ge2C_0$,
+\[
+\int_{\fM}S^2G^K\e(-N\alpha)\,d\alpha=\sum_{\mathbf k}\int_{\fM}S^2\e(-n_{\mathbf k}\alpha)\,d\alpha\ge2C_0NL^K(1-o(1))-O(L^KN^{1-\delta}).
+\]
+On $\fm=[0,1)\setminus\fM$: off $\cA$ we have $|G|^{K}\le(\lambda L)^{K-2}|G|^2$, and on $\cA$ we use $|G|\le L$ and (I1$'$):
+\[
+\int_{\fm}|S|^2|G|^K\le(\lambda L)^{K-2}I_2+L^K\sup_{\fm}|S|^2\,\mathrm{meas}\,\cA\le(\lambda L)^{K-2}I_2+L^KN^{2-1/10-\gamma+o(1)} .
+\]
+Since $\gamma>1-2\sigma>9/10$, the last term is $o(NL^K)$. So $r^{\rm cl}_K(N)\ge2C_0NL^K-(\lambda L)^{K-2}I_2-o(NL^K)$.
+
+\emph{The twisted terms.} No major arcs are needed. By Lemma~\ref{la:lmm:comp} (with $f=t$), Cauchy--Schwarz, (U$_t$) and
+$\int_0^1|S|^2\le N\log N$,
+\begin{align*}
+\int_0^1|S||T||G|^K&\le(\lambda L)^{K-2}\int_0^1|S||T||G|^2+L^K\sup|T|\,(\mathrm{meas}\,\cA)^{1/2}\Bigl(\int_0^1|S|^2\Bigr)^{1/2}\\
+&\le(\lambda L)^{K-2}I_2+L^KN^{3/2-\sigma-\gamma/2+o(1)},\\
+\int_0^1|T|^2|G|^K&\le(\lambda L)^{K-2}I_2+L^K\sup|T|^2\,\mathrm{meas}\,\cA\le(\lambda L)^{K-2}I_2+L^KN^{2-2\sigma-\gamma+o(1)} .
+\end{align*}
+Both last terms are $o(NL^K)$ because $\gamma>1-2\sigma$.
+
+\emph{Conclusion.} With (I2),
+\[
+r_K(N)\ge\frac14\Bigl(2C_0-(2+|\epsilon_1+\epsilon_2|)\,c_I\,\lambda^{K-2}-o(1)\Bigr)NL^K ,
+\]
+which is $\gg NL^K$ under the condition on $K$. For the numbers: $\gamma(\lambda)>1-2\cdot2.35\cdot10^{-4}$ holds for
+$\lambda=1-5.681\cdot10^{-5}$, and then $(2+|\epsilon_1+\epsilon_2|)c_I/(2C_0)\le4\cdot10.93/1.3203=33.12$ requires $K\ge61608$
+(\texttt{linnik\_K.py}; $K\ge58885$ with $c_I=9.363$). For $\epsilon_1=-\epsilon_2$ the factor is $2$ and $K\ge49408$ suffices. \qed
+
+\begin{remark}[one condition]
+The same proof with $S_2=S$ gives every large even $N$ as $p+p'+2^{k_1}+\dots+2^{k_K}$ with $t(p)=\epsilon$, under the condition with
+factor $2$ in place of $2+|\epsilon_1+\epsilon_2|$ and main term $\frac12$ of the classical one.
+\end{remark}
+
+\section{General automatic sequences: the master inequality}\label{la:sec:gen}
+
+Let $k\ge2$, let $a,b$ be $k$-automatic, $c,c'$ values, $w\ge w_0(a,b)$, $W=\prod_{\ell\le w}\ell$, and put (unweighted)
+\[
+r_K(N)=\#\bigl\{(\mathbf k,p,p'):\ \mathbf k\in[1,L]^K,\ p+p'=n_{\mathbf k},\ a(p)=c,\ b(p')=c'\bigr\}.
+\]
+Decompose $\mathbf 1[a=c]=\Phi_a+U_a+E_a$ and $\mathbf 1[b=c']=\Phi_b+U_b+E_b$ on $[2,N)$ as in \S\ref{tbp:sec:par}
+(with $X=N$): $\Phi$ is a cell function, $E$ is supported on a set
+$\mathcal B$ with $\ll N^{1-c_2}$ primes, $\Phi+U=\mathbf 1[a=c]$ off $\mathcal B$, $\Phi=U=0$ on $\mathcal B$, $|U|\le1$, and
+\[
+\sup_{\alpha}\Bigl|\sum_{p<N}U_a(p)\e(p\alpha)\Bigr|\ll N^{1-\sigma_1/2}\qquad\text{(and the same for $b$).}
+\]
+Let $R^\Phi_2(n)$ be the model count of the cell functions and $\fS_w$ the singular series over $\ell>w$, as there, and put
+\[
+\cM_K(N)=\sum_{\mathbf k\in[1,L]^K}\fS_w(n_{\mathbf k})\,R^\Phi_2(n_{\mathbf k}) .
+\]
+
+\begin{resbox}
+\begin{theorem}[master inequality]\label{la:thm:gen}
+Assume GRH. Let $\sigma_*=\min(\sigma_1/2,\delta_0/4)$ with $\delta_0=\frac1{40}$, and let $0<\lambda<1$ with $\gamma(\lambda)>1-2\sigma_*$.
+Then, uniformly for all large $N$,
+\[
+r_K(N)\ \ge\ \cM_K(N)-\bigl(3c_I\lambda^{K-2}+o(1)\bigr)\frac{NL^K}{\log^2N}.
+\]
+In particular every large $N$ with $\cM_K(N)\ge\eta NL^K/\log^2N$ is a sum $p+p'+2^{k_1}+\dots+2^{k_K}$ with $a(p)=c$, $b(p')=c'$, as soon as
+$K>2+\log(3c_I/\eta)/\log(1/\lambda)$.
+\end{theorem}
+\end{resbox}
+
+The main term $\cM_K(N)$ depends on $a,b$ only through the structured parts $\Phi_a,\Phi_b$. Section~\ref{la:sec:obs} discusses
+when $\cM_K(N)\gg NL^K/\log^2N$.
+
+\begin{remark}[fixed level]\label{la:rmk:fixed}
+Theorem~\ref{la:thm:gen} and its proof (\S\ref{la:sec:gen}) hold verbatim if the parameters $\lambda_1,\lambda_2$ of the decomposition are
+\emph{fixed} instead of $\asymp\log N$: then the decomposition is the one of Proposition~5.5 of Part~I as stated,
+$\Phi_a,\Phi_b$ have boundedly many cells and a fixed modulus $Q$, the uniform parts satisfy $\sup_\alpha|\sum_{p<N}U(p)\e(p\alpha)|\ll N^{1-\sigma}$
+(part (ii) there), Lemmas~\ref{tbp:lmm:minor} and~\ref{tbp:lmm:major} apply with fewer cells, and one takes
+$\sigma_*=\min(\sigma,\delta_0/4)$. The small part costs nothing in either version, since it is dropped (Step~1). At a fixed level the set $\mathcal B$ has relative
+density at most $\varepsilon$ (part (iii) of Proposition~5.5 of Part~I) instead of $\ll N^{-c_2}$; since $E$ is dropped, this does not enter. The error term
+$3c_I\lambda^{K-2}NL^K/\log^2N$ does not depend on the level. We use this version in Section~\ref{la:sec:steer}.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{la:thm:gen}}\label{la:sec:genproof}
+We use Section~\ref{sec:prelim} with $X=N$ and its parameters $\delta_0=\frac1{40}$, $P=N^{\delta_0}$,
+$c=\frac1{100}\min(\sigma_1,\delta_0)$, $\lambda_1=\lambda_2=\lfloor c\log_kN\rfloor$, its major arcs $\fM^*$ and minor arcs $\fm^*$.
+Write $S_f(\alpha)=\sum_{p<N}f(p)\e(p\alpha)$ (unweighted) and $I_2^0=\int_0^1|S_{\mathbf 1}G|^2\le(c_I+o(1))NL^2/\log^2N$ (the unweighted
+(I2), $f=\mathbf 1$).
+Lemma~\ref{la:lmm:comp} holds verbatim for $S_f$ and $I_2^0$.
+
+\emph{Step 1: drop the small part.} For a lower bound we may discard all representations with $p\in\mathcal B_a$ or $p'\in\mathcal B_b$.
+On the rest $\mathbf 1[a=c]=\Phi_a+U_a$, so with $\psi'_b=\Phi_b+U_b=\mathbf 1[b=c']\mathbf 1_{\mathcal B_b^c}\in[0,1]$,
+\[
+r_K(N)\ge\int_0^1\bigl(S_{\Phi_a}S_{\Phi_b}+S_{U_a}S_{\psi'_b}+S_{\Phi_a}S_{U_b}\bigr)G^K\e(-N\alpha)\,d\alpha .
+\]
+No pointwise information on $\mathcal B$ is needed; this replaces the trivial bound $|\mathcal B|L^K\log^2N$.
+
+\emph{Step 2: the non-degenerate parts.} Exactly as for $T$ in \S\ref{la:sec:proofTM}, with $|U|\le1$, Lemma~\ref{la:lmm:comp},
+$\sup|S_{U}|\ll N^{1-\sigma_1/2}$ and Lemma~\ref{la:lmm:meas}, each of the two terms containing $U$ is at most
+$(\lambda L)^{K-2}I_2^0+L^KN^{3/2-\sigma_1/2-\gamma/2+o(1)}$, and the second term is $o(NL^K/\log^2N)$ because $\gamma>1-\sigma_1$.
+No major arc analysis of $U$ is needed, and no information on $U$ for individual $N$.
+
+\emph{Step 3: the structured parts, minor arcs.} By the minor arc lemma (Lemma~\ref{tbp:lmm:minor}, unconditional),
+$\sup_{\fm^*}|S_{\Phi_a}|\ll N^{1-\delta_0/4}$, so
+$\int_{\fm^*}|S_{\Phi_a}S_{\Phi_b}||G|^K\le(\lambda L)^{K-2}I_2^0+L^KN^{3/2-\delta_0/4-\gamma/2+o(1)}$, and the last term is
+$o(NL^K/\log^2N)$ because $\gamma>1-\delta_0/2$.
+
+\emph{Step 4: the structured parts, major arcs.} $G^K\e(-N\alpha)=\sum_{\mathbf k}\e(-n_{\mathbf k}\alpha)$, and the major arc lemma (Lemma~\ref{tbp:lmm:major})
+holds for every $n\le N$ (under GRH). So
+\[
+\begin{split}
+\int_{\fM^*}S_{\Phi_a}S_{\Phi_b}G^K\e(-N\alpha)\,d\alpha&=\sum_{\mathbf k}\Bigl(\fS_w(n_{\mathbf k})\bigl(R^\Phi_2(n_{\mathbf k})+O(N^{11c})\bigr)+O(N^{1-\delta_0/4})\Bigr)\\
+&=\cM_K(N)+O\bigl(L^KN^{1-\delta_0/4}\log\log N\bigr).
+\end{split}
+\]
+Adding Steps 2--4 gives $r_K(N)\ge\cM_K(N)-3(\lambda L)^{K-2}I^0_2-o(NL^K/\log^2N)$. \qed
+
+\begin{remark}[what is new and what is reused]\label{la:rmk:reuse}
+Reused without change: the decomposition (i)--(iii) of \S\ref{tbp:sec:par}, the minor arc lemma, and
+the major arc lemma, which is pointwise in $n$. New: Steps~1--2, i.e.\ that the non-degenerate part never has to be
+controlled for individual $N$, because $|G|^K$ damps it off the set $\cA_\lambda$ of measure $N^{-\gamma}$, and on $\cA_\lambda$ the sup
+bound suffices once $\gamma>1-2\sigma_*$. The price is that $\lambda$, hence $K$, depends on $\sigma_*$.
+\end{remark}
+
+\begin{remark}[not a corollary of the binary exceptional set]\label{la:rmk:notcor}
+The theorems are not consequences of a bound $\#\cE(X)\ll X^{1-\delta}$ for the exceptional set of the binary problem (for Thue--Morse such a bound is
+Part~II, Corollary~21.30). Abstractly: a set $\cE$ with $\#(\cE\cap[1,X])\ll X^{1-\delta}$ may contain the
+whole set $\{N-2^{k_1}-\dots-2^{k_K}\}$ (at most $L^K$ elements) for every $N$ in a sparse sequence. The Fourier form of the same remark:
+with $D=R-M$ the binary error, $\sum_{\mathbf k}D(n_{\mathbf k})=\int\widehat D\,G^K\e(-N\alpha)$, and the mean square $\sum|D|^2\ll X^{3-\delta}$
+only gives $\int|\widehat D||G|^K\le L^K(\sum|D|^2)^{1/2}$, of size $X^{3/2}$. What the argument uses is the $L^2$ bound of
+Lemma~\ref{la:lmm:comp} for $\widehat{\mathbf 1_P\psi}\cdot G$, the pointwise major arc lemma, and a sup bound on $\cA_\lambda$. The same is true
+of the classical Linnik--Goldbach theorem, which does not follow from the Montgomery--Vaughan exceptional set bound.
+\end{remark}
+
+\section{Local obstructions}\label{la:sec:obs}
+
+$\cM_K(N)$ is a sum over $\mathbf k$ of the binary structured main term at $n_{\mathbf k}$. Since $2^{k_i}\le N/(K\log N)$ and the $k_i$ are
+uniform in $[1,L]$, adding the powers of two changes the binary digits of $N$ only in the ``middle'': for all but $O(Kj/L)$ of the tuples
+the lowest $j$ digits of $n_{\mathbf k}$ are those of $N$, and the top digits of $n_{\mathbf k}$ are those of $N$ up to a relative error
+$1/\log N$. This gives the following picture.
+
+\begin{proposition}\label{la:prp:obs}
+\begin{enumerate}
+\item[(a)] \emph{Rigid obstructions disappear.} $\cM_K(N)$ depends only on $\Phi_a,\Phi_b$. In particular the obstructions produced
+by the non-degenerate parts, such as $N=2^M$ for Thue--Morse and the carry-locked families $cq^M$, $(c+1)q^M-1$ of Part~II, Problem
+22.1, do not affect $\cM_K(N)$. For $a=b=t$ the structured part is $\frac12\mathbf 1_{\rm odd}$, so $\cM_K(N)$ is $\frac14$ of the classical main
+term for every even $N$, and Theorem~\ref{la:thm:TM} has no exceptions at all.
+\item[(b)] \emph{Odd prime moduli are averaged} [sketch]. If $\ell$ is a prime, $\ell\nmid 2k$, and the structured parts depend on $n\bmod\ell$, then $n_{\mathbf k}\bmod\ell$ runs
+through $N-\Sigma_K$, where $\Sigma_K$ is the $K$-fold sumset of the subgroup $\langle2\rangle\le(\Z/\ell)^*$, with weights tending to the
+uniform ones on the classes of $\mathbf k\bmod\mathrm{ord}_\ell(2)$. By Cauchy--Davenport $\Sigma_K=\Z/\ell$ once $K(|\langle2\rangle|-1)\ge\ell-1$.
+Example: $a=b=\mathbf 1[s_4(n)\equiv1\ (3)]$, i.e.\ $p\equiv p'\equiv1\pmod3$: the binary obstruction set is $N\not\equiv2\pmod3$ (density
+$\frac23$); with $K=1$ the class $N\equiv2$ is still obstructed, with $K\ge2$ none is.
+\item[(c)] \emph{Low binary digits are not removed in the main term; top digits persist.} If the structured parts depend on $n\bmod2^j$ ($j\ge2$; congruences, synchronizing
+parts) or on the leading digits, then for $N$ in an obstructed cell only $O(Kj/L)$ of the tuples, resp.\ none, contribute, and
+$\cM_K(N)=o(NL^K/\log^2N)$. Example: $a=b=\mathbf 1[n\equiv1\ (4)]$ and $N\equiv0\pmod4$: only the tuples with an odd number of $k_i=1$
+count; one expects $r_K(N)\asymp KL^{K-1}N/\log^2N$, positive but below the error term of Theorem~\ref{la:thm:gen}.
+\item[(d)] \emph{Steering.} If $N-s$, with $s=2^{j_1}+\dots+2^{j_{K'}}<N/2$ and $j_i\ge1$ arbitrary, is $p+p'$ plus $K$ powers of two
+(with the conditions on $p,p'$), then $N$ is $p+p'$ plus $K+K'$ powers of two. Every even residue modulo $2^j$ is $N-s$ for some $s$
+with $K'\le j-1$ powers $2^1,\dots,2^{j-1}$, and $N-s$ can be moved into any window $[\alpha N,(\alpha+2^{-r})N]$, $\frac12\le\alpha\le1-2^{-r}$,
+with $K'\le r+2$ powers of size $\gg2^{-r}N$. Since $x\mapsto x/2^{\lfloor\log_2x\rfloor}$ maps $[N/2,N]$ onto $[1,2)$, every top-digit window
+of $N-s$ is reachable.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Sketch]
+(a) is the definition of $\cM_K$ and Theorem~\ref{la:thm:gen}; for $t$, see Example~5.4 of Part~I and
+\S\ref{la:sec:proofTM}. (b) The weights of $\mathbf k\bmod\mathrm{ord}_\ell(2)$ are uniform up to $O(\mathrm{ord}_\ell(2)/L)$; Cauchy--Davenport
+gives $|\Sigma_K|\ge\min(\ell,K(|\langle2\rangle|-1)+1)$. For the example: $2^k\equiv(-1)^k\pmod 3$, and $\{\pm1\}+\{\pm1\}=\Z/3$.
+(c) The number of $\mathbf k\in[1,L]^K$ with $\min k_i<j$ is $\le KjL^{K-1}$. In the example $p+p'\equiv2\pmod4$ and $2^{k}\equiv0\pmod4$ for
+$k\ge2$. (d) The first statement is trivial; note that the steering powers may be large (up to $N/2$), unlike the $2^{k_i}$ of the
+circle method, which are $\le N/(K\log N)$. Theorem~\ref{la:thm:gen} is then applied to $N-s\ge N/2$. The residues: write
+$(N-r)/2\bmod2^{j-1}$ in binary. The windows: $s$ must lie in an interval of length $2^{-r}N$ contained in $[2^{-r}N,N/2]$, and the integer obtained from
+$(1-\alpha)N$ by keeping its binary digits of weight $\ge2^{-r-1}N$ lies there and has at most $r+2$ non-zero digits.
+\end{proof}
+
+So with the powers of two the obstruction set shrinks from $\cE_0$ to its \emph{cell part} (low-digit congruence classes times
+top-digit windows), which is the shape asked about in Remark~2.6 of Part~I; and with $O(1)$ steering powers only the
+parity obstruction remains. For base~$2$ this is Theorem~\ref{la:thm:steer}; for general bases we state it as a conjecture:
+
+\begin{conjecture}[automatic Linnik--Goldbach]\label{la:conj}
+Let $a,b$ be $k$-automatic and $c,c'$ values such that the binary main term $M_w(N)$ of Part~I (Definition~2.1 there) is
+$\gg N/\log^2N$ for a set of even $N$ of positive lower density.
+Then there is $K=K(a,b)$ such that every sufficiently large even $N$ is $p+p'+2^{k_1}+\dots+2^{k_{K'}}$ with $K'\le K$, $a(p)=c$, $b(p')=c'$.
+\end{conjecture}
+
+For $2$-automatic sequences Conjecture~\ref{la:conj} is proved in Section~\ref{la:sec:steer} (Theorem~\ref{la:thm:steer}), under GRH. The
+two points needed for this, the lower bound for $\cM_K$ on the steered cells and the uniformity in the scale, are settled there by working
+at a fixed level (Remark~\ref{la:rmk:fixed}), where the structured parts are invariant under change of scale up to a finite phase
+(Lemma~\ref{la:lmm:scale}). Theorem~\ref{la:thm:TM} is the case $a=b=t$, where no steering is needed.
+
+\section{\texorpdfstring{Steering: every large even $N$}{Steering: every large even N}}\label{la:sec:steer}
+
+In this section $a,b$ are $2$-automatic, $c,c'$ are values, $w\ge w_0(a,b)$, $W=\prod_{\ell\le w}\ell$, and $Z_N(w)$ is the binary local count of
+Part~I (Definition~2.1 there, prime sides $\{1,2\}$). We assume
+\begin{itemize}
+\item[(H)] for some $\eta>0$ the set of even $N$ with $Z_N(w)\ge\eta N$ has positive upper density.
+\end{itemize}
+
+\begin{lemma}\label{la:lmm:H}
+\textup{(H)} holds if the primes $p$ with $a(p)=c$ and the primes $p$ with $b(p)=c'$ both have positive lower relative density.
+\end{lemma}
+
+\begin{proof}
+Let $A_W(X)=\{n<X:\ a(n)=c,\ (n,W)=1\}$. The proof of Theorem~A of Part~I, applied to $a$ itself (as in Proposition~5.5 of Part~I),
+gives $\#\{p<X:\ a(p)=c\}=\sum_{n\in A_W(X)}\frac W{\phi(W)}\frac1{\log n}+o(X/\log X)$. If the left side is $\ge\mu_a\pi(X)$ for large $X$, then,
+since the $n<\sqrt X$ contribute $O(\sqrt X)$ and $1/\log n\le2/\log X$ for $n\ge\sqrt X$, $\#A_W(X)\ge\alpha X$ with $\alpha=\mu_a\phi(W)/(3W)$. Likewise
+$\#B_W(X)\ge\beta X$. The pairs in $A_W(X)\times B_W(X)$ have sums $\le2X$ and are counted in $\sum_{N\le2X}Z_N(w)\ge\alpha\beta X^2$; since
+$Z_N(w)\le N\le2X$, at least $\alpha\beta X/4$ integers $N\le2X$ have $Z_N(w)\ge\alpha\beta X/4\ge\frac{\alpha\beta}8N$. These $N$ are even:
+since $2\mid W$, $Z_N(w)=0$ for odd $N$.
+\end{proof}
+
+\subsection{Scale invariance at a fixed level}
+Fix the level $(\lambda_1,\lambda_2)$ of Proposition~5.5 of Part~I for $a$ and for $b$. After the base change of Part~I
+(Proposition~3.1 there) $a$ is generated in base $2^{\mathfrak p_a}$ and $b$ in base $2^{\mathfrak p_b}$. For $X\ge2$ let
+$\mathcal L(X)=\lceil\log_2X\rceil$. Let $J=v_2(Q^*)$ and let $D''$ be the odd part of $Q^*=\mathrm{lcm}(Q_a,Q_b,W)$; $D''$ divides
+$\mathrm{lcm}(D_a,D_b,W)$, where $D_a=\mathrm{lcm}_id'_i(a)$ are the arithmetic moduli, so it does not depend on the level.
+
+\begin{lemma}[scale invariance]\label{la:lmm:scale}
+There are $O_2\ge1$ and, for every even class $\tau\bmod2^J$, class $z\bmod D''$ and $\ell\bmod O_2$, a continuous function $A_{\tau,z,\ell}$ on
+$[\frac18,1]$, such that for the decomposition at scale $X$ and uniformly for even $n\in[X/4,X]$,
+\[
+R^\Phi_2(n)=\frac n{\log^2n}\Bigl(A_{n\bmod2^J,\ n\bmod D'',\ \mathcal L(X)\bmod O_2}\bigl(n/2^{\mathcal L(X)}\bigr)+o(1)\Bigr)\qquad(X\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+In the construction of Proposition~5.5 (Part~I, \S\S4.2.2--4.2.5 with $h=0$), with $k=2^{\mathfrak p_a}$ and
+$L$ minimal with $k^L\ge X$ (in this proof $L$ is a number of digits, not the $L$ of \S\ref{la:sec:stmt}): the leading block of $n$ is $\beta=\lfloor n/k^{L-\lambda_1}\rfloor$; whether $\beta$ is good, the final component, the
+transducer state $q_1$ and the word $u=u_0^{\lambda_1+1}$ depend only on $\beta$; the synchronizing classes are classes modulo $k^{\lambda_2}$; and the
+degenerate part is $\bar\psi_{\beta,m}(n+R_\beta\bmod d'_i)$ with $R_\beta=([u]_k-\beta)k^{L-\lambda_1}$. So $\Phi_a(n)=G_a(\beta,\,n\bmod Q_a,\,L\bmod O_a)$
+with $O_a=\mathrm{lcm}_i\mathrm{ord}_{d'_i}(k)$ (recall $(d'_i,k)=1$). As $L=\lceil\mathcal L(X)/\mathfrak p_a\rceil$, this depends on $X$ only through
+$\mathcal L(X)\bmod\mathfrak p_aO_a$; the cells $I_\beta$ are dyadic intervals whose endpoints, divided by $2^{\mathcal L(X)}$, depend only on
+$\beta$, $\lambda_1$ and $\mathcal L(X)\bmod\mathfrak p_a$. (The last cell is cut at $X$; this does not matter, since only $n_1,n_2<n\le X$ enter
+$R^\Phi_2(n)$.) The same holds for $b$; put $O_2=\mathfrak p_aO_a\mathfrak p_bO_b$. By the model part of the proof of
+Lemma~5.8 of Part~I, $R^\Phi_2(n)=\sum_{\kappa,\kappa'}\phi_\kappa\phi'_{\kappa'}\bigl((W/\phi(W))^2\rho_{\kappa\kappa'}(n)\mathcal J_{\kappa\kappa'}(n)/Q^*+O(Q^*)\bigr)$,
+a sum over boundedly many pairs of cells. Here $\rho_{\kappa\kappa'}(n)$ depends on $n\bmod Q^*$, i.e.\ on $(n\bmod2^J,n\bmod D'')$, and for
+$n\in[X/4,X]$, $\mathcal J_{\kappa\kappa'}(n)=|I_\kappa\cap(n-I_{\kappa'})|/\log^2n+O(n\log\log n/\log^3n)$ (the $n_1<n/\log n$ or $n-n_1<n/\log n$
+contribute $O(n/\log^2n\cdot1/\log n\cdot\log\log n)$, and $\log n_1=\log n+O(\log\log n)$ otherwise). Finally $|I_\kappa\cap(n-I_{\kappa'})|/n$ is
+a continuous piecewise linear function of $n/2^{\mathcal L(X)}$.
+\end{proof}
+
+\subsection{A good configuration}
+\begin{lemma}\label{la:lmm:good}
+Assume \textup{(H)}. There are a level $(\lambda_1,\lambda_2)$, $\eta_1>0$, $\delta_y>0$, an even $\tau_0\bmod2^J$, $z_0\bmod D''$, $\ell_0\bmod O_2$ and
+$y_0\in(\frac12+\delta_y,1-\delta_y)$ with $A_{\tau_0,z_0,\ell_0}(y)\ge\eta_1$ for $|y-y_0|\le\delta_y$.
+\end{lemma}
+
+\begin{proof}
+By (H) there are $\eta'>0$ and infinitely many $X$ with at least $\eta'X$ even $N\le X$ having $Z_N(w)\ge\eta N$. Those with $N\le\eta'X/2$ are at
+most $\eta'X/2$, and $(\eta'X/2,X]$ is covered by at most $\log_2(4/\eta')$ dyadic blocks $(2^{m-1},2^m]$, so there are infinitely many $m$ such
+that $(2^{m-1},2^m]$ contains at least $c_1 2^m$ such $N$, with $c_1=c_1(\eta')>0$. Choose $\varepsilon$ with $C\sqrt\varepsilon<c_1/2$ and $\sqrt\varepsilon<\eta/8$, where $C$ is the
+constant of Proposition~5.6 of Part~I, and fix the level given by $\varepsilon$. Take such an $m$ large and $X=2^m$; then
+$\mathcal L(N)=m$ for all $N\in(2^{m-1},2^m]$, so the decomposition at scale $X$ is the one at scale $N$. By Proposition~5.6 of Part~I
+($j=2$), all but $C\sqrt\varepsilon X$ of the $N\le X$ satisfy $|R_2(N)-R_2^\Phi(N)|\le\sqrt\varepsilon X/\log^2X$, and $R_2(N)\ge(Z_N(w)-2)/\log^2N$. So
+some $N\in(2^{m-1},2^m]$ has $R^\Phi_2(N)\ge(\eta-2\sqrt\varepsilon-o(1))N/\log^2N\ge\frac\eta2N/\log^2N$. Take $m$ so large that the $o(1)$ of
+Lemma~\ref{la:lmm:scale} is $<\eta/8$. Then $A_{\tau,z,\ell}(y_N)\ge\frac{3\eta}8$ at $y_N=N/2^m\in(\frac12,1]$ for the data $(\tau,z,\ell)$ of $N$.
+Since $A_{\tau,z,\ell}$ is continuous, $A_{\tau,z,\ell}\ge\frac\eta4$ on an interval of positive length inside $[\frac12,1]$ that contains $y_N$;
+choose $y_0$ and $\delta_y$ such that $[y_0-\delta_y,y_0+\delta_y]$ lies in that interval and in $(\frac12+\delta_y,1-\delta_y)$, and take
+$(\tau_0,z_0,\ell_0)=(\tau,z,\ell)$ and $\eta_1=\eta/4$.
+\end{proof}
+
+\subsection{Averaging over the odd residues and steering}
+\begin{lemma}\label{la:lmm:walk}
+Let $D''$ be odd and $J\ge1$. There is $K_1=K_1(D'')$ such that for $K\ge K_1$ and $L\ge L_0(D'',J,K)$, if $k_1,\dots,k_K$ are independent and
+uniform in $(J,L]\cap\Z$, then $\mathbb P(2^{k_1}+\dots+2^{k_K}\equiv x\bmod D'')\ge1/(2D'')$ for every $x$.
+\end{lemma}
+
+\begin{proof}
+The law of $2^{k}\bmod D''$ is within $O(D''/L)$ of the uniform law $\mu$ on $H=\langle2\rangle\le(\Z/D'')^*$, since $k\mapsto2^k\bmod D''$ is
+periodic with period $\mathrm{ord}_{D''}(2)\le D''$. As $1,2\in H$, for $\xi\not\equiv0$ the values $\e(\xi/D'')\ne\e(2\xi/D'')$ both occur, so
+$|\widehat\mu(\xi)|<1$. Hence $\mu^{*K}(x)=\frac1{D''}\sum_\xi\widehat\mu(\xi)^K\e(-\xi x/D'')\ge\frac1{D''}-\max_{\xi\ne0}|\widehat\mu(\xi)|^K\ge\frac3{4D''}$
+for $K\ge K_1$, and the $O(KD''/L)$ error is $\le1/(4D'')$ for $L\ge L_0$.
+\end{proof}
+
+\begin{lemma}[steering]\label{la:lmm:steer}
+Let $\tau_0$, $\ell_0$, $y_0$, $\delta_y$ be as in Lemma~\ref{la:lmm:good}. Every sufficiently large even $N$ has $s=2^{j_1}+\dots+2^{j_{K'}}$ with
+distinct $j_i\ge1$ and $K'\le J+O_2+\log_2(8/\delta_y)+3$ (the $+3$ is a margin; the proof gives $K'\le J+O_2+\log_2(8/\delta_y)$) such that $N'=N-s$ satisfies $N'\equiv\tau_0\pmod{2^J}$,
+$\mathcal L(N')\equiv\ell_0\pmod{O_2}$, $|N'/2^{\mathcal L(N')}-y_0|\le\delta_y/2$ and $N'\ge N/2^{O_2+2}$.
+\end{lemma}
+
+\begin{proof}
+Let $m_0=\mathcal L(N)$, so $2^{m_0-1}<N\le2^{m_0}$, and choose $m\in[m_0-O_2-1,m_0-1]$ with $m\equiv\ell_0\pmod{O_2}$. Put $T=\lfloor y_02^m\rfloor$, so
+$T<2^m\le2^{m_0-1}<N$, and let $g=\lfloor\log_2(\delta_y2^m/4)\rfloor$; for large $N$, $g\ge J$. Let $s_1$ be $N-T$ rounded down to a multiple of
+$2^g$; its binary digits lie in positions $g,\dots,m_0-1$, so it is a sum of at most $m_0-g\le O_2+2+\log_2(4/\delta_y)$ distinct powers $2^j$,
+$j\ge g$, and $N-s_1\in[T,T+2^g)$. Let $s_2\in[0,2^J)$ with $s_2\equiv N-s_1-\tau_0\pmod{2^J}$; it is even, so it is a sum of at most $J-1$ distinct
+powers $2^j$ with $1\le j<J\le g$. Then $N'=N-s_1-s_2\in(T-2^J,T+2^g)$, so $|N'/2^m-y_0|\le\delta_y/2$ for large $N$; as
+$y_0\pm\delta_y/2\in(\frac12,1)$, $\mathcal L(N')=m$; and $N'\ge2^{m-1}\ge N/2^{O_2+2}$.
+\end{proof}
+
+\subsection{The theorem}
+\begin{resbox}
+\begin{theorem}[automatic Linnik--Goldbach, base $2$]\label{la:thm:steer}
+Assume GRH. Let $a,b$ be $2$-automatic, $c,c'$ values, $w\ge w_0(a,b)$, and assume \textup{(H)} (for instance, the primes with $a(p)=c$ and
+those with $b(p)=c'$ have positive lower relative density, Lemma~\ref{la:lmm:H}). There is $K_*=K_*(a,b,c,c',w)$ such that every
+sufficiently large even $N$ is
+\[
+N=p+p'+2^{k_1}+\dots+2^{k_{K'}}\quad\text{with primes }p,p',\quad k_i\ge1,\quad K'\le K_*,\quad a(p)=c,\ b(p')=c' .
+\]
+\end{theorem}
+\end{resbox}
+
+\begin{proof}
+Take the level and the configuration of Lemma~\ref{la:lmm:good}, and work with the fixed-level version of Theorem~\ref{la:thm:gen}
+(Remark~\ref{la:rmk:fixed}), with $\lambda$ such that $\gamma(\lambda)>1-2\sigma_*$. Let $K\ge K_1(D'')$ (Lemma~\ref{la:lmm:walk}) with
+$3c_I\lambda^{K-2}<\eta_1/(20D'')$. Given a large even $N$, let $N'=N-s$ be as in Lemma~\ref{la:lmm:steer} and apply the fixed-level
+Theorem~\ref{la:thm:gen} to $N'$, at scale $X=N'$, with $L=L(N')$. Restrict $\cM_K(N')$ to the tuples with $\min k_i>J$; their proportion is
+$\ge1-KJ/L$, and for them $n_{\mathbf k}\equiv N'\equiv\tau_0\pmod{2^J}$, $n_{\mathbf k}/2^{\mathcal L(N')}=N'/2^{\mathcal L(N')}+O(1/\log N')$, and, by
+Lemma~\ref{la:lmm:walk}, $n_{\mathbf k}\equiv z_0\pmod{D''}$ for a proportion $\ge1/(2D'')$ of them. For these $\mathbf k$, by
+Lemmas~\ref{la:lmm:scale} and~\ref{la:lmm:good} and $\fS_w\ge\frac12$, $\fS_w(n_{\mathbf k})R^\Phi_2(n_{\mathbf k})\ge(\frac{\eta_1}2-o(1))N'/\log^2N'$. All
+terms of $\cM_K$ are non-negative, so
+\[
+\cM_K(N')\ge\Bigl(1-\frac{KJ}L\Bigr)\frac1{2D''}\Bigl(\frac{\eta_1}2-o(1)\Bigr)\frac{N'L^K}{\log^2N'}\ge\frac{\eta_1}{5D''}\frac{N'L^K}{\log^2N'}
+\]
+for large $N'$, and Theorem~\ref{la:thm:gen} gives $r_K(N')>0$. Adding $s$ gives $N$ with $K'=K+(\text{number of terms of }s)\le
+K+J+O_2+\log_2(8/\delta_y)+3=:K_*$ powers of two.
+\end{proof}
+
+\begin{remark}
+\begin{itemize}
+\item Only the parity obstruction remains: $p+p'+2^{k_1}+\dots$ with $p,p'$ odd and $k_i\ge1$ is even. Odd $N$ need $p=2$ or $p'=2$,
+i.e.\ a one-prime problem.
+\item The value of $K_*$ is not explicit. $K$ is governed by $\sigma_*$ and by $\eta_1/D''$ as in Section~\ref{la:sec:K}; the steering
+cost $J+O_2+\log_2(8/\delta_y)+3$ depends on the level chosen in Lemma~\ref{la:lmm:good}, which comes from (H) through
+Proposition~5.6 of Part~I. For Thue--Morse no steering is needed (Theorem~\ref{la:thm:TM}).
+\item \emph{Other bases (sketch).} For $k$-automatic $a,b$ the same proof works with $\mathcal L(X)=\lceil\log_kX\rceil$-phases, $2$-adic
+steering only if $k$ is even, and $D''$ containing $\ell^{\mathfrak p\lambda_2}$ for odd $\ell\mid k$. Lemma~\ref{la:lmm:walk} still holds with $K_1$
+independent of the level: $\langle2\rangle\bmod\ell^m$ contains $1+\ell^{v}\Z/\ell^m$ with $v=v_\ell(2^{\mathrm{ord}_\ell2}-1)$, so it is a union of
+full classes modulo $\ell^{v}$, and the walk is uniform on the fibres. We have not written this out.
+\end{itemize}
+\end{remark}
+
+\section{The Vaaler reduction}\label{ps:sec:red}
+
+\emph{Notation.} In Sections~\ref{ps:sec:red}--\ref{ps:sec:proofs} and in \S\S\ref{ps:sec:eps0}--\ref{ps:sec:numerics}, as in
+\S\S\ref{sec:intro:ps}, \ref{ps:sec:method} and~\ref{ps:sec:inputs}, the notation is that of the Piatetski-Shapiro part, and it is
+independent of Sections~\ref{sec:prelim}--\ref{la:sec:steer} and \S\S\ref{la:sec:K}--\ref{la:sec:num}. We write $\gamma=1/c$, where
+$c>1$ is the Piatetski-Shapiro exponent (not a value of an automatic sequence, and $\gamma$ is not the function $\gamma(\lambda)$ of
+\S\ref{la:sec:stmt}). $P$ runs over powers of $2$, and $\sigma_f$, $\xi_f$, $\eta=\eta(\varepsilon;f)$, $\eta'$, $\eta_A$ and
+$\varepsilon_0$ are the exponents listed in \S\ref{ps:sec:method}. The letters $J$, $\mu$, $\rho$, $\gamma_0$, $R_0$, $R_i$, $K_i$ and
+$C_0=\lceil400/\varepsilon\rceil$ are the parameters of the van der Corput chain of Part~II, \S\S6.4--6.5; in particular $C_0$ is not
+the constant of \S\ref{la:sec:stmt}, and $J$, $\mu$, $R_0$ are not those of Sections~\ref{sec:prelim}--\ref{la:sec:steer}. Finally
+$\sigma$, $K$, $L$ and $N$ have the meanings given where they occur; they are not related to their use in the first part.
+\begin{lemma}[indicator]\label{ps:lmm:ind}
+Let $c>1$ and let $m\ge1$ be an integer. Then
+$\mathbf 1_{\cP_c}(m)=(m+1)^\gamma-m^\gamma+\psi(-(m+1)^\gamma)-\psi(-m^\gamma)$, and the value is $0$ or $1$.
+\end{lemma}
+\begin{proof}
+For $n\ge1$ we have $\lfloor n^c\rfloor=m$ if and only if $m^\gamma\le n<(m+1)^\gamma$, and every $n$ in this range is $\ge1$.
+The number of integers in $[u,v)$ is $\lceil v\rceil-\lceil u\rceil=\lfloor-u\rfloor-\lfloor-v\rfloor$. Insert
+$\lfloor-y\rfloor=-y-\psi(-y)-\frac12$. Since $(m+1)^\gamma-m^\gamma<1$, there is at most one such $n$; and $n\mapsto\lfloor
+n^c\rfloor$ is injective because $(n+1)^c-n^c>1$.
+\end{proof}
+
+\begin{lemma}[Vaaler {\cite[Thm.~A.6]{GK}}]\label{ps:lmm:vaaler}
+For every $H\ge1$ there are coefficients $a_h$ with $|a_h|\le(2\pi|h|)^{-1}$ such that, with
+$\psi_H(y)=\sum_{1\le|h|\le H}a_h\e(hy)$,
+\[
+|\psi(y)-\psi_H(y)|\le V_H(y):=\frac1{2H+2}\sum_{|h|\le H}\Bigl(1-\frac{|h|}{H+1}\Bigr)\e(hy)\qquad(y\in\R).
+\]
+$V_H$ is real and non-negative (it is a multiple of the Fejér kernel).
+\end{lemma}
+
+\begin{lemma}[integer exponential sums]\label{ps:lmm:M}
+There is an absolute $C_2$ such that for $\gamma\in[\frac12,1)$, real $h\ge1$ and $X\ge1$,
+\[
+\Bigl|\sum_{1\le n\le X}\e(hn^\gamma)\Bigr|\le C_2\bigl((h(1-\gamma))^{1/2}X^{\gamma/2}+(h(1-\gamma))^{-1/2}X^{1-\gamma/2}\bigr).
+\]
+Hence
+$E^{\rm int}(X,H):=H^{-1}\sum_{1\le h\le H}|\sum_{1\le n\le X}\e(hn^\gamma)|\le 2C_2\bigl(H^{1/2}X^{\gamma/2}+(1-\gamma)^{-1/2}X^{1-\gamma/2}\bigr)$.
+\end{lemma}
+\begin{proof}
+The term $n=1$ is $\le1$. For $Y=2^j\le X$ let $I_Y=(Y,2Y]\cap(0,X]$ and $F(u)=hu^\gamma$. Then
+$F''(u)=-h\gamma(1-\gamma)u^{\gamma-2}$, so on $I_Y$ we have $\lambda\le|F''|\le4\lambda$ with
+$\lambda=h\gamma(1-\gamma)(2Y)^{\gamma-2}$. Moreover $\frac18h(1-\gamma)Y^{\gamma-2}\le\lambda\le h(1-\gamma)Y^{\gamma-2}$,
+because $\gamma\ge\frac12$.
+
+The second derivative test \cite[Thm.~2.2]{GK} gives
+\[
+\sum_{n\in I_Y}\e(F(n))\ll Y\lambda^{1/2}+\lambda^{-1/2}\ll(h(1-\gamma))^{1/2}Y^{\gamma/2}+(h(1-\gamma))^{-1/2}Y^{1-\gamma/2}.
+\]
+Sum over $Y$: the exponents $\gamma/2\ge\frac14$ and $1-\gamma/2\ge\frac12$ are positive, so both series are geometric. Since
+$h\ge1$, the term $n=1$ is absorbed. For the average over $h\le H$ use $H^{-1}\sum_{h\le H}h^{1/2}\le H^{1/2}$,
+$H^{-1}\sum_{h\le H}h^{-1/2}\le2$ and $(1-\gamma)^{1/2}\le1$.
+\end{proof}
+
+\begin{proposition}[reduction]\label{ps:prp:red}
+Let $|f|\le1$, $c\in(1,2)$, $x\ge16$ and $1\le H\le x$. Let $k_*$ be defined by $2^{k_*}\le x^{1/2}<2^{k_*+1}$, and let
+$\cP(x)=\{P=2^k:\ k\ge k_*,\ P<x\}$. For $P\in\cP(x)$ and real $h$ put
+\[
+M_P(h)=\max_{P<y\le2P}\Bigl|\sum_{P<p\le\min(y,x)}f(p)\e(hp^\gamma)\Bigr|,\qquad M^*_P(H)=\max_{h\in\Z,\ 1\le|h|\le H}M_P(h).
+\]
+Then
+\begin{multline*}
+\Bigl|\sum_{p\le x,\,p\in\cP_c}f(p)\Bigr|\le\sum_{P\in\cP(x)}P^{\gamma-1}M_P(0)+4H\!\!\sum_{P\in\cP(x)}\!\!P^{\gamma-1}M^*_P(H)\\
++x^{1/2}(2+\log H)+\frac{x+1}H+2E^{\rm int}(x+1,H).
+\end{multline*}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{ps:lmm:ind}, the sum equals $\Sigma_1+\Sigma_2$, with
+$\Sigma_1=\sum_{p\le x}f(p)w(p)$, $w(u)=(u+1)^\gamma-u^\gamma$, and
+$\Sigma_2=\sum_{p\le x}f(p)(\psi(-(p+1)^\gamma)-\psi(-p^\gamma))$.
+
+\emph{$\Sigma_1$.} The function $w$ is positive and decreasing, and $w(u)\le\gamma u^{\gamma-1}$. The primes $p\le2^{k_*}$ give
+at most $x^{1/2}$. On $(P,2P]$, Abel summation with the decreasing weight $w$ gives
+\[\Bigl|\sum_{P<p\le\min(2P,x)}f(p)w(p)\Bigr|\le w(P)M_P(0)\le P^{\gamma-1}M_P(0).\]
+
+\emph{$\Sigma_2$, the part with $\psi_H$.} It equals
+$\sum_{1\le|h|\le H}a_h\sum_{p\le x}f(p)\e(-hp^\gamma)g_h(p)$, where
+$g_h(u)=\e(-h((u+1)^\gamma-u^\gamma))-1$.
+\begin{itemize}
+\item The primes $p\le2^{k_*}$ give at most $2x^{1/2}\sum_{1\le|h|\le H}|a_h|\le x^{1/2}(1+\log H)$.
+\item On $(P,2P]$ we have $|g_h(u)|\le2\pi|h|w(u)\le2\pi|h|P^{\gamma-1}$. Also
+  $|g_h'(u)|=2\pi|h|\gamma\,|(u+1)^{\gamma-1}-u^{\gamma-1}|\le2\pi|h|(1-\gamma)u^{\gamma-2}$, hence
+  $\int_P^{2P}|g_h'|\le2\pi|h|P^{\gamma-1}$.
+\item Abel summation gives
+  $|\sum_{P<p\le\min(2P,x)}f(p)\e(-hp^\gamma)g_h(p)|\le4\pi|h|P^{\gamma-1}M_P(-h)$. Multiply by $|a_h|\le(2\pi|h|)^{-1}$ and
+  sum over $1\le|h|\le H$: the result is $\le4HP^{\gamma-1}M^*_P(H)$.
+\end{itemize}
+
+\emph{$\Sigma_2$, the remainder.} By Lemma~\ref{ps:lmm:vaaler} and $V_H\ge0$, the remainder is at most
+$\sum_{p\le x}(V_H(-(p+1)^\gamma)+V_H(-p^\gamma))\le2\sum_{1\le n\le x+1}V_H(-n^\gamma)$: the terms are non-negative, so we may
+pass from primes to all integers. Then
+\[
+2\sum_{n\le x+1}V_H(-n^\gamma)\le\frac{2(x+1)}{2H+2}+\frac{2\cdot2}{2H+2}\sum_{1\le h\le H}\Bigl|\sum_{n\le x+1}\e(hn^\gamma)\Bigr|
+\le\frac{x+1}H+2E^{\rm int}(x+1,H).\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{ps:rmk:noC}
+If the remainder is kept over primes, one needs the classical Piatetski-Shapiro bound for
+$H^{-1}\sum_h|\sum_{p\le x}\e(hp^\gamma)|$. Passing to integers loses a factor $\log x$ in the term $x/H$, which is
+harmless because $x/H=x^{\gamma-\delta}$ is already a power below the main term. So no Piatetski-Shapiro prime estimate is
+used anywhere in the proof of Theorem~A$'$.
+\end{remark}
+
+\section{Short-interval Fourier bounds}\label{ps:sec:fourier}
+
+\begin{lemma}[aligned blocks]\label{ps:lmm:blocks}
+Let $q\ge2$ and let $X\ge0$, $Y\ge1$ be integers. Then $[X,X+Y)\cap\Z$ is a disjoint union of aligned blocks
+$[mq^k,(m+1)q^k)$, at most $2(q-1)$ of each size $q^k$, and all of size $q^k\le Y$.
+\end{lemma}
+\begin{proof}
+Let $K$ be maximal such that $[X,X+Y)$ contains an aligned block of size $q^K$. Let $m_0q^K$ be the least multiple of $q^K$
+that is $\ge X$, and $m_1q^K$ the largest that is $\le X+Y$; then $m_0<m_1$.
+\begin{itemize}
+\item \emph{Middle} $[m_0q^K,m_1q^K)$. It consists of $m_1-m_0$ aligned blocks of size $q^K$. If $m_1-m_0\ge2q-1$, then
+  $m_0,\dots,m_1-1$ would contain $q$ consecutive integers starting at a multiple of $q$, and hence an aligned $q^{K+1}$-block,
+  contradicting the maximality of $K$. So $m_1-m_0\le2q-2$.
+\item \emph{Left part} $[X,m_0q^K)$. Its length $\ell_L<q^K$ has base-$q$ digits $d_0,\dots,d_{K-1}$. Starting at $X$, take
+  $d_0$ blocks of size $1$, then $d_1$ blocks of size $q$, and so on. Since $\ell_L\equiv-X\pmod{q^K}$, the position reached
+  before the blocks of size $q^j$ is $X+\sum_{i<j}d_iq^i\equiv0\pmod{q^j}$, so every block is aligned.
+\item \emph{Right part} $[m_1q^K,X+Y)$. Take the digits from the top down: first the blocks of size $q^{K-1}$, then $q^{K-2}$,
+  and so on.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[uniform Gelfond bound]\label{ps:lmm:Gq}
+Let $f=\e(\theta s_q(\cdot))$ with $(q-1)\theta\notin\Z$. There are $\sigma_f\in(0,1)$ and $C_f$ such that for all integers
+$X\ge0$, $Y\ge1$,
+\[
+\sup_{\vartheta\in\R}\Bigl|\sum_{X\le n<X+Y}f(n)\e(\vartheta n)\Bigr|\le C_fY^{1-\sigma_f}.
+\]
+For $f=t$ one may take $\sigma_t=0.18$ and $C_t=10$.
+\end{lemma}
+\begin{proof}
+\emph{Full blocks.} Write $u=\sum_{i<k}u_iq^i$ and $S(y)=\sum_{0\le j<q}\e(jy)$. Then
+$\sum_{u<q^k}\e(\theta s_q(u)+\vartheta u)=\prod_{i<k}S(y_i)$ with $y_i=\theta+\vartheta q^i$. Now $qy_i-y_{i+1}=(q-1)\theta$.
+Put $\tau=\|(q-1)\theta\|>0$ and $\tau'=\tau/(q+1)$. If $\|y_i\|<\tau'$ and $\|y_{i+1}\|<\tau'$, then
+$\tau\le q\|y_i\|+\|y_{i+1}\|<\tau$, which is impossible. So in each pair $(y_{2l},y_{2l+1})$ at least one $y$ has
+$\|y\|\ge\tau'$. The function $|S|$ is continuous on $\R/\Z$, and $|S(y)|=q$ only for $y\in\Z$. Hence
+$\lambda:=\max_{\|y\|\ge\tau'}|S(y)|/q<1$, and
+\[
+\Bigl|\prod_{i<k}S(y_i)\Bigr|\le q^k\lambda^{\lfloor k/2\rfloor}\le\lambda^{-1/2}q^{k(1-\sigma_f)},\qquad
+\sigma_f=-\frac{\log\lambda}{2\log q}>0.
+\]
+
+\emph{Intervals.} For $u<q^k$ we have $s_q(mq^k+u)=s_q(m)+s_q(u)$. So the sum over an aligned block is a unimodular factor times
+a full-block sum. Lemma~\ref{ps:lmm:blocks} then gives
+$\le2(q-1)\lambda^{-1/2}\sum_{q^k\le Y}q^{k(1-\sigma_f)}\le C_fY^{1-\sigma_f}$.
+
+\emph{Thue--Morse.} The full-block sum is $\prod_{i<k}|1-\e(2^i\vartheta)|$. We have
+\[|1-\e(y)||1-\e(2y)|=8\sin^2(\pi y)|\cos\pi y|\le16/(3\sqrt3)<2^{1.6227}.\]
+So the block sum is $\le2\cdot2^{0.8114k}$. Summing two blocks of each size gives
+$\le4\cdot2^{0.8114}(2^{0.8114}-1)^{-1}Y^{0.8114}\le10\,Y^{0.82}$.
+\end{proof}
+
+\begin{lemma}[Rudin--Shapiro]\label{ps:lmm:RS}
+$\sup_{\vartheta}|\sum_{X\le n<X+Y}r(n)\e(\vartheta n)|\le10\,Y^{1/2}$ for all integers $X\ge0$, $Y\ge1$.
+\end{lemma}
+\begin{proof}
+For $k\ge1$ put $P_k(\vartheta)=\sum_{u<2^k}r(u)\e(u\vartheta)$ and $Q_k(\vartheta)=\sum_{u<2^k}r(u)(-1)^{u_{k-1}}\e(u\vartheta)$,
+where $u_{k-1}$ is the binary digit of $u$ at position $k-1$.
+
+For $u<2^k$ the blocks $11$ of $m2^k+u$ are those of $m$, those of the $k$-digit word of $u$ (leading zeros create none), and
+possibly the pair formed by the last digit $m_0$ of $m$ and $u_{k-1}$. So $r(m2^k+u)=r(m)r(u)(-1)^{m_0u_{k-1}}$.
+
+With $m=1$ this gives $P_{k+1}=P_k+\e(2^k\vartheta)Q_k$ and $Q_{k+1}=P_k-\e(2^k\vartheta)Q_k$. Moreover $P_1=1+\e(\vartheta)$
+and $Q_1=1-\e(\vartheta)$. By the parallelogram law $|P_k|^2+|Q_k|^2=2^{k+1}$, so $|P_k|,|Q_k|\le2^{(k+1)/2}$.
+
+The sum over an aligned block $[m2^k,(m+1)2^k)$ is $r(m)\e(m2^k\vartheta)$ times $P_k$ (if $m$ is even) or $Q_k$ (if $m$ is
+odd). Lemma~\ref{ps:lmm:blocks} (two blocks of each size) gives
+$\le\sum_{2^k\le Y}2\cdot2^{(k+1)/2}\le\frac{4}{\sqrt2-1}Y^{1/2}\le10Y^{1/2}$.
+\end{proof}
+
+We say that $f$ satisfies $(\mathrm G)$ with exponent $\sigma_f\in(0,1]$ if
+$\sup_\vartheta|\sum_{X\le n<X+Y}f(n)\e(\vartheta n)|\le C_fY^{1-\sigma_f}$ for all integers $X\ge0$, $Y\ge1$.
+
+\section{Type I sums with a small first variable}\label{ps:sec:I0}
+
+\begin{lemma}[Type~I$_0$]\label{ps:lmm:I0}
+Let $|f|\le1$ satisfy $(\mathrm G)$. Let $x\ge2$, $\gamma\in[\frac12,1)$, $|h|\le x^{1/10}$, $\vartheta\in\R$,
+$1\le a\le x^{1/5}/2$ and $w(b)\in\{1,\log b\}$, and let $I\subseteq(x/a,2x/a]$ be an interval. Then
+\[
+\Bigl|\sum_{b\in I}w(b)f(ab)\e(h(ab)^\gamma+\vartheta ab)\Bigr|\le C\log(2x)\bigl(C_fx^{1-2\sigma_f/5}+x^{9/10}\bigr),
+\]
+with an absolute $C$.
+\end{lemma}
+\begin{proof}
+Put $\phi(b)=ha^\gamma b^\gamma+\vartheta ab$ and $\ell=\lfloor x^{2/5}/a\rfloor$. Then $\ell\ge x^{2/5}/(2a)\ge1$.
+
+\emph{Curvature.} For $u\in[x/a,2x/a]$ we have
+$|\phi''(u)|=|h|\gamma(1-\gamma)a^\gamma u^{\gamma-2}\le|h|(au)^\gamma u^{-2}\le x^{1/10}\cdot2x\cdot a^2x^{-2}=2a^2x^{-9/10}$.
+
+\emph{Blocks.} Cut $I$ into consecutive blocks $I_j=[b_j,b_j+\ell_j)$ with $\ell_j\le\ell$; there are at most
+$|I|/\ell+1\le2x^{3/5}+1$ of them. On $I_j$, Taylor's formula gives
+$\phi(b)=\phi(b_j)+\phi'(b_j)(b-b_j)+E_j(b)$ with $|E_j(b)|\le\frac12\cdot2a^2x^{-9/10}\ell^2\le x^{-1/10}$, hence
+$|\e(\phi(b))-\e(\phi(b_j)+\phi'(b_j)(b-b_j))|\le2\pi x^{-1/10}$.
+
+\emph{Linear phases.} For a sub-interval $I'\subseteq I_j$ and $\theta'\in\R$, write $\mathbf 1_{a\mid n}=a^{-1}\sum_{k<a}\e(kn/a)$.
+Then
+\[
+\Bigl|\sum_{b\in I'}f(ab)\e(\theta'b)\Bigr|=\Bigl|\frac1a\sum_{k<a}\ \sum_{n\in aI'}f(n)\e\Bigl(\frac{(\theta'+k)n}a\Bigr)\Bigr|
+\le C_f(a\ell)^{1-\sigma_f}\le C_fx^{\frac25(1-\sigma_f)}.
+\]
+Here $n$ runs over an interval of at most $a\ell\le x^{2/5}$ integers, and we applied $(\mathrm G)$.
+
+\emph{Weights.} For $w=\log b$, Abel summation on $I_j$ costs a factor $\le2\log(2x)$ times the maximum over initial
+segments.
+
+\emph{Total.} Each block contributes $\le2\log(2x)\bigl(C_fx^{\frac25(1-\sigma_f)}+2\pi x^{-1/10}\ell\bigr)$. Summing over
+$\le2x^{3/5}+1$ blocks, and using $\ell\le x^{2/5}$, gives the claim.
+\end{proof}
+
+\section{Proposition~T with a phase}\label{ps:sec:Tphi}
+
+Throughout this section $f$ satisfies $(\mathrm A0_0)$ and $(\mathrm A3)$ of Part~II, \S6.1. Every admissible $f$ does, by
+Part~II, Remark~6.1(5). We use the notation of Part~II, \S\S6.1--6.13, with one change: Part~II writes $\gamma=a_2d$ for the
+second frequency, and we write $\alpha'=a_2d$, since $\gamma=1/c$ here. Thus $\alpha=a_1d$, $\alpha'=a_2d$, the shifts in the
+two forms are $\beta,\delta\in\Z_{\ge0}$, and the chain parameters are $J,\mu,\rho,\gamma_0,R_0,R_i=q^\rho,K_i,C_0$ (Part~II,
+\S\S6.4--6.5).
+
+\subsection{The phase class and the constancy lemma}
+For $N\ge1$ and $K\ge0$ let $\cP_K(N)$ be the set of real functions $\varphi\in C^\infty([0,\infty))$ with
+\[
+|\varphi^{(k)}(u)|\le k!\,x^KN^{-k}\qquad(u\ge0,\ k\ge1).
+\]
+If $\varphi\in\cP_K(N)$ and $L\ge0$, then $\varphi(\cdot+L)\in\cP_K(N)$.
+
+\begin{lemma}[phase constancy]\label{ps:lmm:PC}
+Let $J\ge0$, let $s_0,\dots,s_J\ge0$ be integers, and let $\varphi\in C^{J+2}([0,\infty))$ be real. Put
+$\Psi=\Delta_{s_J}\cdots\Delta_{s_0}\varphi$, where $\Delta_s\varphi(u)=\varphi(u+s)-\varphi(u)$; thus
+\[\Psi(u)=\sum_{\bep\in\{0,1\}^{J+1}}(-1)^{J+1-|\bep|}\varphi(u+\bep\cdot s).\]
+Then for $0\le n<L$,
+\[
+|\Psi(n)-\Psi(0)|\le L\Bigl(\prod_{i=0}^Js_i\Bigr)\sup_{u\ge0}|\varphi^{(J+2)}(u)|.
+\]
+\end{lemma}
+\begin{proof}
+By induction on $J$,
+$\Delta_{s_J}\cdots\Delta_{s_0}\varphi(u)=\bigl(\prod_is_i\bigr)\int_{[0,1]^{J+1}}\varphi^{(J+1)}(u+\textstyle\sum_iv_is_i)\,dv$.
+For $J=0$ this is the fundamental theorem of calculus. For the induction step apply it to
+$\Delta_{s_{J-1}}\cdots\Delta_{s_0}\varphi$ and differentiate under the integral. Both sides vanish if some $s_i=0$.
+Differentiating in $u$ gives $|\Psi'|\le\prod_is_i\cdot\sup|\varphi^{(J+2)}|$; now apply the mean value theorem on $[0,n]$.
+\end{proof}
+
+\subsection{The van der Corput lemma with a phase}
+
+\begin{lemma}[Part~II, Lemma~6.6, with a phase]\label{ps:lmm:vdcphi}
+Fix a triple of $\cF_\nu$ (Part~II, \S6.3), an integer $L$ with $N/3\le L\le N$, and $\varphi\in\cP_3(N)$, where
+$N=\lfloor B/(2D)\rfloor$. For all $\beta,\delta\in\Z_{\ge0}$,
+\begin{multline*}
+\Bigl(\frac1L\Bigl|\sum_{n<L}f(n\alpha+\beta)\overline{f(n\alpha'+\delta)}\e(\varphi(n))\Bigr|\Bigr)^{2^{J+1}}\\
+\le C_J\Bigl(\mathfrak E+2\pi C_\varepsilon x^{-391}+\frac1{(R_0-1)R_1\cdots R_J}\sum_{r}\frac{|S_4(r)|}L\Bigr).
+\end{multline*}
+Here $\mathfrak E$, $C_J$, $S_4(r)$ and the range of $r$ are exactly those of Part~II, Lemma~6.6; in particular $S_4(r)$ does not
+contain $\varphi$. The constant $C_\varepsilon$ depends only on $\varepsilon$.
+\end{lemma}
+\begin{proof}
+Put $z^\varphi_n=z_n\e(\varphi(n))$ with $z_n=f(n\alpha+\beta)\overline{f(n\alpha'+\delta)}$, and run the proof of Part~II,
+Lemma~6.6, with $z^\varphi$ in place of $z$. Define the shifts $s_0=r_0$ and $s_i=K_ir_i$ ($1\le i\le J$), and the phases
+$\Psi^{(0)}=\varphi$ and $\Psi^{(i+1)}=\Delta_{s_i}\Psi^{(i)}$, so that $\Psi^{(i)}$ depends on $r_0,\dots,r_{i-1}$. Put
+$z^{(i)\varphi}_n=z^{(i)}_n\e(\Psi^{(i)}(n))$, with $z^{(i)}_n$ as in Part~II.
+
+\emph{(a) Inequality (T1)} holds for all complex numbers of modulus $\le1$.
+
+\emph{(b) Step~0.} We have $z^\varphi_{n+r_0}\overline{z^\varphi_n}=z_{n+r_0}\overline{z_n}\,\e(\Psi^{(1)}(n))$. By (T3) the
+digital factor equals $z^{(1)}_n(r_0)$ outside the same exceptional set of $\le2r_0(Lq^{\nu+3}/q^\lambda+2)$ values of $n$.
+Outside it, therefore, $z^\varphi_{n+r_0}\overline{z^\varphi_n}=z^{(1)\varphi}_n$. The terms $\pm r_0$ are still complex
+conjugate after shifting $n$, and the term $r_0=0$ is still $L$. Dropping the condition $n+r_0<L$ still changes the sum by at
+most $r_0$. All terms have modulus~$1$.
+
+\emph{(c) Step $i\ge1$.} We have $z^{(i)\varphi}_{n+K_ir_i}\overline{z^{(i)\varphi}_n}=z^{(i+1)\varphi}_n$ identically, since
+$\Psi^{(i+1)}(n)=\Psi^{(i)}(n+K_ir_i)-\Psi^{(i)}(n)$. The extended terms ($n+K_ir_i\ge L$) are given by the same formula, because
+$\varphi$ is defined on $[0,\infty)$. The bound $K_iR_i\le L$ is the same.
+
+\emph{(d) Induction.} The induction of Part~II concerns the averages $Y_i$ of $|\sum_nz^{(i)}_n|/L$ and uses only (T1), the
+moduli and the counts above. It goes through verbatim with $Y^\varphi_i$, and yields the inequality of Part~II, Lemma~6.6, with
+the last term replaced by the average of $|S^\varphi_4(r)|/L$. Here
+\[
+S^\varphi_4(r)=\sum_{n<L}P_r(n)\e(\Psi_r(n)),\qquad\Psi_r=\Psi^{(J+1)}=\Delta_{s_J}\cdots\Delta_{s_0}\varphi,
+\]
+where $P_r(n)$ is the summand of $S_4(r)$. (Part~II's convention ``the factor indexed by $\bep$ carries $\cC^{|\bep|}$, up to a
+global conjugation'' becomes, for the phase, the sign $(-1)^{J+1-|\bep|}$ of Lemma~\ref{ps:lmm:PC}.)
+
+\emph{(e) Removing the phase.} Pull out $\e(\Psi_r(0))$:
+$|S^\varphi_4(r)|\le|S_4(r)|+2\pi L\max_{n<L}|\Psi_r(n)-\Psi_r(0)|$. The shifts are bounded as follows:
+\begin{itemize}
+\item $s_0=r_0<R_0=q^{\lfloor\gamma_0/4\rfloor}\le N^{1/32}$, by (P4): $64q^{\gamma_0}\le N^{1/8}$;
+\item $s_i=K_ir_i<q^{4\mu}q^\rho\le N^{5/C_0}$ for $i\ge1$, by Part~II, Lemma~6.5, and (P3).
+\end{itemize}
+Moreover $J+1=C_0j$ with $j\ge1$, and $L\le N$. By Lemma~\ref{ps:lmm:PC} and $\varphi\in\cP_3(N)$,
+\[
+|\Psi_r(n)-\Psi_r(0)|\le N\cdot N^{\frac1{32}+\frac{5J}{C_0}}\cdot(J+2)!\,x^3N^{-(J+2)}\le(J+2)!\,x^3N^{-(C_0-6)}.
+\]
+For the last step: the exponent of $N$ is $\frac1{32}+\frac{5J}{C_0}-(J+1)<\frac1{32}+5j-C_0j\le-(C_0-6)$. By Part~II, \S6.3,
+$N\ge x^\varepsilon/4$, and $\varepsilon C_0\ge400$; for $\varepsilon\le\frac14$ this gives
+$N^{-(C_0-6)}\le4^{C_0}x^{-394}$. Since $j\le3/\varepsilon+1$ (Part~II, \S6.4), $(J+2)!\,4^{C_0}\le C_\varepsilon$. Hence
+$|S^\varphi_4(r)|/L\le|S_4(r)|/L+2\pi C_\varepsilon x^{-391}$. Averaging over $r$ and absorbing the constant into $C_J$ gives
+the lemma.
+\end{proof}
+
+\subsection{Proposition~T with a phase}
+
+\begin{proposition}[Part~II, Proposition~6.3, with a phase]\label{ps:prp:Tphi}
+Let $f$ satisfy $(\mathrm A0_0)$ and $(\mathrm A3)$. Let $0<\varepsilon\le\frac14$, and let $\eta=\eta(\varepsilon;f)$ be the
+exponent of Part~II, Proposition~6.3. Let $\cF=\cF(A,D)$ be as in Part~II, Definition~6.2, let $x=AB$ be large,
+$1\le D\le Bx^{-\varepsilon}$, $D\le Ax^{-\varepsilon}$, and $N=\lfloor B/(2D)\rfloor$. Then
+\[
+\sum_{(d,a_1,a_2)\in\cF}\ \max_{\beta,\delta\in\Z_{\ge0}}\ \sup_{\varphi\in\cP_3(N)}\ \Bigl|\sum_{0\le n<B/d}f(a_1dn+\beta)\,
+\overline{f(a_2dn+\delta)}\,\e(\varphi(n))\Bigr|\ll A^2\,\frac BD\,x^{-\eta},
+\]
+with the same $\eta$, and an implied constant depending only on $\varepsilon$, $q$ and $f$.
+\end{proposition}
+
+\begin{proof}
+We follow Part~II, \S\S6.3--6.13. The table records each subsection: whether it sees the summand $z_n$ (and so the phase), and
+what changes.
+
+\medskip
+\noindent{\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}p{1.5cm}X@{}}
+\toprule
+Part~II & sees $z_n$? & change\\
+\midrule
+\S6.1 hypotheses, Def.~6.2 & no & none; same family $\cF$\\
+\S6.2 tools (T1)--(T7) & (T1) & (T1) holds for any $|z_n|\le1$; (T3) concerns the digital factors only\\
+\S6.3 Length & yes & the split $[0,B/d)=[0,L)\cup[L,2L)\cup[2L,B/d)$ shifts $n$. This changes $\beta,\delta$ and replaces
+$\varphi$ by $\varphi(\cdot+L)$ or $\varphi(\cdot+2L)$, again in $\cP_3(N)$. So the summand is $\le2NC^{*\varphi}_N+2$, where
+$C^{*\varphi}_N$ is $C^*_N$ with $\sup_{\varphi\in\cP_3(N)}$ added inside\\
+\S6.3 dyadic split, goal (11) & no & (11) for $C^{*\varphi}_N$; the Hölder step is unchanged\\
+\S6.4 parameters (P1)--(P5) & no & none (they depend on $N,\nu,\varepsilon,q,f$)\\
+\S6.5 common shifts, Lemma~6.5 & no & none (they depend on $\alpha,\alpha'$)\\
+\S6.6 Lemma~6.6 & \textbf{yes} & replaced by Lemma~\ref{ps:lmm:vdcphi}: same right side, plus $2\pi C_\varepsilon x^{-391}$\\
+\S6.7 digit removal, Lemma~6.7, (13) & no & acts on $S_4(r)$, which contains no phase\\
+\S6.8 Beatty removal, Lemma~6.8, (14) & no & (14) becomes $C^{*\varphi}_N(\alpha,\alpha')^{2^{J+1}}\le
+C_J(\mathfrak E+2\pi C_\varepsilon x^{-391}+\mathrm{Err}+\mathfrak M)$; the right side does not depend on $\beta,\delta,L,\varphi$\\
+\S6.9 locked pairs, joint discrepancy & no & frequency conditions only. Exceptional triples receive the trivial bound $1$,
+still valid ($C^{*\varphi}_N\le1$)\\
+\S6.10 mean discrepancy & no & frequencies only\\
+\S6.11 valuations, (15) & no & frequencies only (Lemma~$V_q$)\\
+\S6.12 last floor, main term & no & acts on $\mathfrak M$ (phase-free)\\
+\S6.13 conclusion & no & one extra term: $\sum_{\cF^{\rm good}_\nu}2\pi C_\varepsilon x^{-391}\le6\pi C_\varepsilon
+A^2x^{-391}\ll A^2q^{-c\gamma_0}$, since $q^{\gamma_0}\le N^{1/8}\le x$\\
+\bottomrule
+\end{tabularx}}
+\medskip
+
+Hence (11) holds for $C^{*\varphi}_N$, and Hölder's inequality gives the proposition exactly as in Part~II, with the same
+$\eta$. Sections~6.14 (factorable family) and~6.15 (states) are not used here; for the latter see \S\ref{ps:sec:RS}.
+\end{proof}
+
+\section{Theorem~II with a phase}\label{ps:sec:IIphi}
+
+\begin{theorem}[Part~II, Theorem~8.2 at $D=1$, with a phase]\label{ps:thm:IIphi}
+Let $f$ satisfy $(\mathrm A0_0)$ and $(\mathrm A3)$, and let $0<\varepsilon\le\frac14$ and $C\ge1$. Put
+$\eta'=\eta'(\varepsilon;f)=\eta_1/5$ with $\eta_1=\min(\eta(\varepsilon;f),\varepsilon)$. Let $x=AB$ be large, with
+$A\ge x^\varepsilon$ and $B\ge qx^\varepsilon$, and let $|\alpha_a|\le\tau(a)^C(\log x)^C$ and $|\beta_b|\le\tau(b)^C(\log x)^C$.
+Then, uniformly in $\gamma\in(0,1)$, real $|h|\le x$ and $\vartheta\in\R$,
+\[
+\Bigl|\sum_{a\sim A}\sum_{b\sim B}\alpha_a\beta_b\,f(ab)\,\e\bigl(h(ab)^\gamma+\vartheta ab\bigr)\Bigr|\le C'ABx^{-\eta'},
+\qquad C'=C'(\varepsilon,C,q,f).
+\]
+\end{theorem}
+\begin{proof}
+Since $ab\in\Z$, we may take $\vartheta\in[0,1)$. Put $g(u)=hu^\gamma+\vartheta u$ and let $S$ be the sum.
+
+\emph{Cauchy--Schwarz over $b$.}
+\[
+|S|^2\le\|\beta\|^2\sum_{b\sim B}\Bigl|\sum_{a\sim A}\alpha_af(ab)\e(g(ab))\Bigr|^2=\|\beta\|^2\sum_{a_1,a_2\sim A}\alpha_{a_1}
+\overline{\alpha_{a_2}}\,\mathrm{Corr}(a_1,a_2),
+\]
+where $\mathrm{Corr}(a_1,a_2)=\sum_{b\sim B}f(a_1b)\overline{f(a_2b)}\e(g(a_1b)-g(a_2b))$. Let $b_1=\lceil B\rceil$ and write
+$b=b_1+n$, $0\le n<n_1$, with $n_1\in\{\lfloor B\rfloor,\lceil B\rceil\}$. Then $f(a_ib)=f(a_in+a_ib_1)$ and
+$g(a_1b)-g(a_2b)=\varphi(n)$, where
+\[
+\varphi(u)=h(a_1^\gamma-a_2^\gamma)(b_1+u)^\gamma+\vartheta(a_1-a_2)(b_1+u).
+\]
+
+\emph{$\varphi\in\cP_3(N)$ with $N=\lfloor B/2\rfloor$.} For $u\ge0$ and $k\ge1$ the power part satisfies
+\[
+\bigl|h(a_1^\gamma-a_2^\gamma)\gamma(\gamma-1)\cdots(\gamma-k+1)(b_1+u)^{\gamma-k}\bigr|\le x(2A)^\gamma\,k!\,B^{\gamma-k}
+\le2k!\,x^2B^{-k},
+\]
+because $b_1+u\ge B$, $\gamma-k<0$, $(2A)^\gamma\le2A$ and $B^\gamma\le B$. The linear part contributes only to $k=1$, and at
+most $|a_1-a_2|\le2A=2x/B$. Since $N\le B/2$ we have $N^{-k}\ge2B^{-k}$, so both are $\le k!\,x^3N^{-k}$ for $x\ge4$.
+
+\emph{Proposition~\ref{ps:prp:Tphi} at $D=1$.} The family is $\cF(A,1)=\{(1,a_1,a_2):a_1,a_2\sim A,\ a_1\ne a_2\}$, and the
+hypotheses $1\le Bx^{-\varepsilon}$, $1\le Ax^{-\varepsilon}$ hold. Also
+$|\mathrm{Corr}(a_1,a_2)|\le1+\sup_{\varphi\in\cP_3(N)}|\sum_{0\le n<B}f(a_1n+\beta)\overline{f(a_2n+\delta)}\e(\varphi(n))|$
+with $\beta=a_1b_1$, $\delta=a_2b_1$ (the ranges $n<n_1$ and $n<B$ differ by at most one term). So
+$\sum_{a_1\ne a_2}|\mathrm{Corr}|\ll A^2+A^2Bx^{-\eta_1}$.
+
+\emph{Divisor bounds.} Put $\delta_1=\eta_1/100$. Then $\sum_a|\alpha_a|^2\ll Ax^{\delta_1}$ and
+$\sum_b|\beta_b|^2\ll Bx^{\delta_1}$.
+
+\emph{Diagonal.} $\sum_a|\alpha_a|^2|\mathrm{Corr}(a,a)|\le(B+1)\sum_a|\alpha_a|^2\ll x^{\delta_1}AB$.
+
+\emph{Off-diagonal.} By Cauchy--Schwarz, using $|\mathrm{Corr}|\le B+1$,
+\begin{align*}
+\sum_{a_1\ne a_2}|\alpha_{a_1}\alpha_{a_2}||\mathrm{Corr}|&\le\Bigl(\sum_a|\alpha_a|^2\Bigr)\Bigl((B+1)\sum_{a_1\ne a_2}
+|\mathrm{Corr}|\Bigr)^{1/2}\\
+&\ll x^{\delta_1}A\cdot AB^{1/2}(1+Bx^{-\eta_1})^{1/2}\ll x^{\delta_1-\eta_1/2}A^2B,
+\end{align*}
+since $B\ge x^\varepsilon\ge x^{\eta_1}$.
+
+\emph{Together.}
+$|S|^2\ll Bx^{\delta_1}\cdot x^{\delta_1}(AB+A^2Bx^{-\eta_1/2})=x^{2\delta_1}(AB)^2(A^{-1}+x^{-\eta_1/2})$. Since
+$A\ge x^\varepsilon\ge x^{\eta_1}$, this gives $|S|\ll ABx^{\delta_1-\eta_1/4}\le ABx^{-\eta_1/5}$.
+\end{proof}
+
+\begin{remark}
+The same argument gives Part~II's (20) with moduli $d\sim D$ and a phase: the phase becomes
+$\varphi(n)=g(a_1(b_1+dn))-g(a_2(b_1+dn))$, again in $\cP_3(\lfloor B/(2D)\rfloor)$. This is not needed here.
+\end{remark}
+
+\section{The prime sums}\label{ps:sec:Lambda}
+
+\begin{lemma}[Vaughan's identity]\label{ps:lmm:vaughan}
+Let $U,V\ge1$ and $n>U$. Then $\Lambda(n)=a_{\rm I}(n)+a_{\rm I'}(n)+a_{\rm II}(n)$, where
+\begin{itemize}
+\item $a_{\rm I}(n)=\sum_{dk=n,\,d\le V}\mu(d)\log k$;
+\item $a_{\rm I'}(n)=-\sum_{ak=n,\,a\le UV}c_a$, with $c_a=\sum_{dm=a,\,d\le V,\,m\le U}\mu(d)\Lambda(m)$;
+\item $a_{\rm II}(n)=-\sum_{mk=n,\,m>U,\,k>V}\Lambda(m)\beta_k$, with $\beta_k=\sum_{d\mid k,\,d\le V}\mu(d)$.
+\end{itemize}
+Moreover $|c_a|\le\log a$ and $|\beta_k|\le\tau(k)$.
+\end{lemma}
+\begin{proof}
+Let $F(s)=\sum_{m\le U}\Lambda(m)m^{-s}$ and $G(s)=\sum_{d\le V}\mu(d)d^{-s}$. Then
+$-\zeta'/\zeta=F-\zeta'G-\zeta FG+(-\zeta'/\zeta-F)(1-\zeta G)$. Compare the coefficients at $n>U$.
+\begin{itemize}
+\item $F$ contributes nothing.
+\item $-\zeta'G$ gives $a_{\rm I}$, and $-\zeta FG$ gives $a_{\rm I'}$.
+\item The coefficient of $1-\zeta G$ at $k$ is $0$ for $k\le V$ and $-\beta_k$ for $k>V$. Since $-\zeta'/\zeta-F$ is supported
+  on $m>U$, the last product gives $a_{\rm II}$.
+\end{itemize}
+Finally, $|c_a|\le\sum_{m\mid a}\Lambda(m)=\log a$.
+\end{proof}
+
+\begin{lemma}[separation of variables]\label{ps:lmm:perron}
+Let $x\ge3$ and $x<y\le2x$, and let $A,B\ge1$ with $AB\le2x$. Let $|\alpha_a|,|\beta_b|\le x$ and $|F|\le1$. Then
+\[
+\Bigl|\sum_{a\sim A,\ b\sim B,\ x<ab\le y}\alpha_a\beta_bF(ab)\Bigr|\le C\log x\sup_{\tau\in\R}\Bigl|\sum_{a\sim A,\ b\sim B}
+\alpha_aa^{-c_0-i\tau}\beta_bb^{-c_0-i\tau}F(ab)\Bigr|+C,
+\]
+with $c_0=1/\log x$ and an absolute $C$. The coefficients $\alpha_aa^{-c_0-i\tau}$ satisfy $|\alpha_aa^{-c_0-i\tau}|\le|\alpha_a|$,
+and likewise for $\beta_b$.
+\end{lemma}
+\begin{proof}
+This is the argument of Part~II, proof of Theorem~5.3, Step~3. For integers $n$ we have
+$\mathbf 1_{x<n\le y}=\mathbf 1_{n<y'}-\mathbf 1_{n<x'}$ with $x'=\lfloor x\rfloor+\frac12$ and $y'=\lfloor y\rfloor+\frac12$. For
+$1\le n\le8x$ and $z\in\{x',y'\}$, the truncated Perron formula \cite[Ch.~17]{Dav} with $T=x^5$ gives
+\[
+\mathbf 1_{n<z}=\frac1{2\pi}\int_{-T}^T\Bigl(\frac zn\Bigr)^{c_0+i\tau}\frac{d\tau}{c_0+i\tau}
++O\Bigl(\Bigl(\frac zn\Bigr)^{c_0}\min\Bigl(1,\frac1{T|\log(z/n)|}\Bigr)\Bigr).
+\]
+Here $(z/n)^{c_0}\le(2x+1)^{1/\log x}\le e^2$ and $|\log(z/n)|\ge\frac12/(8x+1)\ge1/(17x)$, since $|z-n|\ge\frac12$. There
+are at most $4AB\le8x$ pairs $(a,b)$ and $|\alpha_a\beta_b|\le x^2$, so the error terms total $\ll x\cdot x^2\cdot x/T\ll1$. In the main term, $|z^{c_0+i\tau}|\le e^2$ and
+$\int_{-T}^T|c_0+i\tau|^{-1}d\tau\ll\log x$.
+\end{proof}
+
+\begin{proposition}[prime sums with a phase]\label{ps:prp:Lambda}
+Let $f$ be admissible (or more generally: $f$ satisfies $(\mathrm A0_0)$, $(\mathrm A3)$ and $(\mathrm G)$). Let
+$\xi_f=\min(\frac1{20},\sigma_f/5)$ and
+\[
+\eta_A=\eta_A(f)=\min\bigl(\tfrac12\eta'(\xi_f/2;f),\ \tfrac12\xi_f,\ \tfrac1{100}\bigr).
+\]
+There is $P_0(f)$ such that for $P\ge P_0(f)$, $\gamma\in[\frac12,1)$, real $|h|\le P^{1/10}$, $\vartheta\in\R$ and
+$P<y\le2P$,
+\[
+\Bigl|\sum_{P<n\le y}\Lambda(n)f(n)\e(hn^\gamma+\vartheta n)\Bigr|\le P^{1-\eta_A}.
+\]
+\end{proposition}
+\begin{proof}
+Write $x=P$, $F(n)=f(n)\e(hn^\gamma+\vartheta n)$, $U=V=x^{1/5}$. Since $n>x>U$, Lemma~\ref{ps:lmm:vaughan} gives
+$\sum_{x<n\le y}\Lambda(n)F(n)=S_{\rm I}+S_{\rm I'}+S_{\rm II}$, where
+\begin{align*}
+S_{\rm I}&=\sum_{d\le V}\mu(d)\sum_{x/d<k\le y/d}(\log k)F(dk),\\
+S_{\rm I'}&=-\sum_{a\le UV}c_a\sum_{x/a<k\le y/a}F(ak),\\
+S_{\rm II}&=-\sum_{\substack{m>U,\ k>V\\ x<mk\le y}}\Lambda(m)\beta_kF(mk).
+\end{align*}
+
+\emph{(1) First variable $\le x^{\xi_f}$ in $S_{\rm I}$ and $S_{\rm I'}$.} Apply Lemma~\ref{ps:lmm:I0}; here $x^{\xi_f}\le
+x^{1/20}\le x^{1/5}/2$, $|h|\le x^{1/10}$, and the $k$-range is an interval in $(x/a,2x/a]$. Using $|\mu|\le1$ and
+$|c_a|\le\log x$, the contribution is
+\[
+\ll x^{\xi_f}\log^2x\bigl(C_fx^{1-2\sigma_f/5}+x^{9/10}\bigr)\ll x^{1-\xi_f}\log^2x,
+\]
+since $\xi_f\le\sigma_f/5$ and $\xi_f\le\frac1{20}$.
+
+\emph{(2) The remaining terms.} These are $S_{\rm I}$ and $S_{\rm I'}$ with first variable in $(x^{\xi_f},UV]$, and all of
+$S_{\rm II}$. Split both variables dyadically, $a\sim A$, $b\sim B$; there are $\ll\log^2x$ boxes. In each box, $\alpha_a$ is the
+first coefficient ($\mu(d)$, $-c_a$ or $-\Lambda(m)$) times the indicator of its range, and $\beta_b$ is $\log b$, $1$ or
+$\beta_k$ times the indicator of its range. All satisfy the bounds of Theorem~\ref{ps:thm:IIphi} with $C=2$, and $|\alpha_a|,|\beta_b|\le x$.
+
+\emph{Box sizes.} From $x<ab\le y\le2x$ we get $x/4<AB\le2x$.
+\begin{itemize}
+\item For $S_{\rm I},S_{\rm I'}$: $A\ge x^{\xi_f}/2$ and $A\le x^{2/5}$, hence $B\ge x/(4A)\ge x^{3/5}/4$.
+\item For $S_{\rm II}$: $A\ge U/2$ and $B\ge V/2$.
+\end{itemize}
+Put $x_{\rm II}=AB$ and $\varepsilon=\xi_f/2$. For large $x$ we then have $A\ge x_{\rm II}^\varepsilon$ and
+$B\ge qx_{\rm II}^\varepsilon$, as well as $|h|\le x^{1/10}\le x_{\rm II}$.
+
+\emph{Bound per box.} Lemma~\ref{ps:lmm:perron} removes the condition $x<ab\le y$, at the cost of $\log x$ and of twisting the
+coefficients by $a^{-c_0-i\tau}$, $b^{-c_0-i\tau}$. Theorem~\ref{ps:thm:IIphi}, with the phase $\e(h(ab)^\gamma+\vartheta ab)$,
+then bounds each box by $\ll x^{1-\eta'(\xi_f/2)}\log x$.
+
+\emph{Total.} $\ll x^{1-\xi_f}\log^2x+x^{1-\eta'}\log^3x\le x^{1-\eta_A}$ for $x\ge P_0(f)$.
+\end{proof}
+
+\begin{lemma}[from $\Lambda$ to primes]\label{ps:lmm:LtoP}
+Under the hypotheses of Proposition~\ref{ps:prp:Lambda},
+\[
+\max_{P<y\le2P}\Bigl|\sum_{P<p\le y}f(p)\e(hp^\gamma+\vartheta p)\Bigr|\le P^{1-\eta_A}/\log P+2P^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+First, $\sum_{P<n\le y}\Lambda(n)F(n)/\log n$ differs from the prime sum by the prime powers $p^k$, $k\ge2$, which number
+$\le2P^{1/2}$. Second, $1/\log n$ is positive and decreasing, so Abel summation gives
+$|\sum_{P<n\le y}a_n/\log n|\le(\log P)^{-1}\max_{P<y'\le y}|\sum_{P<n\le y'}a_n|$.
+\end{proof}
+
+\section{Proofs of the theorems}\label{ps:sec:proofs}
+
+\subsection{\texorpdfstring{Theorem~A$'$ and Theorem~A}{Theorem A' and Theorem A}}
+Let $f$ be admissible, $\eta_A=\eta_A(f)$ as in Proposition~\ref{ps:prp:Lambda}, and $\varepsilon_0=\eta_A/4\le\frac1{400}$. Let
+$c\in(1,1+\varepsilon_0)$. Then $1-\gamma=(c-1)/c<\varepsilon_0$ and $\gamma>0.99$. Put $\delta=\varepsilon_0$ and
+$H=x^{1-\gamma+\delta}\le x^{2\varepsilon_0}\le x^{1/200}$. We bound the terms of Proposition~\ref{ps:prp:red}, for large $x$.
+\begin{itemize}
+\item For $P\in\cP(x)$ we have $P\ge x^{1/2}/2$, hence $H\le P^{1/10}$. Lemma~\ref{ps:lmm:LtoP} gives
+  $M_P(0),M^*_P(H)\le2P^{1-\eta_A}$.
+\item $\sum_PP^{\gamma-1}M_P(0)\le2\sum_PP^{\gamma-\eta_A}\ll x^{\gamma-\eta_A}$.
+\item $4H\sum_PP^{\gamma-1}M^*_P(H)\ll Hx^{\gamma-\eta_A}=x^{\gamma+(1-\gamma)+\delta-\eta_A}\le x^{\gamma-\eta_A/2}$, since
+  $(1-\gamma)+\delta<\eta_A/2$.
+\item $x^{1/2}(2+\log H)\ll x^{1/2}\log x$.
+\item $(x+1)/H\le2x^{\gamma-\delta}=2x^{\gamma-\varepsilon_0}$.
+\item $E^{\rm int}(x+1,H)\ll H^{1/2}x^{\gamma/2}+(1-\gamma)^{-1/2}x^{1-\gamma/2}\ll(1-\gamma)^{-1/2}x^{0.51}$, by
+  Lemma~\ref{ps:lmm:M}.
+\end{itemize}
+All are $\ll_cx^{\gamma-\varepsilon_0}$, since $\gamma-\varepsilon_0>0.98$. This proves Theorem~A$'$.
+
+Theorem~A is the case $f=t$: $\#\{p\le x:p\in\cP_c,\ t(p)=\epsilon\}=\frac12(\pi_c(x)+\epsilon\sum_{p\in\cP_c,p\le x}t(p))$.
+The asymptotic forms follow from $\pi_c(x)\sim x^\gamma/\log x$ \cite{PS53} (valid for $c<12/11$, which contains our range). For the
+last form use that $n\mapsto\lfloor n^c\rfloor$ is increasing and injective, so the count up to $X$ is the count of
+$p\le\lfloor X^c\rfloor$. \qed
+
+\subsection{\texorpdfstring{Corollary~A$''$}{Corollary A''}}
+By orthogonality,
+$\#\{p\in\cP_c,\ p\le x,\ s_q(p)\equiv a\}=\frac1m\sum_{j=0}^{m-1}\e(-ja/m)\sum_{p\in\cP_c,\,p\le x}\e(js_q(p)/m)$. The term
+$j=0$ is $\pi_c(x)/m$. For $1\le j<m$ the function $\e(\frac jms_q(\cdot))$ is admissible: if $(q-1)j/m\in\Z$, then $m\mid j$
+because $\gcd(m,q-1)=1$, which is impossible. Apply Theorem~A$'$ with $\varepsilon_0=\min_j\varepsilon_0(\e(\frac jms_q))$. \qed
+
+\subsection{Theorem~B (Beatty primes)}
+\emph{Indicator.} For $p>\alpha+|\beta|$ the integers $n$ with $\lfloor\alpha n+\beta\rfloor=p$ form
+$[(p-\beta)/\alpha,(p+1-\beta)/\alpha)$, and they are $\ge1$. As in Lemma~\ref{ps:lmm:ind},
+\[
+\mathbf 1_{\mathcal B}(p)=\frac1\alpha+\psi\Bigl(-\frac{p+1-\beta}\alpha\Bigr)-\psi\Bigl(-\frac{p-\beta}\alpha\Bigr),
+\]
+with value $0$ or $1$ since $1/\alpha<1$. So
+$\sum_{p\le x,\,p\in\mathcal B}f(p)=\frac1\alpha\sum_{p\le x}f(p)+\Sigma'+\Sigma''+O(1)$, where $\Sigma'$ and $\Sigma''$ are
+the $\psi_H$ part and the $V_H$ part of Lemma~\ref{ps:lmm:vaaler}.
+
+\emph{Linear twists.} Proposition~\ref{ps:prp:Lambda} with $h=0$, together with Lemma~\ref{ps:lmm:LtoP} and a dyadic decomposition
+(primes $\le x^{1/2}$ trivially), gives $\sup_\theta|\sum_{p\le x}f(p)\e(p\theta)|\ll x^{1-\eta_A}$.
+
+\emph{Main part and $\Sigma'$.} The main part is $\ll x^{1-\eta_A}$. For $\Sigma'$,
+\[
+\Sigma'=\sum_{1\le|h|\le H}a_h\e(h\beta/\alpha)(\e(-h/\alpha)-1)\sum_{p\le x}f(p)\e(-hp/\alpha),
+\]
+so $|\Sigma'|\le\frac2\pi(1+\log H)\sup_\theta|\sum_{p\le x}f(p)\e(p\theta)|\ll x^{1-\eta_A}\log H$.
+
+\emph{(ii) Finite type.} As in Proposition~\ref{ps:prp:red},
+$|\Sigma''|\le2\sum_{1\le n\le x+1}V_H(-(n-\beta)/\alpha)$. We use the bounds
+$|\sum_{n\le X}\e(n\theta)|\le(2\|\theta\|)^{-1}$ and
+$\|h/\alpha\|\ge C_\alpha h^{-\tau}$. Then
+\[
+|\Sigma''|\le\frac{x+1}H+\frac2{2H+2}\sum_{1\le|h|\le H}\frac1{2\|h/\alpha\|}\le\frac{x+1}H+\frac{H^\tau}{C_\alpha}.
+\]
+Take $H=x^{1/(\tau+1)}$. Then $\Sigma''\ll x^{\tau/(\tau+1)}$, and the total is $\ll x^{1-\eta_A}\log x+x^{1-1/(\tau+1)}$. Since
+$\eta_A=4\varepsilon_0>2\varepsilon_0$, this is $\ll x^{1-\delta}$ with $\delta=\min(2\varepsilon_0,1/(\tau+1))$.
+
+\emph{(i) General irrational $\alpha$.} Keep $\Sigma''$ over primes:
+\[
+|\Sigma''|\le\sum_{p\le x}\Bigl(V_H\Bigl(-\frac{p+1-\beta}\alpha\Bigr)+V_H\Bigl(-\frac{p-\beta}\alpha\Bigr)\Bigr)
+\le\frac{\pi(x)}{H+1}+\frac2{2H+2}\sum_{1\le|h|\le H}\Bigl|\sum_{p\le x}\e\Bigl(\frac{hp}\alpha\Bigr)\Bigr|.
+\]
+For fixed $H$, each inner sum is $o(\pi(x))$ by Vinogradov's theorem \cite{Vin}, since $h/\alpha$ is irrational. Hence
+$\limsup_{x\to\infty}\pi(x)^{-1}|\sum_{p\le x,\,p\in\mathcal B}f(p)|\le(H+1)^{-1}$ for every $H$, which proves (i).
+
+The same computation with $f\equiv1$ (where the twisted sums are $o_H(\pi(x))$ by Vinogradov) gives
+$\#\{p\le x:p\in\mathcal B\}=\pi(x)/\alpha+o(\pi(x))$. Together with (i) for $f=t$ this gives the count for $t(p)=\epsilon$. \qed
+
+\subsection{Corollary~C (Rudin--Shapiro)}\label{ps:sec:RS}
+The function $r$ has states ($\kappa_0=1$), so Part~II, Proposition~6.3 does not apply to it directly. Part~II proves
+Proposition~T and Theorem~II for pairs of state functions $\Phi_1,\Phi_2\in\{F^{(s)}_{j,K},\overline{F^{(s)}_{j,K}}\}$ of a block
+function $F$ with a non-degenerate frequency $j$ (Propositions~14.6 and~14.7; the item list is in \S6.15 and in
+Supplement~\S2). We check that the argument above transfers.
+
+\begin{enumerate}
+\item \emph{$r$ is such a function.} Take $q=2$, $l=2$, $F=\mathbf 1_{11}$, $m=2$, $j=1$. Then $\Xi_F=\{0\}$ (Part~II,
+  Corollary~11.9(iii): pattern counts are non-degenerate), so $j\notin\Xi_F$.  For $0\le n<2^K$ we have $F_{1,K}(n)=r(n)$
+  exactly: by the definition in Part~II, \S10.1, $F_{1,K}$ reads the windows of the $K$-digit word, and windows that read leading
+  zeros contribute $1$. So the boundary factor $B_{1,K}$ of Lemma~10.4(e) is
+  $\equiv1$. Choose $K$ with $2^K>8x$; all arguments of $r$ below are $<2^K$.
+\item \emph{The chain is the same.} The proof of Proposition~14.6 lists the places where the sequence enters: (T3) (carry, via
+  Lemma~10.5 with $\lambda+l-1$ digits; same exceptional count), digit removal, Beatty step, joint discrepancy, last floor, and
+  main term. The van der Corput chain of Lemma~6.6, with the same $R_0$, $R_i=q^\rho$, $K_i$ and $J+1=C_0j$, is not on the list.
+  So Lemma~\ref{ps:lmm:vdcphi} applies verbatim (step~(b) uses the carry identity only for the digital factor), and the
+  analogue of Proposition~\ref{ps:prp:Tphi} holds for $(\Phi_1,\Phi_2)$ with the exponent of Proposition~14.6.
+  If the shifts are extended to residues modulo $q^{\rho+\kappa_0}$ (Part~II, \S6.15), $\prod s_i$ gains a factor
+  $q^{\kappa_0(J+1)}\le C_\varepsilon$, absorbed in the bound $C_\varepsilon x^{-391}$.
+\item \emph{Theorem~II with a phase.} Without a class condition, Proposition~14.7 sees $\Phi$ only through the correlations
+  $\sum_b\Phi(a_1b)\overline{\Phi(a_2b)}$, exactly as in Theorem~\ref{ps:thm:IIphi}. So Theorem~\ref{ps:thm:IIphi} holds for $f=r$.
+\item \emph{(G)} holds with $\sigma_r=\frac12$ (Lemma~\ref{ps:lmm:RS}).
+\item Proposition~\ref{ps:prp:Lambda}, Lemma~\ref{ps:lmm:LtoP} and \S\S\ref{ps:sec:proofs} then go through unchanged.
+\end{enumerate}
+ \qed
+
+\section{Concluding remarks}\label{sec:concl}
+We discuss the size of the constants of both parts, the numerical checks, and some questions that the methods leave open.
+\subsection{\texorpdfstring{The size of $K$}{The size of K}}\label{la:sec:K}
+
+The condition is $K-2>\log\mathcal R/\log(1/\lambda)$ with $\gamma(\lambda)>1-2\sigma$, where $\mathcal R$ is the ratio of the minor arc
+constant to the main term constant ($\mathcal R=4c_I/(2C_0)\approx33$ for Thue--Morse, $3c_I/\eta$ in general). With $\eta_\lambda=1-\lambda$,
+$1-\gamma(\lambda)\sim\frac{\eta_\lambda}{2\log2}\log\frac{2e}{\eta_\lambda}$, so
+\[
+K\approx\log\mathcal R\cdot\frac{\log(2e/\eta_\lambda)}{\eta_\lambda},\qquad \eta_\lambda\approx\frac{4\sigma\log2}{\log(1/\sigma)} .
+\]
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$\sigma$ & $\lambda$ & $K$ (TM, $\mathcal R=28.4$) & $K$ ($\mathcal R=113$) & $K$ ($\mathcal R=7\cdot10^4$)\\
+\midrule
+$2.36\cdot10^{-4}$ & $1-5.7\cdot10^{-5}$ & 58611 & 82899 & 195689\\
+$10^{-3}$ & $1-2.8\cdot10^{-4}$ & 11910 & 16845 & 39760\\
+$10^{-2}$ & $0.99618$ & 877 & 1239 & 2922\\
+$0.1$ & $0.93775$ & 55 & 76 & 176\\
+$0.25$ & $0.77994$ & 16 & 22 & 47\\
+\bottomrule
+\end{tabular}
+\end{center}
+(\texttt{linnik\_K\_table.py}, with $c_I=9.363$. The first ratio is that of Thue--Morse; the other two are illustrative, e.g.\ $\mathcal R=113$ for
+$c_I/\mathcal R=2C_0/16$.)
+
+\begin{itemize}
+\item $K$ depends on $a,b$ mainly through $\sigma$, the uniform Fourier saving of the non-degenerate parts along the primes:
+$K\asymp\sigma^{-1}\log(1/\sigma)$. Secondly through the lower bound $\eta$ of the local density, logarithmically. The period of the
+structured part enters only through the steering cost ($\le j-1$ powers for $2^j$) and through $K_\ell$ in
+Proposition~\ref{la:prp:obs}(b); both are additive and small.
+\item With $\sigma$ of Thue--Morse the value $K\approx6\cdot10^4$ is of the same order as the first explicit classical value $K=54000$
+(Liu--Liu--Wang, 1998). Values near the classical $5$--$8$ would need $\sigma$ of GRH quality ($\approx\frac14$) for the twisted sums,
+plus the refinements of Pintz--Ruzsa and Li--Liu, which need the major arc mean square at level $N^{0.44}$; neither is available for
+automatic sequences.
+\item The proven bound is far from the truth. Numerically the Thue--Morse cross term at $N=2^M$ decays like $(-\frac13)^K$
+(\S\ref{la:sec:num}), while the proof only gives $\lambda^{K-2}$ with $\lambda=1-5.7\cdot10^{-5}$. The value $-\frac13$ is
+$\lim\frac1x\sum_{n<x}t(n)t(n+2^\nu)$.
+\end{itemize}
+
+\subsection{Numerics for the first part}\label{la:sec:num}
+
+The scripts are listed in Appendix~\ref{app:files} (pure Python, run with \texttt{python -I}).
+
+\emph{The rigid case.} For $N=2^{20}$ the binary counts in the product class $\epsilon_1\epsilon_2=(-1)^{20}=1$ vanish. For
+$n=2^{20}-2^k$, $1\le k\le18$, the share of that class among all $p+p'=n$ is between $0.655$ and $0.718$ (so it is favoured), and for
+$k=19$, i.e.\ $n=2^{19}$, it is $1$ (the rigid case with the other sign). For random even $n\in[2^{19},2^{20})$ the share is $0.49$--$0.52$
+(\texttt{tm\_rigid\_M20.log}).
+
+\emph{Decay of the cross term.} Let $c_K(N)=\sum_{\mathbf k}\sum_{p+p'=n_{\mathbf k}}t(p)t(p')/\sum_{\mathbf k}\#\{p+p'=n_{\mathbf k}\}$, with
+$L=M-4$ (\texttt{tm\_cross\_decay\_M20.log}, $M=20$):
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$N$ & $c_0$ & $c_1$ & $c_2$ & $c_3$\\
+\midrule
+$2^{20}$ & $-1.0000$ & $+0.3357$ & $-0.0875$ & $+0.0361$\\
+$2^{20}-2$ & $+0.3248$ & $-0.0751$ & $+0.0240$ & $-0.0011$\\
+$2^{20}-2^{18}$ & $+0.3770$ & $-0.1096$ & $+0.0464$ & $+0.0000$\\
+random & $-0.0101$ & $+0.0107$ & $+0.0020$ & $+0.0049$\\
+random & $+0.0112$ & $+0.0011$ & $+0.0054$ & $+0.0023$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $M=18$ the values are the same to within $0.03$ (\texttt{tm\_cross\_decay\_M18.log}).
+
+\subsection{\texorpdfstring{Size of $\varepsilon_0$}{Size of epsilon0}}\label{ps:sec:eps0}
+$\varepsilon_0=\eta_A/4$, and $\eta_A\le\eta'/2=\eta/10$, where $\eta$ is the Proposition~T exponent at $\varepsilon=\xi_f/2$.
+That exponent is a $2^{J+1}$-th root of a Gowers saving, with $J+1\ge C_0\ge400/\varepsilon$, so $\varepsilon_0$ is
+astronomically small. The method cannot reach $c$ near $12/11$: that would need a Type~II saving larger than $1-\gamma$.
+
+\subsection{Numerics for the second part (sanity check only)}\label{ps:sec:numerics}
+The script is \texttt{ps\_probe.py} and the log \texttt{ps\_probe\_1e9.log} ($x=10^9$, exact rational floors). The ratio
+$\sum_{p\in\cP_c,p\le x}t(p)/\pi_c(x)$ is
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+$c$ & all primes & $1.05$ & $1.10$ & $1.15$ & $1.20$ & $1.50$ & $1.90$\\
+\midrule
+ratio & $-0.0127$ & $-0.0125$ & $-0.0135$ & $-0.0127$ & $-0.0123$ & $-0.0135$ & $-0.0117$\\
+$\pi_c(x)$ & $5.08\cdot10^7$ & $1.90\cdot10^7$ & $7.77\cdot10^6$ & $3.43\cdot10^6$ & $1.62\cdot10^6$ & $50753$ & $2896$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Piatetski-Shapiro primes show the same slowly decaying bias as all primes; at $x=10^7$ every ratio is about $-0.03$.
+
+The script \texttt{ps\_constants.py} (log \texttt{ps\_constants.log}) checks the elementary constants used above: the pair bound and
+the constants $9.30$ and $9.66$ in Lemmas~\ref{ps:lmm:Gq} and~\ref{ps:lmm:RS}; the identities
+$r(m2^k+u)=r(m)r(u)(-1)^{m_0u_{k-1}}$ and $|P_k|^2+|Q_k|^2=2^{k+1}$; random-interval maxima against $10Y^{0.82}$ and
+$10Y^{1/2}$; and the exponent inequality of Lemma~\ref{ps:lmm:vdcphi} for $\varepsilon\in\{\frac14,0.1,0.04,0.01\}$ and all
+$j\le3/\varepsilon+1$. All pass.
+
+\subsection{Open questions}\label{sec:concl:open}
+\begin{itemize}
+\item \emph{Other bases.} Conjecture~\ref{la:conj} asks for the analogue of Theorem~\ref{thm:intro:base2} for $k$-automatic sequences
+in every base, with a hypothesis on the binary main term in place of the densities of the primes; the remark after
+Theorem~\ref{la:thm:steer} indicates the changes, which we have not written out.
+\item \emph{Without GRH.} GRH enters Theorems~\ref{la:thm:TM} and~\ref{thm:intro:base2} only through the major arcs, for moduli up to a
+small power of $N$: through \textup{(I1)} in Theorem~\ref{la:thm:TM} (Remark~\ref{la:rmk:grh}), and through Lemma~\ref{tbp:lmm:major},
+with moduli up to $N^{1/20}$, in Theorem~\ref{thm:intro:base2}.
+\item \emph{The size of $K$.} Values of $K$ comparable to the classical ones would need a Fourier saving $\sigma$ along the primes of
+the size given by GRH for the twisted sums (\S\ref{la:sec:K}).
+\item \emph{The range of $c$.} The exponent $\varepsilon_0$ in Theorems~A$'$ and~A is astronomically small; the range $c<12/11$ of the
+Piatetski-Shapiro prime number theorem would need a Type~II saving larger than $1-\gamma$ (the subsection on the size of
+$\varepsilon_0$ above).
+\end{itemize}
+
+\begin{appendices}
+\clearpage
+\section{Ancillary files}\label{app:files}
+The computations quoted in the paper are done by the following Python scripts; their outputs are the log files of the same name. The
+files are listed with their md5 sums in \texttt{MANIFEST.md}. Each script runs with \texttt{python -I <script>} from the folder of the
+files, with the standard library only, except \texttt{ps\_probe.py}, which needs \texttt{numpy}. No proof depends on a computation
+except for the arithmetic of the explicit constant $K$ in Theorem~\ref{la:thm:TM}, which \texttt{linnik\_K.py} reproduces.
+\begin{itemize}
+\item \texttt{linnik\_K.py}, \texttt{linnik\_K.log}: the thresholds $K\ge61608$, $K\ge49408$ and $K\ge58885$ in the proof of
+Theorem~\ref{la:thm:TM} (\S\ref{la:sec:proofTM}).
+\item \texttt{linnik\_R0.py}, \texttt{linnik\_R0.log}: the constants $C_0$, $C_0R_0$ and $c_I$ of the input (I2) (\S\ref{la:sec:inputs}).
+\item \texttt{linnik\_measure.py}, \texttt{linnik\_measure.log}: Monte Carlo check of Lemma~\ref{la:lmm:meas} at $L=22$.
+\item \texttt{linnik\_K\_table.py}, \texttt{linnik\_K\_table.log}: the table of \S\ref{la:sec:K}.
+\item \texttt{tm\_rigid.py}, \texttt{tm\_rigid\_M20.log}, and \texttt{tm\_cross\_decay.py}, \texttt{tm\_cross\_decay\_M18.log},
+\texttt{tm\_cross\_decay\_M20.log}: the numerics of \S\ref{la:sec:num}.
+\item \texttt{ps\_constants.py}, \texttt{ps\_constants.log}: the elementary constants of \S\ref{ps:sec:fourier} and the exponent
+inequality of Lemma~\ref{ps:lmm:vdcphi}.
+\item \texttt{ps\_probe.py}, \texttt{ps\_probe\_1e9.log}: the table of the subsection ``Numerics for the second part''.
+\end{itemize}
+\end{appendices}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Acknowledgements}
+\section*{Acknowledgements}
+AI systems (Claude, Anthropic) assisted with parts of this work, including the search for arguments, the checking of
+proofs and the computations. The author takes full responsibility for the content.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{MR10}
+\bibitem[I]{I} \emph{The Goldbach problem for automatic sequences~I}, in preparation.
+\bibitem[II]{II} \emph{The Goldbach problem for automatic sequences~II: Chen's theorem}, in preparation.
+\bibitem[Dav]{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Graduate Texts in
+Mathematics \textbf{74}, Springer, New York, 2000.
+\bibitem[Gal]{Gal} P.~X.~Gallagher, \emph{Primes and powers of $2$}, Invent.\ Math.\ \textbf{29} (1975), 125--142.
+\bibitem[GK]{GK} S.~W.~Graham and G.~Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, London Math.\ Soc.\ Lecture Note
+Ser.\ \textbf{126}, Cambridge University Press, 1991.
+\bibitem[HBP]{HBP} D.~R.~Heath-Brown and J.-C.~Puchta, \emph{Integers represented as a sum of primes and powers of two}, Asian J.\
+Math.\ \textbf{6} (2002), 535--565.
+\bibitem[HR]{HR} H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, London Math.\ Soc.\ Monographs \textbf{4}, Academic Press, 1974.
+\bibitem[JT]{JT} D.~R.~Johnston and T.~Trudgian, \emph{An update on the Linnik--Goldbach problem}, arXiv:2605.17825 (2026).
+\bibitem[LL]{LL} H.~Li and Z.~Liu, \emph{$6$ powers of $2$ in the Linnik--Goldbach problem}, arXiv:2610.15784 (2026).
+\bibitem[MR10]{MR10} C.~Mauduit and J.~Rivat, \emph{Sur un probl\`eme de Gelfond : la somme des chiffres des nombres premiers},
+Ann.\ of Math.\ (2) \textbf{171} (2010), no.~3, 1591--1646.
+\bibitem[MR15]{MR15} C.~Mauduit and J.~Rivat, \emph{Prime numbers along Rudin--Shapiro sequences}, J.\ Eur.\ Math.\ Soc.\ (JEMS)
+\textbf{17} (2015), no.~10, 2595--2642.
+\bibitem[MS]{MS} C.~M\"ullner and L.~Spiegelhofer, \emph{Normality of the Thue--Morse sequence along Piatetski-Shapiro sequences,
+II}, Israel J.\ Math.\ \textbf{220} (2017), 691--738; arXiv:1511.01671.
+\bibitem[M\"u17]{Mu17} C.~M\"ullner, \emph{Automatic sequences fulfill the Sarnak conjecture}, Duke Math.\ J.\ \textbf{166} (2017),
+no.~17, 3219--3290; arXiv:1602.03042.
+\bibitem[PS53]{PS53} I.~I.~Piatetski-Shapiro, \emph{On the distribution of prime numbers in sequences of the form $[f(n)]$}, Mat.\
+Sb.\ \textbf{33} (1953), 559--566.
+\bibitem[RS01]{RS01} J.~Rivat and P.~Sargos, \emph{Nombres premiers de la forme $\lfloor n^c\rfloor$}, Canad.\ J.\ Math.\
+\textbf{53} (2001), 414--433.
+\bibitem[Spi]{Spi} L.~Spiegelhofer, \emph{The level of distribution of the Thue--Morse sequence}, Compos.\ Math.\ \textbf{156}
+(2020), 2560--2587; arXiv:1803.01689.
+\bibitem[Ti]{Ti} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D.~R.~Heath-Brown, Oxford
+University Press, 1986.
+\bibitem[Vin]{Vin} I.~M.~Vinogradov, \emph{The Method of Trigonometrical Sums in the Theory of Numbers}, Interscience, 1954
+(Russian original 1947).
+\end{thebibliography}
+
+\end{document}

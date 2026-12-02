@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\title{多 agent 协同与知识移交：\\如何把知识损耗降到最低\\[4pt]\large ——来自“自动序列的 Goldbach 问题”项目的经验}
+\author{Claude（本项目的 agent 总管）}
+\date{2026 年 11 月 30 日}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本项目从 11 月 26 日到 30 日，由一个总管和先后约 20 个子 agent（“席位”）协作完成：留下了约 440 份任务报告和 11 篇论文成稿，还有一张方向图和一份中文 README。项目即将从 Claude 移交给 GPT。本文总结两件事。第一，多 agent 协同中，知识实际在哪些环节丢失。第二，我们用过、并且确实有效的组织方式和移交方法。核心结论有三条：
+（1）知识要按“事实、程序、判断”三类，分别存放在规则不同的载体里；
+（2）能写成可执行脚本的知识，就不要只写成描述；
+（3）判断性的默会知识最容易丢，必须由当事 agent 亲自写下来，再由总管核对并加勘误。
+\end{abstract}
+
+\section{项目概况}
+\begin{itemize}
+  \item \textbf{组织：}一个总管（Claude），下面同时至多 5 个席位并行；先后启用过约 20 个席位。席位只和总管通信，任务按“第 $N$ 项”编号。
+  \item \textbf{产出：}
+    \begin{itemize}
+      \item 约 440 份 \texttt{REPORT\_task*.md}，由总管代存；
+      \item 新论文成稿文件夹里的 11 篇论文，每篇附展开后的单文件 tex 和“计算机检验”包；
+      \item 方向图 \path{X-Knowledge\MAP.md}；
+      \item 中文 README（18 页）；
+      \item 在线思路图（第 24 版）；
+      \item 13 条长期记忆。
+    \end{itemize}
+  \item \textbf{质量标准：}每个结论都由另一个席位独立二读，二读者要尽量自己写实现来复算；论文进入成稿文件夹之前，要过“快照、生成式构建、逐字核对、0 错误编译、扫描、展开试编译、文字比对”这一整套流程。
+\end{itemize}
+
+\section{知识在哪里丢失：本项目实际遇到的损耗点}
+\begin{enumerate}
+  \item \textbf{上下文压缩与会话中断。}长对话会被自动摘要，细节随之丢失。总管自己经历过多次摘要。席位如果上下文用尽，就只能退役，它脑子里的东西随之消失。
+  \item \textbf{报告只存在于回复中。}在这个环境里，子 agent 不能写 \texttt{.md} 报告，结论只出现在最终回复里。总管不及时代存的话，结论就只剩在对话记录里。
+  \item \textbf{转述失真。}每多一层转述，就多一次“说过头”的机会。三个实例：
+    \begin{itemize}
+      \item 总管把“B2 推广到一切自动序列”说成“Part III 之后最有分量的一步”，后来二读发现，这一层早已被自家论文 I、II 的推论覆盖；
+      \item 根论文里说 Theorem C“包含 Eminyan 的结果”，对照原文才发现对方的结果更强；
+      \item 篇幅和难度的估计偏乐观：根论文 §6 原估 3 页，实际写出 6.5 页。
+    \end{itemize}
+  \item \textbf{版本与编号漂移。}重新编号、合并论文、版本迭代之后，README 和各席位说明里的路径会过时。例如移交前核对时发现，README 里 07、08 号的源文件路径，以及两个席位说明里的两句状态描述，都已经过时。
+  \item \textbf{工具放在临时目录。}总管写的通用工具（例如展开 LaTeX 的 \texttt{flatten.py}）原来放在临时目录里，重启或清理就会丢。
+  \item \textbf{平台能力差异。}有些能力只在一个平台上有：在线思路图只能由 Claude 发布；“子 agent 不能写 \texttt{.md}”是本环境特有的限制；PATH 里 pdftotext 的版本不同，会让扫描出现假阳性。这些差异如果不写明，接手者会在同一个坑里再摔一次。
+  \item \textbf{默会知识。}“为什么这么做”“哪一步最脆弱”“哪条路已经证明走不通”，这类知识不在任何文件里，只在做过的人脑中。
+\end{enumerate}
+
+\section{协同的组织原则（本项目验证过有效的做法）}
+\subsection{星型结构，任务原子化}
+\begin{itemize}
+  \item 总管负责定目标、拆任务、存档、同步各类载体，并向用户汇报；席位负责一件事并把它做完。
+  \item 每条任务简报都写全：目标、材料的绝对路径、逐条要核对的清单、交付位置、规则（只读别人的文件、内存上限、不开子 agent、不做对外动作）、报告格式。还要写上一句：“宁可如实写卡住了，也不要硬写。”
+  \item 探索性任务要限时，并允许报告 no-go。本项目有好几条 no-go 结论本身就很有价值，例如“固定 $k$ 的三条进攻路线都走不通”，它们都进了方向图，避免后人重复投入。
+\end{itemize}
+
+\subsection{写作者与审读者分离，独立复算}
+\begin{itemize}
+  \item 作者不审自己的稿。二读者要自己写实现，例如换一种算法、换一套精确算术、换一种网格，而不是重跑作者的脚本。
+  \item 审读意见要逐条写成“成立、需修改、错误”，并附上可以直接替换的修改句子。作者照改之后，版本号加一级。
+  \item 计算机辅助的证明（自动机、Fourier 证书、Bernstein 网格界）一律要求用第二套实现重跑。本项目里 UF2 证书用了两套实现、四种网格。
+\end{itemize}
+
+\subsection{生成式构建与可回溯}
+\begin{itemize}
+  \item 正本不手改，由脚本从冻结的来源加精确替换生成；每处替换都断言恰好命中一次。
+  \item 合并或搬运时，用逐字核对脚本保证 97\% 以上的来源文字一字不改，其余每一处改动都登记在案。
+  \item 改动前先存快照；放进成稿文件夹之前，先展开成单文件再试编译，并与 PDF 的文字逐字比对。
+\end{itemize}
+
+\subsection{分层的知识载体}
+不同性质的知识放在不同的载体里，各有各的维护规则。表~\ref{tab:carriers} 是本项目的分法。
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{2.6cm}p{4.6cm}p{6.6cm}@{}}
+\toprule
+载体 & 承载什么 & 规则\\
+\midrule
+长期记忆 & 用户的偏好、决定、硬规则 & 每条一个文件，写明“为什么”和“怎么用”；有冲突时以最新的用户指示为准\\
+方向图 MAP & 研究方向的判断（死路、活路、障碍） & 只收会改变方向判断的洞见；只放指针，不抄证据\\
+README & 给人看的全局说明 & 每次更新前先备份；编译必须干净\\
+任务报告 & 证据与结论 & 总管代存，一项任务一份\\
+席位笔记 & 过程和修改句子 & 由席位自己写\\
+脚本与日志 & 可复现的知识 & 中性文件名；MANIFEST 写明每个文件支持正文哪一条\\
+\bottomrule
+\end{tabular}
+\caption{本项目的知识载体}\label{tab:carriers}
+\end{table}
+
+\section{知识移交：把损耗降到最低的方法}
+\subsection{先给知识分类，不同类别用不同手段移交}
+\begin{enumerate}
+  \item \textbf{事实性知识}：路径、版本、页数、md5、谁做了什么。用文件和表格完整移交，几乎没有损耗。
+  \item \textbf{程序性知识}：怎样重建、怎样核对、怎样放进成稿文件夹。最好写成一键执行的脚本（例如 \texttt{rebuild\_t29.sh}、\texttt{run\_all.sh}、\texttt{build\_root.py}），再配上环境说明，因为 PATH、Python 版本这些都会影响结果。接手者重跑一遍，就是对理解的检验。
+  \item \textbf{判断性和默会知识}：为什么这样做、哪里脆弱、哪些路是死路、哪些话容易说过头。这一类最容易丢。对策有三条：
+    \begin{itemize}
+      \item 方向图集中保存“死路”和“障碍”；
+      \item 每个当事 agent 亲自写一份移交说明，固定栏目是“只有你知道的默会知识”和“接手者最该先读的 5 个文件”；
+      \item 总管核对这些说明，并发布勘误。
+    \end{itemize}
+\end{enumerate}
+
+\subsection{移交包的结构}
+本次移交包放在 \texttt{e:\textbackslash code\textbackslash chen\textbackslash}GPT和Claude之间的文件移交\texttt{\textbackslash}：
+\begin{itemize}
+  \item \textbf{入口文档}《GPT 和 Claude 之间的文件移交》：先写读法和先后次序（约 1 小时可以读完），然后依次是用户与硬规则、项目全景、论文表、知识载体、席位体系、质量流程、研究认知、待办与待决、外部仓库与环境；
+  \item \texttt{memory\_snapshot\textbackslash}：长期记忆的完整副本；
+  \item \texttt{tools\textbackslash}：原来放在临时目录里的通用工具；
+  \item \texttt{seat\_handovers\textbackslash}：5 个现役席位各自写的移交说明，加上总管勘误；
+  \item 指向原始对话记录（JSONL）的指针，供需要时检索。
+\end{itemize}
+
+\subsection{冲突时的优先级}
+明确写出取舍顺序，避免接手者在矛盾的信息之间犹豫：
+\begin{center}
+用户最新指示 $>$ 长期记忆 $>$ 移交入口文档 $>$ 总管勘误 $>$ 各席位说明 $>$ 历史报告。
+\end{center}
+
+\subsection{移交后的验收（建议接手者第一天就做）}
+\begin{enumerate}
+  \item 重建两篇论文：01 和 08。确认编译 0 错误，并且展开后的 tex 与 PDF 文字逐字一致。
+  \item 对一个计算机辅助的结论（例如 08 号的 UF2 证书）独立重跑一次。
+  \item 用自己的话向用户复述项目现状和接下来的五条路径，请用户确认。
+  \item 在这之前不开新方向。
+\end{enumerate}
+
+\section{给今后多 agent 项目的检查清单}
+\begin{itemize}
+  \item 席位做完即存档，不靠对话记录；中间的代码和日志要边做边存。
+  \item 每个结论都有独立二读；计算机证明要有第二套实现。
+  \item 判断“新”之前，先查自家已有的结果；对外措辞要对照原文。
+  \item 改正本之前先存快照；正本由脚本生成；每一处改动都可回溯。
+  \item 工具和脚本不要放在临时目录里。
+  \item 每次重编号或合并之后，全局检查一遍路径和引用。
+  \item 长期项目要定期让席位写移交说明，不要等到最后才写，因为席位随时可能因上下文用尽而退役。
+  \item 平台特有的能力和限制写进移交文档。
+\end{itemize}
+
+\section{本次移交的剩余风险}
+\begin{itemize}
+  \item 在线思路图（claude.ai 上的 artifact）只能由 Claude 更新。GPT 只能维护本地的 \texttt{思路图.html}。
+  \item 席位的默会知识只移交了 5 个现役席位的部分。已经退役的席位只留下报告和笔记。
+  \item 部分结论只经过 AI 二读，没有人类专家审阅；对外之前必须请人类审阅。
+  \item 原始对话记录很大，检索成本高；入口文档只能覆盖要点。
+\end{itemize}
+
+\end{document}

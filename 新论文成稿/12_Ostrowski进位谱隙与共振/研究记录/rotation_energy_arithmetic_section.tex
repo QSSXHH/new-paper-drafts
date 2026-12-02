@@ -1,0 +1,474 @@
+\section{Arithmetic transfer of a reflected Fourier bound}
+\label{sec:arithmetic-transfer}
+
+We derive Type I estimates below the square-root scale and bilinear
+estimates for variables separated by a fixed power. If the shorter
+variable runs over primes, a logarithmic separation suffices. The
+least-prime-factor decomposition then gives cancellation on primes
+with a fixed reflection parameter \(N\).
+
+Drmota, M\"ullner and Spiegelhofer \cite[Theorems~2.4 and~2.7]{dms-fibonacci}
+obtain level of distribution one and power-saving prime estimates
+for a single Zeckendorf digit phase. Our bilinear argument uses
+Fourier energy on arithmetic orbits. It applies to bounded-type
+Ostrowski systems whenever the reflected Fourier bound is available.
+Chang and Verwee \cite[Theorem~1.6]{chang-verwee-terminal} study prime
+sampling of fixed terminal words in stationary Pisot block languages.
+Here the prime weight involves the full digit sums at \(p\) and \(N-p\).
+
+\subsection{Arithmetic estimates}
+
+Fix a bounded-type irrational \(\alpha\) and phases
+\(\theta_1,\theta_2\in\R/\Z\). Write
+\[
+  g_N(n)=\e\bigl(\theta_1z_\alpha(n)+\theta_2z_\alpha(N-n)\bigr),
+  \qquad 0\le n\le N.
+\]
+Suppose that for some \(\delta>0\) we have
+\begin{equation}\label{eq:arith-spectral}
+  \sup_{\xi\in\R}|F_N(\theta_1,\theta_2;\xi)|
+     \ll (N+1)^{1-\delta} \qquad(N\ge0).
+\end{equation}
+We may decrease \(\delta\) to enforce \(\delta\le1/10\). Implied
+constants can depend on \(\alpha\) and on this hypothesis. All
+intervals of summation are intervals of consecutive integers.
+
+\begin{theorem}[Type I]\label{thm:arith-type-one}
+For each \(0<\varepsilon<1/2\) and \(B\ge0\), there is \(c>0\) such that
+for every integer \(H\ge2\),
+\begin{equation}\label{eq:arith-type-one}
+ \sup_{N\ge H-1}
+ \sum_{d\le H^{1/2-\varepsilon}}\tau(d)^B
+ \max_{b\bmod d}
+ \sup_{\substack{I\subset[0,N],\ |I|=H\\ \xi\in\R}}
+ \left|\sum_{\substack{n\in I\\n\equiv b\bmod d}}
+             g_N(n)\e(\xi n)\right|
+ \ll H^{1-c}.
+\end{equation}
+\end{theorem}
+
+For a positive real scale \(Y\), write \(j\sim Y\) for \(Y\le j<2Y\).
+
+\begin{theorem}[Type II]\label{thm:arith-type-two}
+For each \(\varepsilon>0\), there is \(c>0\) such that for
+\(P\ge2\), \(M\ge P^{1+\varepsilon}\), \(I\subset[0,N]\),
+\(\xi\in\R\) and arbitrary coefficients \(|a_p|,|b_m|\le1\),
+\begin{equation}\label{eq:arith-type-two}
+ \left|\sum_{\substack{p\sim P,\ m\sim M\\mp\in I}}
+         a_p b_m g_N(mp)\e(\xi mp)\right|\ll MP P^{-c}.
+\end{equation}
+If \(a_p\) is supported on primes, then for every \(A>0\) there exists
+\(B>0\) for which the same sum is \(O_A(MP(\log(2P))^{-A})\) whenever
+\(M\ge P(\log(2P))^{B}\).
+\end{theorem}
+
+\begin{theorem}[Prime sampling]\label{thm:arith-prime}
+For all sufficiently large \(X\), all \(N\), all
+\(I\subset[X/2,X]\cap[0,N]\), and all \(\xi\in\R\),
+\begin{equation}\label{eq:arith-prime}
+ \left|\sum_{\substack{p\in I\\p\ \mathrm{prime}}}g_N(p)\e(\xi p)\right|
+ \ll \frac{X\log\log X}{(\log X)^2}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:arith-prime-digits}
+Fix \(m_0\ge2\) and assume \eqref{eq:arith-spectral} for every nontrivial phase
+pair in \((m_0^{-1}\Z/\Z)^2\). For every sufficiently large \(N\) and
+each pair of residues \((a,b)\bmod m_0\), the number of primes \(p\le N\) with
+\((z_\alpha(p),z_\alpha(N-p))\equiv(a,b)\pmod{m_0}\) is
+\[
+ \frac{\pi(N)}{m_0^2}
+ +O_{m_0}\!\left(\frac{N\log\log N}{(\log N)^2}\right).
+\]
+In an interval \(I\) as in Theorem~\ref{thm:arith-prime}, the main term
+is \(\pi(I)/m_0^2\), with the error from \eqref{eq:arith-prime}.
+\end{corollary}
+
+\begin{corollary}\label{cor:arith-almost-prime}
+Under the same hypothesis, for each even \(N\), each pair of digital
+residues \(a,b\bmod m_0\) and every interval \(I\subset[1,N-1]\) of
+sufficiently large length \(H\), there are \(\gg_{m_0}H/(\log H)^2\)
+values of \(n\in I\) with
+\[
+ (z_\alpha(n),z_\alpha(N-n))\equiv(a,b)\pmod{m_0},
+ \qquad P^-(n),P^-(N-n)\ge H^{1/9}.
+\]
+Here \(P^-(n)\) is the least prime factor and \(P^-(1)=+\infty\).
+For \(I=[1,N-1]\) the threshold can be \(N^{1/9}\), giving
+\(P_8+P_8\) representations with prime factors counted with multiplicity.
+\end{corollary}
+
+Theorems~\ref{thm:positive}, \ref{thm:tail} and \ref{thm:sparse} give
+the digit hypothesis of both corollaries for each fixed \(m_0\) in the
+Fibonacci, alternating and sparse systems and their finite-prefix
+variants. For the Pell tail it holds for odd \(m_0\).
+
+\subsection{Low-digit correlation and approximation}
+
+Take \(Q=q_k\) and let \(s_k(t)\) be the lowest \(k\)-digit sum in the
+rotation coding following \eqref{eq:floor}. Write
+\(t_n=\{(n+1)\alpha\}\), \(u_N=\{(N+2)\alpha\}\), \(\mathbb T=\R/\Z\),
+and
+\[
+ f_u(t)=\e\bigl(\theta_1s_k(t)+\theta_2s_k(u-t)\bigr),
+ \qquad C_u(v)=\int_{\mathbb T}f_u(t+v)\overline{f_u(t)}\,dt .
+\]
+All torus integrals use Haar probability measure. The true low-digit
+weight at \(n\) is \(f_{u_N}(t_n)\) because \(t_{N-n}=u_N-t_n\).
+
+Fixing the digits of index at least \(k\), the lower part fills
+\([0,q_k-1]\), or \([0,q_{k-1}-1]\) when the digit of index \(k\)
+reaches its cap. This partitions the integers into blocks of lengths
+\(q_k,q_{k-1}\asymp Q\), as in \cite[Lemmas~2.5--2.6]{spiegelhofer-ostrowski}.
+An interval of length \(H\) intersects \(O(H/Q+1)\) pieces from the
+common refinement for \(n\) and \(N-n\). On a piece with high part
+values \(L_1,L_2\), set \(x=n-L_1\) and \(M_0=N-L_1-L_2\).
+Then \(0\le x\le M_0\le2Q-2\) and \(g_N(n)\) is a unit constant
+times \(g_{M_0}(x)\). Fourier completion on the piece, using the
+Dirichlet kernel bound \(O(\log(2Q))\), gives
+\(O(Q^{1-\delta}\log(2Q))\) for every additive twist.
+The low-digit weight differs by a constant on each such piece, hence
+\[
+ \left|\sum_{n=0}^N f_{u_N}(t_n)\e(-\ell t_n)\right|
+   \ll (N/Q+1)Q^{1-\delta}\log(2Q).
+\]
+For fixed \(k,\ell,u\), take \(N_j\to\infty\) with \(u_{N_j}\to u\).
+The functions tested have variation \(O(Q+|\ell|)\) uniformly in \(u\).
+Rotation equidistribution and \(L^1\) continuity under translations give
+\begin{equation}\label{eq:arith-corr}
+ \sup_{u,\ell}|\widehat f_u(\ell)|\ll Q^{-\delta}\log(2Q),\qquad
+ \|C_u\|_2^2\ll Q^{-2\delta}\log^2(2Q),\qquad
+ \operatorname{Lip}(C_u)\ll Q .
+\end{equation}
+The second bound follows from Parseval and \(|f_u|=1\). The last
+uses the \(O(Q)\) jumps of \(f_u\).
+
+If \(DR\le Q\ll DR Q^{\delta/16}\), these bounds give
+\begin{equation}\label{eq:arith-shift-average}
+ \frac1{DR}\sum_{d\sim D}\sum_{1\le r<R}|C_u(rd\alpha)|
+ \ll Q^{-3\delta/16}.
+\end{equation}
+Indeed, the points \(h\alpha\) for \(1\le h\le2DR\) are separated by
+\(\gg(DR)^{-1}\). Average \(|C_u|^2\) on disjoint intervals of
+radius \(Q^{-1-\delta/4}\) about them. By \eqref{eq:arith-corr},
+\[
+ \frac1{DR}\sum_{h\le2DR}|C_u(h\alpha)|^2
+ \ll \frac{Q^{1+\delta/4}}{DR}Q^{-2\delta}\log^2(2Q)
+            +Q^{-\delta/2}
+ \ll Q^{-\delta/2}.
+\]
+Replacing \(h\) by \(rd\) gives multiplicity \(\le\tau(h)\ll Q^{\delta/8}\).
+Cauchy--Schwarz proves \eqref{eq:arith-shift-average}.
+
+Put \(\epsilon_i=|q_i\alpha-p_i|\), where \(p_i/q_i\) are the convergents.
+The intervals coding the lowest \(k\) digits have lengths
+\(\epsilon_{k-1}\) or \(\epsilon_{k-1}+\epsilon_k\), by the two possible
+real tail widths following \eqref{eq:floor}. In particular the
+endpoint set has spacing \(>1/(2Q)\), since
+\(\epsilon_{k-1}>1/(q_k+q_{k-1})\).
+For any \(u,v\), the jumps of \(f_u(t+v)\overline{f_u(t)}\) lie in at
+most four images of this set by translations and reflections.
+
+Suppose \(A(t)\) is a step function with \(|A|\le1\) and jumps contained
+in the union of at most four \(1/(2Q)\)-separated sets, each of
+cardinality at most \(Q\). For integer \(L\ge Q\), there are
+trigonometric polynomials \(A^*,E\) of degree at most \(L\) with
+\begin{equation}\label{eq:arith-approx}
+ |A-A^*|\le E,\qquad E\ge0,\qquad
+ \widehat E(0)\ll Q/L,\qquad
+ \|A^*\|_\infty+\|E\|_\infty\ll1 .
+\end{equation}
+To construct them, apply the interval Vaaler approximation
+\cite[Theorem~3.3]{dms-fibonacci} on each constancy interval and
+sum. The error is bounded by a constant times
+\(L^{-1}\sum_b\mathcal F_L(t-b)\), where \(b\) ranges over endpoints
+and \(\mathcal F_L\) is the Fej\'er kernel of integral one.
+The constant can be enlarged to include the bounded endpoint values.
+For a separated set, \(L^{-1}\mathcal F_L(x)\ll(1+L\|x\|)^{-2}\)
+gives a bounded sum by ordering the distance to the endpoints.
+The error bound therefore has the stated mean and supremum norm.
+The uniform \(L^2\) norms of both polynomials follow.
+
+\subsection{Fourier energy on sampled orbits}
+
+For \(T\ge1\) set \(K_T(0)=1\) and
+\(K_T(h)=\min(1,(T\|h\alpha\|)^{-1})\) for \(h\ne0\). If \(J\) is
+any interval of \(O(T)\) integers, the geometric sum of \(\e(hm\alpha)\)
+over \(m\in J\), normalized by \(T\), is \(O(K_T(h))\).
+For \(Y\ge1\), the distance of the \(j\)-th closest nonzero point
+\(h\alpha\), \(|h|\le Y\), to zero is \(\gg j/Y\).
+Consequently
+\begin{equation}\label{eq:arith-kernel}
+ \sum_{1\le |h|\le Y}K_T(h)^2\ll Y/T,\qquad
+ \sum_{|h|\le Y}K_T(h)\ll1+(Y/T)\log(2Y).
+\end{equation}
+
+For any step functions \(A_d\) satisfying the assumptions of
+\eqref{eq:arith-approx}, any starting points \(\beta_d\), and any
+\(|J_d|\ll T\), we have, for each \(\gamma>0\),
+\begin{equation}\label{eq:arith-discrepancy}
+ \frac1D\sum_{d\sim D}
+ \left|\frac1T\sum_{m\in J_d}A_d(\beta_d+md\alpha)
+       -\frac{|J_d|}{T}\widehat A_d(0)\right|
+ \ll_\gamma Q/L+(DL)^\gamma\sqrt{L/T}.
+\end{equation}
+Use \(A_d^*\) and its nonnegative error \(E_d\).
+The mean errors cost \(O(Q/L)\). The nonzero frequencies of either
+polynomial can be bounded by Cauchy--Schwarz with its Fourier energy.
+The square of the resulting averaged bound is
+\[
+ \ll \frac1D\sum_{d\sim D}\sum_{0<|\ell|\le L}K_T(d\ell)^2
+ \ll_\gamma (DL)^{2\gamma}L/T.
+\]
+The last inequality follows from \eqref{eq:arith-kernel} and the
+multiplicity bound \(\tau(|h|)\ll_\gamma (DL)^{2\gamma}\) for \(h=d\ell\).
+Both the shifts and interval endpoints can vary with \(d\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:arith-type-one}]
+Fix \(N\) and a dyadic block \(d\sim D\), and put \(T=H/D\).
+Apply van der Corput on each progression with shifts \(r<R\), giving
+actual shifts \(rd\) in \(n\). An additive twist leaves a constant in
+the correlation. A high-digit block boundary of either side can be
+crossed by at most \(r+1\) points in the progression. The \(O(H/Q+1)\)
+boundaries therefore give normalized error \(O(DR/Q+DR/H)\).
+Outside them the correlation is the sampled low-digit weight
+\(f_{u_N}(t_n+rd\alpha)\overline{f_{u_N}(t_n)}\).
+Equations \eqref{eq:arith-shift-average} and
+\eqref{eq:arith-discrepancy} bound the mean of the squared normalized
+progression sums by
+\[
+ O\!\left(R^{-1}+DR/Q+DR/H+Q^{-3\delta/16}
+              +Q/L+(DL)^\gamma\sqrt{LD/H}\right).
+\]
+Take \(\lambda=\varepsilon/20\), \(\eta=\delta\lambda/32\),
+\(R=\lfloor H^\lambda\rfloor\), \(Q\) the first denominator
+\(\ge DRH^\eta\), and \(L=\lceil QH^\eta\rceil\).
+The denominators grow by bounded ratios, and
+\(Q/(DR)\ll H^\eta\ll Q^{\delta/16}\).
+Also \(\sqrt{LD/H}\ll H^{-\varepsilon+(\lambda+2\eta)/2}\).
+Taking \(\gamma=\varepsilon/100\) gives a power saving in every term.
+Cauchy--Schwarz, restoring \(T\), gives the claimed bound on the
+dyadic block. Summing the blocks and absorbing the weights
+\(\tau(d)^B=H^{o(1)}\) proves \eqref{eq:arith-type-one}.
+Each progression estimate was uniform in its choice of
+\(b,I,\xi\), with \(u_N\) held fixed across the modulus average.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:arith-type-two}]
+Denote the bilinear sum by \(S\). Apply Cauchy--Schwarz on \(m\),
+expand the square in \(p,p'\) and use Cauchy--Schwarz again. This gives
+\[
+ \frac{|S|^4}{(MP)^4}
+ \ll \frac1{P^2}\sum_{p,p'\sim P}
+ \left|\frac1M\sum_{m\in J_{p,p'}}g_N(pm)
+              \overline{g_N(p'm)}\,\e(\xi(p-p')m)\right|^2,
+\]
+where \(J_{p,p'}=[M,2M)\cap(I/p)\cap(I/p')\).
+Van der Corput on \(m\) leaves correlations over intervals
+\(J_{p,p'}(r)=J_{p,p'}\cap(J_{p,p'}-r)\) and an error \(O(R^{-1})\).
+The twists again become unit constants. For \(pm,p(m+r)\) and their
+reflections there are \(O(PM/Q+1)\) high-part boundaries, and each
+can affect at most \(r+1\) values of \(m\). The total normalized carry
+error for the two \(p\) variables is \(O(PR/Q+R/M)\).
+The weight remaining in the correlation is
+\(A_p(pm\alpha)\overline{A_{p'}(p'm\alpha)}\), where
+\[
+ A_p(t)=f_{u_N}(t+\alpha+rp\alpha)\overline{f_{u_N}(t+\alpha)}.
+\]
+
+For fixed \(r\), approximate each \(A_p\) by \eqref{eq:arith-approx}.
+The error for the product is dominated by
+\(O(E_p(pm\alpha)+E_{p'}(p'm\alpha))\). The polynomial errors are
+nonnegative, so the orbit averages can be taken on all of \([M,2M)\).
+The proof of \eqref{eq:arith-discrepancy} gives mean error
+\[
+ O\!\left(Q/L+(PL)^\gamma\sqrt{L/M}\right).
+\]
+The constant term of \(A_p^*\) equals \(C_{u_N}(rp\alpha)+O(Q/L)\).
+Since the other factors are uniformly bounded, terms containing
+a constant cost \(O(Q/L+Q^{-3\delta/16})\) after averaging \(r,p,p'\).
+This uses \eqref{eq:arith-shift-average}.
+
+For the nonconstant terms, put \(c_p(\ell)=\widehat A_p^*(\ell)\)
+and form, for \(0<|n|\le2PL\),
+\[
+ b(n)=\sum_{\substack{p\sim P,\ p\mid n\\0<|n/p|\le L}}|c_p(n/p)|.
+\]
+Cauchy--Schwarz for each \(n\) and Parseval for each polynomial give
+\(\sum_n b(n)^2\ll_\gamma P(PL)^\gamma\).
+After expansion and the geometric-sum bound, the mean over \(p,p'\)
+of the absolute normalized correlation is at most a constant times
+\begin{equation}\label{eq:arith-energy}
+ \frac1{P^2}\sum_{n,n'}b(n)b(n')K_M(n-n')
+ \ll_\gamma (PL)^\gamma
+       \left(P^{-1}+\frac L M\log(2PL)\right).
+\end{equation}
+Indeed, \(2b(n)b(n')\le b(n)^2+b(n')^2\) and the second inequality
+of \eqref{eq:arith-kernel} bound each row sum of the kernel. This
+estimate works with the actual rotation samples and arbitrary
+intervals \(J_{p,p'}(r)\).
+
+Set \(\lambda=\min(\varepsilon/20,1/20)\), \(\eta=\delta\lambda/32\),
+\(R=\lfloor P^\lambda\rfloor\), \(Q\) the first denominator
+\(\ge PRP^\eta\), and \(L=\lceil QP^\eta\rceil\).
+Here \(PR/Q,Q/L\ll P^{-\eta}\) and
+\(L/M\ll P^{-\varepsilon+\lambda+2\eta}\).
+With \(\gamma=\min(\varepsilon,1)/100\), \(PL\ll P^3\) and all
+the errors give power savings. Taking fourth roots gives
+\eqref{eq:arith-type-two}.
+
+For the prime-supported assertion, restrict \(p,p'\) throughout to
+primes. Choose \(K=\lceil4A+4\rceil\),
+\(R=\lfloor(\log(2P))^K\rfloor\), \(Q\) the first denominator
+\(\ge PR(\log(2P))^K\), and \(L=\lceil Q(\log(2P))^K\rceil\).
+For \(P\) sufficiently large, \(2PL<P^3\). A nonzero
+\(|n|\le2PL\) has at most two distinct prime factors \(\sim P\).
+The same counting applies to \(h=p\ell\) in the orbit error.
+Thus both factors \((PL)^\gamma\) can be omitted from the relevant
+estimates. In this choice \(L\ll P(\log(2P))^{3K}\).
+For \(M\ge P(\log(2P))^{6K+2}\), all the errors after the van der
+Corput step are \(O((\log(2P))^{-K})\); the mean zero-frequency
+term is still bounded by \eqref{eq:arith-shift-average} over all
+integer \(p\). This gives the stated logarithmic saving.
+\end{proof}
+
+\subsection{Prime and almost-prime applications}
+
+\begin{proof}[Proof of Theorem~\ref{thm:arith-prime}]
+Write \(G(n)=g_N(n)\e(\xi n)\) and \(H=|I|\).
+For \(H\le X^{9/10}\) use the trivial bound.
+Otherwise put
+\[
+ z=\exp\!\left(\frac{\log X}{20\log\log X}\right),\qquad
+ D=\lfloor X^{2/5}\rfloor,\qquad
+ R_z(n)=\mathbf 1_{\{P^-(n)\ge z\}} .
+\]
+The one-dimensional fundamental lemma
+\cite[Theorem~19.1]{koukoulopoulos-primes} yields weights
+\(\lambda^\pm\) bounded by one and supported on squarefree
+\(d\le D\) with prime factors \(<z\), for which
+\[
+  L(n)=\sum_{d\mid n}\lambda^-(d)\le R_z(n)
+  \le U(n)=\sum_{d\mid n}\lambda^+(d),\qquad
+  \sum_d\frac{\lambda^\pm(d)}{d}
+       =V(z)(1+O(s^{-s/2})).
+\]
+Here \(V(z)=\prod_{\ell<z,\ \ell\ {\rm prime}}(1-1/\ell)
+\ll1/\log z\) and \(s=\log D/\log z\sim8\log\log X\).
+In particular,
+\[
+ \begin{aligned}
+ \left|\sum_{n\in I}G(n)R_z(n)\right|
+  &\le \left|\sum_{n\in I}G(n)U(n)\right|+\sum_{n\in I}(U(n)-L(n))\\
+  &\ll X^{1-c}+H V(z)s^{-s/2}+D
+  \ll X/(\log X)^3 .
+ \end{aligned}
+\]
+The first bound uses Theorem~\ref{thm:arith-type-one} at
+\(\varepsilon=1/20\), since \(D\le H^{9/20}\).
+The nonnegative upper-minus-lower term uses the unweighted
+progression count \(H/d+O(1)\).
+
+Each composite \(z\)-rough \(n\in I\) is uniquely \(pm\) with \(p\)
+prime, \(z\le p\le\sqrt X\), \(m\ge2\) and \(P^-(m)\ge p\).
+All primes in \(I\) are \(z\)-rough. It remains to bound the sum
+of \(G(pm)\) over these composite factorizations.
+
+Let \(B\) be the exponent in the prime-supported Type II estimate
+for \(A=10\), and let \(P_0=\sqrt X/(\log X)^C\), where \(2C>B+2\).
+For \(p\le P_0\), split \(p,m\) into dyadic blocks. A nonempty block
+has \(X/8\le MP\le X\), whence
+\[
+ M/P\ge X/(8P^2)\ge(\log X)^{2C}/8.
+\]
+The comparison \(P^-(m)\ge p\) can be separated into coefficients
+of \(m\) and \(p\) by Fourier expansion on
+\(\Z/(\lfloor2X\rfloor+3)\Z\). Indeed it is the condition that
+\(P^-(m)-p\) lies in the cyclic interval \(0,\ldots,\lfloor X\rfloor\),
+and that indicator has Fourier \(\ell^1\) norm \(O(\log X)\).
+There are \(O((\log X)^2)\) dyadic blocks and
+\(\log(2P)\gg\log X/\log\log X\), so the prime-supported estimate
+bounds this composite sum by \(O(X/(\log X)^3)\).
+
+In the range \(P_0<p\le\sqrt X\), one has \(p^3>X\) for all
+sufficiently large \(X\). Thus \(2\le m<p^2\) and \(P^-(m)\ge p\)
+force \(m\) to be prime. The remaining contribution is at most
+\[
+ \sum_{P_0<p\le\sqrt X}\pi(X/p)
+ \ll \frac{X}{\log X}\sum_{P_0<p\le\sqrt X}\frac1p
+ \ll \frac{X\log\log X}{(\log X)^2}.
+\]
+For the last step use Chebyshev and partial summation, which bound
+the reciprocal sum by \(O(1/\log X+\log(\log\sqrt X/\log P_0))\).
+This proves \eqref{eq:arith-prime}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:arith-prime-digits}]
+Character inversion gives the interval result by
+\eqref{eq:arith-prime} at \(\xi=0\). Sum over dyadic values of
+\(X\) from \(N\) down to \(\sqrt N\), and bound the remaining
+primes trivially.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:arith-almost-prime}]
+Restrict to odd \(n\), so both summands are odd. An odd squarefree
+\(d\) gives \(\rho_N(d)=\prod_{\ell\mid d}\rho_N(\ell)\) residue
+classes modulo \(2d\) with \(d\mid n(N-n)\), where
+\(\rho_N(\ell)=1\) if \(\ell\mid N\) and \(2\) otherwise.
+Using the digital characters and Theorem~\ref{thm:arith-type-one},
+the count with that divisibility condition is
+\[
+ \frac{H}{2m_0^2}\frac{\rho_N(d)}{d}+\mathcal R_d,
+ \qquad
+ \sum_{\substack{d\le H^{49/100}/2\\d\text{ odd and squarefree}}}
+            \tau(d)^B|\mathcal R_d|\ll H^{1-c_B}.
+\]
+Here \(\rho_N(d)\le\tau(d)\) accounts for the number of residue
+classes and the main-character rounding errors. At odd primes
+the local density is at most \(2/\ell\), giving the
+dimension-two product bound and sieve product
+\(\gg(\log z)^{-2}\) uniformly in \(N\).
+The dimension-two lower sieve
+\cite[Theorem~9.1 and Table~17.1]{diamond-halberstam-sieve}
+has sifting limit \(\beta_2=4.266\ldots\).
+With \(z=H^{1/9}\) and level \(H^{49/100}/2\), the logarithmic
+ratio tends to \(4.41>\beta_2\). This gives the claimed lower
+count. For \(H=N-1\) the same calculation uses \(z=N^{1/9}\).
+Nine prime factors of size at least \(N^{1/9}\) would make a
+summand at least \(N\).
+\end{proof}
+
+\subsection{A fixed-shift obstruction}
+
+\begin{lemma}\label{lem:arith-fixed-shift}
+For each bounded-type \(\alpha\), each phase pair, every fixed
+integer \(h\ge1\), and each \(u\in\mathbb T\), there are an
+integer \(\ell\) and integers \(N_j\to\infty\) with \(u_{N_j}\to u\)
+such that
+\[
+ \lim_{j\to\infty}\frac1{N_j+1}
+ \left|\sum_{n=0}^{N_j-h} g_{N_j}(n+h)
+        \overline{g_{N_j}(n)}\,\e(-\ell\alpha n)\right|>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(W_{k,u}(t)=f_u(t+h\alpha)\overline{f_u(t)}\), at cutoff \(k\).
+The high-part boundary count bounds the mean absolute difference
+between the true shifted phase and \(W_{k,u_N}(t_n)\) by
+\(O(h/q_k+h/(N+1))\). Choose \(N_j\) with \(u_{N_j}\to u\).
+Comparing two cutoffs to the same true phase and then using
+equidistribution gives
+\(\|W_{k,u}-W_{k',u}\|_1\ll h/q_k+h/q_{k'}\).
+The \(L^1\) limit \(W_u\) has modulus one almost everywhere,
+so it has a nonzero Fourier coefficient at some integer \(\ell\).
+The boundary estimate after twisting by \(\e(-\ell\alpha n)\),
+first taking \(j\to\infty\) and then \(k\to\infty\), identifies
+the limit in the lemma with \(|\widehat W_u(\ell)|\).
+\end{proof}
+
+At comparable scales \(M\asymp P\), the positive kernel in
+\eqref{eq:arith-energy} does not give a general Type II saving.
+Prime sampling avoids that window through the least-prime-factor
+decomposition, which leaves a sparse semiprime sum. A bound at
+comparable scales with arbitrary bilinear coefficients remains open.

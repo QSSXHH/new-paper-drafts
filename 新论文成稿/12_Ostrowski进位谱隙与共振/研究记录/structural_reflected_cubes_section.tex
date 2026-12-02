@@ -1,0 +1,421 @@
+\subsection{A local phase-lattice criterion for reflection at every fixed order}
+\label{sec:structural-reflected-cubes}
+
+Use ordinary convergent denominators \(q_i\) and put
+\(c_i=a_{i+1}\), \(E_i=q_i\alpha-p_i=(-1)^i e_i\). In particular,
+\(q_{i+1}=c_iq_i+q_{i-1}\). Let \(Z_k(x)\) be the true unshifted
+rotation coding for the first \(k\) Ostrowski digits. For
+\(U\in\mathbb T\), write
+\[
+ F_{k,U}(x)=\mathrm e\bigl(\theta_1 Z_k(x)+\theta_2 Z_k(U-x)\bigr),
+ \qquad \Lambda=\max(\|\theta_1\|,\|\theta_2\|).
+\]
+
+Fix integers \(s\ge2\), \(A\ge1\) and \(L\ge2\). Use the following
+offsets, which need not be optimal:
+\[
+\begin{gathered}
+ P=\lceil\log_2(4(s+2))\rceil,\qquad
+ P_A=\lceil\log_2(64(A+1))\rceil,\\
+ T=2P+4+2P_A,\qquad Z=26+8P+L,\\
+ g_t=t+2P,\qquad b_t=t+3+2P,\qquad
+ h_t=t+7+4P,\qquad u_t=t+8+6P.
+\end{gathered}
+\]
+For a window beginning at \(\mu\), put
+\[
+ u=u_\mu,\qquad r=u+Z,\qquad v=r+L+5,\qquad
+ B=v-\mu+Z+T.
+\]
+Call \([\mu,\mu+B)\) good if the caps in the window are at most
+\(A\) and the following tests hold:
+\begin{enumerate}
+\item For \(t=u\) and \(t=v\), the vectors
+\[
+ (-c_i,c_{i+1}),\qquad u_t+4\le i<u_t+4+L ,
+\]
+generate \(\mathbb Z^2\) over \(\mathbb Z\).
+\item On \(r+4\le i<r+4+L\), each physical parity separately
+has cap gcd equal to one.
+\end{enumerate}
+In particular, these tests can be performed using the gcd of the
+two-by-two determinants in each of the first two bands, and two
+ordinary gcds in the third band. An empty gcd is taken to be zero.
+
+\begin{theorem}\label{thm:structural-reflected-cubes}
+Let \(\alpha\) be any irrational in \((0,1)\). For \(k\ge2\)
+let \(J(k)\) be the maximum number of disjoint good windows
+in \([2,k)\). There is an effective \(\kappa_{A,s,L}>0\) such that
+\[
+ \sup_{U\in\mathbb T}\|F_{k,U}\|_{U^s(\mathbb T)}^{2^s}
+ \ \le\ \exp\bigl(-\kappa_{A,s,L}\Lambda^2J(k)\bigr).
+\]
+Each good window works for every product of incoming true
+cylinders and for every tuple of outgoing terminal digits at
+the depth of its chosen witness. Partial quotients outside that
+window may be arbitrary.
+\end{theorem}
+
+\begin{proof}
+\textit{True intervals and terminal digits.}\enspace
+If \(V<q_w\) is a legal low word and \(\iota\) records positivity of
+its last digit, the true cylinder is \(V\alpha+\mathcal J_w(\iota)\),
+where, in orientation \((-1)^w\),
+\[
+ \mathcal J_w(\iota)=(-e_w,e_{w-1}-\iota e_w)
+\]
+up to endpoints. We may use a nested sequence of legal prefix
+closures for a target \(U\) at an endpoint. For \(y\) in this tail
+interval and \(k\ge w\),
+\[
+ Z_k(V\alpha+y)=z_\alpha(V)+Z_k(y)
+ \qquad\text{almost everywhere}.
+\]
+Indeed, a legal high word with digits zero below \(w\) can be
+appended to \(V\) unless it has maximal first high digit and
+\(\iota=1\). Apply the unique coding on the dense nonnegative
+integer orbit and then local constancy. Both sides of zero in
+the narrower tail interval have length at least \(e_{w+1}\).
+We use \(q_{j+2}\ge2q_j\) and \(e_j>2e_{j+2}\), which follow
+from the two continuant recurrences for every ambient word.
+
+The final tail past a witness cutoff \(w\) is handled as follows.
+Choose \(p=w+2P+2\) or \(w+2P+3\) according to the required sign
+of \(E_p\), set \(\nu=w+T\), and append a unit digit at \(p\) in
+each independent coordinate. Use the same prescribed terminal
+digit \(\tau_\ell\in[0,c_{\nu-1}]\) for both refinements of coordinate
+\(\ell\). All other places between \(w\) and \(\nu\) are zero.
+The coordinate tail is
+\[
+ y_\ell=E_p+\tau_\ell E_{\nu-1}+t_\ell,\qquad
+ |t_\ell|\le e_{\nu-1},\qquad
+ |y_\ell-E_p|\le(A+1)e_{\nu-1}\le e_p/64 .
+\]
+Consequently each sum \(Y_\varepsilon=\sum_{\ell=0}^s
+\varepsilon_\ell y_\ell\) with \(\varepsilon_0=1\) has the sign
+of \(E_p\), magnitude at least \(63e_p/64\), and magnitude less
+than \(2(s+2)e_p\). These product cylinders are coordinatewise
+translates with identical remaining coordinate tails.
+
+\medskip\noindent\textit{A repeated-step carry.}\enspace
+At depth \(t\), fix any incoming low words \(b_\ell^{\rm in}<q_t\)
+in the \(s+1\) coordinates. Put \(d=q_{h_t}\). For \(i\ge u_t+4\)
+and vertex layer \(0\le j\le s\), define
+\[
+ \begin{gathered}
+ X_j=q_{i-1}-(s-j)d,\qquad Y_j=(s-j)d,\\
+ W_j^+=c_iq_i+X_j,\qquad W_j^-=(c_i-1)q_i+X_j.
+ \end{gathered}
+\]
+Here \(q_{u_t-1}\ge2^P d\), so \(X_j>0\) and \(Y_j<q_{u_t-1}\).
+Also \(X_j\) is within \((s+1)e_{h_t}<e_{b_t}\) of an integer
+after multiplication by \(\alpha\). Thus its true low word
+below \(b_t\) is zero. For \(j<s\) we have \(X_j<q_{i-1}\), so
+the top cap in \(W_j^+\) is legal. At \(j=s\) it carries once:
+\[
+ W_s^+=q_{i+1},\qquad W_s^-=(c_i-1)q_i+q_{i-1}.
+\]
+The digit-sum difference is one except at \(s\), where it is
+\(1-c_i\). An arbitrary common word smaller than \(q_{b_t-1}\)
+can be appended without a boundary carry.
+
+\medskip\noindent\textit{The zero module.}\enspace
+Suppose at depth \(t\in\{u,v\}\) that
+\[
+ U=C_0\alpha+Y_U\pmod1,\qquad
+ |C_0|\le q_t,\quad C_0\in\mathbb Z,\qquad
+ |Y_U|\le2e_{t+Z-1}.
+\]
+Choose \(i\) in the zero test band for \(t\), put \(D=i+3\) and
+\(w=D+1\), and use the even offset \(p=w+2P+2\).
+Both base words get the common extra \(q_{g_t}\). At a vertex
+write \(B_\varepsilon=q_{g_t}+\sum_\ell\varepsilon_\ell b_\ell^{\rm in}\)
+and \(B'=B_\varepsilon-C_0\). Since \(q_{g_t}\ge2^Pq_t\),
+both quantities lie in \((0,q_{g_t+2})=(0,q_{b_t-1})\).
+Thus the two forward integer parts are \(W_j^\pm+B_\varepsilon\).
+For the reflected integer parts put
+\[
+ T_+=q_D-q_{i+1}=c_{i+2}q_{i+2},\qquad T_-=T_++q_i.
+\]
+They are \(T_\pm+Y_j-B'\). At \(j<s\), the shared low
+word \(Y_j-B'\) is positive and smaller than \(q_{i-1}\).
+It concatenates with either \(T_\pm\) across at least one
+zero place. The digit difference is then \(-1\).
+At \(j=s\), the lowest nonzero place of \(T_+\) is \(m=i+2\)
+and that of \(T_-\) is \(m=i\). Choose
+\(\ell_0\in\{g_t+2,g_t+3\}\) of parity \(i\). The exact borrow is
+\[
+ T_\pm-B'=(T_\pm-q_m)
+      +\sum_{\substack{\ell_0<j'<m\\j'\equiv\ell_0+1\ (2)}}
+                      c_{j'}q_{j'}
+      +(q_{\ell_0}-B').
+\]
+All displayed digits are legal. The middle saturated digits
+are separated by zeros, the bottom word is below \(q_{\ell_0}\),
+and subtracting one leaves the digit at \(m\) below its cap
+even if it remains positive. The two lowest places differ
+by two, so the reflected digit difference now equals
+\(-1+c_{i+1}\). All four forward and reflected low words are
+below \(q_D\), with zero at \(D\). The signed digit-sum
+difference over the cube, with signs \((-1)^j\), is
+\[
+ (-1)^s(-c_i,c_{i+1}).
+\]
+
+The true-tail check uses \(p\le t+Z-9\), which gives
+\(|Y_U|<e_p/8\), and \(2(s+2)e_p<e_D\). The positive oriented
+sum \(Y_\varepsilon\) lies in \(\mathcal J_w(0)\).
+For the reflection, the true residual tail is
+\(-E_D+Y_U-Y_\varepsilon\). In orientation \((-1)^w\),
+\(-E_D\) is the upper endpoint \(e_D\) of
+\(\mathcal J_w(0)\), and the subtraction moves inward by
+a strictly positive amount smaller than \(e_D\). Hence
+every reflected low word is a true prefix for its vertex.
+The paired higher terms agree in each signed coordinate.
+
+\medskip\noindent\textit{Selecting the target branch.}\enspace
+For the incoming depth \(\mu\), consider the target prefix
+below \(r\), with integer value \(C_L\). With target digit
+at \(r\) fixed, the legal range is \([0,M)\), with \(M=q_r\)
+or \(q_{r-1}\) according to whether that digit is maximal.
+Fixing the digits on \([u,r)\) partitions these integers
+into consecutive intervals of length \(q_u\) or \(q_{u-1}\).
+If the target is in the first such interval, the digits on
+\([u,r)\) are zero and the zero module at \(t=u\) applies.
+
+If the target is in the last such interval, its high part on
+\([u,r)\) is that of \(M-1\). Iterating
+\(q_j-1=c_{j-1}q_{j-1}+q_{j-2}-1\), this high part is
+\(\sum_{j=\ell,\ell+2,\ldots,m'}c_jq_j=q_{m'+1}-q_{\ell-1}\),
+where \(\ell\in\{u,u+1\}\) and \(m'\in\{r-2,r-1\}\).
+With \(C_{<u}\) the remaining low integer, take
+\(C_0=C_{<u}-q_{\ell-1}\) and add \(E_{m'+1}\) to the old
+target tail. This gives \(|C_0|\le q_u\) and
+\(|Y_U|\le2e_{r-1}\), so the same zero module applies.
+In either case the contraction at \(u\) will be applied to
+every refinement at that incoming depth.
+
+Otherwise the low value is interior:
+\[
+ q_{u-1}\le C_L\le M-1-q_{u-1}.
+\]
+If all target digits on \([v,v+Z)\) are zero, apply the
+zero module at \(t=v\), with \(C_0\) the prefix below
+\(v\) and \(|Y_U|\le e_{v+Z-1}\).
+In the remaining case choose a positive target digit \(m\)
+on \([v,v+Z)\), write \(w=m+1\), and set
+\(U=C\alpha+Y_U\) with \(C\) the target prefix below \(w\)
+and \(Y_U\in\overline{\mathcal J_w(1)}\).
+
+\medskip\noindent\textit{Interior forward pairing.}\enspace
+Now use \(t=\mu\), \(d=q_{h_\mu}\), and choose \(i\) in the
+positive test band. Its parity is chosen so that \(-E_{i+1}\)
+and \(E_i\), which have the same sign, point from \(C\alpha\)
+towards the farther endpoint of the true depth-\((r+1)\)
+cylinder containing \(C\alpha\). The cylinder has width at
+least \(e_r\), and the total signed shift has magnitude
+less than \(2e_i<e_r/2\). It follows that both integers
+\[
+ T_+=C-q_{i+1},\qquad T_-=T_++q_i
+\]
+have the same digits as \(C\) through \(r\).
+They are positive since \(m\ge i+2\).
+Write \(T_\pm=H_\pm+C_L\) with \(H_\pm\) the value at positions
+at least \(r\). Their first high digits agree.
+
+Use base words \(W_0^\pm\) and repeated step \(d\) between the
+guards. Let \(B_\varepsilon=\sum_\ell\varepsilon_\ell b_\ell^{\rm in}\).
+The forward parts are \(W_j^\pm+B_\varepsilon\), and the reflected
+parts are \(H_\pm+(C_L+Y_j-B_\varepsilon)\).
+Since \(B_\varepsilon<d\), \(sd<q_{u-1}\) and \(C_L\) is interior,
+the parenthesized common low word is in \([0,M)\)
+and concatenates with either \(H_\pm\). The forward signed
+difference is \((-1)^{s+1}c_i\), and the reflected difference is
+zero after summing over the cube, since \(z_\alpha(H_+)-z_\alpha(H_-)\)
+is constant.
+
+\medskip\noindent\textit{Interior reflected pairing.}\enspace
+Independently of the parity choice for \(i\), let \(C'_0\) be the
+target below \(\mu+1\) and choose \(g=b_\mu\) or \(b_\mu+1\).
+Choose its parity so that \(-E_g\) points from
+\((C-C'_0)\alpha\) towards the farther endpoint of the true
+zero cylinder of depth \(\mu+1\). That cylinder has width at
+least \(e_{\mu+1}\), and \(e_g<e_{\mu+1}/16\).
+After translating by \(-E_g\), the distance to each endpoint
+is at least \(e_g\). The two further shifts \(-E_{i+1}\) and
+\(-E_{i+1}+E_i\) have magnitude less than \(2e_i<e_g\).
+Writing \(G=q_g\), the two positive base words
+\[
+ \widetilde W_0^\pm=T_\pm-C'_0-G
+\]
+therefore have zero digits below \(\mu+1\). They concatenate
+with every incoming base word, and the repeated step \(d\)
+concatenates with each incoming step word. Put
+\(Z_\varepsilon=C'_0+G-B_\varepsilon\). Since
+\(G\ge q_{b_\mu}>(s+1)q_\mu\) and \(C'_0+G<d\),
+we have \(0<Z_\varepsilon<d\).
+The reflected integer part at layer \(j\) is
+\[
+ W_{s-j}^\pm+Z_\varepsilon .
+\]
+For \(j>0\), the top cap of \(W^+_{s-j}+Z_\varepsilon\) stays
+legal since \(X_{s-j}+Z_\varepsilon<q_{i-1}\).
+For \(j=0\) exactly the same carry as before persists, with
+the same low word \(Z_\varepsilon<q_{i-2}\) appended to both
+sides. Thus the reflected signed difference is \(-c_i\).
+The forward parts are
+\(H_\pm+(C_L+B_\varepsilon+jd-C'_0-G)\).
+The common word is in \([0,M)\). Indeed \(C'_0+G<d\),
+\(B_\varepsilon<d\) and \((s+1)d<q_{u-1}\).
+It follows that the forward signed difference is zero.
+The same two parity choices work for every \(i\) of the chosen
+physical parity as far as preserving the two true prefixes is
+concerned.
+
+In both interior pairings, the four low words at each
+vertex lie in \([0,q_w)\). For the direct construction this
+also follows from \(W_j^\pm+B_\varepsilon<q_{i+2}\le C<q_w\)
+and the positive reflected complement. For the mirror
+construction \(T_-\le C-q_{i-1}\) and the added forward
+low correction is smaller than \(q_{i-1}\).
+Use the terminal guard with the sign of the oriented \(Y_U\)
+(either choice if \(Y_U=0\)). The added magnitudes are at most
+\(2(s+2)e_p\le e_{w+1}/2\), so both \(Y_\varepsilon\) and
+\(Y_U-Y_\varepsilon\) lie strictly in
+\(\mathcal J_w(1)\). All low-word concatenations are therefore
+true for the full real future tails. In both the interior and
+zero pairings, changes at finer coding endpoints have measure
+zero since each vertex varies nontrivially with the base.
+
+\medskip\noindent\textit{Contraction.}\enspace
+In the zero branches the available phase vectors generate
+\(\mathbb Z^2\) by the zero band tests. In the interior branch
+they include one coordinate axis times \(c_i\) for each
+coordinate and every \(i\) of the chosen parity, up to sign.
+The tested gcd for that parity is one. As the alphabet is
+finite, there is an effective \(K_A\) bounding the total
+absolute integer coefficients required to express either
+unit vector in any of these generating sets. Use only
+distinct phase vectors for this bound and take the maximum
+over the finitely many generating subsets. Some available
+pair has phase \(\varphi\) with \(\|\varphi\|\ge\Lambda/K_A\).
+
+For the fixed \(F_{k,U}\), let \(M_t\) be the maximum modulus
+of the normalized cube integral over products of true
+depth-\(t\) cylinders. These maxima are nondecreasing with
+depth. At a witness depth \(t\), group refinements at \(\nu\)
+by their actual terminal tuple. Inside a group the volumes
+are equal and the paired translations leave the future
+coordinates unchanged. Their integral contribution is at
+most \((2-4\|\varphi\|^2)M_\nu\) times the volume of
+one child. Every nonempty group has a pair, and has at most
+\((A+1)^{(s+1)B}\) children. Here every terminal position and
+every branching digit is inside \([\mu,\mu+B)\).
+In the zero module one has \(w+T<t+Z+T\), and in the interior
+module \(w+T\le v+Z+T=\mu+B\).
+Apply monotonicity both before a late witness and after its
+outgoing depth. This gives
+\[
+ M_\mu\le(1-\kappa_{A,s,L}\Lambda^2)M_{\mu+B},\qquad
+ \kappa_{A,s,L}=4K_A^{-2}(A+1)^{-(s+1)B}.
+\]
+Iterating over disjoint good windows and using \(M_k\le1\)
+proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:structural-reflected-cubes-applications}
+If \(J(k)\gg_\alpha k\) and \(\log q_k=O_\alpha(k)\), the theorem
+gives a power saving in \(q_k\) for any fixed nontrivial phase pair
+at the designated order, uniformly in the reflection target.
+The corresponding full-integer normalized cube averages on intervals
+of length \(H\) have power savings in \(H\), uniformly in the
+interval and in the reflection parameter when all supported arguments
+are nonnegative. For Lebesgue-almost every \(\alpha\), these conclusions
+hold at every fixed order \(s\ge2\).
+\end{corollary}
+
+\begin{proof}
+The Haar statement follows immediately. For the integer transfer,
+orient supported cubes with nonnegative steps and fix the digits
+at positions at least \(t\) in each independent coordinate, where
+\(t\) is the largest index with \(q_t\le\sqrt H\).
+The resulting boxes have side lengths \(q_t\) or \(q_{t-1}\).
+The boxes that meet the boundary of an interval support lose
+\(O_s(q_tH^s)\) tuples, by counting the base coordinate in a slab
+of width \(O_s(q_t)\) for each step tuple. The same bound holds
+when the support must be intersected with \([0,N]\).
+Within a complete box, descendants sharing a terminal tuple have
+exactly the same allowed suffixes, including the fixed digits
+at and above \(t\). Their cardinalities are equal. The same
+normalized maximum argument, now for counting measure, works
+on nonempty refinements of that box, including before entry to a
+late zero witness.
+
+For the phase identity take \(U=N\alpha\) and a coding depth
+\(k'\) with \(q_{k'}>N\). Sampled nonnegative orbit points never
+hit a true depth-\(k'\) endpoint. Indeed, for low label \(V\)
+the endpoint orbit labels are \(V-q_{k'}\) and
+\(V-q_{k'-1}-\iota q_{k'}\), both negative, using
+\(V<q_{k'-1}\) if \(\iota=0\). Local constancy therefore
+extends the almost-everywhere phase identity to every
+integer tuple being paired. After normalization the bound is
+\[
+ O_s\bigl(\exp(-\kappa_{A,s,L}\Lambda^2J(t))+H^{-1/2}\bigr).
+\]
+The growth assumption and \(q_{t+1}>\sqrt H\) give
+\(t\gg_\alpha\log H\), without requiring bounded partial
+quotients. For an additive Fourier twist the linear phase
+cancels in all cubes of order at least two. The same cube
+bound controls the normalized Fourier sum by embedding
+the interval in a cyclic group of size sufficiently large
+compared with \(sH\) so that supported cubes lift to integers.
+
+For an explicit sufficient finite word, \((2,2,3,3)\) inside
+each test band gives cap gcd one on each parity and zero-band
+vectors \((-2,2),(-2,3),(-3,3)\), with minors \(-2\) and \(3\).
+One may take \(L=8\), \(A=3\) and prescribe the whole window
+as repetitions of \((2,2,3,3)\), truncated at its last place.
+Each test band contains an aligned copy of the required word.
+The resulting continued fraction cylinder has positive
+Gauss measure. Ergodicity gives positive limiting frequency of
+starts, and greedy disjoint selection costs at most a factor
+\(B\). Also \(\log q_k\le\sum_{j\le k}\log(a_j+1)=O_\alpha(k)\)
+by the ergodic theorem, since \(\log(a_1+1)\) is integrable
+for Gauss measure. The Gauss and Lebesgue measures have the same
+null sets. Intersecting over the countably many orders proves
+the almost-everywhere assertion.
+\end{proof}
+
+\paragraph{Nonperiodic examples.}
+Concatenate the blocks \((2,2,3,3,2,2)\) and \((2,2,3,3,3,2)\)
+in any order. The tests hold with \(L=12\), since every
+test band contains a whole aligned six-place block. Good starts
+then include all sufficiently late depths. Any non-eventually-periodic
+choice sequence gives a non-eventually-periodic cap word, since
+the choice is recovered from the fifth place of each block.
+All constants of the Haar bound are uniform over this class.
+
+\paragraph{An explicit zero-band lattice.}
+For a contiguous zero test band let \(d_0\) be the gcd of all
+caps that enter its pairs and let
+\(\Delta=\gcd_i(c_{i+1}-c_i)\) over its tested edges. If every
+cap in this band also occurs in a pair \((c,c)\), then its
+zero-module lattice is exactly
+\[
+ \mathbb Z(-d_0,d_0)+\mathbb Z(0,\Delta).
+\]
+The self-pairs generate the first term. Subtracting the
+appropriate multiple of \((-d_0,d_0)\) from each generator
+\((-c_i,c_{i+1})\) gives \((0,c_{i+1}-c_i)\), proving equality.
+For \(\Delta>0\) the index is \(d_0\Delta\), and for
+\(\Delta=0\) the lattice has rank one. Thus a test band
+containing \(335588\) can use just these displayed digits:
+the self-pairs give diagonal gcd one, the transitions have
+differences two and three, and the two parities of the same
+word both have cap gcd one. This provides distinguishing
+words even over alphabets without consecutive values.
+For two distinct cap values \(a,b\), every generator in this
+zero module has coordinate sum divisible by \(|a-b|\).
+This last divisibility describes the listed zero-module
+witnesses. A larger class of witnesses is needed to infer a
+resonance for the full numeration.

@@ -1,0 +1,292 @@
+% Independent v0.27 module. Insert before the fixed-shift obstruction.
+% Exact check: python -I -B -X utf8 check_zeckendorf_all_order_borrowing.py
+
+\subsection{All fixed orders for Zeckendorf reflection}
+\label{sec:zeckendorf-all-order-borrowing}
+
+The interior pairings in the proof of
+Theorem~\ref{thm:structural-reflected-cubes}
+give the two coordinate axes in an all-one window.
+For a zero branch we use a pair of complementary
+high words whose lowest occupied index moves on only
+one side. This supplies the missing two axes for every
+fixed cube order.
+
+Use \(P=\lceil\log_2(4(s+2))\rceil\) and the offsets from
+Section~\ref{sec:structural-reflected-cubes} with \(A=1\)
+and the test-band length \(L=2\). Thus
+\[
+\begin{gathered}
+ T=2P+18,\qquad Z=28+8P,\\
+ g_t=t+2P,\quad b_t=t+3+2P,\quad
+ h_t=t+7+4P,\quad u_t=t+8+6P .
+\end{gathered}
+\]
+The entire structural window has length
+\(B_s=89+24P\). Its caps will all equal one. To keep the
+notation distinct from the band length \(L\), denote a high
+index in the construction by \(\ell\).
+
+\begin{lemma}[Complementary borrowing on the zero branch]
+\label{lem:zeckendorf-zero-axis}
+At either structural zero-branch depth \(t\), suppose
+\[
+ U=C_0\alpha+Y_U\pmod1,\qquad
+ |C_0|\le q_t,\quad C_0\in\mathbb Z,\qquad
+ |Y_U|\le 2e_{t+Z-1}.
+\]
+For each product of incoming true depth-\(t\) cylinders and
+each allowed outgoing terminal tuple, there are paired
+refinements with phase differences
+\(\pm(0,1)\) and \(\pm(1,0)\).
+The signs may depend on \(s\). Each pair works pointwise
+up to null sets with all common remaining coordinate tails.
+\end{lemma}
+
+\begin{proof}
+Let \(d=q_{h_t}\), \(\ell=u_t+4\), and \(D=\ell+4\).
+Take two complementary pairs, with the first entries used
+on the forward side,
+\begin{equation}\label{eq:zeckendorf-complementary-words}
+\begin{aligned}
+ X^+&=q_\ell,          &H^+&=q_{\ell+1}+q_{\ell+3},\\
+ X^-&=q_\ell+q_{\ell+2},&H^-&=q_{\ell-1}+q_{\ell+2}.
+\end{aligned}
+\end{equation}
+The all-one recurrence gives \(X^\pm+H^\pm=q_D\).
+These are four legal binary words with high support
+in \([\ell-1,D-1]\).
+The two \(X\)-words have the same minimum index.
+The minimum indices of the \(H\)-words differ by two,
+with the \(+\) word having the larger minimum.
+The same complementary pairing is available with
+\(X^\pm,H^\pm\) exchanged.
+
+Write \(b_i^{\rm in}<q_t\) for the incoming
+word of each of the \(s+1\) independent coordinates.
+In both refinements add the singleton \(d\) in each of
+the \(s\) increment coordinates. Add
+\(q_{g_t}+X^\pm-sd\) in the base coordinate.
+These additions concatenate legally with the incoming
+words. Indeed \(sd<q_{u_t-1}\), so \(X^\pm-sd>0\).
+The real representative of
+\((X^\pm-sd)\alpha\) differs from an integer by at
+most \((s+2)e_{h_t}<e_{b_t}\). The true zero cylinder
+of depth \(b_t\) contains that representative, so
+the low word of \(X^\pm-sd\) below \(b_t\) is zero.
+The common extra \(q_{g_t}\) and the incoming base word
+fit below it with a guard place. The same argument works
+after exchanging \(X,H\). The singleton increment
+\(q_{h_t}\) lies above the incoming word and its guard.
+
+For a selector \(\varepsilon\), use \(\varepsilon_0=1\)
+and put \(j=|\{\ell'>0:\varepsilon_{\ell'}=1\}|\).
+Set
+\[
+ B=q_{g_t}+\sum_i\varepsilon_i b_i^{\rm in},
+ \qquad B'=B-C_0,\qquad Y_j=(s-j)d .
+\]
+Both \(B,B'\) are positive and smaller than
+\(q_{g_t+2}=q_{b_t-1}<d\).
+This follows from \(q_{g_t}\ge 2^Pq_t\) and
+\(q_{g_t+2}-q_{g_t}=q_{g_t+1}\).
+The two forward and reflected integer labels at this
+vertex are
+\begin{equation}\label{eq:zeckendorf-zero-vertex}
+                  X^\pm-Y_j+B,\qquad H^\pm+Y_j-B'.
+\end{equation}
+They belong to \([0,q_D)\). We give the exact
+representations that show this and evaluate their
+digit counts.
+
+If a high word \(V\) has lowest index \(m\), and
+\(a<m\) has the same parity as \(m\), the all-one
+recurrence gives, for \(0<R<q_a\),
+\begin{equation}\label{eq:zeckendorf-one-borrow}
+ V-R=(V-q_m)
+       +\sum_{\substack{a<i<m\\i\equiv a+1\ (2)}}q_i
+       +(q_a-R).
+\end{equation}
+The sum telescopes to \(q_m-q_a\).
+This is a legal concatenation. The bottom word
+ends below \(a\), the inserted digits occupy
+\(a+1,a+3,\ldots,m-1\), and the high word \(V-q_m\)
+has its next possible digit at \(m+2\).
+Its digit count is
+\[
+               z_\alpha(V)-1+(m-a)/2+z_\alpha(q_a-R).
+\]
+For each of the forward and reflected pairs use
+\(a\in\{u_t,u_t+1\}\) of the common parity of the
+two minima on that side. This gives
+\(a<\ell-1\) and \(q_a>sd\).
+
+For \(j<s\), the forward label in
+\eqref{eq:zeckendorf-zero-vertex} uses
+\eqref{eq:zeckendorf-one-borrow} with \(R=Y_j-B\).
+The reflected label concatenates its shared lower word
+\(Y_j-B'\), which is positive and smaller than
+\(q_{\ell-2}\), with \(H^\pm\).
+For \(j=s\) the forward label concatenates \(B\)
+with \(X^\pm\) and the reflected label uses
+\eqref{eq:zeckendorf-one-borrow} with \(R=B'\).
+The inserted digits and lower words are below each
+high minimum. Thus all these representations end
+below \(D\).
+
+Let \(d_X\) and \(d_H\) be the differences of the
+minimum indices between the \(+\) and \(-\) words
+on each side. Let \(\Delta z_X,\Delta z_H\) be the
+corresponding high digit-count differences.
+For \(j<s\) the digit-count difference vector is
+\((\Delta z_X+d_X/2,\Delta z_H)\).
+For \(j=s\) it is
+\((\Delta z_X,\Delta z_H+d_H/2)\).
+The lower-word terms cancel between the paired
+refinements at each vertex. The binomial identity
+for the signed cube sum therefore gives
+\begin{equation}\label{eq:zeckendorf-zero-axis-vector}
+                 (-1)^s(-d_X/2,d_H/2).
+\end{equation}
+The choice \eqref{eq:zeckendorf-complementary-words}
+gives \((-1)^s(0,1)\); exchanging the sides gives
+\((-1)^s(-1,0)\).
+
+It remains to match the real tails. Put
+\(w=D+1\), \(\nu=w+T\), \(p=w+2P+2\).
+In every independent coordinate use the same singleton
+at \(p\) and the same prescribed terminal bit at \(\nu-1\)
+in both refinements. The preceding words end below
+\(D\), so all joins are legal under this prescription.
+If \(y_i\) denotes the remaining coordinate tail after
+depth \(w\), then
+\[
+ y_i=E_p+\tau_i E_{\nu-1}+t_i,\qquad
+                |y_i-E_p|\le 2e_{\nu-1}<e_p/64 .
+\]
+This covers the full tail interval for the bit \(\tau_i\).
+The orientation of \(E_p\) is \((-1)^w\).
+Here \(p=t+Z-9\), so \(|Y_U|<e_p/8\).
+Write \(Y_\varepsilon=\sum_i\varepsilon_i y_i\).
+Then \(Y_\varepsilon\) is of the orientation of \(E_p\)
+and has magnitude between \(63e_p/64\) and
+\(2(s+2)e_p\), with
+\(2(s+2)e_p<e_D/4\).
+Thus its oriented value is in the true zero
+interval \(\mathcal J_w(0)\).
+For the reflected label the residual is
+\(-E_D+Y_U-Y_\varepsilon\).
+The oriented value of \(-E_D\) is \(e_D\), and
+subtracting \(Y_\varepsilon-Y_U\) moves it strictly
+inside \(\mathcal J_w(0)\).
+Each vertex consequently has the stated true low word.
+By the true concatenation identity, its higher digit
+contribution agrees in the paired refinements.
+This fails only at a null set of finer cylinder endpoints,
+since each vertex varies with the base coordinate.
+The two translated child products have equal volume
+and the same physical terminal tuple.
+\end{proof}
+
+\begin{theorem}[Every fixed Zeckendorf order]
+\label{thm:zeckendorf-all-order-reflection}
+Let \(J_s(k)\) be the maximum number of disjoint
+all-one cap windows of length \(B_s\) in \([2,k)\).
+For each fixed order \(s\ge2\), all real phase pairs,
+and all \(k\ge2\),
+\begin{equation}\label{eq:zeckendorf-all-order-gowers}
+ \sup_{U\in\mathbb T}
+    \|F_{k,U}\|_{U^s(\mathbb T)}^{2^s}
+ \le \exp\bigl(-4\cdot 2^{-(s+1)B_s}
+                         \Lambda^2J_s(k)\bigr).
+\end{equation}
+In particular for the golden rotation there exist
+\(c_s,C_s>0\) such that the left side is at most
+\(C_s\exp(-c_s k\Lambda^2)\).
+\end{theorem}
+
+\begin{proof}
+The target branch selection in the proof of
+Theorem~\ref{thm:structural-reflected-cubes}
+applies with the stated offsets. At either zero branch
+it gives the hypothesis of Lemma~\ref{lem:zeckendorf-zero-axis}.
+The zero witness ends by depth \(t+Z+T\),
+within the same structural window.
+On the interior branch there is a cap equal to one
+of each physical parity in the two-place test band.
+The forward and reflected interior pairings of that
+proof therefore each give a phase change on their own
+axis, of absolute coefficient one.
+In every branch one can realize a phase distance
+\(\Lambda\), including for the equal and opposite
+phase pairs \((\theta,\theta)\) and
+\((\theta,-\theta)\). In particular their reductions
+at \(\theta=1/2\) also have a nonzero phase distance.
+
+Now use the normalized maximum argument of
+Theorem~\ref{thm:structural-reflected-cubes}.
+Each actual outgoing terminal group has at most
+\(2^{(s+1)B_s}\) children of equal volume and
+contains the chosen pair.
+The combined absolute contribution of the pair
+loses at least \(4\Lambda^2\) times the volume of
+one child against the common normalized maximum.
+Monotonicity bridges any unused depths.
+Iteration gives \eqref{eq:zeckendorf-all-order-gowers}.
+For the golden rotation every complete window is
+all-one, so \(J_s(k)=\lfloor(k-2)/B_s\rfloor\).
+The first mandatory zero digit is below all witness
+windows. The remaining Fibonacci digits are exactly
+classical Zeckendorf digits.
+\end{proof}
+
+The transfer to full-integer reflected cubes in
+Corollary~\ref{cor:structural-reflected-cubes-applications}
+applies with the same pairs. Their same-bit
+refinements have the same allowed suffixes in each complete
+integer box, and the real-tail identity makes the
+phase relation valid on the sampled interior points.
+
+\begin{corollary}[Chen's theorem in two Zeckendorf digit classes]
+\label{cor:zeckendorf-digital-chen}
+For each fixed digit modulus \(m_0\ge2\), every sufficiently
+large even \(N\), and every pair of specified Zeckendorf
+digit classes, the conclusion of
+Corollary~\ref{cor:chen-full-rosser-digital-chen} holds.
+In particular there are at least
+\[
+                (.005210+o(1))m_0^{-2}\mathcal L_N
+\]
+representations \(N=p+P_2\) in these classes, with
+\(P_2\) having at most two prime factors with multiplicity.
+The same conclusion holds in the corresponding Ostrowski
+digits of any \(\alpha\) with \(\log q_k=O_\alpha(k)\),
+\(\log a_k=o(k)\), and \(J_s(k)\gg_{\alpha,s}k\) for
+every fixed \(s\ge2\).
+\end{corollary}
+
+\begin{proof}
+For the golden rotation one has \(a_j=1\) and
+\(\log q_j\asymp j\).
+For the other stated parameters, the linear window
+count and denominator growth give the same power savings
+via \eqref{eq:zeckendorf-all-order-gowers}.
+Theorem~\ref{thm:zeckendorf-all-order-reflection}
+therefore gives the uniform circle power bound at
+every fixed order, for each nontrivial fixed phase.
+Theorem~\ref{thm:all-order-type-one} gives all strict
+Type~I levels, and the same circle bound supplies the
+phase input in Theorem~\ref{thm:averaged-reflected-product-moduli},
+including order \(74\) where used for the separate balanced
+estimate. The strict Type~II ranges of
+Theorems~\ref{thm:averaged-reflected-product-moduli-full-square}
+and \ref{thm:chen-nested-cofactor-dispersion}
+then apply at the exponents used in the true Rosser
+argument. In particular the test of
+\eqref{eq:chen-true-rosser-parameters} uses the fixed
+full-square exponent \(\eta=.9998<1\) with
+\(\eta\nu=.49910016>.499\). The Type~II modulus
+threshold comes from that geometric estimate;
+the all-order proof supplies its Gowers hypothesis.
+Apply Corollary~\ref{cor:chen-full-rosser-digital-chen}.
+\end{proof}

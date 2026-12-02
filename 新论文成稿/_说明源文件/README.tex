@@ -1,0 +1,439 @@
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{url}
+\def\UrlBreaks{\do\\\do/\do\_}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\Lv}[1]{\textbf{L#1}}
+\title{新论文成稿 · 说明}
+\author{（内部文件，不对外）}
+\date{更新于 2026 年 12 月 1 日}
+
+\Urlmuskip=0mu plus 2mu
+\sloppy
+\begin{document}
+\maketitle
+
+\section*{零、这个文件夹的用途和维护规则}
+\begin{itemize}
+  \item 这里只放各篇论文\textbf{成稿的最新版本}（PDF），方便阅读和讨论。每篇一个子文件夹，文件名里带版本号。
+  \item \textbf{编号按发表顺序}（2026-11-30 起）：每篇的证明只依赖编号比它小的文章。旧编号的对照见第一节末尾。接续 $1+2$ 的数论研究可以在本目录形成工作稿，12 是首个这样的项目。
+  \item 这里只放\textbf{副本}。各篇的源文件（\texttt{.tex}）、历史版本、快照和核对记录，都保留在原来的工作目录中，从不删除。每篇的源文件位置写在下面"源文件"一栏。
+  \item \textbf{更新规则：}某篇出了新版本，就把新版本的 PDF 拷进对应子文件夹，再删掉这里的旧版本副本。删之前要确认旧版本在原工作目录里有快照（各工作目录都保留了 \texttt{v\textit{xx}\_snapshot} 或带版本号的文件）。
+  \item \textbf{每篇都附 tex 源文件}（2026-11-30 起）：与 PDF 同名的 \texttt{.tex}，是投稿版主文件把所有 \texttt{\string\input} 展开后的单文件，用 \texttt{pdflatex} 编译三遍即可，不需要其他文件；放进来之前都试编译过，页数与 PDF 相同，正文文字逐行一致（只有 \texttt{\string\today} 生成的日期不同）。04 的正文和补充材料互相引用，要交替编译：正文、补充材料、正文、补充材料……各三遍。每次换新版本时，PDF 和 tex 一起换。
+  \item \textbf{计算机检验子文件夹}（2026-11-30 起）：凡是论文里用到计算的，都在该论文的文件夹下放一个“计算机检验”子文件夹，里面是脚本、日志、数据和证书，外加英文的 \texttt{MANIFEST.md}（每个文件支撑哪一句、是证明的一部分还是旁证、怎么运行、md5、是否重跑过）和 \texttt{internal\_scan.txt}（文件里残留的席位名、本机路径等内部字样清单）。01、02、03、06 的计算全部是旁证；04、05、07、08、09、10 各有一部分计算是证明的一部分（认证的界或显式常数）。12 个能快速运行的脚本已重跑，输出与日志一致。这些材料同样是内部用的，对外公开前要清理内部字样。论文换版本时，这个子文件夹也要一起更新。
+  \item \textbf{注意：}这些 tex 是内部用的。01、04--08 的源文件里仍留有内部批注（\texttt{\string\ifinternal} 块、\texttt{\string\INT}/\texttt{\string\SRC} 批注、注释行），投稿版 PDF 里看不到，但源文件里看得到。arXiv 会公开源文件，所以任何对外上传之前，都必须另做一份清洁版源文件（删去全部内部块和注释，并核对编译结果与现 PDF 一致）。
+  \item 同时更新本说明（源文件 \texttt{\_说明源文件/README.tex}，用 \texttt{xelatex} 编译）。
+  \item 不在这里收的：用户本人的"global 1+2"和"1+1.n 大偶数"两篇；还没写成稿的方向（见末节）。
+  \item \textbf{重要提醒：}下面所说的"两人核对""三人核对"，都是由 AI 席位完成的。任何对外操作（请专家审阅、发预印本、投稿）之前，都需要人类专家审阅，并由用户决定署名与期刊。到目前为止，没有做过任何对外操作。
+\end{itemize}
+
+\section*{一、总览}
+\noindent 档次按用户提供的期刊分级表。L1 包括 Acta、Annals、Inventiones、JAMS 与 IHES，L2 包括 CPAM、Duke、GAFA、JEMS 与 AJM。表中是当前工作稿的内部估计，详见各篇的依据和待核问题。
+
+\medskip
+{\small
+\noindent\begin{tabular}{@{}p{0.6cm}p{3.5cm}p{1.7cm}p{1.3cm}p{2.6cm}p{1.5cm}p{2.1cm}@{}}
+\toprule
+编号 & 文章 & 版本 & 页数 & 核对状态 & 估计档次 & 拟定作者\\
+\midrule
+01 & 自动序列的 Goldbach 问题 I（起始性文章） & v0.7.2 投稿版 & 53 & 全文两人核对（含新 §6） & 目标 \Lv3 & Zihao Shen\\
+02 & Zeckendorf 数字和的二元 Goldbach 型渐近式（Theorem Z） & v1.1.1 投稿版 & 12 & 已两人核对，未发现错误 & \Lv5 & \\
+03 & 分形 Goldbach：素数加缺位数字整数 & v3.1.1 & 15 & 已两人核对 & \Lv4--\Lv5 & \\
+04 & 自动序列的 Goldbach 问题 II：陈氏定理（大论文） & v1.7.1 投稿版 & 100 + 补充 55 & 主要定理已两人核对，部分三人 & \Lv3，有机会 \Lv2 & \\
+05 & 大进制下带数字条件的陈氏定理（原 05 与原 08 合并） & v1.0.1 投稿版 & 76 & 两篇原文都已两人核对；合并衔接已二读（V12） & \Lv4，可能 \Lv3 & \\
+06 & Zeckendorf 数字和的陈氏定理 & v0.2.2 投稿版 & 36 & 各模块两人核对；已对抗性通读 & \Lv3（若成立） & \\
+07 & 自动序列的 Goldbach 问题 III：两侧 Thue--Morse 条件（C2） & v1.1 投稿版 & 134 & 主要定理和新模块均两人核对；新增“每个 $N$ 两个几乎素数” & \Lv3（偏上） & \\
+08 & Zeckendorf 数字和两侧条件的 Goldbach 问题（原 11） & v0.5.1 投稿版 & 27 & 全文两人核对；新增“每个 $N$ 两个 $P_{30}$、无例外” & \Lv4--\Lv5 & \\
+09 & 近似 Cantor 素数 & v2.2.1 & 13 & 主体已核对，一处只有梗概 & \Lv5 左右 & \\
+10 & Thue--Morse 导数的 Fourier 性质（短文） & v1.1.1 & 6 & 已两人核对 & \Lv5--\Lv6 & \\
+11 & 自动条件下的素数：Linnik--Goldbach 问题与 Piatetski-Shapiro 素数（题目待定） & v0.2 投稿版 & 36 & 两部分各自两人核对；衔接已二读（V18） & \Lv5，合并后可能 \Lv4 & \\
+12 & Ostrowski 数字与陈氏定理 & v0.48r1 技术稿 & 325 & 母估计与主要转移已分席核对，待整链与同行复核 & 强 \Lv3，有 \Lv2 潜力 & \\
+\bottomrule
+\end{tabular}
+\par}
+
+\noindent 2026-11-30：02--10 各篇都加了 AI 致谢（用户定的措辞，不带破折号），只改这一处，版本号加一级；02--10 的作者栏按用户意见暂不填写。原 05 与原 08 已按用户意见合并为新 05（V17）；原 11 改编为 08；09、10 不变。新的 11 是系列之外的新短文（Linnik--Goldbach 与 PS 素数，题目待定）。
+
+\medskip
+\noindent\textbf{系列结构与发表顺序}（2026-11-30 决定）
+\begin{itemize}
+  \item \textbf{根：}01 起始性文章。它提出二元数字问题，给出新定义、结构定理、Theorem A（每个 $N$ 的 $p+m$，定性）和 Theorem B（几乎所有 $N$ 的 $p+q$），最后提出猜想 A（自动 Goldbach）和猜想 B（陈氏形式，分 B1/B2/B3 三层）。它的证明不依赖后面任何一篇。
+  \item \textbf{按层：}A 层（素数加数字条件的整数，或几乎所有 $N$）是 01、02、03；B1 层（每个 $N$ 的 $p+P_2$，一侧数字条件）是 04、05、06（合并后的 05 还含大进制下两侧条件、对每个 $N$ 的结果，属 B3 层）；B2/B3 层（两侧条件）是 07、08；09、10 是系列之外的短文。
+  \item \textbf{三条分支（思路上的先后）：}$q$ 进自动序列 01 $\to$ 04 $\to$ 07；Zeckendorf 02 $\to$ 06；缺位数字与大进制 03 $\to$ 05；Zeckendorf 两侧 02、06 $\to$ 08。
+  \item \textbf{引用依赖（已按各篇书目核对）：}05 引用 01、04；06 引用 02、04；07 引用 01、04；08 引用 01、02、06；其余各篇不引用自家文章。改版后 04（v1.6）和 07（v0.9）还会引用 01。所以每篇只依赖编号更小的文章。
+\end{itemize}
+
+\noindent\textbf{系列标题}（用户 2026-11-30 定）：01、04、07 组成一个系列，The Goldbach problem for automatic sequences I（01，起始性文章）、II: Chen's theorem（04，大论文）、III: Thue--Morse conditions on both summands（07，C2）。三篇的引言各有一句系列说明，书目互相按标题引用。\par\medskip
+
+\noindent\textbf{旧编号对照}（2026-11-30 之前的报告、思路图旧版和席位记录用的是旧编号）：
+\begin{center}
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule
+新编号 & 01 & 02 & 03 & 04 & 05 & 06 & 07 & 08 & 09 & 10\\
+旧编号 & 03 & 08 & 04 & 01 & 07 & 10 & 02 & 09 & 05 & 06\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{第二次调整}（2026-11-30 晚，用户决定合并）：原 05（G8）与原 08（CG v2）合并为新 05；原 11（Zeckendorf 两侧）改编为 08；09、10 不变。上表的"新编号"指第一次调整后的编号。
+
+\noindent\textbf{各篇互不重合的边界：}
+\begin{itemize}
+  \item 01 与 04：01 做 $p+m$（每个 $N$）和 $p+q$（几乎所有 $N$）；04 做 $p+P_2$（每个 $N$）。04 的 Thm E(b) 取 $d=1$ 给出平移形式 $a(p+h)$ 的 $\log$ 节省版本；反射形式 $a(N-p)$ 是 01 的 Theorem A（04 没有明文写反射形式的 $\log$ 节省版本）。01 只取定性版作为问题的起点，幂次节省和有效常数留给以后的定量论文。01 的 Theorem B 对一切自动序列对给出"几乎所有 $N$"的渐近式（例外集 $o(X)$）；04 保留 Thue--Morse 情形例外集 $\ll X^{1-\delta}$ 的推论，作为它的幂次加强。
+  \item 04 只在一侧加数字条件（$P_2$ 一侧或素数一侧）；07 是两侧同时加条件，交叉项正是 04 处理不了的部分。
+  \item 03 的缺位数字集合密度为零，不在 04 的范围内，因为 04 需要正的胞腔密度。
+  \item 05 与 03 用的是同一个缺位数字集合，但问题不同：03 是 $p+m$，05 是 $p+P_2$（陈氏型，大进制）。05 与 04 的陈氏组装和筛权分解属于同一类机器，但数字一侧的处理方法正好相反。
+\end{itemize}
+
+\section{01 自动序列的 Goldbach 问题 I（起始性文章）}
+
+\noindent 英文标题：The Goldbach problem for automatic sequences I（用户 2026-11-30 选定；系列第一篇）。整个系列的叙事主轴仍是"素数与数字结构的加法独立性"。
+\paragraph{文件。}\texttt{01\_.../goldbach\_automatic\_I.pdf}（v0.7.2，53 页，投稿版；用户已把文件名改为不带版本号，以后更新沿用这个名字；v0.7--v0.7.2（2026-11-30，用户同意并入）：新增 §6 “Three primes”，即 Theorem C：任意自动序列 $a_1,a_2,a_3$，每个大奇数 $N$ 的 $p_1+p_2+p_3$ 表示数等于胞腔主项加 $o(N^2/\log^3N)$，三元局部障碍只有（$k$ 进）同余和首位两类。V18 写，X2 二读模块，V17 二读并入后的压缩稿，并据 Eminyan 原文改正了“包含”一词的说法；§1--§5 与附录的编号全部不变。内部版 49 页，在源文件目录）。v0.6.8：按用户要求改写 AI 致谢，去掉破折号；仓库那句话改为只说它实际包含的内容（附录 B、Remark 2.2 和 Remark 2.8 的计算，并注明没有任何证明依赖这些计算；第 4.3 节例子的脚本不在仓库里）。v0.6.7：应用户要求，附录 B 开头加一句，给出计算脚本、日志和数据的公开仓库 \url{https://github.com/QSSXHH/The-Goldbach-problem-for-automatic-sequences-I}（只多一句，页数不变）。v0.6.6：V16 二读 Lemma 2.7（整体约 0.98，独立核到 $7^{10}$），按其意见改了两处措辞。v0.6.4--v0.6.5：参考文献前加了 AI 辅助的致谢，措辞由用户定：Parts of this work---the search for arguments, the checking of proofs and the computations---were carried out with the assistance of AI systems (Claude, Anthropic). The author takes full responsibility for the content.v0.6.3（V15）：七进制两侧缺数字 1 的障碍族从“数值观察”升级为 Lemma 2.7，证明在附录 B.1，$7^9$ 以内精确核验吻合（证明待二读）。公开用的 GitHub 版本（PDF 加清理过内部字样的计算材料）已在 \path{e:\code\github\The-Goldbach-problem-for-automatic-sequences-I} 提交，待用户用自己的账号推送。v0.6.1：名字下只写 University of Oxford，地址和邮箱放首页脚注。v0.6.2：按用户要求不再提任何后续工作（删去书目中 6 篇后续论文和全部 forthcoming 说法，方向只写成开放问题）。v0.6 按用户要求，照用户那篇 1+2 的首页改了版式：article 风格，标题用正常大小写，名字下面三行邮政地址，邮箱放首页脚注，不印日期，Abstract 和 MSC 之后是 Contents，附录和参考文献各自另起一页。摘要压到 4 句；背景压成一段（Goldbach 猜想、陈景润 1+2、与 N.~Z.~Li 合作的全局 1+2、筛法的奇偶障碍、为什么选数字条件）；结果和猜想的四个框放在第 2--3 页；全文合并为 6 节：引言、二元数字问题、自动序列与 M\"ullner 结构理论、Theorem A 的证明、Theorem B 的证明、猜想与展望。数学内容不变。v0.4.2 按审阅意见改了猜想 A：(A2) 原写"先令 $w\to\infty$ 再令 $N\to\infty$"，顺序写反了；现改为明确的量词形式（对每个固定的 $w$ 先令 $N\to\infty$），例外集取固定的 $\mathcal E_\theta(w_0)$；(A1)--(A3) 加粗小标题、条目间留半行。v0.4--v0.4.1：标题加 "I"，§1.7 加系列说明（Part II 处理 B1，Part III 处理 Thue--Morse 两侧条件），结尾节相应点明分工；书目去掉旧的 "Companion paper" 前缀。v0.3.3--v0.3.4 按用户要求加了正式的结尾节（第 10 节 Concluding remarks and outlook）：本文做了什么、得到的图景（素数与自动结构在加法上独立，唯一例外是自动机判定的局部障碍集）、定理与猜想之间隔着什么（奇偶障碍；陈氏形式是现实的下一步）、其余方向，最后一句回到引言开头的问题。v0.3.2 换上定名，摘要头两句写明已证和猜想的界线（每个 $N$ 的 $p+m$ 是 Theorem A，几乎所有 $N$ 的 $p+q$ 是 Theorem B，每个 $N$ 的 $p+q$ 是猜想 A）；引言中的 Theorem A、B 和猜想 A、B 各自放进无边浅色底框单独陈述（与正文陈述逐条对照过）；加了目录；书目按 V14 的核对改了 ADM 的版本说明和 MOT 条目。此前这里放的是底稿 v3.6（原 03 号），v3.6 原件仍在原工作目录，以后它的定量部分另成一篇。
+\paragraph{这篇文章做什么。}它是整个系列的根：提出一个新问题，给出新定义，做出两条定理，最后提出两个猜想，后面的论文都沿着它展开。后续论文在正文里只写成 forthcoming work，本文的证明不依赖它们。
+\paragraph{主要内容。}
+\begin{itemize}
+  \item \textbf{新问题与新定义：}二元数字问题（$N=p+m$ 或 $N=p+p'$，两侧带数字条件，对每个 $N$）；局部计数 $Z_N(w)$；数字局部障碍集 $\mathcal E_0(w)$ 和稀薄集 $\mathcal E_\theta(w)$；数字奇异级数和主项 $M_w(N)$。主项必须把数字条件和小素数合起来算，不能写成乘积（Newman 偏差）。
+  \item \textbf{结构定理：}$Z_N$ 由 $N$ 的各位驱动的矩阵乘积给出，所以是 $q$ 正则序列；$\mathcal E_0$ 是自动集，并且要么上密度为正，要么很稀疏。
+  \item \textbf{Theorem A（原 03 号的定性版）：}对一切自动序列 $a$ 和取值 $c$，对每个大 $N$，$\#\{p<N: a(N-p)=c\}=M_w(N)+o(\pi(N))$；$N\in\mathcal E_0(w)$ 时计数不超过 $\pi(w)$。
+  \item \textbf{Theorem B（V14 写，V10 二读通过）：}两侧都取素数，对一切自动序列对，除 $o(X)$ 个 $N$ 外，表示数等于 $M_w(N)+o(X/\log^2X)$；对每个 $N\in\mathcal E_0(w)$，表示数不超过 $2\pi(w)$。例外集没有做到 $X^{1-\delta}$，Thue--Morse 情形的幂次加强在 04。
+  \item \textbf{猜想 A（自动 Goldbach）与猜想 B（陈氏形式，分 B1/B2/B3 三层）。}不加数字条件时，猜想 A 就是 Goldbach 猜想加 Hardy--Littlewood 渐近式。
+  \item \textbf{附录 A：}"M\"ullner 素数定理对位移一致"的完整证明（矩阵值，常数与位移无关）。\textbf{附录 B：}数值旁证（V12），六组参数算到 $10^8$，没有不能解释的零点，实际计数与主项之比趋于 1。
+\end{itemize}
+\paragraph{核心 idea。}
+\begin{itemize}
+  \item "对每个 $N$ 成立"等价于"对位移一致"：数字补数恒等式把 $N-p$ 变成 $p+h$，$h\asymp N$。这正是 Sarnak 猜想所要的一致性，把 Gelfond 问题、Sarnak 型一致性和二元问题连在一起。
+  \item 数字条件和小素数必须合起来计数；局部计数本身由一个读 $N$ 的数位的自动机算出。
+\end{itemize}
+\paragraph{idea 来自哪里。}用户的构想：整个系列从一篇提出新问题、给出新定义、做出一点成果、最后提出大猜想的文章出发。底稿来自内部方向 G9（数字和条件下的 $N=p+m$）和 G10（自动序列 Goldbach）。
+\paragraph{通向。}02--08 各篇，见第一节的系列结构；以及 v3.6 的定量部分（以后另成一篇）。
+\paragraph{档次。}目标 \Lv3。底稿 v3.6 单篇约 \Lv4；加入 Theorem B、新定义、结构定理和猜想之后，定位从"一个结果"变成"一个问题加两条定理"。
+\paragraph{状态与风险。}
+\begin{itemize}
+  \item 审计（V13 第六项）：Theorem A 只用已发表的结果（M\"ullner Duke 2017、Adamczewski--Drmota--M\"ullner TAMS 2022、Mauduit--Rivat JEMS 2015、Deshouillers--Drmota--M\"ullner Studia 2015、Vaughan 恒等式、固定模的素数定理、Brun--Titchmarsh），不用任何计算机证书。Theorem B 同样（V14、V10 核对）。
+  \item 新写的部分（桥接引理、§2 的例子、Prop.~known 的一行证明）已由 V10 二读，数学上全部成立，8 处措辞已改。
+  \item 附录 A 由 V14 完整重读：没有错误，6 处小缺口已按他的修补文字补上；两处"按原文照搬"的步骤已对照公开原文（M\"ullner arXiv v3、Mauduit--Rivat 的 JEMS 开放获取版）核实，Mauduit--Rivat 那一步已写成一条明确的标量引理。附录成立的估计约 0.93。
+  \item 收尾已完成：V13 补写的大筛说明和常数换算经 V14 核对无误；ADM 的编号已对照 arXiv v1、v2 核实；MOT 条目的内部说明已删，正文描述已对照 2012 年预印本核实。
+  \item 全部核对由 AI 席位完成，对外之前需人类专家审阅。
+\end{itemize}
+\paragraph{源文件。}\path{e:\code\chen\goldbach\one_plus_a\agents\V13_review\initiating\root}（\texttt{build\_root.py} 生成；v0.1 的 55 页版在 \texttt{initiating\textbackslash v01\_snapshot}，v0.2 在 \texttt{root\textbackslash v02\_snapshot}）。底稿 v3.6 在 \path{e:\code\chen\goldbach\one_plus_a\agents\V9_review\automatic_paper_v3}；G9 的早期独立稿在 \path{R1_review\G9_paper}。
+
+\section{02 Zeckendorf 数字和的二元 Goldbach 型渐近式（Theorem Z）}
+\paragraph{文件。}\texttt{02\_.../zeckendorf\_binary\_v1.1.1\_submit.pdf}（12 页，投稿版：内部标注和核对附录已去掉；内部版 13 页，在源文件目录）。
+\paragraph{主要结果。}记 $z(n)$ 为 $n$ 的 Zeckendorf（Fibonacci 记数）数字和。对\textbf{每个}大的 $N$，一致地有 $\sum_{p<N}e(\vartheta z(N-p))\ll(\log N)^4N^{1-c\|\vartheta\|^2}$，因此
+$\#\{p<N:\ z(N-p)\equiv a\ (\mathrm{mod}\ m)\}=\pi(N)/m+O(N^{1-c})$。平移版（Theorem Z$'$）：$z(p+h)$ 模 $m$ 均匀分布，对 $h\ge0$ 一致。
+\paragraph{核心 idea。}
+\begin{itemize}
+  \item Drmota--M\"ullner--Spiegelhofer（DMS）证明素数的 Zeckendorf 数字和定理时，用到 $n$ 自身结构的地方只有三处：用旋转 $\{n\varphi\}$ 检测数字、Type I 的水平 1、Type II 的阶梯函数。换成 $N-n$ 时，三处都只是圆上的平移或反射 $x\mapsto N\varphi-x$，不付代价。
+  \item 真正要补的是整数层面的一步：DMS 的进位引理只对完整区间成立，这里需要沿（反射的）等差数列的借位引理 carryAP。
+  \item 附带发现：DMS 原文第 84 页和 (6.27) 也把整段版的进位引理用到了等差数列上；carryAP 正好补上这两处，DMS 的结论不受影响。
+\end{itemize}
+\paragraph{idea 来自哪里。}01 号论文的 $q$ 进版本（$N$ 只作为加性相位或平移进入），加上 DMS（Mem.\ AMS 2025）的方法。这是下一条大方向"Zeckendorf 陈氏定理"的第一步：反射一致性。
+\paragraph{通向。}
+\begin{itemize}
+  \item \textbf{Zeckendorf 陈氏定理}（$N=p+P_2$，$z(P_2)\equiv a$）：已成稿，见 06。
+  \item 其他线性递推记数系统、Ostrowski 记数系统。
+\end{itemize}
+\paragraph{档次。}单独成文约 \Lv5。已定（2026-11-30）：不并入起始性文章，单独成文，作为 Zeckendorf 分支的起点（02 $\to$ 06）；起始性文章只用一两句提到它。
+\paragraph{状态。}两人核对（V8 部分、V9 完成），没有错误；DMS 的 Thm 2.4、5.7 按陈述引用。公开文献检索没有发现前人结果。
+\paragraph{源文件。}\path{e:\code\chen\goldbach\one_plus_a\agents\V7_review\zeckendorf\paper}（快照 \texttt{zeck\_goldbach\_v10.*}、\texttt{v11\_snapshot}）。
+
+\section{03 分形 Goldbach：每个大整数都是素数加一个缺位数字的整数}
+\paragraph{文件。}\texttt{03\_.../missing\_digit\_goldbach\_v3.1.1.1.pdf}（15 页）。
+\paragraph{主要结果。}固定一个十进制数字 $a_0$。每个充分大的整数 $N$ 都可写成 $N=p+m$，其中 $m$ 的十进制展开不含数字 $a_0$；表示数满足 $R(N)\asymp A(N)/\log N$。$N$ 不需要任何同余条件，常数有效。数值上，$4\le N\le 3\cdot10^7$ 的每个 $N$ 都可以这样表示。
+\paragraph{核心 idea。}Maynard 证明"缺位数字的素数有无穷多"时，小弧估计取的是绝对值，与 $N$ 无关；$N$ 只出现在主弧，给出奇异级数 $\kappa(N)\in\{5/6,10/9\}$，对每个 $N$ 都为正。缺位数字集合在 Fourier 一侧的乘积结构，正好补上二元问题缺的小弧控制。
+\paragraph{idea 来自哪里。}内部方向 G5"分形出现在问题本身里"：在维数临界（$D=2$）的问题里，寻找有额外结构的变体。
+\paragraph{通向。}
+\begin{itemize}
+  \item 大进制推广（G6），以及陈氏版本（G8，见 05）。
+  \item 十进制下的 BV 型推广已经证明走不通：Maynard 方法的余量只有约 $10^{-5}$。
+\end{itemize}
+\paragraph{档次与风险。}\Lv4--\Lv5。主要风险是行家可能认为这只是 Maynard 方法的一条注记。卖点应放在推广上，或者与 G8 合写。
+\paragraph{源文件。}\path{e:\code\chen\goldbach\one_plus_a\agents\R1_review\G5_v3}
+
+\section{04 自动序列的 Goldbach 问题 II：陈氏定理（大论文）}
+\paragraph{文件。}\texttt{04\_.../goldbach\_automatic\_II\_v1.7.1\_main.pdf}（正文 100 页），以及 \texttt{..\_supplement.pdf}（补充材料 55 页）。英文标题：The Goldbach problem for automatic sequences II: Chen's theorem（系列第二篇；原题 Chen's theorem for automatic sequences）。v1.7（V12 第八项）改标题、引言加系列说明，书目加 Part I、Part III；全部编号仍与 v1.5.2 相同。系列说明里写的是"在显式局部条件下（Theorem B）证明 B1"，没有直接说"证明了 B1"，因为本篇 Theorem B 的局部条件与 01 的 $\mathcal E_\theta$ 的对应关系没有明文证明（V12 的判断）。偶数页页眉的 "DRAFT" 来自作者占位，正式投稿前要换成真实作者名。v1.6（V12 第五项）只改文字，引用起始性文章 01：推论 pp:cor:almostall 一字未改，前面加一段，说明它是 01 的 Theorem B 在 Thue--Morse 情形的幂次加强；引言和 Open problems 中"两侧条件"一条改指 01 的猜想 B（B2、B3 两层）。所有定理、节、式子和书目的编号与 v1.5.2 完全相同（四个 aux 逐条对比），所以 06 和原 08（现已并入 05）按编号引用不受影响。两份都是投稿版：内部标注已隐去，正文和补充材料里点名内部稿的地方已清零（扫描只剩 7 处误报，都是书目里的 arXiv 版本号之类）。内部版（含全部核对记录，正文 107 页、补充 86 页）在源文件目录。v1.5.1 修补了 Prop T 证明中的一处接口疏漏：求和区间 $[0,B/d)$ 原来被拆成 $[0,N)\cup[N,2N)$ 再加至多两项，但 $B/d<2N$ 时中间一段不是完整的和；现改为对每个模取 $L=\lfloor B/(2d)\rfloor$，拆分是精确的。sec07 和补充材料 S8 有两处同类疏漏一并修好，Prop T$_{\rm wf}$ 的陈述加了一层"对长度取最大值"（更强，原有用法都成立）。只影响常数，不影响任何定理。补丁由 V11 发现并写出，V12 二读并补了 S8 那一处，V10 再二读通过；v1.5.2 按 V10 的意见改了一条附注的措辞。v1.5 比 v1.4 多出补充材料 §S14、§S15 两节（"越过水平 $1/3$ 的方法边界"），以及 Open problems 中改写过的 op:third 一段。
+
+\paragraph{主要结果。}以下各条都对\textbf{一切}自动序列 $a$ 成立，包括非交换群扩张的情形。
+\begin{itemize}
+  \item \textbf{Thm B（陈氏定理）：}满足显式局部条件 $\mathcal L(N)$ 的充分大偶数 $N$，都可写成 $N=p+P_2$，且 $a(P_2)=c$。条件也可以改放在素数上，即 $a(p)=c$。另有孪生版：有无穷多个 $p$ 使 $p+2=P_2$。局部条件有计数形式，等价于 $\#\{m<N:(m(N-m),W)=1,\ a(m)=c\}\ge\kappa N$。
+  \item \textbf{Thm D：}分组函数的强形式水平 1 成立，当且仅当函数非退化。这个判据可以有限步判定；退化时，失败恰好发生在模 $q^{l-1}(q-1)$ 上。
+  \item \textbf{Thm E：}沿移位素数的 Bombieri--Vinogradov 型分布，水平 $1/3$；用良分解权，或者限于光滑无平方因子模（Thm S），水平到 $1/2-\delta$。主项的形状是"素数看 $a$，就像看与 $W_d$ 互素的整数"；取 $d=1$ 时与 Adamczewski--Drmota--M\"ullner 的结果一致，是它的定量版本。
+  \item \textbf{Thm F：}一切自动序列的一致部分都有强形式水平 1。水平 1 成立（主项为 0），当且仅当结构部分密度为零；否则在一个固定模 $Mq^R$ 上失败。这回答了 Spiegelhofer 在 2023 年一次报告中提出的公开问题（任意自动序列的分布水平）。
+  \item \textbf{推论：}满足 $a(p)=c$ 的素数之间存在有界间隙。这一条接的是 Maynard 的"子集中的稠密素数簇"框架，检索两次都没有发现前人结果。另有一条推论：$U^2$ 一致的自动序列具有水平 1（已并入第 19 节）。
+\end{itemize}
+
+\paragraph{核心 idea。}
+\begin{enumerate}
+  \item \textbf{一台组装机器。}第一部分的组装定理（Thm 9.6）只需要两样输入：结构部分的胞腔模型 (S)，以及扭曲后的余项估计 $(U_Q)$。其中模 $Q=q^RM$ 可以随 $N$ 增长，用特征平均处理，没有损失。分组函数、数字和、一切自动序列，以及条件放在素数一侧的情形，都只需各自验证 $(U_Q)$。
+  \item \textbf{非交换情形的突破在"运算次序"。}先固定切点，把矩阵系数沿"状态--指标路径"展开成标量的块局部因子，并把剥离因子做单模分裂；然后在 van der Corput \textbf{之前}，先对各项用三角不等式。这样每一项只和自己配对，非交换残留项 $\mathrm{Ad}\,\pi(\Lambda)$ 根本不会出现。此前所有直接路线都是循环的，迹词框架也有不可能结果，§21 专门解释了这一点。
+  \item \textbf{切点时机判据。}一个量只有在它会移动切点时才需要特别处理。在 Cauchy--Schwarz 之后才出现的参数，用"成对版" Type II 处理。
+  \item \textbf{胞腔模型。}结构部分等于周期部分乘以首位部分。各定理的非退化条件可以统一写成"某个可达状态的胞腔密度为正"。
+  \item \textbf{反射（块内倒序）可以代替补数公理。}
+\end{enumerate}
+
+\paragraph{idea 来自哪里。}
+\begin{itemize}
+  \item Spiegelhofer 证明 Thue--Morse 序列的分布水平为 1（Compositio），以及 Fouvry--Mauduit 的先行工作；
+  \item Mauduit--Rivat 解决 Gelfond 问题的方法，即数位剥离加 Fourier 性质；
+  \item Byszewski--Konieczny--M\"ullner 关于自动序列的结构定理与 Gowers 一致性，以及 M\"ullner 的自动序列素数定理；
+  \item 陈景润的换位筛法，以及 Iwaniec 的良分解权。
+\end{itemize}
+内部的演变：用户提出"推广到自动序列的陈氏定理"之后，先做了 G11"陈氏定理遇上 Gelfond"（$N=p+P_2$ 且 $t(P_2)=+1$），然后推广到分组函数，再推广到一切自动序列。非交换障碍由"指标路径展开"打开，之后由用户决定把全部结果合成这一篇大论文。
+
+\paragraph{可能通向的问题。}
+\begin{itemize}
+  \item \textbf{BV 水平越过 $1/3$：}需要"数字双线性大筛"（文中 Problem 23.2）。这一方向已经做过一轮专门攻关（2026-11-29），两条路线都停在恰好 $1/3$，结论是障碍型的：
+    \begin{itemize}
+      \item 路线 $\alpha$（V7，V8 二读通过）：证明了两类方法必然失败，一是"逐类做状态平均"，二是"混合特征展开后逐项估计"；后者被 Gelfond 指数卡在 $x^{0.2925}$。
+      \item 路线 $\beta$（V10，V8 二读通过）：把"越过 $1/3$"严格归约为一条估计 $(\mathrm{III}_\delta)$，即 Thue--Morse 扭曲的光滑 $\tau_3$ 落在模 $d\le x^{1/3+\delta}$ 的等差数列中；并证明对数字扭曲的变量做 Poisson 补全不会缩短对偶和，所以现有 Type III 方法恰好停在 $1/3$。缺的是一种"Kloosterman 相位与数字对偶系数的联合抵消"（假设 KD），目前没有已知工具；小尺度数值与随机符号一致，看不出真实障碍。
+      \item 这些结果已写进补充材料 §S14（路线 $\alpha$）、§S15（路线 $\beta$）和 Open problems，作为"方法上的边界"；两节都已两人核对（V8 三轮）。
+    \end{itemize}
+  \item \textbf{常数有效化}（Problem 23.4）：现在的常数来自对路径求和，大得无法使用。
+  \item \textbf{零密度自动集合}（如缺位数字集合）上的陈氏定理：见 05（G8）。
+  \item \textbf{两侧条件：}见 07 和 08。
+  \item \textbf{非 $q$ 进记数系：}Zeckendorf 情形已做出，见 02 和 06。
+  \item \textbf{取 $\max_b$ 的光滑模版本}（Problem 23.3）。
+\end{itemize}
+
+\paragraph{档次。}\Lv3 是稳的。如果外部专家确认 Thm F 和非交换部分成立，可以冲 \Lv2。
+\begin{itemize}
+  \item 加分：回答了领域内的公开问题；第一次处理非交换的自动序列；有界间隙推论容易让外行理解。
+  \item 减分：大模数一步用的是 Spiegelhofer 本人的方法；常数纯定性；篇幅长。
+  \item 可比的前人工作：M\"ullner（Duke 2017）在 \Lv2；Spiegelhofer（Compositio）、Fouvry--Mauduit（Math.~Ann.）在 \Lv3。
+\end{itemize}
+
+\paragraph{状态与风险。}
+\begin{itemize}
+  \item 主要定理都在显示不等式层面经过两人核对；Thm F 和路径展开核心经过三人核对。
+  \item 已完成的收尾：补充材料 S11（非交换分组函数一节）改为自足版，投稿版里点名内部稿的地方清零；全书参考文献核对；引言新增 §1.5"方法上新在哪里"（五条，经 V8 二读、V7 作者复核后定稿）。
+  \item v1.5 已并入补充材料两节"越过水平 $1/3$ 的方法边界"（§S14、§S15），以及 Open problems 中 op:third 一段的改写。
+  \item v1.6 已完成（见上面"文件"一段）：主要定理和档次不受影响。
+  \item 待用户决定：第二部分（Thm D、Thm A）是否单独成篇；何时请外部专家审阅。
+\end{itemize}
+\paragraph{源文件。}v1.5.1 起由 V12 维护，在 \path{e:\code\chen\goldbach\one_plus_a\agents\V12_review\bigpaper}；到 v1.5 为止在 \path{e:\code\chen\goldbach\one_plus_a\agents\V9_review\bigpaper}
+\begin{itemize}
+  \item 投稿版是 \texttt{main\_submit.tex} 和 \texttt{supplement\_submit.tex}；内部版（含全部核对记录）是 \texttt{main.pdf} 和 \texttt{supplement.pdf}。
+  \item 历史快照在 \texttt{v07\_snapshot}、\texttt{v08\_snapshot}、\texttt{v09\_final}、\texttt{v12\_snapshot}、\texttt{v13\_snapshot}、\texttt{t56/t57/t58\_snapshot}、\texttt{v14\_snapshot}、\texttt{t62\_snapshot}、\texttt{v15\_snapshot}；V12 目录下另有 \texttt{t72\_snapshot}、\texttt{v151\_snapshot}、\texttt{v152\_snapshot}、\texttt{v16\_snapshot}、\texttt{v161\_snapshot}（即本文件夹里的 v1.6.1；v1.6.1 只把书目中 01 的题目改为定名，编号全部不变）。
+  \item 运行 \texttt{sh build\_all.sh} 可以从快照完整重建。
+\end{itemize}
+
+\section{05 大进制下带数字条件的陈氏定理（原 05 与原 08 合并）}
+\paragraph{文件。}\texttt{05\_.../chen\_digital\_conditions\_large\_bases\_v1.0.1\_submit.pdf}（76 页，投稿版；内部版 82 页，在源文件目录）、同名 tex，以及“计算机检验”子文件夹（30 个文件加 MANIFEST，按新编号重写）。英文题目：Chen's theorem with digital conditions in large bases。作者栏暂空。
+\paragraph{怎么来的。}2026-11-30 按用户意见，由 V17 把原 05（G8 v0.5.2：缺位数字与禁用块）和原 08（CG v2.4.2：数字和条件，单侧与两侧）合成一篇。来源中 97.3\% 的行逐字搬运，其余 86 处都是登记过的衔接改动（逐字核对脚本 \texttt{verify\_merge.py}）。两篇共用的工具（大进制 Fourier 界、陈氏筛的参数与权、指数和输入、$b_0$ 表）只写一遍；原 08 中引用论文 III 的五处改为引根论文 01，或写成二进制下的开放问题，所以本篇只引 01 和 04。版式照 01（article、目录、定理框，不印日期）。
+\paragraph{主要结果（都对每个充分大的偶数 $N$ 成立，进制 $b\ge b_0$，$\log_{10}b_0\approx1.85\cdot10^4$）。}
+\begin{itemize}
+  \item \textbf{缺位数字：}$N=p+m$，$m$ 的 $b$ 进制不含数字 $a_0$，$\Omega(m)\le2$；推广到“不含有限个禁用块”。这是零密度自动集合上的陈氏定理，文献中似乎是第一个。
+  \item \textbf{数字和，单侧：}$N=p+P_2$，一侧满足 $s_b\equiv a\pmod m$。
+  \item \textbf{数字和，两侧：}两侧都满足数字和同余。借位数的可达集恰好是一个整区间，取不到时没有表示，这样的 $N$ 落在显式的（近）刚性族里；不在其中时，密度下界中的 $b^{-(M-1)}$ 不能再改进。
+  \item \textbf{两侧缺位：}$p$ 和 $P_2$ 都不含 $a_0$。$a_0\ge2$ 时每个大偶数都可表示；$a_0=1$ 时有真正的反例 $N=2b^{K-1}\pm2$。
+\end{itemize}
+\paragraph{核心 idea。}数字条件的 Fourier $L^1$ 指数在大进制下趋于 0，所以单侧、两侧的数字条件都可以经 Fourier 展开整个移出双线性和式（与 01、07 中“留在双线性型里”的做法相对）；两侧权写成由 $N$ 的各位驱动的借位矩阵积，界对 $N$ 一致；缺位两侧版要按补全计数做 Doob 加权；陈氏各项筛权只需要支撑可分解，就满足 Nath 的 Type II 约束。
+\paragraph{idea 来自哪里。}Maynard（缺位数字素数）、Nath（大进制缺位数字素数的 BV 与换位估计）、陈景润的换位筛法；内部演变为 G5、G6、G8，以及 V9 侦察、X1 证明、V9 组装的 CG。
+\paragraph{档次。}\Lv4，有机会到 \Lv3（V17 估约 25\%）。加分：四个主定理都对每个 $N$ 成立，统一的方法，零密度自动集合的视角。减分：只对天文数字大的进制成立；核心分析输入来自 Nath 和 Maynard；篇幅 76 页。若要冲 \Lv3，应突出“零密度自动集合”和“两侧条件对每个 $N$”两点，压缩单侧数字和部分。
+\paragraph{状态。}原两篇各自已两人核对。合并时的衔接改动已由 V12 二读：没有改变任何数学内容（约 0.92）；v1.0.1 按他的意见改了六处措辞和记号（§1.1 的说法、边界情形 $|\beta|=q^{-2}$、补一句素数定理、常数统一命名等），并补上一处原 05 就有的小缺口。原两篇遗留的书目 [CHECK] 留到投稿前处理。
+\paragraph{源文件。}\path{e:\code\chen\goldbach\one_plus_a\agents\V17_review\merge_05_08}（\texttt{build\_merge.py} 拼装，\texttt{make\_submit.py} 生成投稿版）。原稿：原 05 在 \path{V9_review\g8_v05}（更早在 \path{V8_review\G8}），原 08 在 \path{V9_review\cg_v2}；加致谢后的两份单文件在 \path{V12_review\ack_v2}。
+
+\section{06 Zeckendorf 数字和的陈氏定理}
+\paragraph{文件。}\texttt{06\_.../zeckendorf\_chen\_v0.2.2\_submit.pdf}（36 页，投稿版；内部版 42 页，在源文件目录）。v0.2.1 只把书目中 04 的题目改为系列标题。v0.2 按 V14 对抗性通读的意见改了表述：一处引用编号、参数 $\tau$ 的定义前后统一、补一句分解系数的支撑条件（引 04 的 Def 4.1 之后一段）、记号冲突（筛法参数改为 $z_0,v_0$，参考长度改为 $L_0$，§2 新增字母约定）、投稿版残留清零；数学内容没有改动。英文题目：Chen's theorem for the Zeckendorf sum of digits。
+\paragraph{主要结果。}记 $z(n)$ 为 Zeckendorf 数字和。对每个 $m\ge2$、每个 $a$，每个充分大的偶数 $N$ 都可写成 $N=p+P_2$ 且 $z(P_2)\equiv a\pmod m$，表示数 $\ge(0.29/m-o(1))\,\mathfrak S(N)N/\log^2N$，即经典陈氏主项乘 $1/m$。条件放在 $p$ 上的版本、孪生版 $p+2=P_2$ 也成立。没有任何局部障碍，因为 $z$ 没有 $s_q(n)\equiv n\pmod{q-1}$ 那样的同余关系。
+\paragraph{核心 idea。}把 04 的 $q$ 进制机器（Prop T、T$_{\rm wf}$、Type II、陈氏组装）搬到 Zeckendorf，以 Drmota--M\"ullner--Spiegelhofer（DMS，Mem.\ AMS 2025）为基础。Zeckendorf 特有的难点有三处：
+\begin{itemize}
+  \item 保留下来的数字住在"旋转坐标"$\{X\varphi\}$ 里，锁定变成丢番图条件，要对模做 Weyl 和来平均；
+  \item 良分解权下模远大于 $A$，沿单个等差级数平均会失效，要改在模的多重集上计数；
+  \item 没有补数，改用"两个因子同时反转求和变量"并保留截断。
+\end{itemize}
+\paragraph{idea 来自哪里。}V9 侦察时列为候选（上限最高、概率最低）；V7 写出反射一致性（02）、决定性引理和 Prop T$_{\rm Z}$；V11 写出 T$_{\rm wf,Z}$；V13 写出 Type II、陈氏组装并拼成全文。中途 V9 查出一处错误和几处缺口，V11 查出区间拆分的疏漏（大论文 04 也有，已修）。
+\paragraph{附带。}DMS 原文 Lemma 6.15 的边距集有一处小缺口（两人独立确认，有显式反例），只影响常数；本文用一个略强的边距条件，并只写成中性附注。是否告知原作者待用户决定。
+\paragraph{档次与风险。}若成立约 \Lv3，这是第一个非 $q$ 进记数系统上的陈氏定理。节省极小，约 $(\varepsilon/8000)2^{-O(1/\varepsilon)}$，定理纯定性。V14 已完成独立的对抗性通读：16 处跨模块接口逐一核对，主定理常数复算，没有发现影响主定理的问题。整体成立的估计约 0.5（此前 V13/V10 估计 0.43--0.47）；剩余风险在模块内部（Prop T$_{\rm Z}$ 的逐元组链、B2 的 Prop 3.4/3.7、T$_{\rm wf}$ 的 Prop 6.11）和所引的 DMS 定理。全部核对由 AI 席位完成，需人类专家审阅。
+\paragraph{源文件。}\path{e:\code\chen\goldbach\one_plus_a\agents\V13_review\zeck\paper}（\texttt{build\_paper.py} 生成，v0.2 的修改在 \texttt{edits\_v02.py}；v0.1 快照在 \texttt{v01\_snapshot}）；各模块在 \path{V11_review\zeck} 与 \path{V13_review\zeck}。
+
+\section{07 自动序列的 Goldbach 问题 III：两侧 Thue--Morse 条件（C2）}
+\paragraph{文件。}\texttt{07\_.../goldbach\_automatic\_III\_C2\_v1.1\_submit.pdf}（134 页，投稿版；内部版 160 页，在源文件目录）、同名 tex，以及“计算机检验”子文件夹（83 个文件，MANIFEST 已按 v1.1 的页码和编号重新生成）。英文标题：The Goldbach problem for automatic sequences III: Thue--Morse conditions on both summands（系列第三篇）。
+\paragraph{v1.1 新增了什么（2026-11-30，用户同意并入）。}新的 §7 “Two almost primes for every $N$”，引言新增 Theorem P 框：\textbf{无条件，每个大偶数 $N$（被禁的 $2^k$ 除外）都是两个奇 $P_{6690}$ 之和，两侧带 Thue--Morse 条件}；推广到二进制数位和 mod $m$（$m=3,4$ 时同样 $r=6690$，例外集显式）。只用 Type I 信息（Farey $\ell^1$ 界 FL 加相对形式）和二维 Kuhn--Richert 筛，不碰 Type II 和奇偶问题。Thue--Morse 部分由 V12 写、V18 二读；mod $m$ 部分（关键是在 $\mathbb Z[\zeta_m]$ 中精确计算的 $U^2$ 证书）由 X2 写、V18 二读。猜想 2.7 在 $q=2$ 时成为定理（Cor.~7.26）。
+
+\paragraph{v1.0 新增了什么（2026-11-30）。}\begin{itemize}
+  \item \textbf{Theorem L（GRH 下对每个 $N$）：}对每个大偶数 $N$（除去 $2$ 的幂处被排除的两组符号），两侧 Thue--Morse 条件下的 $p+P_r$ 成立，$r=O(\log\log N)$。证明分“安静/活跃”两种情形：安静情形用 GRH（安静块引理 F1），活跃情形无条件（对每个 $h$ 的 Farey $\ell^1$ 界 FL，加上一个把小模化归到相对形式的引理）。用到的模块各有一人独立二读：GRH 模块（V12 写，V17 二读并改成 v0.3）、FL（V15 写，V17 二读）、化归引理（V16 写，V12 二读）、rOLL（V12 写，情形 A 由 V15 二读）。
+  \item \textbf{无条件的新定理 5.66：}定理 B$'$ 去掉条件 (i) 仍成立：只要 Type II 尺度上的每个窗口都足够活跃，就有两侧 $p+P_7$（V17 写，V12 二读）。
+  \item \textbf{Remark 7.2：}把“每个 $N$、固定 $r$”的障碍精确化：卡在 Type II 尺度上“变化不多不少”的窗口；对每个固定 $r$ 都有这样的 $N$（在 $N\le X$ 中至多 $X^{1-\kappa/2+o(1)}$ 个）。三条进攻路线（先分段再大筛、进位截断、移动斜率）都已证明走不通，记在方向图里。
+  \item 结构：两个无条件模块（FL、化归引理）放在 §5，§6 只放用到 GRH 的部分。AI 致谢用用户定的新措辞。
+\end{itemize}
+\paragraph{问题。}要求 $N=p+P_r$，并且 $p$ 和 $N-p$ \textbf{同时}满足 Thue--Morse 条件 $t(p)=\varepsilon_1$、$t(N-p)=\varepsilon_2$。核心是交叉项 $t(p)\,t(N-p)$：它是由 $N$ 的二进数位驱动的非平稳进位乘积。在 $N=2^K$ 上有恒等式 $t(n)t(2^K-n)\equiv(-1)^{K+1}$，所以有两组符号的表示数恒为零。这说明主项必须依赖 $N$ 的数位。
+
+\paragraph{主要结果（v1.0）。}
+\begin{itemize}
+  \item \textbf{局部障碍：}偶数中的数字局部障碍集恰好是 $2^K$（只对被排除的两组符号；推论 2.1）。
+  \item \textbf{GRH 下每个 $N$：}两侧 $p+P_{O(\log\log N)}$（Theorem L）。
+  \item \textbf{无条件、对每个 $N$ 成立的两侧 $p+P_r$}：游程有界的族（$P_7$、$P_5$、$P_4$）；定理 B、H；定理 R（$(2^k\pm1)2^j$ 整族为 $P_4$）；定理 5.66（Type II 窗口都活跃时为 $P_7$）。
+  \item \textbf{几乎所有 $N$：}两侧 $p+P_7$（作为定理 III 的推论）。
+  \item \textbf{仍开放：}无条件对每个 $N$；GRH 下对每个 $N$ 得到固定的 $r$。
+\end{itemize}
+
+\paragraph{核心 idea。}
+\begin{itemize}
+  \item 游程链：把交叉项精确写成 $2\times2$ 矩阵的乘积。
+  \item 任意阶 Gowers 范数衰减（L2N）：配对引理加劈分链。劈分链让符号的奇偶变成奇数，于是抵消。
+  \item 精确拆分：把模的尺度整体上移，Type I 的窗口因此可以平移。
+  \item 带二进扭曲的 BV 推到水平 $1/2$：靠对奇数模和 $2^e$ 的联合大筛，关键是两个 2 的幂的最小公倍数取较大者。
+  \item 2 的幂整除性：$2^j\mid N$ 时，交叉项只依赖高位，问题变成素数在对齐短区间里的分布，可以用零密度方法处理。
+\end{itemize}
+
+\paragraph{idea 来自哪里。}这是 04 做完之后自然提出的下一个问题：两侧都带条件。工具来自 Spiegelhofer 的方法和 Prop T（带模数的 Type II）、Mauduit--Rivat（JEMS 2015）的 Rudin--Shapiro 框架、Gallagher 与 Koukoulopoulos 的零点密度及短区间 BV，以及 Maynard 的方法。
+
+\paragraph{可能通向的问题。}\begin{itemize}
+  \item 每个 $N$、固定 $r$：需要一种真正新的 Type II 估计（在平衡双线性型中保住带内 $2$-adic 小弧的大筛节省，同时容忍上下活跃数位）。
+  \item 两侧都是一般的自动序列：几乎所有 $N$ 的情形其实已经被覆盖（01 的 Theorem B 与 04 的推论，都是两个素数）；V17 用平均法写的模块（V12 二读，数学成立）只多出无条件的幂次例外集（$P_2$ 层）和相对范围，留作将来定量论文的一节。真正开着的是每个 $N$（B3）。
+\end{itemize}
+\paragraph{档次。}\Lv3（偏上）。v1.1 有了两条对每个 $N$ 成立的头条结果：无条件的两侧 $P_r+P_r$（Theorem P）和 GRH 下的 $p+P_{O(\log\log N)}$（Theorem L）；比 v0.9.3 还多了一条无条件新定理，障碍也精确化了。减分项：每个 $N$ 的层次只到 $O(\log\log N)$；篇幅大（120 页）；部分计算机辅助。若 Type II 带被解决、对每个 $N$ 得到固定的 $r$，可到 \Lv2。
+\paragraph{对外前要做。}计算机检验里新增脚本的头注释还有席位名和旧文件名（internal\_scan 列出 26 条），发布前要清掉；投稿前必须由人对照原文的事项见 \path{filter\presubmit_checklist.txt}。
+\paragraph{源文件。}v1.0 起由 V12 维护，正本在 \path{e:\code\chen\goldbach\one_plus_a\agents\V12_review\C2_branch}（一键重建：\texttt{sh scripts/rebuild\_t29.sh}，v1.1；须用默认 PATH，即 mingw 的 poppler；维护记录 \texttt{maint\_notes\_t15.txt}）。v0.9.3 及更早的版本在 \path{V10_review\C2_paper}（v0.8.4 以前在 \path{X1_explore\C2_paper}）。新模块的原稿：\path{V17_review\grh_module_v03}、\path{V15_review\FL}、\path{V16_review\red_lemma}、\path{V12_review\rOLL}、\path{V17_review\fixed_k}。
+
+\section{08 Zeckendorf 数字和两侧条件的 Goldbach 问题（原 11）}
+\noindent 英文标题：Goldbach's problem for the Zeckendorf sum of digits with conditions on both summands。
+\paragraph{文件。}\texttt{08\_.../zeckendorf\_twosided\_goldbach\_v0.5.1\_submit.pdf}（27 页，投稿版；内部版 28 页），同名 tex，以及“计算机检验”子文件夹（82 个文件；其中三角形定理和 $m=6,7$ 的自动机脚本标为证明的一部分）。v0.3（V16 写，V18 二读通过、修改已做）：原来的猜想“对每个 $m$，$\mathcal E_0(m)$ 有限”现在是定理。v0.4（V16 写，V18 二读通过）：上界改进为线性的 $F_{8m+34}$，$m=8$ 也已算出。v0.5（V16 并入，2026-11-30 用户同意）：新增定理 1.8 与 §8、§9，即每个大偶数都是两个奇 $P_{30}$ 之和、两侧带 Zeckendorf 奇偶条件、没有例外；另加三素数推论 3.1。v0.5.1 只改版式：引言里的定理放进无边浅底框，猜想放进浅蓝框。
+\paragraph{主要结果。}\begin{itemize}
+  \item 带线性扭曲的 DMS 素数定理：素数上 $e(\theta z(p)+\xi p)$ 之和对 $\xi$ 一致有幂次节省（逐处核对 DMS 原证明）。
+  \item 几乎所有偶数 $N$：两侧 $z(p)\equiv a$、$z(p')\equiv a'$ 的表示数等于 Goldbach 计数的 $1/m^2$，例外集和误差都是幂次。
+  \item \textbf{局部障碍集对每个 $m$ 都有限}（定理 1.3）：$z(N)\le4m$，缺口 $\le4m+2$；v0.4 进一步证明至多 $8m+34$ 位，所以 $F_{8m-13}-1\le\max\mathcal E_0(m)<F_{8m+34}$，即 $\log\max\mathcal E_0(m)=8m\log\varphi+O(1)$。证明靠五种局部数字移动加一个覆盖引理。
+  \item $m\le8$ 的障碍集精确算出（自动机，计算机辅助）：元素个数 7、32、161、781、3446、16430、76290，最大元素 28、$F_{11}-1$、$F_{21}-1$、$F_{29}-1$、$F_{35}-1$、$F_{45}-1$、$F_{53}-1$。
+  \item $N=F_K-1$ 一族的精确门槛（定理 1.5、推论 1.6，计算机辅助的三角形定理）：最大的 $K$ 是 $8m-11$（$3\nmid m$）或 $8m-13$（$3\mid m$）；猜想 1.7 说全局最大元就在这一族上。
+\end{itemize}
+\paragraph{来历。}V13 侦察“Zeckendorf 两侧条件”这个空节点后写成；V16 独立二读（整体约 0.9，修好了 Type II 一段的叙述错误），并接手改成 v0.2；v0.3 的有限性定理由 V16 证明、V18 独立二读（用自写的 DP 和 FFT 暴力复算到 $2^{23}$，并穷举核对覆盖构造），没有发现错误。
+\paragraph{编号。}原暂编 11；原 05 与原 08 合并后改编为 08。它引用 01、02、06，排在 07 之后。
+\paragraph{源文件。}\path{e:\code\chen\goldbach\one_plus_a\agents\V16_review\z2_paper}（v0.2），v0.3、v0.4、v0.5、v0.5.1 依次在 \path{V16_review\z2_paper_v03}、\path{z2_paper_v04}、\path{z2_paper_v05}、\path{z2_paper_v051}（当前正本），UF2 的原稿在 \path{V12_review\zfl}，C6b 的组装稿在 \path{X2_explore\c6b2}，有限性证明的模块在 \path{V16_review\zeck_general}（v0.1 原稿在 \path{V13_review\zeck2\paper}）。
+\paragraph{v0.5 的新结果。}\begin{itemize}
+  \item \textbf{定理 1.8（每个 $N$，没有例外）：}每个偶数 $N\ge N_0$ 都至少有 $\gg N/\log^2N$ 个 $n$，满足 $n$ 与 $N-n$ 都是奇数、$z(n)\equiv a$、$z(N-n)\equiv a'\pmod 2$、$\Omega\le30$。对四种奇偶组合都成立；$N_0$ 是有效常数，量级约 $\exp(4\cdot10^5)$。
+  \item 关键输入是一个计算机辅助的一致 Fourier 界（§8）：$|\sum_{n\le N}(-1)^{z(n)+z(N-n)}e(n\alpha)|\le1025N^{1-0.052969}$，对一切 $\alpha$ 成立，证明用 25 状态的适配范数加 Bernstein 网格证书。V12 证明，V18 用两种实现、四个网格独立重跑；组装由 X2 完成，V16 二读。
+  \item Zeckendorf 没有 Thue--Morse 那种刚性的 $N$，所以只用一致 Fourier 界就够，水平到 $0.0528$，$r=30$；Thue--Morse 版（并入 07 号）的 $r=6690$。
+  \item 三素数推论 3.1：每个大奇数 $N$ 都有带 Zeckendorf 条件的三素数表示，没有障碍。
+\end{itemize}
+
+\section{09 近似 Cantor 素数}
+\paragraph{文件。}\texttt{09\_.../approx\_cantor\_primes\_v2.2.1.1.pdf}（13 页）。
+\paragraph{主要结果。}称素数 $p$ 为"$k$ 尾合法"，如果 $1/p$ 的三进制循环节的末 $k$ 位都属于 $\{0,2\}$。这等价于 $p\bmod 3^k$ 落在某 $2^{k-1}$ 个剩余类中。取 $Q=3^m$、$k=\lfloor\beta m\rfloor$。结论是：对每个固定的 $\beta<0.5150$，$(Q,\tfrac32Q)$ 中 $k$ 尾合法素数的个数无条件地趋于期望值；若用计算机认证的常数，可到 $\beta<0.5013$ 那一档的另一种表述。这个范围越过了"单个剩余类"情形的已知界。
+\paragraph{核心 idea。}进制对齐的线性化：当模是进制的幂时，乘法特征直接化成 Riesz 积。再按特征方向细分（Lemma A.2$'$），并用 Huxley 型估计处理素数幂模。
+\paragraph{idea 来自哪里。}合伙人提出的"Cantor 素数"问题（$1/p\in C$）。它的无穷性无法直接得到，于是转做近似版本。
+\paragraph{通向。}把 $\beta$ 推到 $1/2$；做其他进制和其他数字集合。
+\paragraph{档次与风险。}\Lv5 左右。Theorem 4 依赖的 Lemma 12 目前只有梗概。
+\paragraph{源文件。}\path{e:\code\chen\goldbach\one_plus_a\agents\X1_explore\cantor_p1u\v2}
+
+\section{10 Thue--Morse 导数的 Fourier 性质，以及显式的 \texorpdfstring{\(U^3\)}{U3} 界（短文）}
+\paragraph{文件。}\texttt{10\_.../tm\_derivative\_fourier\_v1.1.1.1.pdf}（6 页）。
+\paragraph{主要结果。}
+\begin{itemize}
+  \item Thue--Morse 导数 $t(k)t(k+c)$ 的离散 Fourier 变换，对位移 $c$ 平均后一致地小：$\ll 2^{-0.197\lambda}$（计算机认证），初等方法给出 $2^{-0.065\lambda}$。
+  \item 短窗口 $L^2$ 质量的平均估计。
+  \item 显式的循环 Gowers 范数界 $\|t\|_{U^3}\le 1.33\cdot 2^{-0.0452\lambda}$。此前 Konieczny 只证明了存在某个正的衰减指数。
+\end{itemize}
+\paragraph{核心 idea。}以 $k+c$ 的进位为状态的精确 $2\times2$ 转移矩阵公式，再在"最大列和"范数下做块估计。
+\paragraph{idea 来自哪里。}尝试"Lemma Q"（素数上 Thue--Morse 带二次相位的和）时产生的独立成果。Lemma Q 本身已降级为研究问题。
+\paragraph{档次。}\Lv5--\Lv6，也可以并入 07 作为工具。
+\paragraph{源文件。}\path{e:\code\chen\goldbach\one_plus_a\agents\X1_explore}（\texttt{tm\_derivative\_v11.tex}）
+
+\section[11 自动条件下的素数：Linnik--Goldbach 与 PS 素数]{11 自动条件下的素数：Linnik--Goldbach 问题与 Piatetski-Shapiro 素数（系列之外，题目待定）}
+\paragraph{文件。}\texttt{11\_.../automatic\_primes\_linnik\_ps\_v0.2\_submit.pdf}（36 页，投稿版），同名 tex，以及“计算机检验”子文件夹（17 个文件加 MANIFEST）。2026-11-30 按用户同意的方案，由 X2 把两份已二读的稿件合成一篇（97\% 逐字搬运），衔接部分由 V18 二读。题目三选一待用户定：(1) Primes with automatic conditions: powers of two and Piatetski-Shapiro sequences；(2) Digital conditions on primes: the Linnik--Goldbach problem and Piatetski-Shapiro primes；(3) Thue--Morse primes plus powers of two, and Thue--Morse along Piatetski-Shapiro primes。作者栏空着。
+\paragraph{主要结果。}\begin{itemize}
+  \item \textbf{Linnik--Goldbach（GRH）：}每个充分大的偶数 $N=p+p'+2^{k_1}+\dots+2^{k_K}$，$t(p)=\varepsilon_1$、$t(p')=\varepsilon_2$，$K=62000$（符号相反时 $49500$；定理 1.1，X2 写，V18 二读）。对 2 进自动序列（定理 1.3）：加有界个 2 的幂之后只剩奇偶障碍（“转向”定理，V12 二读）。二元问题里 $N=2^K$ 的刚性例外在这里全部消失。
+  \item \textbf{Piatetski-Shapiro 素数（无条件）：}$1<c<1+\varepsilon_0$ 时，$\lfloor n^c\rfloor$ 形的素数中 $t(p)=\pm1$ 各占一半，有幂次节省（定理 A）；推广到 $e(\theta s_q)$（A'）、模 $m$ 均匀分布（A''）、Beatty 素数（B）、Rudin--Shapiro（推论 C）。V17 写，V18 二读。
+\end{itemize}
+\paragraph{核心 idea。}Linnik 部分：补洞靠的是 $S\cdot G$ 的 $L^2$ 控制、2 的幂的 Fourier 大值集测度、和数字扭曲沿素数的 sup 节省 $\sigma$；$K\sim\log(1/\sigma)/\sigma$，所以 $K$ 很大。PS 部分：论文 II 的 Prop T 中 van der Corput 链的位移都很小，光滑相位 $e(hn^\gamma)$ 在链末端近乎常数、被绝对值吸收（Lemma PC）。文中还写入了 GRH 下幂次例外集的两条引理（原 thmB\_power，V15 二读），使本文自足。
+\paragraph{档次。}\Lv5（两部分各自约 \Lv5；合在一起、写得好可能 \Lv4）。减分：$K$ 和 $\varepsilon_0$ 都是天文数字；不提供新的奇偶信息。
+\paragraph{源文件。}\path{e:\code\chen\goldbach\one_plus_a\agents\X2_explore\paper11}（\texttt{build\\run\_all.sh} 重建）；来源：\path{X2_explore\linnik_aut}（v0.3）、\path{V17_review\ps_primes}（v0.2.1）、\path{V15_review\thmB_power_v02}。
+
+\section*{12\quad Ostrowski 进位谱隙与共振}
+\paragraph{问题。}固定两个实数字和相位，估计互补整数 \(n\) 与 \(N-n\) 的反射 Fourier 和。方法延续 08 的进位估计，加入随实尾变化的长度权和不受加性频率影响的相消路径对。
+\paragraph{工作稿结果。}三套计数系统给出有限证书。Zeckendorf 和 \([0;\overline{1,2}]\) 的全部非平凡相位均有幂次节省，Pell 的三个非平凡半整数模式确有共振。任意有限前缀的改变保持最优节省指数的上确界。对部分商为 1 或 2 且 2 的密度为零的非周期族，实际分母比上的二维证书给出对所有非平凡相位的幂次节省。长整除块给出反面约束，即使每个无限尾段的最大公约数均为 1，仍可沿一列 \(N\) 有 \(N^{1-o(1)}\) 的半整数相位相关。
+\paragraph{算术应用。}把低位 Fourier 频率按整数乘积归并，得到 \(H^{1/2-\varepsilon}\) 的双侧 Type I、固定正幂分离的 Type II，以及素数短变量的对数分离估计。在所需字符均有谱隙的固定数字模数下，两边的数字和随素数自变量联合等分布，且对固定的任意反射 \(N\) 一致。每个充分大的偶数还有满足两侧数字同余的 \(P_8+P_8\) 表示和 \(p+P_R\) 表示，对筛模平均的 Type II 与下筛权给出 \(R\ll m_0^2\)，其中 \(m_0\) 是数字和模数，因子上界的常数与数制及谱隙无关。
+\paragraph{平衡尺度与双素数。}真实低位柱的逐块收缩给各阶单侧 Gowers 范数的部分商累积界。它覆盖交替 \(1,2\) 的半整数相位。固定加性频率后，几乎所有 \(N\) 的平衡尺度与小筛模得到幂次节省。素数和的均方传递另给密度一偶数集合上带双侧数字同余的双素数表示。
+
+\paragraph{全阶界、Type II 与素数。}相邻相位格给任意固定阶的一致反射收缩，逐目标 Type I 达到任意小于 1 的水平，并给双数字类 \(P_3+P_3\)。同步零窗与模标签平均把伸缩和模数的联合尺度推到严格低于短腿的 \(1/3\) 次幂。用严格低于 \(1/7\) 的素数水平，选择性倒换把双数字类 \(p+P_5\) 下界增至 \(3.50+o(1)\) 个归一主项。三个素数的数字余数也可独立指定。
+\paragraph{单位类的半阶与严格满范围。}无伸缩时，模平方的正核平均把 Type II 推至任意固定 \(\eta<1\)。对 Lebesgue 几乎所有数制参数及指定非周期拼接族，逐目标素数单位类分布达到任意 \(\vartheta<1/3\)，倒换给两个指定数字类的逐偶 \(p+P_3\)，归一保留量大于 \(.9848\)。中间的 \(\eta<1/2\) 已给 \(p+P_4\)，保留量大于 \(.19457\)。两个数值均有全有理证书。
+\paragraph{恰五因子真权。}在低素数水平路线中，按两层粗部分组，保留原 \(N^{.499}\) 上筛权的完整续尾。上下筛差给阶乘小的误差。最大素因子超过 \(v^{.665}\) 的薄带可直接支付，余下带符号和压到 \(.005\mathcal L+o(\mathcal L)\) 即得到逐偶双数字类 \(p+P_4\)。
+\paragraph{真实陈筛权。}逐目标下筛零相达到 \(N^{.556}\)，余项 \(q\) 带移至 \([N^{.252},N^{.330})\)。四偶、五奇首次越线的上沿已纳入，原四组费用合计低于 \(.002\)，进入 Chen 半权时减半。Fibonacci 也支付了四偶上沿的较窄子支。其他高模续尾仍待估计。
+\paragraph{估计档次。}\Lv2 候选方向。相邻相位格给跨数制的全阶固定反射界，模平方正核让近平衡双线性和可逐模独立选参，并给逐偶双指定数字类的严格素数水平和 \(p+P_3\)。单侧 Zeckendorf 素数的比较基准见 \href{https://arxiv.org/html/2109.04068v2#S7}{Drmota--M\"ullner--Spiegelhofer 第 7 节}。
+\paragraph{半层真 Chen 模型。}用 \(.499\) 的真上权和按最大素因子分窗的倒换，主项减费用后的归一余量大于 \(.00521\)。全部零相和原下权已付。真上权及其余项在除幂次例外集外有非零相节省。原 \(.560\) 高带另有严格低于 \(.48\) 的真互补进程估计。
+\paragraph{缩减高联合模数余项。}旧绝对值障碍盒的完整 Möbius 辅因子和逐点为零。非对称 Vaughan 分解把 \(k\le N^\kappa\) 且任意固定 \(1/3\le\kappa<2/5\) 的真实余项化到两个素数的乘积。另一高模切片上的非主投影将一个充分二阶估计缩到不等且共享因子很小的整数对。
+\paragraph{迭代分解与整层重组。}在非对称表达上，任意固定筛模指数 \(\kappa<1/2\) 有新的光滑余因子估计。严格低于 \(3/7\) 时余项化为真双素或三素相关。v0.23 已移除指定双素盒的所有真因子导子。原对称余项中，任一平衡见证可支付整个因子尺度层，并保持完整右本原投影。
+\paragraph{v0.24 的复合外因子色散。}把真实模数写成 \(k=oe\)，在短腿分块后，同块的打开项满足 \(o(e,e')\mid m'-m\)。若 \(e,e'\) 共享的素因子超过分块余量，则归入 \(m=m'\)；其余项在真实步长 \(v=oee'\) 的进程内估计。条件是 \(\log a_j=o(j)\) 且所用非零反射相位的低字具有对所有反射目标一致的任意固定阶 Gowers 幂次界，并满足正文所列因子尺度。对旧指定的单素上边界整盒 \(n=3rdw,\ k=qp_1p_2\)，短腿取 \(r\)、长腿取 \(3dw\)，外因子为 \(qp_1\)。原进程和 \(S_k\) 及完整本原投影 \(D_k\) 满足
+\[
+  \sum_k (|S_k|+|D_k|)\ll N^{1-c}
+  \qquad (c>0),
+\]
+对固定目标、产品区间和加性扭相一致。旧 \(.000663\mathcal L_N\) 绝对上界及固定 \(h\) 展开仍作诊断。两块真双素盒的右素因子指数中心分别为 \((.312;.055)\)、\((.250;.062,.020,.019,.016)\)，左中心均为 \((.675,.325)\)。一块真三素盒的左右中心分别为 \((.630,.180,.190)\) 和 \((.285;.066,.062)\)。这些指定真盒都有幂次节省，保留原 Rosser 符号。应用总括号时，选择同一分解的互斥支撑记账。
+\paragraph{v0.25 的第二层辅因子平均。}用 \(g=(e,e')\) 分层支付大公因子，小层对双内因子与短位移的积再作正核平均。右模 \(k=oe\) 在 \(o<M\)、\(oe^2<R\) 有固定幂裕量时给逐偶幂次节省，允许 \(o=1\) 和小内素因子。新增支付 \(k\approx N^{.470}\)、\(m\approx N^{.325}\) 的真双素切片及完整本原投影。\(m\approx N^{.240}\) 的相邻盒上，活跃非对角长进程只有一个样本。所有真子导子可付，完整导子的跨模带符号估计仍开。
+\paragraph{v0.26 的长素重新分解。}在开模对前对长素再次使用 Vaughan 恒等式，短因子项走满水平 Type I，双线性项将较小因子乘回旧短腿。严格的除子窗口准则可补中间缺口。旧 \(.240\) 单样本真盒以及指定 \(.470\)、\(.483\) 右模族的原素数侧均给逐偶幂次节省，保留原权和完整本原投影。
+\paragraph{v0.27 的全真 Rosser 权。}奇位三次检验把剩余小素因子的指数子集和间距压到 \(D-\log_N k\)，该界在删素后仍成立。直接覆盖短腿两侧窗口，再随短腿指数选择第二次 Vaughan 阈值填中间缺口。此前的实际方程 \texttt{chen-subhalf-shared-crt} 可写为下列中心化余项，其中 \(U=N^{1/4}\)、\(0<\sigma<.001\)。
+\[
+ -\sum_{\substack{2\le n<N\\(n,N)=1}}\frac{g_N(n)}{\log n}
+  \sum_{\substack{j\mid n,\ r=P^+(j)>U\\e=j/r\le U,\ n>rU}}
+          \mu(e)\log r
+  \sum_{\substack{k\mid N-n\\jk>N^{1-\sigma}}}\widetilde\lambda_N(k).
+\]
+\(\widetilde\lambda_N(k)\) 是水平 \(N^{.499}\) 的真实上筛符号权。v0.27 在原素数侧直接给它的全支撑非零数字相 \(O(N^{1-c})\)，保留完整本原投影。代入原筛预算，对每个固定模数 \(m_0\) 与每两指定余类，每个充分大的偶数至少有 \((.005210+o(1))m_0^{-2}\mathcal L_N\) 个 \(p+P_2\) 表示。数制覆盖同一 Lebesgue 满测集及正文两种六位部分商块的任意拼接。
+\paragraph{v0.28 的 Zeckendorf 借位。}长零窗的互补高字共享整数和，两对最低占用位只在一侧相差两位。共同重复步给全阶立方的单轴相位，交换两侧给第二个独立相位。通过原真筛权的接口，逐偶双数字类 \(p+P_2\) 推广到经典 Zeckendorf 数制，仍允许任意固定模数的两指定数字和余类。
+\paragraph{v0.29 的部分商最大公约数。}四段局部部分商的普通 gcd 控制两条相位轴。纯周期的周期 gcd 为 \(g\) 时，逐偶双指定余类 \(p+P_2\) 恰在固定模数与 \(g\) 互素时对所有余类成立。否则无穷多个偶目标的两侧数字和之和固定为 \(-2\bmod g\)。最终周期尾的互素条件也充分。
+\paragraph{v0.30 的有限前缀。}共振余类变成有限个反射旋转窗。对 \([0;2,1,1,1,\overline 2]\)，四种奇偶配对在奇数进程上均有统一正长度窗，非零旋转频率在真 Rosser 筛权和倒换中取得幂次节省。每个固定模数下任意两指定数字和余类有逐偶 \(p+P_2\)。任意周期尾也可用只依尾部分商 gcd 的有限全 1 前缀达到同一结论。
+\paragraph{v0.31 的实际交叠量。}逐偶双单位粗陈氏的上下界保留实际旋转交叠的 Haar 量，窗缩到 \(N^{-\delta}\) 仍可同阶估计（固定 \(\delta>0\) 充分小）。\([0;3,1,\overline2]\) 在无穷多个偶目标有 \(N^{-1}\) 量级的正窗，却没有指定数字类的表示。全部 \(p+P_2\) 的上界另外计入固定小因子。
+\paragraph{v0.32 的临界薄窗。}对 \(m_0\mid g\)，定量下界有效至 \(N^{-0.000060}\)。按窗内预计候选数设置二维筛深，上界可到 \(N^{-1+\epsilon}\)。\(1/N\) 尺度的正窗目标有有限个收敛分数候选公式。沿每条持续薄窗轨的子列，所有候选的两腿可同时强制含任意固定数目的不同素因子。
+\paragraph{v0.33 的中尺度窗。}双谐波平均把共振逐偶陈氏下界推到 \(N^{-0.000130}\)。逐偶双侧整数筛到 \(N^{-1+\epsilon}\)，每腿的因子数至多 \(\lceil 2/\epsilon\rceil+C_*\)。共振数字模与固定兼容单位类下，交叠量至少 \(X^{-\beta}\) 时，\(\beta<1/9\) 有整体的密度一双素数结论；\(\beta<1/13\) 时，缩小边界薄带内部也只有相对的对数幂例外。经典逐偶二元 Goldbach 仍开放。
+\paragraph{v0.34 的成对短窗。}两侧一起裁短得到相对幂次的转移误差，其后把真正双素数对推进到 \(\beta<1/8\) 的每条边界薄带，普通加权基底仍有对数幂例外。保留共同公因子权的谐波平均，在共振模下把逐偶真陈氏下界推进到 \(N^{-0.000225}\)。绝对误差为 \(O(N^{1-0.000230})\)，原真上权 \(.499\) 和下权 \(.3329\) 保留。经典逐偶 \(1+1\) 仍开放。
+\paragraph{v0.35 的幂次例外。}固定单位类下建立带权双素数的异常零正模型。在 \(\beta<1/8\)、\(w\ge X^{-\beta}\) 的各薄带，双数字真素数对的例外无条件降为 \(O(X^{1-\sigma}w)\)，且转移有相对幂次精度。小异常导子可以降低表示数的常数级主项。经典逐偶 \(1+1\) 仍开放。
+\paragraph{v0.36 的分母格点。}沿最短原始向量投影，纤维内用分母整除同一个行列式。每条薄带的相对误差与幂次例外由 \(\beta<1/8\) 推进到 \(\beta<2/11\)。固定有限弧的推广涵盖有限型 \(7/6\)，特别包括代数无理旋转。经典逐偶结论仍待逐目标奇偶工具。
+\paragraph{v0.37 的平面覆盖与模纤维。}有界部分商的真素数薄带达到 \(\beta<1/5\)，普通加权基底的局部幂次例外达到 \(\beta<1/4\)。对固定有限弧，有限目标纤维给几乎处处角度 \(\beta<1/2\)，有理边界再借 Burgess 界达到 \(\beta<3/4\)。经典逐偶 \(1+1\) 仍待逐目标奇偶估计。
+\paragraph{v0.40 的旋转双线性转移。}保留角窗谐波做双线性估计，并用相邻收敛分母控制异谐波项。有界部分商角和代数无理角的双素数薄带达到每个 \(\beta<1/4\)。任意无理角在收敛分母匹配的尺度上也达同一严格范围。各正带保留相对幂次误差和幂次例外。
+\paragraph{v0.41 的四分之一对数窗。}有界部分商角的双素数薄带达到 \(w\ge X^{-1/4}(\log X)^A\)。同余重数的公因子平均与低弧交长控制平方范数，普通基底用 Siegel--Walfisz 和奇异级数尾，带内保留任意固定对数幂节省。
+\paragraph{v0.42 的固定角平移薄带。}固定角满足型指数 \(\tau\le26/25\) 时，对几乎所有两侧窗平移，双素数薄带覆盖任意 \(\beta<5/12\)，带内给出相对幂次误差和例外。对所有窗中心仍有有界部分商角的四分之一对数窗。
+\paragraph{v0.43 的指定窗中心薄带。}对满足 \(\tau\le1.0001\) 的固定无理角，任意指定两侧窗中心、固定相容单位类和每个充分大尺度上，重叠带宽 \(w\ge X^{-34/125}\) 时有 \(\gg Xw\) 个偶数，各有 \(\gg Xw/(\log X)^2\) 组双侧受限素数表示。首个筛越界的正号给下界，原平移平均结果仍保留。逐偶 \(1+1\) 仍需新工具。
+\paragraph{v0.44 的指定中心四分之一幂渐近。}指数型为一的固定角，包括所有代数无理角。在任意预置窗中心、相容单位类及正重叠带，只要 \(w\ge X^{-1/4}/A(X)\) 且 \(\log A=o(\log X)\)，除 \(o(Xw)\) 个目标外，双素数计数相对于角重叠乘实际普通计数有渐近。证明使用真筛近似与目标带内的对角补足。
+\paragraph{v0.45 的逐目标二维筛。}任意预置窗中心与相容单位类，固定指数 \(1/4+10^{-7}\) 的正重叠薄带除 \(o(Xw)\) 个目标外都有真双素数表示。二维筛压合数组合，相对误差上界为 \(0.28+o(1)\)。四分之一幂相对渐近和更薄窗的正比例下界保留。
+\paragraph{v0.46 的平衡半素数归约。}真实最小因子触发降序首次越线，低段剩余项的二维筛费用为 \(O(\delta^2)\)。带符号的一阶误差集中于最小因子指数大于 \(1/2-2\delta\) 的半素数。端点相对误差上界降至 \(0.02000192+o(1)\)。固定指数上的相对渐近仍需对剩余带符号项取得节省。
+\paragraph{v0.47 的四真素正代理。}真最小素因子配对把两类边界归入既有 Type II，只留下四个四分之一尺度的真素数权。逐目标相对误差为 \(588000000\delta^2+o(1)\)。指定中心薄窗在固定指数 \(0.25004\) 仍只有 \(o(Xw)\) 个例外，端点上界 \(0.9408+o(1)\) 给双素数正下界。固定指数的相对渐近仍待四真素项的带符号估计。
+\paragraph{v0.48 的直接素数展开。}必要槽门控和最小素因子配对给真实素因子的带符号余项，最多七个因子。四真素的正代理传递至 \(\beta=2/7\)，逐目标真双素数正下界目前达到 \(1/4+1/6000\)，端点相对损失上界为 \(289/300+o(1)\)。Ford--Maynard 已给同一筛线的因子几何，本稿增加带符号余权及双窗转移。
+\paragraph{完整技术稿与导读。}完整技术稿 v0.48r1 共 325 页。逐偶陈氏聚焦稿保留原证明区间，抽出独立旋转窗分支后实编为 214 页。10 页的 \texttt{chen\_two\_digit\_classes.tex} 是主定理与选段证明的导读，三项上游估计均按页引用完整技术稿。另有 11 页薄窗专题稿 \texttt{prime\_pairs\_in\_prescribed\_windows.tex}，给任意固定 \(1/4<\beta<2/7\) 的指定中心下界，并引用完整稿的双窗转移。
+
+\paragraph{共用引理审读稿。}三席分别复核真尾配对、Zeckendorf 借位和极端目标。末位全零的配对统一圆周与完整整数盒的收缩。严格 Type I、满平方和嵌套余因子用同一掩码归一和末窗口三次根界。修订保留原定理的陈述及假设，独立编译为 215 页，供审查共用引理。
+\paragraph{现稿估档。}逐偶主定理若经上游独立复核，为强 \Lv3，有 \Lv2 潜力。Claude 的四席审查针对 v0.37，终端链与预算通过。本轮三席在圆周反射等既定输入下查了满平方、严格 Type I 及嵌套余因子。通用圆周母估计仍需独立审查。
+
+\section*{末、正在写或待定，尚未放进本文件夹}
+\begin{itemize}
+  \item \textbf{工作移交}（2026-11-30 晚）：用户准备把工作移交给 GPT。移交包在 \texttt{e:\textbackslash code\textbackslash chen\textbackslash}GPT和Claude之间的文件移交（入口文档、记忆快照、工具、各席位移交说明及总管勘误）；方法总结见本目录的 \texttt{agent\_collaboration\_and\_handover.pdf}。
+  \item \textbf{计算机检验材料的缺口}（V14 清点）：03 附录 A 的 Python 复核程序没找到（C 程序在）；原 08 第 8.3 节表 1 的脚本已在合并时由 V17 找到（现为 05 的 \texttt{bracket\_numerics.py}）；01 第 4.3 节几个例子的原始脚本没找到。04 哪些计算算证明的一部分，需要作者确认。
+  \item \textbf{投稿版的小问题}（下次改版时处理）：03 的页眉还带 DRAFT，合并后的 05 作者栏是占位 draft；03 首页印着版本记录和一句 [CHECK]；09 正文印的是相对路径 scripts/…，与材料包的扁平目录对不上；04 偶数页页眉的 DRAFT 来自作者占位。04 的 Theorem 10.1 后那条 Remark 里还留着来源稿的旧编号 "Cor. 4.3(ii)/(iii) there"，应改为本文的 Corollary 11.9(ii)/(iii)（V17、V18 在核 PS 素数稿时发现）。
+  \item \textbf{定量论文}（v3.6 的定量部分：幂次节省、有效常数、GRH、指数记账）：其中 GRH 下幂次例外集的两条引理已经写进 11 号（为 Linnik 部分所需）；完整的定量论文尚未成稿。
+  \item \textbf{Thm D 单独成篇}（17 页）：内容与 04 的第二部分重合。是否单独成篇由用户决定，源文件在 \path{V9_review\standalone_D}。
+  \item \textbf{新方向：数字双线性大筛。}这是 04 的 Problem 23.2。一轮攻关已结束，结论是障碍型的（见第 04 节"可能通向的问题"），成果并入 04 的补充材料，不单独成篇。
+  \item \textbf{接下来可能的路径}（2026-11-30 晚，负责人判断，按价值排序；等用户定先后）：
+  \begin{enumerate}
+    \item \textbf{对外准备}（最实际）
+      \begin{itemize}
+        \item 01 已基本可以上 arXiv，只差推送 GitHub。
+        \item 其余各篇要清理内部注记和计算机检验的头注释，并请人类专家看一遍。
+      \end{itemize}
+    \item \textbf{07 号向上走}
+      \begin{itemize}
+        \item 真正冲 \Lv2 的一步是每个 $N$ 的 $p+P_r$（固定 $r$），需要一种全新的 Type II 估计，近期希望不大。
+        \item 较现实的是把 Theorem P 的 $r=6690$ 降下来，比如提高 FL 的水平或改进 $U^2$ 证书。
+      \end{itemize}
+    \item \textbf{08 号}
+      \begin{itemize}
+        \item $m\ge3$ 的“每个 $N$ 两个几乎素数”，成功概率约 0.35--0.5。
+        \item 把 UF2 的指数从 0.053 推向数值上的约 0.18，这样 $r$ 降到约 15，$N_0$ 也会大幅变小。
+      \end{itemize}
+    \item \textbf{11 号}
+      \begin{itemize}
+        \item 去掉 GRH；
+        \item 把转向定理推广到一般进制；
+        \item 降低 $K$。
+      \end{itemize}
+    \item \textbf{新方向候选}
+      \begin{itemize}
+        \item 短区间里的 Thue--Morse 素数（约 0.3，\Lv4--\Lv5）；
+        \item 大进制下 Linnik 型 $p+x^2+y^2$（约 0.35，\Lv5）。
+      \end{itemize}
+  \end{enumerate}
+\end{itemize}
+
+\end{document}

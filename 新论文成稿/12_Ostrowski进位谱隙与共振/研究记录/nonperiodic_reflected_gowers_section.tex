@@ -1,0 +1,467 @@
+\subsection{High-order reflection bounds from clean cores}
+\label{sec:nonperiodic-reflected-gowers}
+
+Fix an upper bound \(A\) for the partial quotients and put
+\(c_i=a_{i+1}\), the digit cap at position \(i\ge1\).
+We use the ordinary denominator indexing, so
+\(q_{i+1}=c_iq_i+q_{i-1}\).
+A core will consist of \(104\) successive caps equal to one
+or of \(104\) caps alternating between one and two, in either
+phase. Define
+\[
+ L_A=12+2\left\lceil\log_2(64(A+1))\right\rceil,
+ \qquad B_A=104+L_A.
+\]
+Let \(J_\alpha(k)\) be the maximum number of disjoint
+intervals \([\mu,\mu+B_A)\subset[2,k)\) for which the first
+\(104\) caps form a core. The remaining \(L_A\) caps can be
+any permitted symbols. The disjointness requirement uses the
+entire \(B_A\)-place interval.
+
+As in the unshifted rotation coding, let \(Z_k(n\alpha)\)
+give the sum of the first \(k\) digits of \(n\), and write
+\[
+ F_{k,U}(x)=\mathrm e\bigl(\theta_1 Z_k(x)+\theta_2 Z_k(U-x)\bigr),
+ \qquad \Lambda=\max(\|\theta_1\|,\|\theta_2\|).
+\]
+
+\begin{theorem}\label{thm:clean-core-reflected-gowers}
+For \(3\le s\le8\) there is an effective \(\kappa_{A,s}>0\)
+such that every continued fraction with partial quotients
+bounded by \(A\) satisfies
+\[
+ \sup_{U\in\mathbb T}\|F_{k,U}\|_{U^s(\mathbb T)}^{2^s}
+    \le \exp\bigl(-\kappa_{A,s}\Lambda^2 J_\alpha(k)\bigr).
+\]
+Each core gives a contraction for every product of incoming
+true cylinders and every admissible terminal-digit tuple.
+In particular, a positive lower density of starts of either
+kind of core implies a power saving in \(q_k\).
+\end{theorem}
+
+\begin{proof}
+We verify that the two formal dictionaries apply when the
+denominator recurrence agrees on the indicated core.
+The guards use estimates valid in the full ambient alphabet.
+
+\medskip\noindent\textit{True intervals and guards.}\enspace
+Write \(E_i=q_i\alpha-p_i=(-1)^i e_i\).
+For a legal low word \(v<q_w\), let \(\iota\) indicate
+whether its last digit is positive. Its unshifted true
+cylinder is \(v\alpha+\mathcal J_w(\iota)\). In orientation
+\((-1)^w\) the real tail interval is
+\[
+ \mathcal J_w(\iota)=(-e_w,e_{w-1}-\iota e_w)
+ \quad\text{in that orientation, up to endpoints}.
+\]
+For every admissible tail \(y\) in this interval and \(k\ge w\),
+\begin{equation}\label{eq:clean-core-tail}
+ Z_k(v\alpha+y)=z_\alpha(v)+Z_k(y)\quad\text{almost everywhere}.
+\end{equation}
+Indeed the tail of the zero word on its dense nonnegative
+integer orbit can be appended to \(v\) precisely under the
+displayed terminal restriction. Local constancy then gives
+the identity on the true interval. A nonzero terminal digit
+cuts off the next maximal digit. This depends on positivity
+of the terminal digit even when that digit is below its cap.
+
+We use two general estimates
+\[
+ q_{i+2}\ge 2q_i,\qquad e_i>2e_{i+2}.
+\]
+The second follows from \(e_i=c_{i+1}e_{i+1}+e_{i+2}\) and
+\(e_{i+1}>e_{i+2}\). In particular, at a chosen tail depth
+\(w\), the common narrow interval \(\mathcal J_w(1)\) has
+both oriented distances from zero at least \(e_{w+1}\):
+the right distance is
+\((c_w-1)e_w+e_{w+1}\).
+
+At an outgoing depth \(\nu=w+L_A\), a fixed terminal digit
+\(\tau_i\) can take any value in
+\(\{0,\ldots,c_{\nu-1}\}\). A guard of value one at \(p\)
+in coordinate \(i\) gives a coordinate tail
+\[
+ y_i=E_p+\tau_iE_{\nu-1}+t_i,\qquad |t_i|\le e_{\nu-1}.
+\]
+For \(p\in\{w+8,w+10,w+11\}\), the two-step estimate and
+the definition of \(L_A\) give
+\[
+ |y_i-E_p|\le (A+1)e_{\nu-1}\le e_p/64.
+\]
+Thus each tail has the sign of its guard and the sum of
+up to nine same-sign tails has absolute value less than
+\(10e_p\). The guard and terminal positions may lie
+outside the core.
+
+\medskip\noindent\textit{Anchored witnesses.}\enspace
+Fix arbitrary incoming low words \(b_i<q_\mu\) in the
+base and the \(s\) step coordinates. Suppose a target
+has a positive digit \(d_\ell\) at \(\ell\ge\mu+8\),
+a zero at \(\ell+1\), and ends the chosen middle word
+\(C\) at a positive position \(m\ge\ell+2\).
+Write \(D_L\) for the target below \(\ell\), set \(w=m+1\),
+and use
+\[
+ U=(D_L+d_\ell q_\ell+C)\alpha+Y_U\pmod1,\qquad
+ Y_U\in\overline{\mathcal J_w(1)}.
+\]
+At a coding endpoint use any nested sequence of legal
+prefix closures. Since \(B_\varepsilon=\sum_i\varepsilon_i b_i
+<9q_\mu<q_\ell\), where \(\varepsilon_0=1\), and the
+target is legal through \(\ell\), one has
+\[
+ 0<R_\varepsilon=d_\ell q_\ell+D_L-B_\varepsilon
+        <q_{\ell+1}.
+\]
+These bounds absorb all incoming vertex carries in the
+forward and reflected lower words.
+
+For an anchored table entry the middle inputs are a base
+\(b\) and repeated step \(d\), with all \(b+jd\) and
+\(C-b-jd\) legal on \([\ell+2,m]\). These are formal word
+identities in the two consecutive denominators in the
+core. They therefore hold for the actual denominators
+and retain their stated digit sums. Compare with the
+zero-input middle word, placing the same guard in every
+coordinate and prescribing the same actual terminal
+digit \(\tau_i\) in both products. Choose \(p=w+10\) or
+\(p=w+11\) to give the sign of the oriented target tail
+\(Y_U\), with either inward sign at zero. Since
+\(p\ge w+10\),
+\[
+ 10e_p\le (10/16)e_{w+1}.
+\]
+Thus the summed guard tail \(Y_\varepsilon\) and the
+reflected tail \(Y_U-Y_\varepsilon\) lie strictly in the
+common narrower interval \(\mathcal J_w(1)\).
+This covers a positive continuation at \(m+1\) when its
+ambient cap permits it.
+
+The common zero place \(\ell+1\) separates both middle
+words from the lower words \(B_\varepsilon,R_\varepsilon\).
+The guard and terminal digits of each independent
+coordinate are separated from its inputs by vacant places.
+Consequently both refinement products are legal and are
+coordinatewise translates with the same remaining tails.
+In \eqref{eq:clean-core-tail} the lower and upper terms
+cancel under this translation, leaving the two signed
+middle counts of the certificate. The identity holds
+on a full-measure set because each vertex tail is
+nonconstant in the base coordinate. This applies for
+every terminal tuple, even when the ambient terminal
+cap exceeds two.
+
+\medskip\noindent\textit{Zero stretches.}\enspace
+At incoming depth \(\mu\) put \(h=\mu+8\),
+\(D=h+d_0\), and \(w=D+1\). Use \(d_0\le14\) from the
+corresponding formal zero table below. Set \(p=w+8\) and
+\(\nu=w+L_A\). The hypothesis for this construction is
+\[
+ U=C_0\alpha+Y_U\pmod1,\qquad
+ |C_0|\le q_\mu,\quad C_0\in\mathbb Z,\quad
+ |Y_U|\le 2e_{p+8}.
+\]
+A target stretch of forty zeros beginning at \(\mu\)
+satisfies this hypothesis. Indeed \(p+9\le\mu+40\),
+so truncating at \(p+9\) leaves \(C_0\) below \(\mu\)
+and a tail of size at most \(e_{p+8}\).
+The inspected target depth and the outgoing refinement
+depth are distinct.
+
+In both products place a unit digit \(q_{\mu+6}\) in
+the base and a guard \(q_p\) in every coordinate. For an
+active middle layer let
+\(W_j=b+jd\) and \(H_j=q_D-W_j\). The reference retains
+the layer-zero middle base and has zero middle steps.
+The formal table ensures that the two words have support
+in \([h+2,D-1]\), that \(H_j\ne0\), and that their lowest
+reflected indices \(m_j\) have common parity within the
+witness. Set
+\[
+ B=q_{\mu+6}+\sum_i\varepsilon_i b_i,\qquad B'=B-C_0 .
+\]
+The Fibonacci lower growth bound for consecutive
+denominators gives \(q_{\mu+6}>13q_\mu\) and
+\(q_{\mu+8}-q_{\mu+6}\ge q_{\mu+7}>13q_\mu\).
+Thus \(0<B,B'<q_{\mu+8}\).
+Take the same \(a\in\{\mu+8,\mu+9\}\) of the common
+parity in every layer, including the reference. Then
+\[
+ H_j-B'=(H_j-q_{m_j})+
+       \sum_{i=a+1,a+3,\ldots,m_j-1}c_i q_i+(q_a-B').
+\]
+The lower word ends below \(a\), and the bridge comprises
+saturated digits on one parity. If subtraction of one
+digit at \(m_j\) leaves a positive digit there, it is
+strictly below its cap and admits the last saturated bridge
+digit. The words are therefore legal and their position \(D\)
+is zero. The digit sum contributed by the bridge is the
+actual cap sum over its displayed positions. The lower
+correction is common to the matched pair at each vertex.
+On the all-one core the bridge phase is the signed
+difference of \(\lfloor(m_j-h)/2\rfloor\). On the
+alternating core this term is multiplied by the cap
+\(c_{m_j-1}\), constant over the layers of the witness.
+These are exactly the two zero-table conventions.
+
+In orientation \((-1)^w\), all the guard tails are
+positive. The target-tail bound gives
+\(|Y_U|\le e_p/8\), so the selected sum \(Y\) of the
+tails and \(Y-Y_U\) both have oriented values in
+\((0,10e_p)\). Since \(p=D+9\),
+\[
+ 10e_p\le (10/16)e_D.
+\]
+The forward and reflected real tails are \(Y\) and
+\(-E_D+Y_U-Y\). The point \(-E_D\) is the oriented
+upper endpoint \(e_D\) of the zero interval at \(w\).
+Both tails therefore lie strictly inside that true zero
+interval. Their high digit sums coincide between the
+two matched refinement products.
+This proof uses only legal low words and the true
+intervals. It gives the pairing for every genuine
+incoming product and every actual terminal group.
+
+\medskip\noindent\textit{Dictionaries and coverage.}\enspace
+For the all-one grammar at order three use the short
+tree and isolated-target witnesses of
+Theorem~\ref{thm:all-target-cubes}. The long-gap threshold
+is \(8\); its largest pending offset is \(9\).
+For a zero stretch one may use the following two
+repeated-step witnesses in relative indices at \(h\),
+with \(d_0=9\). An entry lists the occupied relative
+indices of the word:
+\[
+\begin{array}{c|c|c|c|c}
+j&W_j\ (b=q_{h+4})&H_j&W_j\ (b=q_{h+6})&H_j\\ \hline
+0&4&3,6,8&6&5,8\\
+1&4,6&3,8&4,7&5,7\\
+2&2,5,7&3,7&4,8&3,6\\
+3&2,5,8&3,5&4,6,8&3
+\end{array}
+\]
+The step in both columns is \(q_{h+6}\). The lowest
+reflected indices are odd relative to \(h\).
+The signed counts, including the bridge terms above,
+give \((1,1)\) and \((-2,-1)\), with determinant one.
+All word identities follow from the ordinary Fibonacci
+recurrence on the core.
+
+For orders four through eight use the all-one tables of
+Theorem~\ref{thm:uniform-reflection-orders-four-eight}.
+Their zero offsets are at most \(14\), the largest
+pending short offset is \(15\), and the largest accepted
+short offset is \(28\). On the alternating core use the
+tables of Theorem~\ref{thm:period12-reflected-high-gowers},
+taking the corresponding cap phase. There the pending
+offset is at most \(9\), and the long-gap threshold is
+\(9\) for every order. All caps needed for normalized
+middle words, the bridge and the short tree lie in the
+core.
+
+To route an arbitrary target, first inspect the forty
+places from \(\mu+8\) through \(\mu+47\).
+If they are all zero use the zero witness starting there.
+Otherwise take the earliest positive place on an all-one
+core, or the last place of its positive cluster on an
+alternating core. Such clusters have length at most two.
+The chosen anchor has a zero next to it on its upper side.
+Use the short tree while gaps are short. A pending
+prefix can end at most \(15\) places above the anchor
+on the all-one core and at most nine on an alternating
+core. If a long gap occurs, re-anchor at the preceding
+positive place. Look at most forty places further.
+If there is a next positive place in that range, use
+the isolated-target table. In the other case those forty
+places are zero and the zero witness starts just after
+the new anchor. If only short gaps are read, a certified
+prefix is reached in the prescribed depth of the tree.
+
+On an all-one core the last inspected place of the
+long-gap search is at most \(\mu+47+15+40=\mu+102\);
+on the alternating core it is at most \(\mu+48+9+40\).
+The corresponding zero-witness lower arithmetic also
+lies inside the core. The possible extra place needed
+to identify an alternating positive cluster lies inside
+the same core. The outgoing depth in every case is at
+most \(\mu+B_A\).
+
+\medskip\noindent\textit{Iteration.}\enspace
+Every accepted list of signed phase vectors spans
+\(\mathbb Z^2\), so one phase has distance at least
+\(\Lambda/K\) from an integer for an effective common \(K\).
+For example one can take \(K=2^{130}\) using the
+determinant bounds of the alternating dictionary.
+Group all children with a common terminal tuple.
+Such intervals have equal volume, and the two paired
+children have relative phase \(\mathrm e(\phi)\) with
+loss \(2-2|\cos(\pi\phi)|\ge4\|\phi\|^2\).
+The number in a group is at most
+\((A+1)^{(s+1)B_A}\).
+
+Let \(M_t\) denote the maximum modulus of the normalized
+cube integral over depth-\(t\) cylinder products.
+It is nondecreasing. If the selected witness has a later
+incoming depth \(\widetilde\mu\), use
+\(M_\mu\le M_{\widetilde\mu}\) before its contraction and
+use monotonicity again to reach \(\mu+B_A\).
+This applies to a late zero witness after a long gap.
+Thus a core interval gives
+\[
+ M_\mu\le(1-\kappa_{A,s}\Lambda^2)M_{\mu+B_A},
+ \qquad
+ \kappa_{A,s}=4K^{-2}(A+1)^{-(s+1)B_A}.
+\]
+Iterate over disjoint core intervals and use the unit
+bound at depth \(k\). This proves the estimate.
+A greedy selection from a set of \(V\) valid core starts
+gives at least \(V/B_A\) disjoint intervals, up to
+rounding. Finally \(q_k\le(A+1)^k\) converts linear
+abundance of cores into a power saving in \(q_k\).
+\end{proof}
+
+\begin{corollary}\label{cor:clean-core-aperiodic-arithmetic}
+Suppose a bounded cap word has a positive lower density
+of starts of these cores. For each fixed nontrivial phase
+pair, the full reflected weight on an integer interval
+of length \(H\) has power savings for the normalized
+\(U^s\) cube sums for \(3\le s\le8\), uniformly in the
+interval and the reflection parameter. It satisfies the
+uniform additive Fourier hypothesis as well. The digit progression
+count of Corollary~\ref{cor:high-order-integer-reflections} holds
+with a power saving for \(4\le s\le8\) and fixed digit modulus.
+In particular the transfer of
+Theorem~\ref{thm:bounded-high-type-one} applies for every
+\(\vartheta<25/43\).
+The hypothesis includes every bounded sequence in which
+the caps different from one have zero density, including
+arbitrary zero-density insertions of two.
+\end{corollary}
+
+\begin{proof}
+Orient each contributing integer cube with nonnegative
+steps and minimal base, and discard the cubes with a
+zero step at cost \(O_s(H^s)\).
+Choose \(t\) with \(q_t\asymp_A\sqrt H\) and fix the
+digits at and above \(t\) in every coordinate. The low
+words form consecutive integers of length \(q_t\) or
+\(q_{t-1}\), according to the first fixed high digit.
+Delete the product boxes crossing a boundary of the
+contributing domain, at cost \(O_{A,s}(q_tH^s)\).
+
+On a complete box, hold all later integer digits fixed
+between a chosen pair of prefixes with the same terminal
+digits. A given higher suffix completes both or neither,
+so the same normalized contraction holds in each
+nonempty terminal group. If the witness starts later than
+its core interval, monotonicity of the maximum over
+normalized nonempty refinements in the box connects those
+two depths before applying the contraction. The same
+maximum then connects the outgoing depth to the end
+of the core interval. This gives the counting-measure
+bound
+\[
+ O_{A,s}\bigl(\exp(-\kappa_{A,s}\Lambda^2J_\alpha(t))
+                  +H^{-1/2}\bigr)
+\]
+after normalization by \(H^{s+1}\).
+
+For the phase identity use \(k\) with \(q_k>N\) and
+\(U=N\alpha\). The true depth-\(k\) endpoints have negative
+orbit labels \(v-q_k\) and \(v-q_{k-1}-\iota q_k\).
+All sampled nonnegative vertices and reflections are
+therefore interior points. Local constancy transfers the
+paired circle identity to every counted tuple.
+A positive lower density gives \(J_\alpha(t)\gg_\alpha t\).
+Since \(t\gg_A\log H\), this proves integer power saving.
+To obtain arbitrary linear Fourier twists, apply the unit
+itself to the finitely supported integer weight. Its
+linear twist cancels in each cube. Embedding in a prime
+cyclic group of size \(\asymp_s H\) large enough that all
+supported cubes lift, the absolute normalized sum is
+at most its \(U^s\) norm. This proves the Fourier input.
+The same embedding and the progression counting argument of
+Corollary~\ref{cor:high-order-integer-reflections} use only this
+full-integer cube estimate for each of finitely many character pairs.
+
+For zero density of caps different from one, partition
+the positions from two into consecutive \(B_A\)-place
+intervals. Each exceptional cap destroys at most one of
+their all-one cores. Consequently \(J_\alpha(t)\ge
+\lfloor(t-2)/B_A\rfloor-o(t)\), giving the conclusion.
+The same count works for arbitrary bounded cap alphabets.
+\end{proof}
+
+\paragraph{Dependence on the cap word.}
+The front constant in the zero-density corollary can
+depend on the word. To see the obstruction to uniformity,
+allow a long initial block of caps two and then append
+any nonperiodic tail whose caps different from one have
+zero density. Choose depth \(k\) with all initial
+coefficients through \(a_{k+1}\) equal to two, and let
+\(Q=q_k\), \(N=Q-2\).
+For \(0\le n\le N\) the digits agree with those of the
+pure Pell system \(\beta=[0;\overline2]\). The congruence
+\(q_i+p_i\equiv1\bmod2\) there gives
+\[
+ z_\beta(n)\equiv n+\lfloor(n+1)\beta\rfloor\bmod2 .
+\]
+For \(1\le r<Q\), the two floors for \(r\) and \(Q-r\)
+sum to \(p_k-1\). This follows by comparing \(r\beta\)
+with \(rp_k/Q\) and using
+\(|Q\beta-p_k|<1/(2Q)\).
+Thus the reflected phase pair \((1/2,1/2)\) is constant
+on these \(Q-1\) integer arguments.
+
+In the actual circle coding take \(U=N\alpha\).
+Both types of depth-\(k\) cylinder contain the symmetric
+tail \((-e_k,e_k)\), because \(a_{k+1}=2\).
+On its translates centered at \(n\alpha\), \(0\le n\le N\),
+both low words stay fixed, so the same unit phase holds.
+Their total measure is \(2e_k(Q-1)\).
+Since \(q_{k+1}/Q\le5/2\) and \(e_{k+1}/e_k<1\),
+the convergent determinant gives \(Qe_k>2/7\).
+For \(Q\ge16\) the measure is greater than \(15/28\),
+forcing the mean modulus and hence every \(U^s\) norm
+to be at least \(1/14\). Arbitrarily late onset of a
+positive core count is therefore an actual obstruction
+to a uniform front constant across this family.
+
+\paragraph{Upper density of core starts.}
+For a fixed bounded cap word, a uniform Haar power saving
+at any order \(s\ge2\) for a given phase pair already
+implies the reflected additive Fourier power saving.
+Indeed, at \(Q=q_k\asymp H^{1/4}\) write \(f=F_{k,U}\)
+and \(C_f(t)=\int f(x+t)\overline{f(x)}\,dx\).
+Monotonicity of the Gowers norms and Parseval give
+\(\|C_f\|_2^2=\|f\|_{U^2}^4\ll Q^{-\eta}\) for a
+fixed \(0<\eta\le1\). Also \(C_f\) is \(O(Q)\)-Lipschitz
+since \(f\) has \(O(Q)\) jumps, uniformly in \(U\).
+Take \(R=\lfloor Q^{1-\eta/8}\rfloor\).
+Bad approximation separates \(r\alpha\), \(1\le r<R\),
+by \(\gg 1/R\). Compare each \(|C_f(r\alpha)|^2\)
+with its average over an arc of radius \(Q^{-1-\eta/8}\).
+The arcs are disjoint, the Lipschitz error is
+\(O(Q^{-\eta/8})\), and their integral contribution
+after normalization is \(O(Q^{-3\eta/4})\).
+One van der Corput inequality on the integer interval
+of length \(H\) now gives the Fourier bound. Each side
+has high-word boundary cost \(O(R/Q+R/H)\), and the
+remaining \(O(Q)\)-jump function is integrated along
+the base rotation at cost \(O(QH^{-1/2})\), using
+bad approximation and Erd\H{o}s--Tur\'an. The twist
+acquires only a constant factor after the difference,
+and the surviving shift average is the preceding one
+with \(U=N\alpha\).
+
+Now concatenate alternating constant-one and
+constant-two blocks of lengths \(2^{2^r}\).
+The all-one core starts have positive upper density.
+At the end of a constant-two block the preceding length
+is \(J=o(j)\), where \(j\) is its even end depth.
+Theorem~\ref{thm:obstruction} gives, for the half-integer
+phase pair, a Fourier lower bound
+\(\gg q_j/(q_J+2)=q_j^{1-o(1)}\) on the reflection
+\(N=q_j-2\). Consequently this single bounded
+nonperiodic word has neither the Fourier power saving
+nor a uniform Haar Gowers power saving for that pair.

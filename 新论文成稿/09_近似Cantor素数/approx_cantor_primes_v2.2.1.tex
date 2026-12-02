@@ -1,0 +1,774 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\NEW}{\textup{[new]}}
+\newcommand{\QUOTED}{\textup{[quoted]}}
+\newcommand{\CHECK}{\textbf{[CHECK]}}
+\newcommand{\REV}{\textbf{[REVIEW]}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\NOTSEEN}{\textup{[original not seen]}}
+
+\title[Approximate Cantor primes, v2]{Approximate Cantor primes: an unconditional asymptotic beyond the single-class range for unions of legal tails}
+\date{\today}
+
+\begin{document}
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\centering\large\bfseries INTERNAL DRAFT v2.2 --- not for distribution\\[2pt]
+\normalfont\small Items marked \NEW{} are proved here. \QUOTED{} items are standard results taken from the literature, and
+\NOTSEEN{} means we have only seen them quoted in secondary sources.
+\begin{itemize}
+\item Lemma~\ref{lem:linf} and the assembly of v1 were checked line by line by a second reader.
+\item The $L^2$ refinement of \S\ref{sec:proof} was proposed by the second reader and checked independently by a third.
+\item Proposition~\ref{prp:tree} was certified rigorously and independently by a second reader, using interval and integer
+arithmetic.
+\item Appendix~\ref{app:hux}, Huxley's estimate for prime-power moduli uniformly in $T$, was written by the second reader and
+checked by a third. It makes parts (ii) and (ii$'$) of the main theorem unconditional, given standard quoted inputs.
+\item Theorem~\ref{thm:head} depends on Lemma~\ref{lem:head}, which is only sketched.
+\end{itemize}}}
+\end{center}
+\vspace{1em}
+
+\begin{abstract}
+Call a prime $p$ \emph{$k$-tail legal} if the last $k$ ternary digits of the period of $1/p$ lie in $\{0,2\}$. This holds
+exactly when $p\bmod3^k$ lies in a certain set of $2^{k-1}$ residue classes. Write $Q=3^m$ and $k=\lfloor\beta m\rfloor$. We
+prove, unconditionally, that the number of $k$-tail-legal primes in $(Q,\frac32Q)$ is asymptotic to its expected value for
+every fixed $\beta<0.5150$.
+\begin{itemize}
+\item Without computer assistance the range is $\beta<4/(9-18\delta_0)=0.5114\ldots$.
+\item The zero-density input is Huxley's estimate for a single prime-power modulus, uniformly in $T$. We prove it in
+Appendix~\ref{app:hux} from the standard mean-value, fourth-moment and zero-detection theorems.
+\item With only the classical exponent $12/5$ one gets $0.5013$, and $0.4794$ without computer assistance.
+\end{itemize}
+Here $\delta_0=\frac12\log_3(2/\sqrt3)=0.06546\ldots$. For comparison:
+\begin{itemize}
+\item the classical single-class range is $5/12$;
+\item a recent preprint reaches $13/30$ for a single class;
+\item GRH gives $0.7304$.
+\end{itemize}
+There are two ingredients. The first is a bound for multiplicative characters to the modulus $3^i$ on the $0/1$-digit set,
+with saving $\sqrt2(\sqrt3/2)^{\lfloor i/2\rfloor}$, obtained by $3$-adic linearisation, Cauchy--Schwarz and Parseval. The
+second is an interpolation, at each height $\sigma$, between this $L^\infty$ bound and the $L^2$ bound coming from Parseval
+over all characters. We also show how much of the range is due to each ingredient (Remark~\ref{rem:contrib}). A head
+condition (legal leading digits) can be added in a smaller range.
+
+A computer-assisted refinement of the first ingredient (Proposition~\ref{prp:tree}, rigorously certified) raises the saving to
+$3^{-0.0941i}$. This gives $0.5150$ (and $0.5013$ with the exponent $12/5$ alone).
+
+On novelty: we have not found in the literature an unconditional asymptotic for primes in a union of many residue classes to a
+single (prime-power) modulus beyond the single-class range. The part of our argument that does not use the digit structure
+is a standard $L^2$ argument over characters (Remark~\ref{rem:contrib}). We claim novelty only for the digit-set input and for
+the resulting ranges.
+\end{abstract}
+
+\maketitle
+
+\section{Setting and results}
+
+Let $Q=3^m$ and let $p\in(Q,\frac32Q)$ be prime, $p>3$.
+\begin{itemize}
+\item \emph{Tail.} By an equivalence observed in an internal report, the last $k$ digits of the period of $1/p$ are legal
+(in $\{0,2\}$) if and only if $-(2p)^{-1}\bmod3^k$ has all its ternary digits in $\{0,1\}$. Since $-(2p)^{-1}$ is a unit, its
+last digit is then $1$. Put
+\[
+D_k=\Bigl\{1+\sum_{1\le i<k}\varepsilon_i3^i:\ \varepsilon_i\in\{0,1\}\Bigr\},\qquad
+\mathcal A_k=\{-(2d)^{-1}\bmod3^k:\ d\in D_k\}.
+\]
+The tail condition is $p\bmod3^k\in\mathcal A_k$. We have $|\mathcal A_k|=2^{k-1}$, and every element of $\mathcal A_k$ is
+$\equiv1\pmod3$. The equivalence was checked numerically for $k\le9$ on $2\cdot10^5$ primes, directly from the long division.
+\item \emph{Head.} The first $L$ digits of $1/p$ after the leading zeros are legal if and only if $v=3^m/p$ lies in the
+level-$L$ Cantor approximation $C_L\cap(\frac23,1)$. This is a union of $2^{L-1}$ intervals of length $3^{-L}$.
+\end{itemize}
+For a character $\chi$ modulo $3^k$ we have
+$\sum_{a\in\mathcal A_k}\chi(a)=\chi(-1)\overline{\chi}(2)\sum_{d\in D_k}\overline\chi(d)$.
+
+\begin{lemma}[$L^\infty$ saving, \NEW]\label{lem:linf}
+Let $\chi$ be a character modulo $3^k$ of conductor $3^i$ with $i\ge2$. Then
+\[
+\Bigl|\sum_{d\in D_k}\chi(d)\Bigr|\le\sqrt2\,\bigl(\tfrac{\sqrt3}2\bigr)^{\lfloor i/2\rfloor}|D_k| .
+\]
+For conductor $3$ (the character $\chi_{-3}$) the sum equals $|D_k|$, since $D_k\subset1+3\mathbb Z$.
+\end{lemma}
+
+The bound is nontrivial only for $i\ge6$. For $i=2,\dots,5$ it exceeds the trivial bound, which does not matter for the
+asymptotic applications below.
+
+\begin{theorem}[main theorem, \NEW]\label{thm:tail}
+Put $k=\lfloor\beta m\rfloor$ and $\delta_0=\frac12\log_3(2/\sqrt3)$.
+\begin{enumerate}
+\item[(i)] With the input (I1), and without any hypothesis on zeros: if $\beta<5/(12-24\delta_0)=0.47944\ldots$, then, as
+$m\to\infty$,
+\begin{equation}\label{eq:asym}
+\#\{p\in(Q,\tfrac32Q):\ p\bmod3^k\in\mathcal A_k\}=(1+o(1))\,\frac{|\mathcal A_k|}{\varphi(3^k)}\bigl(\pi(\tfrac32Q)-\pi(Q)\bigr).
+\end{equation}
+\item[(i$'$)] With (I1) and Proposition~\ref{prp:tree} (computer-assisted, rigorously certified), \eqref{eq:asym} holds for
+$\beta<0.5013$.
+\item[(ii)] With (I1) and (I1$'$), which hold for $q=3^k$ by Appendix~\ref{app:hux}, \eqref{eq:asym} holds for
+$\beta<4/(9-18\delta_0)=0.51140\ldots$.
+\item[(ii$'$)] With in addition Proposition~\ref{prp:tree}, \eqref{eq:asym} holds for $\beta<0.51508$. This is now the main
+result.
+\end{enumerate}
+For (i$'$) and (ii$'$), replace $\sqrt2\,\lambda_i$ in Lemma~\ref{lem:coef} by the constant of Proposition~\ref{prp:tree}; see the
+remark after that proposition.
+\end{theorem}
+
+\begin{theorem}[\NEW]\label{thm:mixed}
+Let $L=\lfloor\alpha m\rfloor$ and $k=\lfloor\beta m\rfloor$ with $\alpha,\beta\ge0$, $\alpha+\beta<\frac12$, and
+\[
+(\beta+2\alpha)\bigl(12(\alpha+\beta)-5\bigr)<24\,\delta_0\,\beta(\alpha+\beta).
+\]
+Assume (I1) and (I2$'$). Then the number of primes $p\in(Q,\frac32Q)$ satisfying both the head-$L$ and the tail-$k$ condition
+is asymptotic to
+\[
+\frac{|\mathcal A_k|}{\varphi(3^k)}\int_Q^{3Q/2}1_{C_L}(3^m/u)\,\frac{du}{\log u}.
+\]
+For $\alpha=0$ the condition reads $\beta<5/(12-24\delta_0)$. For $\alpha=0.1$ it gives $\beta<0.3547$, against $0.3349$ in v1.
+\end{theorem}
+
+\begin{theorem}[conditional on Lemma~\ref{lem:head}]\label{thm:head}
+Suppose the head Mellin transform has a saving $|\gamma|^{-\delta_0}$ (Lemma~\ref{lem:head}, sketched in \S\ref{sec:head}).
+Then, using only the $L^\infty$ form of the argument, the asymptotic of Theorem~\ref{thm:mixed} holds for
+$(\alpha+\beta)(\frac65-\delta_0)<\frac12$, i.e.\ $\alpha+\beta<0.44071$. The $L^2$ refinement has not been worked out in this
+setting.
+\end{theorem}
+
+\begin{remark}[known ranges, for comparison]\label{rem:known}
+\begin{itemize}
+\item \emph{Single class, asymptotic, classical.} $3^k\le x^{5/12-\varepsilon}$, from Huxley's density estimate together with
+the absence of exceptional zeros (Banks--Shparlinski, arXiv:1605.07553, Thm~3.5).
+\item \emph{Single class, asymptotic, preprint.} Chen--Gupta--Li (arXiv:2507.08296, Cor.~1.5) obtain the asymptotic in
+short intervals for $q=p^n$ with $p\le(\log x)^A$ whenever $h/\varphi(q)\ge x^{17/30+\varepsilon}$. Taking $h\asymp x$, this
+gives single classes up to $q\le x^{13/30-\varepsilon}$, and $13/30=0.4333$.
+\item \emph{Single class, lower bound of the correct order.} Up to $x^{0.4736}$ (Banks--Shparlinski, as cited in
+Baier--Pujahari, arXiv:2107.04348). Summing over classes gives a lower bound, but not an asymptotic, for unions in the same
+range.
+\item \emph{Dirichlet GRH.} $\beta(2-\log_32)<1$, i.e.\ $\beta<0.7304$. The $L^2$ bound of \S\ref{sec:proof}, applied to
+zeros on $\sigma=\frac12$, reproduces exactly this condition.
+\item \emph{This paper, asymptotic for the union.}
+\begin{itemize}
+\item Unconditional: $0.5013$, using (I1) and the certified Proposition~\ref{prp:tree}; $0.4794$ without computer assistance.
+\item With (I1$'$), proved for $q=3^k$ in Appendix~\ref{app:hux}: $0.5150$, and $0.5114$ without computer assistance.
+\end{itemize}
+\end{itemize}
+\end{remark}
+
+\begin{remark}[what each ingredient contributes]\label{rem:contrib}
+Replace Lemma~\ref{lem:linf} by the trivial bound, i.e.\ $\delta_0$ by $0$. The argument of \S\ref{sec:proof} then applies to
+\emph{any} union of $\asymp q^{\log_32}$ classes modulo $q=3^k$. Near $\sigma=1$ one uses (I2$'$) in place of the factor
+$\lambda_i$, and Parseval modulo $q$ in place of Lemma~\ref{lem:coef}. It gives:
+\begin{itemize}
+\item with (I1) alone, exactly $5/12$: the $L^2$ step gives nothing over $L^\infty$ when the density exponent is constant;
+\item with (I1) and (I1$'$), $0.4870$.
+\end{itemize}
+So the digit structure, through Lemma~\ref{lem:linf}, is responsible for $5/12\to0.4794$ in~(i) and for $0.4870\to0.5114$
+in~(ii). The remaining improvement in~(ii) comes from Parseval and the size of $\mathcal A_k$.
+
+With the computer-assisted saving $\delta_1=0.0941$ of Proposition~\ref{prp:tree}, the ranges become $0.5013$ in~(i) and
+$0.5150$ in~(ii).
+
+A larger saving would give the following ranges (script \texttt{beta\_delta.py}):
+\begin{itemize}
+\item $\delta=0.158$: $\beta<0.5416$ with the profile of (ii), and $0.5615$ if one also uses Montgomery's $3/(2-\sigma)$ for
+$\sigma\le\frac34$;
+\item $\delta\approx0.19$, the numerically observed value: $\beta<0.5583$.
+\end{itemize}
+\end{remark}
+
+\section{Proof of Lemma~\ref{lem:linf}}
+
+Since $\chi$ depends only on $d\bmod3^i$, and $D_k\bmod3^i$ covers $D_i$ exactly $2^{k-i}$ times, it suffices to treat
+$k=i$, i.e.\ $\chi$ primitive modulo $3^k$ with $k\ge2$.
+
+Let $J=\lceil k/2\rceil$ and $K=\lfloor k/2\rfloor$, so that $J+K=k$, $J\ge K\ge1$, $2J\ge k$ and $J\le k-1$. Every
+$d\in D_k$ can be written uniquely as $d=x+3^Jy$ with
+\[
+x\in D_J,\qquad y\in\mathcal Y_K:=\Bigl\{\sum_{i<K}\varepsilon_i3^i:\varepsilon_i\in\{0,1\}\Bigr\},\qquad
+|\mathcal Y_K|=2^K .
+\]
+
+\emph{Linearisation.} Since $2J\ge k$, we have $(1+3^Jz)(1+3^Jz')\equiv1+3^J(z+z')\pmod{3^k}$. Hence $z\mapsto\chi(1+3^Jz)$ is
+an additive character of $\mathbb Z/3^K$, say $\chi(1+3^Jz)=\e(bz/3^K)$. Taking $z=3^{K-1}w$ gives the points $1+3^{k-1}w$.
+These form the kernel of reduction $(\mathbb Z/3^k)^*\to(\mathbb Z/3^{k-1})^*$, on which $\chi$ is nontrivial because $\chi$ is
+primitive. So $\e(bw/3)$ is nontrivial, i.e.\ $3\nmid b$. Writing $\bar x$ for the inverse of $x$ modulo $3^K$, we get
+\[
+\chi(x+3^Jy)=\chi(x)\,\chi(1+3^Jy\,x^{-1})=\chi(x)\,\e\Bigl(\frac{b\,y\,\bar x}{3^K}\Bigr),
+\qquad\text{hence}\qquad
+S:=\sum_{d\in D_k}\chi(d)=\sum_{x\in D_J}\chi(x)\,R_K(b\bar x),
+\]
+where $R_K(v)=\sum_{y\in\mathcal Y_K}\e(vy/3^K)$.
+
+\emph{Cauchy--Schwarz and Parseval.} By Cauchy--Schwarz,
+$|S|^2\le|D_J|\sum_{x\in D_J}|R_K(b\bar x)|^2$. The map $x\mapsto x\bmod3^K$ from $D_J$ onto $D_K$ is $2^{J-K}$-to-one, and
+$x\bmod3^K\mapsto b\bar x\bmod3^K$ is injective. Hence
+\[
+\sum_{x\in D_J}|R_K(b\bar x)|^2\le2^{J-K}\sum_{v\bmod3^K}|R_K(v)|^2=2^{J-K}\cdot3^K\cdot2^K .
+\]
+The last equality is Parseval: the elements of $\mathcal Y_K$ are distinct modulo $3^K$. With $|D_J|=2^{J-1}$ this gives
+$|S|^2\le2^{2J-1}3^K$. Since $|D_k|=2^{J+K-1}$,
+\[
+|S|/|D_k|\le\sqrt2\,(3^{1/2}/2)^K .
+\]
+\qed
+
+\begin{remark}
+\begin{itemize}
+\item \emph{Moments.} Hölder's inequality with the fourth moment gives the same exponent: $\sum_v|R_K(v)|^4=3^K6^K$, because
+sums of two $0/1$-digit numbers produce no carries. Higher moments are worse. So $\delta_0$ is the limit of this one-step
+argument.
+\item \emph{Where the loss is.} The loss lies entirely in extending $\sum_{x\in D_J}|R_K(b\bar x)|^2$ to all
+$v\bmod3^K$. Numerically, for $k=12$, the sum is about $1.4\,|D_J|2^K$, roughly $17$ times smaller than the bound. A bound
+$\ll3^{\varepsilon K}|D_J|2^K$ would raise $\delta$ to $\frac14\log_32=0.158$.
+\item \emph{True saving.} The observed saving is about $3^{-0.19i}$ (Table~\ref{tab:linf}).
+\end{itemize}
+\end{remark}
+
+\section{Inputs}
+
+\emph{Standard inputs} \QUOTED. For a character $\chi$ write $N_\chi(\sigma,T)$ for the number of zeros
+$\rho=\beta_\rho+i\gamma$ of $L(s,\chi)$ with $\beta_\rho\ge\sigma$ and $|\gamma|\le T$, and put
+$N_q(\sigma,T)=\sum_{\chi\bmod q}N_\chi(\sigma,T)$, a \emph{single} modulus.
+\begin{itemize}
+\item[(I0)] \emph{Zero count.} $N_\chi(0,T)\ll T\log(q(T+2))$ for $\chi\bmod q$ (Davenport, Ch.~16).
+\item[(I1)] \emph{Huxley's exponent $12/5$ for a single modulus.} For $\frac12\le\sigma\le1$, $q\ge2$ and $T\ge2$, and every
+$\varepsilon>0$,
+\[
+N_q(\sigma,T)\ll_\varepsilon(qT)^{(\frac{12}5+\varepsilon)(1-\sigma)} .
+\]
+This is stated in three places:
+\begin{itemize}
+\item Thorner--Zaman (arXiv:2108.10878, Thm~2.1), as following from Huxley (Acta Arith.\ 26 (1975), 435--444) and Jutila
+(Math.\ Scand.\ 41 (1977), 45--62);
+\item Banks--Shparlinski (arXiv:1605.07553, (3.3)), in the form $(qT)^{\frac{12}5(1-\sigma)}(\log qT)^{O(1)}$, citing Huxley and
+Iwaniec--Kowalski (18.13);
+\item Chen--Gupta--Li (arXiv:2507.08296, \S1), as Huxley's exponent ``uniformly in $q$ and $T$''.
+\end{itemize}
+Huxley's paper itself: \NOTSEEN.
+\item[(I1$'$)] \emph{Huxley's $\sigma$-dependent estimate for a single modulus.} For $\frac34\le\sigma\le1$,
+\[
+N_q(\sigma,T)\ll(qT)^{\frac{3(1-\sigma)}{3\sigma-1}+o(1)} .
+\]
+This is Chen--Gupta--Li, (1.5). There it is deduced from the $qT$-form of the Halász--Montgomery--Huxley large values estimate,
+their (1.3), with a citation of Huxley (1975). We have found this exact single-modulus statement \emph{only} in this preprint.
+The derivation is the standard one: the Halász--Montgomery inequality for the family $\{(\chi,t):\chi\bmod q,\ |t|\le T\}$, with
+the bound $|L(it,\psi)|\ll(q(|t|+1))^{1/2+o(1)}$, followed by Huxley's subdivision, with $qT$ in place of $T$.
+
+Subdividing only in $t$ works only for $T\ge q^{(1-\sigma)/(4\sigma-2)+\varepsilon}$, which does not cover our $T=q^{o(1)}$. For
+\emph{prime-power} moduli, Appendix~\ref{app:hux} subdivides in the character group as well, along the filtration by conductors,
+and proves (I1$'$) on $[\frac34,\frac56]$, and $2(1-\sigma)$ on $[\frac56,1]$, uniformly in $T\ge2$. This is all that is needed
+here, from the standard inputs (M), (F), (Z), (Mo). So for $q=3^k$ we do not rely on the preprint. It is \emph{not} the hybrid
+$(Q^2T)$ estimate for $\sum_{q\le Q}\sum^*_\chi$.
+\item[(I2)] \emph{Zero-free regions for Theorem~\ref{thm:tail}.} For $\chi\bmod3^i$, $L(s,\chi)\ne0$ in
+$\sigma\ge1-c/\log(3^i(|t|+2))$ (Landau). There is no exceptional zero: $(\mathbb Z/3^i)^*$ is cyclic, so its unique real
+nonprincipal character is induced by $\chi_{-3}$, whose modulus is fixed.
+\item[(I2$'$)] \emph{Zero-free region for Theorem~\ref{thm:mixed}.} Iwaniec (Invent.\ Math.\ 23 (1974), Thm~2), for moduli
+with bounded core: $L(s,\chi)\ne0$ for $\sigma\ge1-c(\mathcal L\log\mathcal L)^{-3/4}$, $\mathcal L=\log(3^i(|t|+3))$, uniformly
+in $i$ and $t$. We know it as quoted in Banks--Shparlinski (arXiv:1605.07553, \S3.2; arXiv:1801.10276, Remark~7.3)
+\NOTSEEN. The $2/3$-exponent region of Banks--Shparlinski (Thm~3.2, Cor.~3.4) holds only for $|t|\le q^C$, with $\log q$ in the
+denominator, so it does not cover small conductors at height $x^\alpha$.
+\item[(I3)] \emph{Explicit formula with a smooth weight.} Let $\eta=\exp(-\sqrt{\log x})$, $A=\lceil\sqrt{\log x}\rceil$ and
+$h=\eta/(2A)$. Let $\nu$ be the probability measure on $[e^{-h},e^{h}]$ that is uniform in $\log v$. Define
+$w=1_{[e^{\eta/2},\frac32e^{-\eta/2}]}\ast\nu^{\ast A}$ (multiplicative convolution).
+\begin{itemize}
+\item \emph{Support and plateau.} $w$ is supported in $[1,\frac32]$ and equals $1$ on $[e^{\eta},\frac32e^{-\eta}]$.
+\item \emph{Mellin transform.} Since $\int v^s\,d\nu(v)=\sinh(sh)/(sh)$, we have
+$|\hat w(s)|\ll|s|^{-1}\bigl(2A/(\eta|s|)\bigr)^{A}$ for $\Re s\in[0,1]$.
+\item \emph{Explicit formula.} $\psi_w(x,\chi):=\sum_n\Lambda(n)\chi(n)w(n/x)=\delta_\chi\hat w(1)x-\sum_\rho\hat w(\rho)x^\rho+O(\log^2(qx))$.
+\item \emph{Truncation.} At $|\gamma|\ge T:=\exp(3\sqrt{\log x})$ we have $|\hat w(\rho)|\le x^{-2+o(1)}$. So the zeros with
+$|\gamma|>T$ of all $\varphi(q)$ characters contribute $\ll qT\log(qT)\,x^{-1+o(1)}$, which is negligible for $q\le x^{1-\varepsilon}$.
+\end{itemize}
+A weight with a fixed number of derivatives does \emph{not} suffice: with $A$ fixed, the tail is about
+$x^\beta e^{(3-2A)\sqrt{\log x}}$, because the $\varphi(q)\approx x^\beta$ characters are not absorbed. We chose
+$\log T\asymp\sqrt{\log x}$ on purpose; a choice $T=x^\varepsilon$ would make the zero-free region at height $T$ worth only a
+constant factor.
+\end{itemize}
+
+\section{Proof of Theorem~\ref{thm:tail}}\label{sec:proof}
+
+Put $q=3^k$, $x=Q$, $u_i=i\log3/\log x\in[0,\beta]$, and write $\ell=\log_3(3/2)=1-\log_32$. The identity
+\begin{equation}\label{eq:id}
+\ell+2\delta_0=\log_3\Bigl(\frac32\cdot\frac2{\sqrt3}\Bigr)=\frac12
+\end{equation}
+will fix the place of the bottleneck.
+
+\emph{Smoothing.} The sharp count differs from the smooth one only on two transition intervals of relative length $O(\eta)$.
+By Brun--Titchmarsh, applied to each class modulo $q\le x^{1-\varepsilon}$ on intervals of length $\eta x\ge qx^{\varepsilon}$,
+these contribute $\ll\eta|\mathcal A_k|x/(\varphi(q)\log x)$. The passage $\psi\to\pi$ and prime powers are standard.
+
+\emph{Character expansion.} Write $c_\chi=\sum_{a\in\mathcal A_k}\overline\chi(a)$. Then
+\[
+\sum_{a\in\mathcal A_k}\psi_w(x;q,a)=\frac1{\varphi(q)}\sum_{\chi\bmod q}c_\chi\,\psi_w(x,\chi).
+\]
+\begin{itemize}
+\item The principal character gives the main term $|\mathcal A_k|\hat w(1)x/\varphi(q)$.
+\item $\chi_{-3}$ contributes $o(|\mathcal A_k|x/\varphi(q))$, by the prime number theorem for the fixed modulus $3$.
+\item The $O(\log^2(qx))$ terms contribute at most $\varphi(q)\log^2(qx)/x$ relative to the main term, which is negligible.
+\end{itemize}
+So it suffices to show that
+\begin{equation}\label{eq:goal}
+\mathcal E:=\frac1{|\mathcal A_k|\,x}\sum_{i=2}^k\ \sum_{\chi\ {\rm cond}\ 3^i}|c_\chi|\sum_{|\gamma|\le T}x^{\beta_\rho}=o(1).
+\end{equation}
+A character of conductor $3^i$ is induced by a primitive $\chi'\bmod3^i$ and has the \emph{same} $L$-function, since
+$\chi'(3)=0$. Write $N_i(\sigma)=N_{3^i}(\sigma,T)$.
+
+\begin{lemma}[two bounds for the coefficients, \NEW]\label{lem:coef}
+For $2\le i\le k$:
+\begin{itemize}
+\item[(L$^\infty$)] $|c_\chi|\le\sqrt2\,\lambda_i\,|\mathcal A_k|$ with $\lambda_i=(\sqrt3/2)^{\lfloor i/2\rfloor}\le
+\sqrt2\,3^{-\delta_0 i}$, for every $\chi$ of conductor $3^i$;
+\item[(L$^2$)] $\sum_{\chi\ {\rm cond}\ 3^i}|c_\chi|^2\le(2/3)^{k-i}\varphi(q)|\mathcal A_k|$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(L$^\infty$) is Lemma~\ref{lem:linf}. For (L$^2$): $\mathcal A_k\bmod3^i$ covers $\mathcal A_i$ exactly $2^{k-i}$ times, so
+$c_\chi=2^{k-i}c'_{\chi'}$ with $c'_{\chi'}=\sum_{a\in\mathcal A_i}\overline{\chi'}(a)$. Parseval modulo $3^i$ gives
+$\sum_{\chi'\bmod3^i}|c'_{\chi'}|^2=\varphi(3^i)|\mathcal A_i|$. Hence the sum is at most
+$4^{k-i}\varphi(3^i)2^{i-1}=(2/3)^{k-i}\varphi(3^k)2^{k-1}$. (The cruder bound $\varphi(q)|\mathcal A_k|$, from Parseval
+modulo $q$, would also suffice, since level $i=k$ turns out to be the worst one.)
+\end{proof}
+
+\emph{Taking the minimum at each height.} Fix $i$. For each $\chi$, partial summation gives exactly
+\[
+\sum_{|\gamma|\le T,\ \beta_\rho\ge\frac12}x^{\beta_\rho}=x^{1/2}N_\chi(\tfrac12,T)+\log x\int_{1/2}^1x^{\sigma}N_\chi(\sigma,T)\,d\sigma .
+\]
+Multiply by $|c_\chi|\ge0$ and sum over $\chi$ of conductor $3^i$. For each $\sigma$, the inner quantity
+$B_i(\sigma):=\sum_{\chi}|c_\chi|N_\chi(\sigma,T)$ satisfies \emph{both} of the following.
+\begin{itemize}
+\item By (L$^\infty$): $B_i(\sigma)\le\sqrt2\lambda_i|\mathcal A_k|N_i(\sigma)$.
+\item By Cauchy--Schwarz with weights $N_\chi$, then (L$^2$) and (I0):
+\[
+B_i(\sigma)\le\Bigl(\sum|c_\chi|^2N_\chi(\sigma,T)\Bigr)^{1/2}N_i(\sigma)^{1/2}
+\le|\mathcal A_k|\bigl(\tfrac43(\tfrac32)^iT\log(3^iT)\bigr)^{1/2}N_i(\sigma)^{1/2},
+\]
+where we used $(2/3)^{k-i}\varphi(q)/|\mathcal A_k|=\frac43(\frac32)^i$.
+\end{itemize}
+So $B_i(\sigma)\le\min(\cdot,\cdot)$ pointwise. This is legitimate because the identity above is exact and the weights are
+nonnegative. The only losses are the factor $\log x$, the logarithms in (I0) and (I1), and a factor $k\ll\log x$ from the sum
+over $i$.
+
+Zeros with $\beta_\rho<\frac12$, together with the term $x^{1/2}N_\chi(\frac12,T)$, are bounded by $x^{1/2}N_\chi(0,T)$. By the
+same Cauchy--Schwarz over all $\chi\bmod q$, their contribution to $\mathcal E$ is
+\[
+\ll x^{-1/2}\varphi(q)|\mathcal A_k|^{-1/2}T\log(qT)=x^{\beta(1-\frac12\log_32)-\frac12+o(1)} .
+\]
+This is a negative power of $x$ for $\beta<1/(2-\log_32)=0.7304$, the GRH range. In v1 the $L^\infty$ form with
+$(qT)^{6/5}$ was used here, which is worse than the trivial count.
+
+\emph{Exponents.} Let $g(\sigma)$ be the exponent of the density estimate used, $N_i(\sigma)\le(3^iT)^{g(\sigma)+o(1)}$. With
+$T=x^{o(1)}$, the contribution of level $i$ at height $\sigma$ to $\mathcal E$ is $x^{\Phi(\sigma,u_i)+o(1)}$, where
+\[
+\Phi(\sigma,u)=\min\bigl(E_\infty,E_2\bigr),\qquad
+E_\infty=\sigma-1+u\bigl(g(\sigma)-\delta_0\bigr),\qquad E_2=\sigma-1+\tfrac u2\bigl(\ell+g(\sigma)\bigr).
+\]
+By \eqref{eq:id}, $E_\infty\le E_2$ exactly when $g(\sigma)\le\frac12$. Let $\sigma_1$ be the point with $g(\sigma_1)=\frac12$.
+
+\begin{lemma}[the exponent lemma, \NEW]\label{lem:exp}
+\begin{enumerate}
+\item[(i)] Let $g(\sigma)=\frac{12}5(1-\sigma)$, so $\sigma_1=\frac{19}{24}$, and let $\beta<5/(12-24\delta_0)$.
+\item[(ii)] Let $g(\sigma)=\frac{12}5(1-\sigma)$ for $\sigma\le\frac34$ and $g(\sigma)=\frac{3(1-\sigma)}{3\sigma-1}$ for
+$\sigma\ge\frac34$, so $\sigma_1=\frac79$, and let $\beta<4/(9-18\delta_0)$.
+\end{enumerate}
+In either case:
+\begin{itemize}
+\item there is $\eta>0$ with $\Phi(\sigma,u)\le-\eta$ for $u\in[0,\beta]$ and $\sigma\in[\frac12,\sigma_1]$;
+\item for every $u_0>0$ there is $\eta'>0$ with $E_\infty(\sigma,u)\le-\eta'$ for $\sigma\in[\sigma_1,1]$ and $u\in[u_0,\beta]$.
+\end{itemize} The thresholds are
+$5/(12-24\delta_0)=0.479440$ and $4/(9-18\delta_0)=0.511402$.
+\end{lemma}
+
+\begin{proof}
+\emph{On $[\frac12,\sigma_1]$ we use $E_2$.} It is increasing in $u$. Its $\sigma$-derivative is $1+\frac u2g'(\sigma)$, and
+$|g'|\le\frac{12}5$ on $[\frac12,\frac34]$, $|g'|\le6/(3\sigma-1)^2\le3.84$ on $[\frac34,\frac79]$. So $E_2$ is increasing in
+$\sigma$ for $\beta<0.52$. Its maximum is therefore at $(\sigma_1,\beta)$, where by \eqref{eq:id}
+$E_2=-(1-\sigma_1)+\beta(\frac12-\delta_0)$. This is negative exactly when $\beta<(1-\sigma_1)/(\frac12-\delta_0)$, which gives
+$\frac5{24}/(\frac12-\delta_0)=5/(12-24\delta_0)$ and $\frac29/(\frac12-\delta_0)=4/(9-18\delta_0)$.
+
+\emph{On $[\sigma_1,1]$ we use $E_\infty$.} Here $g$ is convex (linear, respectively $3(1-\sigma)/(3\sigma-1)$), so $E_\infty$
+is convex in $\sigma$. Its maximum is at $\sigma_1$, where it equals the value just computed, or at $\sigma=1$, where it equals
+$-\delta_0u$.
+\end{proof}
+
+\emph{Conclusion.} Split the range of $\sigma$ into three parts.
+\begin{itemize}
+\item \emph{$\sigma\le\sigma_2:=\frac9{10}$.} There is a power saving $x^{-\eta}$. For $\sigma\le\sigma_1$ or $u_i\ge u_0$ it
+comes from Lemma~\ref{lem:exp}. Otherwise it comes trivially from $E_\infty\le\sigma_2-1+\frac12u_0<0$. The saving absorbs all
+logarithmic and $(qT)^{o(1)}$ losses. In case~(ii) we use (I1$'$) only on $[\frac34,\frac9{10}]$, where the exponent is
+uniformly negative, so its $o(1)$ is harmless.
+\item \emph{$\sigma\ge\sigma_2$, $u_i\ge u_0$.} We use (I1) in the $\varepsilon$-form, $g=(\frac{12}5+\varepsilon)(1-\sigma)$.
+Then $E_\infty=(1-\sigma)\bigl((\frac{12}5+\varepsilon)u-1\bigr)-\delta_0u$, which on $[\frac9{10},1]$ is $\le-\min(0.01,\delta_0u_0)$
+for $u\in[u_0,0.5115]$. Again we get a power saving.
+\item \emph{$\sigma\ge\sigma_2$, $u_i<u_0$ with $(\frac{12}5+\varepsilon)u_0<\frac12$.} This is the original argument. Here
+$x^{\sigma-1}(3^iT)^{g}\le\exp\bigl(-\frac12(1-\sigma)\log x\bigr)$, and by (I2), $1-\sigma\ge c/\log(3^iT)$.
+\begin{itemize}
+\item For $i\le\sqrt{\log x}$ this gives $\exp(-c'\sqrt{\log x})$, which beats $(\log x)^{C}$.
+\item For $\sqrt{\log x}<i$ the factor $\lambda_i\le\sqrt2\,3^{-\delta_0\sqrt{\log x}}$ beats $(\log x)^C$.
+\end{itemize}
+\end{itemize}
+Hence $\mathcal E=o(1)$, which proves Theorem~\ref{thm:tail}. \qed
+
+\section{A computer-assisted improvement of the saving}\label{sec:tree}
+
+\begin{proposition}[\NEW, computer-assisted; rigorously certified by a second reader]\label{prp:tree}
+Put $\Lambda=5.289$ and $C=1.33$. Let $\chi$ be primitive modulo $3^i$, $i\ge2$, and $K=\lfloor i/2\rfloor$. Then
+\[
+\Bigl|\sum_{d\in D_i}\chi(d)\Bigr|\le\Bigl(\frac{2C}{\Lambda}\Bigr)^{1/2}\Bigl(\frac\Lambda8\Bigr)^{K/2}|D_i| .
+\]
+So the saving is $3^{-\delta_1i+O(1)}$ with $\delta_1=\frac14\log_3(8/\Lambda)=0.0941$, against $\delta_0=0.0655$ in
+Lemma~\ref{lem:linf}.
+\end{proposition}
+
+\begin{proof}
+\emph{Reduction.} As in Lemma~\ref{lem:linf}, it suffices to treat primitive characters, since $D_k\bmod3^i$ covers $D_i$
+exactly $2^{k-i}$ times; so the proposition also applies to characters modulo $3^k$ of conductor $3^i$. By \S2,
+$|S|^2\le|D_J|\,2^{J-K}F(K)$, where
+\[
+F(K):=\sum_{x\in D_K}|R_K(b\bar x)|^2,\qquad \bar x=x^{-1}\bmod3^K,\qquad 3\nmid b .
+\]
+Lemma~\ref{lem:linf} bounded $F(K)$ by $\sum_v|R_K(v)|^2=6^K$.
+
+\emph{Tree structure.} Since $R_K(v)=\prod_{m=1}^K(1+\e(v/3^m))$, we have $|R_K(v)|^2=\prod_{m=1}^Kw(v/3^m)$ with
+$w(\varphi)=4\cos^2(\pi\varphi)$. The $m$-th factor depends only on $x_m:=x\bmod3^m\in D_m$, through the angle
+$\theta_m=b\,\overline{x_m}/3^m\bmod1$. The elements of $D_m$ form a binary tree: $x_{m+1}=x_m+\varepsilon3^m$ with
+$\varepsilon\in\{0,1\}$.
+\begin{itemize}
+\item Since $\overline{x_{m+1}}\equiv\overline{x_m}\pmod{3^m}$, we have $3\theta_{m+1}\equiv\theta_m$. So each child angle is
+one of the three $\times3$-preimages $\varphi_j=(\theta_m+j)/3$.
+\item The two children differ by $\equiv-b\,u^2/3\pmod1$, where $u\equiv\overline{x_m}\equiv1\pmod3$. This is $\mp\frac13$, so
+the two children are two \emph{distinct} preimages.
+\end{itemize}
+Hence $F(K)=w(\theta_1)\sum\prod w$ over a binary subtree of the ternary preimage tree, in which every node keeps two of its
+three preimages. Here $w(\theta_1)=w(b/3)=1$.
+
+\emph{Adversarial bound.} Let $G_n(\theta)$ be the maximum of this tree sum over all ways of excluding one preimage at every
+node, to depth $n$. Then $G_n(\theta)=\max_j\sum_{i\ne j}w(\varphi_i)G_{n-1}(\varphi_i)$ and $F(K)\le G_{K-1}(\theta_1)$.
+No arithmetic information is used.
+
+\emph{Rigorous evaluation.} Split the circle into $N=3^{11}$ arcs $I_k$.
+\begin{itemize}
+\item The preimage arcs of $I_k$ have length $1/(3N)$ and each lies inside a single arc $I_{c(k,i)}$.
+\item Let $\hat w_i(k)$ be the supremum of $w$ on the $i$-th preimage arc of $I_k$, computed exactly from the endpoints.
+\item The operator $(\mathcal Tv)_k=\max_j\sum_{i\ne j}\hat w_i(k)v_{c(k,i)}$ is monotone and $1$-homogeneous, and
+$\sup_{\theta\in I_k}G_n(\theta)\le(\mathcal T^n\mathbf1)_k$ by induction.
+\item For any $v>0$ with $\mathcal Tv\le\rho v$ we get $\mathcal T^n\mathbf1\le\rho^n\,(\max v/\min v)$.
+\end{itemize}
+\emph{The numbers.}
+\begin{itemize}
+\item Power iteration in double precision (\texttt{scripts/delta\_tree.py}) produces such a $v$ at $N=3^{11}$. The values for
+$N=3^4,\dots,3^{11}$ decrease from $5.3246$ to $5.2882$.
+\item \emph{Rigorous certificate} (independent, by a second reader). The suprema $\hat w_i(k)$ are enclosed by interval
+arithmetic (mpmath \texttt{iv}). The inequality $\mathcal Tv\le\rho v$ is then verified in exact integer arithmetic, for an
+integer vector $v$ obtained by rounding. This gives $\rho\le5.2882018$ and $\max v/\min v\le1.32940$ at $N=3^{11}$, and
+$\rho\le5.2881917$ at $N=3^{12}$.
+\item Rounded upwards, these are $\rho\le5.28821$ and $\max v/\min v\le1.3295$, within the constants $\Lambda=5.289$ and $C=1.33$.
+\end{itemize}
+A floating-point computation alone would not be a proof; the integer and interval certificate is.
+
+Hence $F(K)\le C\Lambda^{K-1}$. Therefore $|S|^2/|D_i|^2\le2^{2J-K-1}C\Lambda^{K-1}/2^{2J+2K-2}=(2C/\Lambda)(\Lambda/8)^K$.
+\end{proof}
+
+\begin{remark}
+\begin{itemize}
+\item \emph{Arithmetic versus adversary.} The actual growth of $F(K)$ is much smaller than the adversarial bound: $F(K)^{1/K}$
+is $4.13$, $4.19$, $4.24$ at $K=10,12,14$ (\texttt{delta\_tree.log}). The target $4^K$ corresponds to $\delta=0.158$. Going
+beyond $\delta_1$ needs arithmetic input on which preimage is excluded at each node; that preimage is determined by the next
+$3$-adic digit of $\overline{x_m}$.
+\item \emph{Consequences.} Running the exponent lemma with $\delta_1$ in place of $\delta_0$, the crossing point moves to
+$g(\sigma^*)=\ell+2\delta_1=0.5574$, and the ranges of Theorem~\ref{thm:tail} become
+\[
+\text{(i) }\beta<\frac{\ell+2\delta_1}{\frac{12}5(\ell+\delta_1)}=0.5013,\qquad
+\text{(ii) }\beta<\frac{2g^*}{(3+3g^*)(g^*-\delta_1)}=0.5150,\quad g^*=\ell+2\delta_1 .
+\]
+The monotonicity conditions of Lemma~\ref{lem:exp} still hold, since $\beta<0.52$. The crossing point $\sigma^*=0.7614$ lies in
+$[\frac34,\frac79]$. These conversions were checked term by term by a second reader.
+\item \emph{Constant.} In Lemma~\ref{lem:coef}(L$^\infty$), $\sqrt2\,\lambda_i$ is replaced by
+$(2C/\Lambda)^{1/2}(\Lambda/8)^{\lfloor i/2\rfloor/2}$.
+\end{itemize}
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:mixed}}
+
+Replace $w(n/x)$ by a smooth version $W(n)$ of $1_{C_L}(3^m/n)1_{(Q,3Q/2)}(n)$, smoothing each of the $2^{L-1}$ intervals as
+in (I3). The $2^L$ factors in the tail estimate cost only $x^{0.64\alpha}$, which is negligible against $x^{-1+o(1)}$.
+\begin{itemize}
+\item \emph{Transitions.} They have length $\asymp\eta Q3^{-L}$. Brun--Titchmarsh needs $\eta Q^{1-\alpha}\ge3^kx^\varepsilon$,
+which holds because $\alpha+\beta<\frac12$.
+\item \emph{Mellin transform.} It is bounded by the trivial mass $\int W(u)u^{\sigma-1}du$, and is negligible for
+$|\gamma|>T:=3^L\exp(3\sqrt{\log x})=Q^{\alpha+o(1)}$. No saving is used on the head side.
+\end{itemize}
+The exponents become
+\[
+E_\infty=\sigma-1+(u+\alpha)g(\sigma)-\delta_0u,\qquad E_2=\sigma-1+\tfrac12(u\ell+\alpha)+\tfrac12(u+\alpha)g(\sigma).
+\]
+The factor $T^{1/2}$ in the $L^2$ bound now costs $x^{\alpha/2}$. With $g=\frac{12}5(1-\sigma)$, \eqref{eq:id} puts the
+crossing at
+\[
+1-\sigma^*=\frac{\beta/2+\alpha}{\frac{12}5(\alpha+\beta)} .
+\]
+The value there is negative exactly under the displayed condition of Theorem~\ref{thm:mixed}. Elsewhere:
+\begin{itemize}
+\item If $\alpha+\beta\le\frac5{12}$, $E_\infty$ is increasing and the condition is automatic.
+\item Zeros with $\beta_\rho\le\frac12$ require $\beta(1+\ell)+2\alpha<1$, which follows from the hypotheses.
+\item For a grid check over $u\in[0,\beta]$, see \texttt{beta\_v2.log}.
+\end{itemize}
+Since now $\log T\asymp\alpha\log x$, Landau's region at height $T$ gives only a constant factor. Instead, (I2$'$) gives the
+factor $\exp(-c(\log x)^{1/4}(\log\log x)^{-3/4})$, uniformly in $i$, and this still beats $(\log x)^C$. \qed
+
+\section{The head side (sketch of Lemma~\ref{lem:head})}\label{sec:head}
+
+\begin{lemma}[sketch, \CHECK]\label{lem:head}
+For $1\le|\gamma|\le3^{L}$ let $\Phi(\gamma)=\int_{C_L\cap(2/3,1)}v^{-1-i\gamma}\,dv$. Then
+$|\Phi(\gamma)|\ll|\gamma|^{-\delta_0+\varepsilon}\,|C_L\cap(2/3,1)|$.
+\end{lemma}
+
+\emph{Sketch.} This is the archimedean counterpart of Lemma~\ref{lem:linf}. Write $v=v_1+3^{-J}v_2$, where $v_1$ is a
+level-$J$ Cantor point and $3^{-J}v_2$ carries the next $K$ digits.
+\begin{itemize}
+\item \emph{Linearisation.} $-\gamma\log(v_1+3^{-J}v_2)=-\gamma\log v_1-\gamma3^{-J}v_2/v_1+O(\gamma3^{-2J})$. Choose
+$J\approx\frac12\log_3|\gamma|$, so that the error term is $O(1)$, and $K=J$.
+\item \emph{Inner sum.} The sum over $v_2$ is a Riesz product at the frequency $\theta(v_1)=\gamma3^{-J}/(2\pi v_1)$.
+\item \emph{Spacing.} The inner sum is periodic in $\theta$ with period of order $3^{K}$ (depending on the normalisation of
+$v_2$). Since $d\theta/dv_1\asymp\gamma3^{-J}$ and distinct $v_1$ are $\ge3^{-J}$ apart, the points $\theta(v_1)$ lie in an
+interval of length $\asymp3^J$ and are $\asymp1$ apart. This holds relative to the period of the inner sum, not modulo $1$.
+It is the archimedean substitute for the injectivity of $x\mapsto\bar x$.
+\item \emph{Large sieve.} The large sieve for well-spaced points replaces Parseval, and should give the same factor
+$(\sqrt3/2)^{K}=|\gamma|^{-\delta_0}$.
+\end{itemize}
+Power Fourier decay of smooth nonlinear images of homogeneous self-similar measures is known in general (Mosquera--Shmerkin,
+Ann.\ Acad.\ Sci.\ Fenn.\ 2018), which supports the lemma. The details, including edge effects, have not been written out.
+
+\section{Numerics}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}rccccc@{}}\toprule
+$k$ & $|D_k|$ & $\max_{\chi\ {\rm primitive}}|S|/|D_k|$ & $=3^{-\delta k}$, $\delta=$ & proven bound & random set of size $|D_k|$\\\midrule
+6 & 32 & 0.3034 & 0.181 & 0.919 & 0.381\\
+8 & 128 & 0.2134 & 0.176 & 0.796 & 0.297\\
+10 & 512 & 0.1334 & 0.183 & 0.689 & 0.128\\
+12 & 2048 & 0.0759 & 0.196 & 0.597 & 0.074\\
+14 & 8192 & 0.0493 & 0.196 & 0.517 & ---\\\bottomrule
+\end{tabular}
+\caption{Lemma~\ref{lem:linf}, computed exactly over all characters by FFT of the discrete-log histogram
+(\texttt{../scripts/linf\_check.py}). An independent recomputation with a different parametrisation agrees digit for digit,
+and gives $0.0412$ at $k=15$.
+\emph{Negative control:} the conductor-$3$ character has ratio $1$ for every $k$.}\label{tab:linf}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccc@{}}\toprule
+density profile & $L^\infty$ only & $\min(L^\infty,L^2)$ & same, $\delta_0\to0$\\\midrule
+(I1): $\frac{12}5$ for all $\sigma$ & $0.44071$ & $0.47944$ & $5/12$\\
+(I1)+(I1$'$): $\frac{12}5\,|\,\frac3{3\sigma-1}$ & $0.44071$ & $0.51140$ & $0.4870$\\
+Montgomery+(I1$'$): $\frac3{2-\sigma}\,|\,\frac3{3\sigma-1}$ & $0.46770$ & $0.51140$ & $0.4870$\\\bottomrule
+\end{tabular}
+\caption{Thresholds for $\beta$, found by grid search plus bisection over $(\sigma,u)$ (\texttt{scripts/beta\_v2.py}). They
+agree with the closed forms $5/(12-10\delta_0)$, $5/(12-24\delta_0)$, $4/(9-18\delta_0)$ and $5/(12-20\delta_0)$. In a profile,
+``$a\,|\,b$'' means that $g(\sigma)/(1-\sigma)$ is $a$ for $\sigma\le\frac34$ and $b$ for $\sigma\ge\frac34$. The $L^2$ bound alone
+fails near $\sigma=1$ and is useful only in combination.}\label{tab:beta}
+\end{table}
+
+\emph{Prime counts.}
+\begin{itemize}
+\item \emph{$m=15$} (\texttt{../scripts/tail\_count.py}; $Q=3^{15}$, $429698$ primes in $(Q,\frac32Q)$). The ratio of actual to
+expected count is $0.9996$, $0.9995$, $0.9995$, $1.0023$, $0.9982$ for $k=2,\dots,6$; $1.0014$ for $k=7$; and between
+$0.998$ and $1.013$ for $k=8,\dots,13$.
+\item \emph{$m=16$} (independent check, $1{,}209{,}611$ primes, tails generated by long division). The ratios for
+$k=2,\dots,9$ lie in $[0.9974,1.0009]$.
+\end{itemize}
+
+\appendix
+\section{Huxley's estimate for one prime-power modulus, uniformly in $T$}\label{app:hux}
+
+This appendix proves (I1$'$), and (I1) away from $\sigma=1$, for $q=p^k$, from the standard inputs (M), (F), (Z) below. It was
+written by the second reader of v2 and checked step by step by a third reader. The direct transplant of Huxley's argument
+subdivides only in $t$, and therefore needs $V^4\gg qG^2$, which fails for $T=q^{o(1)}$. For $q=p^k$ we also subdivide in the
+character group, along the filtration by conductors.
+
+\emph{Notation.} For $0\le j\le k$ let $H_j$ be the group of characters modulo $q$ whose conductor divides $p^j$. Then
+$[\widehat G:H_j]\le p^{k-j}$. Put $\cQ=qT$ ($T\ge1$) and $\mathcal L=\log(\cQ+2)$. A family $\{(\chi_r,t_r)\}$ with $|t_r|\le T$ is
+\emph{well spaced} if $|t_r-t_s|\ge1$ whenever $\chi_r=\chi_s$, $r\ne s$. Fix a smooth $w\ge0$ supported in $[\frac12,3]$ with $w\ge1$
+on $[1,2]$; then $|\hat w(z)|\ll_A(1+|\Im z|)^{-A}$ for $\Re z\in[0,2]$.
+
+\begin{lemma}[the kernel]\label{lem:kernel}
+Let $\psi$ be a character modulo $q=p^k$ of conductor $p^{j'}$, and $\tau\in\mathbb R$. Then
+\[
+\sum_nw(n/N)\psi(n)n^{-i\tau}=\delta_{\psi=\chi_0}\tfrac{\varphi(q)}q\hat w(1-i\tau)N^{1-i\tau}+O\bigl((p^{j'}(|\tau|+1))^{1/2}\log(p^{j'}(|\tau|+2))\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Write the sum as $\frac1{2\pi i}\int_{(2)}\hat w(z)N^zL(z+i\tau,\psi)\,dz$ and move the line to $\Re z=0$.
+\begin{itemize}
+\item \emph{Pole.} Only $\psi=\chi_0$ gives a pole, from $L(s,\chi_0)=\zeta(s)(1-p^{-s})$, with residue $1-p^{-1}$.
+\item \emph{Reduction to primitive characters.} If $\psi\ne\chi_0$, then $L(s,\psi)=L(s,\psi^*)$ exactly. The only prime dividing $q$
+is $p$, and $\psi^*(p)=0$.
+\item \emph{The line $\Re z=0$.} By the functional equation and Stirling,
+$|L(it,\psi^*)|\asymp(p^{j'}(|t|+1))^{1/2}|L(1-it,\overline{\psi^*})|\ll(p^{j'}(|t|+1))^{1/2}\log(p^{j'}(|t|+2))$. Similarly
+$|\zeta(it)|\ll(|t|+1)^{1/2}\log(|t|+2)$.
+\item \emph{The integral.} The decay of $\hat w$ gives the stated bound.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[large values for $q=p^k$, uniformly in $T\ge1$]\label{lem:LV}
+Let $|a_n|\le1$ ($N<n\le2N$), $G=\sum|a_n|^2$, and let $\mathcal W$ be well spaced with $|\sum_na_n\chi_r(n)n^{-it_r}|\ge V$ for all
+$r$. Then
+\[
+|\mathcal W|\ll p\,\mathcal L^3\bigl(GNV^{-2}+qT\,G^3NV^{-6}\bigr).\qquad\REV
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Boxes.} A box is $\{(\chi,t)\in\mathcal W:\chi\in\chi'H_j,\ t\in I\}$, with $I$ an interval of length $T_0\ge1$. Inside a box,
+$\chi_r\overline{\chi_s}\in H_j$ has conductor $\le p^j$ and $|t_r-t_s|\le T_0$. So Lemma~\ref{lem:kernel} gives
+\[
+|K(r,s)|\le\delta_{\chi_r=\chi_s}C_1N(1+|t_r-t_s|)^{-2}+C_2(p^j(T_0+1))^{1/2}\mathcal L .
+\]
+The Halász--Montgomery inequality $(\sum_r|F_r|)^2\le G\sum_{r,s}|K(r,s)|$ then shows: if
+$C_2G(p^j(T_0+1))^{1/2}\mathcal L\le\frac12V^2$, the box has $\le2C_3GNV^{-2}$ points.
+
+\emph{Choice of boxes.} Put $Y=V^4/(4C_2^2G^2\mathcal L^2)$; the condition reads $p^j(T_0+1)\le Y$.
+\begin{itemize}
+\item \emph{(a) $Y<2$.} Then $qTG^3NV^{-6}\gg qT\mathcal L^{-3}$, and trivially $|\mathcal W|\le3qT$.
+\item \emph{(b) $2\le Y<2q$.} Take $T_0=1$ and $j=\lfloor\log_p(Y/2)\rfloor\in[0,k-1]$. There are $\le p^{k-j}(2T+1)<6pqT/Y$
+boxes, so $|\mathcal W|\le48pC_2^2C_3\mathcal L^2\,qTG^3NV^{-6}$.
+\item \emph{(c) $Y\ge2q$.} Take $j=k$ and $T_0=Y/q-1\ge Y/(2q)$. There are $\le4qT/Y+1$ boxes.
+\end{itemize}
+\end{proof}
+
+\emph{Standard inputs} \QUOTED, for a single modulus and uniform in $T\ge2$:
+\begin{itemize}
+\item[(M)] the mean value theorem, $\sum_r|F(\chi_r,t_r)|^2\ll(N+qT)G\mathcal L$ on well-spaced families (Iwaniec--Kowalski,
+Thm~9.12) \NOTSEEN;
+\item[(F)] the fourth moment, $\sum_\chi\int_{-T}^T|L(\frac12+it,\chi)|^4dt\ll\varphi(q)T\mathcal L^4$ (Montgomery, LNM~227,
+Thm~10.3) \NOTSEEN;
+\item[(Z)] zero detection (Montgomery's method, in the $qT$-aspect as written out in Chen--Gupta--Li \S12) \NOTSEEN. With
+$X=\cQ^\varepsilon$ and $Y=\cQ^{1/2}$ it gives $\sum_\chi N(\sigma,T,\chi)\ll\cQ^\varepsilon(R_{\rm I}+R_{\rm II}+1)$. Here:
+\begin{itemize}
+\item $R_{\rm II}\ll\cQ^{2-2\sigma+\varepsilon}$, by (F);
+\item $R_{\rm I}$ is the largest well-spaced family on which some $D_N=\sum_{N<n\le2N}a_n\chi(n)n^{-it}$, with $|a_n|\le1$ and
+$N\in[X,Y\mathcal L^2]$, satisfies $|D_N|\ge N^{\sigma-\varepsilon}$.
+\end{itemize}
+\item[(Mo)] Montgomery's log-power density $\sum_\chi N(\sigma,T,\chi)\ll\cQ^{3(1-\sigma)/(2-\sigma)}\mathcal L^{14}$, uniform in $T$
+(Iwaniec--Kowalski, Thm~10.4) \NOTSEEN. This is used only near $\sigma=1$.
+\end{itemize}
+
+\begin{proposition}[density for $q=p^k$, uniformly in $T$]\label{prp:densA}
+For $q=p^k$, $T\ge2$ and $\varepsilon>0$, $\sum_{\chi\bmod q}N(\sigma,T,\chi)\ll_{p,\varepsilon}\cQ^{g(\sigma)+\varepsilon}$, where
+\[
+g(\sigma)=\frac{3(1-\sigma)}{2-\sigma}\ \ (\tfrac12\le\sigma\le\tfrac34),\qquad\frac{3(1-\sigma)}{3\sigma-1}\ \ (\tfrac34\le\sigma\le\tfrac56),
+\qquad2(1-\sigma)\ \ (\tfrac56\le\sigma\le1).\qquad\REV
+\]
+In particular $g(\sigma)\le\frac{12}5(1-\sigma)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Reduction.} By (Z), and since $2(1-\sigma)\le g(\sigma)$ throughout, it remains to bound $R_{\rm I}$.
+
+\emph{Powers.} For $N=\cQ^\mu$ with $\varepsilon\le\mu\le\frac12+\varepsilon$, raise $D_N$ to a power $k'\le2/\varepsilon$, so that
+$M=N^{k'}=\cQ^m$ with $m\le2$. Split it dyadically and normalise the coefficients, which are $\ll_\varepsilon M^\varepsilon$. Then
+Lemma~\ref{lem:LV} and (M) give
+\[
+|\mathcal W|\ll\cQ^{O(\varepsilon)}\min\bigl(M^{2-2\sigma}+\cQ M^{4-6\sigma},\ (M+\cQ)M^{1-2\sigma}\bigr).\qquad\REV
+\]
+
+\emph{Windows.} In each range of $\sigma$ there is a window of exponents $m$ where one of the two bounds is
+$\le\cQ^{g(\sigma)}$. Every $\mu\in[\varepsilon,\frac12+\varepsilon]$ has a multiple in the window (with an excess of at most $2\varepsilon$):
+either $\mu$ is at most the width of the window, or $2\mu$ lies in it.
+\begin{itemize}
+\item On $[\frac34,\frac56]$ the window is $[\frac1{3\sigma-1},\frac3{2(3\sigma-1)}]$, for Lemma~\ref{lem:LV}.
+\item On $[\frac56,1]$ it is $[\frac{2\sigma-1}{6\sigma-4},1]$, for Lemma~\ref{lem:LV}.
+\item On $[\frac12,\frac34]$ it is $[\frac1{2-\sigma},\frac3{2(2-\sigma)}]$, for (M).
+\end{itemize}
+The endpoint inequalities and the covering were checked line by line by the third reader.
+\end{proof}
+
+\begin{remark}[use in \S\ref{sec:proof}]\label{rem:gap}
+\begin{itemize}
+\item \emph{The crossing points.} The binding points $\sigma_1=\frac79$ (for $\delta_0$) and $\sigma^*=0.7614$ (for $\delta_1$) lie in
+$[\frac34,\frac56]$, where Proposition~\ref{prp:densA} gives exactly Huxley's exponent.
+\item \emph{$[\frac56,1]$.} Here $g$ is only $2(1-\sigma)$, which is weaker than Huxley's exponent, but it suffices. In the
+$L^\infty$ region,
+\[
+E_\infty=(1-\sigma)(2u-1)-\delta u\le-0.029\qquad\text{at }\sigma=\tfrac56,\ u=0.5115,\ \delta=\delta_0,\qquad\REV
+\]
+and $E_\infty$ is smaller for larger $\sigma$ and for $\delta=\delta_1$. The profile $g$ is continuous and convex on $[\frac34,1]$ (the
+slope changes from $-\frac83$ to $-2$ at $\frac56$), so the endpoint argument of Lemma~\ref{lem:exp} still applies.
+\item \emph{Near $\sigma=1$.} The third range of the conclusion of \S\ref{sec:proof} needs a log-power density. We use (Mo); the
+condition becomes $3u_0<\frac12$, which only fixes a smaller $u_0$. In the range $\sigma\ge\frac9{10}$, $u\ge u_0$, the additive
+$\cQ^\varepsilon$ of Proposition~\ref{prp:densA} is absorbed by $-\delta u_0$.
+\item \emph{Consequence.} For $q=3^k$, (I1$'$) and (I1) are theorems given (M), (F), (Z) and (Mo). Parts (ii) and (ii$'$) of
+Theorem~\ref{thm:tail} hold without any additional hypothesis: $\beta<0.51140$, and $\beta<0.51508$ with
+Proposition~\ref{prp:tree}.
+\item \emph{General $q$.} The same proof works when $q$ has a divisor in every range $[Y/C,Y]$. For prime $q$ the uniform-in-$T$
+form remains a quoted statement.
+\end{itemize}
+\end{remark}
+
+\section{Literature}
+\begin{itemize}
+\item \emph{Prior work.} A quick search found no counting of primes $p$ by legal tail and/or head digits of $1/p$, and no sum of
+multiplicative characters modulo $3^k$ over the $3$-adic $0/1$-digit set. Lemma~\ref{lem:linf} is a direct combination of
+classical tools (Postnikov's linearisation, Parseval for a Riesz product). We describe it as not found in the literature, not
+as a new method.
+\item \emph{Items checked, and why they do not overlap:}
+\begin{itemize}
+\item Korobov (Mat.\ Sb.\ 1972), on digit strings inside the period;
+\item arXiv:1205.5673, on almost all digit patterns in $m/p$;
+\item Banks--Conflitti--Shparlinski (Illinois J.\ Math.\ 2002): multiplicative character sums modulo a \emph{prime} $p$, via
+the Weil bound, over integers with restricted $g$-ary digits;
+\item papers on Cantor primes (arXiv:0906.0465, 1203.3969);
+\item Kominers (arXiv:2604.11282), on valuations of denominators;
+\item Shparlinski, Bull.\ Aust.\ Math.\ Soc.\ 103 (2021), 22--27: lower bounds for the largest prime factor of denominators of
+rationals in the Cantor set, sharpening Schleischitz. This is not a counting result for primes;
+\item Erdős--Mauduit--Sárközy, Konyagin, Dartyge--Mauduit: moduli coprime to the base, a different setting;
+\item Banks--Shparlinski, arXiv:2610.19597 (prime-power moduli and products of primes): no digit sets.
+\end{itemize}
+\item \emph{Unions of residue classes and single-modulus variance} (searched for the generic part,
+Remark~\ref{rem:contrib}).
+\begin{itemize}
+\item \emph{Single classes modulo $p^k$:} Barban--Linnik--Chudakov ($x^{3/8}$), Gallagher ($x^{2/5}$), Huxley ($x^{5/12}$),
+Banks--Shparlinski (lower bound to $x^{0.4736}$), as listed in Baier--Pujahari (arXiv:2107.04348); Chen--Gupta--Li
+($x^{13/30}$, preprint).
+\item \emph{Averages over moduli, not over classes of one modulus:}
+\begin{itemize}
+\item Baier--Pujahari (prime powers up to $x^{1/4}$, almost all moduli);
+\item Maynard, \emph{Primes in arithmetic progressions to large moduli} I and III (arXiv:2006.06572, 2006.08250);
+\item Bombieri--Friedlander--Iwaniec;
+\item Elliott (Trans.\ AMS 353 (2001); Ramanujan J.\ 2007), moduli with large power factors.
+\end{itemize}
+\item \emph{Variance $\sum_{a\bmod q}|E(x;q,a)|^2$ for an individual $q$:} Friedlander--Goldston (Quart.\ J.\ Math.\ 1996, and
+a sequel). Their results are unconditional only in a limited range, and under GRH for $x^{2/3+\varepsilon}\le q\le x$; see the
+survey in Harper--Soundararajan, arXiv:1602.01984, \S1. We found no unconditional power-saving variance bound for an
+individual $q$ near $x^{1/2}$.
+\end{itemize}
+\emph{Conclusion:} we have not seen the statement ``asymptotic for every union of $\gg q^{a}$ classes modulo $q$ beyond the
+single-class range'', and in particular not the value $0.4870$. The method (characters in $L^2$ plus zero density) is
+standard, so the generic part may well be folklore; it is not claimed as new. The search was quick, not exhaustive.
+\item \emph{Density inputs and comparison.}
+\begin{itemize}
+\item Banks--Shparlinski, \emph{Bounds on short character sums and $L$-functions for characters with a smooth modulus},
+arXiv:1605.07553 (J.\ Anal.\ Math.\ 139 (2019)): Thm~3.5 and (3.3);
+\item Thorner--Zaman, arXiv:2108.10878, Thm~2.1;
+\item Chen--Gupta--Li, arXiv:2507.08296 (preprint): (1.4), (1.5), Thm~1.2, Cor.~1.5.
+\end{itemize}
+\end{itemize}
+
+\subsection*{Acknowledgement}
+We thank a second reader for a line-by-line check of v1. The check found the gap in the smoothing step (fixed in (I3)),
+supplied the correct zero-free region for Theorem~\ref{thm:mixed}, corrected several citations, and proposed the
+$\sigma$-dependent and $L^2$ refinements. These refinements were then checked independently by a third reader.
+
+AI systems (Claude, Anthropic) assisted with parts of this work, including the search for arguments, the checking of proofs and the computations. The author takes full responsibility for the content.
+
+\end{document}

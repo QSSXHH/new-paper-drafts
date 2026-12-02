@@ -1,0 +1,152 @@
+\subsection{A uniform bound for all Fibonacci targets}
+\label{sec:uniform-fibonacci-reflection}
+
+\begin{theorem}\label{thm:all-target-cubes}
+Write \(\Lambda=\max(\|\theta_1\|,\|\theta_2\|)\).
+There are absolute constants \(c,C>0\) such that
+\begin{equation}\label{eq:uniform-fibonacci-reflected-gowers}
+ \sup_{U\in\mathbb T}\|G_{k,U}\|_{U^3(\mathbb T)}^8
+       \le C\exp(-ck\Lambda^2)
+\end{equation}
+for all \(k\) and all phase pairs.
+\end{theorem}
+
+The proof uses a fixed window of \(124\) digits and an exact
+finite certificate.
+
+\paragraph{An anchored pairing.}
+Fix an incoming depth \(\mu\ge2\). Suppose the target has a
+one at \(\ell\ge\mu+8\), and choose a later one at \(m\).
+Let \(D_L\) be the target word below \(\ell\) and \(C_0\) the
+target word in \((\ell,m]\). Set \(w=m+2\) and \(\nu=w+14\).
+The target digits at \(\ell-1\) and \(m+1\) are zero, so
+\[
+ \begin{gathered}
+ D_L<q_{\ell-1},\qquad U=(D_L+q_\ell+C_0)\alpha+Y_U\pmod1,\\
+ (-1)^wY_U\in[-e_w,e_{w-1}].
+ \end{gathered}
+\]
+At an endpoint choose a consistent sequence of low words
+by taking nested true interval closures. The argument uses
+only the displayed closed interval for the target tail.
+
+For arbitrary incoming words \(b_i<q_\mu\), put
+\(B_\varepsilon=b_0+\sum_{i=1}^3\varepsilon_i b_i\).
+Then \(B_\varepsilon<4q_\mu<q_\ell\), and
+\[
+ 0<R_\varepsilon=q_\ell+D_L-B_\varepsilon<q_{\ell+1}.
+\]
+If a middle cube \(W_\varepsilon=W_0+\sum_i\varepsilon_iW_i\)
+has both \(W_\varepsilon\) and \(C_0-W_\varepsilon\) supported
+on legal places in \([\ell+2,m]\), the positive and reflected
+integer parts \(B_\varepsilon+W_\varepsilon\) and
+\(R_\varepsilon+C_0-W_\varepsilon\) therefore concatenate
+without carries.
+
+In both members of a pair and in each independent coordinate,
+insert a guard digit \(q_p\), where \(p=w+4\) when
+\((-1)^wY_U\ge0\), and \(p=w+5\) otherwise. Prescribe the same
+terminal digit at \(\nu-1\) in each coordinate. All these
+words are legal and their upper tails agree under the
+coordinate translation between the paired cylinders. If
+\(y_i\) is the resulting tail after the low and middle words,
+then \(|y_i-E_p|\le2e_{\nu-1}\), where \(E_p=(-1)^pe_p\).
+It follows that all oriented tails \((-1)^wy_i\) have
+the prescribed sign and that
+\[
+ \left|Y_\varepsilon\right|
+ =\left|y_0+\sum_i\varepsilon_i y_i\right|
+ \le4(\alpha^4+2\alpha^{13})e_w<e_w .
+\]
+Thus subtracting \(Y_\varepsilon\) moves the target tail
+strictly into the true zero interval. Both \(Y_\varepsilon\)
+and \(Y_U-Y_\varepsilon\) belong to \(\mathcal I_w(0)\).
+The integer parts have no digits at or above \(w-1\), so
+\eqref{eq:reflection-tail-identity} applies to the two
+sides. For each fixed terminal digit tuple this gives equality
+of the paired tail integrals up to the phase determined by
+the two middle cubes.
+
+\paragraph{Finite phase certificates.}
+Use relative offsets from \(\ell\). A certificate for a
+target \(C_0\) consists of two choices of a middle base \(b\)
+and a repeated increment \(h\). Each choice has legal words
+\(b,h,b+jh,C_0-b-jh\), supported on \([2,m-\ell]\) in
+relative coordinates, for \(0\le j\le3\). Set
+\[
+ v=\sum_{j=0}^3(-1)^j\binom3j
+        \bigl(z_\alpha(b+jh),z_\alpha(C_0-b-jh)\bigr).
+\]
+In each choice compare the resulting cube to the cube with
+all four middle inputs zero. The latter has constant middle
+words in both legs, so the paired phase is
+\(\e(v\cdot(\theta_1,\theta_2))\). The two vectors in the
+certificate have determinant \(1\) or \(-1\) and entries of
+absolute value at most \(7\). Applying their integer inverse
+matrix and the triangle inequality for distance to the
+nearest integer shows that one phase distance is at least
+\(\Lambda/14\).
+
+For a single target at relative position \(8\), the choices
+\((b,h)=(0,q_{\ell+5})\) and
+\((b,h)=(q_{\ell+2},q_{\ell+5})\) give \(v=(1,-1)\) and
+\(v'=(-1,2)\). Shifting the offsets gives a certificate for
+any single target at relative position \(d\ge8\).
+
+When all successive gaps are short, read at most four gaps
+from \(\{2,\ldots,7\}\). The following exact enumeration
+supplies a certificate for a prefix of every such list.
+For each target prefix let \(t\) be its final offset. List
+all nonadjacent binary words in \([2,t]\) using two integer
+coefficients relative to \((q_\ell,q_{\ell+1})\). Starting
+with the empty prefix, append each of the six gaps to every
+unaccepted prefix. For each resulting target, enumerate
+legal choices of \(b,h\) and test the eight words
+\(b+jh,C_0-b-jh\) by coefficient equality. Accept once
+two resulting phase vectors have determinant of absolute
+value one. The counts of accepted and unaccepted prefixes
+after one, two, three, and four gaps are respectively
+\[
+ (0,6),\qquad (26,10),\qquad (52,8),\qquad(48,0).
+\]
+There are \(126\) accepted leaves, with final offsets at most
+\(16\) and phase entries bounded by \(7\) as claimed.
+All tests use the Fibonacci recurrence with formal integer
+coefficient pairs and so hold independently of the anchor.
+The accompanying verification program recomputes these tests
+and re-verifies each accepted phase pair.
+
+\paragraph{Coverage and iteration.}
+Within \([\mu+8,\mu+48)\) either all forty digits are zero,
+in which case use the zero-block pairing, or there is a
+first one. Starting at that one read short gaps until the
+certificate succeeds or a gap of length at least eight is
+encountered. In the latter case re-anchor at the one before
+that gap, at or below \(\mu+68\). A gap of length \(8\)
+through \(40\) gives the single-target certificate, with
+\(\nu\le\mu+68+40+2+14=\mu+124\). If there is no next one
+among the following forty places, use those forty zero
+places. If no large gap occurs before acceptance, the
+four-gap enumeration supplies a certificate with terminal
+depth at most \(\mu+124\) as well. This argument reads
+only the specified complete window of the target.
+
+Let \(T_b\) be the maximum of the absolute volume-normalized
+cube integral over products of true depth-\(b\) intervals.
+It is nondecreasing in \(b\) and at most one. Within each
+terminal digit tuple there are at most \(2^{4(\nu-\mu)}\)
+children of equal volume. If the tuple gives \(J\) children of volume \(v_0\), the
+combined bound is
+\((J-2+2|\cos(\pi\phi)|)v_0T_\nu\), where \(\phi\) is the
+phase difference. The normalized loss is at least
+\(4\|\phi\|^2/J\), since
+\(2-2|\cos(\pi\phi)|\ge4\|\phi\|^2\). The same argument gives
+the zero-block loss at least \(4\cdot2^{-160}\Lambda^2\)
+using its two phase directions. Monotonicity bridges any
+skipped depths, so
+\[
+ T_\mu\le(1-\kappa\Lambda^2)T_{\mu+124},
+ \qquad \kappa=4\cdot2^{-496}/14^2 .
+\]
+Iterating from depth \(2\) proves
+\eqref{eq:uniform-fibonacci-reflected-gowers}.

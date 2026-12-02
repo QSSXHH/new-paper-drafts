@@ -1,0 +1,347 @@
+% Independent v0.33 module. Insert before the fixed-shift obstruction.
+% Exact check: python -I -B -X utf8 check_chen_relative_harmonic_window.py
+
+\subsection{Relative harmonic estimates for the true Chen window}
+\label{sec:chen-relative-harmonic-window}
+
+Use the notation of Theorem~\ref{thm:chen-actual-overlap-lower}.
+Write
+\[
+ {\cal B}_N(a,b;M_0)
+  =\frac{d^2}{m_0^2}
+       \frac{N V_{N,M_0}(z)}{\varphi(M_0)\log N}
+       {\cal M}_N(a,b;M_0).
+\]
+
+\begin{theorem}\label{thm:chen-relative-harmonic-window}
+For an eventually periodic numeration and \(m_0\mid g\),
+uniformly in even targets and prescribed digit classes,
+the following two lower bounds hold:
+\[
+\begin{aligned}
+ R_{z,M_0}(N;a,b)&\ge .005210\,{\cal B}_N(a,b;M_0)
+                                      -O(N^{1-.000190}),\\
+ R_{z,M_0}(N;a,b)&\ge .005100\,{\cal B}_N(a,b;M_0)
+                                      -O(N^{1-.000230}).
+\end{aligned}
+\]
+In particular the second bound gives the main-term order
+for \({\cal M}_N(a,b;M_0)\ge N^{-.000225}\).
+Both bounds keep the true right Rosser level \(.499\) and
+the lower sieve level \(.3329\).
+The second uses a slightly smaller auxiliary switched level.
+For a general fixed modulus, the resonant contribution
+has the same bounds, with an additional absolute error
+\(O(N^{1-c_{\rm dig}})\) for the nonresonant phases, for
+a suitably reduced fixed \(c_{\rm dig}>0\).
+\end{theorem}
+
+\begin{proof}
+\textit{Compressing the window harmonic.}
+Fix a rational residue frequency \(j/M_0\), and put
+\(\lambda_h=h\alpha/d+j/M_0\) for \(h\sim H\).
+Only \(H\) in a fixed polynomial range is needed.
+For positive \(q,w\) and the normalized geometric
+kernel \(G_K\), one has
+\[
+       G_K(\lambda_h q^2w)
+       \le G_{K/M_0}(\theta q^2 h w),
+                    \qquad \theta=M_0\alpha/d .
+\]
+This follows by multiplying the angle by \(M_0\).
+The rational term disappears and \(\theta\) is badly
+approximable. The corresponding inequality for negative
+harmonics follows by conjugation.
+
+Now the kernel is nonnegative. Combine \(h,w\) into the
+single integer \(u=hw\le2HW\), of divisor-bounded
+multiplicity. Positive enlargement to all \(u\le2HW\)
+and the \(l\)-harmonic estimate
+\eqref{eq:chen-harmonic-kernel} with just the fixed
+frequency \(\theta\) give
+\begin{equation}\label{eq:chen-relative-compressed-kernel}
+ \mathbb E_{h\sim H,\,q\sim Q,\,w\le W}G_K(\lambda_h q^2w)
+ \ll N^{o(1)}
+  \left(\min\left(\frac{Q}{HW},
+                   \sqrt{\frac1Q+\frac1{HW}}\right)
+                    +\frac1K+N^{-.01}\right).
+\end{equation}
+In using that estimate with a fixed frequency, its linear
+\(l\)-average groups \(lq^2\), and its quadratic
+\(l\)-average groups \(l(q^2-q'^2)\); all the ranges
+remain polynomial. Thus the enlarged second-variable
+length is \(HW\). The constants may depend on the
+fixed polynomial range and \(M_0\).
+We may also bound the minimum in
+\eqref{eq:chen-relative-compressed-kernel} by
+\(O((HW)^{-1/3})\). For \(Q\le(HW)^{2/3}\) this
+follows from its first entry, and for larger \(Q\)
+from its second.
+The diagonal and the Cauchy--Schwarz inequalities of
+the original openings allow arbitrary uniformly
+divisor-bounded coefficients chosen separately for \(h\).
+Averaging the resulting squares over \(h\) therefore
+gives the corresponding bounds for the average
+absolute arithmetic errors.
+
+\medskip\noindent\textit{Full-square and nested scales.}
+In a full-square sum, let \(M\le R\) be the two leg
+scales and let \(Q\) be the modulus scale.
+Suppose \(M\ge N^{.33}\) and \(M/Q,R/Q\ge N^w\)
+for a fixed \(w>0\).
+In the opening of Lemma~\ref{lem:chen-window-type-one-two}
+we have \(W\asymp M/Q\) and \(K\asymp R/Q\).
+For \(Q\le N^{.05}\), the first kernel entry
+\(Q/(HW)\) saves at least \(.23\) before \(o(1)\).
+For \(Q>N^{.05}\), use the second entry.
+Writing \(H=N^x\), the normalized absolute full-square
+error, averaged over this block, is
+\begin{equation}\label{eq:chen-relative-fullsquare-rates}
+  O\left(N^{o(1)}
+            \left(N^{-.002}+N^{-w/2}+N^{-(x+w)/4}\right)\right).
+\end{equation}
+Here the normalization is \(RM\).
+The first term includes the square root of \(N^{-.01}\)
+and the large-\(Q\) diagonal from the kernel.
+The \(N^{-w/2}\) term includes both the progressed
+geometric length and the arithmetic diagonal.
+
+In a nested cofactor sum let
+\[
+ U=N^\rho,\qquad K=R/(Q_0E^2),
+\]
+with \(U\) the short displacement scale from
+Lemma~\ref{lem:chen-window-nested}.
+Open the square in the same intervals of length
+\(\asymp Q_0U\), with \(J\asymp M/(Q_0U)\).
+For each common divisor block \(G\),
+\[
+             W_G\asymp E^2U/G^3,\qquad K_G\asymp KG .
+\]
+The normalization of this block in the square is
+\(1/G\), by the exact scale identity in that lemma.
+Its merged labels are \(q=og\) and \(w=f f'|u|\)
+in the notation of that proof.
+Absorb \(h\) into this \(w\) using
+\eqref{eq:chen-relative-compressed-kernel}.
+For every nonempty block
+\begin{equation}\label{eq:chen-relative-cancel-gcd}
+ \frac1G\,(H W_G)^{-1/3}\ll (H E^2U)^{-1/3},
+ \qquad
+ \frac1{G K_G}\ll \frac1{K G^2}.
+\end{equation}
+Thus one can sum every actual common-divisor block by
+its geometric estimate. The formulas hold even when
+\(E/G\) or \(U/G\) is bounded. Nonemptiness gives
+\(G\ll\min(E,U)\), so the label ranges in such a block
+have positive length. Including the diagonal \(U^{-1}\)
+and taking a square root gives normalized averaged
+error
+\begin{equation}\label{eq:chen-relative-nested-rates}
+ O\left(N^{o(1)}
+    \left(N^{-.002}+U^{-1/2}+K^{-1/2}
+                          +(H E^2U)^{-1/6}\right)\right).
+\end{equation}
+This uses exactly the original right support, the
+compatible CRT labels, and the original interval tests.
+Only the nonnegative geometric kernel has been enlarged.
+
+\medskip\noindent\textit{The window mass in the Fourier sum.}
+For a fixed double-unit residue \(r\), write its positive mass as
+\[
+                        \mu_r=\mu(K_{r,N}(a,b))=N^{-t}.
+\]
+Use the overlap minorant from
+Theorem~\ref{thm:chen-actual-overlap-lower}, with erosion
+\(N^{-.000250}\) and cutoff \(N^{.01}\).
+It has coefficient bound
+\[
+              |\widehat w_r(h)|\ll\min(\mu_r,1/|h|)
+                                  \qquad(h\ne0).
+\]
+Its mean differs from \(\mu_r\) by \(O(N^{-.000250})\).
+A smooth fixed profile for the convolution kernel makes
+the omitted Fourier coefficients have total \(O(N^{-10})\).
+The harmonic block \(H=N^x\) therefore has effective
+weight at most \(O(\min(\mu_r H,1))\) against each of
+the averaged normalized error bounds.
+
+For a constant saving exponent \(c\) in such a bound
+one needs \(t<c\) to get an error \(o(\mu_r)\).
+For a term \(N^{-(x+w)/4}\) in
+\eqref{eq:chen-relative-fullsquare-rates}, the worst
+relative bound occurs at \(x=t\), since after dividing
+by \(\mu_r\) its exponent is
+\[
+                   \min(x,t)-(x+w)/4 .
+\]
+Thus the relevant inequality is \(3t<w\).
+For the last term of \eqref{eq:chen-relative-nested-rates}
+write \(E=N^\beta\), \(K=N^k\). The same calculation
+gives the nested conditions
+\begin{equation}\label{eq:chen-relative-thresholds}
+        t<\rho/2,\qquad t<k/2,\qquad 5t<2\beta+\rho .
+\end{equation}
+All these are strict relative bounds.
+The preceding proof uses averaged Type~I in
+\eqref{eq:chen-harmonic-type-one} as well, so its
+period saving is unchanged by the harmonic cutoff.
+
+\medskip\noindent\textit{The actual prime weights.}
+For arbitrary unit moduli up to \(N^{.3326}\) use
+\(U=V=N^{.33355}\) in Vaughan's identity.
+The Type~I period exponent is \(.99970\).
+The two Type~II legs have modulus-ratio exponent at least
+\(.00095+o(1)\).
+These estimates satisfy the relative requirements
+through \(t=.000230\).
+
+For the larger true upper words, use the Rosser
+subset-gap argument and the adaptive second Vaughan
+decomposition with the following parameters:
+\begin{equation}\label{eq:chen-relative-parameters}
+ \begin{gathered}
+ \chi_0=.99974,\quad\delta_0=.00049,\quad
+ u=.00082,\quad \nu=.49972,\quad v=.49980,\\
+ A=.16820,\qquad B_*=.33260,\qquad\omega=.00010 .
+ \end{gathered}
+\end{equation}
+Discard \(n<N^{.99975}\) by the divisor bound,
+at absolute cost \(N^{.99975+o(1)}\), so that the
+retained dyadic product exponent is at least \(\chi_0\).
+The true modulus level is \(.499\).
+The first Type~I period exponent is \(.99962\).
+If both legs are above \(N^\nu\), their ratio exponents
+exceed \(.00071\) for large \(N\).
+The normalized full-square error is then relatively
+power saving for \(t\le .000230\).
+
+If \(\kappa>.3326\) is the true word exponent and
+\(Q_*\le.332\) its distinguished prime exponent, we have
+\(\beta=\kappa-Q_*>.0006\).
+In the low divisor window the width exceeds the subset
+gap by \(\chi_0-2(.499)-2\delta_0=.00076\).
+The covered endpoint is at least
+\(\chi_0-.499-.332-\delta_0=.16825>A\).
+In the high divisor window the width exceeds the gap
+by at least \(\chi_0-.499-\nu-2\delta_0=.00004\).
+Its lower inner-factor exponent is at most \(\beta\),
+since \(B_*>Q_*+\delta_0\) and \(\beta>\delta_0\).
+Thus the actual divisor windows cover the two required
+ranges. Their exact exponent margin \(\delta_0\)
+leaves margins at least \(.000485\) after dyadic
+subdivision.
+In the middle \(A<a<B_*\), use
+\(w(a)=B_*-a+\omega\).
+The second Type~I period exponent is \(.99620\).
+The regrouped short leg exceeds \(N^{B_*}\) by
+a fixed power because \(3B_*<\chi_0\).
+The remaining sum is in the high divisor range or
+the full-square range as above.
+Use \(\rho=.000470\) in the nested opening.
+Then \(\beta,k\ge.000485\) in its dyadic notation,
+and every strict inequality in
+\eqref{eq:chen-relative-thresholds} holds for
+\(t\le.000230\).
+The effect of factor-interval completion is only
+to multiply the individual coefficients.
+
+This argument applies also to the true lower Rosser
+weight at level \(N^{.3329}\).
+In a nonempty lower word take the first prime as the
+distinguished factor. Its exponent is below \(.082\).
+The cubic tests at the even positions of the original
+word become the odd tests on the remaining list,
+with the first prime held fixed.
+They have level \(.3329\), so in particular imply
+the \(.499\) tail-gap bound used above.
+The empty word and smaller moduli already lie in the
+first range.
+Thus the lower weight can be chosen to be the true
+lower Rosser polynomial at its original level.
+The prime-side estimates have kept the original
+right and lower signs.
+
+\medskip\noindent\textit{The switched side and its cost.}
+Keep the same three-prime regions and rational level
+cells as in Proposition~\ref{prop:chen-full-square-budget}.
+Discard actual switched representations with
+\(v<N^{.99975}\) at cost \(O(N^{.99975})\).
+Use the exact log-cut separation of
+Lemma~\ref{lem:chen-quantitative-log-cuts} in the
+nonzero-frequency terms.
+Write \(s_*=\min(t_-,1-t_+)\) for a fixed level cell,
+so \(s_*\ge.332\).
+For the first asserted bound use the original
+auxiliary exponent \(\min(.498,.998s_*)\).
+The modulus-ratio gap is at least
+\((.99975-.998)(.332)=.000581\)
+before dyadic losses.
+It exceeds \(3(.000190)\).
+For the second bound use the auxiliary exponent
+\(\min(.498,.9975s_*)\).
+The corresponding gap is at least
+\((.99975-.9975)(.332)=.000747\), which exceeds
+\(3(.000230)\).
+In both cases the shortest absolute leg exceeds
+\(N^{.33}\). The averaged full-square estimate
+therefore applies with the required relative margin.
+The exact cut separation keeps the signed product
+weights and costs only logarithms.
+
+The zero-frequency integrals use the original
+prime and convolution Bombieri--Vinogradov
+estimates, multiplied by the minorant mean.
+They also have the same unit CRT model as before.
+For the decreased auxiliary level only the switched
+upper cost changes. Since the switched model is
+proportional to the inverse level, it grows by
+at most \(.998/.9975=1996/1995\).
+The original switched total is at most
+\[
+             (25/7)(.057003682097+.000009033389)<.204
+\]
+in unrenormalized sieve units, by the rational budget
+of Proposition~\ref{prop:chen-full-square-budget}.
+The extra cost is less than \(.204/1995\).
+The old lower budget \(.005210087751\) therefore
+remains above \(.005100\).
+In the unchanged-level case the old budget remains
+above \(.005210\).
+All approximation and ordinary distribution errors
+in this zero mode scale with the minorant's mean.
+
+\medskip\noindent\textit{Summation over the actual overlaps.}
+For either target cutoff \(t_0=.000190\) or \(.000230\),
+retain each residue of overlap at least \(N^{-t_0}\),
+and use the relative saving just proved there.
+The finitely many omitted residues have total main-term
+cost \(O(N^{1-t_0})\), since \(V_{N,M_0}(z)\le1\).
+The erosion error, the small-product deletions and the
+usual repeated-prime and small-prime costs are smaller.
+For retained residues the resonant nonzero error is
+\(O(\mu_r N^{1-\epsilon})\) for some fixed
+\(\epsilon>0\) after logarithmic losses, so it is
+absorbed by the strict lower budget margin.
+This gives the two stated absolute-error bounds.
+For general \(m_0\), make the nonresonant digit
+expansion on the exact minorant support.
+Those terms use the existing twist-uniform estimates,
+including the exact switched separations.
+They add their fixed power error and leave the
+resonant calculation unchanged.
+\end{proof}
+
+The same relative estimate applies to a continuous nonnegative
+rotation weight \(f_N\le1\) supported in the exact
+colour overlap in a fixed double-unit residue.
+It suffices that the total variation be bounded
+uniformly, the mean be at least \(N^{-t_0}\), and
+the Fourier tail beyond \(N^C\) have absolute sum
+\(O(N^{-10})\) for a fixed \(C\).
+The Fourier coefficient bound is then the minimum
+of the mean and \(O(1/|h|)\).
+The weighted representation count has the same lower
+coefficient with this mean in place of the Haar
+measure of the overlap. The relative estimates apply
+directly to the weight and no erosion loss occurs.

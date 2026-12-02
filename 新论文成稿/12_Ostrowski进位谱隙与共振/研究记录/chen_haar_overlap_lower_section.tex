@@ -1,0 +1,318 @@
+% Independent v0.30 module. Insert before the fixed-shift obstruction.
+
+\subsection{A Chen lower bound in terms of the actual rotation overlap}
+\label{sec:chen-actual-overlap-lower}
+
+Fix an eventually periodic Ostrowski numeration and a
+digit modulus \(m_0\ge2\).
+Let \(g\) be the gcd of the period and \(d=(m_0,g)\).
+Use \(A,F,E_i,u_N\) from
+Section~\ref{sec:prefix-rotation-colours}, and take any
+fixed positive multiple \(M_0\) of \(d\).
+Let \(\mu\) be Haar probability measure on \(\mathbb R/d\mathbb Z\).
+Define the admissible residue classes and their actual
+rotation sets by
+\begin{equation}\label{eq:chen-haar-sets}
+ \begin{split}
+ {\cal U}_{N,M_0}&=\{r\bmod M_0:(r(N-r),M_0)=1\},\\
+ K_{r,N}(a,b)&=E_{a-Ar}\cap
+               (u_N-E_{b-A(N-r)}),\\
+ {\cal M}_N(a,b;M_0)&=\sum_{r\in{\cal U}_{N,M_0}}\mu(K_{r,N}(a,b)).
+ \end{split}
+\end{equation}
+The subscripts on the \(E_i\) are read modulo \(d\).
+These sets have a uniformly bounded number of components,
+and their endpoint conventions are immaterial for their
+measures. Write \(z=N^{.082}\) and
+\[
+ V_{N,M_0}(z)=\prod_{\substack{\ell<z\\\ell\nmid NM_0}}
+                  \left(1-\frac1{\ell-1}\right).
+\]
+
+\begin{theorem}[Uniform overlap lower bound]
+\label{thm:chen-actual-overlap-lower}
+Let \(R_{z,M_0}(N;a,b)\) count the representations
+\(N=p+v\) in the prescribed digit classes modulo \(m_0\),
+where \(p\) is prime, \(v\) has at most two prime factors
+counted with multiplicity, every prime factor of \(v\)
+is at least \(z\), and \((pv,M_0)=1\).
+There exists \(\delta>0\) such that, uniformly in
+sufficiently large even \(N\) and all \(a,b\),
+\begin{equation}\label{eq:chen-haar-overlap-bound}
+ R_{z,M_0}(N;a,b)\ \ge\
+ .005210\,\frac{d^2}{m_0^2}
+       \frac{N V_{N,M_0}(z)}{\varphi(M_0)\log N}
+       {\cal M}_N(a,b;M_0)
+       -O_{\alpha,m_0,M_0}(N^{1-\delta}).
+\end{equation}
+In particular the absolute error can be replaced by
+\(O_{\alpha,m_0,M_0,H}(N(\log N)^{-H})\) for every
+fixed \(H\).
+For each fixed \(0<\delta'<\delta\), overlap
+\({\cal M}_N(a,b;M_0)\ge N^{-\delta'}\)
+gives a positive lower bound of the stated main-term order.
+If the overlap is zero, then \(R_{z,M_0}(N;a,b)=0\).
+\end{theorem}
+
+\begin{proof}
+\textit{Frequency range.}
+The bounds in Section~\ref{sec:chen-rotation-window}
+remain valid on their fixed strict scale ranges for
+\[
+       \lambda=h\alpha/d+j/M_0,\qquad
+                   1\le |h|\le N^\sigma ,
+\]
+when the fixed \(\sigma>0\) is sufficiently small.
+We record the uniformity needed here.
+Bad approximation gives
+\[
+ \|t\lambda\|\gg_{\alpha,d,M_0} (|h|\,|t|)^{-1},
+\]
+by multiplying by \(dM_0\).
+Thus the spacing sum \eqref{eq:chen-window-linear-spacing}
+acquires a factor at most \(N^\sigma\).
+The direct geometric Type~I bound at moduli \(D\le N^\vartheta\)
+becomes \(O(N^{\vartheta+\sigma+o(1)})\), which retains
+a strict power at each stated Type~I exponent.
+
+In the proof of Lemma~\ref{lem:chen-window-rotation-mean},
+let \(W,K\ge N^\epsilon\), where \(\epsilon>0\) is fixed.
+For \(|l|\le N^{\epsilon/16}\) and \(Q<N^{\epsilon/8}\),
+the linear-in-\(w\) bound for the Fourier mean is at most
+\(N^{\sigma+o(1)}|l|Q^2/W\).
+For \(Q\ge N^{\epsilon/8}\), the corresponding squared
+mean is
+\[
+         O\left(Q^{-1}+N^{\sigma+o(1)}|l|/W\right).
+\]
+The factorization of \(q^2-q'^2\) and the divisor
+multiplicities are unchanged.
+Both ranges therefore save a power for
+\(0<\sigma<\epsilon/64\), and the same is true of the
+kernel after Erd\H{o}s--Tur\'an and dyadic summation.
+Use this bound in Lemmas~\ref{lem:chen-window-type-one-two}
+and \ref{lem:chen-window-nested}.
+The shortest geometric sampling and averaging scales
+have fixed positive exponents by the strict margins in
+those lemmas. In the nested proof only the small common
+divisor blocks need the oscillatory bound.
+Consequently Corollary~\ref{cor:chen-window-prime-rosser},
+including its small-modulus assertion, is also uniform
+in the displayed frequency range.
+Here and below take the minimum of the finitely many
+strict scale margins in use before choosing \(\sigma\).
+
+The nonresonant digit phases in
+Theorem~\ref{thm:joint-cap-gcd-reflection} have the
+required all-order power savings in the eventual period.
+Their arithmetic estimates already allow arbitrary
+additive twists, so the enlarged frequency range
+requires no extra Gowers input.
+
+\medskip\noindent\textit{Minorants of the entire overlap.}
+Fix \(r\in{\cal U}_{N,M_0}\).
+Choose normalized circle coordinates \(x=y/d\), and
+write \(K\) for the image of \(K_{r,N}(a,b)\).
+Let \(\varepsilon=N^{-\sigma/2}\).
+Erode each open component of \(K\) by distance
+\(2\varepsilon\), discarding components shorter than
+\(4\varepsilon\), and let \(K^{-}\) be the resulting set.
+Convolve its indicator with a nonnegative smooth
+probability kernel supported in the arc of radius
+\(\varepsilon\).
+The resulting \(w_r\) has \(0\le w_r\le{\bf1}_K\),
+with the constant choices \(w_r=0,1\) in the empty
+and full-circle cases. Uniformly in the target,
+\begin{equation}\label{eq:chen-haar-minorant}
+ \widehat w_r(0)=\mu(K_{r,N}(a,b))+O_{\alpha,m_0}(\varepsilon).
+\end{equation}
+The area loss is at most a constant times the number
+of components times \(\varepsilon\).
+For every fixed \(L\ge1\), integration by parts in the
+kernel and the bounded variation of \({\bf1}_{K^-}\)
+give
+\[
+ |\widehat w_r(h)|\ll_{\alpha,m_0,L}
+       \frac{1}{|h|}(1+|h|\varepsilon)^{-L}
+                                     \qquad(h\ne0).
+\]
+Thus the absolute coefficient sum up to \(N^\sigma\)
+is \(O_{\alpha,m_0}(\log N)\).
+The discarded tail can be made \(O(N^{-10})\)
+pointwise by taking a fixed sufficiently large \(L\).
+No bound here divides by the overlap measure.
+
+Use the positive weight \(w_r((n+1)\alpha/d)\) on the
+progression \(n\equiv r\bmod M_0\) and on the two complete
+digit classes. Before Fourier truncation, expand the digit
+indicator. The resonant terms on this exact support sum to
+\(d^2/m_0^2\), by \eqref{eq:prefix-rotation-digit}.
+The other digit terms are nonresonant.
+Then Fourier-expand the minorant in these terms.
+For its nonzero modes, complete the fixed progression by
+its finite rational Fourier expansion, as in
+Theorem~\ref{thm:chen-window-digit-recovery}.
+For the bump zero mode in the resonant part keep the
+progression exact. The uniform power bound on the
+discarded Fourier tail absorbs all divisor multiplicities
+in these sieve sums.
+
+\medskip\noindent\textit{The prime side.}
+Use the lower sieve at exponent \(.3329\) and the
+original signed upper terms at exponent \(.499\) from
+Proposition~\ref{prop:chen-full-square-budget}.
+For the nonresonant digit terms use the lower
+progression estimate at \(.333\) and the true upper
+estimate \eqref{eq:chen-true-rosser-sum}, each with the
+additive twists just described.
+For the resonant terms with nonzero bump frequency use
+\eqref{eq:chen-window-prime-rosser} in the enlarged
+frequency range.
+The weights keep the true upper support and signs.
+Primes dividing \(M_0\) are excluded from the sifting
+prime sets and both stipulated residues are units there.
+The bounded Fourier coefficient sum costs only logarithms,
+so the total of the terms just estimated is \(O(N^{1-c})\)
+for some fixed \(c>0\).
+
+For the resonant bump zero mode the coefficient is
+\(\widehat w_r(0)d^2/m_0^2\).
+Use ordinary prime Bombieri--Vinogradov, with the
+fixed class \(r\bmod M_0\), to evaluate the sum over
+the original prime sequence. Every contributing unit
+CRT class at modulus \(M_0 k\) has the expected density
+\(1/(\varphi(M_0)\varphi(k))\), since \((M_0,k)=1\).
+The strict levels are unchanged by a fixed modulus.
+All zero-mode error terms are multiplied by its
+nonnegative coefficient \(\widehat w_r(0)d^2/m_0^2\).
+
+\medskip\noindent\textit{The switched side.}
+In the pointwise inequality
+of Proposition~\ref{prop:chen-full-square-budget},
+the two bad sets consist of ordered triples of
+distinct primes \(v=p_1p_2p_3<N\), with all factors at
+least \(N^\gamma\), where \(\gamma=.082\).
+For the small-product part \(v<N^{.9999}\), discard
+the corresponding actual representations at cost
+\(O(N^{.9999})\).
+The same power treatment applies to the discarded
+small-prime terms and repeated prime factors from the
+original proof. Keep the upper sieve and the original
+cell rule \(B(t)=\min(.498,.998\min(t_-,1-t_+))\)
+on the remaining triples, with
+\(t=\log p_3/\log v\).
+The auxiliary upper weight is nonnegative and is at
+least one on primes above its sifting cutoff.
+Its zero-mode contribution on this truncated triple set
+is bounded by the original zero-mode switched bound,
+with the CRT factor \(M_0\).
+
+For the nonzero terms only, use a grid of width
+\(N^{-\zeta}\) in the three coordinates
+\(\log_N p_i\), with a small fixed \(\zeta>0\).
+The exact prime-order, level-cell, and product constraints
+are bounded by finitely many affine faces in these
+coordinates. A grid box not wholly in one of the
+required regions can thus be removed by restricting to
+a strip of width \(O(N^{-\zeta})\) about such a face.
+With two factors fixed, the remaining factor has
+an integer interval of length
+\(O((N/(p_i p_j))N^{-\zeta}\log N+1)\).
+The factors in a nonempty slice have \(p_i p_j\le N^{1-\gamma}\).
+Summing two reciprocal factors and the endpoint counts
+bounds the total removed triple labels by
+\[
+             O(N^{1-\zeta+o(1)}+N^{1-\gamma+o(1)}).
+\]
+With the actual switched sieve coefficients the number
+of moduli per triple is at most a fixed divisor power of
+\(N-v>0\); hence the boundary errors still save a power.
+The original and reflected digits and the rotation
+minorant have modulus at most one, and the sum of
+absolute Fourier coefficients is \(O(\log N)\).
+
+On each remaining grid box, separate the largest prime
+factor from the product of the other two, with
+divisor-bounded coefficients. The two dyadic legs have
+shorter logarithmic scale at least
+\(.9999\min(t_-,1-t_+)+o(1)\)
+relative to \(N\).
+The same unit full-square exponent \(\eta=.999\)
+works since \(.999\cdot .9999>.998\).
+For \(v=N-n\) the additive frequency on \(n\) becomes
+its negative on \(v\), and the two digit phases are
+interchanged. Thus the nonresonant digit terms use the
+existing full-square theorem, and the resonant terms with
+nonzero rotation frequency use the enlarged-frequency
+form of Lemma~\ref{lem:chen-window-type-one-two}.
+There is a fixed minimum saving exponent before
+summing the grid boxes, independent of their locations
+and the chosen frequencies. There are
+\(O(N^{3\zeta})\) grid boxes, up to logarithms for
+dyadic subdivision. Choose \(\zeta\) small enough to
+retain a power. This proves the required power bound for
+these nonzero switched terms.
+
+The resonant zero-frequency contribution is evaluated
+separately, using the original polylogarithmic
+decomposition and convolution Bombieri--Vinogradov,
+with its original logarithmic errors.
+The fixed congruence \(v\equiv N-r\bmod M_0\)
+contributes \(1/\varphi(M_0)\), with the same local
+prime exclusions as on the prime side.
+Every triple factor exceeds every prime dividing
+\(M_0\) for sufficiently large \(N\).
+All zero-mode approximation and distribution errors
+are therefore relative to
+\(\widehat w_r(0)d^2/m_0^2\) times the unweighted
+sieve scale. In particular the power-sized grid is
+never used in an ordinary Bombieri--Vinogradov error.
+
+\medskip\noindent\textit{The lower bound and the zero overlap.}
+The zero-mode lower, original upper, and switched
+bounds thus have the same normalized integrals as in
+Proposition~\ref{prop:chen-full-square-budget},
+with the common scale
+\[
+ \widehat w_r(0)\frac{d^2}{m_0^2}\,
+     \frac{N V_{N,M_0}(z)}{\varphi(M_0)\log N}.
+\]
+The zero-mode relative \(o(1)\) is uniform in
+\(N,r,a,b\) and multiplies this whole scale.
+The original rational budget after rough-core charges
+is at least \(.005210087751\).
+Here the complete true upper term has been estimated,
+so the smaller fixed coefficient \(.005210\) absorbs
+these relative errors. The nonzero-frequency, boundary,
+small-product and smoothing errors are absolute
+\(O(N^{1-\delta})\) for some \(\delta>0\);
+in using \eqref{eq:chen-haar-minorant} one can decrease
+\(\delta\), since \(V_{N,M_0}(z)\le1\).
+The pointwise sieve inequality, with its nonnegative
+weight bounded by one, gives a lower bound for
+representations with \(v\) remaining \(z\)-rough.
+Summing over the disjoint residues proves
+\eqref{eq:chen-haar-overlap-bound}.
+The positivity assertion follows from
+\(V_{N,M_0}(z)\gg_{M_0}1/\log N\).
+
+For the zero overlap, every actual rotation coordinate
+of a nonnegative integer lies in the interior of its
+colour cell. Indeed the true depth-\(J\) endpoint labels
+in the unshifted rotation are negative integers.
+After adding \(\alpha\) they are nonpositive orbit
+labels, whereas \((n+1)\alpha\) has a positive
+label. Integer endpoints on the length-\(d\) circle
+are also avoided. Apply this to both \(n\) and \(N-n\).
+A realized colour pair then gives an open interval
+inside its overlap, of positive measure.
+Consequently zero overlap excludes every represented
+pair in the double-unit progressions.
+\end{proof}
+
+This last assertion concerns the double-unit count.
+For unrestricted \(p+P_2\) representations a fixed prime
+dividing \(M_0\) may occur on the \(P_2\) side.
+For windows of sizes below the power saving in
+\eqref{eq:chen-haar-overlap-bound}, the absolute
+error can dominate its main term.

@@ -1,0 +1,345 @@
+% Independent v0.22 module. Suggested position after the asymmetric
+% Vaughan section and the right-prime projection.
+% Exact checks: python -I check_chen_primitive_pair_and_third_vaughan.py
+
+\subsection{Primitive conductors in the true prime-pair remainder}
+\label{sec:chen-primitive-pair-remainder}
+
+Use the hypotheses of the full-square estimate. In a dyadic
+product box \(r\sim R,\ m\sim M\), set \(T=\min(R,M)\),
+\(x=RM\). For a square-free \(k\) coprime to \(N\) and \(d\mid k\),
+put
+\[
+ Z_{k,d}=\sum_{\substack{r\sim R,\ m\sim M\\
+              rm\in I_k,\ (rm,k)=1,\ rm\equiv N\pmod d}}
+       a_{r,k}b_{m,k}g_N(rm)\mathrm e(\xi_k rm).
+\]
+The interval, twist and bounded coefficients may depend on
+\(k\). For each \(\ell\mid k\), define \(P_{k,\ell}\) by
+omitting the progression condition and inserting the multiplier
+\[
+        \sum_{\chi\bmod\ell}^{\mathrm{prim}}
+                   \overline{\chi(N)}\chi(rm).
+\]
+
+\begin{proposition}\label{prop:chen-primitive-pair-projection}
+Fix \(0<\eta<1\). The contribution to \(Z_{k,k}\) from
+primitive conductors \(\ell\le T^\eta\) is
+\[
+       L_k=\frac1{\varphi(k)}
+                \sum_{\substack{\ell\mid k\\\ell\le T^\eta}} P_{k,\ell}.
+\]
+If \(k\le x\) and \(x\) is polynomially bounded in \(T\), then
+uniformly in the support and choices,
+\[
+       \sum_k \tau(k)^C |L_k| \ll_C xT^{-c},
+       \qquad
+       \sum_k k|L_k|^2\ll x^2T^{-c'}.
+\]
+The constants allow fixed divisor bounds in the coefficients.
+In particular, any signed right weight of the same support
+and fixed divisor growth can retain only the larger conductors
+with a power error.
+\end{proposition}
+
+\begin{proof}
+Orthogonality on the units followed by M\"obius inversion gives
+\[
+ \varphi(k)Z_{k,k}=\sum_{\ell\mid k}P_{k,\ell},
+ \qquad
+ P_{k,\ell}=\sum_{d\mid\ell}\mu(\ell/d)\varphi(d)Z_{k,d}.
+\]
+Indeed a character modulo \(d\mid k\) is induced from a unique
+primitive conductor dividing \(d\), and its values agree with
+the primitive character on the units modulo \(k\).
+After exchanging \(d\mid\ell\mid k\), square-freeness bounds
+the coefficient on the absolute \(Z_{k,d}\) by
+\(\tau(d)^{O_C(1)}\tau(k/d)^{O_C(1)}/\varphi(k/d)\).
+The harmonic sum of the \(k/d\) factor is logarithmically
+bounded as \(k\) ranges over multiples of \(d\).
+The restrictions \((r,k)=(m,k)=1\) are independent coefficient
+tests. Thus the full-square estimate, with the supremum over
+coefficient choices and intervals inside its \(d\)-sum, pays
+all \(d\le T^\eta\).
+
+For the second bound, each \(n\in I_k\cap[x,4x]\) has at most
+\(\tau(n)\) representations as \(rm\). Counting the progression
+in the product gives \(|Z_{k,d}|\ll T^{o(1)}(x/d+1)\).
+Consequently \(|L_k|\ll xT^{o(1)}/k\) by its divisor
+expansion and \(d\mid k\le x\). Combine this bound with
+the absolute sum.
+\end{proof}
+
+For the actual negative right box
+\((q;p)=(.312;.055)\), both primes in \(k=qp\) may be taken
+in fixed bands of half-width \(.0001\). In the asymmetric
+prime-pair remainder take \((r,m)\) near \((.675,.325)\).
+These are actual terms with \(rk>N^{1.04}\) in the old
+and adaptive complement. The shorter leg has exponent at
+least \(.3249\) and the largest proper divisor exponent is
+at most \(.3121\). Thus every proper conductor is paid
+by Proposition~\ref{prop:chen-primitive-pair-projection}.
+The remaining coefficient is the genuine double projection
+\[
+ \widetilde\lambda_N(qp)\,
+ \left(\mathbf1_{rm\equiv N\ (q)}
+         -\frac{\mathbf1_{(rm,q)=1}}{q-1}\right)
+ \left(\mathbf1_{rm\equiv N\ (p)}
+         -\frac{\mathbf1_{(rm,p)=1}}{p-1}\right).
+\]
+The log weight in the original prime-pair expression is
+handled by splitting off \(\log r\) and partial summation
+in \(rm\), using Minkowski's inequality for the quadratic bound.
+This reduction retains the true negative sign.
+
+\subsection{Iterating Vaughan's identity for the smooth cofactor}
+\label{sec:chen-third-vaughan-smooth}
+
+We continue in the asymmetric expression
+\eqref{eq:chen-asymmetric-vaughan}, restricting the original
+right coefficient to \(k\le N^\kappa\). Write
+\(m_{\le U}=\prod_{p^a\parallel m,\ p\le U}p^a\), with complete
+prime powers, and \(c_b=\mu_{>N^b}*1\) when \(b>0\).
+The following estimate uses a fixed number of iterations
+for each choice of the exponents.
+
+\begin{proposition}\label{prop:chen-third-vaughan-smooth}
+Fix \(1/3\le\kappa<1/2\) and \(\tau>(3\kappa-1)/2\).
+One can choose the asymmetric cutoffs so that the entire slice
+\(m_{\le U}\ge N^\tau\) in
+\eqref{eq:chen-asymmetric-vaughan} is \(O(N^{1-c})\).
+The estimate is uniform in the same fixed target, interval,
+twist and restriction of the true right coefficients.
+\end{proposition}
+
+\begin{proof}
+Choose \(0<\upsilon<1-2\kappa\), and choose
+\(\kappa<\nu<1-\kappa-\upsilon\) and \(0<b<1-2\kappa\).
+Choose \(\omega>0\) small and then \(\delta,\epsilon>0\)
+sufficiently small so that
+\[
+ \begin{gathered}
+ 2\kappa+\omega+b<1,\qquad \kappa+\omega<1/2,\qquad
+ \tau>(3\kappa-1+\omega)/2+\delta+\epsilon/2,\\
+ \nu>\kappa+\delta,\\
+ \epsilon+2\delta<\min(\omega,\sigma),\qquad
+ 2\kappa+\upsilon+2\delta+\epsilon<1 .
+ \end{gathered}
+\]
+All these inequalities follow from the preceding strict
+choices by taking the new margins small. We use
+\(U=N^\upsilon\), \(V=N^\nu\), and
+\(H=N^{1-\kappa-\omega}\). In particular \(H>\sqrt N\).
+
+We record the balancing step used below. Suppose
+\(n=v w t_0 m\ge N^{1-\epsilon}\), with the original factor
+\(m>U\), \(m_{\le U}\ge N^\tau\) carrying
+\((\mu_{>U}*1)(m)\). The coefficients on \(v\) and on
+\((w,t_0)\) are allowed fixed divisor bounds. In a box
+\(K\le k<2K,\ S\le v<2S\), use \(Y=2K N^\delta/S\).
+Suppose \(v\ge N^\ell\) with \(\kappa+\delta-\ell<\tau\),
+and \(w t_0m\gg kN^\delta\). If \(Y\le1\), use
+\((A,B)=(v,w t_0m)\). Otherwise \(Y<N^\tau\) for large \(N\).
+Take the shortest product \(a\) of the increasing prime
+prefix of \(m\) reaching \(Y\), so that \(P^+(a)\le U\).
+Write \(z=m/a\), and use
+\[
+             (A,B)=(va,w t_0z).
+\]
+Since \(a<UY\), one has \(A\ge 2KN^\delta\),
+\(A<4KUN^\delta\), and \(B\ge N^{1-\epsilon}/(4KUN^\delta)\).
+The chosen margins give both legs \(\gg K N^\delta\).
+
+This regrouping has the same coefficient proof as
+Proposition~\ref{prop:chen-asymmetric-smooth-branch}.
+The additional factor \(t_0\), together with any specified
+factorization of it of fixed length, stays in \(B\) and
+is summed into its coefficient.
+The short divisor \(e\) in \((\mu_{>U}*1)(m)\) is allocated
+uniquely to \((e,a)\) and its complement in \(z\) on square-free
+support. The prefix order and the \(e\le U\) test separate
+by integer comparisons. For \(Y\le1\) fix \(a=1\).
+An inequality in a product of the original variables
+satisfies the same separation, since \(m=az\) and
+all factors of \(t_0\) stay in the second group.
+This applies to tests on \(m\), on a partial slow product,
+on a previous long product, and on \(m_{\le U}\).
+The order \(v\ge w\) is one more comparison of the
+two groups. Finite Fourier inversion again has
+logarithmic absolute cost for each comparison.
+The resulting coefficients have divisor growth and
+the actual residue class modulo \(k\) remains \(N\bmod k\).
+The full-square estimate pays this regrouped sum after
+retaining the scale bounds in the dyadic boxes. One can
+fix \(\eta<1\) with \((1-\eta)\kappa<\eta\delta/2\).
+Then \(k\le T^\eta\) for the resulting shorter scale
+\(T\gg K N^\delta\) and large \(N\).
+
+We now apply the balancing step. Work without
+\(1/\log n\) on all product intervals and reinstate that
+factor by partial summation. Higher prime powers \(r>V\)
+cost a power error, so restore \(\Lambda(r)\) in the
+asymmetric expression. Set \(L=3\kappa-1+\omega\).
+The iteration retains one variable \(s\) with coefficient
+\(\Lambda(s)\), and a product
+\[
+       t_0=t_1\cdots t_j,\qquad C=m t_0,\qquad n=Cs,
+\]
+where the coefficient contributed by the auxiliary factors
+is \(\prod_{i=1}^j c_b(t_i)\). Initially \(s=r\), \(j=0\),
+and \(C=m\). At every subsequent step \(s>H\).
+In all cases \(C\le N^{\kappa+\omega}\), initially from
+\(m\le kN^\delta\) and subsequently from \(s>H\).
+The original \(r\) is always \(s t_0\).
+Prior large-variable tests are of the form
+\(s\prod_{i>h}t_i>H\), and prior slow-product cutoffs
+involve \(m\prod_{i\le h}t_i\).
+
+When \(C\le N^L\), open \(\Lambda(s)\) at \(N^b\).
+The small term is empty since \(s\ge N^{1-\epsilon-\kappa-\omega}>N^b\).
+The two Type~I terms have period \(C d k\), \(d\le N^{2b}\),
+of exponent at most \(2b+4\kappa-1+\omega<1\).
+At fixed \(m,t_1,\ldots,t_j,d,k\), the original test
+\(r>V\) and previous tests on long products give interval
+cuts on \(n\). The relative integer coefficients and their
+multiplicity for each modulus are divisor bounded up to
+logarithms, with exponent depending only on \(j\).
+In a nonempty class \(Cd\) is coprime to \(k\), since
+\(n\equiv N\bmod k\) and \((N,k)=1\).
+The full-level Type~I estimate pays these terms.
+
+The last term writes \(s=s_1s_2\) with coefficients
+\(\Lambda_{>N^b}(s_1)\), \(c_b(s_2)\).
+If both factors are at most \(H\), take
+\(v=\max(s_1,s_2)\) and \(w=\min(s_1,s_2)\)
+in the balancing step, taking \(s_1\) first on a tie. Then
+\[
+ v\ge N^{(1-\epsilon-\kappa-\omega)/2},\qquad
+ w t_0 m=n/v\ge N^{\kappa+\omega-\epsilon}.
+\]
+In this regrouping the retained \(r>V\) is
+\(v(wt_0)>V\). The prior long cut
+\(s\prod_{i>h}t_i>H\) becomes
+\(v(w\prod_{i>h}t_i)>H\). A slow-product condition
+uses \(a(z\prod_{i\le h}t_i)\).
+Thus all earlier cuts separate with the original
+values of \(V,H\) and their respective endpoints.
+
+If \(s_2>H\), the expansion
+\(c_b(s_2)=-\sum_{d\mid s_2,\ d\le N^b}\mu(d)\)
+leaves the quotient \(s_2/d\) free. Fix \(m,s_1\),
+the auxiliary factors, and \(d,k\).
+The CRT period is \(Cs_1dk\), where \(Cs_1\le N/H\).
+Its exponent is at most \(2\kappa+\omega+b<1\),
+and the cutoff \(s_2>H\) becomes \(n>Cs_1H\).
+The other cuts that involve the free quotient are
+integer interval tests as in the preceding Type~I step.
+This entire signed branch is paid by Type~I.
+
+The only remaining case is \(s_1>H\).
+The two large cases cannot intersect because \(H>\sqrt N\).
+Retain \(\Lambda(s_1)\) and put \(t_{j+1}=s_2\),
+with its actual signed coefficient \(c_b(t_{j+1})\).
+The new \(C\) is \(C s_2=n/s_1\) and increases by
+a factor greater than \(N^b\). Thus the iteration has
+at most \(1+\lfloor(\kappa+\omega-\upsilon)/b\rfloor\)
+such steps, a fixed bound independent of \(N\).
+
+For a state with \(C>N^L\), take a narrow box
+\([\mu'_-,\mu'_+]\) in its exponent, from a fixed finite
+partition of \([L,\kappa+\omega]\).
+Because \(L>3\kappa-1+2\delta\), choose \(b'>0\)
+on each box with
+\[
+      \mu'_-+b'>\kappa+\delta,\qquad
+      \mu'_++\kappa+2b'<1 .
+\]
+Open \(\Lambda(s)\) at \(N^{b'}\).
+Its small term is empty, and the two Type~I terms
+use period \(Cdk\) with \(d\le N^{2b'}\).
+In the last term apply the balancing step to the
+two factors of \(s\) and all the stored factors of \(t_0\),
+with the same tie convention.
+The longer one is at least
+\(N^{(1-\epsilon-\kappa-\omega)/2}\), and the other
+multiplied by \(C\) is at least \(N^{\mu'_-+b'}\).
+The smooth prefix is taken only from the original \(m\).
+Every stored factor keeps its signed coefficient, and
+the separated interval tests are the ones detailed above.
+
+The bounded number of iterations, the dyadic splits and
+the finitely many completions give only logarithmic losses
+and fixed divisor powers. All applied estimates have strict
+power margins. Reinstating \(1/\log n\) proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{cor:chen-three-prime-asymmetric-remainder}
+For each fixed \(1/3\le\kappa<3/7\), the original right weight
+on \(k\le N^\kappa\) has a pointwise reduction to true prime
+pairs and triples. In \eqref{eq:chen-asymmetric-vaughan}
+one retains only \(m\) prime \(>U\) or a product of two
+distinct primes \(>U\), and the coefficient
+\((\mu_{>U}*1)(m)\) equals \(-1\).
+\end{corollary}
+
+\begin{proof}
+If the \(U\)-small radical is nontrivial and at most \(U\),
+its cofactor sum vanishes by
+Proposition~\ref{prop:chen-asymmetric-vaughan}.
+A bigger radical gives \(m_{\le U}\ge U\). For this
+corollary choose \(\kappa/3<\upsilon<1-2\kappa\)
+and \(\tau=\upsilon\). These choices satisfy the proposition
+because \(\kappa/3>(3\kappa-1)/2\). They also allow
+\(\delta\) small enough that \(\kappa+\delta<3\upsilon\).
+The proposition pays this entire smooth branch.
+The remaining \(m\) is \(U\)-rough, and
+\(U<m\le N^{\kappa+\delta}<U^3\).
+Thus it has at most two prime factors with multiplicity.
+Squares \(m=p^2\) cost \(N^{1+o(1)}\sum_{p>U}1/p^2
+\ll N^{1-\upsilon+o(1)}\), by counting all left multiples
+and using the divisor bound on the right.
+For the rough \(m\), the only divisor at most \(U\) is
+one, giving the sign \(-1\).
+\end{proof}
+
+For example the choice
+\((\kappa,\upsilon,\nu,\delta,\epsilon)
+=(.414,.171,.4145,.0002,.0003)\)
+works here with \(b=.100,\ \omega=.002\).
+It pays a new nonzero smooth slice with \(m\) the
+product of primes near \(N^{.095}\) and \(N^{.105}\),
+and \(r\) prime near \(N^{.800}\).
+The right positive box \((q;p_1,p_2)=(.285;.066,.062)\)
+remains legal, and \(rk\) has exponent near \(1.213\).
+The cofactor sign in this slice is \(+1\).
+For a remaining triple slice in the same right box,
+take \(m\) to be the product of primes near \(N^{.180}\)
+and \(N^{.190}\) and take \(r\) prime near \(N^{.630}\).
+Then \(m\) is \(U\)-rough, with sign \(-1\), and \(rk\)
+has exponent near \(1.043\). The product of the two
+smaller primes has exponent \(.370<.413\), so the
+literal product splits remain insufficient.
+
+The iterated statement also applies higher in the right range.
+Take
+\[
+ (\kappa,\upsilon,\nu,\tau)=(.471,.055,.472,.208),
+ \qquad (b,\omega,\delta,\epsilon)=(.028,.002,.0002,.0003)
+\]
+with \(\sigma=.0008\). A true right box near
+\((q;p_1,\ldots,p_5)=(.300;.060,.057,.020,.019,.014)\)
+has joint exponent \(.470\), odd-test exponents
+\(.480,.477,.498\), and coefficient \(-1\).
+The initial adaptive rule reads \(p_1\) and rejects,
+and both old cores exceed their cutoffs.
+Take \(m\) to be the product of five distinct primes
+with exponents close to \(.043\), and \(r\) prime with
+exponent close to \(.785\). Then
+\(m_{\le U}=m>N^\tau\) and \((\mu_{>U}*1)(m)=4\),
+because only the unit and the five prime divisors of
+\(m\) lie below \(U\).
+All inequalities persist on sufficiently small boxes of
+fixed positive width. Thus this real signed slice with
+\(rk\) of exponent near \(1.255\) is also paid.
+The retained prime correlations and the remaining right
+supports require a signed bound at the Chen budget scale.

@@ -1,0 +1,161 @@
+\subsection{Comparable scales on reflection windows}
+\label{sec:balanced-reflection}
+
+Keep \(g_N,s_k,t_n,u_N\) and \(f_u\) as above. We average the
+square of a differentiated sum in the reflection variable.
+Only a one-sided uniformity estimate is needed in this average.
+
+\begin{theorem}\label{thm:balanced-reflection}
+Suppose that \(F_{2,k}(t)=\e(\theta_2 s_k(t))\) satisfies
+\[
+ \|F_{2,k}\|_{U^3(\mathbb T)}^8\ll q_k^{-\sigma}
+       \qquad(0<\sigma\le 1/10).
+\]
+Let \(M\asymp P\) and fix an additive frequency \(\xi\).
+In any interval of \(H\ge P^{1+\sigma/16}\) consecutive
+nonnegative integers \(N\), an exceptional set of size
+\(O(HP^{-\sigma/128})\) suffices to ensure
+\begin{equation}\label{eq:balanced-reflection}
+ \sup_{I,a,b}
+ \left|\sum_{\substack{p\sim P,\,m\sim M\\pm\in I}}
+     a_p b_m g_N(pm)\e(\xi pm)\right|
+ \ll MP P^{-\sigma/512}
+\end{equation}
+for all remaining \(N\). The supremum is over intervals
+\(I\subset[0,N]\) and \(|a_p|,|b_m|\le 1\).
+The exceptional set may depend on \(\xi\).
+\end{theorem}
+
+For Fibonacci numeration, the low-digit rotation function in
+\cite[Theorem~5.7]{dms-fibonacci} agrees with \(F_{2,k}\)
+up to a translation of its circle argument and the indexing of
+Fibonacci numbers. Here \(q_k=F_{k+1}\) when \(F_1=F_2=1\).
+Thus the hypothesis holds there for fixed \(\theta_2\notin\Z\).
+More generally Theorem~\ref{thm:weighted-gowers} gives it if
+\[
+ \liminf_{k\to\infty}\frac1k\sum_{i=1}^{k}\|a_i\theta_2\|^2>0,
+\]
+since \(q_k\le(K+1)^k\). This covers every fixed nonintegral
+\(\theta_2\) in the alternating and sparse systems, including
+the half-integer phase. It also covers their finite-prefix variants.
+
+\begin{proof}
+Use the two Cauchy--Schwarz steps from the proof of
+Theorem~\ref{thm:arith-type-two}. For van der Corput in \(m\),
+extend by zero to the same \(m\)-box for all \(p,p'\). The
+prefactor and the nonnegative weights \(1-r/R\) are then
+common to the pairs. For \(1\le r<R\ll M\), write
+\[
+ A_{p,r,u}(t)=f_u(t+rp\alpha)\overline{f_u(t)},\qquad
+ \mathcal D(u)=\frac1{RP^2M}\sum_{1\le r<R}\sum_{m\sim M}
+       \max_{\mathcal J}
+           \left|\sum_{p\in\mathcal J}\e(\xi rp)
+                     A_{p,r,u}(t_{pm})\right|^2
+\]
+with \(\mathcal J\) ranging over intervals of integers \(p\sim P\).
+Indeed, after removing the carry errors, the \(p,p'\) sum at
+fixed \(m,r\) and \(m,m+r\sim M\) is the square on the interval
+where both \(pm,p(m+r)\in I\). It is valid to enlarge
+the sum in \(m\) after forming that square. The normalized
+carry error is \(O(PR/Q+R/M)\), by the same boundary count.
+If \(S_N\) denotes the sum in \eqref{eq:balanced-reflection}, then
+\begin{equation}\label{eq:balanced-majorant}
+ \frac{|S_N|^4}{(MP)^4}\ll
+        R^{-1}+PR/Q+R/M+\mathcal D(u_N).
+\end{equation}
+
+Decompose each \(\mathcal J\) into \(O(\log(2P))\) disjoint
+dyadic intervals, apply Cauchy--Schwarz, and sum the squares
+over all such dyadic intervals. A pair \(p,p'\) occurs together
+in at most \(O(\log(2P))\) of them. On integrating a fixed
+square in \(u\), the reflected factors give
+\[
+ B_v(t)=F_{2,k}(t-v)\overline{F_{2,k}(t)},\qquad
+ C_{v,w}(x)=\int_{\mathbb T} B_v(t)\overline{B_w(t+x)}\,dt
+\]
+at \(v=rp\alpha,\ w=rp'\alpha,\ x=(p-p')m\alpha\).
+All factors independent of \(u\) have modulus one. Thus
+\(\int_{\mathbb T}\mathcal D\) is bounded by \(O(\log^2(2P))\)
+times the mean of \(\lvert C_{v,w}(x)\rvert\) over \(r,p,p',m\).
+Writing \(\Phi(v)=\sum_\ell|\widehat B_v(\ell)|^4\), Parseval gives
+\[
+ \|C_{v,w}\|_2^2\le\{\Phi(v)\Phi(w)\}^{1/2},
+ \qquad \int_{\mathbb T}\Phi(v)\,dv=\|F_{2,k}\|_{U^3}^8 .
+\]
+The \(O(Q)\) jumps of \(F_{2,k}\) imply that \(C_{v,w}\)
+is \(O(Q)\)-Lipschitz in \(x\) and that \(\Phi\) is
+\(O(Q)\)-Lipschitz in \(v\). For the latter claim use the
+four-factor integral for \(\|B_v\|_{U^2}^4\), changing one
+factor at a time in \(L^1\).
+
+Take \(R=\lfloor P^{\sigma/128}\rfloor\) and an actual denominator
+\(Q\asymp PRP^{\sigma/128}\). For \(1\le h\le 2PR\), the
+arcs of radius \(P^{-\sigma/4}/Q\) at \(h\alpha\) are disjoint,
+by bad approximability. Compare \(\Phi(h\alpha)\) with its
+average on each arc and use the divisor bound on the multiplicity
+of \(h=rp\). The result is
+\[
+ \frac{1}{RP}\sum_{r,p}\Phi(rp\alpha)
+ \ll P^{\sigma/16}
+       \left(P^{-\sigma/4}
+            +P^{\sigma/4+\sigma/128}Q^{-\sigma}\right)
+ \ll P^{-\sigma/8}.
+\]
+
+Put \(\nu=\sigma/16\). Call a difference \(d=p-p'\) bad if
+it is zero or if \(\|dh\alpha\|<4P^{-\nu}/M\) for some integer
+\(1\le h\le 2M\). The possible nonzero products \(dh\)
+are in an interval of length \(O(PM)\), whose orbit points
+are separated by \(\gg 1/(PM)\). The specified arc contains
+\(O(P^{1-\nu})\) of these points. Each product has
+\(O(P^{\nu/4})\) divisors, so the relative number of bad pairs
+is \(O(P^{-3\nu/4})\).
+For a good difference the arcs of radius \(s=P^{-\nu}/M\)
+at \(dm\alpha\), \(m\sim M\), are disjoint. Comparing to their
+integrals with the Lipschitz bound gives
+\[
+ \frac1M\sum_{m\sim M}|C_{v,w}(dm\alpha)|^2
+ \ll P^\nu\{\Phi(v)\Phi(w)\}^{1/2}+Q^2s^2 .
+\]
+For each \(r\), the mean of \(\{\Phi(v)\Phi(w)\}^{1/2}\)
+over \(p,p'\) is at most the mean of \(\Phi(v)\) over \(p\).
+Averaging in \(r\), and bounding the bad pairs trivially, yields
+an \(O(P^{-3\sigma/64})\) mean square. Cauchy--Schwarz and
+the dyadic factors give
+\(\int_{\mathbb T}\mathcal D(u)\,du\ll P^{-\sigma/64}\).
+
+For each \(m,r,p\), the total variation of \(A_{p,r,u}(t_{pm})\)
+in \(u\) is \(O(Q)\). The increment of the normalized maximum
+square in \(\mathcal D\) is bounded by a constant times the
+average over \(p\) of the increments in absolute value.
+Consequently \(\mathcal D\) has total variation \(O(Q)\).
+A consecutive \(H\)-point orbit of \(u_N\) has interval
+discrepancy \(O(\log(2H)/H)\), by splitting it into convergent
+blocks with \(O(1)\) counting error each. The discrete mean
+of \(\mathcal D(u_N)\) is
+\[
+ O\!\left(P^{-\sigma/64}+\frac{Q\log(2H)}{H}\right)
+      =O(P^{-\sigma/64})
+\]
+for the stated window lengths. Markov's inequality bounds
+the exceptional set where \(\mathcal D(u_N)>P^{-\sigma/128}\).
+Taking the fourth root in \eqref{eq:balanced-majorant} proves
+the result.
+\end{proof}
+
+\begin{corollary}\label{cor:balanced-congruences}
+In Theorem~\ref{thm:balanced-reflection}, let \(D\le P^{\sigma/2048}\).
+Except for \(O(HP^{-7\sigma/1024})\) reflection parameters, for
+every \(d\le D\) and \(a_d\bmod d\) the corresponding sum with
+the extra condition \(pm\equiv a_d\bmod d\) is
+\(O((MP/d)P^{-3\sigma/2048})\), uniformly in \(I,a,b\).
+\end{corollary}
+
+\begin{proof}
+Apply the theorem to the \(O(D^2)\) fixed frequencies
+\(\xi+t/d\), \(d\le D\), \(t\bmod d\). Outside their combined
+exceptional set, character inversion of the congruence bounds
+each sum by \(O(MP P^{-\sigma/512})\). Multiplication by \(d\)
+gives the claimed normalized bound. Unit restrictions on \(p\)
+can be included in \(a_p\).
+\end{proof}

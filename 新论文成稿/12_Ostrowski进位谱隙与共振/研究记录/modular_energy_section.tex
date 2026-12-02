@@ -1,0 +1,350 @@
+\subsection{Bilinear estimates with congruences}
+\label{sec:arith-modular}
+
+We retain the notation and spectral hypothesis
+\eqref{eq:arith-spectral}. In the next estimate the reflection
+parameter \(N\) is fixed throughout the modulus average.
+
+\begin{theorem}[Type II with congruences]\label{thm:arith-modular-type-two}
+Fix \(0<\varepsilon<1/2\) and \(B_0\ge0\). Suppose
+\[
+ P\ge2,\qquad 1\le D\le P^{1-\varepsilon},\qquad
+ M\ge P^{1+\varepsilon}D^3 .
+\]
+For each \(d\sim D\), independently choose a residue \(a_d\bmod d\),
+an interval \(I_d\subset[0,N]\), a frequency \(\xi_d\in\R\), and
+coefficients \(|A_{d,p}|,|B_{d,m}|\le1\). Set
+\[
+ S_d=\sum_{\substack{p\sim P,\ m\sim M,\ pm\in I_d\\
+                       (p,d)=1,\ pm\equiv a_d\bmod d}}
+ A_{d,p}B_{d,m}g_N(pm)\e(\xi_dpm).
+\]
+There is \(c>0\), uniform in these choices and in \(N\), such that
+\begin{equation}\label{eq:arith-modular-type-two}
+ \frac1D\sum_{d\sim D}\left(\frac{d|S_d|}{MP}\right)^4
+ \ll P^{-c},\qquad
+ \sum_{d\sim D}\tau(d)^{B_0}|S_d|\ll MP\,P^{-c}.
+\end{equation}
+The second bound also holds for \(d\le D\), with a possibly smaller
+\(c\). The condition \((p,d)=1\) is automatic for reduced residues
+\(a_d\).
+\end{theorem}
+
+\begin{proof}
+Assume \(P\) is large enough that \(2D\le P\). Put
+\(g=(a_d,d)\), \(d_0=d/g\), and write \(\bar p\) for the inverse of
+\(p\bmod d\). The sum in \(m\) is supported on multiples of \(g\).
+After Cauchy--Schwarz there are simultaneous congruences
+\(pm\equiv p'm\equiv a_d\bmod d\). For units \(p,p'\), these amount
+to \(p\equiv p'\bmod d_0\) and \(m\equiv a_d\bar p\bmod d\).
+The \(m\)-support before expansion has size \(O(M/g)\), and for each
+\(p\) there are \(O(P/d_0)\) choices of \(p'\). A second
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:arith-modular-cauchy}
+\begin{aligned}
+ \left(\frac{d|S_d|}{MP}\right)^4
+ &\ll \frac{d_0}{P^2}
+ \sum_{\substack{p,p'\sim P,\ (pp',d)=1\\p\equiv p'\bmod d_0}}
+     \left|\frac{d}{M}
+       \sum_{\substack{m\in J_{d,p,p'}\\
+                       m\equiv a_d\bar p\bmod d}}
+       g_N(pm)\overline{g_N(p'm)}\e(\xi_d(p-p')m)\right|^2 ,
+\end{aligned}
+\end{equation}
+where \(J_{d,p,p'}=[M,2M)\cap(I_d/p)\cap(I_d/p')\).
+The normalization uses
+\((M/g)(P^2/d_0)(M/d)=(MP/d)^2\).
+
+Apply van der Corput on the \(m\)-progression, with shifts \(rd\)
+for \(1\le r<R\) and \(DR\ll M\). The twist contributes only a unit
+constant. At cutoff \(Q=q_k\), each of the two reflected arguments
+for \(pm\) lies in \(O(PM/Q+1)\) high-part blocks. A boundary is
+crossed by at most \(r+1\) sample points. Applying this also to
+\(p'm\) bounds the normalized carry error by
+\(O(PDR/Q+DR/M)\). The low-digit factors on the remaining samples
+are \(F_{d,p,r}(pm\alpha)\overline{F_{d,p',r}(p'm\alpha)}\), where
+\[
+ F_{d,p,r}(t)=f_{u_N}(t+\alpha+rpd\alpha)
+                      \overline{f_{u_N}(t+\alpha)}.
+\]
+The \(m\)-interval may be shortened by the shift, and remains
+consecutive within its residue class.
+
+Suppose \(DPR\le Q\ll DPRQ^{\delta/16}\) and \(L\ge Q\).
+The proof of \eqref{eq:arith-shift-average} with the triple product
+\(h=rpd\) gives
+\begin{equation}\label{eq:arith-modular-zero}
+ \frac1{DPR}\sum_{d\sim D}\sum_{p\sim P}\sum_{1\le r<R}
+            |C_{u_N}(rpd\alpha)|\ll Q^{-3\delta/16}.
+\end{equation}
+Indeed, average \(|C_{u_N}|^2\) on disjoint arcs of radius
+\(Q^{-1-\delta/4}\) at \(h\alpha\), \(1\le h\le4DPR\).
+Equation \eqref{eq:arith-corr} gives \(O(Q^{-\delta/2})\)
+for the mean of their center values. The triple-divisor multiplicity
+is \(O(Q^{\delta/8})\), and Cauchy--Schwarz gives the result.
+
+Use \eqref{eq:arith-approx} for \(F_{d,p,r}\), writing \(F^*_{d,p,r}\)
+and \(E_{d,p,r}\) for the polynomial and its nonnegative error.
+Points on the \(m\)-progression give normalized geometric sums
+bounded by \(K_{M/d}(dp\ell)\) at frequency \(p\ell\).
+The product error is bounded by the sum of the two \(E\)'s up to an
+absolute constant, so its average can be enlarged to the whole
+\(m\)-progression in \([M,2M)\). The number of \(p'\) for fixed \(p\)
+combines with \(d_0/P^2\) in \eqref{eq:arith-modular-cauchy} to give
+\(O(1/P)\). Parseval and Cauchy--Schwarz show that the mean error,
+averaging \(d,p\) at fixed \(r\), is at most a constant times
+\[
+ \frac QL+
+ \left(\frac1{DP}
+   \sum_{\substack{d\sim D,\ p\sim P\\0<|\ell|\le L}}
+                      K_{M/(2D)}(dp\ell)^2\right)^{1/2}
+ \ll_\gamma \frac QL+(DPL)^\gamma\sqrt{DL/M}.
+\]
+The last bound follows from the triple-divisor multiplicity of
+\(dp\ell\) and the square-sum bound in \eqref{eq:arith-kernel}.
+Terms of the product containing a constant coefficient cost
+\(O(Q/L+Q^{-3\delta/16})\), by \eqref{eq:arith-modular-zero}.
+
+For the two nonzero frequencies, fix \(d,r\). In a class
+\(b\bmod d_0\), collect the frequencies \(n=p\ell\) by setting
+\[
+ B_{d,b}(n)=\!
+ \sum_{\substack{p\sim P,\ p\equiv b\bmod d_0,\ (p,d)=1\\
+                 p\mid n,\ 0<|n/p|\le L}}
+             |\widehat F^*_{d,p,r}(n/p)|.
+\]
+These sequences are supported on \(0<|n|\le2PL\), and
+\(\sum_b\sum_n B_{d,b}(n)^2\ll_\gamma P(PL)^\gamma\) by
+Parseval and the divisor bound. The nonzero correlation in
+\eqref{eq:arith-modular-cauchy} is bounded by
+\[
+ \frac{d_0}{P^2}\sum_b\sum_{n,n'} B_{d,b}(n)B_{d,b}(n')
+                       K_{M/d}(d(n-n')) .
+\]
+Using \(2B(n)B(n')\le B(n)^2+B(n')^2\) and \(d_0<2D\),
+the \(d\)-average of this bound is at most
+\[
+ \ll_\gamma \frac{D}{P}(PL)^\gamma
+          \frac1D\sum_{d\sim D}\sum_{|h|\le4PL}K_{M/d}(dh).
+\]
+The term \(h=0\) in the row sum is one. For \(h\ne0\), put \(v=dh\),
+whose multiplicity is at most \(\tau(|v|)\). Thus
+\begin{equation}\label{eq:arith-modular-rows}
+\begin{aligned}
+ \frac1D\sum_{d\sim D}\sum_{|h|\le4PL}K_{M/d}(dh)
+ &\ll 1+\frac{(DPL)^\gamma}{D}
+           \sum_{0<|v|\le8DPL}K_{M/(2D)}(v)\\
+ &\ll 1+(DPL)^\gamma\frac{DPL}{M}\log(2DPL).
+\end{aligned}
+\end{equation}
+This gives, after relabeling \(\gamma>0\), a bound
+\((DPL)^\gamma(D/P+(D^2L/M)\log(2DPL))\) for the
+mean nonzero correlation.
+
+Combining the estimates yields
+\begin{equation}\label{eq:arith-modular-parameters}
+\begin{aligned}
+ \frac1D\sum_{d\sim D}\left(\frac{d|S_d|}{MP}\right)^4
+ &\ll R^{-1}+PDR/Q+DR/M+Q/L+Q^{-3\delta/16}\\
+ &\quad +(DPL)^\gamma
+      \left(\sqrt{DL/M}+\frac D P+\frac{D^2L}{M}\log(2DPL)\right).
+\end{aligned}
+\end{equation}
+Take \(\lambda=\varepsilon/40\), \(\eta=\delta\lambda/32\),
+\(R=\lfloor P^\lambda\rfloor\), \(Q\) the first denominator
+\(\ge DPRP^\eta\), and \(L=\lceil QP^\eta\rceil\).
+Then \(DPL\ll P^5\) and the cutoffs satisfy the required inequalities.
+We have \(D/P\le P^{-\varepsilon}\) and
+\(D^2L/M\ll P^{-\varepsilon+\lambda+2\eta}\).
+Choosing \(\gamma=\varepsilon/1000\) gives a power saving in every
+term of \eqref{eq:arith-modular-parameters}. H\"older and
+\(d\asymp D\) give the second bound in
+\eqref{eq:arith-modular-type-two}; fixed divisor weights and
+dyadic summation are absorbed by reducing \(c\).
+\end{proof}
+
+There is an obstruction when \(D\ge2P\) and the coefficients may vary
+with \(d\). Take \(a_d=1\), \(M\ge4D\), \(N\ge4MP\),
+\(I_d=[0,N]\), and \(\xi_d=0\). Each \(m\) matches at most one unit
+\(p\sim P\) since their residue classes are distinct. Choose
+\(A_{d,p}=1\) and \(B_{d,m}=\overline{g_N(pm)}\) on each such match.
+Then \(S_d\gg(M/d)\#\{p\sim P:(p,d)=1\}\).
+The number of coprime pairs \(p\sim P,d\sim D\) is \(\gg PD\),
+as follows by excluding common prime divisors using
+\(\sum_{\ell\ {\rm prime}}\ell^{-2}<1\).
+Thus \(\sum_{d\sim D}|S_d|\gg MP\) in this setting. The power
+\(D^3\) in the sufficient condition of
+Theorem~\ref{thm:arith-modular-type-two} results from the carry
+scale and the sampled row estimate \eqref{eq:arith-modular-rows}.
+
+\subsection{A prime and a rough complementary summand}
+
+\begin{theorem}\label{thm:arith-prime-rough}
+Let \(m_0\ge2\) and assume \eqref{eq:arith-spectral} for every nontrivial
+phase pair in \((m_0^{-1}\Z/\Z)^2\). There is an absolute constant
+\(c_*>0\) with the following property. Put \(\beta=c_*/m_0^2\).
+For every sufficiently large even \(N\) and every \(a,b\bmod m_0\),
+there are \(\gg_{m_0}N/(\log N)^2\) primes \(p\in[N/4,3N/4]\) with
+\[
+ (z_\alpha(p),z_\alpha(N-p))\equiv(a,b)\pmod{m_0},\qquad
+ P^-(N-p)\ge N^\beta .
+\]
+Thus one may take \(R=\lceil1/\beta\rceil-1=O(m_0^2)\) in a
+\(p+P_R\) representation, with an absolute implied constant.
+\end{theorem}
+
+\begin{proof}
+Put \(X=N\), \(I=[N/4,3N/4]\cap\Z\), and \(y=X^\beta\), with
+\(\beta\) chosen below. Sift \(N-p\) by
+\(\mathcal P=\{\ell<y:\ell\text{ prime},\ \ell\nmid N\}\).
+For \(p\in I\) prime, the other primes \(\ell<y\) cannot divide
+\(N-p\), since \(p>y\). In particular \(2\notin\mathcal P\).
+Let
+\[
+ V_N=\prod_{\ell\in\mathcal P}\left(1-\frac1{\ell-1}\right),
+ \qquad \mathcal L_N=\frac{XV_N}{\log X}.
+\]
+We have \(V_N\gg1/\log y\). The densities \(g(\ell)=1/(\ell-1)\)
+on \(\mathcal P\) satisfy the dimension-one product axiom
+uniformly in \(N\). Indeed,
+\((1-1/(\ell-1))^{-1}=(1-1/\ell)^{-1}(1+O(\ell^{-2}))\)
+for \(\ell\ge3\), so Mertens' estimate gives, for \(2\le v<w\),
+\[
+ \prod_{\substack{v\le\ell<w\\\ell\in\mathcal P}}(1-g(\ell))^{-1}
+ \le\frac{\log w}{\log v}\bigl(1+O((\log v)^{-1})\bigr).
+\]
+The same estimate holds for \(g(\ell)\) between \(0\) and
+\(1/(\ell-1)\) at odd primes and \(g(2)\le1/2\).
+
+Take level \(D_y=X^\vartheta\) and \(\beta=\vartheta/5\).
+Use upper and lower sieve weights \(\lambda_y^\pm\) for
+\(\mathcal P\), supported on squarefree \(d\le D_y\) and
+bounded by one in absolute value. Write \(U_y,L_y\) for their
+divisor sums and \(W_y=2U_y-L_y\). The pointwise sandwich
+gives \(W_y\ge |L_y|\) and \(L_y\le R_y^{\mathcal P}\), where
+\(R_y^{\mathcal P}\) is the indicator of no prime divisor in
+\(\mathcal P\). In the independent local model with probabilities
+\(g(\ell)=1/(\ell-1)\), the fundamental lemma
+\cite[Theorem~19.1]{koukoulopoulos-primes} at sieve parameter
+\(s_y=5\) gives \(\mathbb E L_y\gg V_N\) and
+\(\mathbb E W_y\ll V_N\) with absolute constants.
+Bombieri--Vinogradov \cite[Theorem~18.9]{koukoulopoulos-primes} at
+\(\vartheta<1/40\) then gives
+\begin{equation}\label{eq:arith-prime-rough-main}
+ S_0^-=\sum_{\substack{p\in I\\p\ {\rm prime}}}L_y(N-p)
+ \ge c_0\mathcal L_N
+\end{equation}
+for some absolute \(c_0>0\). In fact the progression for each
+sieve modulus is \(p\equiv N\bmod d\), which is reduced, and
+the main term is \(\operatorname{Li}(I)\sum_d\lambda_y^-(d)/\varphi(d)\).
+
+Fix a nontrivial character \(G(n)=g_N(n)\). Write \(S_G^-\) for
+the sum in \eqref{eq:arith-prime-rough-main} with weight \(G(p)\).
+For \(z=X^\zeta>y\), the least-prime-factor decomposition expresses
+\(S_G^-\) as the \(z\)-rough integer sum with weight \(G(n)L_y(N-n)\)
+minus the composite sum with weight \(G(pm)L_y(N-pm)\) over
+\[
+ z\le p\le\sqrt X,\qquad p\ {\rm prime},\qquad
+ pm\in I,\quad m\ge2,\quad P^-(m)\ge p.
+\]
+We estimate the integer sum and two parts of the composite sum.
+
+\paragraph{Rough integers.}
+Use the ordinary upper and lower \(z\)-sieve \(U_z,L_z\) of level
+\(D_z=X^{2/5}\), and put \(E_z=U_z-L_z\).
+The main replacement \(U_z(n)L_y(N-n)\) expands into conditions
+\(d\mid n\), \(e\mid N-n\). If \((d,e)>1\), they are incompatible
+because each prime of \(e\) lies in \(\mathcal P\).
+Otherwise there is one class modulo \(de\), with at most
+\(\tau(de)\) pairs for that product. Since \(D_zD_y\le X^{17/40}\),
+Theorem~\ref{thm:arith-type-one} bounds the sum with weight \(G(n)\)
+by \(O(X^{1-c})\).
+
+The absolute replacement error is at most
+\(\sum_{n\in I}E_z(n)W_y(N-n)\).
+In the local model, take independent uniform residues of \(n\)
+at the primes involved. Put \(A_\ell=1_{\ell\mid n}\) for
+\(\ell<z\) and \(B_\ell=1_{\ell\mid N-n}\) for \(\ell\in\mathcal P\).
+At common primes the two events are disjoint. Conditional on the
+whole vector \(B\), the \(A_\ell\)'s remain independent, with
+probabilities \(0\) or \(1/(\ell-1)\) at primes in \(\mathcal P\),
+and \(1/\ell\) elsewhere. The same \(z\)-sieve weights therefore
+give
+\[
+ \mathbb E[E_z\mid B]\ll s_z^{-s_z/2}\Pr(A=0\mid B),
+ \qquad s_z=\frac{2}{5\zeta},
+\]
+where \(A=0\) denotes all \(A_\ell=0\).
+Multiply by \(W_y(B)\ge0\) and take expectations. Conditional on
+\(A=0\), the \(B_\ell\)'s are independent with probabilities
+\(1/(\ell-1)\), so
+\[
+ \mathbb E[E_zW_y]\ll s_z^{-s_z/2}V(z)V_N,\qquad
+             V(z)=\prod_{\ell<z}(1-1/\ell).
+\]
+To pass to the interval, expand both weights. Each pair \((d,e)\)
+contributes either no class or one class modulo \([d,e]\),
+whose count is its model expectation times \(|I|\) plus \(O(1)\).
+The total rounding error is \(O(D_zD_y)\).
+The integer sum is consequently
+\(O(s_z^{-s_z/2}\mathcal L_N/\zeta)+o(\mathcal L_N)\).
+
+\paragraph{Near the diagonal.}
+Let \(P_0=X^{1/2-\eta_0}\) where \(0<\eta_0<1/10\).
+If \(p>P_0\), then \(m<X/p<p^2\), so \(P^-(m)\ge p\)
+forces \(m\) to be prime. Use an ordinary upper sieve \(U_{z_0}\)
+for \(m\), with \(z_0=X^{1/100}\) and level \(D_0=X^{3/20}\).
+Here \(m\ge X/(4p)\gg\sqrt X>z_0\).
+Assume \(\beta<1/100\). For each such \(p\) the absolute contribution
+is bounded by the sum of \(U_{z_0}(m)W_y(N-pm)\) over \(m\in I/p\).
+At \(\ell\in\mathcal P\), the roots \(m=0\) and \(m=Np^{-1}\)
+are distinct, since \(p>z_0\) and \(\ell\nmid N\).
+The same conditional product argument, now using
+\(\mathbb E[U_{z_0}\mid B]\ll\Pr(A=0\mid B)\), bounds the model
+density by \(O(V(z_0)V_N)\). Expansion gives rounding error
+\(O(D_0D_y)\) per \(p\), hence \(O(X^{1/2}D_0D_y)\) in total.
+Using
+\(\sum_{P_0<p\le\sqrt X}p^{-1}\ll\eta_0+1/\log X\)
+by Chebyshev and partial summation gives an upper bound
+\(C_1\eta_0\mathcal L_N+o(\mathcal L_N)\).
+Here \(C_1\) is absolute because the exponent in \(z_0\) is fixed,
+and the dimension-one constants for \(W_y\) are uniform.
+
+\paragraph{Separated scales.}
+For \(z\le p\le P_0\), expand \(L_y\).
+The modulus condition is \(pm\equiv N\bmod d\) with \((N,d)=1\).
+As in the proof of Theorem~\ref{thm:arith-prime}, Fourier expansion
+of the condition \(P^-(m)\ge p\) gives independent bounded
+coefficients at a cost \(O(\log X)\).
+A nonempty dyadic box has \(MP\asymp X\),
+\(P\ge X^\zeta/2\), and \(M/P\gg X^{2\eta_0}\).
+Suppose
+\[
+  0<\vartheta<\min(\zeta,2\eta_0/3,1/40).
+\]
+Choose a fixed \(\varepsilon>0\) within these strict margins.
+Theorem~\ref{thm:arith-modular-type-two} applies to every dyadic
+block of sieve moduli \(d\le D_y\). Its average bound absorbs the
+sieve coefficients directly and gives \(O(X^{1-c\zeta}(\log X)^C)\)
+for this part, including the dyadic and Fourier sums.
+
+Choose \(\eta_0=c_\eta m_0^{-2}\) and
+\(\zeta=c_\zeta m_0^{-2}\) with sufficiently small absolute
+constants. The near-diagonal bound can be made
+\(\le c_0\mathcal L_N/(8m_0^2)+o(\mathcal L_N)\).
+Since \(s_z^{-s_z/2}\le s_z^{-2}\) for \(s_z\ge4\),
+the rough-integer bound can be made as small by choosing
+\(c_\zeta\). Now take \(\vartheta=c_\vartheta m_0^{-2}\) inside
+the stated margins and \(\beta=\vartheta/5\).
+For sufficiently large \(N\) this gives
+\(|S_G^-|\le c_0\mathcal L_N/(2m_0^2)\) for every nontrivial
+character. The size threshold may depend on their spectrum,
+but the three parameter constants above are absolute.
+Character inversion and \eqref{eq:arith-prime-rough-main}
+give a lower bound \(c_0\mathcal L_N/(2m_0^2)\) for the
+digital indicator times \(L_y(N-p)\). That indicator is
+nonnegative, so the same lower bound holds when \(L_y\)
+is replaced by \(R_y^{\mathcal P}\).
+Finally \(N-p<N\), so the number of prime factors is strictly
+less than \(1/\beta\).
+\end{proof}

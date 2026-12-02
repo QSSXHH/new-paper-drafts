@@ -1,0 +1,408 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\NEW}{\textup{[new]}}
+
+\title{Fourier properties of the derivatives of the Thue--Morse sequence,\\ with an explicit $U^3$ bound}
+\date{\today}
+
+\begin{document}
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\centering\large\bfseries INTERNAL DRAFT --- not for distribution\\[2pt]
+\normalfont\small Merges the internal drafts \texttt{q2prime.tex} and \texttt{lemmaQ\_step1.tex}.
+Status:
+version 1.1. Both parts have been checked by a second person at the level of displayed inequalities:
+Theorem~\ref{thm:main} (Q$2'$), and Theorem~\ref{thm:window} with Corollary~\ref{cor:U3}.
+Numerical certificates come from the scripts listed in Section~\ref{sec:numerics}.}}
+\end{center}
+\vspace{1em}
+
+\begin{abstract}
+Let $t$ be the Thue--Morse sequence. We prove three results about its derivatives $k\mapsto t(k)t(k+c)$.
+\begin{itemize}
+\item The discrete Fourier transform of $t(k)t(k+c)$ on $[0,2^\lambda)$ is uniformly small in the frequency, on average over
+the shift $c$:
+\[
+\E_c\sup_\theta\Bigl|2^{-\lambda}\sum_{k<2^\lambda}t(k)t(k+c)\e(-k\theta)\Bigr|\ll2^{-0.197\lambda}.
+\]
+The constant is computer-certified; an elementary computation gives $2^{-0.065\lambda}$. Squared, the bound decays like
+$2^{-0.362\lambda}$.
+\item The $L^2$ mass of the transform of the derivative of the Thue--Morse window function, on any short window of frequencies,
+is small on average over the shift, uniformly in the position of the window.
+\item The cyclic Gowers norm satisfies $\|t\|_{U^3(\mathbb Z/2^\lambda)}\le1.33\cdot2^{-0.0452\lambda}$.
+\end{itemize}
+No bound of the first kind can hold uniformly in $c$: for $c=2^j$ the transform at $0$ tends to $-1/3$. The proofs rest on
+an exact $2\times2$ transfer-matrix formula, in which the state is the carry of $k+c$, and on a block estimate for matrix
+products in the norm of maximal column sums.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}
+
+Write $t(n)=(-1)^{s_2(n)}$, $t_\lambda(n)=t(n\bmod 2^\lambda)$ and $\e(x)=e^{2\pi ix}$. For an integer $c$ and $\theta\in\mathbb R$
+put
+\[
+D_c(\theta)=D_{c,\lambda}(\theta):=2^{-\lambda}\sum_{0\le k<2^\lambda}t_\lambda(k)\,t_\lambda(k+c)\,\e(-k\theta).
+\]
+Only $c\bmod2^\lambda$ matters. Write $c=\sum_{i<\lambda}c_i2^i$ with $c_i\in\{0,1\}$.
+
+The method of Mauduit and Rivat \cite{RS} rests on a uniform smallness of the Fourier transform of the truncated digital
+function \cite[Definition 2]{RS}. Extending that method to digital functions twisted by polynomial phases leads to derivatives
+of the digital function. For derivatives the Fourier transform is \emph{not} uniformly small in the shift, but, as we show, it
+is small on average over the shift.
+
+\begin{definition}\label{def:beta}
+Let $z=\e(-\varphi)$ and
+\[
+A_0(\varphi)=\begin{pmatrix}1+z&-1\\0&-z\end{pmatrix},\qquad
+A_1(\varphi)=\begin{pmatrix}1&0\\ z&-(1+z)\end{pmatrix}.
+\]
+For a $2\times2$ matrix $B$ let $\|B\|_1=\max_\varepsilon\sum_{\varepsilon'}|B_{\varepsilon'\varepsilon}|$ (maximal column sum).
+For $w\in\{0,1\}^L$ put
+\[
+B_w(x)=A_{w_{L-1}}(2^{L-1}x)\cdots A_{w_0}(x),\qquad
+\beta(w)=\sup_{x}\|B_w(x)\|_1,
+\]
+\[
+\rho_L=\E_w\,\beta(w)/2^L,\qquad \rho^{(2)}_L=\E_w\bigl(\beta(w)/2^L\bigr)^2 .
+\]
+\end{definition}
+
+\begin{theorem}[\NEW]\label{thm:main}
+Let $a\ge0$, and let $c$ be a random element of $[0,2^\lambda)$ whose digits $c_a,\dots,c_{\lambda-1}$ are independent,
+uniform, and independent of $(c_0,\dots,c_{a-1})$. Then for every $L\ge1$
+\[
+\E\sup_\theta|D_c(\theta)|\le\rho_L^{\lfloor(\lambda-a)/L\rfloor},\qquad
+\E\sup_\theta|D_c(\theta)|^2\le\bigl(\rho^{(2)}_L\bigr)^{\lfloor(\lambda-a)/L\rfloor}.
+\]
+Moreover:
+\begin{itemize}
+\item $\rho_3=0.87340\ldots$ and $\rho_3^{(2)}=0.77886\ldots$, by an elementary computation (Lemma~\ref{lem:L3});
+\item $\rho_{10}\le0.25449$ and $\rho_9^{(2)}\le0.10448$, computer-certified (Section~\ref{sec:numerics}).
+\end{itemize}
+In particular $\E\sup_\theta|D_c|\le\rho_{10}^{-1}2^{-0.1974(\lambda-a)}$ and
+$\E\sup_\theta|D_c|^2\le\rho_9^{(2)\,-1}2^{-0.3621(\lambda-a)}$.
+\end{theorem}
+
+Let $j\ge0$, $W\ge1$, $M=j+W$ and $Q=2^M$. The \emph{window function} (the function $f_{\mu_1,\mu_2}(\cdot\,q^{\mu_0})$ of
+\cite[(62)]{RS} for $f=t$, $q=2$, $j=\mu_1-\mu_0$, $W=\mu_2-\mu_1$) is
+\[
+g(x)=t\bigl(\lfloor x/2^j\rfloor\bmod2^W\bigr)\qquad(x\in\mathbb Z/Q).
+\]
+Its derivative is $g_c(x)=g(x)g(x+c)$, with transform $\widehat{g_c}(s)=Q^{-1}\sum_{x<Q}g_c(x)\e(-xs/Q)$.
+
+\begin{theorem}[\NEW]\label{thm:window}
+Let $j\le\lambda\le M$, $P=2^\lambda$ and $K=2^{M-\lambda}$. Put $c^\ast=\lfloor(c\bmod P)/2^j\rfloor$ and
+$S_c=\max_{\eta\in\{0,1\}}\sup_\theta|D_{c^\ast+\eta,\lambda-j}(\theta)|$. Then for every $t\in\mathbb R$
+\[
+\sum_{0\le k<K}|\widehat{g_c}(k+t)|^2\le4\pi^2(2+\lambda\log2)^2S_c^2 .
+\]
+If the digits of $c$ in positions $j+a,\dots,\lambda-1$ are independent, uniform, and independent of the other digits, then
+\[
+\E\sup_t\sum_{0\le k<K}|\widehat{g_c}(k+t)|^2\le8\pi^2(2+\lambda\log2)^2\bigl(\rho^{(2)}_L\bigr)^{\lfloor(\lambda-j-a)/L\rfloor}.
+\]
+\end{theorem}
+
+\begin{corollary}[\NEW]\label{cor:U3}
+$\|t_\lambda\|_{U^3(\mathbb Z/2^\lambda)}^8\le\E_c\sup_\theta|D_{c,\lambda}(\theta)|^2\le(\rho_9^{(2)})^{\lfloor\lambda/9\rfloor}$.
+Hence $\|t_\lambda\|_{U^3(\mathbb Z/2^\lambda)}\le1.33\cdot2^{-0.0452\lambda}$.
+\end{corollary}
+
+Konieczny \cite{K} proved $\|t\|_{U^s[N]}\ll N^{-c_s}$ for every $s$, with an unspecified $c_s>0$. Corollary~\ref{cor:U3}
+gives an explicit exponent for $s=3$ in the cyclic setting. The true exponent is $0.08037\ldots$. Indeed, an exact computation
+with a $38$-state carry automaton (by the second reader) gives
+\[
+\|t_\lambda\|_{U^3}^8=C\Bigl(\frac{1+\sqrt{17}}8\Bigr)^\lambda+O(\lambda^22^{-\lambda}),
+\]
+so $\|t_\lambda\|_{U^3}\asymp2^{-0.08037\lambda}$. The slope of about $0.07$ seen for $\lambda\le13$ (Section~\ref{sec:numerics}) is
+pre-asymptotic.
+
+\section{Remarks on the hypotheses}
+
+\begin{remark}[no uniform bound]\label{rmk:neg}
+$D_c(0)$ is the cyclic autocorrelation of $t_\lambda$. For $c=2^j$ it equals $-1/3+o(1)$, and for $c=-1$ one finds
+numerically $\sup_\theta|D_c|\to2/3$. An average over $c$ is therefore necessary. In block terms, the patterns with
+$\beta(w)=2^L$ are exactly $0^L$, $1^L$, $0^{L-1}1$ and $1^{L-1}0$; this was checked numerically for $L\le10$.
+\end{remark}
+
+\begin{remark}[Definition~2 of \cite{RS}]\label{rmk:kappa}
+The sums at the points $u2^\kappa$ reduce to $\kappa=0$. Write $c=c_{\rm low}+2^\kappa c_{\rm high}$ with $c_{\rm low}<2^\kappa$.
+Adding $c_{\rm low}$ to $u2^\kappa$ produces no carry, so
+\[
+2^{-\lambda}\sum_{u<2^\lambda}t_{\lambda+\kappa}(u2^\kappa)t_{\lambda+\kappa}(u2^\kappa+c)\e(-u\theta)
+=t(c_{\rm low})D_{c_{\rm high},\lambda}(\theta).
+\]
+\end{remark}
+
+\begin{remark}[untruncated shifts]\label{rmk:untrunc}
+Theorem~\ref{thm:main} also covers $2^{-\lambda}\sum_{k<2^\lambda}t(k)t(k+c)\e(-k\theta)$ with the full, untruncated $t(k+c)$.
+Write $c=c_{\rm low}+2^\lambda c_{\rm top}$ with $0\le c_{\rm low}<2^\lambda$. Then
+$t(k+c)=t((k+c_{\rm low})\bmod2^\lambda)\,t(c_{\rm top}+\varepsilon_\lambda)$, where $\varepsilon_\lambda$ is the carry out of
+position $\lambda-1$. In Lemma~\ref{lem:matrix} the final row vector $(1,1)$ is therefore replaced by
+$(t(c_{\rm top}),t(c_{\rm top}+1))$. Since $|(\pm1,\pm1)v|\le\|v\|_1$, the proof is unchanged.
+\end{remark}
+
+\begin{remark}[the distribution that occurs in applications]\label{rmk:appl}
+In applications the shift is $c=2^{a}un$ with $u$ fixed and $n$ running over an interval of length $N$. Absorb the $2$-part
+of $u$ into $a$.
+\begin{itemize}
+\item If $n$ runs over all integers of the interval, then for odd $u$ the residue $un\bmod2^{\lambda-a}$ is within total
+variation $2^{\lambda-a}/N$ of the uniform distribution on \emph{all} residues. Theorem~\ref{thm:main} then applies with
+this $a$.
+\item If $n$ is restricted to odd integers (for instance to primes), the residue is close to uniform on odd residues, and one
+applies the theorem with $a+1$.
+\end{itemize}
+Using $a+1$ is conservative, and it is valid in both cases. The error term is $2^{\lambda-a}/N$ in either case.
+\end{remark}
+
+\begin{remark}[window truncations]\label{rmk:window}
+Write $u=u_{\rm low}+2^ju_{\rm high}$ and $c=c_{\rm low}+2^jc_{\rm high}$. Then
+$\lfloor(u+c)/2^j\rfloor=u_{\rm high}+c_{\rm high}+\eta$, where $\eta\in\{0,1\}$ is the carry from the low part. Summing over
+$u_{\rm low}$ first gives
+\[
+\Bigl|Q^{-1}\sum_{u}g(u)g(u+c)\e(-u\theta)\Bigr|\le\max_{\eta\in\{0,1\}}|D_{c_{\rm high}+\eta,W}(2^j\theta)| .
+\]
+If $c_{\rm high}$ satisfies the hypothesis of Theorem~\ref{thm:main}, so does $c_{\rm high}+1$.
+\end{remark}
+
+\section{The transfer-matrix formula}
+
+\begin{lemma}[\NEW]\label{lem:carry}
+Let $\varepsilon_0=0$ and $\varepsilon_{i+1}=\lfloor(k_i+c_i+\varepsilon_i)/2\rfloor$ be the carries of $k+c$. Then
+\[
+t_\lambda(k)t_\lambda(k+c)=(-1)^{s(c\bmod2^\lambda)}(-1)^{\varepsilon_1+\dots+\varepsilon_{\lambda-1}} .
+\]
+\end{lemma}
+
+\begin{proof}
+The $i$-th digit of $(k+c)\bmod2^\lambda$ is $z_i=k_i+c_i+\varepsilon_i-2\varepsilon_{i+1}$, so
+$\sum_{i<\lambda}(k_i+z_i)\equiv\sum_{i<\lambda}(c_i+\varepsilon_i)\pmod2$.
+\end{proof}
+
+\begin{lemma}[\NEW]\label{lem:matrix}
+$D_c(\theta)=2^{-\lambda}(-1)^{s(c)}(1,1)\,A_{c_{\lambda-1}}(2^{\lambda-1}\theta)\cdots A_{c_0}(\theta)\,e_0$, with
+$e_0=(1,0)^{\mathsf T}$. Rows and columns are indexed by the carry: the column is the incoming carry and the row is the
+outgoing carry.
+\end{lemma}
+
+\begin{proof}
+Sum over $k_0,k_1,\dots$ in turn, keeping the carry $\varepsilon_i$ as the state. The weight of step $i$ is
+$(-1)^{\varepsilon_i}\e(-k_i2^i\theta)$, and the transition is $\varepsilon_{i+1}=\lfloor(k_i+c_i+\varepsilon_i)/2\rfloor$.
+Listing the four pairs $(\varepsilon_i,k_i)$ for $c_i=0$ and for $c_i=1$ gives $A_0$ and $A_1$. The outgoing carry
+$\varepsilon_\lambda$ has no weight. (The identity was also checked against the direct transform; script
+\texttt{deriv\_matrix.py}.)
+\end{proof}
+
+\begin{lemma}\label{lem:trivial}
+$\beta(w)\le2^L$.
+\end{lemma}
+
+\begin{proof}
+Column $\varepsilon$ of $B_w(x)$ is a sum over the $2^L$ digit strings. Each string contributes one unimodular term, to the
+row given by its final carry.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:matrix} and $|(1,1)v|\le\|v\|_1$, we have $|D_c(\theta)|\le2^{-\lambda}\|P_c(\theta)\|_1$, where $P_c$
+is the matrix product. Cut the positions into
+\begin{itemize}
+\item the initial segment $[0,a)$,
+\item $m=\lfloor(\lambda-a)/L\rfloor$ blocks of length $L$,
+\item a final segment.
+\end{itemize}
+The $A_j$ are $1$-periodic, so the product over block $b$ equals $B_{w^{(b)}}(2^{a+bL}\theta)$, where $w^{(b)}$ is the string
+of digits of $c$ in that block. Submultiplicativity and Lemma~\ref{lem:trivial} give
+$\sup_\theta|D_c(\theta)|\le\prod_{b<m}\beta(w^{(b)})/2^L$. The strings $w^{(b)}$ are independent and uniform. Take the
+expectation of this inequality, or of its square.
+\end{proof}
+
+\section{An elementary computation for $L=3$}
+
+\begin{lemma}[\NEW]\label{lem:L3}
+With digits listed as $w_0w_1w_2$:
+\begin{align*}
+\beta(000)=\beta(110)=\beta(001)=\beta(111)&=8,\\
+\beta(010)=\beta(101)&=\tfrac{64}5\bigl(\tfrac35\bigr)^{3/2}=5.9489\ldots,\\
+\beta(100)=\beta(011)&=6 .
+\end{align*}
+Hence $\rho_3=0.87340\ldots$ and $\rho_3^{(2)}=0.77886\ldots$.
+\end{lemma}
+
+\begin{proof}
+Let $a=\e(-x)$ and $C=\cos2\pi x$. Using $|P(a)|^2=P(a)P(a^{-1})$ and $a^k+a^{-k}=2T_k(C)$, the squared moduli of the
+entries are (checked with computer algebra, \texttt{q2p\_L3\_sym.py}):
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}\toprule
+$w$ & $|B_{00}|^2$ & $|B_{10}|^2$ & $|B_{01}|^2$ & $|B_{11}|^2$\\\midrule
+$101$ & $(2C-1)^2$ & $(4C^2+2C-3)^2$ & $2(C+1)$ & $2(C+1)(4C^2-3)^2$\\
+$010$ & $2(C+1)(4C^2-3)^2$ & $2(C+1)$ & $(4C^2+2C-3)^2$ & $(2C-1)^2$\\
+$100$ & $(8C^3-4C^2-4C+3)^2$ & $1$ & $2(C+1)(4C^2-3)^2$ & $2(C+1)$\\
+$011$ & $2(C+1)$ & $2(C+1)(4C^2-3)^2$ & $1$ & $(8C^3-4C^2-4C+3)^2$\\\bottomrule
+\end{tabular}
+\end{center}
+So the column sums are the following three functions of $C\in[-1,1]$:
+\[
+g_0=|2C-1|+|4C^2+2C-3|,\quad g_1=\sqrt{2(1+C)}\bigl(1+|4C^2-3|\bigr),\quad h=1+|8C^3-4C^2-4C+3| .
+\]
+
+\emph{$g_0\le5$.}
+\begin{itemize}
+\item On $[-1,\frac12]$: $g_0=4-4C-4C^2\le5$, with equality at $C=-\frac12$.
+\item On $[\frac12,\frac{-1+\sqrt{13}}4]$: $g_0=2-4C^2\le1$.
+\item On $[\frac{-1+\sqrt{13}}4,1]$: $g_0=4C^2+4C-4\le4$.
+\end{itemize}
+
+\emph{$g_1\le\frac{64}5(\frac35)^{3/2}$.} Put $v=(1+C)/2=\cos^2\pi x$. Then $g_1=2\sqrt v\,(1+|16v(1-v)-1|)$.
+\begin{itemize}
+\item Where $16v(1-v)\ge1$: $g_1=32v^{3/2}(1-v)$, which is maximal at $v=3/5$, with value $\frac{64}5(\frac35)^{3/2}$.
+\item Elsewhere, i.e.\ $v<0.068$ or $v>0.932$: $g_1\le4$.
+\end{itemize}
+
+\emph{$h\le6$.} Let $p(C)=8C^3-4C^2-4C+3$. Its critical points are $C=(1\pm\sqrt7)/6$, approximately $-0.2743$ and
+$0.6076$, where $p\approx3.63$ and $p\approx0.89$. Also $p(-1)=-5$ and $p(1)=3$. Hence $|p|\le5$ on $[-1,1]$, so $h\le6$,
+with equality at $C=-1$.
+
+\emph{Assembling.} For $101$ and $010$ the column sums are $g_0$ and $g_1$; for $100$ and $011$ they are $h$ and $g_1$. For
+the four remaining patterns $\beta=8$, attained at $x=0$ or $x=\frac12$. Finally,
+$\rho_3=\frac18(4+2\cdot0.74362+2\cdot0.75)$ and $\rho_3^{(2)}=\frac18(4+2\cdot0.74362^2+2\cdot0.75^2)$.
+\end{proof}
+
+\section{Short windows}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+\emph{Step 1: from a short window to short averages.} Put $t'=t+\lfloor K/2\rfloor$ and $h(x)=g_c(x)\e(-xt'/Q)$ for $0\le x<Q$,
+extended periodically. (For $K=1$ one can instead use Remark~\ref{rmk:window} directly, which gives $|\widehat{g_c}(t)|\le S_c$.)
+Let $\psi=P^{-1}1_{\{-(P-1),\dots,0\}}$. For $|s|\le K/2$ we have
+\[
+|Q\hat\psi(s)|=\Bigl|\frac{\sin(\pi Ps/Q)}{P\sin(\pi s/Q)}\Bigr|\ge\frac2\pi .
+\]
+Since $(h*\psi)^\wedge=Q\hat h\hat\psi$ and $\widehat{g_c}(k+t)=\hat h(k-\lfloor K/2\rfloor)$, with
+$|k-\lfloor K/2\rfloor|\le K/2$ for $0\le k<K$, Parseval gives
+\[
+\sum_{0\le k<K}|\widehat{g_c}(k+t)|^2\le\frac{\pi^2}4\,\E_y|(h*\psi)(y)|^2,\qquad (h*\psi)(y)=P^{-1}\sum_{0\le x'<P}h(y+x').
+\]
+
+\emph{Step 2: block multiplicativity.} Write $x=bP+x'$ with $0\le x'<P$, and $c=c_{\rm lo}+Pc_{\rm hi}$. Since
+$\lambda\ge j$, we have $g(bP+x')=t(b)g'(x')$ with $g'(x')=t(\lfloor x'/2^j\rfloor)$. Moreover
+\[
+g_c(bP+x')=t(b)\,t\bigl((b+c_{\rm hi}+\eta)\bmod K\bigr)\cdot g'(x')\,g'\bigl((x'+c_{\rm lo})\bmod P\bigr),\qquad
+\eta=[x'+c_{\rm lo}\ge P].
+\]
+
+\emph{Step 3: incomplete sums.} For an interval $I\subset[0,P)$, complete the sum of
+$F(x')=g'(x')g'((x'+c_{\rm lo})\bmod P)\e(-x'\theta)$ over $I$. Its transform on $\mathbb Z/P$ is bounded by $S_c$
+(Remark~\ref{rmk:window} at level $\lambda-j$), and completion costs $\sum_{r\bmod P}\min(P,P/(2|r|))\le P(2+\log P)$.
+
+\emph{Step 4: assembling.} An interval $[y,y+P)$ meets at most two aligned blocks, and each piece splits into at most two
+$\eta$-intervals. Hence $|(h*\psi)(y)|\le4(2+\log P)S_c$, which proves the first claim.
+
+For the second claim, $c^\ast$ and $c^\ast+1$ satisfy the hypothesis of Theorem~\ref{thm:main} with the same $a$. Bound
+$S_c^2\le\sum_\eta\sup|D|^2$ and apply the second-moment bound. The estimate is uniform in $t$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:window} is the averaged analogue of \cite[Lemma 11]{RS} for the derivative \emph{of the window function};
+this is the object that occurs when a third differencing is added to \cite[\S6]{RS}. It is different from the window
+function of $\Delta_ct$: the two differ in the carries above $\mu_2$. The proof in \cite[\S7]{RS} would also pass to averages,
+since Definition~2 enters there only through $\max_w|c_\lambda(w,t)|^2$. Here, block multiplicativity makes Definition~1 and
+the auxiliary parameter $\rho_3$ unnecessary.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:U3}]
+$\|t_\lambda\|_{U^3}^8=\E_c\|\Delta_ct_\lambda\|_{U^2}^4$, and for $|F|\le1$,
+$\|F\|_{U^2}^4=\sum_h|\hat F(h)|^4\le\max_h|\hat F(h)|^2$. Then apply Theorem~\ref{thm:main} with $a=0$ and $L=9$; the
+factor $1.33=\rho_9^{(2)\,-1/8}$ accounts for the floor.
+\end{proof}
+
+\section{Comparison: a pointwise second moment}
+
+\begin{lemma}[\NEW]\label{lem:moment}
+For uniform $c$ and every fixed $\theta$,
+$\E_c|D_c(\theta)|^2=\sum_{j\bmod2^\lambda}|F_\lambda(j2^{-\lambda})|^2|F_\lambda(\theta+j2^{-\lambda})|^2\le\sup_x|F_\lambda(x)|^2$,
+where $F_\lambda(x)=2^{-\lambda}\sum_{k<2^\lambda}t(k)\e(-kx)$ and $|F_\lambda(x)|=\prod_{i<\lambda}|\sin\pi2^ix|$.
+\end{lemma}
+
+\begin{proof}
+Averaging over $c$ turns $t_\lambda(k+c)t_\lambda(k'+c)$ into the cyclic autocorrelation
+$\sum_j|F_\lambda(j2^{-\lambda})|^2\e(j(k'-k)2^{-\lambda})$.
+\end{proof}
+
+This gives decay $2^{-0.19\lambda}$ for each fixed $\theta$. Passing from there to $\sup_\theta$ by a union bound over a grid
+would lose $2^{\lambda/2}$. The block method instead puts $\sup_\theta$ inside the expectation.
+
+\section{Numerical certificates and checks}\label{sec:numerics}
+
+\emph{Certification} (\texttt{q2p\_certified.py}). For fixed $w$ and $\varepsilon$, the function
+$x\mapsto\sum_{\varepsilon'}|B_w(x)_{\varepsilon'\varepsilon}|$ is Lipschitz with constant $\le\pi2^L(2^L-1)$, since each digit
+string contributes $\pm\e(-Kx)$ with $K<2^L$. A uniform grid of spacing $h$ therefore gives
+$\beta(w)\le\max_{\rm grid}+\pi2^L(2^L-1)h/2$. We take $h$ so that this error is at most $0.005\cdot2^L$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}rccccc@{}}\toprule
+$L$ & grid & $\rho_L$ (certified) & $-\frac1L\log_2\rho_L$ & $\rho_L^{(2)}$ (certified) & $-\frac1L\log_2\rho_L^{(2)}$\\\midrule
+3 & $2^{12}$ & 0.87475 & 0.0644 & 0.78087 & 0.1189\\
+4 & $2^{13}$ & 0.76644 & 0.0959 & 0.60832 & 0.1793\\
+5 & $2^{14}$ & 0.61859 & 0.1386 & 0.40819 & 0.2585\\
+6 & $2^{15}$ & 0.52433 & 0.1552 & 0.29749 & 0.2915\\
+7 & $2^{16}$ & 0.43408 & 0.1720 & 0.20725 & 0.3244\\
+8 & $2^{17}$ & 0.36577 & 0.1814 & 0.14908 & 0.3432\\
+9 & $2^{18}$ & 0.30353 & 0.1911 & 0.10448 & 0.3621\\
+10 & $2^{19}$ & 0.25449 & 0.1974 & --- & ---\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Observed decay and controls} (\texttt{q2p\_controls.py}; supremum over an $8\times$ zero-padded FFT, which by
+Bernstein's inequality is within a factor $1.25$ of the true supremum).
+\begin{itemize}
+\item Uniform $c$: $\E\sup|D_c|=0.303,\ 0.134,\ 0.080,\ 0.025$ for $\lambda=8,12,16,20$, i.e.\ about $2^{-0.24\lambda}$.
+\item $c=2^{\lambda/2}$: about $0.43$ for every $\lambda$; no decay.
+\item $c=-1$: $0.667$; no decay.
+\item $c=2^{\lambda/4}\cdot$odd: about $2^{-0.26(\lambda-\lambda/4)}$.
+\end{itemize}
+
+\emph{Short windows} (\texttt{step1\_window\_l2.py}, with $j=2$ and $W=16$).
+\begin{itemize}
+\item For uniform $c$, the mean of $\sup_t\sum_{k<2^{M-\lambda}}|\widehat{g_c}(k+t)|^2$ is
+$0.134,\ 0.075,\ 0.027,\ 0.015,\ 0.0053$ for $\lambda=6,\dots,14$.
+\item Controls with no decay:
+  \begin{itemize}
+  \item shifts whose random digits all lie above $\lambda$: about $0.93$;
+  \item shifts with only three random digits below $\lambda$: about $0.18$;
+  \item $c=2^{\lambda/2}$: about $0.18$;
+  \item $c=0$: $1$.
+  \end{itemize}
+\end{itemize}
+
+\emph{$U^3$} (\texttt{u3\_check.py}). Exact computation for $\lambda=6,\dots,13$ gives
+a fitted slope $\|t_\lambda\|_{U^3}\approx2^{-0.07\lambda}$. This is pre-asymptotic; the exact asymptotic exponent is $0.08037$
+(see the introduction). For $9\le\lambda\le13$ the quantity $\E_c\max_h|\widehat{\Delta_ct_\lambda}|^2$ is at most $0.07814$, which is its value at
+$\lambda=9$ (v1.0 rounded this down to $0.0781$). This agrees with the certified bound $0.1045$.
+
+\section*{Acknowledgements}
+AI systems (Claude, Anthropic) assisted with parts of this work, including the search for arguments, the checking of proofs and the computations. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{K} J.~Konieczny, \emph{Gowers norms for the Thue--Morse and Rudin--Shapiro sequences}, Ann. Inst. Fourier
+\textbf{69} (2019), no.~4, 1897--1913; DOI 10.5802/aif.3285; arXiv:1611.09985.
+\bibitem{RS} C.~Mauduit and J.~Rivat, \emph{Prime numbers along Rudin--Shapiro sequences}, J. Eur. Math. Soc. \textbf{17}
+(2015), 2595--2642.
+\end{thebibliography}
+
+\end{document}

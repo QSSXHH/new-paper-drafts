@@ -1,0 +1,805 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CHECK}{\textbf{[CHECK]}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{Every large integer is a prime plus an integer with a missing digit}
+\author{draft}
+\date{\today}
+
+\begin{document}
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\centering\large\bfseries INTERNAL DRAFT (v3.1) --- not for distribution\\[2pt]
+\normalfont\small Working draft for internal checking. v2: Sections~3 and 5 checked line by line by two independent readers.
+v3: Section~6 (upper bound) written out and checked; the use of \cite[Lemma~13.1]{May19} re-checked; the convention for
+$\cA_X$ when $a_0=0$ corrected; bibliography checked against arXiv and Crossref. v3.1: the large-base statement demoted to a remark; appendix made neutral.
+Every statement still marked \CHECK{} has
+not been verified. Numbering of results and equations of \cite{May19} refers to arXiv:1604.01041v2 and was reconstructed
+from its \TeX{} source.}}
+\end{center}
+\vspace{1em}
+
+\begin{abstract}
+Fix a decimal digit $a_0$ and let $\cA$ be the set of non-negative integers whose decimal expansion contains no digit $a_0$.
+We show that every sufficiently large integer $N$ can be written as $N=p+m$ with $p$ prime and $m\in\cA$, and that
+the number of such representations is $\asymp \#\{m\in\cA:\,m<N\}/\log N$. The proof is Maynard's proof that $\cA$
+contains $\asymp\#\cA/\log X$ primes below $X$, run on the reflected and translated sequence $N-\cA$; the integer $N$
+enters the minor-arc analysis only through a unimodular phase, and enters the major arcs only through a local factor
+$\kappa(N)\in\{5/6,\,10/9\}$, which is positive for every $N$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The result}
+Let $a_0\in\{0,1,\dots,9\}$, let $D=\{0,\dots,9\}\setminus\{a_0\}$ and let
+\[
+\cA=\{m\ge 0:\ \text{every decimal digit of $m$ lies in $D$}\},\qquad \cA(N)=\#\{m\in\cA:\,m<N\}.
+\]
+Then $\cA(N)\asymp N^{\log 9/\log 10}$, so $\cA$ is a sparse set of (upper) density zero and dimension
+$\log 9/\log 10\approx 0.954$. Maynard \cite{May19} proved that $\cA$ contains infinitely many primes; more precisely
+\[
+\#\{p<X:\ p\in\cA\}\asymp \frac{\#\{m\in\cA:\,m<X\}}{\log X}\qquad(X\ge 4).
+\]
+For an integer $N$ let
+\[
+R(N)=\#\{(p,m):\ p\ \text{prime},\ m\in\cA,\ p+m=N\}.
+\]
+\begin{theorem}\label{thm:main}
+Fix $a_0\in\{0,\dots,9\}$. There are constants $c_1,c_2>0$ and $N_0$, depending only on $a_0$, such that for every
+integer $N\ge N_0$
+\[
+c_1\frac{\cA(N)}{\log N}\le R(N)\le c_2\frac{\cA(N)}{\log N}.
+\]
+In particular every sufficiently large integer is the sum of a prime and an integer with no digit $a_0$ in its decimal
+expansion.
+\end{theorem}
+No congruence condition on $N$ is needed: the parity of $N$ is irrelevant, since $m$ may be odd or even.
+The constants are effective (as in \cite[\S11, last paragraph of the proof of Prop.~9.1]{May19}: only the prime number
+theorem for moduli dividing a power of $10$ is used, see Remark~\ref{rmk:effective}), but we have not computed $N_0$. Numerically every $N$ with $4\le N\le 3\cdot 10^7$ has a representation with $m\ge 1$, for every $a_0$
+(the only failure in $[3,3\cdot10^7]$ is $N=3$ for $a_0=1$; Appendix~\ref{app:numerics}).
+
+\subsection{The local factor}
+For an integer $N$ put
+\begin{equation}\label{eq:kappa}
+\kappa(N)=\frac{10}{\phi(10)}\cdot\frac{\#\{d\in D:\ \gcd(N-d,10)=1\}}{9}
+=\begin{cases}5/6,&\text{if }\gcd(N-a_0,10)=1,\\ 10/9,&\text{otherwise.}\end{cases}
+\end{equation}
+Exactly four residues $d\bmod 10$ have $\gcd(N-d,10)=1$; removing $a_0$ leaves three or four of them in $D$, so
+$\kappa(N)\ge 5/6>0$ for every $N$. For $N=0$ this is Maynard's constant $\kappa_\cA$ \cite[(1.1)]{May19}.
+The heuristic is the one of \cite[\S1]{May19}: the last digit of $m\in\cA$ is uniformly distributed on $D$, the event
+$\gcd(N-m,10)=1$ has probability $\#\{d\in D:\gcd(N-d,10)=1\}/9$, and a random integer coprime to $10$ near $N$ is prime with
+probability $(10/\phi(10))/\log N$. For primes $\ell\nmid 10$ there is no local correction, because $\cA$ is equidistributed
+modulo $\ell$ \cite[Lemma~8.2]{May19}, so $N-\cA$ is too, whatever $N$ is.
+\begin{conjecture}\label{conj:asymp}
+For every fixed $a_0$, as $N\to\infty$,
+\[
+R(N)=(1+o(1))\sum_{\substack{m\in\cA,\ m<N\\ \gcd(N-m,10)=1}}\frac{10/\phi(10)}{\log(N-m)}.
+\]
+\end{conjecture}
+The ratio of $R(N)$ to the right-hand side is between $0.995$ and $1.003$ for all $a_0$ and both values of $\kappa(N)$ in our
+tests at $N\approx 2\cdot 10^6$, $10^7$ and $2.9\cdot10^7$ (Appendix~\ref{app:numerics}). As in \cite{May19}, an asymptotic
+formula would follow from stronger Type II information; for large bases we expect it to follow (Remark~\ref{rmk:largebase}).
+
+\subsection{Relation to previous work}
+Binary additive problems with a set of density zero are usually out of reach of the circle method for every $N$: one cannot
+expect better than square-root cancellation on the minor arcs, and that is not enough. Maynard's insight \cite{May19,May22}
+is that the Fourier transform of $\cA$ is unusually small in $\ell^1$ and has an explicit product structure, which allows the
+circle method, combined with Harman's sieve, to treat the binary problem ``$p-a=0$, $p$ prime, $a\in\cA$''. Indeed
+Maynard writes the count of primes in $\cA$ as the number of solutions of the binary equation $p-a=0$
+\cite[\S2]{May19}. The present paper observes that the same argument applies, uniformly in $N$, to the binary equation
+$p+a=N$: the integer $N$ appears only through a unimodular phase in all error terms, and through the local factor
+$\kappa(N)$ in the main term.
+
+Related results that we are aware of:
+\begin{itemize}
+\item Leng and Sawhney \cite{LS} prove that for every sufficiently large base $g$ and digit $b$, every sufficiently large odd $N$ is
+$p_1+p_2+p_3$ with all three primes missing the digit $b$ in base $g$. This is a ternary problem; in their binary step
+they only obtain the needed cancellation after averaging over the third variable \cite[\S1]{LS}.
+\item Maier and Rassias \cite{MR1,MR2} treat ternary Goldbach problems in which one prime has a missing digit (one of the
+two papers conditionally on GRH).
+\item Cumberbatch \cite{Cum} proves that almost all even integers with restricted digits are sums of two primes, and Kim
+\cite{Kim} proves a short-interval analogue (assuming a zero-free region for Dirichlet $L$-functions); both are ``almost all $N$'' results for Goldbach with the target restricted.
+\item Other recent works on digits and additive problems: Sabuncu \cite{Sab} (missing-digit integers that are sums of
+two prime squares), Han--Rahimi--Yang \cite{HRY} (prime pairs with difference in a digit-restricted set, counted over all
+differences), Burgin \cite{Bur} (S\'ark\"ozy's theorem for shifted restricted primes), Nath \cite{Nat}
+(Bombieri--Vinogradov for primes with a missing digit in large bases), Pratt \cite{Pra}.
+\end{itemize}
+To our knowledge, Theorem~\ref{thm:main} has not been stated in the literature. \CHECK{} (Searches of arXiv and of the
+web, November 2026; zbMATH and MathSciNet were not accessible to us. The result may well be known to experts as a remark.)
+
+\subsection{Structure of the argument}
+Throughout $X=10^k$ and $10X\le N<100X$. Every integer $N\ge 10$ lies in exactly one such range. We count
+\[
+R_X(N)=\#\{m\in\cA_X:\ N-m\ \text{prime}\},\qquad \cA_X=\cP_k,
+\]
+where, for $i\ge0$, $\cP_i=\{\sum_{j<i}d_j10^j:\ d_j\in D\}$ is the set of digit strings of length $i$ with all digits in $D$,
+so $\#\cP_i=9^i$ and $\cP_i\subseteq[0,10^i)$. If $a_0\ne0$ then $\cP_i=\cA\cap[0,10^i)$. If $a_0=0$ then $\cP_i$ consists of
+the elements of $\cA$ with exactly $i$ digits; as in \cite[\S6, first paragraph]{May19} (``we will think of all elements of
+$\cA$ as having $k$ digits'') all results of \cite{May19} at scale $X=10^k$, in particular the product formula for $F_X$, refer
+to $\cP_k$. \emph{Throughout, $\cA_X$ denotes $\cP_k$ when $X=10^k$}; for $a_0\ne0$ this is $\{m\in\cA:\ m<X\}$, for $a_0=0$ it is
+the subset of those $m$ with exactly $k$ digits. This only shrinks the set counted by $R_X(N)$, which is a lower bound for
+$R(N)$ in either case, because each such $m$ gives the representation $(N-m,m)$. The key observation is the
+exact identity of Lemma~\ref{lmm:identity}: the primes are taken in the window $(N-X,N]$, which has length exactly $X$,
+so a congruence modulo $X$ determines $p+m=N$. With this, the proof of \cite[Theorem~1.1]{May19} goes through with the
+following changes, which we carry out in Sections~\ref{sec:setup}--\ref{sec:upper}:
+\begin{enumerate}
+\item the sieved sequence is $\cE_N=N-\cA_X\subset(N-X,N]$ and the comparison sequence is $\cB_N=\mathbb Z\cap(N-X,N]$;
+\item the Type I estimate is for the residue class $N$ instead of $0$ (Section~\ref{sec:typeI});
+\item in the Type II estimate all prime-factor conditions are normalised by $\log N$ instead of $\log X$
+(Section~\ref{sec:typeII}); this is necessary, since Maynard's weight $\Lambda_{\cR_X}(n)$ vanishes for $n>X$;
+\item the major arcs give the main term with $\kappa(N)$ (Section~\ref{sec:major});
+\item the minor arcs need two Perron truncations and a change of absolute constants (Section~\ref{sec:minor});
+\item the upper bound for $R(N)$ counts all $m<N$ and needs a separate (standard) argument (Section~\ref{sec:upper}).
+\end{enumerate}
+Everything in \cite[\S\S10, 14, 15]{May19} (Fourier, lattice and line estimates) concerns only the normalised Fourier
+transform $F_X$ of $\cA$ and is used without change.
+
+\subsection*{Notation}
+We follow \cite{May19}. $\e(x)=e^{2\pi i x}$; $S_\cA(\theta)=\sum_{m\in\cA_X}\e(m\theta)$;
+for $Y=10^i$,
+\[
+F_Y(\theta)=Y^{-\log 9/\log 10}\Bigl|\sum_{m\in\cP_i}\e(m\theta)\Bigr|,\qquad\text{so}\quad |S_\cA(\theta)|=\#\cA_X\,F_X(\theta)
+\]
+\cite[(3.1)]{May19}; $p,q,r$ denote primes when used as summation variables in sieve sums;
+$\epsilon>0$ is a fixed small constant.
+
+\section{Setup and the exact identity}\label{sec:setup}
+
+\begin{lemma}\label{lmm:identity}
+Let $X=10^k$, $10X\le N<100X$, and let $f:\mathbb Z\to\mathbb C$ be supported on $(N-X,N]$. Then
+\[
+\sum_{m\in\cA_X}f(N-m)=\frac{1}{X}\sum_{0\le c<X}S_\cA\Bigl(\frac{c}{X}\Bigr)\widehat f\Bigl(\frac{c}{X}\Bigr)\e\Bigl(-\frac{cN}{X}\Bigr),
+\qquad \widehat f(\theta)=\sum_{n}f(n)\e(n\theta).
+\]
+\end{lemma}
+\begin{proof}
+The right-hand side equals $\sum_{m\in\cA_X}\sum_n f(n)\one[m+n\equiv N\ (\mathrm{mod}\ X)]$. If $0\le m<X$ and
+$N-X<n\le N$ then $N-X<m+n<N+X$, and the only integer in this open interval congruent to $N$ modulo $X$ is $N$
+itself. Hence the congruence is equivalent to $n=N-m$.
+\end{proof}
+With $f=\one_{\text{prime}}\cdot\one_{(N-X,N]}$ this gives $R_X(N)$ exactly; there is no truncation error. Note that
+$m\in[0,X)$ and $N\ge 10X$ force $N-m\in(N-X,N]\subset[9X,100X)$.
+
+\medskip
+Let $\cB_N=\mathbb Z\cap(N-X,N]$, $\cE_N=\{N-m:\ m\in\cA_X\}\subset\cB_N$ (so $\#\cE_N=\#\cA_X$ and $\#\cB_N=X$), and
+define weights on $\cB_N$ by
+\begin{equation}\label{eq:weights}
+w_n=\one_{\cE_N}(n)-\kappa(N)\frac{\#\cA_X}{X}\qquad(n\in\cB_N),
+\end{equation}
+the analogue of \cite[(6.1)]{May19}. For a set $\mathcal C$, $d\ge1$ and $z>0$ let $\mathcal C_d=\{c:\ cd\in\mathcal C\}$,
+$S(\mathcal C,z)=\#\{c\in\mathcal C:\ p\mid c\Rightarrow p>z\}$ and
+\[
+S_d(z)=S(\cE_{N,d},z)-\kappa(N)\frac{\#\cA_X}{X}S(\cB_{N,d},z),
+\]
+where $\cE_{N,d}=(\cE_N)_d$ and $\cB_{N,d}=(\cB_N)_d$.
+
+\section{The sieve decomposition}\label{sec:sieve}
+
+We run \cite[\S6]{May19} with the scale $N$: the cut-offs are $z_1=N^{\theta_2-\theta_1}$, $z_2=N^{\theta_1}$,
+$z_3=N^{\theta_2}$, $z_4=N^{1/2}$, $z_5=N^{1-\theta_2}$, $z_6=N^{1-\theta_1}$ with $\theta_1=9/25+2\epsilon$, $\theta_2=17/40-2\epsilon$,
+and all linear conditions in the Buchstab decomposition are on $\log p_i/\log N$. The two inputs are:
+
+\begin{proposition}[Sieve asymptotic terms; analogue of {\cite[Prop.~6.1]{May19}}]\label{prop:finalsieve}
+Fix $\ell\ge0$ and a finite set $\mathcal L$ of affine-linear forms. Then
+\[
+\sideset{}{^*}\sum_{\substack{N^{\theta_2-\theta_1}\le p_1\le\dots\le p_\ell\\ p_1\cdots p_\ell\le N^{1-\theta_1}}}S_{p_1\cdots p_\ell}(N^{\theta_2-\theta_1})
+=o_{\mathcal L}\Bigl(\frac{\#\cA_X}{\log N}\Bigr),
+\]
+where $\sum^*$ restricts to $L(\log p_1/\log N,\dots,\log p_\ell/\log N)\ge0$ for all $L\in\mathcal L$.
+\end{proposition}
+
+\begin{proposition}[Type II terms; analogue of {\cite[Prop.~6.2]{May19}}]\label{prop:finaltypeII}
+With $\ell\ge1$, $\mathcal L$, $\theta_1,\theta_2$ as above, $\mathcal I\subseteq\{1,\dots,\ell\}$ and $j\le\ell$,
+\[
+\sideset{}{^*}\sum_{\substack{N^{\theta_2-\theta_1}\le p_1\le\dots\le p_\ell\\ N^{\theta_1}\le\prod_{i\in\mathcal I}p_i\le N^{\theta_2}\\ p_1\cdots p_\ell\le N/p_j}}S_{p_1\cdots p_\ell}(p_j)=o_{\mathcal L}\Bigl(\frac{\#\cA_X}{\log N}\Bigr),
+\]
+and the same with $\prod_{i\in\mathcal I}p_i\in[N^{1-\theta_2},N^{1-\theta_1}]$.
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:main} from Propositions~\ref{prop:finalsieve}--\ref{prop:finaltypeII}]
+Let $\theta_1=9/25+2\epsilon$, $\theta_2=17/40-2\epsilon$ and $z_1,\dots,z_6$ as in Section~\ref{sec:sieve}. Every
+$n\in\cB_N$ satisfies $0.9N<n\le N$. In particular $\cE_N$ contains no prime $\le N^{1/2}$, so
+\[
+\#\{p\in\cE_N\}=S(\cE_N,z_4)=S_1(z_4)+\kappa(N)\frac{\#\cA_X}{X}\,\#\{p\in\cB_N\}=S_1(z_4)+(1+o(1))\frac{\kappa(N)\#\cA_X}{\log N},
+\]
+by the prime number theorem for the interval $(N-X,N]$; likewise $\#\{p\in\cE_N\}\le S(\cE_N,z_1)$, which gives the
+upper bound exactly as in \cite[\S6]{May19}. By Buchstab's identity and Proposition~\ref{prop:finalsieve},
+\[
+S_1(z_4)=-\sum_{z_1<p\le z_2}S_p(p)-\sum_{z_3<p\le z_4}S_p(p)+o\Bigl(\frac{\#\cA_X}{\log N}\Bigr),
+\]
+the terms with $p\in(z_2,z_3]$ being negligible by Proposition~\ref{prop:finaltypeII}.
+
+\emph{Replacing $S_p(p)$ by $S_p(\min(p,(N/p)^{1/2}))$.} The two agree for $p\le N^{1/3}$. Let $\delta>0$ be small. If
+$n=pc\in\cE_N$ is counted by $S(\cE_{N,p},\min(p,(N/p)^{1/2}))$ but not by $S(\cE_{N,p},p)$, then $c$ has a prime
+factor $q\in((N/p)^{1/2},p]$, and since $c\le N/p<q^2$ we get $c=q$ and $n=pq\le p^2$. For $p<N^{1/2-\delta}$ this gives
+$n<N^{1-2\delta}<0.9N$, which is impossible in $\cB_N$. Hence
+\[
+0\le\sum_{p<N^{1/2}}\Bigl(S(\cE_{N,p},\min(p,(N/p)^{1/2}))-S(\cE_{N,p},p)\Bigr)\le\sum_{N^{1/2-\delta}\le p\le N^{1/2}}S(\cE_{N,p},z_1).
+\]
+The right-hand side equals $\kappa(N)\frac{\#\cA_X}{X}\sum_pS(\cB_{N,p},z_1)+\sum_pS_p(z_1)$. Here
+$S(\cB_{N,p},z_1)\ll X/(p\log N)$ (rough numbers in the interval $((N-X)/p,N/p]$ of length $X/p\ge N^{1/2}/100$), and
+$\sum_pS_p(z_1)=o(\#\cA_X/\log N)$ by Proposition~\ref{prop:finalsieve} with $\ell=1$ and the range as a linear
+constraint. So the total is $O(\delta\,\#\cA_X/\log N)+o(\#\cA_X/\log N)$, and the same holds for $\cB_{N}$. Since
+$\delta$ is arbitrary, the replacement costs $o(\#\cA_X/\log N)$. (In \cite[(6.6)]{May19} the first
+error sum had to be bounded by $\#\{a\in\cA:a<X^{1-\delta}\}$; in the window it is identically zero.)
+
+\emph{The remaining decomposition.} From here on the argument of \cite[\S6]{May19} (from the display after
+(6.6) to the end of the section) applies verbatim with the substitutions
+\begin{gather*}
+X\to N\ \text{in all cut-offs and in }(X/p)^{1/2},\ (X/pq)^{1/2},\ q^2p\le X;\\
+\cA,\cB,\kappa_\cA\to\cE_N,\cB_N,\kappa(N);\qquad \{n<X/d\}\to\{n\in((N-X)/d,N/d]\}.
+\end{gather*}
+Buchstab's identity and all splittings according to the sizes of $p,q,r,pq,qr,q^2p$ are exact and unaffected.
+For each lower bound obtained by dropping $\cE_N$ (via $w_n\ge-\kappa(N)\#\cA_X/X$) we need, for $d=p_1\cdots p_j$
+and $z=p_j$ in the relevant ranges,
+\[
+S(\cB_{N,d},z)=(1+o(1))\frac{X}{d}\,\frac{\omega\bigl(\log(N/d)/\log z\bigr)}{\log z},
+\]
+which is Buchstab's asymptotic in an interval of length $X/d$ at height $N/d\le 100X/d$. Across the interval the
+argument $\log(\cdot)/\log z$ varies by $O(1/\log z)$, and $\omega$ is continuous on $[1,\infty)$. For the terms
+counting products of exactly three primes, $S(\cB_{N,pq},(N/pq)^{1/2})$ counts the primes in $((N-X)/pq,N/pq]$; the value
+$c=1$ would need $pq>0.9N$, which is excluded since $pq<z_5$. Partial summation with the prime number theorem then
+gives, with $u=\log p/\log N$, $v=\log q/\log N$, $w=\log r/\log N$, exactly the integrals
+$I_1,\dots,I_9$ of \cite[(6.28), (6.30), (6.42), (6.43), (6.47), (6.56), (6.61), (6.68), (6.95)]{May19}, each with a factor $(1+o(1))\kappa(N)\#\cA_X/\log N$. The regions of
+integration are the same because all conditions are now linear in $u,v,w$ with $1$ standing for $\log N/\log N$.
+Therefore
+\[
+R_X(N)=\#\{p\in\cE_N\}\ge\bigl(1-I_1-\dots-I_9-o(1)\bigr)\frac{\kappa(N)\#\cA_X}{\log N},\qquad I_1+\dots+I_9<0.996+O(\epsilon),
+\]
+the last bound being Maynard's numerical computation \cite[\S6, after (6.96)]{May19} (made for $\theta_1=9/25$,
+$\theta_2=17/40$ and extended by continuity).
+The ranges used by Propositions~\ref{prop:finalsieve}--\ref{prop:finaltypeII} are admissible:
+$\prod_{i\in\mathcal I}p_i\in[N^{\theta_1},N^{\theta_2}]\subseteq[X^{9/25+\epsilon},X^{17/40-\epsilon}]$ and
+$p_1\cdots p_\ell\le N^{1-\theta_1}\le(100X)^{16/25}<X^{50/77-\epsilon}$ for $X$ large.
+\end{proof}
+
+Since $\cA(N)\le\sum_{0\le i\le k+2}\#\cP_i<\frac98\,9^{k+2}=\frac{729}{8}\#\cA_X$ (and $\cA(N)\le 81\#\cA_X$ if $a_0\ne0$)
+and $\kappa(N)\ge5/6$, this gives the lower bound of Theorem~\ref{thm:main}:
+\[
+R(N)\ge R_X(N)\ge\frac{\kappa(N)\#\cA_X}{1000\log N}\gg\frac{\cA(N)}{\log N}.
+\]
+
+
+\begin{remark}
+Propositions~\ref{prop:finalsieve} and \ref{prop:finaltypeII} follow from the Type I and Type II estimates below exactly as
+\cite[Props.~6.1--6.2]{May19} follow from \cite[Props.~7.1--7.2]{May19} via \cite[Lemmas~7.3--7.4]{May19}
+(the alternative Type II formulation and the fundamental lemma, respectively). The level and ranges needed at scale $N$ are available:
+$X^{50/77}(\log X)^{-2A-2}\ge N^{50/77-\epsilon}$ and $[N^{9/25+\epsilon},N^{17/40-\epsilon}]\subseteq[X^{9/25},X^{17/40}]$
+for $N$ large, because $10X\le N<100X$. The window version of \cite[Lemma~7.4]{May19} is Lemma~\ref{lmm:fundN} below.
+\cite[Lemma~7.3]{May19} transfers verbatim with $\log X$ replaced by $\log N$; its first step (discarding
+$n<X^{1-\delta}$) is vacuous for $n\in\cB_N$.
+\end{remark}
+
+\begin{lemma}[Fundamental lemma on $\cB_N$; analogue of {\cite[Lemma~7.4]{May19}}]\label{lmm:fundN}
+For fixed $\delta>0$,
+\[
+\sum_{\substack{d<X^{50/77-\epsilon}\\ p\mid d\Rightarrow p>N^{\delta}}}\Bigl|S(\cE_{N,d},N^{\delta})-\kappa(N)\frac{\#\cA_X}{X}S(\cB_{N,d},N^{\delta})\Bigr|
+\ll\frac{\exp(-\delta^{-2/3})}{\log X}\#\cA_X+\frac{\#\cA_X}{(\log X)^{100}},
+\]
+with an implied constant independent of $\delta$.
+\end{lemma}
+\begin{proof}
+This is the proof of \cite[Lemma~7.4]{May19}, with the following changes.
+\begin{enumerate}
+\item In the reduction to $\delta\le\epsilon^4$, use $S(\cB_{N,d},N^{\epsilon^4})\ll X/(d\log X)$ for $d<X^{1-\epsilon}$
+(upper-bound sieve on the interval $((N-X)/d,N/d]$ of length $X/d\ge X^{\epsilon}$).
+\item Take $\cE_N'=\{n\in\cE_N:(n,10)=1\}$, so that $\#\cE_N'=\kappa'(N)\#\cA_X$. Define $R_d(e)$ by
+$\#\{n\in\cE'_{N,d}:e\mid n\}=\kappa'(N)\#\cA_X/(de)+R_d(e)$, and bound $\sum_{d,e}|R_d(e)|$ over $de<X^{50/77-\epsilon/2}$,
+$(de,10)=1$, by Proposition~\ref{prop:typeI}.
+\item In the fundamental lemma of sieve methods, the sieve level is $X^{\epsilon/2}$ and the sifting range is $N^\delta$. Hence
+$s=\frac{(\epsilon/2)\log X}{\delta\log N}\ge\frac{\epsilon}{2\delta}(1-o(1))$, and the factor $\exp(-\epsilon/(2\delta))$ becomes
+$\exp(-(1-o(1))\epsilon/(2\delta))$, still $\ll\exp(-\delta^{-2/3})$ after the factor $\delta^{-2}$.
+\item On the $\cB$ side take $\cB'_N=\{n\in\cB_N:(n,10)=1\}$, so that $\#\cB'_N=\phi(10)X/10$ exactly because $10\mid X$. The congruence
+counts $\#\{n\in\cB'_{N,d}:e\mid n\}=\#\cB'_N/(de)+O(1)$ contribute $O(X^{50/77})=o(X(\log X)^{-100})$ in total.
+\item Since $\kappa(N)=10\kappa'(N)/\phi(10)$, the "third summation" in \cite[proof of Lemma~7.4]{May19} vanishes
+identically, as there.
+\end{enumerate}
+\end{proof}
+
+
+\section{Type I estimate for the residue class $N$}\label{sec:typeI}
+
+\begin{proposition}[analogue of {\cite[Prop.~7.1]{May19}}]\label{prop:typeI}
+Let $A>0$ and $Q\le X^{50/77}(\log X)^{-2A-2}$. Uniformly in $N$,
+\[
+\sum_{\substack{q<Q\\ (q,10)=1}}\Bigl|\#\{m\in\cA_X:\ q\mid N-m,\ (N-m,10)=1\}-\kappa'(N)\frac{\#\cA_X}{q}\Bigr|
+\ll_A\frac{\#\cA_X}{(\log X)^A},
+\]
+where $\kappa'(N)=\frac{\phi(10)}{10}\kappa(N)$.
+\end{proposition}
+\begin{proof}
+By M\"obius inversion and additive characters, for $(q,10)=1$,
+\[
+\#\{m\in\cA_X:\ q\mid N-m,\ (N-m,10)=1\}=\sum_{d\mid 10}\frac{\mu(d)}{dq}\sum_{0\le b<dq}S_\cA\Bigl(\frac{b}{dq}\Bigr)\e\Bigl(-\frac{bN}{dq}\Bigr).
+\]
+This is the identity at the start of the proof of \cite[Prop.~7.1]{May19} with the extra unimodular factor
+$\e(-bN/dq)$. Separate the terms with $b/dq=b'/d$ (denominator dividing $10$): they give
+\[
+\frac1q\#\{m\in\cA_X:\ (N-m,10)=1\}=\frac1q\cdot\frac{\#\{d\in D:\ (N-d,10)=1\}}{9}\#\cA_X=\kappa'(N)\frac{\#\cA_X}{q},
+\]
+because the last digit of $m\in\cA_X$ is uniformly distributed on $D$ and independent of the other digits. Every other term is
+bounded in absolute value by $q^{-1}\#\cA_X F_X(b''/d'q')$ with $q'\mid q$, $q'>1$, exactly as in \cite[(8.11)]{May19} in the proof of \cite[Prop.~7.1]{May19}; the phase disappears when absolute values are taken. The rest of the proof (Lemma~8.1 for
+$Q_1>(\log X)^{4A+8}$, Lemma~8.2 for smaller $Q_1$) is unchanged.
+\end{proof}
+
+\section{Type II estimate}\label{sec:typeII}
+
+For a closed convex polytope $\cR\subseteq[\eta,1]^\ell$ define, as in \cite[\S7]{May19},
+$\one_\cR(n)=1$ if $n=p_1\cdots p_\ell$ with $(\log p_1/\log n,\dots,\log p_\ell/\log n)\in\cR$, and $0$ otherwise.
+We normalise Maynard's weight by $\log N$ instead of $\log X$:
+\begin{equation}\label{eq:LambdaN}
+\Lambda^{(N)}_\cR(n)=\sum_{\substack{p_1\cdots p_\ell=n\\ (\log p_1/\log N,\dots,\log p_\ell/\log N)\in\cR}}\prod_{i=1}^\ell\log p_i .
+\end{equation}
+\begin{remark}
+This change is necessary. In \cite[(9.1) and Prop.~9.1]{May19} the region $\cR_X$ requires $\sum_i e_i\le1$ with
+$e_i=\log p_i/\log X$, so $\Lambda_{\cR_X}(n)=0$ for every $n>X$, i.e.\ for every $n$ in our window. With
+\eqref{eq:LambdaN}, $n\le N$ gives $\sum e_i=\log n/\log N\le1$ and $n>N-X\ge 0.9N$ gives $\sum e_i\ge1-O(1/\log N)$.
+\end{remark}
+
+\begin{proposition}[analogue of {\cite[Prop.~7.2]{May19}}]\label{prop:typeII}
+Let $\eta>0$, $\ell\le2\eta^{-1}$, and let $\cR\subseteq\mathcal Q_\ell(\eta)$ be a closed convex polytope such that every
+$\mathbf e\in\cR$ has $\sum_{i\in\mathcal I}e_i\in[9/25+\epsilon,17/40-\epsilon]$ for some $\mathcal I$. Then
+\[
+\sum_{m\in\cA_X}\one_\cR(N-m)=\kappa(N)\frac{\#\cA_X}{X}\sum_{n\in\cB_N}\one_\cR(n)+O_{\cR,\eta}\Bigl(\frac{\#\cA_X}{\log X\log\log X}\Bigr).
+\]
+\end{proposition}
+\begin{proof}[Reduction of Proposition~\ref{prop:typeII} to boxes]
+Let $\delta=(\log\log X)^{-1}$. For $\mathbf a\in\{0,\delta,2\delta,\dots\}^{\ell-1}$ let $\mathcal C(\mathbf a;\delta)$ be as in
+\cite[proof of Prop.~7.2]{May19}, and set
+\[
+\mathcal C^+_N(\mathbf a;\delta)=\Bigl\{\mathbf e\in[\eta/4,1]^\ell:\ (e_1,\dots,e_{\ell-1})\in\mathcal C(\mathbf a;\delta),\ \sum_{i=1}^\ell e_i\le1,\
+e_\ell\ge1-\sum_{i<\ell}a_i-\ell\delta\Bigr\},
+\]
+with $\tilde\one^{(N)}_{\mathcal S}(n)=1$ if $n=p_1\cdots p_\ell$ with $(\log p_i/\log N)_i\in\mathcal S$. Let $n\in\cB_N$ and
+$e_i=\log p_i/\log N$. Then $\sum e_i=\log n/\log N\le1$ automatically. Moreover
+$e_\ell=\log n/\log N-\sum_{i<\ell}e_i\ge1-\log(10/9)/\log N-\sum_{i<\ell}(a_i+\delta)\ge1-\sum_{i<\ell}a_i-\ell\delta$. So every
+$n\in\cB_N$ with $\one_\cR(n)=1$ lies in exactly one $\mathcal C^+_N(\mathbf a;\delta)$. The restriction
+$n\ge X^{1-\delta^2}$ of \cite{May19} is automatic, since $n>0.9N$, so nothing needs to be discarded. The conditions defining
+$\one_\cR$ (on $\log p_i/\log n$) and those defining the boxes (on $\log p_i/\log N$) differ by $O(1/\log N)=o(\delta)$. They
+therefore only affect boxes with $\mathcal C(\mathbf a;2\delta)\cap\partial\overline\cR\neq\emptyset$, which are treated exactly
+as in \cite{May19}: their total contribution is $O(\delta)\cdot\#\cA_X/\log X$ by Lemma~\ref{lmm:fundN}. On a box
+$\mathcal C^+_N(\mathbf a;\delta)$ we have $\prod_i\log p_i=(1+O(\delta))\prod_i(e_i\log N)$. So counting with
+$\tilde\one^{(N)}$ and weighting with $\Lambda^{(N)}_{\mathcal C^+_N}$ of \eqref{eq:LambdaN} are equivalent up to
+$1+O(\delta)$, as in \cite{May19}. The proposition then follows from Propositions~\ref{prop:major}, \ref{prop:generic} and
+\ref{prop:exceptional}, applied with $\cR_N=\mathcal C^+_N(\mathbf a;\delta)$, summed over the $O(\delta^{-\ell+1})$ boxes.
+The Type~II hypothesis is preserved: $\sum_{i\in\mathcal I}e_i\in[9/25+\epsilon,17/40-\epsilon]$ in $N$-units implies
+$\prod_{i\in\mathcal I}p_i\in[X^{9/25+\epsilon/2},X^{17/40-\epsilon/2}]$ for $X$ large.
+(An equivalent alternative keeps $\log X$ and relaxes $\sum e_i\le1$ to $\sum e_i\le1+\log100/\log X$. It shifts every
+region by $O(1/\log X)$ and leads to the same estimates, but the normalisation above is cleaner.)
+\end{proof}
+
+From now on $\cR_N=\mathcal C^+_N(\mathbf a;\delta)$ is one of these boxes, with $\min_ia_i\ge\eta/2$ and
+$\sum_{i<\ell}a_i<1-\eta/2$; it is the region $\cR_X$ of \cite[Prop.~9.1]{May19} with $e_i=\log p_i/\log N$. In the window
+two of the constraints of $\cR_N$ are automatic:
+(i) $\sum_ie_i=\log n/\log N\le1$ for every $n\in\cB_N$;
+(ii) if $n=mp\in\cB_N$ with $p$ the last prime and $\Lambda^{(N)}_{\mathcal C}(m)\ne0$, then
+$m\le N^{\sum a_i+(\ell-1)\delta}$, so $p\ge0.9N/m\ge N^{1-\sum a_i-\ell\delta}\ge N^{\eta/4}$ for large $N$.
+Hence, for $n\in\cB_N$,
+\begin{equation}\label{eq:RNsum}
+\Lambda^{(N)}_{\cR_N}(n)=\sum_{n=mp}\Lambda^{(N)}_{\mathcal C}(m)\log p\qquad\text{exactly},
+\end{equation}
+where $\mathcal C=(a_1,a_1+\delta]\times\dots\times(a_{\ell-1},a_{\ell-1}+\delta]$ and $\Lambda^{(N)}_{\mathcal C}$ is defined as in
+\eqref{eq:LambdaN}. This is \cite[(11.2)]{May19}, but without the terms with small $mp$ that Maynard has to discard after
+dropping the constraints on $p$. We also note the trivial bounds $|S^{(N)}_{\cR}(\theta)|\le\sum_{n\in\cB_N}\Lambda^{(N)}_\cR(n)\ll_\ell X(\log X)^\ell$
+and $\sum_{m\le N}\Lambda^{(N)}_{\mathcal C}(m)/m\le(\sum_{p\le N}\log p/p)^{\ell-1}\ll(\log X)^{\ell-1}$, the analogue of
+\cite[(11.3)]{May19}.
+
+By Lemma~\ref{lmm:identity} with $f=\Lambda^{(N)}_{\cR_N}\one_{\cB_N}$,
+\begin{equation}\label{eq:circle}
+\sum_{m\in\cA_X}\Lambda^{(N)}_{\cR_N}(N-m)=\frac1X\sum_{0\le c<X}S_\cA\Bigl(\frac cX\Bigr)S^{(N)}_{\cR_N}\Bigl(\frac cX\Bigr)\e\Bigl(-\frac{cN}{X}\Bigr),
+\qquad S^{(N)}_{\cR}(\theta)=\sum_{n\in\cB_N}\Lambda^{(N)}_\cR(n)\e(n\theta).
+\end{equation}
+Replacing $c$ by $-c$ and writing $\overline{S_\cA(c/X)}\,\e(cN/X)=\#\cA_X\gamma_c F_X(c/X)$ with $|\gamma_c|=1$
+puts \eqref{eq:circle} in the form $\frac{\#\cA_X}{X}\sum_c\gamma_cF_X(c/X)S^{(N)}_{\cR_N}(-c/X)$, which is
+\cite[\S9]{May19} except for the extra phase inside $\gamma_c$ and the window in $S^{(N)}$. The sets $\cM$, $\cE$ and
+$\cF(Q,E)$ of \cite{May19} are symmetric under $c\mapsto-c$. As explained in the reduction above, Proposition~\ref{prop:typeII} follows from
+Propositions~\ref{prop:major}, \ref{prop:generic} and \ref{prop:exceptional} below. The split is
+$\sum_c=\sum_{c\in\cM}+\sum_{c\in\cE\setminus\cM}+\sum_{c\notin\cM\cup\cE}$, exactly as in \cite[proof of Prop.~7.2]{May19}.
+
+\subsection{Major arcs}\label{sec:major}
+Let $\cM=\cM(C)$ be as in \cite[Prop.~9.1]{May19}, split as $\cM_1\cup\cM_2\cup\cM_3$ there.
+
+\begin{proposition}[analogue of {\cite[Prop.~9.1]{May19}}]\label{prop:major}
+With $\cR_N$ as above,
+\[
+\frac1X\sum_{c\in\cM}S_\cA\Bigl(\frac cX\Bigr)S^{(N)}_{\cR_N}\Bigl(\frac cX\Bigr)\e\Bigl(-\frac{cN}{X}\Bigr)
+=\kappa(N)\frac{\#\cA_X}{X}\sum_{n\in\cB_N}\Lambda^{(N)}_{\cR_N}(n)+O_{C,\eta}\Bigl(\frac{\#\cA_X}{(\log X)^C}\Bigr),
+\]
+uniformly in $N$.
+\end{proposition}
+\begin{proof}
+\emph{$\cM_1$ (denominator $q\nmid X$).} By \cite[Lemma~10.1]{May19}, $\sup_{c\in\cM_1}F_X(c/X)\ll\exp(-\sqrt{\log X})$;
+with the trivial bound for $S^{(N)}$ and $\#\cM_1\ll(\log X)^{3C}$ the contribution is $O(\#\cA_X(\log X)^{-C})$,
+as in \cite[(11.1)]{May19}. The phase plays no role.
+
+\emph{$\cM_2$ ($c/X=b/q+c'/X$, $q\mid X$, $0<|c'|\le(\log X)^C$).} By \eqref{eq:RNsum},
+\[
+S^{(N)}_{\cR_N}(\theta)=\sum_{m<N^{1-\eta/3}}\Lambda^{(N)}_{\mathcal C}(m)\sum_{(N-X)/m<p\le N/m}(\log p)\,\e(mp\theta)\qquad\text{exactly.}
+\]
+Put the prime
+$p$ into arithmetic progressions modulo $q$ and into the intervals
+\[
+p\in\Bigl(\frac{N-X+j\Delta X}{m},\ \frac{N-X+(j+1)\Delta X}{m}\Bigr],\qquad 0\le j<\Delta^{-1},
+\]
+which partition $((N-X)/m,N/m]$,
+with $\Delta=\lceil\log X\rceil^{-10C-10\ell}$. For such $p\equiv r\pmod q$,
+\begin{align*}
+\e\Bigl(mp\Bigl(\frac bq+\frac{c'}{X}\Bigr)\Bigr)&=\e\Bigl(\frac{brm}{q}\Bigr)\e\Bigl(c'\frac{N-X}{X}\Bigr)\e(jc'\Delta)+O(\Delta(\log X)^C)\\
+&=\e\Bigl(\frac{brm}{q}\Bigr)\e\Bigl(\frac{c'N}{X}\Bigr)\e(jc'\Delta)+O(\Delta(\log X)^C),
+\end{align*}
+since $c'\in\mathbb Z$. The prime number theorem in short intervals and progressions \cite[(5.1)]{May19} applies (the
+intervals have relative length $\asymp\Delta$ at height $\asymp N/m$, and $p\ge(N-X)/m\ge 9X/m$). Summing over $j$,
+the factor $\e(c'N/X)$ is constant and $\sum_{0\le j<\Delta^{-1}}\e(jc'\Delta)=0$ because $c'\in\mathbb Z$,
+$0<|c'|\le(\log X)^C<\Delta^{-1}$ and $\Delta^{-1}\in\mathbb Z$, so that $\e(c'\Delta)\ne1$ while
+$\e(c'\Delta)^{\Delta^{-1}}=1$: the window $(N-X,N]$ is one full period of $n\mapsto\e(c'n/X)$. The primes $p\mid q$ do not occur since
+$p>9X^{\eta/3}$. In the form of \cite[(5.1)]{May19}: with $Y=(N-X+j\Delta X)/m\ge9X/m\ge9X^{\eta/3}$ the interval has length $\Delta'Y$ with
+$\Delta'\in[\Delta/100,\Delta/9]$, so \cite[(5.1)]{May19} gives main term $\Delta X/(m\phi(q))$ and error
+$O_A(Y(\log Y)^{-A})=O_A(N m^{-1}(\log X)^{-A})$, acceptable for $A$ large in terms of $C,\ell$. Hence
+$\sup_{c\in\cM_2}|S^{(N)}_{\cR_N}(c/X)|\ll X(\log X)^{-4C}$ as in \cite[(11.4)]{May19}, and $\cM_2$ contributes
+$O(\#\cA_X(\log X)^{-C})$.
+
+\emph{$\cM_3$ ($c/X=b/q$, $q\mid X$, $q\le(\log X)^C$).} By \eqref{eq:RNsum} and the prime number theorem in progressions on the intervals
+$((N-X)/m,N/m]$ (length $X/m\ge X^{\eta/3}$), for $(r,q)=1$ we get
+$\sum_{n\in\cB_N,\,n\equiv r\,(q)}\Lambda^{(N)}_{\cR_N}(n)=\phi(q)^{-1}\sum_{n\in\cB_N}\Lambda^{(N)}_{\cR_N}(n)+O(X(\log X)^{-4C})$. The classes with $(r,q)>1$ are
+empty, since all prime factors of $n$ exceed $N^{\eta/4}>q$. Hence, for $(b,q)=1$,
+\[
+S^{(N)}_{\cR_N}\Bigl(\frac bq\Bigr)=\frac{\mu(q)}{\phi(q)}\sum_{n\in\cB_N}\Lambda^{(N)}_{\cR_N}(n)+O\Bigl(\frac{X}{(\log X)^{4C}}\Bigr),
+\]
+and $\mu(q)=0$ for $q\mid10^k$ unless $q\mid 10$. Therefore, as in \cite[(11.7)]{May19},
+\begin{align*}
+&\frac1X\sum_{c\in\cM_3}S_\cA\Bigl(\frac cX\Bigr)S^{(N)}_{\cR_N}\Bigl(\frac cX\Bigr)\e\Bigl(-\frac{cN}{X}\Bigr)\\
+&\qquad=\frac1X\sum_{0\le b<10}S_\cA\Bigl(\frac b{10}\Bigr)S^{(N)}_{\cR_N}\Bigl(\frac b{10}\Bigr)\e\Bigl(-\frac{bN}{10}\Bigr)+O\Bigl(\frac{\#\cA_X}{(\log X)^C}\Bigr)\\
+&\qquad=\frac{10}{X}\sum_{m\in\cA_X}\ \sum_{\substack{n\in\cB_N\\ n\equiv N-m\ (\mathrm{mod}\ 10)}}\Lambda^{(N)}_{\cR_N}(n)+O\Bigl(\frac{\#\cA_X}{(\log X)^C}\Bigr)\\
+&\qquad=\frac{10}{\phi(10)}\cdot\frac{\#\{m\in\cA_X:(N-m,10)=1\}}{X}\sum_{n\in\cB_N}\Lambda^{(N)}_{\cR_N}(n)
++O\Bigl(\frac{\#\cA_X}{(\log X)^C}\Bigr),
+\end{align*}
+using that $\Lambda^{(N)}_{\cR_N}$ is supported on integers coprime to $10$. Since
+$\#\{m\in\cA_X:(N-m,10)=1\}=\#\cA_X\cdot\#\{d\in D:(N-d,10)=1\}/9$, this is the claimed main term with $\kappa(N)$.
+Equivalently, using Ramanujan sums $c_q$,
+\begin{align*}
+\sum_{q\mid10}\frac{\mu(q)}{\phi(q)}\sum_{(b,q)=1}S_\cA\Bigl(\frac bq\Bigr)\e\Bigl(-\frac{bN}{q}\Bigr)
+&=9^{k-1}\sum_{d\in D}\sum_{q\mid10}\frac{\mu(q)c_q(d-N)}{\phi(q)}\\
+&=9^{k-1}\frac{10}{\phi(10)}\#\{d\in D:(N-d,10)=1\},
+\end{align*}
+since $S_\cA(b/q)=9^{k-1}\sum_{d\in D}\e(db/q)$ for $q\mid10$ and $\sum_{q\mid 10}\mu(q)c_q(n)/\phi(q)=\frac{10}{\phi(10)}\one[(n,10)=1]$.
+Combining the three ranges proves the proposition.
+\end{proof}
+\begin{remark}\label{rmk:effective}
+Only moduli $q\mid 10^k$, $q\le(\log X)^C$, enter the major arcs; real primitive characters to such moduli have conductor
+dividing $40$ (they are $1,4,8,5,20,40$), so no appeal to Siegel's theorem is needed (cf.\ \cite[\S11, last paragraph of the proof of Prop.~9.1]{May19}).
+\end{remark}
+
+\subsection{Minor arcs}\label{sec:minor}
+\begin{proposition}[analogue of {\cite[Prop.~9.2]{May19}}]\label{prop:generic}
+There is a set $\cE\subseteq[0,X)$, depending only on $\cA_X$, with $\#\cE\le X^{23/40}$, such that
+\[
+\frac1X\sum_{c\notin\cE}\Bigl|S_\cA\Bigl(\frac cX\Bigr)S^{(N)}_\cR\Bigl(\frac{c}{X}\Bigr)\Bigr|\ll_\eta\frac{\#\cA_X}{X^\epsilon}
+\]
+uniformly in $N$ and in the closed convex polytope $\cR$.
+\end{proposition}
+\begin{proof}
+The proof of \cite[Prop.~9.2]{May19} (Section~12 there) uses only \cite[Lemma~10.4]{May19}, which concerns $F_X$, and
+\cite[Lemma~12.1]{May19}, which is Parseval's identity $\sum_{0\le c<X}|S_\cR(c/X)|^2=X\sum_n\Lambda_\cR(n)^2$. Parseval holds
+for $S^{(N)}_\cR$ because the integers of $\cB_N$ are pairwise incongruent modulo $X$. The set
+$\cE=\{c:\ F_X(c/X)\ge X^{-23/80}\}$ \cite[Lemma~12.2]{May19} does not depend on $N$. The dyadic decomposition
+according to $F_X(c/X)\sim1/B$ and $|S^{(N)}_\cR(c/X)|\sim X/C$ is as there; the range $C\le X^2$ suffices since
+$|S^{(N)}_\cR|\ll X(\log X)^\ell$. Since $F_X(-\theta)=F_X(\theta)$ and Parseval is symmetric, it does not matter whether the prime
+sum is evaluated at $c/X$ or $-c/X$.
+\end{proof}
+
+\begin{proposition}[analogue of {\cite[Prop.~9.3]{May19}}]\label{prop:exceptional}
+Let $A>0$, let $\cR_N$ satisfy the Type II condition of \cite[Prop.~9.3]{May19} (with $\log N$ normalisation), let $C=C(A,\eta)$
+be large and $\cE\subseteq[0,X)$ any set with $\#\cE\le X^{23/40}$. Then, uniformly in $N$,
+\[
+\frac1X\sum_{c\in\cE\setminus\cM}S_\cA\Bigl(\frac cX\Bigr)S^{(N)}_{\cR_N}\Bigl(\frac cX\Bigr)\e\Bigl(-\frac{cN}{X}\Bigr)\ll_{\eta,A}\frac{\#\cA_X}{(\log X)^A}.
+\]
+\end{proposition}
+\begin{proof}
+Follow \cite[proof of Prop.~9.3]{May19}. After writing $\Lambda^{(N)}_{\cR_N}(n)=\sum_{n_1n_2p=n}\Lambda_{\cR_1}(n_1)\Lambda_{\cR_2}(n_2)\log p$,
+the window condition $N-X<n_1n_2p\le N$ is removed by two applications of Perron's formula,
+\[
+\one_{(N-X,N]}(n)=\frac{1}{2\pi i}\int_{1/\log X-iX^4}^{1/\log X+iX^4}\Bigl(\Bigl(\frac{N+\frac12}{n}\Bigr)^s-\Bigl(\frac{N-X+\frac12}{n}\Bigr)^s\Bigr)\frac{ds}{s}+O(X^{-2}),
+\]
+valid with error $O(X^{-3})$ for every integer $n$ with $n=n_1n_2p$, $n_1,n_2,p\le100X$, since
+$|\log((N+\frac12)/n)|,\ |\log((N-X+\frac12)/n)|\gg1/N$ and $(N/n)^{1/\log X}=e^{O(1)}$ in this range. As in \cite[\S13]{May19}
+these errors contribute $\ll X^{-1}\#\cE\,\#\cA_X(\log X)^{O(1)}\ll\#\cA_X X^{-17/40+o(1)}$ in total. Since $N^{1/\log X}=O(1)$, the factors
+$(N+\frac12)^s$, $(N-X+\frac12)^s$ and $n^{-s}$ are bounded, so after the same dyadic splitting one is reduced to
+\cite[(13.2)]{May19}: bilinear sums
+$\sum_{c\in\cF\cap\cE}\gamma_cF_X(c/X)\sum_{n\sim N_1}\alpha_n\sum_{m\sim M}\beta_m\e(-cnm/X)$ with $1$-bounded $\alpha,\beta,\gamma$,
+where the phase $\e(cN/X)$ (and complex conjugation) has been absorbed into $\gamma_c$. These are bounded by
+\cite[Lemma~13.1]{May19}, which holds for arbitrary $1$-bounded $\gamma_c$.
+
+The only change of constants concerns \cite[Lemma~13.1]{May19}, which is stated for $N_1M\le1000X$. Here $n=n_1n_2p\le N<100X$
+and $n_1,n_2,p$ are put into intervals $(Y/10,Y]$, so the dyadic products satisfy $N_1N_2P\le 10^3N<10^5X$, i.e.\
+$M\le 10^5X/N_1$. We check that the proof of \cite[Lemma~13.1]{May19} uses $N_1M\le1000X$ only through $M\ll X/N_1$:
+\begin{enumerate}
+\item In the Cauchy--Schwarz step, $\Sigma_1=\sum_{m\ll X/N_1}|\beta_m|^2\ll X/N_1$, and in $\Sigma_2$ the sum
+$\sum_{m\ll X/N_1}\e(m(a_1n_1-a_2n_2)/X)$ is bounded by $\min(C_0X/N_1,\|(a_1n_1-a_2n_2)/X\|^{-1})\le C_0\min(X/N_1,\|\cdot\|^{-1})$
+with $C_0=2\cdot10^5$ in place of $2000$.
+\item The decomposition into the sets $\mathcal G(K)$ now has $1\le K\le C_0X/N_1$; nothing in the rest of the proof uses an
+upper bound for $K$.
+\item The pigeonhole step produces $\delta\ge N_1/(C_0X)$ instead of $\delta\ge N_1/X$. Propositions~13.3 and 13.4 of
+\cite{May19} are applied with `$N$' $=10N_1$ and require $\delta\ge10N_1/X$; if $\delta$ is smaller, replace it by
+$\delta'=10N_1/X\le 10C_0\delta$: the counting set only grows and $\delta K'N_1^2/2\ge\delta'(K'/(20C_0))N_1^2$, so the hypothesis
+holds with $K'$ replaced by $K'/(20C_0)\gg X^{\epsilon}$. (The same adjustment, with $C_0=1$, is implicit in \cite{May19}.)
+\item Propositions~13.3 and 13.4 of \cite{May19} themselves (hypotheses: $X^{17/40}\le NK$, $\delta\ge N/X$, $E\le100X^{1/2}/Q$,
+$Q\le X^{1/2}$, resp.\ $N\ge X^{9/25}$, $\delta\ge N/X$, $K\ge1$, $B\le X^{23/80}$) and Lemmas~12.2 and 13.2 do not involve $M$
+or the window.
+\end{enumerate}
+Hence \cite[Lemma~13.1]{May19} holds with $10^5X$ in place of $1000X$, with a larger implied constant. The bilinear structure is that of
+\cite[proof of Prop.~9.3]{May19}: by (ii) above,
+\[
+\Lambda^{(N)}_{\cR_N}(n)=\sum_{n_1n_2p=n}\Lambda^{(N)}_{\cR_1}(n_1)\Lambda^{(N)}_{\cR_2}(n_2)\log p
+\]
+exactly for $n\in\cB_N$, with $\cR_1,\cR_2$ the projections of $\cR_N$, and $N_1N_2P\ge0.9N$ for the relevant dyadic boxes.
+The ranges: if $\sum_{i\in\mathcal I}a_i\in[9/25+\epsilon/2,17/40-\epsilon/2]$ then $n_1\in[N^{\sum a_i},N^{\sum a_i+\ell\delta}]
+\subseteq[X^{9/25},X^{17/40}]$ for large $N$ (as $N\le100X$ and $\ell\delta=o(1)$). In the complementary case
+$\sum_{i\in\mathcal I}a_i\in[23/40+\epsilon/2,16/25-\epsilon/2]$, the variable $n_2p=n/n_1$ lies in $[0.9N^{9/25+\epsilon/2-\ell\delta},N^{17/40-\epsilon/2}]
+\subseteq[X^{9/25},X^{17/40}]$.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\begin{proposition}\label{prop:upper}
+There is an absolute constant $C$ such that $R(N)\le C\,\cA(N)/\log N$ for every $N\ge 4$ and every $a_0$.
+\end{proposition}
+
+We use an upper bound sieve whose remainder is $\sum_{d<\mathcal D}|r_d|$, without divisor weights.
+
+\begin{lemma}[Fundamental lemma, upper bound]\label{lmm:FL}
+Let $\mathcal C$ be a finite set of integers, $\mathcal P$ a set of primes, $P(z)=\prod_{p\in\mathcal P,\,p<z}p$, and suppose that
+for squarefree $d\mid P(z)$
+\[
+\#\{c\in\mathcal C:\ d\mid c\}=\frac{Y}{d}+r_d .
+\]
+Let $V(z)=\prod_{p\in\mathcal P,\,p<z}(1-1/p)$. If $z\ge2$ and $\mathcal D\ge z^{10}$, then
+\[
+\#\{c\in\mathcal C:\ (c,P(z))=1\}\le Y\,V(z)\bigl(1+O(e^{-\log\mathcal D/\log z})\bigr)+\sum_{d\mid P(z),\,d<\mathcal D}|r_d|,
+\]
+with an absolute implied constant.
+\end{lemma}
+\begin{proof}
+This is the fundamental lemma of sieve theory in dimension $\kappa=1$ for the density $g(d)=1/d$ (which satisfies
+$\prod_{w\le p<z}(1-1/p)^{-1}\le K\log z/\log w$ with an absolute $K$): see \cite[Ch.~6]{IK} or \cite[Ch.~6]{FI}. The upper bound sieve weights
+$\lambda^+_d$ used there are supported on $d\mid P(z)$, $d<\mathcal D$, and satisfy $|\lambda^+_d|\le1$, which gives the
+remainder in the stated form.
+\end{proof}
+
+\begin{lemma}[Digit boxes]\label{lmm:boxes}
+Let $10^L\le N<10^{L+1}$. Then $\cA\cap[0,N)$ is the disjoint union of at most one singleton $\{0\}$ and of sets
+(``boxes'') of the form $u+\cP_i$ with $0\le i\le L$, $u\in\mathbb Z_{\ge0}$, $10^i\mid u$ and $u+\cP_i\subseteq[0,N)$; for each
+$i$ there are at most $18$ boxes with this $i$.
+\end{lemma}
+\begin{proof}
+Write $N=\sum_{0\le j\le L}\nu_j10^j$ with $\nu_L\ge1$. Let $m\in\cA$, $1\le m<N$.
+
+(a) If $m<10^L$, let $m$ have exactly $j\in[1,L]$ digits and leading digit $t\in D\setminus\{0\}$. Then $m\in t10^{j-1}+\cP_{j-1}$,
+and conversely every element of $t10^{j-1}+\cP_{j-1}$ is an element of $\cA$ with exactly $j$ digits (its lower digits lie in
+$D$, and $t\ne0$ is its leading digit). This gives at most $9$ boxes with $i=j-1$.
+
+(b) If $m\ge10^L$, then $m$ has exactly $L+1$ digits $m_L,\dots,m_0$. Let $i$ be the largest index with $m_i\ne\nu_i$. Since
+$m<N$ we have $m_i<\nu_i$; moreover $\nu_j=m_j\in D$ for $j>i$, $m_i\in D$, and $m_i\ge1$ if $i=L$. Hence $m$ lies in the box
+\[
+\sum_{j>i}\nu_j10^j+t\,10^i+\cP_i,\qquad t=m_i\in D,\ t<\nu_i,\ (t\ge1\text{ if }i=L),
+\]
+and conversely every element of such a box (which exists only if $\nu_j\in D$ for all $j>i$) is an element of $\cA$ with $L+1$
+digits that is smaller than $N$. This gives at most $9$ boxes for each $i$.
+
+The boxes in (a) and (b) are pairwise disjoint (they are distinguished by the number of digits, the position $i$ and the digit
+$t$), and together with $\{0\}$ (which belongs to $\cA$ iff $a_0\ne0$) they cover $\cA\cap[0,N)$. Each box has the form
+$u+\cP_i$ with $10^i\mid u$, and $u+\cP_i\subseteq[u,u+10^i)$.
+\end{proof}
+
+\begin{lemma}[One box]\label{lmm:onebox}
+There are absolute constants $i_0$ and $C_1$ such that for every $i\ge i_0$ and every integer $N'$,
+\[
+\#\{v\in\cP_i:\ N'-v\ \text{is prime}\}\le C_1\,\frac{9^i}{i}.
+\]
+\end{lemma}
+\begin{proof}
+Put $Y=10^i$, $\mathcal C=\{N'-v:\ v\in\cP_i,\ (N'-v,10)=1\}$ (distinct elements, since $v\mapsto N'-v$ is injective),
+$\mathcal P=\{p:\ p\nmid10\}$, $\mathcal D=Y^{1/2}$ and $z=\mathcal D^{1/20}=Y^{1/40}$. A prime $N'-v$ either equals $2$ or $5$, or
+lies in $\mathcal C$ and is either $<z$ or coprime to $P(z)$. Hence
+\[
+\#\{v\in\cP_i:\ N'-v\ \text{prime}\}\le 2+z+\#\{c\in\mathcal C:\ (c,P(z))=1\}.
+\]
+For squarefree $d\mid P(z)$ we have $(d,10)=1$ and
+\[
+\#\{c\in\mathcal C:\ d\mid c\}=\#\{v\in\cP_i:\ d\mid N'-v,\ (N'-v,10)=1\}=\kappa'(N')\frac{9^i}{d}+r_d,
+\]
+where $\kappa'(N')=\#\{t\in D:\ (N'-t,10)=1\}/9\le 4/9$. By Proposition~\ref{prop:typeI} at scale $X=Y$ (with the residue class
+$N'$; that proposition is uniform in the residue class, and its scale need not be related to $N'$) with $A=1$, and since
+$\mathcal D=Y^{1/2}\le Y^{50/77}(\log Y)^{-4}$ for $i\ge i_0$,
+\[
+\sum_{d\mid P(z),\,d<\mathcal D}|r_d|\le\sum_{\substack{d<Y^{1/2}\\(d,10)=1}}|r_d|\ll\frac{9^i}{\log Y}.
+\]
+Lemma~\ref{lmm:FL} with $Y_{\mathcal C}=\kappa'(N')9^i$ and $\log\mathcal D/\log z=20$ gives
+\begin{gather*}
+\#\{c\in\mathcal C:\ (c,P(z))=1\}\le\frac49\,9^i\,V(z)\,(1+O(e^{-20}))+O\Bigl(\frac{9^i}{\log Y}\Bigr),\\
+V(z)=\prod_{\substack{p<z\\p\nmid10}}\Bigl(1-\frac1p\Bigr)=\frac{5e^{-\gamma}}{2\log z}(1+o(1))
+\end{gather*}
+by Mertens' theorem. Since $\log z=\frac{i}{40}\log10$ and $z+2=10^{i/40}+2\le 9^i/i$ for $i\ge i_0$, the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:upper}]
+Let $10^L\le N<10^{L+1}$, and decompose $\cA\cap[0,N)$ by Lemma~\ref{lmm:boxes}. The singleton $\{0\}$ contributes at most $1$.
+For a box $u+\cP_i$ put $N'=N-u$; then
+\[
+\#\{m\in u+\cP_i:\ N-m\ \text{prime}\}=\#\{v\in\cP_i:\ N'-v\ \text{prime}\}.
+\]
+Boxes with $i<\max(i_0,L/2)$ are bounded trivially by $\#\cP_i=9^i$; with at most $18$ boxes for each $i$ they contribute at most
+\[
+18\sum_{i<\max(i_0,L/2)}9^i\le 3\cdot9^{\max(i_0,L/2)}\le 3\cdot9^{i_0}\,3^{L}.
+\]
+Boxes with $i\ge\max(i_0,L/2)$ are bounded by Lemma~\ref{lmm:onebox}, uniformly in $N'$; they contribute at most
+\[
+18\,C_1\sum_{L/2\le i\le L}\frac{9^i}{i}\le\frac{36C_1}{L}\sum_{i\le L}9^i\le\frac{41C_1\,9^L}{L}.
+\]
+Finally $\cA(N)\ge\#\cP_L=9^L$, since every element of $\cP_L$ is an element of $\cA$ that is smaller than $10^L\le N$ (for $a_0=0$:
+smaller than $10^L$ and with exactly $L$ digits). As $\log N<(L+1)\log10$, we obtain
+\[
+R(N)\le 1+3\cdot9^{i_0}3^L+\frac{41C_1\,9^L}{L}\le C\,\frac{\cA(N)}{\log N}
+\]
+for all $N\ge4$, with an absolute constant $C$ (for small $N$ use $R(N)\le N$). In fact $C_1$, and hence $C$, is effective, since
+Proposition~\ref{prop:typeI} is.
+\end{proof}
+
+\begin{remark}
+With the Selberg sieve in place of Lemma~\ref{lmm:FL} the remainder is $\sum_{d<\mathcal D}3^{\omega(d)}|r_d|$, which needs an
+extra Cauchy--Schwarz step and a bound for $\sum_d 9^{\omega(d)}\#\{v:\ d\mid N'-v\}$; the fundamental lemma avoids this.
+The constant $C$ is not optimised (a linear sieve at the full Type I level $Y^{50/77-\epsilon}$ would give a constant multiple
+of the conjectured size with a moderate constant); only the order of magnitude is needed.
+\end{remark}
+
+\section{Extensions, variants and open problems}\label{sec:extensions}
+
+\subsection{Large bases}
+Let $q$ be large, $\mathcal B\subseteq\{0,\dots,q-1\}$, $s=\#\mathcal B$, and let $\cA'$ be the integers with no base-$q$
+digit in $\mathcal B$. Put
+\[
+\kappa_{\mathcal B}(N)=\frac{q\,\#\{d\notin\mathcal B:\ \gcd(N-d,q)=1\}}{\phi(q)(q-s)},
+\]
+which for $N=0$ is Maynard's $\kappa_{\mathcal B}$ \cite[\S1, after Thm.~1.2]{May19}.
+\begin{remark}[Large bases; not proved here]\label{rmk:largebase}
+Let $q$ be sufficiently large. We expect the following, and outline why; we do not claim a proof.
+\begin{enumerate}
+\item If $s\le q^{23/80}$, or $\mathcal B=\{0,\dots,s-1\}$ (or $\{q-s,\dots,q-1\}$) with $s\le q-q^{57/80}$, then every
+sufficiently large $N$ is $p+m$ with $m\in\cA'$, and the number of representations with $m<q^k\le N/q$, $p\in(N-q^k,N]$ is
+$\asymp\kappa_{\mathcal B}(N)\#\cA'_{q^k}/\log N$.
+\item If $s\le q^{1/4-\delta}$ and $q$ is large in terms of $\delta$, this count is
+$(\kappa_{\mathcal B}(N)+o(1))\#\cA'_{q^k}/\log N$.
+\end{enumerate}
+In all these cases $\kappa_{\mathcal B}(N)>0$ for every $N$: if $s\le q^{23/80}<\phi(q)$, the $\phi(q)$ residues $d$ with
+$\gcd(N-d,q)=1$ cannot all lie in $\mathcal B$; if the allowed digits form an interval of length $q-s\ge q^{57/80}$, it
+contains $d$ with $\gcd(N-d,q)=1$ because Jacobsthal's function satisfies $g(q)\ll(\log q)^2$.
+
+For one missing digit ($s=1$) in a sufficiently large base, an asymptotic formula of the type (2) is essentially contained
+in the General Theorem of Nath \cite[Theorem~7 in the arXiv version]{Nat} (take the modulus $d=1$ there), combined with the
+following \emph{complement-digit trick}: for $0\le m<q^k$ the base-$q$ digits of $q^k-1-m$ are $q-1-m_j$ (there are no
+borrows), so $N-p$ has no digit $a_0$ if and only if $p-h$ has no digit $q-1-a_0$, where $h=N-q^k+1$. Thus the reflected
+problem becomes a shifted one, and Nath's theorem counts $\sum_n f(n)\one_{\cA_r}(n+s)$ with a shift $s$ and implied
+constants independent of $s$. One still has to take $f$ to be the indicator of primes in the window of
+Lemma~\ref{lmm:identity} (translated to $[0,q^k)$) and check Nath's partial-sum hypotheses for such $f$; for $s>1$ missing digits
+one would instead follow \cite[\S16]{May19}, where Maynard himself only indicates the modifications, together with the
+changes of Sections~\ref{sec:setup}--\ref{sec:minor}.
+\end{remark}
+
+\subsection{Open problems}
+\begin{enumerate}
+\item \emph{Two missing decimal digits} (dimension $\log 8/\log10\approx0.903$). Maynard's method does not give primes in this
+set \cite[\S1]{May19}; the representation problem is open for the same reason. Since $N$ enters only through phases,
+any proof of the prime case by these methods is likely to give the representation result as well.
+\item \emph{Cantor-type sets}, e.g.\ base $3$ with digits $\{0,2\}$ (dimension $0.63$): even the existence of infinitely
+many primes is open.
+\item \emph{Almost-prime $m$.} For fixed $r$, is every large $N$ of the form $p+m$ with $m\in\cA$ and $\Omega(m)\le r$?
+A weighted sieve on $\{m\in\cA:\ N-m\ \text{prime}\}$ needs a level of distribution $\theta_0>0$ for the primes of $N-\cA$ in
+progressions $d\mid m$; this is not a parity problem. Nath \cite{Nat} proves Bombieri--Vinogradov type theorems for primes
+with a missing digit in large bases; adapting this to $N-\cA$ is a natural first step.
+\item \emph{Chen-type:} $m\in\cA$ with $\Omega(m)\le2$ would need level $1/2$ and a switching argument. In large bases the
+exponential-sum input for the switched sequence appears to be of the type already proved by Nath \cite{Nat} for his switching
+argument (primes of the form $1+m^2+n^2$ with a missing digit).
+\item \emph{$m$ prime} is the binary Goldbach problem with a digit restriction on one prime, and is subject to the parity
+problem.
+\end{enumerate}
+
+\appendix
+\section{Numerical data}\label{app:numerics}
+
+\subsection{Coverage}
+For every $a_0\in\{0,\dots,9\}$ and every $N$ with $4\le N\le3\cdot10^7$ there is a prime $p<N$ such that $m=N-p\ge1$
+has no decimal digit $a_0$; the only failure in $[3,3\cdot10^7]$ is $N=3$ for $a_0=1$. The computations were done twice,
+independently: once with a C program (coverage up to $3\cdot10^7$) and once with a Python program (allowing $m=0$; coverage
+of $[4,2\cdot10^5]$ for all $a_0$, and the third block of Table~\ref{tab:ratios}).
+
+\subsection{Comparison with Conjecture~\ref{conj:asymp}}
+Let $M(N)=\sum_{m\in\cA,\,m<N,\,(N-m,10)=1}(10/4)/\log(N-m)$. Table~\ref{tab:ratios} gives $R(N)/M(N)$, separately for the
+two classes of $\kappa(N)$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{c|cc|cc|cc}
+\toprule
+ & \multicolumn{2}{c|}{$N\in[10^7,10^7+24)$} & \multicolumn{2}{c|}{$N\in[2.9\cdot10^7,2.9\cdot10^7+12)$} & \multicolumn{2}{c}{$N\in[2\cdot10^6-40,2\cdot10^6]$}\\
+$a_0$ & $\kappa=5/6$ & $\kappa=10/9$ & $\kappa=5/6$ & $\kappa=10/9$ & $\kappa=5/6$ & $\kappa=10/9$\\
+\midrule
+0 & 0.9998 & 0.9998 & 0.9998 & 0.9998 & 0.9983 & 0.9983\\
+1 & 0.9984 & 0.9984 & 0.9987 & 0.9988 & 1.0008 & 1.0009\\
+2 & 0.9995 & 0.9995 & 0.9995 & 0.9994 & 0.9977 & 0.9978\\
+3 & 0.9992 & 0.9991 & 0.9997 & 0.9997 & 0.9986 & 0.9987\\
+4 & 0.9998 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9996\\
+5 & 0.9995 & 0.9995 & 0.9999 & 1.0000 & 0.9995 & 0.9995\\
+6 & 1.0005 & 1.0005 & 0.9998 & 0.9999 & 1.0014 & 1.0015\\
+7 & 0.9995 & 0.9995 & 1.0001 & 1.0001 & 0.9985 & 0.9987\\
+8 & 0.9986 & 0.9987 & 0.9998 & 0.9998 & 0.9987 & 0.9987\\
+9 & 0.9990 & 0.9990 & 0.9998 & 0.9999 & 0.9982 & 0.9981\\
+\bottomrule
+\end{tabular}
+\caption{Mean of $R(N)/M(N)$ over the indicated ranges. First two blocks: C program (individual ratios
+$0.9979$--$1.0010$ and $0.9984$--$1.0005$). Third block: independent Python program (individual ratios $0.9955$--$1.0031$).}
+\label{tab:ratios}
+\end{table}
+
+\subsection{The windowed count}
+At $N=2\cdot10^6$, $X=10^5$, the windowed count $R_X(N)=\#\{m\in\cA_X:\ N-m\ \text{prime}\}$ of
+Lemma~\ref{lmm:identity} and its model $\sum_{m\in\cA_X,(N-m,10)=1}2.5/\log(N-m)$ have ratio between $0.989$ and $1.010$
+for the ten values of $a_0$ (Python program).
+
+\section*{Acknowledgements}
+AI systems (Claude, Anthropic) assisted with parts of this work, including the search for arguments, the checking of proofs and the computations. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Bur} A.~Burgin, \emph{S\'ark\"ozy's theorem for shifted primes with restricted digits}, preprint,
+arXiv:2510.13076 (v2, 2026).
+\bibitem{Cum} J.~Cumberbatch, \emph{Digitally restricted sets and the Goldbach conjecture}, Bull.\ Aust.\ Math.\ Soc.\
+\textbf{111} (2025), no.~3, 469--477; arXiv:2402.07921 (arXiv title: \emph{\dots: an exceptional set result}).
+\bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, Amer.\ Math.\ Soc.\ Colloquium Publications \textbf{57},
+Amer.\ Math.\ Soc., Providence, RI, 2010.
+\bibitem{HRY} R.~Han, Y.~Rahimi and F.~Yang, \emph{Primes with restricted-digit differences}, preprint, arXiv:2609.05810 (2026).
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer.\ Math.\ Soc.\ Colloquium Publications \textbf{53},
+Amer.\ Math.\ Soc., Providence, RI, 2004.
+\bibitem{Kim} J.~Kim, \emph{Goldbach's problem in short intervals for numbers with a missing digit}, Funct.\ Approx.\ Comment.\
+Math.\ \textbf{74} (2026), no.~2, 225--242; arXiv:2412.19975.
+\bibitem{LS} J.~Leng and M.~Sawhney, \emph{Vinogradov's theorem for primes with restricted digits}, Int.\ Math.\ Res.\ Not.\
+IMRN \textbf{2025}, no.~3, rnae294; arXiv:2409.06894.
+\bibitem{MR1} H.~Maier and M.~Th.~Rassias, \emph{The ternary Goldbach problem with two Piatetski-Shapiro primes and a prime with a
+missing digit}, Commun.\ Contemp.\ Math.\ \textbf{25} (2023), no.~2, Paper No.~2150101; arXiv:2006.07873.
+\bibitem{MR2} H.~Maier and M.~Th.~Rassias, \emph{The ternary Goldbach problem with a missing digit and other primes of special
+types}, in: \emph{Analysis at Large}, Springer, Cham, 2022, 333--362; arXiv:2108.13132 (arXiv title: \emph{The ternary Goldbach
+problem with a prime with a missing digit and primes of special types}).
+\bibitem{May19} J.~Maynard, \emph{Primes with restricted digits}, Invent.\ Math.\ \textbf{217} (2019), no.~1, 127--218;
+arXiv:1604.01041v2.
+\bibitem{May22} J.~Maynard, \emph{Primes and polynomials with restricted digits}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022},
+no.~14, 10626--10648; arXiv:1510.07711.
+\bibitem{Nat} K.~Nath, \emph{Primes with a missing digit: distribution in arithmetic progressions and an application in sieve
+theory}, J.\ Lond.\ Math.\ Soc.\ (2) \textbf{109} (2024), no.~1, Paper No.~e12837; arXiv:2108.09212.
+\bibitem{Pra} K.~Pratt, \emph{Primes from sums of two squares and missing digits}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{120}
+(2020), no.~6, 770--830; arXiv:1806.02699.
+\bibitem{Sab} C.~Sabuncu, \emph{Missing digits and sums of two prime squares}, Math.\ Proc.\ Cambridge Philos.\ Soc., to appear;
+arXiv:2601.20897.
+\end{thebibliography}
+
+\end{document}

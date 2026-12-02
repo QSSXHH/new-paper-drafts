@@ -1,0 +1,72 @@
+== 1. Gelfond two-sided: constants ==
+(a) 1/6-(pi/2)^2/120 = [0.1461049908310638362107611855, 0.1461049908310638362107615991]  >= 0.146 : True
+(b) coefficient of y^2 = [0.04644121244522173232705220623, 0.04644121244522173232705241303]  <= 0.09 : True
+(c) 0.146-0.09 = 7/125  (so 1-0.056y^2, the text uses 1-0.05y^2)
+(d) b=4: m^2*y^2 >= [1.579136704174297379013514814, 1.57913670417429737901352474]  >=1.58? False  0.05*. = [0.07895683520871486895067559595, 0.07895683520871486895067631973]  0.056*. = [0.08843165543376065322475672536, 0.08843165543376065322475744915]  >=0.079? True
+(d) b=5: m^2*y^2 >= [1.713472986300235871325427628, 1.713472986300235871325437554]  >=1.58? True  0.05*. = [0.08567364931501179356627129869, 0.08567364931501179356627191907]  0.056*. = [0.09595448723281320879422386694, 0.09595448723281320879422459072]  >=0.079? True
+(d) b=6: m^2*y^2 >= [1.812784481832739338153268873, 1.812784481832739338153283763]  >=1.58? True  0.05*. = [0.09063922409163696690766331959, 0.09063922409163696690766425017]  0.056*. = [0.1015159309826334029365829386, 0.1015159309826334029365839726]  >=0.079? True
+(d) b=10: m^2*y^2 >= [2.039174463034991450172409302, 2.039174463034991450172422537]  >=1.58? True  0.05*. = [0.1019587231517495725086202996, 0.1019587231517495725086212302]  0.056*. = [0.1141937699299595212096547935, 0.1141937699299595212096557241]  >=0.079? True
+(e) b=4: 2/(b sin(pi/b)) = [0.7071067811865475244008439172, 0.7071067811865475244008455715]  <=0.71 ? True
+(e) b=5: 2/(b sin(pi/b)) = [0.6805206466816319457452305169, 0.6805206466816319457452338257]  <=0.71 ? True
+(e) b=8: 2/(b sin(pi/b)) = [0.6532814824381882639283205988, 0.6532814824381882639283222531]  <=0.71 ? True
+(e) b=100: 2/(b sin(pi/b)) = [0.6367245041819524591132555263, 0.6367245041819524591132604894]  <=0.71 ? True
+(f) interval sanity check on a grid, sup R/b vs bound 1-0.079/m^2:
+    b=4 m=2: grid max R/b <= 0.951056516295154, bound = 0.98025, ok=True
+    b=4 m=3: grid max R/b <= 0.978147600733806, bound = 0.99122, ok=True
+    b=8 m=2: grid max R/b <= 0.925416578398323, bound = 0.98025, ok=True
+    b=16 m=5: grid max R/b <= 0.985716925247846, bound = 0.99684, ok=True
+== 2. rigid families, rule pp, brute force ==
+b=5: Z0=[0, 1] Z1=[4]  (b-1 in Z1: True)
+b=6: Z0=[0, 4] Z1=[2]  (b-1 in Z1: False)
+b=7: Z0=[0, 1] Z1=[6]  (b-1 in Z1: True)
+b=9: Z0=[0, 1] Z1=[8]  (b-1 in Z1: True)
+b=10: Z0=[0] Z1=[]  (b-1 in Z1: False)
+b=11: Z0=[0, 1] Z1=[10]  (b-1 in Z1: True)
+b=7 m=5 g=1 M=5 K=4: even rigid N tested=9, failures(kappa const & all classes mod m)=0
+b=9 m=4 g=4 M=1 K=4: even rigid N tested=12, failures(kappa const & all classes mod m)=0
+b=11 m=3 g=1 M=3 K=4: even rigid N tested=15, failures(kappa const & all classes mod m)=0
+b=6 m=4 g=1 M=4 K=5: even rigid N tested=15, failures(kappa const & all classes mod m)=0
+b=10 m=7 g=1 M=7 K=4: even rigid N tested=9, failures(kappa const & all classes mod m)=0
+b=7 m=6 g=6 M=1 K=4: even rigid N tested=9, failures(kappa const & all classes mod m)=0
+Remark rmk:rigid: N=(c+1)b^(K-1)-1 even?  b even -> always odd; b odd -> even iff c even: True True
+== 3. sharpness under rule pp (N = c b^(K-1) + 2) ==
+b=8 m=3 g=1 M=3 K=7 N=524290: R0=[1], #classes hit=3 of 3, min density=2.740e-02, b^-(M-1)=1.562e-02, ratio=1.753
+b=6 m=4 g=1 M=4 K=8 N=279938: R0=[1], #classes hit=4 of 4, min density=3.858e-03, b^-(M-1)=4.630e-03, ratio=0.833
+b=10 m=4 g=1 M=4 K=7 N=1000002: R0=[1], #classes hit=4 of 4, min density=3.000e-03, b^-(M-1)=1.000e-03, ratio=3.000
+b=11 m=4 g=2 M=2 K=6 N=322104: R0=[1], #classes hit=4 of 4, min density=5.093e-02, b^-(M-1)=9.091e-02, ratio=0.560
+b=7 m=4 g=2 M=2 K=6 N=33616: R0=[1], #classes hit=4 of 4, min density=8.750e-02, b^-(M-1)=1.429e-01, ratio=0.613
+== 4. base 2: cross term identity and L^1 lower bounds ==
+identity t(n)t(N-n) = t(N)(-1)^kappa for even N<600: True
+K=10: Thue-Morse t(n) on [0,X): exponent lower bound [0.3000352306488294686370775415, 0.3000352306488294686370791958]
+   N=2^K-2      (1022): cross-term exponent lower bound [0.1032289845071958261338617965, 0.1032289845071958261338625203]
+   N=2^(K-1)    (512): cross-term exponent lower bound [0.1326472669916880735638031551, 0.1326472669916880735638041891]
+   N=2^(K-1)+2  (514): cross-term exponent lower bound [0.1970422251246550099074321316, 0.1970422251246550099074331656]
+   N=1010..10   (682): cross-term exponent lower bound [0.3460090467276968346578050105, 0.3460090467276968346578070784]
+   N=random0    (900): cross-term exponent lower bound [0.3151728554892917289514690664, 0.3151728554892917289514707208]
+   N=random1    (582): cross-term exponent lower bound [0.3401348536724158047327626286, 0.340134853672415804732764283]
+   N=random2    (810): cross-term exponent lower bound [0.3622106033478962728786744062, 0.3622106033478962728786760605]
+K=12: Thue-Morse t(n) on [0,X): exponent lower bound [0.3035418030948695323327247587, 0.3035418030948695323327272402]
+   N=2^K-2      (4094): cross-term exponent lower bound [0.08620574432785781438330740842, 0.0862057443278578143833081322]
+   N=2^(K-1)    (2048): cross-term exponent lower bound [0.110619054969888656521022729, 0.1106190549698886565210235562]
+   N=2^(K-1)+2  (2050): cross-term exponent lower bound [0.164146560963540769303490805, 0.164146560963540769303491839]
+   N=1010..10   (2730): cross-term exponent lower bound [0.3588362084699349849963879694, 0.3588362084699349849963900374]
+   N=random0    (4026): cross-term exponent lower bound [0.2704284745640351893644079273, 0.2704284745640351893644095817]
+   N=random1    (2164): cross-term exponent lower bound [0.3376784956057996074388790172, 0.3376784956057996074388806716]
+   N=random2    (2728): cross-term exponent lower bound [0.3571281650866236905715238128, 0.3571281650866236905715262944]
+K=14: Thue-Morse t(n) on [0,X): exponent lower bound [0.3060838599537243492230763988, 0.3060838599537243492230776396]
+   N=2^K-2      (16382): cross-term exponent lower bound [0.07392951860968621435032363796, 0.07392951860968621435032425835]
+   N=2^(K-1)    (8192): cross-term exponent lower bound [0.09482985800932375608589521793, 0.09482985800932375608589594172]
+   N=2^(K-1)+2  (8194): cross-term exponent lower bound [0.1406523990496525698703098486, 0.1406523990496525698703106757]
+   N=1010..10   (10922): cross-term exponent lower bound [0.3675010556122896948024706677, 0.3675010556122896948024723221]
+   N=random0    (15384): cross-term exponent lower bound [0.3105579276976763691182927713, 0.310557927697676369118294012]
+   N=random1    (11052): cross-term exponent lower bound [0.3598553591954989379190489976, 0.3598553591954989379190510656]
+   N=random2    (16278): cross-term exponent lower bound [0.2672836101264834155009081596, 0.2672836101264834155009094004]
+N=2^8: occurring sign pairs over odd n: [(-1, 1), (1, -1)]  (count 2 of 4)
+N=2^9: occurring sign pairs over odd n: [(-1, -1), (1, 1)]  (count 2 of 4)
+N=2^10: occurring sign pairs over odd n: [(-1, 1), (1, -1)]  (count 2 of 4)
+N=2^11: occurring sign pairs over odd n: [(-1, -1), (1, 1)]  (count 2 of 4)
+b=10 m=3 N=10 (K=2): kappa values [1], classes s_b(n) mod 3 hit: [0, 1]
+b=10 m=3 N=20 (K=2): kappa values [1], classes s_b(n) mod 3 hit: [0, 1, 2]
+b=10 m=3 N=100 (K=3): kappa values [2], classes s_b(n) mod 3 hit: [0, 1, 2]
+b=10 m=3 N=200 (K=3): kappa values [2], classes s_b(n) mod 3 hit: [0, 1, 2]
+done

@@ -1,0 +1,192 @@
+\subsection{Digit guards and conditioning for reflected differences}
+\label{sec:shared-reflection-transfer}
+
+Write \(E_j=q_j\alpha-p_j=(-1)^je_j\) and \(c_j=a_{j+1}\).
+The true low cylinder for \(V<q_j\) has the form
+\(V\alpha+\mathcal J_j(\iota)\), where \(\iota\) is the positivity
+of its last digit. In orientation \((-1)^j\) the residual
+interval is \((-e_j,e_{j-1}-\iota e_j)\). To see this partition,
+the depth-\(j+1\) children, in the same coordinates, have
+intervals \((-e_j,e_{j+1})\) for digit \(0\) and
+\[
+ ((t-1)e_j+e_{j+1},t e_j+e_{j+1})
+       \qquad (1\le t\le c_j-\iota)
+\]
+for digit \(t\). They tile the parent by
+\(e_{j-1}=c_j e_j+e_{j+1}\). At depth one the same intervals
+with \(e_0=\alpha\) and \(0\le t<a_1\) tile the circle, since
+\(a_1\alpha+e_1=1\). The residual intervals shrink with depth
+and contain zero, so each nonnegative integer orbit point
+belongs to the cylinder of its actual low word. The endpoints
+at depth \(j\) are negative integer orbit points: their labels
+are \(V-q_j\) and \(V-q_{j-1}-\iota q_j\), and \(\iota=0\)
+implies \(V<q_{j-1}\).
+
+\begin{lemma}[A detector for a prescribed word]\label{lem:shared-word-detector}
+For \(1\le a<b\), the legal words with prescribed digits in
+\([a,b)\) have a detector in the \((nE_b,nE_{b-1})\)-torus which
+is the image of one parallelogram. Its area is \(O(q_a/q_b)\).
+For the zero word the area is comparable to \(q_a/q_b\).
+The angle between its edge directions is uniformly transverse.
+\end{lemma}
+
+\begin{proof}
+For a fixed word in \([a,b)\), the low values \(V<q_b\)
+form a consecutive interval of \(q_a\) or \(q_{a-1}\) integers.
+The length depends only on whether its first digit is maximal.
+The high tail is the same interval \(\mathcal J_b(\iota)\)
+for all such \(V\), because the last prescribed digit fixes
+the positivity flag \(\iota\). Map the corresponding strips
+\([V-\tfrac12,V+\tfrac12)\times\mathcal J_b(\iota)\) by
+\[
+ (x,y)\longmapsto x(E_b,E_{b-1})+y(q_b,q_{b-1})
+                      \pmod{\mathbb Z^2}.
+\]
+The map factors through \((x,\alpha x+y)\) and a unimodular
+matrix with rows \((-p_b,q_b)\), \((-p_{b-1},q_{b-1})\).
+Two lifted points with equal image therefore have \(x\)
+coordinates differing by an integer. Their equal relative
+positions in the strips reduce the second equality to
+membership in the same true cylinder modulo one. Distinct
+true cylinders have disjoint interiors. This also proves
+the detection assertion on the orbit, taking \(x=n\) and
+\(y=0\) before reducing to the strip. All measure statements
+ignore cylinder boundaries.
+The absolute determinant is one, and
+\[
+ q_b e_{b-1}+q_{b-1}e_b=1,\qquad
+ q_b e_{b-1}\ge\tfrac12 .
+\]
+These identities give the area comparison and the angle bound.
+\end{proof}
+
+\begin{lemma}[Two guards for a digit window]\label{lem:shared-two-guards}
+Fix \(a<\ell<c<d<u<b\). There are at most four forbidden words
+on \([\ell,c)\) and at most four on \([d,u)\).
+Outside their detectors, a displacement \(L+H\) preserves
+the digits in \([c,d)\) if
+\[
+ |L|<q_{\ell-1},\qquad
+ \|H\alpha\|< e_u ,
+\]
+and the integer arguments before and after the displacement
+are nonnegative. The lists work for both signs of the
+displacement. If the two shifts are differences of lower and
+upper parts of legal words supported below \(a\) and from \(b\)
+onward, it suffices to take \(q_{\ell-1}>q_a\) and
+\(e_u>e_{b-1}+e_b\).
+\end{lemma}
+
+\begin{proof}
+Fix the high word starting at \(c\). Its integer interval of
+possible lower words has length \(q_c\) or \(q_{c-1}\),
+depending only on maximality of the first high digit.
+Partition it by fixing the further digits in \([\ell,c)\).
+Each child interval has length at least \(q_{\ell-1}\).
+Delete its first and last child from each parent type,
+giving at most four lower guard words. All other points
+stay in the same high word after adding \(L\).
+
+Fix the true circle cylinder at depth \(d\) and partition
+it into its depth-\(u\) children. Their lengths are at least
+\(e_u\). The list of children relative to the parent translate
+depends only on the positivity of the last digit below \(d\).
+Delete the two extreme children for each of the two types.
+The first displacement leaves all digits from \(c\) onward
+unchanged, so it leaves the upper guard word unchanged.
+Adding \(H\) stays inside the depth-\(d\) cylinder and
+therefore preserves the required digits. The real
+representative for an upper-word difference has magnitude
+at most \(\sum_{j\ge b}c_j e_j=e_{b-1}+e_b\).
+Both distance tests also apply after reversing a sign.
+\end{proof}
+
+\begin{lemma}[Mask normalization and separated samples]
+\label{lem:shared-mask-sampling}
+Let \(\mu,\nu\) be finite positive measures on the sampling space,
+\(E\) a mask of \(\nu\)-mass \(\beta>0\), and \(\pi\) an angular
+coordinate. Suppose
+\[
+  \sup_I|\mu(E\cap\pi^{-1}I)-\nu(E\cap\pi^{-1}I)|\le D ,
+\]
+where the tests include the whole circle. The conditioned angle
+laws have interval discrepancy at most \(2D/\beta\),
+with an arbitrary probability law at an empty empirical mask.
+For independent choices after fixing the outside variables,
+successive replacement in a continuous test of coordinatewise
+variation at most \(V_i\) costs at most \(\sum_i 2 V_iD_i/\beta_i\).
+
+Suppose a target angle law is a mixture of common translates
+\(x_j+Y\), with weights \(w_j\ge0\) summing to one and
+\(\|x_i-x_j\|\ge s_0\) for \(i\ne j\), where \(0<s_0\le1/2\).
+For \(0\le H\le1\) with Lipschitz constant \(L\) and \(p\ge1\),
+its mean under this law is at most
+\begin{equation}\label{eq:shared-mask-sampling}
+ C_p \|w\|_{\ell^{(p+1)/p}}
+       \left((L+s_0^{-1})\int_{\mathbb T} H^p\right)^{1/(p+1)}.
+\end{equation}
+In particular the estimate is uniform in the common translation.
+\end{lemma}
+
+\begin{proof}
+Write \(\bar\mu,\bar\nu\) for the conditioned angle laws,
+so \(\mu(E)\bar\mu(I)\) is the unnormalized count even
+when \(\mu(E)=0\). Then
+\[
+ \beta(\bar\mu(I)-\bar\nu(I))
+  =\mu(E\cap\pi^{-1}I)-\nu(E\cap\pi^{-1}I)
+                    +(\beta-\mu(E))\bar\mu(I).
+\]
+The whole-circle test controls the last coefficient by \(D\).
+The estimate for continuous tests follows by bounded variation,
+and telescoping the product laws proves the sum of costs.
+An additional fixed angular translate changes only the test
+interval.
+
+If \(E=\pi^{-1}J_*\) for a union of \(q\) intervals and the
+unmasked angle discrepancy is \(D_0\), it is also possible to
+compare the masked integral directly. For \(0\le H\le1\) with
+variation \(V\), the test \(H\mathbf 1_{J_*}\) has variation
+at most \(V+2q\). Koksma's inequality with the interval
+endpoint convention of the sample gives error
+\(O((V+q)D_0)\) before normalization. The whole-mask count
+costs \(O(qD_0)\), so the normalized mean costs
+\(O((V+q)D_0/\beta)\).
+
+For a fixed value of \(Y\), put \(h_j=H(x_j+Y)\) and
+\(K=L+s_0^{-1}\). Disjoint arcs of radii \(h_j/(4K)\)
+about the sampling points have \(H\ge 3h_j/4\).
+Integration yields \(\sum_j h_j^{p+1}\ll_p K\int H^p\).
+Apply H\"older with the weights \(w_j\), then average in \(Y\).
+\end{proof}
+
+\paragraph{Use in the last direction.}
+For equal weights at \(q\) separated true cylinders, the factor
+in \eqref{eq:shared-mask-sampling} is \(((L+s_0^{-1})/q)^{1/(p+1)}\).
+Let \(H(v)=|\int \Delta_v F_{\mathbf u}|\), where \(F_{\mathbf u}\)
+is any fixed earlier multiplicative difference of the truncated
+reflected phase. It has variation and Lipschitz constant \(O_k(Q)\)
+when the truncation has \(O(Q)\) jumps. With \(p=2\), if the
+earlier directions are Haar,
+\[
+ \mathbb E_{\mathbf u}\operatorname{avg}_{J_*-\tau}H
+ \ll_k
+ \left(\frac{Q+s_0^{-1}}{q}
+       \|F\|_{U^d}^{2^d}\right)^{1/3},
+\]
+where \(d\) includes the final direction and the extra base
+difference introduced by the square. This uses the Gowers identity
+and Jensen. When \(Q/q=T^{\zeta+o(1)}\) and
+\(s_0^{-1}\le qT^{o(1)}\), the last factor is
+\(T^{\zeta/3+o(1)}(\|F\|_{U^d}^{2^d})^{1/3}\).
+If an initial shift is still sampled, the same argument applies
+to \(\int H^2\) as a function of that shift, with variation
+\(O_k(Q)\). Any discrepancy for it is inserted before taking
+the cube root.
+
+The exponent in \eqref{eq:shared-mask-sampling} can be attained,
+up to constants, with \(Y=0\), equally spaced sampling points,
+equal weights, and \(q\) disjoint triangular peaks of height \(h\)
+and half-width \(h/L\) centered at the sampling points.
+For \(L\ge q\) and \(0<h<1/2\), their \(p\)-th moment is
+\(2q h^{p+1}/((p+1)L)\) and the sampled mean is \(h\).

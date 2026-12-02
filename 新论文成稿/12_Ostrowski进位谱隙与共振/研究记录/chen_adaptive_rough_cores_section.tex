@@ -1,0 +1,271 @@
+\subsection{Adaptive complete prefixes for the sub-half Chen remainder}
+\label{sec:chen-adaptive-rough-cores}
+
+Use the true level \(.499\) and the assumptions of
+Proposition~\ref{prop:chen-full-square-budget}. In particular
+\(\gamma=.082\), \(b=.332\), and \(\beta=.333\) is the available
+prime-progression level. Let \(R(\mathcal F;C_N)\) be the
+original signed upper sum over a family \(\mathcal F\) of
+modulus words, with the prime weight \(C_N(p)-p_0\).
+All moduli and all coefficients here are the original ones.
+
+For a legal word \(q p_1\cdots p_m\), with the small primes
+decreasing, set \(K_j=\log_N(qp_1\cdots p_j)\) and use
+\[
+ (\kappa,S)=
+ \begin{cases}
+   (.310,9),&q\le N^{.295},\\
+   (.3327,11),&q>N^{.295}.
+ \end{cases}
+\]
+Read the word from \(j=0\) onward. Reject if \(K_j>\kappa\).
+Otherwise, stop and accept if the word ends or if the next
+prime has exponent smaller than
+\[
+                         w(K_j)=(\beta-K_j)/S.
+\]
+If neither event occurs, read that prime and continue.
+Write \(\mathcal A\) for the accepted family, and let
+\({\cal R}_N^\star(C_N)\) be \eqref{eq:chen-full-square-residual}
+restricted to the complement of \(\mathcal A\).
+
+\begin{proposition}\label{prop:chen-adaptive-rough-cores}
+Uniformly for every sufficiently large even \(N\),
+\[
+ \bigl|{\cal R}_N(C_N)-{\cal R}_N^\star(C_N)\bigr|
+ \le (.000082+o(1))p_0{\cal L}_N .
+\]
+The condition
+\[
+ {\cal R}_N^\star(C_N)\le(.010+o(1))p_0{\cal L}_N
+\]
+still suffices for at least \((.000170+o(1))p_0{\cal L}_N\)
+representations \(p+P_2\) in the specified classes. It is the
+same signed upper coefficient evaluated on a smaller support.
+\end{proposition}
+
+\begin{proof}
+The primes read before acceptance form a fixed legal prefix
+\(k=qp_1\cdots p_j\). Each such prime has exponent at least
+\(w(K_{i-1})>w(K_i)\). Thus, on reaching the prefix, every
+legal continuation using primes smaller than \(N^{w(K_j)}\)
+has the same stopping point. Conversely, these are exactly
+the accepted continuations of this prefix. The groups are
+disjoint as sets of original words, even though their prefixes
+can be comparable before imposing the next-prime test.
+
+Let \(S_k(v)\) be the signed original continuation at a stopping
+prefix, with cutoff \(N^{w(K_j)}\) on primes coprime to \(N\).
+It is the upper tail at even \(j\) and the negative lower tail
+at odd \(j\). At the auxiliary level \(N^\beta/k\), use the
+lower tail at even \(j\) and the negative upper tail at odd
+\(j\), denoting the resulting companion by \(J_k(v)\).
+The parameter at the auxiliary level is exactly \(S>3\).
+The true parameter is larger. Both sides therefore use the same
+full small-prime cutoff. The pointwise difference \(S_k-J_k\)
+is nonnegative and its prime-side model is at most
+\[
+ \bigl(F(S)-f(S)+o(1)\bigr)V_N(N^{w(K_j)}).
+\]
+The error is uniform, since the cutoff exponents lie in a fixed
+positive compact interval. The companion moduli are at most
+\(N^\beta\), with bounded coefficients because the stopping
+prefix is recovered from the ordered divisor word. They are
+paid by the prime-progression input.
+
+To bound the difference on the original prime sequence, use
+the left upper sieve at level \(N^\rho\) with \(\rho=.499\),
+as in Section~\ref{sec:chen-full-square-budget}. The joint modulus
+in the integer count is at most \(N^{.998}\). All right tail
+primes lie below the left sifting threshold. Conditional CRT
+tilting therefore gives the same prime-side model with multiplier
+\(2/\rho\) in the specified classes. The prefix primes are
+above fixed powers of \(N\), and the rounding and small-prime
+errors are power savings by the same modulus and divisor bounds.
+The ordinary zero-phase distribution evaluates the signed
+original and companion models at both levels. Subtracting the
+companion and then the model of the nonnegative difference
+gives a two-sided centered error. If the model mass of a group
+in \({\cal L}_N\) units is \(m\), its centered error lies between
+\(-(m+o(1))p_0{\cal L}_N\) and
+\(((2/\rho-1)m+o(1))p_0{\cal L}_N\). The lower bound uses
+the nonnegative count of the difference in the class.
+This also proves the two-sided version of the old complete-group
+estimates for arbitrary subfamilies consisting of complete groups.
+
+Let \([u_-,u_+]\) be one of the two \(q\) exponent intervals,
+and set \(w_*=(\beta-\kappa)/S\). Every prime in a stopping
+prefix other than \(q\) exceeds \(N^{w_*}\). The harmonic
+sum on \(q\) and the full Euler product on \([N^{w_*},z)\) give
+\[
+ \sum_k\frac1{\varphi(k)}\le (\log(u_+/u_-)+o(1))\gamma/w_*
+\]
+over the stopping prefixes in the interval.
+The ratio \(V_N(N^{w(K_j)})/V_N(z)\) is at most
+\(\gamma/w_*+o(1)\). It follows that the absolute centered
+charge in \(p_0{\cal L}_N\) units is at most
+\begin{equation}\label{eq:chen-adaptive-core-cost}
+ \left(\frac2\rho-1\right)
+ \frac{2e^{\gamma_{\rm E}}}{S}\varrho(S-1)
+ \left(\frac{\gamma}{w_*}\right)^2\log(u_+/u_-),
+\end{equation}
+where \(\varrho\) is the Dickman function. Here we used the
+identity for \(F-f\) from Section~\ref{sec:exact-five-true-weight}.
+
+For the numerical enclosure, use the decreasing function
+\(\varrho\) and \(u\varrho(u)=\int_{u-1}^u\varrho(t)\,dt\).
+At grid size \(1/m\), with \(m=4096\), let \(a_i=10^{22}\)
+for \(0\le i\le m\). The recurrence
+\[
+ a_i=\left\lceil\frac1i\sum_{j=i-m}^{i-1}a_j\right\rceil
+ \qquad(i>m)
+\]
+gives \(\varrho(i/m)\le a_i/10^{22}\) by left endpoint sums.
+The companion rational calculation gives adaptive charges
+\(.000050999878\) and \(.000029015214\) as upper bounds,
+using \(2e^{\gamma_{\rm E}}<25/7\). Their unrounded sum is
+at most \(.000080015091\).
+
+For the low \(q\) interval, \(w_* > \omega_1>\omega_2\), where
+\(\omega_1,\omega_2\) are the two old rough-part thresholds.
+Thus membership in \(\mathcal A\) can be read from either
+old rough prefix. Indeed the unseen primes lie below every
+possible next-prime threshold before rejection. On the high
+\(q\) interval the first old group is empty and \(w_*>\omega_2\).
+The second old prefix again determines membership. Therefore
+we may take the adaptive groups first, then the two old groups
+on their complement, with each old group remaining complete.
+The remaining moduli at most \(N^\beta\) are paid as before.
+This gives the exact support and signs of \({\cal R}_N^\star\).
+For the first asserted inequality, subtract from \(R(\mathcal A;C_N)\)
+its intersections with the old groups and the already evaluated
+low moduli. The same two-sided bounds apply to those complete
+old subfamilies. Their two fees total at most \(.000000014198\).
+Combining with \eqref{eq:chen-adaptive-core-cost} gives the
+stated \(.000082\) bound on the removed part.
+
+The earlier net budget is at least \(.005210087751\).
+Subtract half the two adaptive charges and
+half of the new allowance \(.010\). The retained coefficient
+exceeds \(.000170\), as claimed.
+\end{proof}
+
+For example, the adaptive family contains original high words
+from each of the following strict exponent regions. Take \(q\)
+near \(.240\) followed by 21 decreasing exponents in
+\((.0090,.0091)\). Take \(q\) near \(.190\), one prime near
+\(.040\), and 20 decreasing exponents in \((.0090,.0091)\).
+Finally, take \(q\) near \(.310\) followed by 60 decreasing
+exponents in \((.0018,.0019)\). All three regions fail both
+old rough-part cuts and have \(qd>N^\beta\). The second example
+has a nonempty odd stopping prefix. Choosing small disjoint
+prime subintervals of these ranges gives actual prime words.
+Each such interval has enough primes to omit the prime factors
+of \(N\).
+All cubic-test margins are verified by the companion check.
+
+The difference between the two signed criteria is thus
+quantified at the same scale as their allowance. A threshold
+for either remainder transfers to the other after shifting by
+the displayed fee. The character-by-character passage to
+\eqref{eq:chen-subhalf-shared-crt} remains valid on the new
+support, with a power error, since the proof permits the same
+signed coefficients restricted by any predicate on \(k\).
+These criteria each give a sufficient test for the prime and
+almost-prime count.
+
+\paragraph{Absolute progression mass after the two high-modulus reductions.}
+Fix \(U=N^{1/4}\) as in \eqref{eq:chen-subhalf-shared-crt}.
+For each large \(X\), take primes \(r,e,\ell,q,p_1,p_2\) in
+disjoint exponent bands of half-width \(.0001\) relative to \(X\),
+centered at
+\[
+              (.389,.220,.380;\ .285,.066,.062).
+\]
+Set \(j=re\), \(k=qp_1p_2\), and choose odd integers \(a,c\)
+so that \(n=j\ell a\) and \(v=kc\) belong to \([X/4,X/2]\).
+Put \(u=\ell a\), \(m=eu=n/r\), and keep \((n,v)=1\). The
+target \(N=n+v\) then belongs to \([X/2,X]\) and is even.
+All exponent comparisons relative to \(N\) differ from those
+relative to \(X\) by \(o(1)\), uniformly on this interval.
+
+The right modulus has exponent near \(.413\). Its odd test
+has exponent near \(.483<.499\) and its coefficient is \(+1\).
+Both small primes are above the two original rough thresholds,
+so the two old coarse cores are \(k\) and exceed their caps.
+As \(q<N^{.295}\), the adaptive rule uses \((\kappa,S)=(.310,9)\).
+It reads \(p_1\) and rejects at exponent near \(.351>.310\).
+On the left \(e<U<r\), \(-\mu(e)=1\), and \(n>rU\).
+The conditions \((n,N)=(k,N)=1\) follow from \((n,v)=1\).
+The joint period exceeds \(N^{1.021}\).
+
+The direct split \(n=rm\) has \(r<k\). More generally, in
+every split of \(n\) into two integer factors one leg contains
+at most one of \(r,e,\ell\). Its size is at most
+\(a\max(r,e,\ell)<N^{.402}<k\), since \(a\le X^{.0113}/2\).
+The three prescribed primes are distinct and none divides \(a\).
+Thus these literal splits lie outside the length range of
+the full-square estimate at modulus \(k\).
+Also \(\log_N m=1-\log_N r+o(1)>.5\), outside
+Proposition~\ref{prop:chen-subhalf-long-prime}.
+For the parameters of Proposition~\ref{prop:chen-subhalf-smooth-quotient},
+any ceiling \(\kappa_+\) for \(k\) forces \(\zeta<1-2\kappa_+<.175\).
+Consequently the \(N^\zeta\)-smooth part of \(u=\ell a\) is
+at most \(a<N^{.012}\). The required threshold on the dyadic
+boxes is \(Y=2KN^\delta/R\ge kN^\delta/r>N^{.023}\).
+This family therefore survives that cutoff as well.
+
+Each joint period has a unique admissible left and right split.
+Its right outer prime must be \(q\) or \(e\), since all other
+period primes are outside the outer band. Choosing \(e\) leaves
+both \(r,q>U\) on the left, making the cofactor of the largest
+prime greater than \(U\). If \(q\) is used and a small prime is
+omitted, the cofactor of \(r\) on the left contains \(e\) and
+that omitted prime. Its exponent is at least \(.2818+o(1)>.25\).
+Thus only the split \(j=re\), \(k=qp_1p_2\) satisfies the left
+cofactor cutoff. The additional prime \(\ell\) belongs to the
+quotient and does not divide the period.
+
+There are \(\gg X^2/(j\ell k)\) admissible pairs for each
+choice of the six primes. In fact the intervals for \(a,c\)
+have lengths \(A=X/(4j\ell)\), \(B=X/(4k)\). Here
+\(X^{.0107}/4\le A\le X^{.0113}/4\), and \(B\) also exceeds
+a fixed power of \(X\). There are \((1+o(1))AB/4\) odd pairs.
+The proportion with a shared odd prime in \(a,c\) is at most
+\(\sum_{h\ge3}h^{-2}+o(1)<1/2+o(1)\). Indeed at an odd prime
+\(p\) the two counts are bounded by \(A/(2p)+1\) and \(B/(2p)+1\).
+Summing over primes at most \(2\min(A,B)\) gives an error
+\(O((A+B)\log X+\min(A,B))=o(AB)\). The factors \(r,e,\ell\)
+exclude only \(o(B)\) further choices of \(c\), and \(a\) is
+smaller than every prime factor of \(k\). This gives the
+claimed coprime pairs.
+
+For fixed \((j,k)\) and \(N\), the period exceeds \(N\), so
+at most one \(n\) lies on its CRT progression in \([1,N-1]\).
+For that \(n\), \(\ell\) is recovered as the unique prime of
+\(u=n/j\) in its exponent band. Two primes in that band would
+have product larger than \(u\). Thus the count of the generated
+samples has no duplication within a joint period at fixed \(N\).
+Each has normalized absolute mass \(\log r/\log n\gg1\)
+for a digit character. A centered class indicator of modulus
+\(m_0\ge2\) gives the same bound with an additional constant
+\(\min(p_0,1-p_0)>0\).
+
+Summing over the six bands by prime Mertens gives total absolute
+mass \(\gg X^2\) over the even targets in \([X/2,X]\). For each
+fixed target the mass of this family is \(O(X)\), because each
+\(n,v\le X\) has a bounded number of prime divisors in the prescribed
+fixed-power bands. Thus the mass is \(\gg X\) for \(\gg X\) even
+targets. The mean bound
+\[
+ \sum_{N\in[X/2,X],\,2\mid N}{\cal L}_N\ll X^2/(\log X)^2
+\]
+follows by Mertens and expanding
+\(\prod_{p\mid N,\,p>2}(1+1/(p-2))\) into its convergent mean
+reciprocal-divisor series. Markov's inequality retains \(\gg X\)
+of the same targets with \({\cal L}_N\ll X/(\log X)^2\).
+Their absolute envelope on the remaining joint periods exceeds
+\({\cal L}_N\) by a factor \(\gg(\log X)^2\).
+The obstruction concerns the stated product splits, the two
+reductions, and absolute values on joint periods. The required
+upper bound still concerns the signed sum across those periods.

@@ -1,0 +1,125 @@
+\subsection{The rotation colours of an eventually periodic tail}
+\label{sec:prefix-rotation-colours}
+
+Suppose that for some \(J\ge1\) every partial quotient
+\(a_{J+1},a_{J+2},\ldots\) is divisible by \(d\).
+For a fixed digit modulus \(m_0\) the relevant value of \(d\)
+will be the gcd of \(m_0\) and the gcd of the periodic tail.
+Write \(b_i(n)\) for the digit at \(q_i\), with the initial
+digit at \(q_0\). Let \(A,B\bmod d\) be the solution of
+\[
+ A q_{J-1}+B p_{J-1}\equiv A q_J+B p_J\equiv1\pmod d .
+\]
+The convergent determinant makes the solution unique.
+The recurrence propagates the equality to every index from
+\(J-1\) onward. Put
+\[
+ C(x)=\sum_{i<J} b_i(x)(1-Aq_i-Bp_i)\pmod d,\qquad
+ F(y)=B\lfloor y\rfloor+C(\{y\})\pmod d ,
+\]
+where \(b_i(x)\) is the depth-\(J\) digit function of the
+rotation described after \eqref{eq:floor}.
+We use \(F\) on \(\R/d\Z\), and take the digit intervals
+there up to endpoints. By \eqref{eq:floor} one has
+\begin{equation}\label{eq:prefix-rotation-digit}
+ z_\alpha(n)\equiv A n+F((n+1)\alpha\bmod d)\pmod d .
+\end{equation}
+The identity follows by subtracting
+\(An+B\lfloor(n+1)\alpha\rfloor\) in the digit expansion.
+All of its high digits cancel and the remaining low word is
+determined by \(\{(n+1)\alpha\}\).
+
+\begin{proposition}[Overlap criterion]
+\label{prop:prefix-colour-overlap}
+Suppose \(\alpha\) has bounded partial quotients.
+Let \(D\) be a fixed multiple of \(d\), \(r\bmod D\), and
+let \(E_i=F^{-1}(i)\subset\R/d\Z\).
+For even \(N\), set \(u_N=(N+2)\alpha\bmod d\).
+Among \(1\le n<N\), the number of \(n\equiv r\bmod D\) with
+both prescribed digit residues \(r_1,r_2\bmod d\) equals
+\[
+ \frac{N}{D}\,\mu\bigl(
+  E_{r_1-Ar}\cap(u_N-E_{r_2-A(N-r)})\bigr)
+     +O_{\alpha,D,J}(\log(2N)) ,
+\]
+where \(\mu\) is Haar probability measure on \(\R/d\Z\).
+The overlap is a continuous piecewise affine function of
+the target \(u_N\). Its minimum on the circle is obtained
+at an endpoint sum of the two sets, or everywhere if it is
+constant.
+\end{proposition}
+
+\begin{proof}
+The two rotation coordinates have sum \(u_N\) modulo \(d\).
+The arithmetic progression \(n\equiv r\bmod D\) has rotation
+step \(D\alpha/d\) on the unit circle; multiplication by a fixed
+nonzero rational preserves bad approximability.
+The usual continuant block discrepancy is \(O(\log(2N))\)
+uniformly in the starting point and interval. In detail,
+each block of a convergent length has discrepancy \(O(1)\)
+by comparison to its rational mesh, and successive convergent
+blocks require \(O(\log(2N))\) terms when the partial quotients
+are bounded. The window here is a union of a bounded number of
+intervals, and choices of boundary convention affect only
+\(O_J(1)\) rotation samples. Apply \eqref{eq:prefix-rotation-digit}.
+The interval intersections vary affinely between sums of
+endpoints, which gives the last assertion.
+\end{proof}
+
+The pure and eventually periodic systems may have different
+support. For \(\alpha=[0;1,\overline2]\), every denominator is
+odd, so \(z_\alpha(n)\equiv n\pmod2\). No even target has
+opposite digit parities. The following prefix has the reverse
+behaviour on the odd progression used by the Chen sieve.
+
+\begin{proposition}[A prefix with all parity overlaps]
+\label{prop:prefix-removes-parity-obstruction}
+Let \(\alpha=[0;2,1,1,1,\overline2]=(17-\sqrt2)/41\).
+In the progression \(n\equiv1\bmod2\), all four pairs of digit
+parities have rotation-window measure at least
+\[
+                       \frac{2-5\alpha}{2}>0
+\]
+at every even target. There is a subinterval of fixed positive
+length in every one of these windows.
+\end{proposition}
+
+\begin{proof}
+Here \((q_0,\ldots,q_4)=(1,2,3,5,8)\) and
+\((p_0,\ldots,p_4)=(0,1,1,2,3)\). Take \(A=B=1\bmod2\).
+The only nonzero term of \(C\) is the digit at \(q_2\),
+which equals one exactly in the depth-four words \(3,4\).
+The true cylinder endpoints from the digit detection, in the
+coordinate \(x=\{(n+1)\alpha\}\), give
+\[
+ C^{-1}(1)=(2-4\alpha,1-\alpha)\ \cup\ (2-3\alpha,1).
+\]
+After moving the origin of the doubled circle to \(2-4\alpha\),
+the set \(F=1\) is
+\[
+ I=(0,a)\ \cup\ (\alpha,1)\ \cup\ (1+a,1+\alpha),
+                      \qquad a=3\alpha-1 .
+\]
+The other set is \(I+1\). The same translation is used on
+both sides, so the four overlap functions differ only by
+translations of their argument.
+Writing \(D_I(u)=|I\cap(u-I)|\) for unnormalized length,
+all possible breakpoints are in the following table:
+\[
+\begin{array}{c|rrrrrr}
+u&0&a&2a&\alpha&a+\alpha&2\alpha\\ \hline
+D_I(u)&2-4\alpha&1-\alpha&4-10\alpha&2-5\alpha&4\alpha-1&6\alpha-2\\[2pt]
+u&1&1+a&1+2a&1+\alpha&1+a+\alpha&1+2\alpha\\ \hline
+D_I(u)&4\alpha-1&\alpha&10\alpha-3&5\alpha-1&2-4\alpha&3-6\alpha .
+\end{array}
+\]
+These are the endpoint sums reduced modulo two, including
+duplicates removed. Each value is obtained by summing the
+intersections of the three displayed intervals with their
+three reflected translates modulo two.
+Since \(19/50<\alpha<381/1000\), the minimum is \(2-5\alpha\).
+Every intersection has a bounded number of components, so the
+uniform positive measure also gives a uniform positive
+subinterval. Finally \(n,N-n\) are both odd, and the added
+terms \(An,A(N-n)\) simply interchange the two colours.
+\end{proof}

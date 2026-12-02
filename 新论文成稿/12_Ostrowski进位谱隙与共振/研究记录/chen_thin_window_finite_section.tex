@@ -1,0 +1,294 @@
+% Independent module. Insert after chen_overlap_edge_section.tex.
+% Exact tests: python -B -X utf8 check_thin_window_finite.py
+
+\subsection{A finite description of the thinnest positive windows}
+\label{sec:chen-thin-window-finite}
+
+\begin{lemma}[Digit residues along convergent combinations]
+\label{lem:chen-thin-window-digits}
+Suppose that \(\alpha\) is eventually periodic. Fix integers
+\(a,b,c\) and a modulus \(m\). On an index progression of the
+tail period on which
+\[
+                       x_j=a q_j+b q_{j-1}+c\ge0
+\]
+eventually, the sequence \(z_\alpha(x_j)\bmod m\) is eventually
+periodic in the progression index. The cutoff and the period
+can be computed using the partial quotients and exact quadratic
+arithmetic.
+\end{lemma}
+
+\begin{proof}
+Let \(A_0\) bound the partial quotients. For a fixed \(K\) large
+enough, \(x_j<q_{j+K+1}\), and the coefficients of \(x_j-c\)
+in the basis \((q_{j+K},q_{j+K-1})\) depend only on the tail
+phase. At a greedy step \(i\), write the remaining integer as
+\(R_i=A_iq_i+B_iq_{i-1}+c\). The digit is
+\[
+ d_i=\left\lfloor A_i+B_iq_{i-1}/q_i+c/q_i\right\rfloor,
+ \qquad (A_{i-1},B_{i-1})=
+          \bigl(a_i(A_i-d_i)+B_i,A_i-d_i\bigr).
+\]
+For \(i\ge2\) the ratio \(q_{i-1}/q_i\) is at most
+\(r_0=(A_0+1)/(A_0+2)<1\). Consequently
+\[
+ |B_{i-1}|\le 1+r_0|B_i|+|c|,
+ \qquad |A_i|\le A_0+1+|B_i|+|c|,
+\]
+where the second bound uses \(0\le R_i<q_{i+1}\).
+The states thus stay in a fixed finite set.
+
+On a fixed tail phase, \(q_{i-1}/q_i=[0;a_i,a_{i-1},\ldots,a_1]\)
+converges to the irrational reversed periodic quotient of that
+phase. If \(B_i\ne0\), that quotient multiplied by \(B_i\)
+has positive distance from the integers, uniformly over the
+finite set of phases and coefficients. If \(B_i=0\), the digit
+is eventually \(A_i-\mathbf 1_{c<0}\). The discarded finite
+prefix affects the ratio by at most the inverse square of the
+continuant of their shared initial reversed word. These facts
+give a computable cutoff above which each digit and transition
+depend only on the state and the phase. Include the running
+digit sum modulo \(m\) and the phase in the finite state.
+For fixed initial phase, increasing \(j\) changes only the
+number of these deterministic steps before a fixed lower
+index. The state there is eventually periodic. The finitely
+many remaining greedy steps give a fixed output from that state.
+\end{proof}
+
+\begin{proposition}[Finite thin-window catalogue]
+\label{prop:chen-thin-window-finite}
+Let \(\alpha\) be eventually periodic, let \(g\) be the gcd of
+the digits of its periodic tail, and fix digit moduli
+\(m_1,m_2\) and residues \(s_1,s_2\). Put
+\(d_i=(m_i,g)\) and \(d=\operatorname{lcm}(d_1,d_2)\).
+Fix \(D\) divisible by \(2\) and \(d\), an even target
+class \(N_0\bmod D\), and a first-summand class \(r\bmod D\).
+Use the two projected rotation-colour sets \(\mathcal C_1,\mathcal C_2\)
+on \(\mathbb R/d\mathbb Z\) for the digit residues \(s_i\bmod d_i\)
+in the arithmetic classes \(r,N_0-r\), and write
+\[
+ H(u)=\mu\bigl(\mathcal C_1\cap(u-\mathcal C_2)\bigr),\qquad
+ u_N=(N+2)\alpha\pmod d .
+\]
+For any fixed \(C>0\), up to finitely many exceptions the targets
+in this class with \(0<H(u_N)\le C/N\) form a finite, disjoint
+collection of families. In every family
+\[
+        N=a q_j+b q_{j-1}+c,\qquad j\equiv j_0\pmod T,
+\]
+where the coefficients are fixed integers and \(T\) can be chosen
+as a common even multiple of the tail period. Each family has a
+fixed finite list of affine formulas in \((q_j,q_{j-1})\)
+giving exactly the first summands \(1\le n<N\) in that class
+with both full digit residues \(s_i\bmod m_i\). The list may be
+empty. Every listed pair has both summands \(\asymp N\),
+uniformly over the catalogue. The catalogue is effective for
+algebraic \(C\).
+
+The statement allows zero intervals as well as isolated zeros of
+\(H\). It applies to all pairs of unit classes, individually or
+by finite union, and also to two separately prescribed arithmetic
+moduli by taking a common multiple in \(D\).
+\end{proposition}
+
+\begin{proof}
+Choose \(J\) from which the tail is periodic. Its caps are all
+divisible by \(d\). The rotation-colour formula
+\eqref{eq:prefix-rotation-digit} defines the two sets by taking
+unions of master colours modulo \(d\). True integer rotation
+points are interior to their depth-\(J\) cylinders by the
+argument after \eqref{eq:floor}. They also avoid the integer
+sheet cuts. Thus we may take open arcs and use strict endpoint
+inequalities for actual summands, including on the reflected side.
+In fact any endpoint code \(\ell'+v'\alpha\) has \(v'\le0\):
+its projection modulo one is a cylinder endpoint or zero,
+and a positive \(v'\) would be the true sample of \(v'-1\).
+
+As in Lemma~\ref{lem:chen-colour-endpoint-scale}, \(H\) is
+piecewise affine. All sufficiently large positive thin targets
+lie near one of the endpoints \(u_*=\ell+v\alpha\bmod d\) of
+its zero set, on a side where \(H>0\). This also includes
+either positive side of an isolated zero. At \(u_*\) the
+interiors of the two arc unions are disjoint. For a sufficiently
+small real displacement \(\delta\) to the chosen side, the
+intersection therefore consists of disjoint open micro-arcs with
+endpoints \(w\) and \(w+\delta\), one for each contact \(w\)
+of the appropriate orientation. Indeed, a positive displacement
+moves a right endpoint of \(u_*-\mathcal C_2\) across a left
+endpoint of \(\mathcal C_1\), and a negative displacement
+moves a left endpoint across a right endpoint. The finite
+positive distances between the other endpoints exclude any other
+intersections. Each contact has a code \(w=\ell'+v'\alpha\bmod d\).
+The second arc has an endpoint of code \(u_*-w\), so
+\(v'\le0\), \(v-v'\le0\) and \(v\le0\).
+If there are \(h\) contacts on this side, then
+\begin{equation}\label{eq:chen-thin-window-contact}
+                             H(u_*+\delta)=h|\delta|/d .
+\end{equation}
+The endpoints, contacts and a fixed neighbourhood for this
+description are found by sorting the finitely many arc endpoints
+and their sums in the quadratic field. Constant positive and
+identically zero functions contribute no large positive thin targets.
+
+Now choose the common scale \(q_j\le N<q_{j+1}\) and put
+\(Q=N+2-v\). There is an integer \(P\equiv\ell\pmod d\)
+with \(\delta=Q\alpha-P\) and
+\(0<|\delta|\le d C/N\). Write
+\begin{equation}\label{eq:chen-thin-window-basis}
+ (Q,P)=a(q_j,p_j)+b(q_{j-1},p_{j-1}),\qquad
+ \delta=aE_j+bE_{j-1} .
+\end{equation}
+The coefficient pair is integral by unimodularity. Inverting
+the matrix with rows \((q_j,q_{j-1})\) and \((E_j,E_{j-1})\)
+also gives
+\[
+ |a|\le |Q E_{j-1}|+q_{j-1}|\delta|,\qquad
+ |b|\le |Q E_j|+q_j|\delta| .
+\]
+Here \(|E_{j-1}|<1/q_j\), \(|E_j|<1/q_{j+1}\), and
+\(|Q|\le(A_0+2)q_j\) for all large \(N\).
+All coefficient pairs thus lie in a fixed box.
+
+At a contact \(w\), the point \((n+1)\alpha\) lies inside
+the micro-arc if and only if for some \(P'\equiv\ell'\pmod d\),
+\[
+ H'=n+1-v',\qquad \eta=H'\alpha-P',\qquad 0<\eta/\delta<1 .
+\]
+Write \((H',P')=a'(q_j,p_j)+b'(q_{j-1},p_{j-1})\).
+The same inverse-matrix bounds apply since
+\(|H'|\le(A_0+2)q_j\) and \(|\eta|<|\delta|\).
+For example both boxes may be taken as
+\(|a|,|b|,|a'|,|b'|\le\lceil A_0+3+dC\rceil\).
+Conversely every such choice satisfying the displayed congruences,
+strict error tests, range and arithmetic restrictions gives the
+integer pair
+\begin{equation}\label{eq:chen-thin-window-summands}
+ \begin{split}
+ n&=a' q_j+b' q_{j-1}+v'-1,\\
+ N-n&=(a-a')q_j+(b-b')q_{j-1}+v-v'-1 .
+ \end{split}
+\end{equation}
+The error-ratio test is independent of the scale within a
+fixed tail phase, since \(E_{j-1}/E_j=-[a_{j+1};a_{j+2},\ldots]\).
+There is no rounding near a contact.
+
+It remains to make the index restrictions periodic. Over an even
+number \(t\) of periodic digits forming a multiple of the tail
+period, the convergent matrix has determinant one and eigenvalues
+\(\lambda>1\) and \(\lambda^{-1}\). The cyclically shifted
+period matrices are conjugate and have the same multiplier.
+On a residue class of
+\(j\bmod t\) let \(k\) be the progression index. Each convergent
+coordinate is a sum of multiples of \(\lambda^k\) and
+\(\lambda^{-k}\), and each error is a multiple of
+\(\lambda^{-k}\) since it tends to zero. In particular write
+\(Q=U\lambda^k+V\lambda^{-k}\) and
+\(\delta=W\lambda^{-k}\). The scaled width is exactly
+\begin{equation}\label{eq:chen-thin-window-critical}
+ N H(u_N)=\frac{h|W|}{d}
+     \bigl(U+(v-2)\lambda^{-k}+V\lambda^{-2k}\bigr).
+\end{equation}
+The test against \(C\) is eventually decided by the first
+nonzero coefficient of its difference from \(C\), with an
+identically zero difference giving equality. If \(C\) equals
+the limiting value for a target family, its width approaches
+that value from below since \(v-2<0\). The same leading-term
+test treats \(q_j\le N<q_{j+1}\) and the summand range.
+The matrix recurrence on a fixed modulus is invertible, so
+the convergent congruences are periodic within each tail phase.
+The full digit residues of \eqref{eq:chen-thin-window-summands}
+are eventually periodic by Lemma~\ref{lem:chen-thin-window-digits}.
+Combining the finitely many phases and tests yields the catalogue.
+
+At a fixed scale \(j\) two different triples \((a,b,c)\)
+eventually give different integers, because the limiting ratio
+\(q_{j-1}/q_j\) on its phase is irrational. Different scales
+are disjoint by their defining range. The same observation
+removes any repeated summand formulas. In each summand formula
+the constant term is negative, so eventual positivity requires
+a nonzero coefficient pair. Its leading term cannot vanish
+by the same irrationality, and therefore each positive summand
+is comparable to \(q_j\asymp N\). Taking finite unions or
+intersections of the prescribed restrictions only requires
+refining the common period and combining the resulting lists.
+\end{proof}
+
+If \(T\) is the common period in Proposition~\ref{prop:chen-thin-window-finite}
+and \(\lambda_T\) is its expanding multiplier, then the number
+of these targets up to \(X\) with exactly \(s\) integer first
+summands is
+\[
+                 \frac{f_s}{\log\lambda_T}\log X+O(1),
+\]
+where \(f_s\) is the number of families with that list size.
+Each family has \(N=U\lambda_T^k+c+O(\lambda_T^{-k})\) with
+\(U>0\), which gives this count. Any prescribed finite list of
+divisibility tests on the summands can also be included by
+enlarging the modulus. A prime or a \(P_2\) condition on a
+growing summand is an additional condition on this finite list
+of recurrence values. The catalogue determines integer support
+and fixed-modulus obstructions to prime support. If the first
+summand is required to be prime and its arithmetic class is
+nonunit, the comparison with \(N\) excludes it at large targets:
+it cannot be one of the fixed prime divisors of \(D\).
+
+\begin{proposition}[A zero interval and a unique growing candidate]
+\label{ex:chen-thin-window-zero-interval}
+Take \(\alpha=[0;3,\overline{3,6}]=1/\sqrt{11}\). For
+\(j\equiv2\pmod4\), the two digit classes \((1,1)\bmod3\)
+have positive thin windows at \(N=q_j-2\) and \(N=4q_j-2\),
+with no integer candidate in the first case and a unique
+candidate \(n=2q_j-1\) in the second. At \(N=4q_j-2\) with
+\(j\equiv2\pmod{12}\) and \(j>2\), the full digit classes
+\((4\bmod6,4\bmod9)\) have no prime first summand, even
+allowing every arithmetic residue class.
+\end{proposition}
+
+\begin{proof}
+Formula
+\eqref{eq:prefix-rotation-digit} gives
+\(z_\alpha(n)\equiv n+\lfloor(n+1)\alpha\rfloor\pmod3\).
+For \(j\equiv2\pmod4\), let \(e_j=E_j>0\). The recurrence
+gives \(q_j\equiv4\pmod6\) and \(p_j\equiv0\pmod3\).
+For either \(k=1\) or \(k=4\), put \(N=kq_j-2\) and prescribe
+digit residues \((1,1)\bmod3\). For every first-summand class
+modulo six the two projected colour sets are unit intervals
+in the period-three circle, and the sum of their left endpoints
+is zero modulo three. Their overlap is triangular on the
+interval \((0,2)\) and vanishes on the complementary interval.
+Here \(u_N=ke_j\) has Haar overlap \(ke_j/3>0\).
+Along these targets \(NH(u_N)\longrightarrow k^2/(6\sqrt{11})\),
+since the forward complete quotient is \(3+\sqrt{11}\),
+the reversed ratio tends to \(\sqrt{11}-3\), and
+\(q_j e_j=(3+\sqrt{11}+q_{j-1}/q_j)^{-1}\).
+
+In any integer representation the fractional parts of the two
+rotation coordinates must sum to \(ke_j\). A sum of \(1+ke_j\)
+would reduce the sum of the two floor terms by one, contrary to
+the two digit classes and \(N\equiv2\pmod3\). Write
+\[
+ (n+1,\lfloor(n+1)\alpha\rfloor)
+              =a'(q_j,p_j)+b'(q_{j-1},p_{j-1}).
+\]
+The strict fractional-part condition and the integer range give
+\(0<a'-(3+\sqrt{11})b'<k\) and \(0<n+1<kq_j\).
+If \(b'>0\), then \(a'>6b'\) and \(n+1>kq_j\). If \(b'<0\),
+then \(a'<k-6\le-2\) and \(n+1<0\). Thus \(b'=0\) and
+\(1\le a'<k\). For \(k=1\) there is no integer candidate.
+For \(k=4\) its digit residue is \(a'-1\bmod3\), so the only
+candidate in the two prescribed colours is \(n=2q_j-1=N/2\).
+This calculation also allows the integer endpoints \(0,N\).
+
+For this candidate the digit sum is \(1+3j/2\): the top digit
+is one at \(q_j\), and \(q_j-1\) has the maximal digit three at
+each of \(q_{j-1},q_{j-3},\ldots,q_1\). Hence \(j\equiv2\pmod{12}\)
+gives the full classes \(4\bmod6\) and \(4\bmod9\) on the two
+summands. The even-index recurrence has matrix
+\(M=\left(\begin{smallmatrix}19&3\\6&1\end{smallmatrix}\right)\),
+with \(M^3=-I\pmod{19}\). Since \(q_2=10\), on this index
+progression \(q_j\equiv10\pmod{19}\). The candidate is the prime
+19 at the first target and is composite, divisible by 19, at
+every later target. Thus these full colour classes, without any
+arithmetic residue restriction, have an infinite positive-window
+sequence with no prime first summand.
+\end{proof}

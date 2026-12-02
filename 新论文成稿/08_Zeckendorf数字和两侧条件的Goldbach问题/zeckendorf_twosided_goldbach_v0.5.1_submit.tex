@@ -1,0 +1,1285 @@
+\documentclass[11pt]{article}
+\newif\ifinternal
+\internalfalse
+%%% >>> begin z2_preamble
+% z2_preamble.tex -- shared preamble of the internal and the submission version (layout as in the root paper I, v0.6.2).
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,bookmarks=false]{hyperref}
+\usepackage[title,titletoc]{appendix}
+% v0.5.1: frameless shaded boxes for the statements of the introduction, as in the root paper I (unbreakable)
+\usepackage{tcolorbox}
+\newtcolorbox{resultbox}{colback=black!5,colframe=black!5,boxrule=0pt,arc=0pt,left=6pt,right=6pt,top=1pt,bottom=3pt,
+  before skip=\baselineskip,after skip=\baselineskip}
+\newtcolorbox{conjbox}{colback=blue!5,colframe=blue!5,boxrule=0pt,arc=0pt,left=6pt,right=6pt,top=1pt,bottom=3pt,
+  before skip=\baselineskip,after skip=\baselineskip}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\zauthor}{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+  Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+  {\small University of Oxford}}
+\newcommand{\zmsc}{\par\medskip\noindent\textit{2020 Mathematics Subject Classification.} 11P32, 11A63, 11B39, 11N05.}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% internal mechanism
+\newcommand{\INT}[1]{\ifinternal{\color{blue!55!black}#1}\fi}
+\newcommand{\SRC}[1]{\ifinternal\par\noindent\fbox{\parbox{0.97\textwidth}{\footnotesize\sffamily Source and status: #1}}\par\medskip\fi}
+
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\z}{\mathsf{z}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\val}{\operatorname{val}}
+
+%%% <<< end z2_preamble
+
+
+\title{Goldbach's problem for the Zeckendorf sum of digits\\ with conditions on both summands}
+\author{\zauthor}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+%%% >>> begin z2_abstract
+\begin{abstract}
+Let $\z(n)$ be the number of terms in the Zeckendorf representation of $n$. For $m\ge2$ and residues $a,a'$ we study the representations
+of an even integer $N$ as $p+p'$ with primes $p,p'$ such that $\z(p)\equiv a$ and $\z(p')\equiv a'\pmod m$. We show that for all even
+$N\le X$ outside a set of size $O(X^{1-\delta})$ their number equals $m^{-2}$ times the number of all representations of $N$ as a sum of
+two primes, up to $O(X^{1-\delta})$. The input is a form of the prime number theorem of Drmota, M\"ullner and Spiegelhofer that is
+uniform in an additive twist. For individual $N$ the obstructions come from the digits. The even $N$ for which some pair of residues is not
+attained by $(\z(n),\z(N-n))$ with $n$ odd form a finite set for every $m$, whose largest element has $8m+O(1)$ Zeckendorf digits; we
+determine the set for $m\le8$. On the family $N=F_K-1$ we determine the obstructed $N$ exactly, and we conjecture that the largest of them is
+the largest element of the set. For $m=2$ every sufficiently large even $N$ is a sum of two odd integers with at most $30$ prime factors each
+and with prescribed parities of $\z$ on both summands, without exceptions; the bound for $N$ is effective, of order $\exp(4\cdot10^5)$.
+\zmsc
+\end{abstract}
+
+%%% <<< end z2_abstract
+
+
+\tableofcontents
+
+%%% >>> begin z2_body
+% z2_body.tex -- body of the paper (v0.1: V13, task 22, phase 3; v0.2: V16, after the second reading; v0.3: V16, task 8;
+% v0.3 revised after V18's second reading of Sections 5-6; v0.4: V16, task 10, linear bound and m = 8;
+% v0.5: V16, task 12, three primes (Corollary z2:cor:three) and two almost primes for every N (Sections z2:sec:uf, z2:sec:p30);
+% v0.5.1: V16, task 13, layout only: the statements of the introduction in frameless shaded boxes, as in paper I).
+\section{Introduction}\label{z2:sec:intro}
+\SRC{v0.1 V13 (task~22); v0.2 V16 after the second reading (\texttt{V16\_review/REPORT\_task1.md}); v0.3 V16 (task~8): the conjecture
+on finiteness is replaced by Theorem~\ref{z2:thm:finite} (V16 task~7, snippet \texttt{zf\_general.tex}; second reading by V18 passed, its corrections made, snippet v3),
+Proposition~\ref{z2:prp:e0} extended to $m\le7$, Theorem~\ref{z2:thm:triangle} and Corollary~\ref{z2:cor:family} added,
+Conjecture~\ref{z2:conj:max} replaces the old \S4.2. v0.4 V16 (task~10): the bound in Theorem~\ref{z2:thm:finite} becomes linear,
+$F_{8m+34}$ (new Section~\ref{z2:sec:linear}, from \texttt{zf\_max.tex} v2, second reading by V18 passed), and Proposition~\ref{z2:prp:e0} is
+extended to $m=8$. v0.5 V16 (task~12): Corollary~\ref{z2:cor:three} (three primes; from \texttt{V18\_review/ternary/tern.tex} v0.2, \S5,
+second reading X2) and Theorem~\ref{z2:thm:p30} with Sections~\ref{z2:sec:uf}--\ref{z2:sec:p30} (from \texttt{zfl.tex} v0.2.1, second reading
+V18, and \texttt{c6b2.tex} v0.2, second reading V16). Twisted DMS (Theorem~\ref{z2:thm:twist}): checked in v0.2. Scripts in \texttt{V16\_review/z2\_paper\_v05/checks} (list in
+\texttt{MANIFEST.md}).}
+
+\subsection{The problem}
+Write $F_0=1$, $F_1=2$ and $F_{j+1}=F_j+F_{j-1}$. Every positive integer has a unique Zeckendorf representation $n=\sum_j\varepsilon_jF_j$
+with $\varepsilon_j\in\{0,1\}$ and no two consecutive digits equal to $1$ \cite{Zec}, and $\z(n)=\sum_j\varepsilon_j$ is its sum of digits.
+Drmota, M\"ullner and Spiegelhofer \cite{DMS} proved a prime number theorem for $\z$: the values $\z(p)$ are equidistributed in residue
+classes modulo every $m$, with a power saving. The binary problem with one digital condition is solved for every $N$: the values
+$\z(N-p)$, $p<N$ prime, are equidistributed modulo $m$, uniformly in $N$ \cite{ZG}, and the corresponding Chen theorem holds \cite{ZC}.
+In the framework of \cite{RootI} the next question is the binary problem with digital conditions on \emph{both} summands. For $m\ge2$,
+residues $a,a'$ and even $N$ let
+\[
+R_{a,a'}(N)=\#\bigl\{(p,p')\ \text{primes}:\ p+p'=N,\ \z(p)\equiv a,\ \z(p')\equiv a'\ (\mathrm{mod}\ m)\bigr\},
+\]
+and let $G(N)=\sum_{a,a'}R_{a,a'}(N)$ be the number of all representations of $N$ as a sum of two primes.
+
+\subsection{Results}
+For almost all $N$ the digital conditions on the two primes are asymptotically independent of each other and of the primes.
+
+\begin{resultbox}
+\begin{theorem}\label{z2:thm:aa}
+Let $m\ge2$. There is $\delta=\delta(m)>0$ such that for all $X\ge2$ and all residues $a,a'$, all $N\le X$ outside a set of size
+$O_m(X^{1-\delta})$ satisfy
+\[
+R_{a,a'}(N)=\frac{G(N)}{m^2}+O_m\bigl(X^{1-\delta}\bigr).
+\]
+One may take any $\delta<c/(2m^2)$, with the absolute constant $c$ of Theorem~\ref{z2:thm:twist}.
+\end{theorem}
+\end{resultbox}
+
+\begin{resultbox}
+\begin{corollary}\label{z2:cor:aa}
+Let $m\ge2$ and let $a,a'$ be residues. Almost all even $N$ are of the form $N=p+p'$ with primes $p,p'$, $\z(p)\equiv a$ and
+$\z(p')\equiv a'\pmod m$; more precisely, $R_{a,a'}(N)=(m^{-2}+o(1))\,\mathfrak S(N)N/\log^2N$ for all even $N\le X$ outside $o(X)$ of them.
+\end{corollary}
+\end{resultbox}
+
+The input is a version of the prime number theorem of \cite{DMS} that is uniform in an additive twist (Theorem~\ref{z2:thm:twist}). It
+follows from their proof, and we list the places where the twist enters. Since $\z$ has no congruence structure and no structured
+part, the twisted sums are small for every frequency, and no splitting into major and minor arcs is needed.
+
+With a third prime there is no obstruction at all: by the same input, every sufficiently large odd $N$ is a sum of three primes with
+prescribed residues of $\z$ modulo $m_1,m_2,m_3$, with the expected number of representations (Corollary~\ref{z2:cor:three}).
+
+For an individual $N$ the main term must be local. As in \cite{RootI}, let
+\[
+Z_N(a,a')=\#\{1\le n<N\ \text{odd}:\ \z(n)\equiv a,\ \z(N-n)\equiv a'\ (\mathrm{mod}\ m)\},
+\]
+and let $\cE_0=\cE_0(m)$ be the set of even $N$ for which $Z_N(a,a')=0$ for some pair $(a,a')$: the \emph{digital local obstruction set}
+(in the notation of \cite{RootI}, $\cE_0(w)$ with $w=2$ and both summands prime). For $N\in\cE_0$ with $N\ge6$ some pair of residues
+has no representation at all, since then every prime $p<N$ with $N-p$ prime is odd.
+
+\begin{resultbox}
+\begin{theorem}\label{z2:thm:finite}
+Let $m\ge2$. The set $\cE_0(m)$ is finite. Every $N\in\cE_0(m)$ has at most $4m$ Zeckendorf digits equal to $1$, at most $4m+2$ zeros
+between two consecutive ones and below the last one, and at most $8m+34$ Zeckendorf digits in all; hence $\max\cE_0(m)<F_{8m+34}$.
+\end{theorem}
+\end{resultbox}
+
+\begin{resultbox}
+\begin{proposition}[computer-assisted]\label{z2:prp:e0}
+For $m=2,\dots,8$ the set $\cE_0(m)$ has $7$, $32$, $161$, $781$, $3446$, $16430$ and $76290$ elements, and its largest element is $28$,
+$232=F_{11}-1$, $28656=F_{21}-1$, $1346268=F_{29}-1$, $24157816=F_{35}-1$, $2971215072=F_{45}-1$ and $139583862444=F_{53}-1$, respectively.
+\end{proposition}
+\end{resultbox}
+
+Theorem~\ref{z2:thm:finite} is proved in Section~\ref{z2:sec:finite} by local moves in the Zeckendorf addition $n+(N-n)=N$: a long run of
+zeros in $N$, or many digits $1$, already gives every pair of residues with $n$ odd; the bound on the number of digits
+(Section~\ref{z2:sec:linear}) comes from a count $\Psi(N)$ in which a run of $g$ zeros weighs $\lfloor g/2\rfloor$ and every digit $1$
+weighs $1$. The proof of Proposition~\ref{z2:prp:e0} is a finite
+automaton computation (Section~\ref{z2:sec:e0}): an automaton reads the Zeckendorf digits of $N$, guesses those of $n$ and $N-n$, and keeps
+the carries in a bounded set (Lemma~\ref{z2:lmm:bounded}).
+
+\subsection{A near-rigid family}
+For $m=3,\dots,8$ the largest element of $\cE_0(m)$ in Proposition~\ref{z2:prp:e0} is of the form $N=F_K-1$, whose Zeckendorf
+representation is $F_{K-1}+F_{K-3}+\cdots$ (for $m=2$ it is $28=F_6+F_3+F_1$). Let
+\[
+\kappa_N(n)=\z(n)+\z(N-n)-\z(N),
+\]
+the loss of digits in the Zeckendorf addition of $n$ and $N-n$; it is non-negative, since the Zeckendorf representation has the fewest
+terms among all representations as sums of Fibonacci numbers. Since $(\z(n),\z(N-n))\equiv(\z(n),\z(N)-\z(n)+\kappa_N(n))$, the pairs of
+residues attained by $(\z(n),\z(N-n))$ are governed by the joint values of $\z(n)$ and $\kappa_N(n)$. On the family $N=F_K-1$ these are
+explicit. ($F_K-1$ is even exactly when $K\not\equiv1\pmod3$.)
+
+\begin{resultbox}
+\begin{theorem}[computer-assisted]\label{z2:thm:triangle}
+Let $K\ge2$, $K\not\equiv1\pmod3$, $N=F_K-1$ and $Z=\z(N)=\lceil K/2\rceil$. The pairs $(\z(n),\kappa_N(n))$ with $n<N$ odd are exactly the
+pairs $(z,0)$ with $1\le z\le Z-1$ and the pairs $(z,k)$ with $k\ge1$ and
+\[
+2k-1\le z\le Z+1-k\quad(K\ \text{even}),\qquad 2k\le z\le Z-k\quad(K\ \text{odd}),
+\]
+except the single pair $(2k,k)$ with $k=(K+1)/6$ when $K\equiv5\pmod6$.
+\end{theorem}
+\end{resultbox}
+
+\begin{resultbox}
+\begin{corollary}\label{z2:cor:family}
+Let $m\ge2$ and $K\not\equiv1\pmod3$. Then $F_K-1\in\cE_0(m)$ if and only if $K$ is even and $K\le8m-14$, or $K$ is odd and
+$K\le8m-11$. The largest such $K$ is $8m-11$ if $3\nmid m$ and $8m-13$ if $3\mid m$.
+\end{corollary}
+\end{resultbox}
+
+The number $8$ has a simple origin. $\z(F_K-1)\approx K/2$; one unit of carry loss uses three digits $1$ of $N$ (the triple move of
+Section~\ref{z2:sec:finite} turns three ones of $N$ into two ones of $n$ and two of $N-n$), so at $\kappa_N=k$ the values of $\z(n)$ fill an
+interval of length about $K/2-3k$; all residues of $\z(n)$ at $\kappa_N=m-1$ require length $m$, that is $K/2\gtrsim4m$. So $8=2\cdot(3+1)$.
+The increments of the largest $K$ are $6,10,8$ periodically in $m$, because $F_K-1$ is odd for $K\equiv1\pmod3$.
+
+\begin{conjbox}
+\begin{conjecture}\label{z2:conj:max}
+For $m\ge3$, $\max\cE_0(m)=F_{8m-11}-1$ if $3\nmid m$ and $\max\cE_0(m)=F_{8m-13}-1$ if $3\mid m$.
+\end{conjecture}
+\end{conjbox}
+
+By Proposition~\ref{z2:prp:e0} the conjecture holds for $m=3,\dots,8$; by Corollary~\ref{z2:cor:family} it says that no element of $\cE_0(m)$
+outside the family exceeds the largest one in the family. Theorem~\ref{z2:thm:finite} and Corollary~\ref{z2:cor:family} give
+\[
+F_{K_m}-1\le\max\cE_0(m)<F_{8m+34},\qquad K_m=8m-11\ (3\nmid m),\quad K_m=8m-13\ (3\mid m),
+\]
+so $\log\max\cE_0(m)=8m\log\varphi+O(1)$ with $\varphi=(1+\sqrt5)/2$; the conjecture concerns only the bounded difference of the two indices.
+
+The primes follow the local count: on $N=F_K-1$ the number of prime pairs in the worst residue pair is far below $G(N)/m^2$, and it agrees
+with the share predicted by $Z_N$ (Section~\ref{z2:sec:num}). Numerically, the main term $G(N)/m^2$ of Theorem~\ref{z2:thm:aa} is far off for
+these $N$, so they are of the kind that the exceptional set of that theorem has to allow for; we do not prove this for large $K$. In
+contrast to the Thue--Morse sequence, where the powers of two form a family on which the two digit conditions are rigidly linked
+\cite{RootI}, the Zeckendorf family is only near-rigid: by Corollary~\ref{z2:cor:family} the link loosens as $K$ grows, and
+$F_K-1\notin\cE_0(m)$ as soon as $K\ge8m-9$.
+
+\subsection{Almost primes for every $N$}
+For $m=2$ the binary problem can be settled for every large $N$ if the two primes are replaced by almost primes. Let $\Omega(n)$ be the
+number of prime factors of $n$, counted with multiplicity.
+
+\begin{resultbox}
+\begin{theorem}\label{z2:thm:p30}
+Let $a,a'\in\{0,1\}$. There are $c>0$ and an effective $N_0$ such that every even $N\ge N_0$ satisfies
+\begin{multline*}
+\#\bigl\{n<N:\ n,\ N-n\ \text{odd},\ \z(n)\equiv a,\ \z(N-n)\equiv a'\ (\mathrm{mod}\ 2),\\ \Omega(n)\le30,\ \Omega(N-n)\le30\bigr\}\ \ge\ c\,\frac N{\log^2N}.
+\end{multline*}
+All prime factors of these $n$ and $N-n$ exceed $N^{1.39\cdot10^{-4}}$.
+\end{theorem}
+\end{resultbox}
+
+So every sufficiently large even $N$ is a sum of two odd integers with at most $30$ prime factors each and with prescribed parities of $\z$ on
+both summands, for all four pairs of parities and without exceptions; the finiteness of $\cE_0(2)$ becomes the absence of exceptions for
+large $N$, with the expected order of magnitude. The constant $N_0$ is of order $\exp(4\cdot10^5)$ (Remark~\ref{z2:rmk:N0}). The proof is a
+weighted sieve of dimension $2$ applied to $n(N-n)$ (Section~\ref{z2:sec:p30}). It needs only information of type~I: the distribution of
+$\mathbf 1[\z(n)\equiv a]\,\mathbf 1[\z(N-n)\equiv a']$ in residue classes to moduli up to $N^{0.0528}$, for every $N$. This comes from a bound for
+$\sum_{n\le N}(-1)^{\z(n)+\z(N-n)}\e(n\alpha)$ that is uniform in $\alpha$ and in $N$ (Theorem~\ref{z2:thm:UF2}, computer-assisted), proved with
+transfer matrices in an adapted norm (Section~\ref{z2:sec:uf}). The Zeckendorf system has no rigid $N$ like the powers of two for the
+Thue--Morse sequence, so no exceptional family survives.
+
+\subsection{Plan}
+Section~\ref{z2:sec:twist} proves the twisted prime number theorem, Section~\ref{z2:sec:aa} proves Theorem~\ref{z2:thm:aa} and
+Corollaries~\ref{z2:cor:aa} and~\ref{z2:cor:three}, Section~\ref{z2:sec:e0} describes the automaton and proves Proposition~\ref{z2:prp:e0},
+Sections~\ref{z2:sec:finite} and~\ref{z2:sec:linear} prove Theorem~\ref{z2:thm:finite}, Section~\ref{z2:sec:family} proves Theorem~\ref{z2:thm:triangle} and
+Corollary~\ref{z2:cor:family}, Section~\ref{z2:sec:uf} proves the uniform Fourier bound for $m=2$ and the local count, Section~\ref{z2:sec:p30}
+proves Theorem~\ref{z2:thm:p30}, and Section~\ref{z2:sec:num} records numerical observations. Appendix~\ref{z2:app:comp} describes the
+computations.
+
+\section{The prime number theorem for $\z$ with an additive twist}\label{z2:sec:twist}
+For $\theta\in\mathbb R$ let $\nrm\theta$ denote the distance to the nearest integer. Page and equation numbers of \cite{DMS} refer to its
+arXiv version.
+
+\begin{theorem}\label{z2:thm:twist}
+There is an absolute constant $c>0$ such that, uniformly for $\theta,\xi\in\mathbb R$ and $x\ge2$,
+\[
+\sum_{p\le x}\e\bigl(\theta\z(p)+\xi p\bigr)\ll(\log x)^4x^{1-c\nrm\theta^2}.
+\]
+\end{theorem}
+
+For $\xi=0$ this is \cite[Theorem~1.3, (1.7)]{DMS}. Its proof \cite[\S2.5]{DMS} combines Vaughan's identity \cite[Lemma~2.3]{DMS}, a
+type~I estimate obtained from the level of distribution of $\z$ \cite[Theorem~2.4, Corollary~2.6]{DMS}, a type~II estimate
+\cite[Theorem~2.7, Corollary~2.9]{DMS}, and partial summation \cite[\S2.5.4]{DMS}.
+
+\begin{proof}
+We run the proof of \cite[(1.7)]{DMS} with $f(n)=\e(\theta\z(n)+\xi n)$ in place of $\e(\theta\z(n))$, and check every place where $f$
+enters.
+
+\emph{(a) Vaughan's identity.} \cite[Lemma~2.3]{DMS} holds for every $f$ with $|f|\le1$. It bounds $\sum_{n\le N}f(n)\Lambda(n)$ by $U$,
+by the type~I quantity $S_{\mathrm I}=(\log N)\sum_{t\le UV}\max_w|\sum_{w\le r\le N/t}f(rt)|$, and by the type~II quantity built from
+$\sum_{p,q}|\sum_mf(mp)\overline{f(mq)}|$; the parameters $U=N^{2/3+\varepsilon}$ and $V=N^{\varepsilon}$ are those of \cite{DMS}.
+
+\emph{(b) Type~I.} Here $f(rt)=\e(\theta\z(rt))\,\e(\xi t r)$, a sum of $\e(\theta\z(n))$ over the progression $n\equiv0\bmod t$ with the
+additional phase $\e(\xi n)$. In the proof of \cite[Theorem~2.4]{DMS} the sums over $n\equiv a\bmod d$ are first extended by
+\cite[Lemma~6.8]{DMS}, which introduces a phase $\e(\xi'n')$ in the index $n'$ of the progression and an integral over $\xi'$; this
+reduces the matter to the quantity $S_0(D,N,\theta,\xi')$ of \cite[(6.25)]{DMS}. With our twist the phase in the progression of modulus
+$d$ becomes $\e((\xi'+\xi d)n')$, which depends on $d$. The proof of \cite[(6.26)]{DMS} begins (p.~63) with the Cauchy--Schwarz
+inequality and van der Corput's inequality \cite[Lemma~6.6]{DMS} in $n'$, for each pair $(d,a)$ separately. The phase becomes the factor
+$\e(r(\xi'+\xi d))$ of modulus one, which is removed by the triangle inequality when one passes to $|S_1|$ in \cite[(6.27)]{DMS}. Everything
+after \cite[(6.27)]{DMS} concerns $S_1$, which contains no phase. More precisely, \cite[(6.26)]{DMS} holds with $\xi$ replaced by any
+real numbers $\xi_{d,a}$ depending on $d$ and $a$, since $\xi$ enters the proof only through the factor $\e(r\xi)$ before
+\cite[(6.27)]{DMS} (compare \cite[p.~82]{DMS}). Hence \cite[(6.26)]{DMS}, \cite[Theorem~2.4]{DMS} and \cite[Corollary~2.6]{DMS} hold
+for our $f$ with the same constants, uniformly in $\xi$.
+
+\emph{(c) Type~II.} Here $f(mp)\overline{f(mq)}=\e\bigl(\theta(\z(mp)-\z(mq))\bigr)\,\e\bigl(\xi(p-q)m\bigr)$: the correlation of
+\cite[Theorem~2.7]{DMS} multiplied by a linear phase in $m$ that depends on $p$ and $q$. In the proof of \cite[Theorem~2.7]{DMS}
+(\cite[\S7.2]{DMS}, pp.~83--85) the range of $m$ is extended by \cite[Lemma~6.8]{DMS}, which introduces a phase $\e(\xi''m)$ in the sum
+$S_0$ of \cite[(7.2)]{DMS}; with our $f$ the phase is $\e((\xi''+\xi(p-q))m)$. The Cauchy--Schwarz inequality in $p$ and van der Corput's
+inequality in $m$ (for each $p$) give the factor $\e(r(\xi''-\xi q))\,\e(\xi rp)$. The first factor does not depend on $p$ or $m$ and is
+removed by the triangle inequality in $r$. The second factor depends on $p$ and is kept: in the next step \cite[p.~84]{DMS} the sum over
+$p$ is moved inside the absolute value, and the inner sum becomes $M_1^{-1}\sum_p\e(\xi rp)\,\Delta(f_\lambda;pr)(pm)$, in the notation of
+\cite[p.~84]{DMS}. The carry lemma \cite[Lemma~6.7]{DMS} is applied term by term, so its error terms are unchanged. After the second
+application of the Cauchy--Schwarz inequality the phase is $\e(\xi r(p-p'))$, which does not depend on $m$. It disappears because the
+inner sum over $m$ is taken in absolute value for each triple $(r,p,p')$ in the definition of $S_1$ \cite[p.~84]{DMS}. From $S_1$ on (the
+passage to $\e(g)$, Vaaler's approximation and the Gowers norm estimate \cite[(2.8), Theorem~5.7]{DMS}) no phase occurs. Hence
+\cite[(2.9)]{DMS} and \cite[Corollary~2.9]{DMS} hold for our $f$, uniformly in $\xi$.
+\INT{(v0.2, V16: v0.1 said that the inner sums over $m$ are taken in absolute value for each $p$ right after van der Corput and that no
+phase occurs afterwards; that is not what \cite{DMS} do, since the average over $p$ must stay inside the absolute value. Checked against
+\cite[pp.~83--85]{DMS}.)}
+
+\emph{(d) Primes.} The combination in \cite[\S2.5.4]{DMS} uses only (a)--(c), and the passage from $\Lambda$ to the primes
+\cite[p.~18]{DMS}, \cite[Lemme~11]{MR10} is partial summation in $n$, which applies to $f$. This gives the theorem with the exponent and
+the power of $\log x$ of \cite[(1.7)]{DMS}.
+\end{proof}
+
+\begin{remark}
+For the base-$q$ sum of digits the corresponding uniformity in an additive twist is part of the theorem of Mauduit and Rivat
+\cite{MR10}. For automatic sequences in general the twisted sums have a structured part, which produces major arc contributions
+\cite{RootI}; for $\z$ there is none.
+\end{remark}
+
+\section{Almost all $N$}\label{z2:sec:aa}
+\begin{proof}[Proof of Theorem~\ref{z2:thm:aa}]
+For residues $h,h'$ modulo $m$ let
+\[
+T_h(\alpha)=\sum_{p\le X}\e\Bigl(\frac{h\z(p)}m+\alpha p\Bigr),\qquad J_{h,h'}(N)=\int_0^1T_h(\alpha)T_{h'}(\alpha)\e(-N\alpha)\,d\alpha .
+\]
+For $N\le X$ every representation $N=p+p'$ has $p,p'\le X$, so
+\[
+R_{a,a'}(N)=\frac1{m^2}\sum_{h,h'\bmod m}\e\Bigl(-\frac{ha+h'a'}m\Bigr)J_{h,h'}(N),\qquad J_{0,0}(N)=G(N).
+\]
+Let $(h,h')\ne(0,0)$, say $h\ne0$. Then $\nrm{h/m}\ge1/m$, and Theorem~\ref{z2:thm:twist} gives
+$\sup_\alpha|T_h(\alpha)|\ll(\log X)^4X^{1-c/m^2}$. By Parseval's identity,
+\begin{align*}
+\sum_{N\le2X}|J_{h,h'}(N)|^2&=\int_0^1|T_h(\alpha)|^2|T_{h'}(\alpha)|^2\,d\alpha\le\sup_\alpha|T_h(\alpha)|^2\int_0^1|T_{h'}(\alpha)|^2\,d\alpha\\
+&\ll(\log X)^8X^{2-2c/m^2}\pi(X).
+\end{align*}
+Hence $|J_{h,h'}(N)|\le X^{1-c/(2m^2)}$ for all $N\le X$ outside a set of size $\ll(\log X)^8X^{1-c/m^2}$. The case $h'\ne0$ is the same
+with the roles of $h$ and $h'$ exchanged. Summing over the $m^2-1$ pairs gives the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{z2:cor:aa}]
+By the theorem of van der Corput \cite{vdC37}, Chudakov \cite{Chu38} and Estermann \cite{Est38} (see also \cite[Chapter~3]{Vau97}),
+\[
+G(N)=\mathfrak S(N)\frac N{\log^2N}\bigl(1+o(1)\bigr)
+\]
+for all even $N\le X$ outside $o(X)$ of them, where $\mathfrak S(N)\ge1$ for even $N$ is the singular series. For $X/\log X<N\le X$ this
+is larger than the error term of Theorem~\ref{z2:thm:aa}, and the $N\le X/\log X$ are $o(X)$.
+\end{proof}
+
+Let $G_3(N)$ be the number of representations $N=p_1+p_2+p_3$ with primes $p_i$.
+
+\begin{corollary}\label{z2:cor:three}
+Let $m_1,m_2,m_3\ge1$, let $b_1,b_2,b_3\in\mathbb Z$ and $m=\max m_i$. Then, with the constant $c$ of Theorem~\ref{z2:thm:twist},
+\[
+\#\bigl\{(p_1,p_2,p_3):\ p_1+p_2+p_3=N,\ \z(p_i)\equiv b_i\ (\mathrm{mod}\ m_i)\bigr\}=\frac{G_3(N)}{m_1m_2m_3}+O\bigl((\log N)^3N^{2-c/m^2}\bigr).
+\]
+In particular every sufficiently large odd $N$ is represented, for every choice of the $b_i$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{z2:cor:three}]
+Expand $\mathbf 1[\z(n)\equiv b_i\ (m_i)]=m_i^{-1}\sum_{h\bmod m_i}\e(h(\z(n)-b_i)/m_i)$ and put $S_{i,h}(\alpha)=\sum_{p<N}\e(h\z(p)/m_i+p\alpha)$.
+The count is
+\[
+\frac1{m_1m_2m_3}\sum_{h_1,h_2,h_3}\e\Bigl(-\sum_i\frac{h_ib_i}{m_i}\Bigr)\int_0^1S_{1,h_1}(\alpha)S_{2,h_2}(\alpha)S_{3,h_3}(\alpha)\e(-N\alpha)\,d\alpha,
+\]
+and the term $h_1=h_2=h_3=0$ is $G_3(N)/(m_1m_2m_3)$. In every other term some $h_i\not\equiv0$, so $\nrm{h_i/m_i}\ge1/m_i\ge1/m$ and, by Theorem~\ref{z2:thm:twist},
+$\sup_\alpha|S_{i,h_i}(\alpha)|\ll(\log N)^4N^{1-c/m^2}$; the other two factors satisfy $\int_0^1|S_{j,h_j}S_{k,h_k}|\le\pi(N)$ by Cauchy--Schwarz and
+Parseval. There are fewer than $m^3$ terms. For odd $N$, Vinogradov's theorem gives $G_3(N)\gg N^2/\log^3N$ \cite[Chapter~3]{Vau97}.
+\end{proof}
+
+\begin{remark}\label{z2:rmk:three}
+In contrast with the binary problem, whose two-sided version has the non-empty obstruction sets $\cE_0(m)$ (Section~\ref{z2:sec:e0}), the
+ternary problem has no local obstruction. Numerically, for $m_1=m_2=m_3=3$ and all residues $b_i$, the largest odd $N<2^{21}$ without a
+representation is $339$ (\texttt{three\_primes.py}).
+\end{remark}
+
+\begin{remark}\label{z2:rmk:mv}
+Montgomery and Vaughan \cite{MV75} showed that the number of even $N\le X$ that are not sums of two primes is $O(X^{1-\delta_0})$. To
+obtain a power saving in Corollary~\ref{z2:cor:aa} one needs more: a lower bound $G(N)\gg N/\log^2N$ for all even $N\le X$ outside a set
+of size $O(X^{1-\delta_1})$. We expect that their argument gives this, but we have not checked it, and we do not use it.
+\INT{(Task~22, phase~3: the original of \cite{MV75} was not at hand; the remark is deliberately conditional.)}
+\end{remark}
+
+\begin{remark}\label{z2:rmk:main}
+For almost all $N$ the main term is $G(N)/m^2$: no digital factor appears. For individual $N$ this is false. On the family $N=F_K-1$ the
+share of a residue pair in $Z_N$, and in $R_{a,a'}(N)$, can be far from $m^{-2}$ (Section~\ref{z2:sec:num}). Numerically such $N$ are of
+the kind that the exceptional set of Theorem~\ref{z2:thm:aa} has to allow for; we have no proof of this for large $K$.
+\end{remark}
+
+\section{The local obstruction set}\label{z2:sec:e0}
+\subsection{The automaton}
+Let $N$ be even with Zeckendorf word $b=b_1\cdots b_l$, written from the most significant digit, so $b_1=1$. An odd $n<N$ and $n'=N-n$
+have Zeckendorf words $x$ and $y$ of length at most $l$; we pad them with leading zeros to length $l$. For a word $w=w_1\cdots w_l$ put
+\[
+\val(w)=\sum_{i=1}^lw_iF_{l-i},\qquad \val'(w)=\sum_{i=1}^lw_iF_{l-1-i}\qquad(F_{-1}=1).
+\]
+Appending a digit $d$ gives $\val(wd)=\val(w)+\val'(w)+d$ and $\val'(wd)=\val(w)+d$, since $F_{j}=F_{j-1}+F_{j-2}$ for $j\ge1$ and
+$F_0=F_{-1}=1$. Hence the pair
+\[
+(D,D')=\bigl(\val x+\val y-\val b,\ \val'x+\val'y-\val'b\bigr)
+\]
+starts at $(0,0)$ and moves by $(D,D')\mapsto(D+D'+e,\,D+e)$ with $e=x_i+y_i-b_i\in\{-1,0,1,2\}$, and $n+n'=N$ if and only if $D=0$ after
+the last digit.
+
+\begin{lemma}\label{z2:lmm:bounded}
+Every sequence $e_1,\dots,e_l\in\{-1,0,1,2\}$ that leads from $(0,0)$ to a pair with $D=0$ keeps $|D|\le4$ and $|D'|\le3$ at every step.
+\end{lemma}
+
+\begin{proof}
+The matrix $\begin{pmatrix}1&1\\1&0\end{pmatrix}$ has the eigenvalues $\varphi=(1+\sqrt5)/2$ and $\psi=-1/\varphi$, with eigenvectors
+$(\varphi,1)$ and $(\psi,1)$, and $(1,1)=\alpha(\varphi,1)+\beta(\psi,1)$ with $\alpha=(1-\psi)/\sqrt5$ and $\beta=1-\alpha$. Write
+$(D,D')=t(\varphi,1)+r(\psi,1)$. Then a step maps $(t,r)$ to $(\varphi t+\alpha e,\ \psi r+\beta e)$. Starting from $r=0$ we have
+$|r|\le2\beta/(1-|\psi|)<1.45$ throughout. At the end $D=t\varphi+r\psi=0$, so $|t|<0.56$ there, and since $t=(t_{\mathrm{next}}-\alpha e)/\varphi$
+we get $|t|\le2\alpha/(\varphi-1)<2.35$ at every earlier step. Hence $|D|\le|t|\varphi+|r||\psi|<4.7$ and $|D'|\le|t|+|r|<3.8$.
+\end{proof}
+
+The parities of $\val x$ and $\val b$ satisfy the same recursion modulo $2$. So the following nondeterministic automaton reads $b$ and
+accepts exactly the pairs $(n,n')$ with $n$ odd and $n+n'=N$: its states are
+$(D,D',x_{i-1},y_{i-1},\val x\bmod2,\val'x\bmod2)$, where $(D,D')$ runs over the pairs of the box of Lemma~\ref{z2:lmm:bounded} that are
+reachable from $(0,0)$ and from which $D=0$ is reachable ($16$ pairs), and the previous digits enforce that $x$ and $y$ have no two adjacent
+digits $1$. Its subset construction, in which every element also carries the set of residue pairs $(\z(n),\z(n'))\bmod m$ realised so
+far (counting the digits $1$ of $x$ and $y$), is a finite deterministic automaton $\mathcal A_m$ reading $b$. Explicitly, a state of
+$\mathcal A_m$ records the last digit of $b$ read so far (so that $b$ has no two adjacent digits $1$; the first digit read must be $1$),
+the pair $(\val b\bmod2,\val'b\bmod2)$ for the word read so far, and, for each state of the nondeterministic automaton reached by some
+run, the set of residue pairs $(\z(n),\z(n'))\bmod m$ counted along the runs reaching it. The initial state consists of the single
+element $(0,0,0,0,0,0)$ with the set $\{(0,0)\}$. Call a state of $\mathcal A_m$
+\emph{bad} if the word read so far represents an even number and the residue pairs carried by the accepting elements ($D=0$, $\val x$ odd)
+do not exhaust $(\mathbb Z/m\mathbb Z)^2$. Then $N\in\cE_0(m)$ if and only if the word of $N$ leads to a bad state.
+
+\begin{proof}[Proof of Proposition~\ref{z2:prp:e0}]
+For each $m\le5$ we construct $\mathcal A_m$ by breadth-first search over the reachable states (Appendix~\ref{z2:app:comp}). The set
+$\cE_0(m)$ is infinite if and only if some bad state is reachable from a state on a cycle. We compute the strongly connected components of
+$\mathcal A_m$; no bad state is reachable from a cycle. Hence $\cE_0(m)$ is the finite set of numbers whose words lead from the start to a
+bad state through states not reachable from cycles; we list them by depth-first search. The automata have $2796$, $7252$, $63407$ and
+$261196$ states for $m=2,3,4,5$, and the lists have $7$, $32$, $161$ and $781$ elements. For $m=2$, $\cE_0=\{2,4,6,8,10,12,28\}$; for
+$m=3$ the largest elements are $122,124,140,232$; for $m=4$ they are $1596,2206,4180,6764,28656$; for $m=5$ they are
+$121392,271442,317810,514228,1346268$.
+
+For $m=6,7,8$ we use the quotient of $\mathcal A_m$ by the translations of $(\mathbb Z/m\mathbb Z)^2$: translating all the residue sets of a state
+by the same $(u,v)$ commutes with the transitions, and a state is bad if and only if its translates are. So a word leads to a bad state if
+and only if it leads to a bad orbit, and $\cE_0(m)$ is infinite if and only if a bad orbit is reachable from a cycle of the quotient automaton.
+For $m=2,\dots,5$ the quotient gives the same lists. For $m=6,7,8$ it has $246219$, $860431$ and $3073048$ states, no bad orbit is reachable
+from a cycle, and the lists have $3446$, $16430$ and $76290$ elements. For $m=6$ the largest elements are $4870846,5702886,9227464,12752042,24157816$;
+for $m=7$ they are $228826126,433494436,701408732,2971215072$; for $m=8$ they are $28143753122,32951280098,53316291172,139583862444$.
+\end{proof}
+
+As a check, a direct computation of all $Z_N(a,a')$ for even $N\le6\cdot10^5$ gives the same numbers of elements in $[6,6\cdot10^5]$
+($5$, $30$, $159$, $778$) and the same largest elements there. A second implementation, which shares no code with the first,
+confirms the result. A direct computation for all even $N\le2\cdot10^7$ gives exactly the four lists above. A separately written
+automaton, with a different bookkeeping of the parities, the carry pairs obtained by a reachability computation, and the cycle test done by
+repeatedly removing states without predecessors, gives automata of the same sizes, no bad state reachable from a cycle, and the same
+lists (Appendix~\ref{z2:app:comp}). For $m=6$ the direct computation for all even $N\le2.6\cdot10^7$ gives exactly the $3446$ elements
+found by the quotient automaton. For $m=8$ a program that computes the exact set of pairs $(\z(n),\z(N-n))$, $n<N$ odd, for a given $N$
+confirms the $40$ largest elements and agrees with the list on $400$ random even $N<F_{60}$.
+
+%%% >>> begin z2_finite
+% z2_finite.tex -- v0.3 (V16, task 8): Sections "Finiteness for every m" and "The family F_K - 1", adapted from the snippet
+% V16_review/zeck_general/zf_general.tex (labels zf: -> z2:). Input from z2_body.tex. Since the second reading by V18
+% (V18_review/zf_2R/notes_V18.txt) this file follows zf_general.tex v3; the state before is in z2_paper_v03/pre_V18/z2_finite.tex.
+% v0.4 (V16, task 10): the proof of Theorem z2:thm:finite moves to the new Section z2:sec:linear (z2_linear.tex, input below).
+\section{Finiteness for every $m$}\label{z2:sec:finite}
+\SRC{From the snippet \texttt{zf\_general.tex} (V16, task~7), \S\S1.1--1.3, with the labels changed. Second reading by V18 passed: no
+counterexample and no mathematical error; its corrections are made here and in the snippet (now v3). Notes and V18's independent
+scripts: \texttt{V18\_review/zf\_2R}. Checks: \texttt{cover\_check.py}, \texttt{moves\_check.py}.}
+
+\subsection{Assignments and local moves}\label{z2:ssec:moves}
+Let $N$ be even with Zeckendorf digits $b_j$ ($N=\sum_jb_jF_j$, $b_jb_{j+1}=0$), let $P=\{j:\ b_j=1\}$ and $Z=|P|=\z(N)$. A \emph{gap} of $N$ is
+the number of zeros of $b$ directly below a one: $p-p'-1$ for consecutive ones $p>p'$, and $p$ for the lowest one $p$. An \emph{assignment} is
+a pair of Zeckendorf words $(x,y)$ (no two adjacent digits $1$) with $\sum_jx_jF_j+\sum_jy_jF_j=N$. It gives $n=\sum_jx_jF_j$, $N-n=\sum_jy_jF_j$,
+$\z(n)=\sum_jx_j$, $\z(N-n)=\sum_jy_j$ and $\kappa=\kappa_N(n)=\z(n)+\z(N-n)-Z$. So $N\notin\cE_0(m)$ as soon as for every $(a,r)\in(\mathbb Z/m\mathbb Z)^2$
+some assignment with $n$ odd has $\z(n)\equiv a$ and $\kappa\equiv r\pmod m$. Since $N$ is even, $n$ odd implies $N-n$ odd and $n,N-n\ge1$.
+In a \emph{split} the ones of $b$ are distributed between $x$
+and $y$; it has $\kappa=0$. We write $w(j)=F_j\bmod2$; $w(j)=0$ exactly when $j\equiv1\pmod3$.
+
+A \emph{move} replaces the ones of $b$ in a \emph{site} by ones of $x$ and $y$ of the same total value, inside the \emph{span} of the site:
+\begin{itemize}
+\item[(T)] \emph{triple}, ones at $p,p-2,p-4$ ($p\ge4$), span $[p-4,p]$: $x_{p-1}=x_{p-4}=y_{p-1}=y_{p-4}=1$
+($2F_{p-1}+2F_{p-4}=F_p+F_{p-2}+F_{p-4}$, since $F_p=F_{p-1}+F_{p-2}$ and $F_{p-1}-F_{p-2}=F_{p-3}=F_{p-2}-F_{p-4}$); $\kappa$ grows by $1$, $\z(n)$ by $2$.
+\item[(S$_t$)] \emph{long gap}, a one at $p$ with gap $\ge2t+1$, or $\ge2t$ if it is the lowest one; span $[p-2t,p]$: ones at
+$p-1,p-3,\dots,p-2t+1$ and $p-2t$ ($F_p=\sum_{i=1}^tF_{p-2i+1}+F_{p-2t}$), with $p-2t+1$ and $p-2t$ in different words; $\kappa$ grows by $t$.
+For $t=1$: $x_{p-1}=y_{p-2}=1$ or $x_{p-2}=y_{p-1}=1$ (two orientations); $\kappa$ and $\z(n)$ grow by $1$.
+\item[(L)] \emph{gap two}, ones at $p,p-3$ with $b_{p-1}=b_{p-2}=0$, span $[p-3,p]$: $\{p-1,p-3\}\subseteq x$ and $p-2\in y$, or the reverse
+($F_{p-1}+F_{p-2}+F_{p-3}=F_p+F_{p-3}$); $\kappa$ grows by $1$.
+\item[(D)] \emph{doubling}, same site: $x_{p-1}=y_{p-1}=1$ ($2F_{p-1}=F_p+F_{p-3}$, since $F_{p-2}+F_{p-3}=F_{p-1}$); $\kappa$ does not change and
+$\z(n)$ grows by $1$.
+\end{itemize}
+
+\begin{lemma}[validity]\label{z2:lmm:valid}
+Moves at sites with pairwise disjoint sets of ones (for (S$_t$) with the gap condition above), combined with a split of all other ones of $b$,
+give an assignment.
+\end{lemma}
+\begin{proof}
+Every new one lies in the span of its site, strictly below its top $p$, whose digit becomes $0$. Each span contains no one of $b$ outside
+its site ($b_{p-1}=b_{p-3}=0$ for (T); the gap condition for (S$_t$); $b_{p-1}=b_{p-2}=0$ for (L) and (D)), its top is a one of $b$, and the
+digit just below it is a zero of $b$ or does not exist ($b_{p-5}=0$ for (T), as $b_{p-4}=1$; $b_{p-2t-1}=0$ for (S$_t$), by the gap condition;
+$b_{p-4}=0$ for (L) and (D), as $b_{p-3}=1$). So the top of a lower span is at least two below the bottom of a higher one, and a split one,
+being a one of $b$ outside all sites, lies in no span and is neither the digit just above a span ($b_{p+1}=0$) nor the digit just below it.
+Hence new ones of different sites lie at distance at least $3$, new ones and split ones at distance at least $2$, and split ones are
+non-adjacent as ones of $b$; inside a span the new ones of each word are non-adjacent by construction. The values agree by the identities
+above.
+\end{proof}
+
+\subsection{Long gaps}
+\begin{lemma}[one long gap]\label{z2:lmm:gap}
+Let $m\ge2$. If $N$ is even and has a gap $\ge4m+3$, then $N\notin\cE_0(m)$.
+\end{lemma}
+\begin{proof}
+Let the one at $p$ have gap $\ge4m+3$, and put all other ones of $b$ into $y$. For $(a,r)$ take $t\in[m+2,2m+1]$ with $t\equiv r$ and apply
+(S$_t$) at $p$; the gap condition holds as $2t+1\le4m+3$. The last pair gives one $1$ to $x$; of the $t-1\ge m+1$ other new ones (the free
+ones) put $s'\in[1,m]$ into $x$, with $1+s'\equiv a$. Then $\kappa=t$ and $\z(n)=1+s'$. The free positions $p-1,p-3,\dots,p-2t+3$ are at least
+three consecutive terms of an arithmetic progression of difference $2$, so they meet every residue class modulo $3$ and have both weights.
+If $n$ is even, exchange a free one in $x$ with a free one in $y$ of the other weight (the $s'$ free ones in $x$ and the $t-1-s'\ge1$ in $y$
+are non-empty and the free ones have both weights); this changes the parity of $n$ and nothing else. So $n$ can be taken odd.
+\end{proof}
+
+\subsection{The covering lemma}\label{z2:ssec:cover}
+A \emph{decoupler} is a site with two configurations of equal $\kappa$-contribution $\delta$, contributing $(c_1,\pi_1)$ and $(c_2,\pi_2)$ to
+$(\z(n),\,n\bmod2)$. It has \emph{type P} if $c_1=c_2$ and $\pi_1\ne\pi_2$, and \emph{type Z} if $c_2=c_1+1$ and $\pi_1=\pi_2$. The following are
+decouplers.
+\begin{itemize}
+\item (S$_1$) at $p$, the two orientations: $\delta=1$, $c=1$, and $\pi$ differ by $w(p-1)+w(p-2)\equiv w(p)$; type P iff $p\not\equiv1\pmod3$.
+\item (S$_2$) at $p$, with the free one $p-1$ in $y$ and the last pair $(p-3,p-4)$ in the two orders: $\delta=2$, $c=1$, and $\pi$ differ by
+$w(p-3)+w(p-4)\equiv w(p-2)$; type P iff $p\not\equiv0\pmod3$.
+\item (L) at $(p,p-3)$ with $x\cap\{p-1,p-2,p-3\}=\{p-2\}$ or $\{p-1,p-3\}$: $\delta=1$, $c=1,2$, and $F_{p-1}+F_{p-3}\equiv F_{p-2}\pmod 2$; type Z.
+\item The site $(p,p-3)$ of (L) with $\delta=0$: the split $x=\{p\}$, $y=\{p-3\}$, or the move (D). Here $c=1$ and $\pi=w(p)$ resp.\ $w(p-1)$; type
+P iff $p\not\equiv0\pmod3$.
+\end{itemize}
+
+\begin{lemma}[covering]\label{z2:lmm:cover}
+Let $m\ge2$ and $N$ even. Suppose $P$ is partitioned into the ones of $m-1$ sites $U_1,\dots,U_{m-1}$ of types (T), (S$_1$) or (L), the ones
+of a set $\Delta$, and a set $R$, where $\Delta$ is empty or the ones of a decoupler, the sites are pairwise disjoint, and
+\begin{itemize}
+\item[(i)] $|R|\ge m+2$;
+\item[(ii)] if $\Delta=\emptyset$, then $R$ contains positions $j$ with $w(j)=0$ and with $w(j)=1$;
+\item[(iii)] if $\Delta$ has type Z, then $R$ contains a position $j$ with $w(j)=1$.
+\end{itemize}
+Then $N\notin\cE_0(m)$.
+\end{lemma}
+\begin{proof}
+Let $\delta$ be the $\kappa$-contribution of $\Delta$ ($\delta=0$ if $\Delta=\emptyset$). For $(a,r)$ take $k\in[0,m-1]$ with $\delta+k\equiv r$. Apply
+the moves at $U_1,\dots,U_k$ in a fixed configuration; they contribute $(C,\Pi)$ to $(\z(n),n\bmod2)$. The ones of $U_{k+1},\dots,U_{m-1}$ and of
+$R$ form the pool $R_k\supseteq R$, which is split: $X\subseteq R_k$ goes to $x$, the rest to $y$. With the configuration $i$ of $\Delta$,
+\[
+\z(n)=C+c_i+|X|,\qquad n\equiv\Pi+\pi_i+\textstyle\sum_{j\in X}w(j)\pmod2,\qquad\kappa=\delta+k .
+\]
+We take $1\le|X|\le m+1<|R_k|$, so $N-n\ge1$; Lemma~\ref{z2:lmm:valid} gives validity.
+\emph{$R_k$ has both weights.} Take $i=1$ and $s\in[1,m]$ with $C+c_1+s\equiv a$; choose $X$ of size $s$; if $n$ is even, exchange an element
+of $X$ with an element of $R_k\setminus X$ of the other weight.
+\emph{All weights in $R_k$ equal $1$.} Then $n\equiv\Pi+\pi_i+|X|$. Type P: take $s\in[1,m]$ as before and the $i$ that makes $n$ odd. Type Z:
+take $s_1\in[2,m+1]$ with $C+c_1+s_1\equiv a$; if $\Pi+\pi_1+s_1$ is odd use $(i,|X|)=(1,s_1)$, otherwise $(2,s_1-1)$, which has the same $\z(n)$
+and the other parity.
+\emph{All weights in $R_k$ equal $0$.} By (ii), (iii) and $R_k\supseteq R$, $\Delta$ has type P; take $s$ as before and the $i$ that makes $n$ odd.
+\end{proof}
+
+\subsection{Many ones}\label{z2:ssec:finproof}
+\begin{theorem}[many ones]\label{z2:thm:cover}
+Let $m\ge2$. Every even $N$ with $\z(N)\ge4m+1$ satisfies $N\notin\cE_0(m)$.
+\end{theorem}
+\begin{proof}
+Let $p_1>\dots>p_Z$ be the ones and $g_i=p_i-p_{i+1}-1$ ($i<Z$). Choose $m-1$ sites greedily from the top; $i$ is the current index, starting at
+$1$: if $g_i\ge3$, take (S$_1$) at $p_i$ and increase $i$ by $1$; if $g_i=2$, take (L) at $(p_i,p_{i+1})$ and increase $i$ by $2$; if
+$g_i=g_{i+1}=1$, take (T) at $(p_i,p_{i+1},p_{i+2})$ and increase $i$ by $3$; otherwise ($g_i=1$, $g_{i+1}\ge2$) put $p_i$ into $R$ and increase
+$i$ by $1$. A step of the last kind is followed by a site, so each site uses, together with a preceding skipped one, at most $3$ ones, and
+the $m-1$ sites with the skipped ones use at most $3(m-1)$ ones. Before each step at most $3(m-2)+1$ ones are used and a step looks at the
+next three ones, so all indices exist since $Z\ge4m+1$. The remaining \emph{bottom block} $q_1>\dots>q_M$ ($q_1=p_i$) has
+$M\ge Z-3(m-1)\ge m+4$ ones and internal gaps $h_1,h_2,\dots$. Choose $\Delta$ inside the bottom block; all its other ones go to $R$.
+\begin{itemize}
+\item \emph{The block has both weights.} $\Delta=\emptyset$, and (ii) holds.
+\item \emph{All weights are $1$} (no $q_j\equiv1\pmod3$). If $h_1=1$, then $q_1\equiv2$, $q_2\equiv0$, and $q_3=q_2-h_2-1\not\equiv1$ forces
+$h_2\ge2$. Take the first $i_0\in\{1,2\}$ with $h_{i_0}\ge2$. If $h_{i_0}\ge3$, $\Delta$ is (S$_1$) at $q_{i_0}$, of type P as $q_{i_0}\not\equiv1$.
+If $h_{i_0}=2$, $\Delta$ is (L) at $(q_{i_0},q_{i_0+1})$, of type Z, and (iii) holds since the other ones of the block have weight $1$.
+\item \emph{All weights are $0$} (all $q_j\equiv1$). Then $h_1\equiv2\pmod3$. If $h_1=2$, $\Delta$ is the site $(q_1,q_2)$ with (D), of type P as
+$q_1\not\equiv0$. If $h_1\ge5$, $\Delta$ is (S$_2$) at $q_1$, of type P as $q_1\not\equiv0$.
+\end{itemize}
+In all cases $|R|\ge M-2\ge m+2$, and Lemma~\ref{z2:lmm:cover} applies.
+\end{proof}
+
+Theorem~\ref{z2:thm:cover} and Lemma~\ref{z2:lmm:gap} give the first two statements of Theorem~\ref{z2:thm:finite}: every $N\in\cE_0(m)$ has
+$\z(N)\le4m$ and all gaps $\le4m+2$. The bound on the number of digits is proved in Section~\ref{z2:sec:linear}.
+
+\begin{remark}\label{z2:rmk:sharp}
+For $m=2,\dots,8$ the largest $\z(N)$ in $\cE_0(m)$ is $3,6,11,15,18,23,27$ and the largest gap is $4,8,10,11,16,17,22$, against the bounds $4m$
+and $4m+2$; the largest elements have $7,11,21,29,35,45,53$ digits, against $8m+34$ (Section~\ref{z2:sec:linear}). So the bound $\z(N)\le4m$ is
+close to the truth. The constructions of Lemma~\ref{z2:lmm:gap}
+and Theorem~\ref{z2:thm:cover} were run on random even $N$ for all $(a,r)$ and $m\le7$ (Appendix~\ref{z2:app:comp}); every assignment is valid,
+with the prescribed residues and $n$ odd.
+\end{remark}
+
+%%% >>> begin z2_linear
+% z2_linear.tex -- v0.4 (V16, task 10): Section "The number of digits" (the linear bound), adapted from the snippet
+% V16_review/zeck_general/zf_max.tex v2 (labels zm: -> z2:), second reading by V18 (V18_review/zfmax_2R). Input from z2_finite.tex.
+\section{The number of digits}\label{z2:sec:linear}
+\SRC{From the snippet \texttt{zf\_max.tex} v2 (V16, task~9), \S\S1.1--1.3, with the labels changed. Second reading by V18 passed
+(\texttt{V18\_review/zfmax\_2R}): no mathematical error, confidence about $0.9$; its two wording changes are made. Checks:
+\texttt{linear\_check.py}, \texttt{omega\_lists.py}.}
+In this section we prove the last statement of Theorem~\ref{z2:thm:finite}. Let $N$ be even, with ones $p_1>\dots>p_Z$ and gaps
+$g_1,\dots,g_Z$ ($g_i=p_i-p_{i+1}-1$ for $i<Z$, $g_Z=p_Z$), and let $L=p_1+1$ be the number of its Zeckendorf digits. Put
+\[
+\tau_i=\lfloor g_i/2\rfloor,\qquad \Psi(N)=\z(N)+\sum_{i=1}^Z\tau_i .
+\]
+\begin{lemma}\label{z2:lmm:length}
+$L=2\,\Psi(N)-e(N)$, where $e(N)$ is the number of even $g_i$ (the lowest gap included). In particular $L\le2\,\Psi(N)$.
+\end{lemma}
+\begin{proof}
+$L=\sum_i(g_i+1)$, and $g_i+1=2\tau_i+2$ if $g_i$ is odd, $2\tau_i+1$ if $g_i$ is even.
+\end{proof}
+For $N=F_K-1$ we have $\Psi(N)=\lceil K/2\rceil$, and a word with all gaps $3$ also has $\Psi(N)=L/2$: Lemma~\ref{z2:lmm:length} treats the
+alternating word and the words with gaps $3$ alike.
+
+\begin{theorem}\label{z2:thm:linear}
+Let $m\ge2$ and $N$ even. If $\Psi(N)\ge4m+18$, then $N\notin\cE_0(m)$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{z2:thm:finite}]
+By Theorem~\ref{z2:thm:cover} and Lemma~\ref{z2:lmm:gap}, every $N\in\cE_0(m)$ has $\z(N)\le4m$ and all gaps $\le4m+2$; this also bounds the
+number of digits by $4m(4m+3)$, so $\cE_0(m)$ is finite. By Theorem~\ref{z2:thm:linear} and Lemma~\ref{z2:lmm:length}, every $N\in\cE_0(m)$
+has $L\le2\,\Psi(N)\le8m+34$ digits, and $N<F_L\le F_{8m+34}$.
+\end{proof}
+More precisely, every $N\in\cE_0(m)$ has $L(N)+e(N)=2\,\Psi(N)\le8m+34$: an element with at least $8m-c$ digits has at most $c+34$ even
+gaps.
+
+\subsection{Tight moves and tied ones}\label{z2:ssec:tight}
+We extend the move (S$_t$) of Section~\ref{z2:ssec:moves} to $g_i\ge2t$ for every one, not only the lowest: the new ones are
+$p-1,p-3,\dots,p-2t+3$ (the \emph{free} ones) and the \emph{last pair} $(p-2t+1,p-2t)$, whose two ones lie in different words; here $p=p_i$ and
+$1\le t\le\tau_i$. The move is \emph{tight} if $i<Z$ and $g_i=2t$; then the digit $p-2t-1$ just below the span is the next one $p_{i+1}$. A split
+one directly below an active tight site is \emph{tied}: it is put into the word that does not contain the bottom $p-2t$ of the last pair, which
+fixes the orientation of that pair.
+
+\begin{lemma}[validity with tight moves]\label{z2:lmm:validtight}
+Take pairwise disjoint sites, each an (S$_t$) as above (possibly tight), a triple (T), or a pair $(p,p-3)$ with $b_{p-1}=b_{p-2}=0$ used with
+(D); split all other ones, and put every tied one into the word not containing the bottom of the last pair above it. This gives an assignment.
+\end{lemma}
+\begin{proof}
+Each span contains no one of $b$ outside its site, its top is a one of $b$, the digit above it is a zero of $b$, and the digit below it is a zero
+of $b$ or does not exist, except for a tight site, where it is the next one. Let a site $B$ lie below a site $A$ with span $[\ell,p]$. If the top
+$p_B$ of $B$ is not the digit $\ell-1$, then $p_B\le\ell-2$ and the new ones of $B$ are $\le\ell-3$; if $p_B=\ell-1$ ($A$ tight), the digit $p_B$
+becomes $0$ and the new ones of $B$ are $\le\ell-2$. A split one $q$ lies in no span; it is not the digit above a span, and it is the digit
+below a span only if it is tied, in which case it is in the other word than the bottom of the last pair. So new ones of different sites, and
+new ones and split ones, are never adjacent in the same word; inside a span the new ones of each word are non-adjacent. The values agree by
+the identities of Section~\ref{z2:ssec:moves}.
+\end{proof}
+
+In a configuration (sites with levels, triples, and possibly a fixed set of further sites called the \emph{device}) the \emph{pool} is the
+set of free ones and split ones, and $X\subseteq$ pool is the part put into $x$. Then $\z(n)=c+|X|$, where $c$ counts the ones that the sites
+and the device give to $x$ in any case (one for each last pair, two for each triple), and $\kappa$ is the sum of the levels plus the number of
+triples. The \emph{effective weight} of a free one or of an untied split one at $j$ is $w(j)$, that of a tied one is $0$: moving a tied one $q$
+from one word to the other also swaps the last pair $(q+2,q+1)$ above it, and $w(q)+w(q+1)+w(q+2)\equiv w(q)+w(q+3)\equiv0$, while $\z(n)$
+changes by exactly $1$.
+
+\begin{lemma}[window]\label{z2:lmm:window}
+Let $m\ge2$, $N$ even, $k_0\ge0$, and let a device of $\kappa$-contribution $\delta$ be fixed (possibly empty, $\delta=0$). Suppose that for
+every $k\in[k_0,k_0+m-1]$ there is a configuration with $\kappa=\delta+k$ whose pool $P_k$ has at least $m+1$ elements, and that either every
+$P_k$ contains elements of both effective weights, or the device has two configurations with the same contributions to $\kappa$ and $\z(n)$
+and different contributions to $n\bmod2$ (type P). Then $N\notin\cE_0(m)$.
+\end{lemma}
+\begin{proof}
+For $(a,r)$ take $k\equiv r-\delta$ in the window, $s\in[1,m]$ with $c+s\equiv a$, and any $X\subseteq P_k$ with $|X|=s$; $X$ and $P_k\setminus X$
+are non-empty. If $n$ is even, switch the device, or exchange an element of $X$ with an element of $P_k\setminus X$ of the other effective
+weight (one exists, since otherwise $P_k$ would have one effective weight). This keeps $\z(n)$ and $\kappa$ and makes $n$ odd, and
+Lemma~\ref{z2:lmm:validtight} gives an assignment.
+\end{proof}
+
+\subsection{The construction}\label{z2:ssec:linproof}
+\begin{proof}[Proof of Theorem~\ref{z2:thm:linear}]
+Write $\Psi=\Psi(N)$. The \emph{units} of a site with level $\tau$ are its levels $1,\dots,\tau$, activated in this order, and a triple is
+one unit.
+
+\emph{Step 1: a source of parity.} We distinguish three cases.
+\begin{itemize}
+\item[(i)] Some $\tau_i\ge4$. Let $u$ be a one with the largest $\tau$; it comes first in the order below, and $k_0=4$. For $k\ge4$ the site $u$
+is at level $\ge4$, so $P_k$ contains its free ones $p_u-1,p_u-3,p_u-5$, which lie in the three classes modulo $3$ and have both weights.
+Nothing is removed.
+\item[(ii)] All $\tau_i\le3$, and $b$ has ones $u,v$ with $w(u)=0$, $w(v)=1$. They are \emph{reserved}: always split. If the one directly above a
+reserved one has an even gap, its $\tau$ is lowered by $1$, so it is never tight at the reserved one; the reserved ones are never tied, and every
+pool contains both weights. $k_0=0$.
+\item[(iii)] All $\tau_i\le3$, and all ones have the same weight. Then $4Z\ge\Psi\ge4m+18$, so $Z\ge7$. We take $k_0=0$ and a device of
+type P:
+\begin{itemize}
+\item[(iii-0)] all $p_i\equiv1\pmod3$. The gaps $g_i$, $i<Z$, are $\equiv2\pmod3$, so $g_1\in\{2,5\}$. If $g_1=2$, the device is the pair
+$(p_1,p_2)$, split ($x\ni p_1$, $y\ni p_2$) or with (D) ($x,y\ni p_1-1$): $\delta=0$, one one in $x$, parities $w(p_1)=0$ and $w(p_1-1)=1$. If
+$g_1=5$, it is (S$_2$) at $p_1$ (not tight) with the free one in $y$ and the two orders of the last pair: $\delta=2$, parities $w(p_1-3)=0$ and
+$w(p_1-4)=1$.
+\item[(iii-1)] all $p_i\not\equiv1\pmod3$. If some $q=p_i$, $i<Z$, has $g_i\ge3$, the device is (S$_1$) at $q$ (not tight) in its two
+orientations: $\delta=1$, and the parities differ by $w(q-1)+w(q-2)\equiv w(q)=1$. Otherwise all $g_i\in\{1,2\}$ ($i<Z$); a gap $1$ goes from a
+one $\equiv2$ to a one $\equiv0$, and a gap $2$ keeps the class, so at most one $g_i$ equals $1$; as $Z\ge7$ there are consecutive ones $q=p_i$,
+$q-3=p_{i+1}$ with $g_i=g_{i+1}=2$ and $i+1<Z$. The device is (S$_1$) at $q$ in its two orientations, together with (S$_1$) at $q-3$, always
+active: $\delta=2$. The site at $q-3$ is tight as well; if $p_{i+2}$ is split, it is tied to it and has effective weight $0$
+(Section~\ref{z2:ssec:tight}). The site at $q$ is tight, but its next one $q-3$ is a site, so its orientation is free, and the parities differ
+by $w(q)=1$.
+\end{itemize}
+\end{itemize}
+The ones of the device and the reserved ones are removed from the \emph{resource part}; let $Z'$ be the number of its ones and $A'$ the sum of its
+(possibly lowered) $\tau$'s, and $\Psi'=Z'+A'$. In case (ii) two ones with $\tau\le3$ are removed and at most two $\tau$'s are lowered; in case
+(iii) at most two ones with $\tau\le3$ are removed. So $\Psi'\ge\Psi-10$ in all cases, and $\Psi'=\Psi$ in case (i). In cases (ii) and (iii)
+all $\tau\le3$, so $\Psi'\le4Z'$, and $\Psi'\ge4m+8$ gives $Z'\ge m+2$.
+
+\emph{Step 2: the order of the units and the pools.} In the resource part let $Q_2$ be the ones with $\tau\ge2$ ($s_2$ of them, with total $A_2$),
+$Q_1$ those with $\tau=1$ ($s_1$ of them), $G$ those with gap $\le1$, and $C_0$ the others (gap $\ge2$ but $\tau$ lowered to $0$; at most two). So
+$A'=A_2+s_1$ and $Z'=s_2+s_1+|G|+|C_0|$. Cut every maximal run of consecutive ones of $G$ (consecutive in the order $p_1>p_2>\cdots$; inside a run
+the gaps are $1$) into consecutive triples; these are sites (T). There are at most $s_1+s_2+|C_0|+\rho+1$ runs, $\rho\le2$ being the number of
+removed ones, so the number $\tau_3$ of triples satisfies
+\[
+3\tau_3\ge|G|-2(s_1+s_2+|C_0|+\rho+1)\ge Z'-3(s_1+s_2)-12,\qquad\text{and }3\tau_3\ge Z'-3(s_1+s_2)-2\text{ in case (i).}
+\]
+The units are ordered as follows: the sites of $Q_2$ by decreasing $\tau$, each with all its levels; then the sites of $Q_1$; then the triples.
+In the configuration $C_k$ the first $k$ units are active (and the device). If $j(k)$ sites of $Q_1\cup Q_2$ are active and no triple, the pool
+consists of the $Z'-j(k)$ other ones of the resource part and $k-j(k)$ free ones (and the reserved ones), so
+\[
+|P_k|\ge Z'+k-2j(k)\qquad(0\le k\le A').
+\]
+For $k\le A_2$ we have $j(k)\le\lceil k/2\rceil$, hence $|P_k|\ge Z'-1$; for $A_2\le k\le A'$, $j(k)=s_2+(k-A_2)$ and $|P_k|\ge Z'+2A_2-2s_2-k\ge
+Z'+A_2-k$; for $A'\le k\le A'+\tau_3$ each triple removes three ones from the pool, and $|P_k|\ge Z'+A_2-2s_2-s_1-3(k-A')\ge Z'-s_1-3(k-A')$.
+
+\emph{Step 3: the window.} Let $c=\Psi'-4m$ ($c\ge18$ in case (i), $c\ge8$ in cases (ii) and (iii)) and $M=k_0+m-1$.
+
+(W1) $Z'\ge m+2$. Take the window $[k_0,M]$. If $A'\ge M$: for $k\le A_2$, $|P_k|\ge Z'-1\ge m+1$. For $A_2<k\le M$, $|P_k|\ge
+Z'+A_2-M=\Psi'-s_1-M$; this is $\ge m+1$ if $s_1\le\Psi'-M-m-1$, and otherwise $Z'\ge s_1\ge\Psi'-M-m$ and $|P_k|\ge Z'+A_2-k\ge Z'-M\ge
+\Psi'-2M-m=m+c-2k_0+2\ge m+1$. If $A'<M$: for $k\le A'$, as before, $|P_k|\ge\min(Z'-1,\,Z'-s_1)$, and for $A'\le k\le M$
+\[
+|P_k|\ge Z'-s_1-3(M-A')=Z'+3A_2+2s_1-3M\ge\Psi'-3M=m+c-3k_0+3\ge m+1,
+\]
+which also bounds $Z'-s_1$. There are enough triples: $\tau_3\ge M-A'$ follows from $Z'-3(s_1+s_2)-12\ge3(M-A')$, that is (as $A'\ge s_1+s_2$) from
+$Z'\ge3M+12$, and $Z'=\Psi'-A'>\Psi'-M=3m+c+1-k_0\ge3M+12$ for $k_0=0$ and $c\ge8$; in case (i) ($k_0=4$, with $3\tau_3\ge Z'-3(s_1+s_2)-2$) we
+need $Z'\ge3M+2=3m+11$, and $Z'>3m+c-3\ge3m+11$.
+
+(W2) $Z'\le m+1$. This happens only in case (i), where $Z'=Z$. Then $\sum_i\tau_i=\Psi-Z\ge3m+17\ge Z+2m$. Take the window
+$[Z+m+1,Z+2m]$ and sites only: $|P_k|\ge Z+k-2j(k)\ge k-Z\ge m+1$. As $k\ge4$, the site $u$ is at level $\ge4$.
+
+In all cases Lemma~\ref{z2:lmm:window} applies, with the parity from Step~1, and $N\notin\cE_0(m)$.
+\end{proof}
+
+\begin{remark}\label{z2:rmk:linear}
+The construction of this proof (cases, order of the units, windows, choice of $X$, exchange or device) was run, with every assignment
+checked from the definitions, on $24216$ random even $N$ with $\Psi(N)\ge4m+18$, $m=2,\dots,12$, covering all three cases, and on $7483$ random
+even $N$ with $4m+18\le\Psi(N)\le4m+20$ (Appendix~\ref{z2:app:comp}); there was no failure. The constant $18$ is far from the truth: on the
+lists of Proposition~\ref{z2:prp:e0}, $m=2,\dots,8$, the largest value of $\Psi(N)-4m$ is $-4,-5,-5,-5,-6,-5,-5$, attained by $F_K-1$ for $m=4,\dots,8$
+(for $m=2,3$ by $28$ and by $116=F_9+F_6+F_3+F_0$). The factor
+$4$, that is the factor $8$ for the number of digits, is sharp by Corollary~\ref{z2:cor:family}.
+\end{remark}
+
+%%% <<< end z2_linear
+
+
+\section{The family $N=F_K-1$}\label{z2:sec:family}
+\SRC{From \texttt{zf\_general.tex} v3 (after the second reading by V18), \S1.4. Computer-assisted, finite: \texttt{family\_support.py} (base), \texttt{triangle\_proof.py}
+(shortest paths, induction step); marked \emph{proof} in \texttt{MANIFEST.md}.}
+$F_K-1=F_{K-1}+F_{K-3}+\cdots$ has the alternating word $1010\cdots$ of length $K$ and $\z(F_K-1)=\lceil K/2\rceil$. For $K\not\equiv1\pmod3$
+let $S(K)$ be the set of pairs $(\z(n),\kappa_N(n))$, $n<N=F_K-1$ odd, and $T(K)$ the set described in Theorem~\ref{z2:thm:triangle}.
+
+\begin{proof}[Proof of Theorem~\ref{z2:thm:triangle}]
+\emph{$S(K)\supseteq T(K)$.} Prepending $101010$ to the word of $F_K-1$ gives that of $F_{K+6}-1$, as
+$F_{K+6}-1=F_{K+5}+F_{K+3}+F_{K+1}+(F_K-1)$; the new ones are at $K+5,K+3,K+1$, one in each residue class modulo $3$. On these six digits
+the split with $X$ of even weight sum gives the contributions $(0,0),(1,0),(2,0),(3,0)$ to $(\z(n),\kappa_N(n))$, and the triple (T) at $K+5$
+gives $x=y=\{K+4,K+1\}$, of even weight as $K+4\equiv K+1$, with contribution $(2,1)$. An assignment $(x,y)$ of $F_K-1$ has $n,N-n<F_K$, so $x$
+and $y$ have no ones at positions $\ge K$ (a Zeckendorf word with a one at $j$ has value $\ge F_j$), while the new ones lie at positions
+$\ge K+1$. So each of these configurations, put on top of an assignment of $F_K-1$, gives an assignment of $F_{K+6}-1$, and $n$ stays odd.
+Hence $S(K+6)\supseteq S(K)+E$ with $E=\{(0,0),(1,0),(2,0),(3,0),(2,1)\}$.
+
+$T(K+6)$ has $Z+3$ in place of $Z$: its row $0$ is $[1,Z+2]$, its row $k\ge1$ is $[L_k,U_k+3]$, and for $K\equiv5\pmod6$ its removed row
+is $k^*+1$, where $k^*=(K+1)/6$ is the removed row of $T(K)$. Let $K\ge6$. Row $0$ of $T(K)$ is $[1,Z-1]$ with $Z\ge3$; plus $\{0,1,2,3\}$ it
+gives $[1,Z+2]$. Row $1$ of $T(K)$ is $[1,Z]$ ($K$ even) or $[2,Z-1]$ ($K$ odd, so $K\ge9$ and $Z\ge5$); it is not removed, as $K\equiv5\pmod6$
+and $K\ge6$ give $k^*\ge2$; plus $\{0,1,2,3\}$ it gives $[L_1,U_1+3]$. For $k\ge2$, row $k-1$ of $T(K)$ plus $(2,1)$ is
+$[L_{k-1}+2,U_{k-1}+2]=[L_k,U_k+3]$; it is non-empty if and only if row $k$ of $T(K+6)$ is, and it is removed if and only if $k-1=k^*$, that is,
+if and only if row $k$ of $T(K+6)$ is removed. So $T(K)+E\supseteq T(K+6)$ for $K\ge6$ (also checked for $K\le1000$ by
+\texttt{triangle\_proof.py}; it fails only for $K\in\{2,3,5\}$). The equality $S(K)=T(K)$ for $K\le11$ is an exact computation (it was done
+for $K\le400$, \texttt{family\_support.py}), and induction on $K$ in steps of $6$ gives $S(K)\supseteq T(K)$ for all $K$.
+
+\emph{$S(K)\subseteq T(K)$.} Consider the finite graph whose nodes are the states of the nondeterministic carry automaton of
+Section~\ref{z2:sec:e0} together with the number of digits read modulo $2$, with an edge for every pair of digits $(x_i,y_i)$ allowed under the
+alternating word, weighted $2b_i-x_i-2y_i$. Along a run the weights add up to $2Z-\z(n)-2\z(N-n)=\z(n)-2\kappa_N(n)$. On the part reachable from
+the start and co-reachable to an accepting node ($D=0$, $n$ odd) there is no negative cycle, and the minimum over runs of \emph{all} lengths is
+$-1$ for even $K$ and $0$ for odd $K$ (Bellman--Ford, \texttt{triangle\_proof.py}). So $\z(n)\ge2\kappa_N(n)-1$, resp.\ $\ge2\kappa_N(n)$. Since
+$(x,y)\mapsto(y,x)$ preserves the assignments with $n$ odd ($N$ is even) and $\z(N-n)=Z+\kappa_N(n)-\z(n)$, also $\z(n)\le Z+1-\kappa_N(n)$, resp.\
+$\le Z-\kappa_N(n)$. For $\kappa_N(n)=0$, $1\le\z(n)\le Z-1$ as $n,N-n\ge1$. With the weight $4b_i-3x_i-3y_i$ (sum $Z-3\kappa_N(n)$) and the
+length modulo $6$, the minimum for $K\equiv5\pmod6$ is $3$, which excludes the pair $(2k,k)$ with $3k=Z$, i.e.\ $k=(K+1)/6$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{z2:cor:family}]
+By Theorem~\ref{z2:thm:triangle}, the row $\kappa_N=k\ge1$ is an interval $[L_k,U_k]$ with $L_k=2k-1$, $U_k=Z+1-k$ ($K$ even) or $L_k=2k$,
+$U_k=Z-k$ ($K$ odd). For $1\le r\le m-1$ the rows $k\equiv r\pmod m$ start at $L_{r+jm}\equiv L_r$ and are $3m$ shorter each time, so the class
+$r$ of $\kappa_N$ meets every residue of $\z(n)$ if and only if row $r$ exists and has width $w_r=U_r-L_r+1\ge m$. The widths
+$w_k=Z+3-3k$ ($K$ even) resp.\ $Z+1-3k$ ($K$ odd) decrease, so the classes $1,\dots,m-1$ are complete if and only if $w_{m-1}\ge m$ (and then no
+row $r\le m-1$ is the removed one-point row). The class $0$ contains row $0$, of width $Z-1$, and it is complete whenever $w_{m-1}\ge m$: for
+odd $K$, $w_{m-1}=Z+4-3m\ge m$ gives $Z-1\ge4m-5\ge m$; for even $K$, $w_{m-1}=Z+6-3m\ge m$ gives $Z-1\ge4m-7$, which is $\ge m$ for $m\ge3$,
+while for $m=2$ it gives $K=2Z\ge4$, hence $K\ge6$ as $K\not\equiv1\pmod3$, and $Z-1\ge2$. So $F_K-1\notin\cE_0(m)$ if and only if
+$w_{m-1}\ge m$, i.e.\ $Z+3-3(m-1)\ge m$ ($K$ even, $Z=K/2$) or $Z+1-3(m-1)\ge m$ ($K$ odd, $Z=(K+1)/2$), that is $K\ge8m-12$, resp.\
+$K\ge8m-9$. Finally $8m-11\equiv1\pmod3$ if and only if $3\mid m$.
+\end{proof}
+
+%%% <<< end z2_finite
+
+%%% >>> begin z2_uf
+% z2_uf.tex -- v0.5 (V16, task 12): Section "A uniform Fourier bound for m = 2", adapted from the module
+% V12_review/zfl/zfl.tex v0.2.1 (V12, tasks 26-28; second reading V18, task 11; labels zfl: -> z2:). Input from z2_body.tex.
+\section{\texorpdfstring{A uniform Fourier bound for $m=2$}{A uniform Fourier bound for m=2}}\label{z2:sec:uf}
+\SRC{From the module \texttt{zfl.tex} v0.2.1 (V12, tasks 26--28), \S\S3--6, restricted to what Section~\ref{z2:sec:p30} uses. Second reading
+by V18 (task~11): mathematics correct, the certificate of Theorem~\ref{z2:thm:UF2} re-run independently (exact rational expansion, grids
+$1024^2$, $1200^2$, $1536^2$, $3072^2$), confidence about $0.95$. Checks: \texttt{onesided\_cert.py}, \texttt{transfer\_check.py},
+\texttt{uf2\_bernstein.py}, \texttt{uf2\_assembly.py}, \texttt{twosided\_b18.py}, \texttt{local\_count.py}.}
+For the almost primes of Theorem~\ref{z2:thm:p30} we need bounds, uniform in the frequency $\alpha$ and in $N$, for the exponential sums of
+\[
+f_1(n)=(-1)^{\z(n)},\qquad f_2(n)=(-1)^{\z(N-n)},\qquad f_{12}(n)=(-1)^{\z(n)+\z(N-n)}\qquad(0\le n\le N).
+\]
+Throughout this section $\varphi=(1+\sqrt5)/2$; we use $F_i\ge\varphi^i$ and $\sum_{i<j}x_iF_i\le F_j-1$ for Zeckendorf digit strings $x$.
+
+\subsection{Completion}
+\begin{lemma}\label{z2:lmm:completion}
+For $a_0,\dots,a_N\in\mathbb C$, every interval $I\subseteq[0,N]$ and every $\alpha\in\mathbb R$,
+\[
+\Bigl|\sum_{n\in I}a_n\e(n\alpha)\Bigr|\le\bigl(1+\log(N+1)\bigr)\sup_{\beta\in\mathbb R}\Bigl|\sum_{n=0}^Na_n\e(n\beta)\Bigr|.
+\]
+\end{lemma}
+\begin{proof}
+Let $A(\beta)=\sum_{n=0}^Na_n\e(n\beta)$ and $D(\beta)=\sum_{n\in I}\e(n\beta)$. Then $\sum_{n\in I}a_n\e(n\alpha)=\int_0^1A(\alpha+\beta)D(-\beta)\,d\beta$,
+and $|D(\beta)|\le\min(N+1,1/(2\nrm\beta))$ since $|\sin\pi\beta|\ge2\nrm\beta$. With $\beta_0=1/(2N+2)$,
+$\int_0^1\min(N+1,\frac1{2\nrm\beta})\,d\beta=2\bigl((N+1)\beta_0+\frac12\log\frac1{2\beta_0}\bigr)=1+\log(N+1)$.
+\end{proof}
+
+\subsection{The one-sided bound}
+Let $G(M;\alpha)=\sum_{0\le n<M}(-1)^{\z(n)}\e(n\alpha)$, $G_k=G(F_k;\alpha)$ for $k\ge0$, $G_{-1}=1$, $u_j=\e(F_j\alpha)$ and
+$A(u)=\begin{pmatrix}1&-u\\1&0\end{pmatrix}$.
+
+\begin{lemma}\label{z2:lmm:rec}
+$(G_k,G_{k-1})^{\mathsf T}=A(u_{k-1})(G_{k-1},G_{k-2})^{\mathsf T}$ for $k\ge1$, $G_0=1$, $u_{j+2}=u_ju_{j+1}$, and $\nrm{A(u)}_2=\varphi$ for $|u|=1$.
+\end{lemma}
+\begin{proof}
+For $k\ge2$, $n<F_k$ means $n<F_{k-1}$, or $n=F_{k-1}+n'$ with $n'<F_{k-2}$; in the second case the Zeckendorf string of $n$ is $1$ followed
+by that of $n'$, so $\z(n)=1+\z(n')$. Hence $G_k=G_{k-1}-u_{k-1}G_{k-2}$; for $k=1$ this reads $G_1=1-\e(\alpha)$, which is correct. Next,
+$u_{j+2}=u_ju_{j+1}$ as $F_{j+2}=F_j+F_{j+1}$. Finally $A(u)^*A(u)=\begin{pmatrix}2&-u\\-\bar u&1\end{pmatrix}$ has eigenvalues $(3\pm\sqrt5)/2$.
+\end{proof}
+
+\begin{lemma}\label{z2:lmm:prefix}
+Let $M=\sum_{j\in J}F_j$ be a Zeckendorf representation and $M_{>j}=\sum_{i\in J,\,i>j}F_i$. Then
+$G(M;\alpha)=\sum_{j\in J}(-1)^{\z(M_{>j})}\e(M_{>j}\alpha)G_j$.
+\end{lemma}
+\begin{proof}
+$[0,M)$ is the disjoint union of the intervals $[M_{>j},M_{>j}+F_j)$, $j\in J$, and for $n=M_{>j}+n'$ with $n'<F_j$ the string of $n$ is that of
+$M_{>j}$ followed by that of $n'$ (legal, since $j+1\notin J$ and $n'$ has no digit above $j-1$).
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{z2:prp:one}
+Let $(G'_i)=(1,0,1,1,2,3)$, $(H'_i)=(0,1,1,2,3,5)$, and for $(x,y)\in\mathbb R^2$ let $P(x,y)=A(\e(G'_5x+H'_5y))\cdots A(\e(G'_0x+H'_0y))$.
+Then $\sup\nrm{P}_2\le9.2329\le(\gamma_1\varphi)^6$ with $\gamma_1=0.89516$. Consequently, with $c_1=-\log\gamma_1/\log\varphi=0.2301$, there is
+an absolute constant $C_1$ with $|G(M;\alpha)|\le C_1M^{1-c_1}$ for all $M\ge1$ and $\alpha\in\mathbb R$.
+\end{proposition}
+\begin{proof}
+We have $F_{s+i}=G'_iF_s+H'_iF_{s+1}$, so the six consecutive factors $A(u_{s+5})\cdots A(u_s)$ are equal to
+$P(F_s\alpha,F_{s+1}\alpha)$. As $|\det P|=1$,
+$\nrm P_2^2=(\sigma+\sqrt{\sigma^2-4})/2$ with $\sigma=\nrm P_F^2$. On the grid $(\mathbb Z/8192)^2$ the maximum of $\nrm P_2$ is $9.14784$ (at
+$(0.2708,0.3093)$). The partial derivatives satisfy $\nrm{\partial_xP}_2\le2\pi\varphi^5\sum G'_i$ and $\nrm{\partial_yP}_2\le2\pi\varphi^5\sum H'_i$
+(each factor has norm $\varphi$), and every point lies within $1/16384$ of a grid point in each coordinate, which adds $0.08506$
+(\texttt{onesided\_cert.py}; blocks of length $3$ do not suffice, since the supremum is then $\varphi^3$, at $(0,\frac12)$). Writing $G_k$ as
+a product of $\lfloor k/6\rfloor$ such blocks and at most five single factors applied to $(1,1)^{\mathsf T}$ gives
+$|G_k|\le\sqrt2\,\gamma_1^{-5}(\gamma_1\varphi)^k$. By Lemma~\ref{z2:lmm:prefix}, $|G(M;\alpha)|\le\sum_{j<K}|G_j|\ll(\gamma_1\varphi)^K$, where
+$F_{K-1}\le M<F_K$, and $\varphi^{K-1}\le F_{K-1}\le M$.
+\end{proof}
+Numerically the exponent is about $0.68$ instead of $1-c_1=0.77$ (\texttt{onesided\_cert.log}).
+
+\subsection{Transfer matrices}\label{z2:ssec:transfer}
+For $N\ge1$ and $\alpha\in\mathbb R$ let
+\[
+S_N(\alpha)=\sum_{n=0}^N(-1)^{\z(n)+\z(N-n)}\e(n\alpha).
+\]
+We write $S_N(\alpha)$ as a product of matrices, with a carry automaton that differs from that of Section~\ref{z2:sec:e0} only in the
+bookkeeping of the carries. Let $\mathcal P$ be the smallest set of integer pairs that contains $(0,0)$ and contains $(U+V,U+d)$ whenever
+$(U,V)\in\mathcal P$, $d\in\{-2,-1,0,1\}$ and $-1.5\le(U+V)\varphi+U+d\le2\varphi+0.5$. It has $18$ elements:
+\begin{multline*}
+\mathcal P=\{(-2,2),(-1,1),(-1,2),(0,-1),(0,0),(0,1),(0,2),(0,3),(1,-3),\\(1,-2),(1,-1),(1,0),(1,1),(1,2),(2,-2),(2,-1),(2,0),(3,-2)\}.
+\end{multline*}
+Let $\Sigma=\mathcal P\times\{0,1\}^2$ ($72$ states). For $\nu\in\{0,1\}$ and $\zeta\in\mathbb C$ let $M(\nu,\zeta)$ be the $\Sigma\times\Sigma$
+matrix with the entry $(-1)^{x+y}\zeta^x$ at $\bigl((U,V,p,p'),(U+V,U+\nu-x-y,x,y)\bigr)$ for $x,y\in\{0,1\}$ with $xp=yp'=0$ and target in
+$\Sigma$, and $0$ elsewhere. Put $M_j=M(N_j,\e(F_j\alpha))$, where $N=\sum_jN_jF_j$ is the Zeckendorf representation.
+
+\begin{lemma}\label{z2:lmm:transfer}
+Let $N<F_K$. Then $S_N(\alpha)=\mathbf e^{\mathsf T}M_{K-1}M_{K-2}\cdots M_0\,\mathbf a$, where $\mathbf e$ is the indicator of $(0,0,0,0)$ and
+$\mathbf a$ the indicator of $\{(U,V,p,p')\in\Sigma:\ 2U+V=0\}$ ($12$ states).
+\end{lemma}
+\begin{proof}
+Expanding the product, a term is a path, that is, a pair of Zeckendorf strings $x,y$ of length $K$ (the bits $p,p'$ record $x_{j+1},y_{j+1}$),
+with weight $\prod_j(-1)^{x_j+y_j}\e(x_jF_j\alpha)$. Along a path let $d_j=N_j-x_j-y_j\in\{-2,\dots,1\}$, $(U_K,V_K)=(0,0)$ and
+$(U_j,V_j)=(U_{j+1}+V_{j+1},U_{j+1}+d_j)$. By induction $D_j:=\sum_{i\ge j}d_iF_i=U_jF_{j+1}+V_jF_j$, using $F_{j+2}=F_{j+1}+F_j$. In particular
+$2U_0+V_0=D_0=N-n-m$ with $n=\sum x_iF_i$ and $m=\sum y_iF_i$, so the paths that end in $\mathbf a$ are exactly the pairs with $n+m=N$, one
+for each $n\in[0,N]$, with weight $(-1)^{\z(n)+\z(N-n)}\e(n\alpha)$, provided that no such path leaves $\mathcal P$.
+
+Let $v_j=U_j\varphi+V_j$ and $\bar v_j=U_j\bar\varphi+V_j$, $\bar\varphi=-1/\varphi$. Then $v_j=\varphi v_{j+1}+d_j$ and $\bar v_j=\bar\varphi\bar v_{j+1}+d_j$,
+so $|\bar v_j|\le2\sum_{k\ge0}\varphi^{-k}=2\varphi^2$, and by Binet's formula $F_i=(\varphi^{i+2}-\bar\varphi^{i+2})/\sqrt5$ we get
+$v_j=\sqrt5\varphi^{-j-2}D_j+(\bar\varphi/\varphi)^{j+2}\bar v_j$. On a path with $n+m=N$ we have $D_j=\sum_{i<j}(x_i+y_i-N_i)F_i\in[-(F_j-1),2(F_j-1)]$,
+and $\sqrt5\varphi^{-j-2}F_j\le1+\varphi^{-2j-4}$. For $j\ge1$ this gives $v_j\in[-1.06-0.30,\,2.12+0.30]$; for $j=0$, $D_0=0$ and
+$|v_0|\le2\varphi^{-2}<0.77$. So every state of such a path satisfies the window condition, and since every prefix of the path starts at
+$(0,0)$, all its states lie in $\mathcal P$.
+\end{proof}
+
+\begin{lemma}\label{z2:lmm:trim}
+Let $\Sigma'\subseteq\Sigma$ be the set of states that are reachable from $(0,0,0,0)$ and from which a state of $\mathbf a$ is reachable, in the
+graph with an edge $s\to t$ whenever $M(\nu,\zeta)_{s,t}\ne0$ for some $\nu\in\{0,1\}$, $\zeta\ne0$. Then $|\Sigma'|=25$, and
+Lemma~\ref{z2:lmm:transfer} holds with every matrix and vector restricted to $\Sigma'$ (matrices $M'_j$, vectors $\mathbf e'$, $\mathbf a'$;
+$\mathbf a'$ has $8$ states).
+\end{lemma}
+\begin{proof}
+The product $\mathbf e^{\mathsf T}M_{K-1}\cdots M_0\mathbf a$ is a sum over paths from $(0,0,0,0)$ to a state of $\mathbf a$, and every state of such a
+path lies in $\Sigma'$; the restricted product is the sum over the same paths. The set $\Sigma'$ consists of the states
+\[
+\begin{array}{l}
+(-2,2,0,0),\ (-1,1,0,0),\ (-1,1,0,1),\ (-1,1,1,0),\ (-1,2,0,0),\ (0,-1,*,*),\\
+(0,0,*,*),\ (0,1,0,0),\ (0,1,0,1),\ (0,1,1,0),\ (1,-3,1,1),\ (1,-2,0,1),\\
+(1,-2,1,0),\ (1,-2,1,1),\ (1,-1,*,*),\ (1,0,0,0)
+\end{array}
+\]
+($*$ is $0$ or $1$; \texttt{uf2\_bernstein.py}, \texttt{uf2\_assembly.py}). The formulas are compared with the direct sums in
+\texttt{transfer\_check.py} and \texttt{uf2\_assembly.py}.
+\end{proof}
+
+\subsection{The certificate}
+Let $(G'_i)=(1,0,1,1)$ and $(H'_i)=(0,1,1,2)$, so that $F_{s+i}=G'_iF_s+H'_iF_{s+1}$ for $i<4$. For $(x,y)\in\mathbb R^2$ and a Zeckendorf word
+$w=(w_0,w_1,w_2,w_3)$ put
+\[
+B_w(x,y)=M'(w_3,\zeta_3)\,M'(w_2,\zeta_2)\,M'(w_1,\zeta_1)\,M'(w_0,\zeta_0),\qquad \zeta_i=\e(G'_ix+H'_iy).
+\]
+Let $R$ be the real $25\times25$ matrix in the file \texttt{uf2\_R.txt} of the accompanying material (17 significant digits; rows and
+columns in the order of $\Sigma'$ above); $\mathrm{cond}(R)=14.2$. For row vectors put $\nrm v_*=\nrm{vR}_2$; the operator norm of $B$ is
+then $\nrm{R^{-1}BR}_2$. ($R$ was found by a numerical search, which plays no role in the proof.)
+
+\begin{proposition}[computer-assisted]\label{z2:prp:block4}
+For all $(x,y)\in\mathbb R^2$ and all eight Zeckendorf words $w$ of length $4$, $\nrm{R^{-1}B_w(x,y)R}_2\le\Lambda:=6.189707\le(0.974833\,\varphi)^4$.
+\end{proposition}
+\begin{proof}
+$X_w=R^{-1}B_wR$ is a matrix trigonometric polynomial whose frequencies lie in $\{0,\dots,D_x\}$ in $x$, $D_x=\sum G'_i=3$, and in
+$\{0,\dots,D_y\}$ in $y$, $D_y=\sum H'_i=4$. Let $M_w=\sup_{\mathbb R^2}\nrm{X_w}_2$ (finite, as $X_w$ is periodic). For unit vectors $u,v$ the function
+$g=\e(-(D_xx+D_yy)/2)\,u^*X_wv$ is, in each variable, an exponential sum with frequencies in $[-D_x/2,D_x/2]$ resp.\ $[-D_y/2,D_y/2]$, bounded
+by $M_w$; by Bernstein's inequality $|\partial_xg|\le\pi D_xM_w$ and $|\partial_yg|\le\pi D_yM_w$. Every point lies within $h/2$, $h=1/1024$, in
+each coordinate of a point of the grid $\bigl((k+\frac12)h,(l+\frac12)h\bigr)$; choosing $u,v$ with $|u^*X_w(p)v|=\nrm{X_w(p)}$ and moving
+first in $x$, then in $y$, we get $\nrm{X_w(p)}\le\max_{\mathrm{grid}}\nrm{X_w}+\frac h2\pi(D_x+D_y)M_w$, hence
+$M_w\le\max_{\mathrm{grid}}\nrm{X_w}/(1-7\pi h/2)$. On the $1024^2$ grid the maximum over the eight words is $6.123243$, next to $(0,0)$, for the
+word $0101$ (\texttt{uf2\_bernstein.py}). It is computed as $\lambda_{\max}(X^*X)^{1/2}$ with $R^{-1}$ replaced by a computed inverse $R_i$, where
+$\nrm{R_iR-I}_2\le1.1\cdot10^{-15}$ is accounted for by a factor $1/(1-\nrm{R_iR-I}_2)$, and with a relative slack $10^{-9}$ for rounding; the
+rounding errors are of relative size $10^{-13}$, and the three factors $RR_i$ between the conjugated factors of the product change it by a
+relative amount of about $4\cdot10^{-12}$. With the factor $1/(1-7\pi/2048)=1.010854$ this gives $\Lambda$.
+\end{proof}
+
+\begin{theorem}[computer-assisted]\label{z2:thm:UF2}
+For every $N\ge1$ and $\alpha\in\mathbb R$,
+\[
+|S_N(\alpha)|\le1025\,N^{1-c_*},\qquad c_*=-\frac{\log0.974833}{\log\varphi}=0.052969 .
+\]
+\end{theorem}
+\begin{proof}
+Let $K$ be minimal with $N<F_K$. By Lemmas~\ref{z2:lmm:transfer} and~\ref{z2:lmm:trim}, $S_N(\alpha)=\mathbf e'^{\mathsf T}M'_{K-1}\cdots M'_0\mathbf a'$.
+Group the digits into the blocks $\{4t,\dots,4t+3\}$, $t<\lfloor K/4\rfloor$, and the top $r=K-4\lfloor K/4\rfloor\le3$ digits. The block that
+starts at $s=4t$ is $B_w(F_s\alpha,F_{s+1}\alpha)$ with $w=(N_s,\dots,N_{s+3})$, so its $\nrm\cdot_*$-norm is at most $\Lambda$ by
+Proposition~\ref{z2:prp:block4}. Write $M'(\nu,\zeta)=Q_0[\nu]+\zeta Q_1[\nu]$. A single digit matrix satisfies
+\[
+\nrm{R^{-1}M'(\nu,\zeta)R}_2\le m_\nu:=\nrm{R^{-1}Q_0[\nu]R}_2+\nrm{R^{-1}Q_1[\nu]R}_2,\qquad m_0=3.504,\ m_1=8.039,
+\]
+so the top part, a Zeckendorf word of length at most $3$, has norm at most $m_1m_0m_1\le226.46$. Hence
+\[
+|S_N(\alpha)|=\bigl|(\mathbf e'^{\mathsf T}M'_{K-1}\cdots M'_0R)(R^{-1}\mathbf a')\bigr|\le\nrm{\mathbf e'^{\mathsf T}R}_2\cdot226.46\cdot\Lambda^{\lfloor K/4\rfloor}\cdot\nrm{R^{-1}\mathbf a'}_2
+\le617.2\,\Lambda^{\lfloor K/4\rfloor},
+\]
+with $\nrm{\mathbf e'^{\mathsf T}R}_2=1.0835$ and $\nrm{R^{-1}\mathbf a'}_2=2.5153$ (\texttt{uf2\_assembly.py}). With $\gamma=0.974833$, so that
+$\Lambda\le(\gamma\varphi)^4$, we have $\Lambda^{\lfloor K/4\rfloor}\le(\gamma\varphi)^K$; since $\varphi^{K-1}\le F_{K-1}\le N$, $(\gamma\varphi)^K\le\varphi N\cdot\gamma^{-1}N^{-c_*}$,
+and $617.2\,\varphi/\gamma<1025$.
+\end{proof}
+
+\begin{remark}\label{z2:rmk:uftrue}
+Inside a block the digits of $n$ form a Zeckendorf word, so the frequencies of $X_w$ have degree at most $(2,3)$ instead of $(3,4)$; this
+gives the slightly better exponent $0.054578$, which we do not use. The certified exponent is far from the truth: the growth of the cocycle
+is about $0.918\varphi$ at worst ($\alpha=0$, $N$ with long runs of zeros), which corresponds to an exponent of about $0.18$.
+\end{remark}
+
+\subsection{The local count}
+\begin{corollary}\label{z2:cor:XN}
+For even $N$ and $a,a'\in\{0,1\}$ let $X_N(a,a')=\#\{0<n<N:\ n\ \text{odd},\ \z(n)\equiv a,\ \z(N-n)\equiv a'\pmod2\}$. Then
+$X_N(a,a')=N/8+O(N^{1-c_*})$ with an effective constant; in particular $X_N(a,a')\ge N/9$ for $N\ge10^{80.6}$.
+\end{corollary}
+\begin{proof}
+We have
+\[
+X_N(a,a')=\frac14\sum_{n\ \text{odd}}\bigl(1+(-1)^{\z(n)-a}\bigr)\bigl(1+(-1)^{\z(N-n)-a'}\bigr),\qquad\sum_{n\ \text{odd}}f(n)=\frac12\sum_{n=0}^Nf(n)\bigl(1-(-1)^n\bigr)
+\]
+for $N$ even. There are $N/2$ odd $n<N$. The terms with one factor are one-sided sums at $\alpha\in\{0,\frac12\}$ (for $(-1)^{\z(N-n)}$
+substitute $m=N-n$), bounded by Proposition~\ref{z2:prp:one}. The term with both factors is at most $\frac14\cdot\frac12\cdot2\cdot1025N^{1-c_*}$ by
+Theorem~\ref{z2:thm:UF2}, and $256.25N^{1-c_*}\le N/72$ for $N\ge10^{80.55}$; the one-sided terms are much smaller there.
+\end{proof}
+So $N\notin\cE_0(2)$ for $N\ge10^{80.6}$, independently of Theorem~\ref{z2:thm:finite}. At the frequencies $0$ and $\frac12$ alone the two-sided sums
+can also be bounded with integer matrices: for blocks of length $18$ an exact computation gives the exponents $0.0462$ at $\alpha=0$ and $0.0949$
+at $\alpha=\frac12$ (\texttt{twosided\_b18.py}). The convergence of $X_N/N$ to $\frac18$ is slow along $N=F_K-1$ and $N=F_K$: for even
+$N\in[1000,2^{14})$ the minimum of $X_N(a,a')/N$ is $0.0955$, at $N=6764=F_{18}-1$ (\texttt{local\_count.py}).
+
+%%% <<< end z2_uf
+
+%%% >>> begin z2_p30
+% z2_p30.tex -- v0.5 (V16, task 12): Section "Two almost primes for every N", adapted from the module X2_explore/c6b2/c6b2.tex v0.2
+% (X2, task 7; second reading V16, task 11) and, for the sieve, from V12_review/c6a/c6a.tex v0.2 (c6:lmm:K, c6:lmm:fund, c6:prp:ws),
+% written out here so that the paper does not depend on the numbering of Part III. Input from z2_body.tex.
+\providecommand{\cL}{\mathcal L}
+\providecommand{\cN}{\mathcal N}
+\section{Two almost primes for every $N$}\label{z2:sec:p30}
+\SRC{From the module \texttt{c6b2.tex} v0.2 (X2, task~7; second reading V16, task~11: no mathematical error, confidence about $0.9$) and,
+for the sieve (Lemmas~\ref{z2:lmm:dim}, \ref{z2:lmm:fund} and Proposition~\ref{z2:prp:ws}), from the module C6a (\texttt{c6a.tex} v0.2, second
+reading V18), which is to go into Part~III; it is written out here so that the paper does not depend on the numbering of Part~III.
+Checks: \texttt{sieve\_dimension.py}, \texttt{sieve\_params.py}, \texttt{p30\_numerics.py}.}
+In this section we prove Theorem~\ref{z2:thm:p30}. Let $\cL=\log N$, $\tau$ the divisor function, and $\Omega(n)$ the number of prime factors of
+$n$ counted with multiplicity.
+
+\subsection{Interval sums and type I information}
+\begin{lemma}\label{z2:lmm:int}
+Let $N$ be even and $f\in\{f_1,f_2,f_{12}\}$ (Section~\ref{z2:sec:uf}). For every interval $I\subseteq[0,N]$ and every $\alpha\in\mathbb R$,
+$|\sum_{n\in I}f(n)\e(n\alpha)|\le C_0(1+\log(N+1))N^{1-c_*}$, with an absolute constant $C_0$.
+\end{lemma}
+\begin{proof}
+For $f_{12}$ combine Theorem~\ref{z2:thm:UF2} and Lemma~\ref{z2:lmm:completion}. For $f_1$, a sum over $I=[y_0,y_1]$ is a difference of two sums
+over initial segments, so Proposition~\ref{z2:prp:one} gives at most $2C_1(N+1)^{1-c_1}$. For $f_2$ substitute $m=N-n$:
+$\sum_{n\in I}(-1)^{\z(N-n)}\e(n\alpha)=\e(N\alpha)\sum_{m\in N-I}(-1)^{\z(m)}\e(-m\alpha)$, an interval sum of $f_1$. Finally $c_1>c_*$.
+\end{proof}
+
+For odd $d\ge1$, $c\in\mathbb Z$, $1\le y\le N$ and $f\in\{f_1,f_2,f_{12}\}$ put
+\[
+D_f(d,c,y)=\sum_{\substack{1\le n<y,\ n\ \mathrm{odd}\\ n\equiv c\,(d)}}f(n)-\frac1d\sum_{\substack{1\le n<y\\ n\ \mathrm{odd}}}f(n).
+\]
+
+\begin{lemma}\label{z2:lmm:rel}
+Let $0<\eta<c_*$ and $Q=\frac12N^\eta$. For all $A\ge1$ and $C\ge0$ there is $N_0$ such that for every even $N\ge N_0$ and every
+$f\in\{f_1,f_2,f_{12}\}$
+\[
+\sum_{\substack{d\le Q\\ d\ \mathrm{odd}}}\tau(d)^C\max_{c\in\mathbb Z}\max_{y\le N}|D_f(d,c,y)|\le N\cL^{-A}.
+\]
+\end{lemma}
+\begin{proof}
+For $d=1$, $D_f=0$. For odd $d\ge3$, with $I_y=[1,y)$ and $\widehat f_I(\vartheta)=\sum_{n\in I}f(n)\e(n\vartheta)$,
+\[
+D_f(d,c,y)=\frac1{2d}\sum_{\beta\not\equiv0\,(d)}\e(-\beta c/d)\Bigl(\widehat f_{I_y}\bigl(\tfrac\beta d\bigr)-\widehat f_{I_y}\bigl(\tfrac\beta d+\tfrac12\bigr)\Bigr),
+\]
+by $\mathbf 1[n\ \text{odd}]=\frac12(1-\e(n/2))$ and $\mathbf 1[n\equiv c\ (d)]-\frac1d=\frac1d\sum_{\beta\not\equiv0}\e(\beta(n-c)/d)$. By
+Lemma~\ref{z2:lmm:int}, $|D_f(d,c,y)|\le C_0(1+\log(N+1))N^{1-c_*}$, uniformly in $d$, $c$ and $y$. Since $\sum_{d\le Q}\tau(d)^C\le Q(1+\log Q)^B$
+with $B=2^C-1$, the left side is at most $C_0N^{1-(c_*-\eta)}(1+\log(N+1))(1+\log Q)^B\le N\cL^{-A}$ for $N\ge N_0(A,C,c_*-\eta)$.
+\end{proof}
+No averaging over the moduli is needed: the bound for each frequency is already a power saving, uniformly in $N$.
+
+\subsection{The sieve}
+Fix $a,a'\in\{0,1\}$ and an even $N$. Let $\cN=\{1\le n<N:\ n\ \text{odd}\}$, $\epsilon_1=(-1)^a$, $\epsilon_2=(-1)^{a'}$,
+\[
+w(n)=\mathbf 1[\z(n)\equiv a]\,\mathbf 1[\z(N-n)\equiv a']=\tfrac14\bigl(1+\epsilon_1f_1(n)+\epsilon_2f_2(n)+\epsilon_1\epsilon_2f_{12}(n)\bigr),
+\]
+$F(n)=n(N-n)$, and for squarefree odd $d$ let $A_d=\sum_{n\in\cN,\,d\mid F(n)}w(n)$ and $X=A_1=X_N(a,a')$. Let $\omega(p)=1+[p\nmid N]$ for odd $p$,
+$\rho(d)=\prod_{p\mid d}\omega(p)$ and $g(d)=\rho(d)/d$. We sift by the odd primes; $n$ and $N-n$ are odd for $n\in\cN$.
+
+\begin{lemma}\label{z2:lmm:axioms}
+$A_d=g(d)X+r_d$ with $|r_d|\le\rho(d)\bigl(1+\max_f\max_c|D_f(d,c,N)|\bigr)$. Hence, for $0<\eta<c_*$ and all $A,C$,
+$\sum_{d\le N^\eta/2,\ d\ \text{odd, squarefree}}\tau(d)^C|r_d|\ll N\cL^{-A}$ for every even $N$.
+\end{lemma}
+\begin{proof}
+$d\mid F(n)$ if and only if $n$ lies in one of the $\rho(d)$ classes $c\bmod d$ with $c(N-c)\equiv0$. For each such class and each of the four
+terms of $w$, write the sum over $n\in\cN$, $n\equiv c\ (d)$ as $\frac1d$ times the sum over $\cN$ plus an error. The constant term has error at
+most $1$, and the other three have the errors $D_f(d,c,N)$, with coefficients of modulus $\frac14$. Summing over the classes gives $g(d)X$
+plus $r_d$. As $\rho(d)\le\tau(d)$, Lemma~\ref{z2:lmm:rel} with $C+1$ gives the second statement.
+\end{proof}
+
+\begin{lemma}\label{z2:lmm:dim}
+For $2\le w_1<w_2$, $\prod_{w_1\le p<w_2,\ p\ \mathrm{odd}}(1-g(p))^{-1}\le K(\log w_2/\log w_1)^2$ with $K=3$.
+\end{lemma}
+\begin{proof}
+$g(p)\le2/p$, and for $p\mid N$ the factor is smaller. For real $3\le w_1<w_2\le286$ the supremum of the ratio is $3$, approached for $w_1=3$,
+$w_2\to3^+$: for fixed primes in $[w_1,w_2)$ the ratio is largest when $w_1$ is the smallest of them and $w_2$ lies just above the largest, so
+it suffices to check these prime pairs, and for $2\le w_1<3$ the ratio is smaller. For $w_2>286$ we use the bounds of Rosser and Schoenfeld
+\cite{RS62}, $e^\gamma\log x(1-\frac1{2\log^2x})<\prod_{p\le x}(1-\frac1p)^{-1}<e^\gamma\log x(1+\frac1{2\log^2x})$ for $x\ge286$, and
+$(1-\frac2p)^{-1}=(1-\frac1p)^{-2}(1-\frac1{(p-1)^2})^{-1}$ with $\prod_{p\ge3}(1-\frac1{(p-1)^2})^{-1}=1/C_2$, $C_2$ the twin prime constant. This
+bounds the product over $[286,w_2)$ by $1.6125(\log w_2/\log286)^2$; the product over $[w_1,286)$ is computed exactly, and the maximum of the
+resulting bound is $2.408$ (\texttt{sieve\_dimension.py}).
+\end{proof}
+
+\begin{lemma}[fundamental lemma; {\cite[Lemma~6.3]{IK}}]\label{z2:lmm:fund}
+Let $\kappa>0$, $z\ge2$, $D\ge z^{9\kappa+1}$ and $s=\log D/\log z$. There are $\lambda^\pm_d$, supported on the squarefree $d\mid P(z)$ with $d<D$,
+$|\lambda^\pm_d|\le1$, upper and lower bound sieves, such that for every multiplicative $g$ with $0\le g(p)<1$ and
+$\prod_{w_1\le p<w_2}(1-g(p))^{-1}\le K(\log w_2/\log w_1)^\kappa$ for $2\le w_1<w_2\le z$,
+\[
+\sum_d\lambda^+_dg(d)\le\bigl(1+e^{9\kappa+1-s}K^{10}\bigr)V(z),\qquad\sum_d\lambda^-_dg(d)\ge\bigl(1-e^{9\kappa+1-s}K^{10}\bigr)V(z),
+\]
+where $V(z)=\prod_{p\mid P(z)}(1-g(p))$.
+\end{lemma}
+Here $P(z)$ is the product of the odd primes $<z$, and $\kappa=2$. \INT{[CHECK, as in C6a: the numbering and the constants of
+\cite[Lemma~6.3]{IK} were quoted from memory and are to be checked against the book; $r$ depends on them only logarithmically, through
+$s_0$ below.]}
+
+\begin{proposition}\label{z2:prp:ws}
+Let $0<\theta\le1$ and suppose that $\sum_{d<D,\ d\ \text{odd, squarefree}}\tau(d)^2|r_d|\ll N\cL^{-A}$ with $D=N^\theta/2$ and some $A>3$. Let
+$0<E_0<1$, $s_0=9\kappa+1+\log(K^{10}/E_0)$, $v>1$, $u=s_0v/(v-1)$, $z=D^{1/u}$, $y=D^{1/v}$,
+\[
+I(u,v)=\log\frac uv-1+\frac vu,\qquad\lambda>\frac{1+E_0}{1-E_0}\,2I(u,v).
+\]
+If $X\gg N$, then for $N$ large the number of $n\in\cN$ with $w(n)=1$ such that $n$ and $N-n$ have no prime factor $<z$ and
+\[
+\Omega(n)<\lambda+\frac{\log N}{\log y},\qquad\Omega(N-n)<\lambda+\frac{\log N}{\log y}
+\]
+is $\gg_{\theta,u}N/\cL^2$.
+\end{proposition}
+\begin{proof}
+For $n\in\cN$ with $(F(n),P(z))=1$ put $W(n)=1-\frac1\lambda\sum_{p\mid F(n),\ z\le p<y}(1-\frac{\log p}{\log y})$; then $W(n)\le1$. Let $\mathcal A$ be the weighted
+sequence $(F(n),w(n))_{n\in\cN}$, $\mathcal A_p$ its part with $p\mid F(n)$, and $S(\cdot,z)$ the sifted sums. Then
+\[
+\Sigma:=\sum_{\substack{n\in\cN\\(F(n),P(z))=1}}w(n)W(n)=S(\mathcal A,z)-\frac1\lambda\sum_{z\le p<y}\Bigl(1-\frac{\log p}{\log y}\Bigr)S(\mathcal A_p,z).
+\]
+\emph{Lower bound for $S(\mathcal A,z)$.} Lemma~\ref{z2:lmm:fund} at level $D$, with Lemma~\ref{z2:lmm:dim}: $s=u\ge s_0$, so $S(\mathcal A,z)\ge XV(z)(1-E_0)-\sum_{d<D}|r_d|$.
+
+\emph{Upper bound for $S(\mathcal A_p,z)$.} $|(\mathcal A_p)_d|=g(p)g(d)X+r_{pd}$ for $d\mid P(z)$ ($p\ge z$). Lemma~\ref{z2:lmm:fund} at level $D/p$:
+since $p<y$, $s_p=\log(D/p)/\log z\ge u(1-\frac1v)=s_0$, so $S(\mathcal A_p,z)\le g(p)XV(z)(1+E_0)+\sum_{d<D/p}|r_{pd}|$.
+
+\emph{The prime sum.} $g(p)\le2/p$, and by partial summation with the bound $|\sum_{p\le x}\frac1p-\log\log x-B_1|<\frac1{2\log^2x}$ ($x>286$) of
+\cite{RS62}, $\sum_{z\le p<y}\frac1p(1-\frac{\log p}{\log y})\le I(u,v)+\frac1{\log^2z}$.
+
+\emph{Together.} The remainders total at most $2\sum_{m<D}\tau(m)|r_m|\ll N\cL^{-A}$, and
+\[
+\Sigma\ge XV(z)\Bigl(1-E_0-\frac{1+E_0}\lambda\,2\Bigl(I(u,v)+\frac1{\log^2z}\Bigr)\Bigr)-O(N\cL^{-A}).
+\]
+The bracket is positive for large $N$ by the choice of $\lambda$, $V(z)\gg_{\theta,u}\cL^{-2}$ by Lemma~\ref{z2:lmm:dim} and Mertens' theorem, and
+$X\gg N$; so $\Sigma\gg N\cL^{-2}$.
+
+\emph{Removing bad $n$.} The $n\in\cN$ for which $p^2\mid F(n)$ for some $p\in[z,y)$ number at most
+$\sum_{z\le p<y,\ p\nmid N}2(N/p^2+1)+\sum_{z\le p<y,\ p\mid N}(N/p+1)\le4N/z+2y+\cL N/z=o(N\cL^{-2})$ (for $p\mid N$, $p\mid n$ already gives
+$p^2\mid F(n)$). Since $w(n)W(n)\le1$, the number of the other $n$ with $w(n)=1$, $(F(n),P(z))=1$ and $W(n)>0$ is $\gg N\cL^{-2}$.
+
+\emph{Counting prime factors.} Let $n$ be such an element. Its prime factors are $\ge z$, and those $<y$ divide it only once. So
+\[
+\Omega(n)=\sum_{p\mid n,\ p<y}\Bigl(\Bigl(1-\frac{\log p}{\log y}\Bigr)+\frac{\log p}{\log y}\Bigr)+\sum_{p^k\parallel n,\ p\ge y}k
+\le\sum_{p\mid n,\ z\le p<y}\Bigl(1-\frac{\log p}{\log y}\Bigr)+\frac{\log n}{\log y}.
+\]
+The first sum is at most the same sum over $p\mid F(n)$, whose terms are $\ge0$, and that sum is $<\lambda$ because $W(n)>0$. So
+$\Omega(n)<\lambda+\log N/\log y$, and the same holds for $N-n$.
+\end{proof}
+
+\subsection{The parameters}
+\begin{proof}[Proof of Theorem~\ref{z2:thm:p30}]
+Take $\eta=0.0528<c_*$. By Lemma~\ref{z2:lmm:axioms} the hypothesis of Proposition~\ref{z2:prp:ws} holds with $\theta=\eta$ and $D=N^\eta/2$, for
+every even $N$. By Corollary~\ref{z2:cor:XN}, $X=X_N(a,a')\ge N/9$ for $N\ge10^{80.6}$, for all four $(a,a')$. Take the parameters of
+Table~\ref{z2:tab:par}: $E_0=0.002$, $s_0=9\kappa+1+\log(K^{10}/E_0)=36.201$, $v=1.106$, $u=s_0v/(v-1)=377.72$, $I(u,v)=4.8363$, and
+$\lambda=9.751>\frac{1+E_0}{1-E_0}2I(u,v)=9.711$. Then
+$\Omega(n),\Omega(N-n)<\lambda+\frac{\log N}{\log y}=\lambda+\frac{v\log N}{\eta\log N-\log2}=\lambda+\frac v\eta+o(1)=30.698+o(1)$, so
+$\Omega(n),\Omega(N-n)\le30$. The prime factors are at least $z=D^{1/u}=2^{-1/u}N^{\eta/u}$, and $\eta/u=1.398\cdot10^{-4}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}\toprule
+level $\eta$ & parameters $(E_0,v,u,\lambda)$ & $\lambda+v/\eta$ & $r$\\\midrule
+$0.0528$ & $(0.002,\ 1.106,\ 377.72,\ 9.751)$ & $30.698$ & $30$\\
+$0.05$ & $(0.002,\ 1.100,\ 398.21,\ 9.868)$ & $31.868$ & $31$\\
+$0.045$ & $(0.002,\ 1.090,\ 438.43,\ 10.079)$ & $34.301$ & $34$\\
+$0.04$ & $(0.002,\ 1.080,\ 488.71,\ 10.315)$ & $37.315$ & $37$\\\bottomrule
+\end{tabular}
+\caption{Sieve parameters for Proposition~\ref{z2:prp:ws} at the level $\eta$, computed by \texttt{sieve\_params.py} with a search
+over $E_0\in\{0.001,0.002,0.005,0.01,0.02,0.03,0.05,0.07,0.1,0.15,0.2,0.3\}$ and $v\in\{1.001,1.002,\dots,4.999\}$; $\lambda$ is
+$\frac{1+E_0}{1-E_0}2I(u,v)$ plus a margin $0.04$, and $r=\lceil\lambda+v/\eta+0.02\rceil-1$.}\label{z2:tab:par}
+\end{table}
+
+\begin{remark}[the size of $N_0$]\label{z2:rmk:N0}
+All constants are effective. The condition $X\ge N/9$ needs $N\ge10^{80.6}$, but most of $N_0$ comes from the sieve: with the parameters above
+the bracket in the proof of Proposition~\ref{z2:prp:ws} is about $0.004$, and the remainders of Lemma~\ref{z2:lmm:axioms} save only
+$N^{-(c_*-\eta)}=N^{-1.69\cdot10^{-4}}$. This makes $N_0$ of order $\exp(4\cdot10^5)$. With $\eta=0.05$ ($r=31$) $N_0$ is of order $\exp(6\cdot10^4)$.
+So ``no exceptions'' means: no exceptional set above $N_0$; the range between $28=\max\cE_0(2)$ and $N_0$ is not covered by the proof.
+Numerically, every even $N\in[2^{12},2^{14})$ has, for each $(a,a')$, at least $2.77\,N/\log^2N$ representations with $\Omega(n),\Omega(N-n)\le2$; the
+minimum is at $N=6764=F_{18}-1$, $(a,a')=(0,1)$ (\texttt{p30\_numerics.py}).
+\end{remark}
+
+\begin{remark}\label{z2:rmk:r}
+$r$ depends on the constants of Lemma~\ref{z2:lmm:fund} only through $s_0$, that is logarithmically. The main term $v/\eta\approx21$ is fixed by
+the level. If the exponent of Theorem~\ref{z2:thm:UF2} were raised to its numerical value $\approx0.18$ (Remark~\ref{z2:rmk:uftrue}), the same sieve
+would give $r=15$ at $\eta=0.17$ and $r=14$ at $\eta=0.178$.
+\end{remark}
+
+%%% <<< end z2_p30
+
+
+\section{Numerical observations}\label{z2:sec:num}
+All counts below are exact integer computations, repeated with a second program (Appendix~\ref{z2:app:comp}). They are not used in the
+proofs.
+
+\emph{The carry loss.} For even $N=F_K-1$, $8\le K\le29$, the variance of $\kappa_N(n)$ over odd $n<N$ lies between $0.19$ and $0.55$.
+Along this family the maximum of $\kappa_N$ first reaches $3$, $4$ and $5$ at $K=14$, $20$ and $26$, and it is $5$ again at $K=30$. For
+six random even $N$ between $5\cdot10^5$ and
+$1.5\cdot10^6$ the variance lies between $3.1$ and $5.4$. For even $N=F_K$ and $N=F_K+1$, $8\le K\le29$, it lies between $1.0$ and $1.8$.
+
+\emph{Prime pairs.} For $m=4$ and even $N=F_K-1$ with $20\le K\le30$, the number of prime pairs in the residue pair with the smallest
+local count is at most about $15\%$ of $G(N)/16$; for four random even $N$ between $10^6$ and $2.1\cdot10^6$ it is between $88\%$ and
+$94\%$. For $m=5$ and even $N=F_K-1$, $20\le K\le29$, it is $0$ (these $N$ lie in $\cE_0(5)$), and $8$ of an expected $719$ at $K=30$. The share
+predicted by $Z_N$ agrees with the primes: for $m=4$ and $N=1346268$ the local count predicts about $264$ prime pairs in the worst
+residue pair, and there are $280$.
+
+\clearpage
+\begin{appendices}
+\section{The computations}\label{z2:app:comp}
+The programs are written in Python. They are listed in the file \texttt{MANIFEST.md} of the accompanying material, with their output
+and md5 checksums. All counts and all automata are exact integer computations. Floating point arithmetic occurs only in derived statistics
+(shares, means, variances, ratios) and in the printed check of the constants of Lemma~\ref{z2:lmm:bounded}.
+
+\emph{First implementation} (Python standard library only).
+\begin{itemize}
+\item \texttt{e0\_automaton.py m} (and \texttt{e0\_automaton\_big.py}, which only raises the limit on the number of states) builds
+$\mathcal A_m$, checks the bounds of Lemma~\ref{z2:lmm:bounded} for the live carry pairs, computes the strongly connected components,
+decides whether $\cE_0(m)$ is finite, and lists it. Output: \texttt{e0\_m2.log}, \dots, \texttt{e0\_m5.log}.
+\item \texttt{lc\_zeros.py m X} computes $Z_N(a,a')$ for all even $N\le X$ by bit operations and lists the $N$ with a zero.
+\item \texttt{kappa\_dist.py}, \texttt{kappa\_max.py} and \texttt{prime\_pairs.py} give the data of Section~\ref{z2:sec:num}.
+\end{itemize}
+
+\emph{Second implementation} (written separately; it shares no code with the first).
+\begin{itemize}
+\item \texttt{e0\_direct.py m B} decides, for every even $N\le B$ and every pair $(a,a')$, whether some odd $n<N$ has
+$\z(n)\equiv a$ and $\z(N-n)\equiv a'\pmod m$, with $64$-bit integer arrays (numpy). For $B=2\cdot10^7$ it lists exactly the sets
+$\cE_0(m)$ of Proposition~\ref{z2:prp:e0}, $m=2,\dots,5$. Output: \texttt{e0\_direct\_m2.log}, \dots, \texttt{e0\_direct\_m5.log}.
+\item \texttt{e0\_automaton\_alt.py m} builds $\mathcal A_m$ again (standard library only). It obtains the $16$ carry pairs by a
+reachability computation in the boxes $|D|,|D'|\le6$, $10$, $14$ (the three results agree), tracks the parities through two linear
+combinations of the digit parities in the three classes of positions counted modulo $3$ from the end of the word (since $F_j$ is even
+exactly for $j\equiv1\pmod3$), and tests for cycles by repeatedly removing the states without predecessors. It gives automata with the same numbers
+of states, no bad state reachable from a cycle, and the same lists. Output: \texttt{e0\_automaton\_alt\_m2.log}, \dots,
+\texttt{e0\_automaton\_alt\_m5.log}.
+\item \texttt{compare\_lists.py} compares the lists of the three programs, and the counts in $[6,6\cdot10^5]$ with \texttt{lc\_zeros.py}.
+Output: \texttt{compare\_lists.log}.
+\item \texttt{numerics\_check.py} recomputes the data of Section~\ref{z2:sec:num} (numpy); the counts agree with those of the first
+implementation. Output: \texttt{numerics\_check.log}.
+\end{itemize}
+
+\emph{The cases $m=6,7,8$, Theorem~\ref{z2:thm:finite} and the family $F_K-1$.}
+\begin{itemize}
+\item \texttt{e0\_quotient.py m} builds the quotient of $\mathcal A_m$ by the translations of $(\mathbb Z/m\mathbb Z)^2$, tests for cycles and
+lists $\cE_0(m)$ (proof of Proposition~\ref{z2:prp:e0} for $m=6$; for $m=2,\dots,5$ it repeats the lists above). \texttt{e0\_quotient\_compact.py}
+is the same program with compact storage, used for $m=7,8$ (for $m=8$ about one hour and $3.1$ GB of memory). Output: \texttt{e0\_quotient\_m2.log},
+\dots, \texttt{e0\_quotient\_m8.log}. \texttt{e0\_direct.py 6 26000000 12001} confirms the list for $m=6$ (output \texttt{e0\_direct\_m6.log}).
+\texttt{support\_dp.py} computes the exact set of pairs $(\z(n),\z(N-n))$ for a given even $N$ by the carry automaton with integer values (it
+is compared with brute force for all even $N\le3000$); \texttt{m8\_recheck.py} uses it to check the list for $m=8$.
+\item \texttt{family\_support.py 400} computes the set $S(K)$ of Section~\ref{z2:sec:family} exactly for $K\le400$ and compares it with the
+triangle; \texttt{triangle\_proof.py} carries out the shortest path computations and checks the induction step. These two programs are part
+of the proof of Theorem~\ref{z2:thm:triangle}.
+\item \texttt{family\_scan.py 30 300} runs $\mathcal A_m$ along the alternating word for $m\le30$ and checks Corollary~\ref{z2:cor:family} for
+$K\le300$.
+\item \texttt{cover\_check.py} runs the constructions of Lemma~\ref{z2:lmm:gap} and Theorem~\ref{z2:thm:cover} on random even $N$ and checks
+every assignment; it also checks $\z(N)\le4m$ and gaps $\le4m+2$ on the lists of Proposition~\ref{z2:prp:e0}. \texttt{moves\_check.py} tests the
+local moves on random words.
+\item \texttt{linear\_check.py} runs the construction of Section~\ref{z2:sec:linear} on random even $N$ with $\Psi(N)\ge4m+18$, $m\le12$, and
+checks every assignment (Remark~\ref{z2:rmk:linear}). \texttt{omega\_lists.py} computes $\z(N)$, the gaps, the number of digits and
+$\Psi(N)$ on the lists of Proposition~\ref{z2:prp:e0}, $m\le8$, and checks Lemma~\ref{z2:lmm:length} on them (in these two programs
+$\Psi(N)$ is called \texttt{Omega}).
+\end{itemize}
+
+\emph{Sections~\ref{z2:sec:uf} and~\ref{z2:sec:p30}, and Corollary~\ref{z2:cor:three}} (numpy, except \texttt{sieve\_dimension.py},
+\texttt{sieve\_params.py} and \texttt{p30\_numerics.py}).
+\begin{itemize}
+\item The program \texttt{onesided\_cert.py} carries out the grid and Lipschitz bound of Proposition~\ref{z2:prp:one}, and
+\texttt{transfer\_check.py} compares the transfer formula of Lemma~\ref{z2:lmm:transfer} with the direct sums.
+\item \texttt{uf2\_bernstein.py 4 1024 uf2\_R.txt} computes the grid maximum and the certified bound $\Lambda$ of Proposition~\ref{z2:prp:block4}
+($R$ is the file \texttt{uf2\_R.txt}); \texttt{uf2\_assembly.py} computes the constants of the proof of Theorem~\ref{z2:thm:UF2} and compares
+the trimmed transfer product with the direct sums. These programs are part of the proofs of Proposition~\ref{z2:prp:one} and
+Theorem~\ref{z2:thm:UF2}.
+\item \texttt{twosided\_b18.py} bounds the two-sided sums at $\alpha\in\{0,\frac12\}$ with integer block matrices of length $18$; \texttt{local\_count.py}
+computes $X_N(a,a')/N$ (Corollary~\ref{z2:cor:XN}).
+\item \texttt{sieve\_dimension.py} computes the constant $K$ of Lemma~\ref{z2:lmm:dim}; \texttt{sieve\_params.py} computes the parameters of
+Table~\ref{z2:tab:par}; \texttt{p30\_numerics.py} gives the numerical illustration of Remark~\ref{z2:rmk:N0}; \texttt{three\_primes.py} gives
+the numerical illustration of Remark~\ref{z2:rmk:three}.
+\end{itemize}
+\end{appendices}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Acknowledgements}
+\section*{Acknowledgements}
+AI systems (Claude, Anthropic) assisted with parts of this work, including the search for arguments, the checking of
+proofs and the computations. The author takes full responsibility for the content.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{Chu38} N.~G.~Chudakov, \emph{On the density of the set of even numbers which are not representable as the sum of two odd primes},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{2} (1938) (in Russian).
+\bibitem{vdC37} J.~G.~van der Corput, \emph{Sur l'hypoth\`ese de Goldbach pour presque tous les nombres pairs}, Acta Arith.\ \textbf{2} (1937),
+266--290.
+\bibitem{DMS} M.~Drmota, C.~M\"ullner and L.~Spiegelhofer, \emph{Primes as sums of Fibonacci numbers}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{305}
+(2025), no.~1537; arXiv:2109.04068.
+\bibitem{Est38} T.~Estermann, \emph{On Goldbach's problem: proof that almost all even positive integers are sums of two primes},
+Proc.\ London Math.\ Soc.\ (2) \textbf{44} (1938), 307--314.
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, American Mathematical Society Colloquium Publications \textbf{53},
+American Mathematical Society, Providence, RI, 2004.
+\bibitem{MR10} C.~Mauduit and J.~Rivat, \emph{Sur un probl\`eme de Gelfond : la somme des chiffres des nombres premiers}, Ann.\ of Math.\ (2)
+\textbf{171} (2010), no.~3, 1591--1646.
+\bibitem{MV75} H.~L.~Montgomery and R.~C.~Vaughan, \emph{The exceptional set in Goldbach's problem}, Acta Arith.\ \textbf{27} (1975),
+353--370.
+\bibitem{RS62} J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J.\ Math.\ \textbf{6}
+(1962), 64--94.
+\bibitem{RootI} Z.~Shen, \emph{The Goldbach problem for automatic sequences I}, in preparation.
+\bibitem{ZG} Z.~Shen, \emph{Primes $p<N$ and the Zeckendorf sum of digits of $N-p$}, in preparation.
+\INT{(Authorship of this entry to be confirmed with the user.)}
+\bibitem{ZC} Z.~Shen, \emph{Chen's theorem for the Zeckendorf sum of digits}, in preparation.
+\INT{(Authorship of this entry to be confirmed with the user.)}
+\bibitem{Vau97} R.~C.~Vaughan, \emph{The Hardy--Littlewood Method}, 2nd ed., Cambridge Tracts in Mathematics \textbf{125}, Cambridge
+University Press, Cambridge, 1997.
+\bibitem{Zec} E.~Zeckendorf, \emph{Repr\'esentation des nombres naturels par une somme de nombres de Fibonacci ou de nombres de Lucas},
+Bull.\ Soc.\ Roy.\ Sci.\ Li\`ege \textbf{41} (1972), 179--182.
+\end{thebibliography}
+
+%%% <<< end z2_body
+
+
+\end{document}

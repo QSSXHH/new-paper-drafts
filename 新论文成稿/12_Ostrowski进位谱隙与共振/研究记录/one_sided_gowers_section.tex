@@ -1,0 +1,132 @@
+\subsection{One-sided Gowers bounds for bounded partial quotients}
+\label{sec:weighted-gowers}
+
+\begin{theorem}\label{thm:weighted-gowers}
+Let \(1\le a_i\le K\) and fix an integer \(s\ge1\).
+There are \(c,C>0\) depending only on \(K,s\) such that, for
+all \(k\ge1\) and \(\theta\in\R\),
+\begin{equation}\label{eq:weighted-gowers}
+ \|\e(\theta s_k)\|_{U^s(\mathbb T)}^{2^s}
+ \le C\exp\!\left(-c\sum_{i=1}^k\|a_i\theta\|^2\right).
+\end{equation}
+\end{theorem}
+
+Jelinek \cite[Theorem~1.6 and Section~1.4]{jelinek-thesis}
+uses guarded digit patterns for integer cubes, obtaining an
+estimate in terms of \(\min_{1\le h\le K}\|h\theta\|\).
+We work with the exact intervals of low words on the circle.
+The choice of two words below controls each partial quotient
+through its own phase.
+
+\begin{proof}
+Use the coordinate \(\{n\alpha\}\). Write \(e_i=|q_i\alpha-p_i|\).
+The set of points with a given low word \(b<q_\ell\) is,
+apart from interval endpoints,
+\[
+ \mathcal I_\ell(b)=b\alpha+
+       (-1)^\ell(-e_\ell,e_{\ell-1}-\iota e_\ell)\pmod1 ,
+ \qquad \iota=\mathbf1_{\{d_{\ell-1}(b)>0\}} ,
+\]
+where \(d_i(b)\) is the standard digit at \(q_i\).
+These are the intervals from the coding after \eqref{eq:floor},
+translated back by \(\alpha\). For a fixed depth \(\ell\),
+intervals with the same last digit are translates of the
+same interval.
+
+Choose an integer \(r\) with \(2^{\lfloor(r-1)/2\rfloor}>s+1\).
+We use the following separation property. Suppose that at most
+\(s+1\) integers \(L_i\) have digits only at indices below \(\ell\)
+and at most \(s+1\) integers \(H_i\) have digits only at indices
+at least \(b_0\), where \(b_0-\ell\ge2r+1\).
+The sum of these integers has the expansion obtained by joining
+the normalized sums of the low and high groups. Indeed,
+\(\sum L_i<(s+1)q_\ell<q_{\ell+r}\). Each \(H_i\alpha\) has a
+representative of absolute value at most \(e_{b_0-1}\) by the
+zero interval. Since \(e_{j+2}<e_j/2\), the sum has a
+representative of absolute value below \(e_{b_0-r}\), which
+lies inside the zero interval at depth \(b_0-r\).
+Thus the two normalized sums have a vacant place between
+their digits and can be joined legally.
+
+For an incoming depth \(\mu\ge1\), put
+\[
+ j=\mu+2r+2s,\qquad a=a_{j+1},\qquad J=j-2s+1,\qquad
+ \mu'=j+2K+2r+3 .
+\]
+The two choices for a middle base word, and the common
+middle increments, are
+\[
+ W_0^{(1)}=a q_j,\qquad W_0^{(2)}=\sum_{u=1}^{a}q_{j+2u},
+ \qquad W_s=q_J,\qquad
+ W_i=a_{J+2i}q_{J+2i-1}\quad(1\le i<s).
+\]
+When all increments are used, beginning with \(q_J\)
+the relation \(q_{h-1}+a_{h+1}q_h=q_{h+1}\) gives
+\(\sum_{i=1}^sW_i=q_{j-1}\). If \(W_s\) is omitted, the used
+maximal digits are already separated by zeros. If \(W_s\)
+is used and a maximal digit is omitted, the chain of additions
+stops just below the first omitted place, and the higher used
+digits remain separated. In both cases the normalized increment
+sum has highest index at most \(j-2\). Adding either base
+word contributes \(a\) to its digit sum at those vertices.
+At the vertex using every increment, the first base word
+and \(q_{j-1}\) combine into \(q_{j+1}\). The second base
+word and \(q_{j-1}\) form a legal expansion of digit sum
+\(a+1\). The two cube phases differ by \((-1)^s a\theta\).
+
+Fix \(k\ge\mu'\) and a product of \(s+1\) incoming
+intervals with low words \(b_i<q_\mu\). Among its
+outgoing subinterval products with prescribed last digits
+\(\tau_i\) at place \(\mu'-1\), use the two low words
+\[
+ b_i+W_i^{(v)}+\tau_i q_{\mu'-1}\qquad(v=1,2,\ 0\le i\le s),
+\]
+with \(W_i^{(1)}=W_i^{(2)}=W_i\) for \(i\ge1\).
+Both are legal. By the interval formula, translation by
+\((W_i^{(2)}-W_i^{(1)})\alpha\) in coordinate \(i\)
+matches the whole first product with the second.
+At a point of the first product coming from integers,
+this translation changes the middle words and preserves
+every high word, including the fixed last digit.
+The middle group begins at \(J=\mu+2r+1\) and its
+normalized sums end at index at most \(j+2K\).
+The last-digit place \(\mu'-1\) is \(2r+1\) beyond the cutoff
+\(j+2K+1\). The separation property applied on both
+sides of the middle group ensures that the digit sums of
+the normalized high and low groups appear unchanged at
+each vertex. This remains true after truncating at \(k\).
+
+Use \(F(x)=\e(\theta s_k(x+\alpha))\) in the definition of the Gowers norm.
+Its cube integrand is
+\(\prod_{\varepsilon\in\{0,1\}^s}
+  \mathcal C^{|\varepsilon|}F(x_0+\sum_i\varepsilon_i x_i)\),
+with \(\mathcal C\) denoting conjugation.
+The two matched products therefore have integrals differing
+by the phase \(\e((-1)^s a\theta)\).
+The pointwise identity on the integer orbits extends almost
+everywhere: the orbits are dense independently in each
+coordinate and both integrands are locally constant off
+finitely many boundary hyperplanes.
+
+Let \(T_\ell\) be the maximum modulus of the normalized
+integral on a product of intervals at depth \(\ell\).
+Then \(T_\ell\) is nondecreasing in \(\ell\) and \(T_k\le1\).
+In an outgoing group with common last digits, all products
+have equal volume. There are at most \((K+1)^{B(s+1)}\)
+of them, where \(B=\mu'-\mu\) is fixed. The matched pair
+has modulus of its sum at most \(2|\cos(\pi a\theta)|T_{\mu'}\).
+Use \(T_{\mu'}\) for the rest and average the groups by
+their volume. Uniformly in all incoming products this gives
+\[
+ T_\mu\le
+ \left(1-\frac{4\|a_{j+1}\theta\|^2}{(K+1)^{B(s+1)}}\right)T_{\mu'} .
+\]
+Among the \(B\) residue classes of the starting depth
+\(\mu\), choose one maximizing the sum of the selected
+\(\|a_{j+1}\theta\|^2\). Its disjoint blocks capture at
+least \(1/B\) of the total, up to \(O_{K,s}(1)\) end terms.
+Iterate the contraction and use \(T_k\le1\). The overall
+cube average is bounded by the same product, and
+translation of the base coordinate by \(\alpha\) preserves
+the Gowers norm. This proves \eqref{eq:weighted-gowers}.
+\end{proof}

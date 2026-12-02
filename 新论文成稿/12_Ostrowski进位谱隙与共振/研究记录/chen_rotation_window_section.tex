@@ -1,0 +1,458 @@
+% Rotation-window sieve module for v0.30.
+
+\subsection{Fixed rotation windows in the true Chen weight}
+\label{sec:chen-rotation-window}
+
+Let \(X\) be the reference size. An irrational frequency
+\(\lambda\), possibly depending on \(X\), will satisfy
+\begin{equation}\label{eq:chen-window-BA}
+ \|t\lambda\|\ge X^{-o(1)}|t|^{-1}
+                 \qquad(0<|t|\le X^C)
+\end{equation}
+for every fixed \(C>0\), with uniform \(o(1)\) on the
+frequencies in use. If \(\alpha\) has bounded partial
+quotients, this applies to
+\(\lambda=h\alpha/D+b/M_0\), with fixed positive integers
+\(D,M_0\), any integer \(b\), and
+\(1\le |h|\le(\log X)^H\) for any fixed \(H\).
+Indeed one can apply bad approximation to
+\(t h M_0\alpha\) after multiplying by \(DM_0\).
+
+\begin{lemma}[A mean for a quadratic rotation kernel]
+\label{lem:chen-window-rotation-mean}
+Put \(G_K(x)=\min(1,(K\|x\|)^{-1})\), where \(G_K(0)=1\).
+For fixed \(\epsilon,C>0\), let \(1\le Q\le X^C\)
+and \(W,K\in[X^\epsilon,X^C]\).
+Uniformly for \(\lambda\) satisfying \eqref{eq:chen-window-BA},
+\[
+ \frac1{QW}\sum_{q\sim Q}\sum_{1\le w\le W}
+             G_K(\lambda q^2w)\ll X^{-c}
+\]
+for some \(c>0\). It suffices to sum over the integers
+in these ranges.
+\end{lemma}
+
+\begin{proof}
+For \(Y\le X^{O(1)}\) and \(0<|l|\le X^{O(1)}\),
+the points \(l\lambda t\bmod 1\), \(1\le t\le Y\),
+are separated from each other and from zero by
+\(X^{-o(1)}/(|l|Y)\). Hence
+\begin{equation}\label{eq:chen-window-linear-spacing}
+ \sum_{t\le Y}\|l\lambda t\|^{-1}\ll X^{o(1)}|l|Y .
+\end{equation}
+The estimate follows by summing over ranked distances
+to the nearest integer. For \(1\le |l|\le X^{\epsilon/16}\)
+and \(Q<X^{\epsilon/8}\), the mean of
+\(\mathrm e(l\lambda q^2w)\) over \(w\) is at most
+\(X^{o(1)}|l|Q^2/W\) in modulus, by the geometric sum
+and \eqref{eq:chen-window-BA}.
+
+For \(Q\ge X^{\epsilon/8}\), use Cauchy--Schwarz in \(w\).
+The squared bilinear mean is bounded by
+\[
+ \frac1W\sum_{w\le W}
+ \left|\frac1Q\sum_{q\sim Q}\mathrm e(l\lambda q^2 w)\right|^2
+ \ll \frac1Q+\frac{X^{o(1)}|l|}{W}.
+\]
+For the off-diagonal, \(q^2-q'^2=(q-q')(q+q')\)
+is a nonzero integer of size \(O(Q^2)\), with
+divisor-bounded multiplicity. Apply
+\eqref{eq:chen-window-linear-spacing} to the resulting
+geometric sums in \(w\). Both size ranges give power
+savings at all the stated \(l\).
+Erd\H{o}s--Tur\'an now gives, for every \(b\in[0,1/2]\),
+a bound \(O(b+X^{-c_0})\) for the normalized number
+of pairs with \(\|\lambda q^2w\|\le b\).
+The dyadic levels of \(G_K\) cost
+\(O(K^{-1}\log(2K)+X^{-c_0})\).
+\end{proof}
+
+\begin{lemma}[Type I and the unit full-square range]
+\label{lem:chen-window-type-one-two}
+The strict arbitrary-class Type~I bound
+\eqref{eq:metric-type-one} holds for the weight
+\(\mathrm e(\lambda n)\) at each fixed level
+\(\vartheta<1\), on intervals in \([1,X]\), with that
+frequency fixed as in \eqref{eq:chen-window-BA}.
+There is no additional arbitrary linear twist.
+For product boxes \(M,R\in[X^\epsilon,X^C]\) and
+\(T_0=\min(M,R)\), the unit-class full-square estimate
+of Theorem~\ref{thm:averaged-reflected-product-moduli-full-square}
+holds for this weight at \(d\le T_0^\eta\) for every
+fixed \(\eta<1\), with an \(X^{-c}\) saving.
+Intervals, unit classes, and the two divisor-bounded
+coefficient families may be chosen separately for each
+modulus.
+\end{lemma}
+
+\begin{proof}
+For Type~I, the geometric bound on any interval in a
+class modulo \(d\) is \(O(\|\lambda d\|^{-1})\), irrespective
+of its endpoints. Sum by \eqref{eq:chen-window-linear-spacing}
+with \(Y=X^\vartheta\), absorbing the divisor weights.
+
+For Type~II, fix a dyadic block \(D_1\le d<2D_1\).
+For each \(d\), use Cauchy--Schwarz in the \(r\)-coordinate
+and open two \(m\)-variables in \([M,2M)\).
+Compatibility on a unit class forces \(m'-m=dh\).
+The common class for \(r\) then has modulus \(d\).
+The joined interval is a single intersection of the two
+original product restrictions. For \(h\ne0\) its
+geometric sum is
+\[
+                  O(KG_K(\lambda d^2 h)),\qquad K=R/D_1 .
+\]
+The diagonal is bounded by \(O(R/D_1)\) per short
+variable. There are \(O(M)\) short pairs for each \(h\).
+Writing \(S_d\) for the original sum and \(W\asymp M/D_1\)
+for the maximal \(|h|\), the resulting estimate is
+\[
+ \sum_{d\sim D_1}|S_d|^2
+   \ll RM X^{o(1)}
+    \left(R+K\sum_{d\sim D_1}\sum_{1\le h\le W}
+                                 G_K(\lambda d^2h)\right).
+\]
+Here \(W,K\) both have fixed positive lower exponents
+since \(D_1\le T_0^\eta\), up to the harmless dyadic endpoints.
+Lemma~\ref{lem:chen-window-rotation-mean} bounds the
+last double sum by \(D_1W X^{-c_1}\).
+Another Cauchy--Schwarz over \(d\), and division of
+the squared result by \((RM)^2\), gives
+\(O(X^{o(1)}(D_1/M+X^{-c_1}))\).
+This proves the unit-class estimate, including weights
+and arbitrary subfamilies of the moduli.
+\end{proof}
+
+\begin{lemma}[The nested cofactor range]
+\label{lem:chen-window-nested}
+In the scales and unit-class hypotheses of
+Theorem~\ref{thm:chen-nested-cofactor-dispersion},
+the same bound holds for
+\(\mathrm e(\lambda rm)\) in place of the
+digit phase, with no separate additive twist.
+The common target is \(N\), the product intervals
+lie in \([1,N-1]\), and \(X=N\).
+The frequency satisfies \eqref{eq:chen-window-BA}.
+\end{lemma}
+
+\begin{proof}
+Write \(o\sim Q_0,e\sim E\), with right modulus \(oe\),
+and choose a small fixed \(\rho>0\) less than half of all
+strict scale margins in \eqref{eq:chen-nested-scale}.
+Split the short interval into \(J\) consecutive intervals,
+where
+\[
+ J\asymp M/(Q_0X^\rho),\qquad
+ U_0=M/(Q_0J)\asymp X^\rho .
+\]
+Apply Cauchy--Schwarz over the interval, the \(o\)-label and
+the long variable. This removes the shared long coefficient
+at cost \(JQ_0R X^{o(1)}\) in the square.
+For \(m=m'\) the possible \(e,e'\) come from divisors of
+\(N-rm>0\). At fixed \(o,r\) there are \(O(M/Q_0+1)\)
+possible \(m\) since the target is a unit.
+Consequently the diagonal in the square is
+\(O((RM)^2 X^{-\rho+o(1)})\).
+
+Off the diagonal put \(g=(e,e')\), \(f=e/g,f'=e'/g\).
+The two congruences imply \(m'-m=og u\), with
+\(0<|u|\ll U_0/g\), and the compatible long progression
+has modulus \(og f f'\).
+The frequency of the opened long geometric sum is
+\(\lambda(og)^2 f f' u\), independently of the
+original coefficient choices.
+Split \(g\sim G\) and put
+\[
+ Q_G=Q_0G,\quad E_G=E/G,\quad U_G=U_0/G,\qquad
+ K_G=R/(Q_G E_G^2).
+\]
+A nonempty block has \(G\ll U_0\).
+The number of labels is \(O(Q_G E_G^2 M U_G)\).
+The geometric sum is bounded by \(O(K_G)\) and,
+with the argument just stated, by \(O(K_G G_{K_G})\).
+The scale identity is
+\[
+ (JQ_0R)(Q_G E_G^2 M U_G)K_G=(RM)^2/G.
+\]
+For \(G\ge X^{\rho/2}\), use this identity and the
+trivial geometric bound. For smaller \(G\), merge
+the labels to \(q=og\sim Q_G\) and \(w=f f' |u|\),
+with \(w\ll W_G=E_G^2 U_G\).
+The multiplicities of these merged labels are divisor
+bounded, and the \(m\)-label costs at most \(O(M)\).
+Both \(K_G,W_G\) have positive fixed lower exponents.
+By Lemma~\ref{lem:chen-window-rotation-mean}, the
+normalized kernel over \(q,w\) saves a power.
+The preceding scale identity completes the proof after
+the dyadic summation. All signs and exact interval
+restrictions were kept up to the opening step.
+\end{proof}
+
+\begin{corollary}[Nonzero rotation frequencies on the true support]
+\label{cor:chen-window-prime-rosser}
+On every right subfamily of the true upper Rosser
+support of Theorem~\ref{thm:chen-true-rosser-prime-phase},
+\begin{equation}\label{eq:chen-window-prime-rosser}
+ \sum_k \tau(k)^B\left|
+    \sum_{\substack{p\in I_k,\ p\ \mathrm{prime}\\
+                             p\equiv N\bmod k}}
+                  \mathrm e(\lambda p)\right|\ll N^{1-c}.
+\end{equation}
+Here \(B\) is fixed, the frequency satisfies
+\eqref{eq:chen-window-BA}, and the intervals in
+\([1,N-1]\) can be chosen separately. The same estimate
+holds for arbitrary unit right classes at moduli
+\(k\le N^{.333}\).
+\end{corollary}
+
+\begin{proof}
+For the small-modulus assertion take \(U=V=N^{.3334}\)
+in Vaughan's identity. The Type~I exponent is at most
+\(.9998\), and Type~II follows from the unit full-square
+part of Lemma~\ref{lem:chen-window-type-one-two},
+using \(\eta=.999\). Small products \(n<N^{.99995}\)
+can be omitted at a power cost. For the target class
+this follows by the divisor bound on \(N-n\).
+For arbitrary unit classes it follows instead from the
+elementary bound \(\sum_{k\le N^{.333}}\tau(k)^B
+(N^{.99995}/k+1)\ll N^{.99995+o(1)}\).
+Higher prime powers cost at most \(N^{.833+o(1)}\)
+even with arbitrary unit classes, by summing trivially
+over the moduli. Partial summation removes \(\log p\).
+
+For the true support use the divisor coverage of
+Theorem~\ref{thm:chen-true-rosser-prime-phase}
+with the parameters \eqref{eq:chen-true-rosser-parameters}.
+The proof of Proposition~\ref{prop:chen-adaptive-vaughan-window}
+applies with Lemmas~\ref{lem:chen-window-type-one-two}
+and \ref{lem:chen-window-nested}.
+In its Type~I terms use the exact geometric sums and
+partial summation in the existing interval.
+The finite separations of an interval on a factor
+product only multiply the individual factor coefficients,
+and leave \(\lambda\) fixed on the product \(n\).
+Thus the argument preserves the same choice of
+outer divisor and the same signed sieve support.
+\end{proof}
+
+\begin{theorem}[A rotation-window criterion for digit classes]
+\label{thm:chen-window-digit-recovery}
+Fix an eventually periodic Ostrowski numeration, let
+\(g\) be the gcd of the partial quotients in its period,
+and put \(d=(m_0,g)\) for a fixed digit modulus \(m_0\).
+Fix also a positive integer \(M_0\).
+Suppose that for each large even \(N\) and prescribed
+digit classes \(a,b\bmod m_0\) there is a residue
+\(r\bmod M_0\), with \((r(N-r),M_0)=1\), and
+an interval \(J\) of a fixed positive minimum length
+on the circle \(\mathbb R/d\mathbb Z\) with the following
+property. Whenever \(0\le n\le N\), \(n\equiv r\bmod M_0\),
+and \((n+1)\alpha\bmod d\in J\), the two digit residues
+modulo \(d\) are \(a,b\).
+Then each such pair of prescribed classes has
+\(\gg N/(\log N)^2\) representations \(N=p+P_2\),
+uniformly for all these targets. The constant may
+depend on the numeration, \(M_0,m_0\), and the length
+lower bound.
+\end{theorem}
+
+\begin{proof}
+Choose a nonnegative smooth bump, bounded by one,
+of fixed positive integral on \(\mathbb R/d\mathbb Z\)
+and supported in a translate contained in \(J\).
+Normalize Haar measure on this circle to mass one
+and denote the integral by \(\mu>0\).
+Use the translated bump \(\omega_N(n)\) at
+\((n+1)\alpha\bmod d\), together with the residue
+\(n\equiv r\bmod M_0\). The bump and residue may
+depend on \(N\) through their translate and class.
+
+First expand the digit indicator against the exact bump
+and residue mask. Their support fixes the two classes
+modulo \(d\), and the resonant characters are exactly the
+pairs in \((d^{-1}\mathbb Z/\mathbb Z)^2\).
+Their combined contribution is \(d^2/m_0^2\) times the
+exact bump and residue mask.
+Now truncate the bump in each remaining term.
+All derivative bounds and Fourier coefficient tails are
+uniform. A sufficiently large power of \(\log N\) as
+frequency cutoff costs \(O_A((\log N)^{-A})\) pointwise
+for any prescribed fixed \(A\).
+Fixed divisor moments give total error \(o(N/(\log N)^2)\)
+on the original and switched sieve terms.
+The other terms are handled by the all-order cap-gcd
+criterion of Theorem~\ref{thm:joint-cap-gcd-reflection}
+and the true Rosser estimate
+\eqref{eq:chen-true-rosser-sum}. In the lower sieve use
+Corollary~\ref{cor:averaged-reflected-digital-prime-one-third}
+at the fixed level \(.333\).
+Those bounds allow any additive twists, hence every
+Fourier mode of the bump and every rational frequency
+from the residue restriction.
+For the resonant part the nonzero bump frequencies
+are of the form \eqref{eq:chen-window-BA}, after this
+same finite residue expansion. On the prime side they
+are paid by \eqref{eq:chen-window-prime-rosser}, both
+in the lower sieve at exponent \(.3329\)
+and on the full true upper support at exponent \(.499\).
+
+On the switched side use the two three-prime regions and
+the factor boxes in the proof of
+Proposition~\ref{prop:chen-full-square-budget}.
+Writing \(v=N-n\), a nonzero bump frequency becomes an
+additive phase of frequency \(-\lambda\) in \(v\).
+The two legs after splitting off the largest factor have
+the same scales as in that proof.
+The nonzero digit phases follow from the original
+full-square theorem with twists, and the nonzero bump
+frequencies for the resonant part follow from
+Lemma~\ref{lem:chen-window-type-one-two}.
+The fixed residue on \(n\) has the same finite
+Fourier expansion. The estimates apply at every
+\[
+                    B(t)=\min(.498,.998\min(t_-,1-t_+))
+\]
+with the fixed strict choice \(\eta=.999\).
+The original box approximation and boundary estimates
+remain valid since the bump is bounded by one and the
+full nonzero-frequency estimates lose only logarithms
+over the polylogarithmic partitions.
+
+It remains to evaluate the zero frequency, which gives
+the factor \(\mu\,d^2/m_0^2\).
+At sufficiently large \(N\) all primes dividing \(M_0\)
+are below the sifting thresholds, and both legs are
+units there by assumption. Delete these primes from
+the sifting products. For every unit modulus \(k\)
+supported on primes outside \(M_0\), the prime class
+\(p\equiv r\bmod M_0,\ p\equiv N\bmod k\)
+has density \(1/(\varphi(M_0)\varphi(k))\).
+On each switched triple convolution, the class
+\(v\equiv N-r\bmod M_0\) and the switched unit class
+also have the product of the corresponding reciprocal
+totients. The triple factors are larger than every
+prime dividing \(M_0\), and the other coprime-mass
+correction is exactly as in the original proof.
+Ordinary prime and convolution Bombieri--Vinogradov
+apply with the fixed factor \(M_0\), within the same
+strict level margins.
+The lower, original upper, and switched zero-frequency
+terms therefore have the same normalized integrals as
+before, with common mass
+\[
+ \frac{\mu\,d^2}{m_0^2}\,
+ \frac{N}{\varphi(M_0)\log N}
+ \prod_{\substack{\ell<z\\\ell\nmid NM_0}}
+               \left(1-\frac1{\ell-1}\right).
+\]
+In particular the changed set of excluded local primes
+affects both original and switched Mertens products
+in the same way. We have estimated the true upper
+term directly, so the two rough-core charges are
+unneeded. Keeping the conservative lower budget
+\(.005210\) from
+Proposition~\ref{prop:chen-full-square-budget}
+gives a positive multiple of the displayed mass,
+which is \(\gg N/(\log N)^2\).
+The pointwise sieve inequality is multiplied only by
+a nonnegative digit and bump weight bounded by one.
+The resulting lower bound is therefore also a lower
+bound for the unweighted representation count.
+\end{proof}
+
+\begin{corollary}[A short prefix restoring all digit moduli]
+\label{cor:prefixed-pell-all-digit-moduli}
+For \(\alpha=[0;2,1,1,1,\overline2]\), every fixed digit modulus
+\(m_0\ge2\) and every pair of prescribed classes have
+\(\gg_{\alpha,m_0}N/(\log N)^2\) representations \(N=p+P_2\)
+for every sufficiently large even \(N\).
+\end{corollary}
+
+\begin{proof}
+Here \(g=2\), so \(d=(m_0,2)\) is one or two. Use \(M_0=2\)
+and \(r=1\) in Theorem~\ref{thm:chen-window-digit-recovery}.
+For \(d=1\) any fixed open interval suffices. For \(d=2\)
+take a fixed-length subinterval of the appropriate window
+in Proposition~\ref{prop:prefix-removes-parity-obstruction}.
+\end{proof}
+
+\begin{corollary}[A prefix for any periodic tail]
+\label{cor:chen-window-long-prefix}
+For every fixed periodic continued-fraction tail,
+prepending sufficiently many partial quotients equal to
+one produces a numeration in which every fixed digit
+modulus and every pair of prescribed classes have
+\(\gg N/(\log N)^2\) representations \(N=p+P_2\) for
+every sufficiently large even \(N\).
+The prefix length can be chosen in terms of the
+gcd of the tail caps alone.
+\end{corollary}
+
+\begin{proof}
+Let this gcd be \(g\). The case \(g=1\) follows from
+Corollary~\ref{cor:joint-cap-chen-examples}.
+For \(g>1\) it suffices to prepare the resonant residues
+for the finitely many moduli \(d\mid g\).
+Consider \(K\) disjoint all-one windows of the fixed
+order \(s=2\) inside the prepended word.
+For any nontrivial phase pair of denominator \(d\),
+the normalized contraction on each such window is
+at most \(1-\kappa/g^2\) for an absolute \(\kappa>0\),
+by the all-one case of
+Theorem~\ref{thm:zeckendorf-all-order-reflection}.
+The proof holds on each incoming box and each outgoing
+terminal tuple and preserves complete higher tails.
+
+Use the integer box transfer of
+Corollary~\ref{cor:structural-reflected-cubes-applications}
+on \(I=[0,N]\), with \(H=N+1\).
+Its high cutoff is of order \(\sqrt H\) in
+denominator size and eventually lies above the entire
+fixed prefix. The paired contraction across its
+\(K\) windows gives the bound
+\[
+          O\bigl(H^3\exp(-\kappa K/g^2)\bigr)
+                         +O_\alpha(H^{5/2})
+\]
+for the integer \(U^2\) cube sum of
+\({\bf1}_I g_N\).
+The boundary term is the same as in that transfer.
+The first implied constant may be taken absolute,
+since it counts the complete boxes after orienting
+the two increments.
+Embed \({\bf1}_I g_N\) in a cyclic group of size
+between \(4H\) and \(5H\), divisible by \(d\).
+Supported cubes lift to integers and all frequencies
+\(j/d\) are characters of the group.
+By Parseval, each corresponding Fourier coefficient
+is bounded by the normalized \(U^2\) norm. Completing
+the residue \(n\equiv r\bmod d\) by these characters
+therefore gives
+\[
+ \left|\sum_{\substack{n\in I\\n\equiv r\bmod d}}g_N(n)\right|
+     \ll H\exp(-\kappa K/(4g^2))+O_\alpha(H^{7/8})
+\]
+uniformly in \(N\) and \(r\).
+Expand both prescribed digit classes modulo \(d\).
+Taking \(K\) sufficiently large in terms of \(g\)
+makes the total nontrivial contribution smaller than
+half the constant main term, simultaneously for all
+\(d\mid g\).
+Thus for every \(r\bmod d\) and every pair of digit
+residues modulo \(d\), at least \(H/(2d^3)\) integer
+arguments occur for all sufficiently large \(N\).
+
+Apply Proposition~\ref{prop:prefix-colour-overlap} with
+\(D=d\). The integer lower bound and the discrepancy estimate
+give a uniform positive Haar measure for each overlap.
+The number of its components is bounded in terms of the
+fixed prefix and \(d\), so one open interval has length
+bounded away from zero uniformly in \(N\).
+Finally choose \(r\) with \(r\) and \(N-r\) both
+units modulo \(d\). Such a class exists by the
+Chinese remainder theorem for even \(N\).
+Take \(M_0=d\) in
+Theorem~\ref{thm:chen-window-digit-recovery}.
+The same prefix works for every \(m_0\), since
+the resonant modulus is always a divisor of \(g\).
+\end{proof}

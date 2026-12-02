@@ -1,0 +1,264 @@
+\subsection{A factorable modulus estimate in the switched sums}
+\label{sec:factorable-switching}
+
+We retain the fixed-reflection spectral hypothesis \eqref{eq:arith-spectral}, the bounded
+partial quotients of \(\alpha\), and the notation \(g_N\). All constants
+are uniform in the common reflection parameter \(N\). In this
+section \(t\sim T\) means \(T\le t<2T\). Write \(x=AB\) and fix
+\(\mu,\varepsilon>0\), with \(A\ge x^\mu\). Let \(D_o,D_i\ge1\).
+Let \(I\subset[1,N-1]\) be an integer interval, \(\xi\in\mathbb R\),
+and let \(|a_p|,|b_m|\le1\) be fixed for every modulus. For
+\(\omega(o,i)\), supported on \(o\le D_o,\ i\le D_i,\ (oi,N)=1\),
+assume \(|\omega(o,i)|\le\tau(oi)^C\) for a fixed \(C\ge0\). Put
+\[
+ {\cal S}=\sum_{o,i}\omega(o,i)
+    \sum_{\substack{p\sim A,\ m\sim B,\ pm\in I\\pm\equiv N\bmod oi}}
+          a_p b_m g_N(pm)e(\xi pm).
+\]
+
+\begin{theorem}\label{thm:factorable-switching}
+If
+\begin{equation}\tag{FS}\label{eq:factorable-split}
+ D_o\le A x^{-\varepsilon},
+ \qquad A D_o^3D_i^4\le B x^{-\varepsilon},
+\end{equation}
+then \(|{\cal S}|\ll x^{1-c}\) for some \(c>0\) depending only on the
+fixed inputs. The roles of the two modulus factors in the supplied
+decomposition need not have \(D_i\le D_o\).
+\end{theorem}
+
+\begin{proof}
+Split both modulus factors into dyadic ranges \(o\sim O,\ i\sim E\),
+including the singleton \(1\) and the incomplete last pieces. Here
+\(1\le O\le D_o\), \(1\le E\le D_i\). Put the coefficients equal to zero
+outside the actual support. All factors in a nonempty piece and all
+frequencies below are bounded by fixed powers of \(x\). We absorb
+fixed divisor bounds in \(x^{o(1)}\).
+
+Use Cauchy--Schwarz over \((o,m)\), before opening the signed inner
+sum over \(i,p\). In the expanded square put
+\(g=(i,i')\), \(i=ge,\ i'=ge'\). Since both moduli are coprime to
+\(N\), the congruences force \((p,oi)=(p',oi')=1\). They are
+compatible precisely when \(p\equiv p'\bmod go\). In this case they
+give one class of \(m\) modulo
+\[
+ v=\operatorname{lcm}(oi,oi')=oge e',\qquad v\asymp V:=OE^2/g .
+\]
+Consequently
+\begin{equation}
+ \frac{|{\cal S}_{O,E}|^2}{x^2}
+ \ll x^{o(1)}\frac{O}{A^2 B}
+       \sum_{g}\sum_{o,e,e',p,p'}|{\cal C}(o,e,e',p,p')|,       \label{eq:fs-initial}
+\end{equation}
+where the sum is over compatible tuples in the piece and
+\[
+ {\cal C}=\sum_{\substack{m\in J\\ m\equiv b\bmod v}}
+  g_N(pm)\overline{g_N(p'm)}e(\xi(p-p')m),\qquad
+ J=[B,2B)\cap(I/p)\cap(I/p').
+\]
+Both digital factors are evaluated only on \(I\). The class \(b\)
+is the actual CRT class and \(J\) may be empty. There is no replacement
+of either by an average.
+
+For a fixed \(g\le2E\), the number of triples \((o,e,e')\) is
+\(O(W)\), with \(W=OE^2/g^2=V/g\). This bound covers \(E/g<1\)
+because \(E/g\ge1/2\) whenever a tuple exists. For each triple there
+are \(O(A(A/(gO)+1))\) compatible pairs. By (FS), \(V\ll Bx^{-\varepsilon}\),
+so \(|{\cal C}|\ll B/V\), including the rounding term. Thus the
+contribution to the right side of \eqref{eq:fs-initial}, before the factor \(x^{o(1)}\),
+from \(g>G\) is
+\begin{equation}
+ \ll\sum_{g>G}^{2E}\left(\frac{1}{g^2}+\frac{O}{Ag}\right)
+ \ll G^{-1}+\frac{O}{A}\log(2x).
+ \label{eq:fs-large-g}
+\end{equation}
+The actual diagonal \(p=p'\), for all \(g\), contributes
+\(O((O/A)\log(2x))\), by the same count with \(O(A)\) pairs. In
+particular this estimate uses the full CRT length and carries no
+factor of \(D_i\).
+
+For \(g\le G\) with \(gO\ll A\), put \(T=B/V\) and define the
+nonnegative quantity
+\[
+ {\cal E}_g
+ =\frac{gO}{A^2W}\sum_{o,e,e',p,p'}|{\cal C}/T|^2 .
+\]
+The sum can include the diagonal, since it is nonnegative.
+Cauchy--Schwarz in the tuples, whose number is
+\(O(WA^2/(gO))\), bounds the fixed-\(g\) term in \eqref{eq:fs-initial} by
+\begin{equation}
+ \frac{O}{A^2B}\sum|{\cal C}|\ll g^{-2}{\cal E}_g^{1/2}.      \label{eq:fs-tuple-cauchy}
+\end{equation}
+
+We give the estimate of \({\cal E}_g\) using the actual values of
+\(v\) and \(b\). Take a shift limit \(R\ll T\). Van der Corput on
+the \(m\)-progression uses step \(hv\), \(1\le h<R\). The interval
+becomes \(J\cap(J-hv)\); the additive twist is then constant in
+\(m\). With a low digit cutoff \(Q=q_k\), the carry loss in
+\({\cal E}_g\) is \(O(AVR/Q+VR/B)\). Indeed each high-word boundary
+affects \(O(h+1)\) points of the progression, and there are
+\(O(AB/Q+1)\) boundaries for each of the direct or reflected words.
+The normalization \(T=B/V\) differs by only a constant factor from
+the actual progression normalization.
+
+Write \(u=\{(N+2)\alpha\}\) and
+\(f_u(t)=e(\theta_1s_k(t)+\theta_2s_k(u-t))\). The corresponding
+low functions, evaluated at \(pm\alpha\), are
+\[
+ F_p(t)=f_u(t+\alpha+hpv\alpha)\overline{f_u(t+\alpha)}.
+\]
+Their uniform approximants of degree \(L\ge Q\) have bounded
+supremum norm and squared Fourier energy. The nonnegative error
+majorants have the same uniform bounds and constant term
+\(O(Q/L)\): this is the four separated endpoint sets and Vaaler
+approximation used for (F). The product error is bounded by the
+sum of the two individual majorants. It may be extended to the full
+progression in \([B,2B)\), since it involves only the circle functions
+and is nonnegative.
+
+For \(j\ne0\) let \(K_T(j)=\min(1,(T\|j\alpha\|)^{-1})\),
+and let \(K_T(0)=1\). A normalized geometric sum along any allowed
+subinterval of the CRT progression is bounded by
+\(O(K_T(vj))\). Bad approximability and ordering by distance to
+zero give
+\[
+ \sum_{0<|j|\le H}K_T(j)^2\ll H/T,\qquad
+ \sum_{0<|j|\le H}K_T(j)\ll (H/T)\log(2H).
+\]
+After summing over \(p'\) for the majorant of the first factor (and
+the reverse for the other), the normalization is \(1/(WA)\).
+Cauchy--Schwarz on Fourier coefficients, followed by grouping
+\(j=vp\ell\), bounds the approximation loss by
+\begin{equation}
+ O\!\left(Q/L+x^{o(1)}\sqrt{\frac{gVL}{B}}\right).             \label{eq:fs-approximation}
+\end{equation}
+Indeed the signed product frequencies have envelope \(|j|\ll VAL\)
+and every nonzero \(j\) has at most a fixed divisor power many
+representations. Hence the squared-kernel average is at most
+\(x^{o(1)}VAL/(TWA)=x^{o(1)}gVL/B\).
+
+For the constant Fourier coefficients put
+\(C_u(t)=\int f_u(y+t)\overline{f_u(y)}\,dy\).
+The spectral transfer from (F) gives
+\(\|C_u\|_2^2\ll Q^{-2\delta}\log^2(2Q)\) and
+\(\operatorname{Lip}(C_u)\ll Q\) for some \(\delta>0\). The
+constant coefficient of \(F_p\)'s approximant is
+\(C_u(hpv\alpha)+O(Q/L)\).
+For \(Q\asymp AVR x^\eta\), the centers \(j\alpha\) with
+\(0<j\ll AVR\) have disjoint intervals of radius
+\(Q^{-1-\delta/4}\). On each interval compare the central
+squared value of \(C_u\) with its integral and a Lipschitz error
+\(O(Q^{-\delta/2})\). The product multiplicity for \(j=hpv\)
+is a fixed divisor power. It follows that
+\begin{equation}
+ \frac1{WAR}\sum_{o,e,e',p,h}|C_u(hpv\alpha)|^2
+ \ll Q^{-\delta/2}
+     +x^{o(1)}g x^\eta Q^{-7\delta/4}\log^2(2Q).
+ \label{eq:fs-constant}
+\end{equation}
+Here \(WA R\asymp VAR/g\). With sufficiently small \(G\) and \(\eta\)
+as chosen below, the right side is \(O(Q^{-\delta/2})\).
+Thus all terms with at least one constant coefficient contribute
+\(O(Q/L+Q^{-\delta/4})\).
+
+For two nonzero coefficients fix \(o,e,e',h\), and a class \(a\bmod go\).
+If \(c_p(\ell)\) denotes the relevant approximation coefficient, put
+\[
+ B_a(n)=
+ \sum_{\substack{p\sim A,\ p\equiv a\bmod go\\p\mid n,\ 0<|n/p|\le L}}
+           |c_p(n/p)|,\qquad 0<|n|\le2AL .
+\]
+Parseval and the divisor bound imply
+\(\sum_a\sum_n B_a(n)^2\ll A x^{o(1)}\) for each triple.
+The geometric sum involves \(K_T(v(n-n'))\) even when the
+truncate and its starting residue depend on the pair.
+Apply \(2B_a(n)B_a(n')\le B_a(n)^2+B_a(n')^2\). In the
+remaining row bound group nonzero differences by \(j=v(n-n')\)
+over the modulus triples, and keep \(n=n'\) separately. This gives
+\[
+ \frac1W\sum_{o,e,e'}\sum_{|b'|\ll AL}K_T(vb')
+ \ll 1+x^{o(1)}\frac{gVAL}{B}\log(2x).
+\]
+Multiplying by \(gO/A\) from the pair normalization and Parseval
+therefore bounds the nonzero-frequency part by
+\begin{equation}
+ x^{o(1)}
+ \left(\frac{gO}{A}+\frac{g^2OVL}{B}\log(2x)\right).          \label{eq:fs-rows}
+\end{equation}
+All frequencies in these diagonal and off-diagonal counts are
+actual integer products.
+
+Choose \(b_*=\min(\varepsilon,\mu\delta,1)/1000>0\),
+\(G=x^{b_*}\), \(R=\lfloor x^{b_*}\rfloor\), the first convergent
+denominator \(Q\ge AVR x^{b_*}\), and \(L=\lceil Q x^{b_*}\rceil\).
+Bounded partial quotients give \(Q\asymp AVR x^{b_*}\).
+For \(g\le G\), the inequalities \(gO/A\le x^{b_*-\varepsilon}\),
+\(VR/B\ll x^{b_*-\varepsilon}\), and \(Q\ge x^\mu\) apply.
+In \eqref{eq:fs-rows} the exact identity \(g^2 A O V^2=A O^3 E^4\) gives
+\[
+ g^2 O V L/B\ll x^{3b_*-\varepsilon},\qquad
+ g V L/B\ll x^{3b_*-\varepsilon}/(gO).
+\]
+Terms \eqref{eq:fs-approximation}--\eqref{eq:fs-rows}, the carry loss and \(1/R\) are all power-saving.
+Equation \eqref{eq:fs-constant} uses \(g x^{b_*}\le x^{2b_*}\). The fixed \(g\) estimates
+can choose their own \(Q\); (F) holds for each cutoff with the same
+common \(u\). Finally apply \eqref{eq:fs-large-g} and \eqref{eq:fs-tuple-cauchy}, sum in \(g\), and sum the
+\(O(\log^2(2x))\) dyadic pieces.
+\end{proof}
+
+\paragraph{Application to a fixed factorable weight.}
+If a fixed \(\lambda(d)\) of level \(D\) admits the decomposition
+\(\lambda(d)=\sum_{oi=d}\omega(o,i)\) at a chosen split
+\(D=D_oD_i\), the sum just estimated is its genuine signed linear
+form against the same \(a_p,b_m,I,\xi\). Restricting the pairs by
+the support of their product preserves every coefficient of this
+identity. For any well-factorable
+component the split may be chosen separately for each \(p,m\) box,
+since the represented \(\lambda\) stays fixed. Multiplying
+\(\lambda(d)\) by unit signs depending on \(d\) preserves this
+joint-coefficient decomposition and the bound still holds, provided
+the two arithmetic coefficient sequences and the interval are shared.
+In particular the result applies to each bounded component of the
+well-factorable upper-sieve remainder in the switched regions.
+Use the linear sieve in the form
+\cite[Theorem~2.10]{lichtman-factorable}, based on Iwaniec's
+error term \cite{iwaniec-factorable}. At the lower levels
+\(D<N^{0.245}\) considered here, the switched sieve at
+\(w=N^{0.245}\) is bounded above by the sieve at
+\(z_B=D^{1/2}<w\). The latter has sieve parameter \(2\)
+and a finite sum of well-factorable remainder weights.
+Its leading upper bracket uses \(F(2)V_N(z_B)\), which is
+asymptotic to \(2e^{\gamma_E}C_N/\log D\), with \(C_N\) the
+Mertens factor of the dimension-one sieve. This is the same
+leading upper coefficient \(F(\log D/\log w)V_N(w)\) at
+that level. The weights are chosen at \(D,z_B\).
+It does not assume a decomposition for arbitrary Rosser coefficients
+or for an adaptively chosen coefficient sequence on the long variable.
+
+For the switched Chen regions, take \(p=r,\ m=st\).
+Replacing \(g_N(pm)\) by \(g_N(N-pm)\) interchanges the two
+digit phases and preserves (F) by reflecting the summation variable.
+The cut \(r\le P^-(st)\) in the all-large-prime region admits the
+same exact finite cyclic Fourier separation as before, with
+\(O(\log N)\) cost and coefficients independent of the modulus.
+Small-product boxes \(AB\le N^{1-\epsilon_0}\) use uniqueness and
+\(\tau(N-rst)^{O(1)}\); the large boxes have \(AB\asymp
+N^{1-O(\epsilon_0)}\) in exponent notation.
+Let \(A=N^{a+o(1)}\), set \(D=N^\vartheta\), and take
+\(D_o=\min(D,A x^{-\varepsilon})\), \(D_i=D/D_o\).
+After fixed margins in the exponents, the sufficient range is
+\[
+ \vartheta<
+ \begin{cases}
+ (1-a)/4,& a\le1/5,\\
+ (1-2a)/3,& a\ge1/5.
+ \end{cases}
+\]
+For example at \(D=N^{2/9}\), this treats the actual switched region
+\(N^{2/21}\le r\le N^{21/200}\), with the original conditions on
+\(s,t\). This is a positive-width slice of the \(r<y\) split. The full
+mixed-size region gives \(D<N^{103/900-\eta_0}\) for any
+\(\eta_0>0\), while the all-large-prime region gives
+\(D<N^{1/9-\eta_0}\). The result is for the chosen modulus factors and
+does not bring the two whole switched regions to the classical
+sieve level.

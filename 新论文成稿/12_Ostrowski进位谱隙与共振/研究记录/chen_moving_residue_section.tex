@@ -1,0 +1,287 @@
+% Insert after the split-level zero-phase subsection.
+% New bibliography keys:
+% montgomery-vaughan-large-sieve: H. L. Montgomery and R. C. Vaughan,
+% The large sieve, Mathematika 20 (1973), no. 2, 119--134.
+% https://doi.org/10.1112/S0025579300004708
+% maynard-uniform-residues: J. Maynard, Primes in arithmetic
+% progressions to large moduli III: Uniform residue classes, arXiv:2006.08250.
+
+\subsection{The signed zero phase on short intervals of targets}
+\label{sec:chen-moving-residue}
+
+We use the same coefficients as in \eqref{eq:chen-zero-phase-remaining-band}.
+For \(0<\gamma\le u_0<u_1<L_0<L<1\), write \(k=qd\), where \(q\)
+is prime and \(d=p_1\cdots p_j\) is squarefree with its primes
+listed in decreasing order. Define
+\[
+ T(d)=\max_{\substack{1\le i\le j\\i\ {\rm odd}}}
+                p_1\cdots p_{i-1}p_i^3,\qquad T(1)=1.
+\]
+Let \(\lambda_N(k)=\mu(d)\) subject to
+\[
+ N^{u_0}\le q<N^{u_1},\qquad p_i<N^\gamma,\qquad
+ N^{L_0}<qd\le N^L,\qquad qT(d)<N^L,
+\]
+and put \(\lambda_N(k)=0\) elsewhere. The prime \(q\) is the unique
+largest prime factor of any supported \(k\), including when \(u_0=\gamma\).
+The restriction \((k,N)=1\) is imposed in the remainder sum
+\[
+ {\mathfrak R}(N)=\sum_{(k,N)=1}\lambda_N(k)E_N(k).
+\]
+
+\begin{theorem}\label{thm:chen-moving-zero-phase}
+For fixed \(C,\varepsilon>0\), let \(I\subset[X,2X]\) be any integer
+interval of length \(H\ge X^{\max(0,2L-1)+\varepsilon}\). Then
+\begin{equation}\label{eq:chen-moving-zero-phase}
+ \sum_{\substack{N\in I\\ N\ {\rm even}}}|{\mathfrak R}(N)|^2
+    \ll_{C,\varepsilon} HX^2(\log X)^{-C}.
+\end{equation}
+The implicit constant can depend on the fixed sieve exponents.
+In particular, for \(L=.560\) and \((u_0,u_1)=(.230,.330)\), the
+left side of \eqref{eq:chen-zero-phase-remaining-band} is
+\(O_{A,B,\varepsilon}({\cal L}_N(\log X)^{-B})\) outside at most
+\(O_{A,B,\varepsilon}(H(\log X)^{-A})\) targets in each such interval,
+for any \(A,B>0\) and \(H\ge X^{.12+\varepsilon}\).
+\end{theorem}
+
+\begin{proof}
+First fix coefficients \(|\lambda(k)|\le1\) supported on \(k\le D\)
+and a prime cutoff \(Y\asymp X\). Introduce
+\[
+ Z(n)=\sum_{k\le D}\lambda(k)
+ \left(\pi(Y;k,n)-\frac{\pi(Y)}{\varphi(k)}{\bf1}_{(k,n)=1}\right),
+ \qquad S_Y(\xi)=\sum_{p\le Y}\e(p\xi).
+\]
+Grouping the residue-class Fourier expansion by reduced denominator
+gives the exact identity
+\begin{equation}\label{eq:chen-moving-ramanujan}
+ Z(n)=\sum_{s\le D}B_s
+   \sum_{a\bmod s}^{*}\e(-an/s)
+       \left(S_Y(a/s)-\frac{\mu(s)}{\varphi(s)}\pi(Y)\right),
+ \qquad B_s=\sum_{\substack{k\le D\\s\mid k}}\frac{\lambda(k)}{k}.
+\end{equation}
+For the conditional main term, the coefficient at \(a/s\) uses
+the Ramanujan sum \(c_k(ka/s)\) for \(s\mid k\).
+The identity \(c_k(ka/s)/\varphi(k)=\mu(s)/\varphi(s)\) for
+\((a,s)=1\) gives the indicated centering. The entire \(s=1\) term vanishes.
+Also \(|B_s|\le (1+\log D)/s\).
+
+Take \(Q=(\log X)^K\). For \(s\le Q\), the Siegel--Walfisz theorem
+and the \(O(\log s)\) primes dividing \(s\) give
+\[
+ S_Y(a/s)-\frac{\mu(s)}{\varphi(s)}\pi(Y)
+     \ll_{A,K} X(\log X)^{-A}
+       \qquad (s\le Q,\ (a,s)=1)
+\]
+for any \(A\), after summing the Siegel--Walfisz errors over the
+reduced residues. Thus this part of \(Z(n)\) has arbitrary logarithmic
+saving pointwise. For \(S\le s<2S\), \(s>Q\), let \(Z_S\) denote the
+corresponding part in \eqref{eq:chen-moving-ramanujan}. Distinct reduced
+fractions in the shell are separated modulo \(1\) by \(\gg S^{-2}\).
+The dual additive large sieve on an arbitrary translated integer
+interval \(J\) of length \(h\) gives
+\[
+ \sum_{n\in J}|Z_S(n)|^2
+ \ll (h+S^2)\frac{(\log X)^2}{S^2}
+   \sum_{s\sim S}\sum_{a\bmod s}^{*}
+      \left|S_Y(a/s)-\frac{\mu(s)}{\varphi(s)}\pi(Y)\right|^2 .
+\]
+The direct additive large sieve on the prime coefficients bounds the
+last double sum by
+\((X+S^2)\pi(Y)+\pi(Y)^2\sum_{s\sim S}1/\varphi(s)\) up to an
+absolute constant. Here \(\sum_{s\sim S}1/\varphi(s)\ll1\).
+Both sieve inequalities can be taken from
+\cite{montgomery-vaughan-large-sieve}. Summing the shell bounds
+with Cauchy--Schwarz and taking \(K\) sufficiently large gives
+\begin{equation}\label{eq:chen-moving-frozen-variance}
+ \sum_{n\in J}|Z(n)|^2
+ \ll_C h X^2(\log X)^{-C}
+         +X(X+D^2)(\log X)^{O(1)}\qquad (h\le X).
+\end{equation}
+Indeed the shell term of order \(hX^2/S^2\) gains \(Q^{-2}\).
+The other terms before logarithmic factors are \(hX,X^2,XS^2\).
+
+Set \(\delta=(\log X)^{-K_1}\), split \(I\) into blocks of length
+at most \(\delta X\), and in a block with left endpoint \(M\)
+freeze \(Y=M\) and \(\lambda=\lambda_M\).
+For \(N\) in this block the change of the true Rosser support
+satisfies
+\begin{equation}\label{eq:chen-moving-freeze-weights}
+ \sum_k\frac{|\lambda_N(k)-\lambda_M(k)|}{\varphi(k)}
+    \ll_{K_1}\delta .
+\end{equation}
+To see this, a prime crossing either \(q\)-endpoint or the
+small-prime cutoff lies in a relative \(O(\delta)\) band at
+a fixed positive power of \(X\). Brun--Titchmarsh in that interval
+gives prime reciprocal mass \(O(\delta/\log X)\).
+For the other factors we use
+\[
+ \sum_{d\le D}\frac1{\varphi(d)}\ll\log X,\qquad
+ \sum_{X^{u_0}\le q\le (2X)^{u_1}}\frac1{q-1}\ll 1
+ \quad(q\ {\rm prime}).
+\]
+If a product threshold changes, fix \(d\). Each of
+\(qd=N^L\), \(qd=N^{L_0}\), and \(qT(d)=N^L\) restricts \(q\)
+to a relative \(O(\delta)\) band. The bands can be enlarged to
+nominal length \(\asymp\delta q\), and only \(q\gg X^{u_0}\)
+are relevant. Their reciprocal mass has the same bound.
+This proves \eqref{eq:chen-moving-freeze-weights}, since the
+sign on a supported \(k\) is determined by its largest prime.
+
+For \(D=(2X)^L\), Brun--Titchmarsh gives
+\(|E_N(k)|\ll X/(\varphi(k)\log X)\) on \((k,N)=1\).
+It also bounds the change of the cutoff \(N\) to \(M\) on a
+unit class by \(O(\delta X/(\varphi(k)\log X))\) per modulus,
+as \(\delta X/k\gg X^{(1-L)/2}\) for large \(X\).
+The same bound applies to the change of the centered main term.
+Nonunit classes in \(Z(N)\) can only count primes \(p\mid N\)
+and contribute \(X^{o(1)}\) after summing the divisors of \(N-p\).
+For the even \(N\) under consideration \(N-p>0\) when \(p\mid N\).
+It follows that
+\[
+ {\mathfrak R}(N)=Z(N)+O_{K_1}(\delta X+X^{o(1)}).
+\]
+Sum \eqref{eq:chen-moving-frozen-variance} over
+\(O(1+H(\log X)^{K_1}/X)\) blocks. The fixed endpoint term has a
+power margin over \(HX^2\) by the assumption on \(H\).
+Its multiple by \(H(\log X)^{K_1}/X\) has a power margin since \(L<1\).
+Taking \(K_1\) large proves \eqref{eq:chen-moving-zero-phase}.
+The exceptional-set statement follows from
+\({\cal L}_N\gg X(\log X)^{-2}\) and Chebyshev's inequality.
+\end{proof}
+
+The theorem with \((\gamma,u_0,u_1,L_0,L)=(.100,.100,.451,.499,.560)\)
+also bounds the full high-modulus half-sieve remainder in the no-switch
+choice. The smaller moduli of that weight are handled by
+Bombieri--Vinogradov. In this application the lower sieve can retain
+level \(N^{.499}\). The separated nontrivial digit phases remain a
+distinct estimate in both choices of parameters.
+
+\paragraph{A uniform subfamily above the square-root level.}
+For every even \(N\), an absolute sum over a subfamily of the original
+remainder is \(O_A(N(\log N)^{-A})\). Take \(qd\le N^{.5006}\)
+and require coprime divisors \(d_2,d_3\mid d\) with
+\begin{equation}\label{eq:chen-moving-maynard-subfamily}
+ N^{.0419}\le d_2\le N^{.042},\qquad
+ N^{.0699}\le d_3\le N^{.070}.
+\end{equation}
+Apply \cite[Theorem~1.2]{maynard-uniform-residues}
+with \(\delta=.0009\) and
+\((Q_1,Q_2,Q_3)=(N^{.3889},N^{.042},N^{.070})\).
+The product exponent is \(.5009\), and the factor-size constraints are
+\[
+ .036<.042<.0437,\qquad
+ .1108<.042+.070,\qquad .070+\tfrac35(.042)<.0964.
+\]
+For each modulus choose one triple \((qd/(d_2d_3),d_2,d_3)\).
+Its first factor is at most \(N^{.3888}\). In the theorem
+the outer residue can be \(N\bmod (qd/d_3)\) and the inner one
+\(N\bmod qd\), for every unit class in the subfamily.
+The distinct moduli have distinct chosen triples. The subfamily
+contains moduli with \(\log_N(qd)\in[.50050,.50056]\).
+For instance, take \(\log_N q\in[.30000,.30002]\) and four descending
+prime exponents for \(d\) in
+\[
+ [.06995,.06996],\quad [.04795,.04796],\quad
+ [.04195,.04196],\quad [.04065,.04066].
+\]
+The first and third primes furnish \eqref{eq:chen-moving-maynard-subfamily}.
+Both odd Rosser prefix tests at level \(N^{.560}/q\) hold with a power
+margin. In each interval the prime number theorem allows the primes
+to be chosen coprime to \(N\).
+
+\paragraph{The convolution constraints on the original support.}
+Let \(u=\log_N q\), \(h=\log_N(qd)\), and \(t\) be the
+exponent of the short Heath--Brown variable. With \(x=N\) and
+\(a=N\), take \(v_i\) to be the exponents of the upper endpoints
+of the three modulus-factor intervals. The power margins in
+\cite[Proposition~5.2]{lichtman-goldbach} absorb the endpoint
+constants. In particular the exponents must satisfy
+\[
+ v_1<t,\qquad 2t+v_2+2v_3<1,\qquad
+ \chi+t+v_1+5v_2+2v_3<2,\qquad
+ v_1+v_2+v_3\ge h,\qquad \chi=7/32 .
+\]
+All three placements of \(q\) are impossible if
+\begin{equation}\label{eq:chen-moving-three-factor-obstruction}
+  1-h-u<t<u,\qquad 2h+3u+\chi>2 .
+\end{equation}
+The first placement would give \(v_1\ge u>t\).
+The third placement makes \(2t+v_2+2v_3\ge t+h+u>1\).
+The second makes \(\chi+t+v_1+5v_2+2v_3
+\ge\chi+2h+3u>2\), by \(t>v_1\).
+An open interval of such \(t<1/3\) exists whenever
+\(.230\le u<.330\) and \(h\ge .555\).
+For any prescribed positive smoothness exponent for \(d\),
+one can realize such \(h\) with fixed even numbers of distinct primes
+in a narrow band about exponent \((.556-u)/j\), for sufficiently
+large even \(j\). In particular, the maximal prime factor of \(d\)
+can have exponent \(<.001\), so \(qd\,p_i^2<N^{.560}\) verifies
+every odd prefix test for moduli with \(h\) sufficiently close to \(.556\).
+The constraints above concern the application of the convolution theorem.
+
+A family inside \eqref{eq:chen-moving-three-factor-obstruction} has
+substantial absolute harmonic mass. Take \(\log_N q\in[.300,.3001]\)
+and \(d=p_1\cdots p_{50}e\) with distinct \(p_i\) of exponents in
+\([.00504,.005042]\) and squarefree \(e\le N^{.001}\). Take all factors
+coprime to \(N\). The largest odd prefix exponent involving only
+the \(p_i\) is at most \(.3001+51(.005042)<.560\).
+For a prefix ending in \(e\) the exponent is at most
+\(.5522+3(.001)<.560\).
+The total exponent lies in \([.552,.5532]\), which satisfies
+\eqref{eq:chen-moving-three-factor-obstruction} at \(t=.25\).
+For this subfamily \(\mathcal K\),
+\begin{equation}\label{eq:chen-moving-harmonic-mass}
+ \sum_{k\in\mathcal K}\frac{|\lambda_N(k)|}{\varphi(k)}
+     \gg \frac{\log N}{\log\log(3N)}.
+\end{equation}
+Indeed the \(q\) and \(p_i\) bands each have prime harmonic mass
+bounded below by a constant, even after removing prime factors of \(N\).
+Distinctness of the \(p_i\) changes the product mass by \(o(1)\), as
+\(\sum_{p\ge N^{.00504}}p^{-2}=o(1)\), with a factor \(1/50!\) for sorting.
+For \(e\) use primes \(\ell\le N^\eta\), \(\ell\nmid N\), with
+\(\eta>0\) a sufficiently small fixed constant.
+The product \(\prod_{\ell\le N^\eta,\ \ell\nmid N}(1+1/(\ell-1))\)
+is \(\gg \log N/\log\log(3N)\) by Mertens' theorem and the
+standard lower bound for \(\varphi(N)/N\).
+Under its normalized divisor measure a prime \(\ell\) is included
+with probability \(1/\ell\), so \(\mathbb E\log e\ll \eta\log N\).
+Markov's inequality retains at least half the mass with \(e\le N^{.001}\).
+Unique prime factorization completes the proof of
+\eqref{eq:chen-moving-harmonic-mass}.
+In particular, summing a separate Brun--Titchmarsh envelope
+\(N/(\varphi(k)\log N)\) over the subfamily already costs
+\(\gg N/\log\log(3N)\) in the upper estimate.
+
+\paragraph{A conditional pointwise prime majorant.}
+Let \({\cal Q}\) be the full band \([N^{.230},N^{.330})\) of prime
+moduli \(q\), restricted to \((q,N)=1\). Suppose that
+\(\rho(n)\ge{\bf1}_{\mathbb P}(n)\) for \(n<N\) has total mass
+\(Y_\rho=\sum_{n<N}\rho(n)\le 1.004\,\pi(N)\). A sufficient signed estimate is
+\begin{equation}\label{eq:chen-moving-majorant}
+ \sum_{q\in{\cal Q}}\sum_{d\mid P(z)}\lambda^+_{q,z}(d)
+ \left(\sum_{\substack{n<N\\ n\equiv N\ ({\rm mod}\ qd)}}\rho(n)
+       -\frac{Y_\rho}{\varphi(qd)}\right)=o({\cal L}_N).
+\end{equation}
+The pointwise comparison uses the full nonnegative weight
+\[
+ W_{\cal Q}(v)=\sum_{q\in{\cal Q}}{\bf1}_{q\mid v}U_{q,z}(v).
+\]
+The mass excess in the signed main term is at most
+\[
+ .004\,{\cal L}_N\int_{.230}^{.330}F((.560-u)/.108)\,\frac{du}{u}
+       +o({\cal L}_N).
+\]
+For the integral \(J\) in this display, the rational enclosure gives
+\(J/(2e^{\gamma_{\mathrm E}})<7/50\). Together with
+\(2e^{\gamma_{\mathrm E}}<25/7\), this yields \(J<1/2\).
+Bombieri--Vinogradov pays the original prime remainder
+at \(qd\le N^{.499}\), giving \eqref{eq:chen-zero-phase-remaining-band}
+under \eqref{eq:chen-moving-majorant}. The remaining fixed-target
+input in this approach is a majorant satisfying this full signed estimate.
+The companion computation checks the centering identity on finite
+instances, the exponent boxes, and the rational integral bound. Run it as
+\begin{center}
+\texttt{python -B check\_chen\_joint\_residue.py}
+\end{center}
+from the computational directory.

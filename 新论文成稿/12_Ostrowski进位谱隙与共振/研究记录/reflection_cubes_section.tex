@@ -1,0 +1,154 @@
+\subsection{Pointwise bounds from target digit blocks}
+\label{sec:target-cubes}
+
+For the Fibonacci system write \(\alpha=(\sqrt5-1)/2\) and
+\(q_0=q_1=1\). For this subsection use the unshifted rotation
+coordinate, and let \(Z_k(x)=s_k(x+\alpha)\).
+The reflected function, up to a translation of its argument, is
+\[
+ G_{k,U}(x)
+  =\e\bigl(\theta_1 Z_k(x)+\theta_2 Z_k(U-x)\bigr),
+ \qquad U=u-2\alpha .
+\]
+In particular \(u=u_N\) corresponds to \(U=N\alpha\bmod1\).
+Use the true low-digit intervals \(\mathcal I_b(v)\) from
+the proof of Theorem~\ref{thm:weighted-gowers}.
+One consequence of that interval formula is worth recording.
+If \(v\) has no digits at indices \(w-1\) or above and
+\(y\in\mathcal I_w(0)\), then
+\begin{equation}\label{eq:reflection-tail-identity}
+ Z_k(v\alpha+y)=z_\alpha(v)+Z_k(y)\qquad(k\ge w)
+\end{equation}
+except at the coding discontinuities. This follows by
+concatenation along the dense integer orbit in the zero
+interval, followed by local constancy. It applies to any
+real representative of the high tail in this interval.
+
+\begin{theorem}\label{thm:reflected-target-cubes}
+At depth \(\mu\ge2\), put
+\[
+ \ell=\mu+8,\qquad j=\mu+18,\qquad w=\mu+25,\qquad \mu'=\mu+32.
+\]
+A target block of type A has ones exactly at \(\ell,j+1,j+3\)
+within \([\mu,\mu')\). A block of type B has ones exactly at
+\(\ell,j+3\). Choose any collection of disjoint complete
+blocks of these types in the first \(k\) digits of \(U\).
+With their counts \(J_A,J_B\), one has
+\begin{equation}\label{eq:reflected-target-cubes}
+ \|G_{k,U}\|_{U^3}^8\le
+ \exp\!\left[-c\{J_A\|\theta_1\|^2+
+                    J_B\|2\theta_1-\theta_2\|^2\}\right],
+ \qquad c=4\cdot 2^{-128}.
+\end{equation}
+The statement holds at all integer rotation points
+and away from the finite coding boundaries for other targets.
+\end{theorem}
+
+\begin{proof}
+Fix four incoming words \(b_i<q_\mu\) and prescribe the
+four final digits \(\tau_i\in\{0,1\}\) at place \(\mu'-1\).
+The paired outgoing words are
+\(b_i+W_i^{(v)}+\tau_iq_{\mu'-1}\), \(v=1,2\), where the
+middle words \(W_i^{(v)}\) will be chosen below.
+They give whole refinement products of equal volume,
+and translation by \((W_i^{(2)}-W_i^{(1)})\alpha\) in each
+coordinate preserves the actual remaining tail.
+Write a point of either product as
+\(x_i=(b_i+W_i^{(v)})\alpha+y_i\pmod1\),
+with \(|y_i|\le2e_{\mu'-1}\).
+For a vertex \(\varepsilon\), write \(B_\varepsilon\),
+\(W_\varepsilon^{(v)}\), and \(Y_\varepsilon\) for
+the corresponding base-plus-increment sums of \(b_i,W_i^{(v)},y_i\).
+Write the target as \(U=(N_L+q_\ell+C)\alpha+Y_U\pmod1\),
+where \(N_L<q_\mu\) and \(|Y_U|\le e_{\mu'-1}\).
+Here \(C=q_{j+3}+q_{j+1}\) in type A and \(C=q_{j+3}\) in type B.
+The reflected vertex is
+\[
+   (R_\varepsilon+C-W_\varepsilon^{(v)})\alpha+
+        Y_U-Y_\varepsilon,\qquad
+        R_\varepsilon=q_\ell+N_L-B_\varepsilon .
+\]
+The original lower word satisfies \(B_\varepsilon<q_{\mu+4}\),
+and \(0<R_\varepsilon<q_{\ell+1}\).
+Every middle word appearing below, on either side,
+has its occupied indices in \([j-6,j+3]\).
+Thus the middle words concatenate legally with the lower words.
+Finally the tails have absolute value at most
+\(9e_{\mu'-1}=9\alpha^6 e_w<e_w\) and lie in
+\(\mathcal I_w(0)\). Apply \eqref{eq:reflection-tail-identity}
+to both sides. Its exceptional points pull back to a
+null set because the tails are nonconstant affine functions
+of the four free coordinates. All lower-word and upper-tail
+contributions agree between the pairings. This argument
+also covers a vertex whose reflected integer is negative.
+
+In type A take \(W_0^{(1)}=q_j\), \(W_0^{(2)}=q_{j+2}\),
+with common increments \(q_{j-4},q_{j-2},q_{j-5}\).
+Their complete sum is \(q_{j-1}\), while proper subsums
+have highest index at most \(j-2\) after normalization.
+The original digit sums therefore change only at the full
+vertex, by one. If \(X\) is the sum of the increments
+at a vertex, put \(Y=q_{j-1}-X\). The reflected middle
+words are \(q_{j+3}+Y\) and \(q_{j+2}+Y\), by the
+Fibonacci recurrence. Each word is a legal concatenation
+of a higher singleton and the same normalized \(Y\).
+The signed reflected digit sum stays fixed and the
+resulting phase change is \(\e(-\theta_1)\).
+
+In type B take \(W_0^{(1)}=0\), \(W_0^{(2)}=q_{j-4}\)
+and all three increments equal to \(q_{j-3}\).
+The occupied places relative to \(j\) are listed by
+the number \(t\) of increments used:
+\[
+\begin{array}{c@{\quad}l@{\quad}l@{\quad}l@{\quad}l}
+t&W^{(1)}&W^{(2)}&C-W^{(1)}&C-W^{(2)}\\ \hline
+0&\varnothing&-4&3&2,0,-2,-5\\
+1&-3&-2&2,0,-2&2,0,-3\\
+2&-2,-5&-1&2,0,-4&2,0\\
+3&-1,-5&-1,-3&2,-1,-3,-6&2,-1,-4
+\end{array}
+\]
+The identities are checked in the basis \(q_{j-6},q_{j-5}\),
+and the places in each column are legal. Applying
+the signed multiplicities \(1,-3,3,-1\) gives changes
+\(-2\) and \(1\) in the two digit sums. The phase is
+\(\e(-2\theta_1+\theta_2)\). For comparison, the type A
+pairing at this target would have phase
+\(\e(-\theta_1-\theta_2)\). Indeed the reflected words
+would be \(q_{j+2}+Y,q_j+Y\), with a carry in the latter
+only when \(X=0\). Thus for the diagonal half-integer
+pair the two choices have different cancellation behavior.
+
+Let \(T_b\) be the maximum modulus of a volume-normalized
+cube integral over a product of four intervals at depth \(b\).
+Then \(T_b\) is nondecreasing and bounded by one. In an
+outgoing last-digit group, the products have equal volume
+and their number is at most \(2^{128}\). The normalized
+integrals of the matched pair differ by the indicated
+phase. If the phase is \(\e(\phi)\), the bound for the
+pair is \(2|\cos\pi\phi|T_{\mu'}\). Bound the other terms
+by \(T_{\mu'}\) and average the groups by volume as before.
+The total contraction is at least \(4\|\phi\|^2/2^{128}\).
+Iterating on the chosen blocks gives
+\eqref{eq:reflected-target-cubes}.
+\end{proof}
+
+In a fixed higher-digit cylinder the integers enumerate the
+legal low words uniformly, with a possible fixed boundary
+digit dictated by the higher part. Divide the first \(k\)
+places after place 1 into disjoint blocks of length 32.
+Given all digits outside a block, the specified type A
+and type B words are allowed because both ends are zero.
+Each has conditional probability at least \(2^{-32}\).
+The same bound up to a fixed factor holds for Haar
+measure on the rotation circle, using the two possible
+interval lengths at the final depth.
+Let \(J\) count either chosen type among \(L\) blocks.
+Iterating conditional expectation of \(2^{-J}\) gives
+\(\E 2^{-J}\le(1-c_*)^L\) for some \(c_*>0\).
+Markov's inequality gives a linear count of each type
+outside an exponentially small fraction. Since
+\(\theta_1\) and \(2\theta_1-\theta_2\) can both be integral
+only for the trivial phase pair,
+\eqref{eq:reflected-target-cubes} is a pointwise power
+bound for every target with both linear counts.

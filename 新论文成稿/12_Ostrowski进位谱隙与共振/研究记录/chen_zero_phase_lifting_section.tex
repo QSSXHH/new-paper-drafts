@@ -1,0 +1,268 @@
+% Bibliography keys introduced by this subsection:
+% lichtman-goldbach: J. D. Lichtman, Primes in arithmetic progressions to
+% large moduli, and Goldbach beyond the square-root barrier, arXiv:2309.08522.
+% pascadi-distribution: A. Pascadi, On the exponents of distribution of
+% primes and smooth numbers, arXiv:2505.00653.
+% li-harman: R. Li, Primes in arithmetic progressions to large moduli and
+% refinements of Harman's sieve, arXiv:2602.20917v6.
+
+\subsection{A split level for the zero phase of the Chen sieve}
+\label{sec:chen-zero-phase-lifting}
+
+Keep \(N,z=N^\gamma,V_N(z)\) and \({\cal L}_N\) as in
+Section~\ref{sec:chen-prime-near-diagonal}. Let \(P(z)\) be the
+product of primes below \(z\) that do not divide \(N\), and put
+\[
+ E_N(k)=\pi(N;k,N)-\frac{\pi(N)}{\varphi(k)}
+ \qquad ((k,N)=1).
+\]
+In the middle-prime term the joint modulus is \(k=qd\), with
+\(q\ge z\) prime and \(d\mid P(z)\). Each \(k\) has at most one such
+representation. The usual upper Rosser coefficient has value one
+at \(d=1\). The large-residue estimate of
+\cite[Theorem~1.7]{lichtman-goldbach} allows \(a=N\). Its equal
+three-way split forces the coefficient to vanish on any modulus
+with a prime factor greater than the cube root of the level.
+We use the individual convolution estimate of that paper.
+The bounds of \cite[Theorems~1.3 and~5.4]{pascadi-distribution}
+have constants depending on \(a\), and
+\cite[Theorem~1.1]{li-harman} is formulated for a fixed residue.
+
+Write \(\chi=7/32\). For \(\nu\ge1\) set
+\[
+ L_\nu(u)=\min\left\{
+ \frac{1+u}{2},\
+ \frac{1-(3/2-2\chi)u}{1+\chi},\
+ 1-\frac{\nu\chi+3u}{2}\right\}.
+\]
+This is the exponent in \cite[(6.2)]{lichtman-goldbach}
+when \(|a|\le x^\nu\).
+
+\begin{lemma}[Small-prime lifting]\label{lem:chen-zero-phase-lifting}
+Fix \(0<\gamma\le u_-<u_+<1/3\) and \(L<2/3\) such that
+\[
+ 2u_+<L,\qquad L-u_+>\gamma,\qquad
+ L<\inf_{u\in[u_-,u_+]}L_1(u).
+\]
+For every fixed \(\varepsilon_0>0\), there are pointwise upper
+sieve polynomials \(U_q^*(v)=\sum_{d\mid v}\lambda_q^*(d)\)
+for \(\mathbf1_{(v,P(z))=1}\), for primes \(N^{u_-}\le q<N^{u_+}\)
+coprime to \(N\). Their divisor-bounded coefficients are supported
+on \(d\mid P(z),\,qd\le N^L\). Uniformly in \(N,q\), they satisfy
+\begin{align}
+ \sum_d\frac{\lambda_q^*(d)}{\varphi(d)}
+ &\le V_N(z)\left(F((L-\log_N q)/\gamma)+\varepsilon_0+o(1)\right),
+       \label{eq:chen-lifting-model}\\
+ \sum_{\substack{N^{u_-}\le q<N^{u_+}\\q\ {\rm prime},\ (q,N)=1}}
+       \ \sum_d\lambda_q^*(d)E_N(qd)
+ &\ll_{C,\varepsilon_0} N(\log N)^{-C}\qquad(C>0).
+       \label{eq:chen-lifting-error}
+\end{align}
+The coefficients in both estimates are those of the same
+pointwise upper polynomial.
+\end{lemma}
+
+\begin{proof}
+\emph{Construction and model bound.}
+Use finite bins on the \(\log_N\) scale for \(q\) and the sieve
+primes at least \(N^\sigma\), where \(0<\sigma\ll\rho\) and \(\rho>0\)
+is small. If \(u^+\) is the right endpoint of the \(q\)-bin, use
+the ordinary upper Rosser construction at level \(N^{L-u^+-\rho}\)
+on the primes in \([N^\sigma,z)\). In its odd-prefix test replace
+each prime \(p_i\) by the upper endpoint \(w(p_i)\) of its bin,
+maintaining the order \(p_1>\cdots>p_j\). Thus the tests are
+\[
+ w(p_1)\cdots w(p_{j-1})w(p_j)^3<N^{L-u^+-\rho}
+ \qquad(j\ {\rm odd}).
+\]
+The Buchstab tree stops by dropping a negative term when an odd
+prefix fails. It therefore gives a pointwise upper polynomial.
+Multiply by the indicator of sifting out primes below \(N^\sigma\).
+In each positive term replace that indicator by the fundamental
+lemma's upper weight at level \(N^\rho\), and in each negative term
+use the lower weight at the same level. This increases the
+polynomial pointwise and gives \(U_q^*\). The preceding odd test
+also bounds the product at an even prefix, so the joint modulus
+remains at most \(N^L\). This is the small-prime construction of
+\cite[Section~5]{lichtman-factorable} applied with the extra prime
+\(q\) fixed in its bin. Use the density-independent fundamental
+lemma weights of \cite[Theorem~19.1]{koukoulopoulos-primes}.
+
+In the independent model with probabilities \(1/(\ell-1)\) at
+the sieve primes, the unrounded large-prime polynomial has the
+usual \(F\)-bound, with the sieve product restricted to
+\([N^\sigma,z)\). Rounding changes a prefix only when its logarithmic
+size lies in an \(O_\sigma(\text{bin width})\) strip at the original
+cut. Fix all but one prime in the prefix and use Mertens' theorem
+on the resulting short logarithmic interval. There are at most
+\(L/\sigma\) primes in a retained term, and their reciprocal sums
+are bounded for fixed \(\sigma\). Thus the rounding cost, after
+multiplying by the small-prime sieve product, can be made arbitrarily
+small relative to \(V_N(z)\). The small-prime fundamental lemma
+error in the same units is
+\(O_\gamma(\sigma^{-2}(\rho/\sigma)^{-\rho/(2\sigma)})\).
+The two factors of \(\sigma^{-1}\) come from the ratio of sieve
+products and from the unsigned large-prime divisor sum. Choose
+\(\rho\), then \(\sigma\), then the bins to obtain
+\eqref{eq:chen-lifting-model}. The same argument bounds the upper
+polynomial's expectation by \(O(V_N(z))\) in the independent
+models with local probabilities \(1/\ell+O(\ell^{-2})\) used in
+the proof of Lemma~\ref{lem:chen-prime-near-diagonal}.
+
+\emph{Factoring a representative of each bin.}
+Freeze all the bins in a nonempty term and choose a squarefree
+representative \(k_0=q p_1\cdots p_r\) of its large-prime part.
+The assumption \(2u_+<L\) and the odd-prefix tests imply that
+the square of each prime, multiplied by all its predecessors
+in this decreasing list, is at most \(N^{L-\rho}\).
+For an even prefix of the \(p_i\) this follows from the preceding
+odd test and \(p_j\le p_{j-1}\).
+
+Work in a prime box of size \(x\ge N^{1-\delta_0}\) with
+\(\delta_0\) sufficiently small, so \(a=N\le x^\nu\) for
+\(\nu=1+2\delta_0\). Choose \(\vartheta>L\) just above \(L\),
+still strictly below \(L_\nu(\log_x q)\) in all boxes.
+Take \(D_*=x^{\vartheta-2\delta}\) with \(\delta>0\) small, so
+that \(D_*\) bounds the preceding support constraints.
+For a Heath--Brown short variable of length \(T\), put
+\(A=T x^{-\delta}\) with \(x^\delta\le A\le x^{1/3-\delta/2}\).
+If \(Aq\le D_*\), set \(d_2=q\) and split the remaining primes
+into boxes of capacities \(A\) and \(D_*/(Aq)\), obtaining \(d_1,d_3\).
+At each step the next prime squared is bounded by the product
+of the remaining capacities, so at least one box can take it.
+If \(Aq>D_*\), split the entire representative into boxes of
+capacities \(A,D_*/A\), obtaining \(d_1,d_2\), and put \(d_3=1\).
+This is the two-box branch indicated by
+\cite[Section~5.2 and Lemma~5.6]{pascadi-distribution}.
+
+In the first branch \(A^2d_2d_3^2\le D_*^2/q\le x^{1-4\delta}\).
+In the second it is at most \(AD_*\le x^{1-3\delta}\).
+In both branches the other two expressions in
+\cite[(6.3)]{lichtman-goldbach} satisfy
+\[
+ x^{\nu\chi}A d_1d_2^5d_3^2\le x^{\nu\chi}D_*^2q^3,\qquad
+ (Ad_3/d_2)^{2\chi}A d_1d_2^5d_3^2\le D_*^{2+2\chi}q^{3-4\chi}.
+\]
+For the second branch use \(D_*/A<q\). The definition of \(L_\nu\)
+bounds both right-hand sides by \(x^{2-4\delta}\).
+The split of the representative fixes which prime bins belong
+to each group. After appending the small-prime sieve weight to
+the third group, the whole bin is a genuine three-factor
+convolution. Repeated bin labels give the usual factorial
+multiplicity. Extending to independent choices in each label
+adds terms with a squared prime \(\ell^2\), \(\ell\ge N^\sigma\).
+Their total error is \(N^{1-\sigma+o(1)}\) by Brun--Titchmarsh
+and \(\sum_{\ell\ge N^\sigma}\ell^{-2}\ll N^{-\sigma}\).
+All prime factors in each group are restricted to be coprime to
+the common \(N\).
+
+\emph{The prime estimate.}
+Replacing \(A\) by \(T\), allowing the finite bin widths, and
+appending the factor at most \(N^\rho\) preserve fixed margins in
+\cite[Proposition~5.2]{lichtman-goldbach}, with its parameter
+\(\varepsilon\) much smaller than \(\delta\). Take \(\delta_0\)
+small enough that \(a=N<x^{1+\varepsilon}\).
+Apply that proposition in the Heath--Brown boxes with a variable
+in \([x^{3\delta},x^{1/3+\delta/4}]\), using the rough support,
+Siegel--Walfisz condition and interval separation of the proof of
+\cite[Theorem~1.7]{lichtman-goldbach}. For the other boxes all
+M\"obius variables are small and there are at most two large
+smooth variables, whose product is \(x^{1-O(\delta)}\).
+Apply \cite[Lemma~3.4 or Proposition~3.2]{lichtman-goldbach}
+for one or two such variables, respectively. The latter estimates
+the absolute sum of remainders uniformly in the residue, with
+room since \(L<2/3\). Summation over boxes and partial summation
+give \eqref{eq:chen-lifting-error}. The part \(p<N^{1-\delta_0}\)
+and the prime powers cost \(N^{1-c}\) for some \(c>0\), by the
+divisor bound. For the corresponding model terms use
+\(\sum_d|\lambda_q^*(d)|/\varphi(d)\ll(\log N)^{O(1)}\) and
+\(\sum_q1/(q-1)=O(1)\). Replacing the coprime prime count in the
+model by \(\pi(N)\) costs only logarithmic powers.
+A different split can be chosen for each \(T\) of the fixed
+upper polynomial.
+\end{proof}
+
+\paragraph{A positive conditional bracket with one remaining band.}
+Take \(\gamma=.108,\ b=.381\), and use the lower Rosser
+polynomial \(L_z\) at level \(N^{.499}\). The following are
+the joint levels \(N^L\) for the half-subtraction. The third
+column records the input used for the zero phase.
+\[
+\begin{array}{ccl}
+ \log_N q & L & \text{input}\\
+ {}[.108,.125) & .499 & \text{Bombieri--Vinogradov}\\
+ {}[.125,.219) & .560 & \text{Lemma~\ref{lem:chen-zero-phase-lifting}}\\
+ {}[.219,.225) & .551 & \text{Lemma~\ref{lem:chen-zero-phase-lifting}}\\
+ {}[.225,.230) & .544 & \text{Lemma~\ref{lem:chen-zero-phase-lifting}}\\
+ {}[.230,.330) & .560 & \text{remaining signed upper remainder}\\
+ {}[.330,.381) & .499 & \text{Bombieri--Vinogradov}
+\end{array}
+\]
+For the three lifted bands the respective minima of \(L_1\)
+are \( .562125,.553125,.545625\). Use the ordinary Rosser upper
+polynomial elsewhere. The all-large switched branch is empty.
+For the surviving branch put \(a_j=.108+j/100\) for
+\(0\le j\le13\) and
+\[
+ B_j=\min\{(1-a_j)/4,(1-2a_j)/3\}-1/2000 .
+\]
+Choose a separate Iwaniec upper sieve at level \(N^{B_j}\)
+and threshold \(N^{B_j/2}\) for \(a_{j-1}\le\log_N r<a_j\).
+The inequalities \(4B_j+a_j<1\), \(3B_j+2a_j<1\) allow
+Theorem~\ref{thm:factorable-switching} in every band.
+For the zero phase use the ordinary convolution form of
+Bombieri--Vinogradov with \(rs\) on one leg and the prime \(t\)
+on the other, as in Section~\ref{sec:chen-prime-target}.
+The order cut \(s\le t\) is separated by short multiplicative
+intervals of relative width \(\Delta=(\log N)^{-J}\).
+The exceptional products in the same interval number
+\(O(N^{.619}+\Delta N)\), by counting at most
+\(O(\sqrt{N/r}+\Delta N/r)\) pairs at fixed \(r\).
+Cauchy--Schwarz and fixed divisor moments absorb their sieve
+weights. Unit corrections from primes \(\ell\) in the switched
+product can occur only for \(\ell\ge z\) and cost
+\(O(N^{1-\gamma+o(1)})\).
+
+With \(L\) as in the table, the bracket in units of \({\cal L}_N\) is
+\begin{align}
+ \Phi={}&f(.499/\gamma)
+   -\frac12\sum_{[u_-,u_+)}\int_{u_-}^{u_+}
+                     F((L-u)/\gamma)\frac{du}{u}\nonumber\\
+ &-e^{\gamma_{\mathrm E}}\gamma
+   \sum_{j=1}^{13}\frac1{B_j}\int_{a_{j-1}}^{a_j}
+              \frac{\log((1-a-b)/b)}{a(1-a)}\,da .
+              \label{eq:chen-zero-phase-split-bracket}
+\end{align}
+The last sum uses the true ordered triple region in each band.
+Rational endpoint enclosures of the linear sieve delay equations
+and of the logarithm integrals give
+\(\Phi/(2e^{\gamma_{\mathrm E}})\in(0.00112673,0.00117908)\).
+In particular \(\Phi>0.0034\). With a level of \(.557\) in the
+remaining band it is still \(>0.001\), whereas \(.555\) there
+gives a negative bracket. The calculation is in
+\texttt{recalculate\_chen\_zero\_phase.py}.
+
+For the selected \(.560\) level a sufficient zero-phase input is
+\begin{equation}\label{eq:chen-zero-phase-remaining-band}
+ \sum_{\substack{N^{.230}\le q<N^{.330}\\q\ {\rm prime},\ (q,N)=1}}
+     \ \sum_{N^{.499}<qd\le N^{.560}}
+             \lambda^+_{q,z}(d)E_N(qd)
+       \le .002{\cal L}_N+o({\cal L}_N).
+\end{equation}
+The complementary moduli for this same weight are covered by
+Bombieri--Vinogradov. The half-subtraction pays half of
+\eqref{eq:chen-zero-phase-remaining-band}. The fixed model loss
+in \eqref{eq:chen-lifting-model} and the switched sieve constants
+can be chosen below the remaining margin.
+
+The other required input is cancellation in the separated sum of
+\eqref{eq:chen-prime-reduction} for each nontrivial digit phase,
+with the actual signed weight
+\(H=L_z-\tfrac12\sum_q\mathbf1_{q\mid v}U_q(v)\) from this table.
+The pointwise bounds and the model estimate for the lifted weights
+are precisely those used by the near-diagonal argument and the
+Buchstab reduction. The joint divisor support \(N^{.560}\)
+leaves a fixed margin in the integer Type~I estimate. These two
+inputs, followed by character inversion, suffice for a positive
+\(p+P_2\) count in every pair of fixed Fibonacci digit residue
+classes, for every sufficiently large even \(N\).

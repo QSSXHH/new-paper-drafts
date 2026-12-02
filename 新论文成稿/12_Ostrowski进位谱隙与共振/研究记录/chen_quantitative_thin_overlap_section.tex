@@ -1,0 +1,323 @@
+% Independent v0.31 module. Insert before the fixed-shift obstruction.
+% Exact exponent check: python -I -B -X utf8 check_chen_quantitative_thin_overlap.py
+
+\subsection{An explicit thin-overlap exponent for resonant digit moduli}
+\label{sec:chen-quantitative-thin-overlap}
+
+Use the fixed eventually periodic numeration, \(g,d,m_0,M_0\),
+\({\cal M}_N\) and \(R_{z,M_0}\) from
+Theorem~\ref{thm:chen-actual-overlap-lower}.
+The modulus is called resonant here when \(m_0\mid g\), so that
+\(d=m_0\) and every digit character is resolved by the
+finite rotation colours.
+
+\begin{theorem}\label{thm:chen-quantitative-thin-overlap}
+When \(m_0\mid g\), the lower bound
+\eqref{eq:chen-haar-overlap-bound} holds with the explicit
+absolute error \(O_{\alpha,m_0,M_0}(N^{1-.000063})\).
+In particular overlaps at least \(N^{-.000060}\) give
+a lower bound of the full stated main-term order
+uniformly in the target and prescribed classes.
+The rotation harmonics in this proof extend through
+\(|h|\le N^{.000085}\).
+
+For general fixed \(m_0\), the same explicit exponents
+apply to the resonant terms. The absolute error for the
+whole count is \(O(N^{1-.000063}+N^{1-c_{\rm dig}})\),
+where \(c_{\rm dig}>0\) is any suitably reduced common
+power from the existing nonresonant digit estimates on
+the original and switched sums.
+\end{theorem}
+
+We first give an exact separation of the switched
+factor restrictions, then choose the additive scales.
+
+\begin{lemma}[Exact separation of logarithmic cuts]
+\label{lem:chen-quantitative-log-cuts}
+Suppose \(n_1,\ldots,n_j\) are positive integers at most
+\(N^{C_0}\), with \(j,C_0\) fixed.
+The indicator of any fixed finite list of weak or strict
+rational linear inequalities in
+\(\log n_1,\ldots,\log n_j,\log N\)
+is a linear combination of products of functions of the
+individual \(n_i\), each of modulus at most one.
+The total absolute coefficient sum is
+\(O((\log N)^B)\) for some fixed \(B\).
+The representation is exact, including equalities.
+\end{lemma}
+
+\begin{proof}
+Clear denominators in one inequality, so its two logarithmic
+sides are logs of positive integers at most \(N^C\)
+for some fixed \(C\). A nonzero difference between those
+logs has magnitude at least a constant times \(N^{-C}\).
+Set \(L=\lceil N^{2C+2}\rceil\), and replace each
+\(L\log n_i\) and \(L\log N\) by its integer part.
+The rounded linear combination has \(O(1)\) error.
+Consequently the true positive, negative and zero cases
+are distinguished respectively by the rounded value
+above, below or within a fixed bounded interval.
+For either a strict or weak inequality the accepted
+integer values form an interval.
+Embed the whole range of the rounded combination in a
+cyclic group of polynomial size in \(N\), larger than
+twice that range. The discrete Fourier coefficients
+of an interval have absolute sum \(O(\log N)\).
+Each character of the rounded combination factors into
+the individual \(n_i\) functions and a constant depending
+on \(N\). Multiply these expansions for the finitely
+many inequalities.
+\end{proof}
+
+\paragraph{Uniform additive kernels.}
+Write
+\[
+       \sigma=.000085,\qquad L_{\rm ET}=N^{.000135}.
+\]
+For the nonzero rotation frequencies
+\(\lambda=h\alpha/d+j/M_0\), \(1\le |h|\le N^\sigma\),
+the spacing argument in
+Lemma~\ref{lem:chen-window-rotation-mean} gives
+\[
+ \sum_{1\le t\le Y}\|l\lambda t\|^{-1}
+        \ll N^{\sigma+o(1)}|l|Y
+                     \qquad(Y\le N^{O(1)}).
+\]
+For \(|l|\le L_{\rm ET}\) the two bounds on the Fourier
+mean of \(\lambda q^2 w\) from that lemma are
+\begin{equation}\label{eq:chen-quantitative-angular-bounds}
+ \begin{split}
+ &N^{.000220+o(1)}Q^2/W,\\
+ &\left(Q^{-1}+N^{.000220+o(1)}/W\right)^{1/2}.
+ \end{split}
+\end{equation}
+The first averages linearly in \(w\); the second uses
+the divisor count for \(q^2-q'^2\).
+We use two regimes.
+
+In a full-square product sum with shorter scale \(M\),
+longer scale \(R\), and modulus scale \(Q\), assume
+\begin{equation}\label{eq:chen-quantitative-square-window}
+ M,R\ge N^{.33},\qquad W\asymp M/Q,\quad K\asymp R/Q,
+                         \qquad W,K\ge N^{.00049}.
+\end{equation}
+If \(Q\le N^{.05}\), then \(W\ge N^{.28-o(1)}\), and
+the first bound in \eqref{eq:chen-quantitative-angular-bounds}
+is sufficient. Otherwise the square root of \(Q^{-1}\)
+is small, and the other term gives a saving exponent at
+least \((.00049-.000220)/2=.000135\), before \(o(1)\).
+Erd\H{o}s--Tur\'an at \(L_{\rm ET}\) and the geometric-kernel
+levels therefore give
+\begin{equation}\label{eq:chen-quantitative-kernel}
+        \mathbb E_{q\sim Q,\,w\le W}G_K(\lambda q^2w)
+                               \ll N^{-.000132}.
+\end{equation}
+The same bound holds in the second regime
+\[
+          W\ge N^{.00100-o(1)},\qquad
+          K\ge N^{.00058-o(1)},\qquad 1\le Q\le N^{O(1)}.
+\]
+For \(Q\le N^{.00028}\) the first bound saves at least
+\(.00100-.000220-2(.00028)=.000220\), before \(o(1)\).
+For larger \(Q\) the diagonal Fourier saving is at
+least \(.000140\), and the off-diagonal saving is
+stronger. The same Fourier cutoff therefore gives
+\eqref{eq:chen-quantitative-kernel}.
+
+In the first regime, the two Cauchy--Schwarz steps of
+Lemma~\ref{lem:chen-window-type-one-two} give the bound
+\[
+                         O(RM N^{-.000066+o(1)}).
+\]
+The normalized diagonal cost \(Q/M\) in the square
+is at most \(N^{-.00049+o(1)}\).
+For the nested cofactor range require the strict
+outer, inner and joined progression margins to be at
+least \(.00058\) in \eqref{eq:chen-nested-scale}.
+In Lemma~\ref{lem:chen-window-nested} choose the short
+displacement exponent \(\rho=.00032\).
+The geometric opening in its proof allows this choice
+because \(\rho<a-\gamma\), \(\rho/2<\beta\), and
+\(\gamma+2\beta<b\) in the notation of
+\eqref{eq:chen-nested-scale}.
+For common cofactor \(G\ge N^{.00016}\) the normalized
+square costs \(O(G^{-1}N^{o(1)})\).
+For \(G<N^{.00016}\), the merged scales have
+\[
+ \begin{aligned}
+ \log_N(E_G^2 U_G)&\ge 2(.00058)+.00032-3(.00016)+o(1)
+                       =.00100+o(1),\\
+ \log_N K_G&\ge .00058+o(1).
+ \end{aligned}
+\]
+Apply the second regime to \(q=og\) and \(w=f f'|u|\).
+The opening's diagonal costs \(N^{-.00032+o(1)}\)
+before the square root. This gives the same
+\(O(RM N^{-.000066+o(1)})\) bound as in the full-square case.
+All right interval restrictions and divisor weights
+are allowed as in those lemmas.
+
+\paragraph{Prime sums on the actual right words.}
+For moduli up to \(N^{.33295}\) take
+\(U=V=N^{.333445}\) in Vaughan's identity.
+The Type~I period exponent is at most \(.99984\).
+The direct geometric Type~I error, including the
+\(|h|\) factor, is \(N^{.999925+o(1)}\).
+Both Type~II legs have exponent at least
+\(.333445+o(1)\), so their lengths divided by the
+modulus are at least \(N^{.00049}\) for sufficiently
+large \(N\). Thus \eqref{eq:chen-quantitative-square-window}
+applies. This covers both the true small right words
+and the lower sieve of exponent \(.3329\).
+
+For all remaining true words up to \(N^{.499}\),
+use the same tail-gap lemma
+\ref{lem:chen-rosser-tail-gaps} as in
+Theorem~\ref{thm:chen-true-rosser-prime-phase}.
+In its proof use the quantitative parameters
+\begin{equation}\label{eq:chen-quantitative-parameters}
+ \begin{gathered}
+ \chi_0=.9999,\quad \delta_0=.0006,\quad K_0=.499,\quad
+ u=.0009,\quad \nu=.49965,\quad v=.49975,\\
+ A=.16825,\quad B_* =.3327,\qquad \omega=.0001 .
+ \end{gathered}
+\end{equation}
+Omit \(n<N^{.99993}\) at absolute cost
+\(N^{.99993+o(1)}\) by the divisor bound.
+This guarantees \(a+b\ge\chi_0\) on the retained dyadic
+product supports, including after regrouping.
+The initial Type~I period exponent is \(.99965\).
+If both legs exceed \(N^\nu\), their modulus ratios
+are at least \(N^{.00049}\) with strict room.
+In the other boxes the short exponent is
+\(u-o(1)\le a\le\nu\).
+
+Here the word exponent \(\kappa>.33295\) and the
+distinguished exponent \(Q\le .332\), so the small-prime
+exponent sum \(\beta=\kappa-Q>.00095\).
+The actual subset sums have gaps at most \(.499-\kappa\).
+For the low short range the outer-factor divisor windows
+with margin \(\delta_0\) cover continuously from
+\(\delta_0\) to at least
+\[
+                 \chi_0-.499-.332-\delta_0=.16830.
+\]
+Their width exceeds the maximum gap by at least
+\(\chi_0-2(.499)-2\delta_0=.00070\).
+Since \(u>\delta_0\), this covers every \(a\le A\)
+that occurs. For \(a\in[B_*,\nu]\), use the inner
+factor interval
+\[
+ [\,\max(\delta_0,\kappa-a+\delta_0),\
+                      \chi_0-\kappa-a-\delta_0\,].
+\]
+Its lower endpoint is at most \(\beta\), since
+\(a\ge Q+\delta_0\), and its width exceeds the
+maximum subset gap by at least
+\(\chi_0-.499-\nu-2\delta_0=.00005\).
+It meets the actual subset sums just as in the
+proof of Theorem~\ref{thm:chen-true-rosser-prime-phase}.
+The exact exponent margins \(\delta_0\) leave
+\(.00058\) after dyadic subdivision.
+
+For \(A<a<B_*\), use the second Vaughan cutoff
+\(w(a)=B_*-a+\omega\) from
+\eqref{eq:chen-adaptive-second-cutoff}.
+The second Type~I period exponent is at most
+\(2B_*-A+.499+2\omega=.99635\), and
+\(3B_*<\chi_0\).
+The smaller regrouped leg exceeds \(N^{B_*}\)
+by a strict power and either lies in the high
+divisor windows or has exponent above \(\nu\).
+The original factor cut in each such regrouping is
+separated as in the proof of
+Proposition~\ref{prop:chen-adaptive-vaughan-window}.
+This preserves the fixed additive phase on the product.
+The usual dyadic sums and removal of higher prime
+powers now give, uniformly through the stated
+harmonic bound, the true prime-side error
+\[
+                          O(N^{1-.000066+o(1)}).
+\]
+The arguments include arbitrary allowed right
+subfamilies and every original signed coefficient.
+
+\paragraph{The additive switched terms.}
+Keep the literal prime triple sets of
+Proposition~\ref{prop:chen-full-square-budget}
+with their stipulated order and factor-size restrictions.
+Omit actual representations from \(v<N^{.9999}\)
+at cost \(O(N^{.9999})\).
+The fixed level cells of that proposition have rational
+endpoints. With \(t=\log p_3/\log v\) on an ordered
+triple, their constraints are rational linear
+inequalities in the three prime logarithms and
+\(\log N\). The order and all fixed power cutoffs
+are of the same form.
+For the nonzero terms, use
+Lemma~\ref{lem:chen-quantitative-log-cuts} on each
+dyadic triple box meeting the relevant cell.
+Every summand in its Fourier expansion is a product
+of separate prime coefficients.
+Grouping the two smaller prime factors preserves
+the fixed divisor bound.
+The shortest dyadic leg in a box meeting the constraints
+has exponent at least
+\(.9999\min(t_-,1-t_+)+o(1)\).
+The largest modulus exponent in that cell is
+\(\min(.498,.998\min(t_-,1-t_+))\), and
+\(\min(t_-,1-t_+)\ge .332\).
+Thus the modulus-ratio exponent is at least
+\((.9999-.998)(.332)+o(1)=.0006308+o(1)\).
+Both hypotheses in \eqref{eq:chen-quantitative-square-window}
+hold.
+There are only logarithmically many dyadic boxes and
+the exact factor separations cost logarithms.
+For the pure rotation phases this gives
+\(O(N^{1-.000066+o(1)})\) on the switched sums as well.
+For the nonresonant digit phases one may use their
+existing full-square theorem with the same exact
+factor separations.
+
+\begin{proof}[Proof of Theorem~\ref{thm:chen-quantitative-thin-overlap}]
+Repeat the proof of Theorem~\ref{thm:chen-actual-overlap-lower}
+with erosion scale \(N^{-.000070}\) and maximum harmonic
+\(N^{.000085}\).
+The fixed number of open overlap components gives
+area error \(O(N^{-.000070})\).
+For the Fourier tail the product of erosion scale
+and harmonic cutoff is \(N^{.000015}\), so a
+fixed sufficiently smooth kernel gives pointwise
+error \(O(N^{-10})\).
+The retained absolute coefficient sum is \(O(\log N)\).
+
+For \(m_0\mid g\), every weighted digit term is a
+rotation term or its mean.
+The estimates above give all nonzero frequencies
+with strict room for the error exponent \(.000063\).
+The zero frequency uses the original prime and
+convolution Bombieri--Vinogradov calculation
+and the original polylogarithmic boxes, with the
+fixed congruence \(r\bmod M_0\).
+Its relative errors are multiplied by the minorant's
+mean and are absorbed by the fixed \(.005210\)
+budget, exactly as in
+Theorem~\ref{thm:chen-actual-overlap-lower}.
+No zero-frequency distribution error is assigned
+a power saving on its own.
+The other discarded terms and area error save
+more than \(.000063\).
+Summing the disjoint double-unit progressions gives
+the bound with the unmodified Haar overlaps.
+
+For mixed moduli, the same exact minorant is used
+before expanding the digit characters.
+Each nonresonant term uses its proven, twist-uniform
+power bound on the original and switched sums.
+After the fixed sums over digit characters and
+logarithmic coefficient costs, retain any common
+smaller exponent \(c_{\rm dig}>0\).
+This gives the stated extra absolute error.
+The argument assigns no explicit numerical value
+to \(c_{\rm dig}\).
+\end{proof}

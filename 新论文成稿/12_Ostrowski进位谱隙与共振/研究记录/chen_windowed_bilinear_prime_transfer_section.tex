@@ -1,0 +1,288 @@
+% Independent module. Place after the dyadic high-arc subsection.
+% The Heath-Brown bibliography entry is given at the end.
+\subsection{Bilinear estimates with the rotation window retained}
+\label{sec:chen-windowed-bilinear-transfer}
+
+For \(A\ge1\), set \(\mathcal D_A(u)=\min(A,\|u\|^{-1})\), with
+\(\mathcal D_A(0)=A\). We will estimate a prime sum after taking its
+angular Fourier combination. In the bilinear terms the equal angular
+frequencies use one rational approximation at a time. The unequal
+frequencies reduce to an integer product and a single rotation sum.
+
+\begin{lemma}[A truncated reciprocal norm on a finite-type rotation]
+\label{lem:chen-windowed-reciprocal-rotation}
+Suppose that \(\|n\theta\|\gg_\theta n^{-\tau}\) for all \(n\ge1\),
+where \(\tau\ge1\). For every interval of \(R\) consecutive integers
+and every \(u\in\mathbb R\),
+\begin{equation}\label{eq:chen-windowed-reciprocal-rotation}
+ \sum_k\mathcal D_A(u+k\theta)
+ \ll_\theta (R+A+(AR)^{\tau/(\tau+1)})\log(2AR).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose consecutive convergent denominators \(q\le R<q'\) of
+\(\theta\). Each block of \(q\) consecutive points lies within \(1/q\)
+of a translated permutation of the \(q\)-point grid. For a circle
+interval of length \(z\) it therefore has at most \(qz+O(1)\) hits.
+Cover the \(R\) points by full blocks and integrate the interval
+count against the layers of \(\mathcal D_A\). This gives
+\(\ll (R+AR/q)\log(2AR)\). By the best approximation property,
+the same \(R\) points are mutually separated by
+\(\|q\theta\|\gg 1/q'\). This gives \(\ll(A+q')\log(2AR)\).
+The hypothesis gives \(q'\ll_\theta q^\tau\). Taking the smaller
+estimate and using
+\(\min(AR/q,q^\tau)\le(AR)^{\tau/(\tau+1)}\) proves the lemma.
+\end{proof}
+
+\begin{lemma}[A rational-arc geometric-sum bound]
+\label{lem:chen-windowed-reciprocal-rational}
+Let \(M,L\ge1\), \(ML\asymp x\), \(L\ll\sqrt x\), and let
+\(\alpha=a/q+v\), \((a,q)=1\), \(q\ll\sqrt x\),
+\(|v|\ll(q\sqrt x)^{-1}\). Write \(B=q(1+x|v|)\). For each fixed
+\(C>0\),
+\begin{equation}\label{eq:chen-windowed-reciprocal-rational}
+ \sum_{1\le d\le CL}\mathcal D_M(d\alpha)
+ \ll (x/B+L+q)\log(2x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the residue \(r\equiv ad\pmod q\) with \(|r|\le q/2\), the
+displacement \(vd\) has size \(O(1/q)\). Consequently all residues
+with \(|r|\) above a fixed constant cost
+\(O((L/q+1)q\log(2q))\) in total. The remaining residues are a
+bounded number. If \(q|v|CL\le1/2\), their nonzero residues also cost
+\(O(L+q)\), and the multiples \(d=qj>0\) cost
+\[
+ \ll \min(ML/q,\, (q|v|)^{-1}\log(2x))\ll (x/B)\log(2x).
+\]
+Here the second entry of the minimum is infinite when \(v=0\).
+If \(q|v|CL>1/2\), within each remaining residue the numbers
+\(r/q+vd\) have successive spacing \(q|v|\gg 1/L\) and their range
+has bounded length. Splitting at the nearest integers and summing
+reciprocal distances gives \(O(M+L\log(2x))\) per residue.
+In this case \(q|v|\ll x^{-1/2}\) forces \(L\gg\sqrt x\), so
+\(M\ll L\) and this fits the claimed estimate.
+\end{proof}
+
+\begin{proposition}[Minor arcs for a rotation-window prime sum]
+\label{prop:chen-windowed-minor-primes}
+Keep the finite-type assumption of Lemma~\ref{lem:chen-windowed-reciprocal-rotation}.
+Let \(D\) be fixed and put
+\[
+ S_j(\alpha)=\sum_{\substack{p\le X\\p\equiv j\bmod D}}
+        (\log p)\e(p\alpha).
+\]
+Let \(1\le H\le X\), \(0<w\le1\), and
+\(|c_h|\ll w\), \(\sum_{|h|\le H}|c_h|\ll X^{o(1)}\).
+Let \(\mathfrak P_P\) denote the ordinary arcs of denominator \(q\le P\)
+and radius \(2P/(qX)\), together with their \(b/D\) translates.
+For \(1\le P\le X^{1/3}\)
+and any subset \(\mathcal A\subseteq[-H,H]\cap\mathbb Z\) such that
+\(\xi+h\theta\notin\mathfrak P_P\) for all \(h\in\mathcal A\), we have
+\begin{equation}\label{eq:chen-windowed-minor-primes}
+ \left|\sum_{h\in\mathcal A}c_h S_j(\xi+h\theta)\right|
+ \ll X^{o(1)}\left(
+ X^{2/3}+\frac X P+
+ \left[Xw\left(\frac X P+X^{2/3}+H X^{1/2}
+                 +(HX)^{\tau/(\tau+1)}\right)\right]^{1/2}\right).
+\end{equation}
+When the only frequency is \(h=0\) and its coefficient is one, the
+corresponding bound is \(X^{1+o(1)}P^{-1/2}\).
+\end{proposition}
+
+\begin{proof}
+The fixed progression expands into the \(D\) additive translates.
+For every such translate write \(\xi'\) for the translated argument.
+The points \(\xi'+h\theta\) are outside the ordinary arcs of height
+\(P\). We may use \(\Lambda(n)\) in place of the primes, at total
+cost \(X^{1/2+o(1)}\) for prime powers, and discard \(n\le X^{2/3}\)
+at cost \(X^{2/3+o(1)}\). Divide the remaining integers into
+intervals \(x<n\le 2x\) with \(x\gg X^{2/3}\), truncating the
+endpoints as necessary.
+
+Apply the order-three Heath-Brown identity
+\cite[\S2]{heath-brown-generalized-vaughan-identity}, with M\"obius
+variables at most \(X^{1/3}\), and divide the variables into dyadic
+intervals. For clarity, the identity up to \(X\) follows by expanding
+\(-\zeta'(s)/\zeta(s)\) times \(1-(1-\zeta(s)M_X(s))^3\), with
+\(M_X(s)=\sum_{n\le X^{1/3}}\mu(n)n^{-s}\). The omitted cube has no
+coefficients up to \(X\). The products have at most six variables,
+each with coefficient \(\mu(n)\) truncated at \(X^{1/3}\), \(1\),
+or \(\log n\). Write \(Z\asymp x\) for the product of the dyadic
+lengths in a nonempty box. If a variable has length \(>Z^{2/3}\),
+it is an original variable with coefficient \(1\) or \(\log n\).
+Otherwise the variables split into groups of lengths between
+\(Z^{1/3}\) and \(Z^{2/3}\). Indeed, take a single factor in this
+range if there is one. If all lengths are smaller than \(Z^{1/3}\),
+accumulate factors until their product first reaches \(Z^{1/3}\).
+Denote the group lengths by \(M,L\), using \(M\ge L\).
+The coefficients after grouping are \(O(X^{o(1)})\) by the divisor
+bound and the number of boxes is \(X^{o(1)}\).
+
+For each \(h\in\mathcal A\), choose a Dirichlet approximant
+\(\xi'+h\theta=a_h/q_h+v_h\) of scale \(\sqrt x\). Then
+\(q_h\ll\sqrt x\), \(|v_h|\ll(q_h\sqrt x)^{-1}\) and
+\begin{equation}\label{eq:chen-windowed-minor-height}
+ B_h=q_h(1+x|v_h|)\gg Px/X.
+\end{equation}
+In fact a lower height would put the point on an ordinary arc at
+scale \(X\). When the original long variable has coefficient \(1\)
+or \(\log n\), sum it by a geometric progression and partial
+summation. The short length satisfies \(L\ll x^{1/3}\). Apply
+Lemma~\ref{lem:chen-windowed-reciprocal-rational} to the positive
+short variable and then sum \(|c_h|\).
+This contribution is \(\ll X^{o(1)}(X/P+\sqrt X)\).
+
+For a bilinear box, use Cauchy's inequality in the longer variable
+\(m\) and expand the two short variables \(l,l'\) and the angular
+frequencies \(h,h'\). The product cutoffs leave an interval in \(m\)
+for each \(l,l'\), given by the intersection of the two original
+intervals and the dyadic support of \(m\). Thus the square is bounded
+by
+\begin{equation}\label{eq:chen-windowed-bilinear-cauchy}
+ X^{o(1)}M\sum_{l,l'\asymp L}\sum_{h,h'\in\mathcal A}
+  |c_hc_{h'}|\,
+  \mathcal D_M\bigl(\xi'(l-l')+\theta(hl-h'l')\bigr).
+\end{equation}
+For \(h=h'\), use \(d=l-l'\), with \(O(L)\) pairs per \(d\).
+The contribution at \(d=0\) uses \(\mathcal D_M(0)=M\).
+All \(d\ne0\) satisfy
+\eqref{eq:chen-windowed-reciprocal-rational} with \(B=B_h\).
+Since \(\sum |c_h|^2\ll w X^{o(1)}\), the resulting bound is
+\(X^{o(1)}MLw(X/P+M+\sqrt X)\).
+
+For \(h\ne h'\), fix \(d=l-l'\), \(h\), and \(k=hl-h'l'\).
+The exact identity
+\begin{equation}\label{eq:chen-windowed-divisor-identity}
+                  k-hd=(h-h')l'\ne0
+\end{equation}
+gives at most \(X^{o(1)}\) choices of \((h',l')\), since every
+positive divisor \(l'\) of \(|k-hd|\) determines \(h'\), and then
+\(l=l'+d\). Use \(|c_{h'}|\ll w\) and sum \(|c_h|\). The integers
+\(k\) all lie in a consecutive interval of length \(O(HL)\).
+By Lemma~\ref{lem:chen-windowed-reciprocal-rotation}, uniformly in
+the starting phase \(\xi'd\), this part of
+\eqref{eq:chen-windowed-bilinear-cauchy} is at most
+\begin{equation}\label{eq:chen-windowed-off-angular}
+ X^{o(1)} MLw\bigl(HL+M+(HML)^{\tau/(\tau+1)}\bigr).
+\end{equation}
+This also covers \(d=0\). Combining the two parts, using
+\(M\ll X^{2/3}\), \(L\ll\sqrt X\), and summing the boxes proves
+\eqref{eq:chen-windowed-minor-primes}. With only \(h=0\) the
+unequal-frequency term is absent. The resulting estimate is
+\(X^{1+o(1)}P^{-1/2}\) for \(P\le X^{1/3}\).
+\end{proof}
+
+\begin{theorem}[Fixed-angle prime transfer to the quarter-power range]
+\label{thm:chen-windowed-bilinear-transfer}
+Suppose that \(\|n\theta\|\gg_\theta n^{-\tau}\) for \(n\ge1\), with
+\(\tau\ge1\). For every fixed \(0<\beta<1/(2\tau+2)\), the conclusion of
+Theorem~\ref{thm:chen-short-window-prime-transfer} holds uniformly for
+\(X^{-\beta}\le w\le1\) and for the bounded unions of intervals and
+fixed progressions there. If also \(\beta<1/(3\tau+1)\), the
+boundary-band and full-superlevel conclusions of
+Corollary~\ref{cor:chen-plane-cover-prime-band} hold. In particular both
+statements hold for every fixed \(\beta<1/4\) at each badly approximable
+angle and each algebraic irrational angle, and almost surely for a
+fixed pair of rotation arc unions.
+\end{theorem}
+
+\begin{proof}
+Choose \(\eta>0\) so that \(b=\beta+\eta<1/(2\tau+2)\). Put
+\(P_0=X^b\), smooth the angular inner and outer bounds on scale
+\(wX^{-\eta/2}\), and truncate at \(H=\lceil w^{-1}X^\eta\rceil
+\ll X^b\). Since \(w\ge X^{-\beta}\), the coefficients satisfy
+\(|c_{j,h}|\ll\min(w,(1+|h|)^{-1})\) and
+\(\sum_h|c_{j,h}|^2\ll w\). The omitted tails save arbitrarily large
+powers of \(X\). As in Theorem~\ref{thm:chen-plane-cover-prime-transfer},
+write \(T_j=M_j+U_j\), assigning \(h\) to \(M_j\) if
+\(\xi+h\theta\in\mathfrak P_{P_0}\). For every \(\xi\) the complementary
+set is allowed in Proposition~\ref{prop:chen-windowed-minor-primes}.
+Each of the four quantities inside its square-root brackets saves a
+power over \(Xw\). For \(HX^{1/2}\) and \((HX)^{\tau/(\tau+1)}\),
+respectively, this follows from
+\[
+ 2\beta+\eta<\tfrac12,
+ \qquad (2\tau+1)\beta+\tau\eta<1,
+\]
+both implied by \((2\tau+2)b<1\). For \(X/P_0\) and \(X^{2/3}\)
+it follows from \(b>\beta\) and \(\beta<1/4\). Therefore
+\(\|U_j\|_\infty\ll X^{1-c}w\) for some fixed \(c>0\).
+
+At the scale \(P_0\), the bounds \(4b<1\) and \((2\tau+1)b<1\)
+give shifted multiplicity \(X^{o(1)}\) by
+Lemma~\ref{lem:chen-plane-cover-rotation}. Parseval and the rotation
+discrepancy bound give \(\|T_j\|_2+\|M_j\|_2\ll (Xw)^{1/2}X^{o(1)}\).
+Here the discrepancy error \(X^{1-1/\tau+o(1)}\) is smaller than
+\(Xw\) by a power. If two different harmonics hit these low arcs with
+denominators \(q,q'\), then
+\[
+ X\ll_D H^\tau P_0^{\tau+2}\min(q,q')^\tau .
+\]
+Thus both denominators exceed \(X^{2\ell}\) for some fixed
+\(0<\ell<b/2\), since \((2\tau+2)b<1\). Such witnesses are outside the
+translated arcs of height \(X^\ell\): translating a reduced denominator
+by \(b'/D\) changes it by at most a factor \(D\), and distinct reduced
+centres of denominator \(O_D(P_0)\) cannot both approximate one point
+with arc height \(O_D(P_0)\) since \(P_0^2=o(X)\).
+The single-frequency bound in Proposition~\ref{prop:chen-windowed-minor-primes}
+therefore gives size \(O(wX^{1-\ell/2+o(1)})\) for either weighted
+summand in a cross term of \(M_rM_s\). Using the shifted multiplicity
+and Parseval for the other leg, the squared \(L^2\) norm of the cross
+terms is \(O(X^{3-\ell+o(1)}w^3)\).
+
+Completing the equal-harmonic terms across the ordinary minor arcs
+costs \(O(X^{3-b+o(1)}w^2)\) in squared norm, by the single-frequency
+bound at \(P_0\), Parseval, and \(\sum_h|c_{r,h}c_{s,h}|\ll w\).
+The products containing \(U_j\) also save a power over \(X^3w^3\),
+using its supremum and the \(L^2\) bounds. The completed diagonal
+has Fourier coefficient equal to the angular convolution times
+\(W(N)\), with negligible tail. Taking coefficients and applying
+Chebyshev gives the absolute transfer error and exceptional count
+of Theorem~\ref{thm:chen-short-window-prime-transfer}. The angular
+inner and outer bounds change the convolution by
+\(O(wX^{-\eta/2})\), which remains acceptable after multiplication
+by \(W(N)\ll X^{1+o(1)}\).
+
+For the boundary and superlevel conclusions, use
+Proposition~\ref{prop:chen-base-by-dyadic-collisions} and the same
+endpoint trimming and dyadic summation as in
+Corollary~\ref{cor:chen-plane-cover-prime-band}. Roth's theorem
+\cite{roth-algebraic-approximations} and Borel--Cantelli give the
+finite-type condition with any fixed \(\tau>1\) for the respective
+angle classes.
+\end{proof}
+
+\begin{corollary}[One restricted prime at every scale]
+\label{cor:chen-windowed-one-sided-primes}
+Keep the hypotheses and width range of
+Theorem~\ref{thm:chen-windowed-bilinear-transfer}. Let \(R_I(N)\) count
+weighted prime pairs in the fixed progressions with \(v(p)\in I\)
+on the first prime only. There is a fixed \(\rho>0\) such that
+\[
+        R_I(N)=|I|W(N)+O(X^{1-\rho}w)
+\]
+outside \(O(X^{1-\rho})\) targets in \(X/2<N\le X\), uniformly in \(I,w\).
+When \(|I|\asymp w\), each good admissible target has
+\(\gg_{\varepsilon,D} X^{1-\varepsilon}w/(\log X)^2\) ordered pairs for
+every fixed \(\varepsilon>0\), after decreasing \(\rho\) if necessary.
+\end{corollary}
+
+\begin{proof}
+Partition the circle into \(\lceil1/w\rceil\) equal half-open intervals
+\(J_i\) and apply Theorem~\ref{thm:chen-windowed-bilinear-transfer} to
+each pair \((I,J_i)\). The union of the exceptions is
+\(O(X^{1-\rho})\). For a fixed target only \(O(1)\) of these intervals
+intersect \((N+2)\theta-I\), since \(I\) has \(O(1)\) components
+of total length \(O(w)\). Hence only \(O(1)\) errors enter the sum of
+the two-window formulas, whose main terms sum to \(|I|W(N)\).
+The ordinary base on the whole circle, with its small exponent chosen
+to absorb the transfer error, gives the lower bound.
+\end{proof}
+
+% \bibitem{heath-brown-generalized-vaughan-identity}
+% D. R. Heath-Brown, Prime numbers in short intervals and a generalized
+% Vaughan identity, \emph{Canad. J. Math.} 34 (1982), 1365--1377.
+% \href{https://doi.org/10.4153/CJM-1982-095-9}{DOI}.

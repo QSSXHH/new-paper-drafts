@@ -1,0 +1,153 @@
+\subsection{A near-diagonal bound for the prime-side sieve weights}
+\label{sec:chen-prime-near-diagonal}
+
+Let \(N\) be even. Fix \(0<\gamma<b<1/2\) and
+\(\gamma+b<\vartheta<2/3\), and write \(z=N^\gamma\),
+\(y=N^b\), \(D=N^\vartheta\) and
+\[
+ V_N(z)=\prod_{\ell<z,\ \ell\nmid N}
+             \left(1-\frac1{\ell-1}\right),
+ \qquad {\cal L}_N=\frac{NV_N(z)}{\log N}.
+\]
+Let \(U_z,L_z\) be pointwise upper and lower linear sieve
+divisor sums at level \(D\) on the primes \(\ell<z\) with
+\(\ell\nmid N\). For \(z\le q<y\) prime to \(N\), let \(U_{q,z}\)
+be the corresponding upper divisor sum at level \(D/q\).
+Use the usual linear sieve weights with the \(F,f\) model bounds
+in dimension one. Define the nonnegative weights
+\[
+ W_0(v)=2U_z(v)-L_z(v),\qquad
+ W_1(v)=\sum_{\substack{z\le q<y,\ q\ {\rm prime}\\q\nmid N}}
+                         1_{q\mid v} U_{q,z}(v).
+\]
+Their squarefree divisor expansions are supported on \(d\le D\),
+\((d,N)=1\), and have divisor-bounded coefficients. The formulas
+apply to every integer \(v\) by evaluating the same finite list
+of divisibility indicators.
+
+\begin{lemma}\label{lem:chen-prime-near-diagonal}
+For all sufficiently small fixed \(\eta>0\), uniformly in the
+even integer \(N\), and for \(j=0,1\), one has
+\[
+ \sum_{\substack{N^{1/2-\eta}<r\le m,\ rm<N\\ r,m\ {\rm prime}}}
+     W_j(N-rm)
+ \ \ll_{\gamma,b,\vartheta}\
+ \left(\eta+\frac{1}{\log N}\right){\cal L}_N+O(N^{1-c})
+\]
+with \(c>0\). The implied constant and \(c\) can be chosen
+uniformly for all \(\eta\) below a positive bound depending
+only on \(\gamma,b,\vartheta\).
+\end{lemma}
+
+\begin{proof}
+We use the following rectangular count for integer intervals
+\(I,J\) and \((a,d)=1\):
+\begin{equation}\label{eq:chen-near-hyperbola}
+ \#\{(u,v)\in I\times J:uv\equiv a\bmod d\}
+ =\frac{\varphi(d)|I||J|}{d^2}
+   +O\left(d^{1/2+o(1)}+(|I|+|J|)d^{-1/2+o(1)}\right).
+\end{equation}
+For complete residue blocks the two-complete-block count is
+exact, and a complete and a partial block give a count of units
+in the partial block with error \(O(\tau(d))\). For the two
+partial blocks complete both intervals by finite Fourier
+inversion and use the Weil bound
+\[
+ |S(h,ka;d)|\le \tau(d)d^{1/2}(h,k,d)^{1/2}.
+\]
+For \(t\mid d\), the
+normalized Fourier coefficients of a partial interval at
+nonzero multiples of \(t\) have absolute sum
+\(O(\log(2d)/t)\). Use
+\((h,k,d)^{1/2}\le\sum_{t\mid(h,k,d)}t^{1/2}\).
+At least one of the two frequencies is nonzero in the error,
+so the divisor sum is \(d^{o(1)}\), including the terms with
+exactly one zero frequency. The term with both frequencies
+zero is the main term in \eqref{eq:chen-near-hyperbola}.
+For \(d=1\) the count is exact.
+
+Split \(r\) into \(O(\eta\log N+1)\) dyadic intervals
+\((R,2R]\), enlarging each corresponding set of \(m\) to
+the interval \([1,M]\) with \(M=N/R\). In each rectangle
+majorize the prime restriction by a single nonnegative
+dimension-two upper sieve divisor sum \(U_2(rm)\), at level
+\(D_2=N^{d_2}\) and threshold \(z_2=N^{d_2/s_2}<z\).
+Here \(d_2>0\) is fixed and small, and \(s_2\) is a sufficiently
+large fixed constant. Take the universal upper weights of the
+fundamental lemma, with coefficients bounded by one. These
+weights are fixed independently of the conditional local
+densities used below. For the prime pairs under consideration
+both primes exceed \(z_2\), and \(U_2(rm)\ge1\).
+The product \(W_j(N-rm)U_2(rm)\) is nonnegative on the
+enlarged rectangle.
+
+Expand the divisor conditions \(d\mid N-rm\), \(e\mid rm\).
+They are incompatible if \((d,e)>1\) since \((d,N)=1\).
+For squarefree \(e\), at each \(\ell\mid e\) use
+\[
+ 1_{\ell\mid rm}=1_{\ell\mid r}+1_{\ell\mid m}
+                         -1_{\ell\mid r}1_{\ell\mid m}.
+\]
+The resulting at most \(3^{\omega(e)}\) signed terms have
+conditions \(k\mid r,l\mid m\), with \((kl,d)=1\).
+In each term apply \eqref{eq:chen-near-hyperbola} to
+\(r=ku,m=lv\) with \(a=N(kl)^{-1}\bmod d\).
+Rounding the dilated interval lengths to integers costs
+\(O((R+M+1)/d)\), which is covered by the same error.
+Summing all terms gives an error at most
+\[
+ N^{o(1)} D_2\left(D^{3/2}+(R+M)D^{1/2}\right).
+\]
+Here \(R+M\ll N^{1/2+\eta}\). Since \(\vartheta<2/3\), choose
+\(d_2>0\) and an upper bound for \(\eta\) so that
+\(d_2+3\vartheta/2<1\) and
+\(d_2+1/2+\eta+\vartheta/2<1\), with fixed margins.
+This gives a power saving even after summing the rectangles.
+
+The main term is the area \(RM\) times the expectation of
+\(W_j U_2\) in the CRT model where the two residues at each
+prime are independent and uniform. The prime coordinates
+are independent across primes. Write \(A_\ell=1_{\ell\mid rm}\)
+and \(B_\ell=1_{\ell\mid N-rm}\), keeping \(B_\ell\) for
+\(\ell\nmid N\) only. The local probabilities of \(A_\ell=1\)
+and \(B_\ell=1\) are \(a_\ell=2/\ell-1/\ell^2\) and
+\(b_\ell=(\ell-1)/\ell^2\), respectively. For \(\ell\nmid N\)
+they are disjoint. Given all \(B\)'s, the \(A\)'s remain
+independent across primes. For a prime \(\ell\nmid N\) the
+conditional probability of \(A_\ell=1\) equals zero when
+\(B_\ell=1\), and \(a_\ell/(1-b_\ell)\) otherwise. At a prime
+dividing \(N\) the probability is \(a_\ell\). These parameters
+satisfy the dimension-two upper product condition uniformly:
+for \(\ell\ge3\) they are at most \(2/\ell+O(\ell^{-2})\) and
+bounded away from one, and at \(\ell=2\) the parameter is
+\(3/4\) since \(N\) is even. The upper fundamental lemma
+yields
+\[
+ {\mathbb E}[U_2\mid B]\ll
+ V_2(z_2)
+ \prod_{\substack{\ell<z_2,\ \ell\nmid N\\ B_\ell=1}}
+            (1-1/\ell)^{-2},
+ \qquad V_2(z_2)=\prod_{\ell<z_2}(1-1/\ell)^2.
+\]
+Indeed, where \(B_\ell=0\) the conditional sieve density is
+at most \(1-a_\ell=(1-1/\ell)^2\).
+
+Tilt the independent \(B_\ell\) model by the last product.
+The normalization is bounded above by an absolute constant,
+since it is a product of \(1+O(\ell^{-2})\). The resulting
+local probabilities for \(B_\ell=1\) remain
+\(1/\ell+O(\ell^{-2})\) for \(\ell\nmid N\), so the associated
+product for primes below \(z\) is comparable with \(V_N(z)\).
+In this tilted model, the linear sieve model bounds for \(U_z\)
+and \(L_z\) give \({\mathbb E}[W_0]\ll V_N(z)\).
+For \(W_1\), the event \(q\mid N-rm\) is independent of the
+local data used by \(U_{q,z}\). It has probability \(O(1/q)\),
+and the upper sieve model bound is uniform since
+\(\log(D/q)/\log z\) varies in a fixed compact subinterval
+of \(s>1\). Summing \(O(V_N(z)/q)\) over \(z\le q<y\)
+gives \({\mathbb E}[W_1]\ll V_N(z)\).
+Thus the main term of each rectangle is
+\(\ll NV_N(z)V_2(z_2)\ll {\cal L}_N/\log N\).
+Summing the main terms and the power-saving errors proves
+the lemma.
+\end{proof}

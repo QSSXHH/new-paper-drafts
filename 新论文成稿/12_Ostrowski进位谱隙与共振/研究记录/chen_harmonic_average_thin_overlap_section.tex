@@ -1,0 +1,325 @@
+% Independent v0.32 module. Insert before the fixed-shift obstruction.
+% Exact check: python -I -B -X utf8 check_chen_harmonic_average_thin_overlap.py
+
+\subsection{Harmonic averaging for a smaller Chen window}
+\label{sec:chen-harmonic-average-thin-overlap}
+
+Use the notation of Theorem~\ref{thm:chen-actual-overlap-lower}.
+On the rotation minorant, the Fourier coefficient at a
+nonzero index \(h\) is \(O(1/|h|)\) uniformly in the
+window size. This permits estimates averaged over harmonic
+index blocks. We average both this index and the Fourier
+index used to detect near-integer values in the quadratic
+rotation kernel.
+
+\begin{theorem}\label{thm:chen-harmonic-average-thin-overlap}
+If \(m_0\mid g\), the lower bound
+\eqref{eq:chen-haar-overlap-bound} holds with
+absolute error
+\[
+                    O_{\alpha,m_0,M_0}(N^{1-.000135}).
+\]
+In particular it gives the main-term order throughout
+\({\cal M}_N(a,b;M_0)\ge N^{-.000130}\).
+The estimates for weighted nonzero rotation harmonics
+allow a cutoff at any fixed polynomial power of \(N\).
+For general \(m_0\), the same explicit error applies to
+the resonant terms. The whole lower bound then has
+additional absolute error \(O(N^{1-c_{\rm dig}})\)
+from a fixed common power for the nonresonant digit terms.
+\end{theorem}
+
+\paragraph{Averaged Type~I and quadratic kernels.}
+For fixed \(j\bmod M_0\), write
+\[
+        \lambda_h=h\alpha/d+j/M_0,\qquad
+        \theta=M_0\alpha/d .
+\]
+The number \(\theta\) is badly approximable.
+For any nonzero integer \(x\), multiplication by \(M_0\)
+gives
+\[
+   \|\lambda_h x\|^{-1}\le M_0\|\theta h x\|^{-1}.
+\]
+We use \(h>0\); negative frequencies follow by
+conjugation with the corresponding rational shift.
+Bad approximation and the separation of the rotated
+points from zero give
+\begin{equation}\label{eq:chen-harmonic-spacing}
+        \sum_{1\le t\le T}\|\theta t\|^{-1}
+                       \ll_{\alpha,d,M_0}T\log(2T).
+\end{equation}
+This follows by ranking the distances using the
+\(1/T\) separation.
+
+Average over a dyadic harmonic block \(h\sim H\), with
+\(1\le H\le N^C\) for any fixed \(C\).
+The geometric Type~I bound at modulus \(k\) is
+\(O(\|\lambda_h k\|^{-1})\) on every residue interval.
+Grouping \(hk\) into a single integer label, with
+divisor-bounded multiplicity, yields the averaged estimate
+\begin{equation}\label{eq:chen-harmonic-type-one}
+ \frac1H\sum_{h\sim H}\sum_{k\le D}\tau(k)^B
+      \max_{r\bmod k}\sup_I
+ \left|\sum_{\substack{n\in I\\n\equiv r\bmod k}}
+                       \mathrm e(\lambda_h n)\right|
+                  \ll D N^{o(1)} .
+\end{equation}
+Here \(I\subseteq[1,N-1]\); it may be chosen separately
+for each \(h,k\). The estimate follows from
+\eqref{eq:chen-harmonic-spacing} up to \(O(HD)\).
+The \(o(1)\) is uniform on fixed polynomial ranges.
+
+Write \(A_h(l)=\mathbb E_{q\sim Q,\,w\le W}
+\mathrm e(l\lambda_h q^2w)\), where positive integer
+variables are used throughout.
+For a dyadic block \(l\sim L\), a geometric sum in \(w\)
+and \eqref{eq:chen-harmonic-spacing} give
+\begin{equation}\label{eq:chen-harmonic-two-means}
+ \frac1{HL}\sum_{h\sim H,\,l\sim L}|A_h(l)|
+                    \ll N^{o(1)}Q/W .
+\end{equation}
+Indeed \(h l q^2\ll HLQ^2\) and this label has
+divisor-bounded multiplicity. Its spacing total costs
+\(HLQ^2N^{o(1)}\), to be divided by \(HLQW\).
+
+For a second bound use Cauchy--Schwarz in \(w\) before
+averaging \(h,l\), then open two \(q\)-variables.
+Their diagonal costs \(O(Q^{-1})\).
+Off the diagonal, the integer
+\[
+                         h l |q^2-q'^2|
+\]
+lies below \(O(HLQ^2)\) with divisor-bounded multiplicity.
+Indeed \(q^2-q'^2=(q-q')(q+q')\), so a factorization
+recovers the possible pair \(q,q'\).
+The spacing total is again \(HLQ^2N^{o(1)}\), now
+divided by \(HLQ^2W\).
+Thus
+\begin{equation}\label{eq:chen-harmonic-square-mean}
+ \frac1{HL}\sum_{h\sim H,\,l\sim L}|A_h(l)|^2
+                       \ll Q^{-1}+N^{o(1)}W^{-1}.
+\end{equation}
+Both bounds are uniform in fixed polynomial ranges
+for \(H,L,Q,W\). There are no remaining factors of
+\(H\) or \(L\) in these two means.
+
+Apply Erd\H{o}s--Tur\'an through \(l\le N^{.01}\) and
+average over \(h\), bounding each dyadic \(l\)-sum by
+\eqref{eq:chen-harmonic-two-means} or by Cauchy--Schwarz
+and \eqref{eq:chen-harmonic-square-mean}.
+Use dyadic levels of \(G_K\) as in
+Lemma~\ref{lem:chen-window-rotation-mean}.
+This yields the kernel bound
+\begin{equation}\label{eq:chen-harmonic-kernel}
+ \mathbb E_{h\sim H,\,q\sim Q,\,w\le W}G_K(\lambda_hq^2w)
+ \ll N^{o(1)}
+  \left(\min\left(\frac QW,
+                   \sqrt{\frac1Q+\frac1W}\right)
+                      +\frac1K+N^{-.01}\right).
+\end{equation}
+The ordinary harmonic logarithm from the kernel levels
+is included in \(N^{o(1)}\).
+The same estimates apply to shortened terminal blocks
+by positive enlargement.
+
+\paragraph{Two arithmetic ranges.}
+In Lemma~\ref{lem:chen-window-type-one-two} we may now
+average the absolute full-square bound over \(h\), using
+\eqref{eq:chen-harmonic-kernel} in the opened square.
+The coefficients and intervals can depend on \(h\)
+because the geometric bound has already removed them.
+Suppose the shorter leg \(M\) is at least \(N^{.33}\)
+and the two lengths divided by the modulus are at least
+\(N^{.00057}\), up to dyadic constants.
+Here \(W\asymp M/Q\) and \(K\asymp R/Q\), with \(R\)
+the longer leg and \(Q\) the modulus scale.
+For \(Q\le N^{.05}\), \(Q/W\ll N^{-.23+o(1)}\).
+For \(Q>N^{.05}\), the second bound in
+\eqref{eq:chen-harmonic-kernel} saves at least \(.000285\)
+before \(o(1)\).
+The kernel is therefore \(O(N^{-.000282})\).
+After the square root, the full-square estimate saves
+\(N^{-.000141+o(1)}\), on average over each harmonic
+block. Its normalized square diagonal \(Q/M\) is
+smaller.
+
+In the nested cofactor opening of
+Lemma~\ref{lem:chen-window-nested}, require margins
+of at least \(.00056\) in \eqref{eq:chen-nested-scale}.
+Choose \(\rho=.000546\) for the short displacement
+exponent. The geometric argument there only requires
+\(\rho<a-\gamma\) and positive residual scales, which
+hold with these margins.
+For \(G\ge N^{.000275}\) the trivial normalized square
+cost is \(O(G^{-1}N^{o(1)})\), saving at least \(.0001375\)
+after taking the square root.
+For \(G<N^{.000275}\), the merged kernel scales obey
+\[
+ \begin{aligned}
+ \log_N(E_G^2U_G)&\ge 2(.00056)+.000546-3(.000275)+o(1)
+                                  =.000841+o(1),\\
+ \log_N K_G&\ge .00056+o(1).
+ \end{aligned}
+\]
+For the effective outer scale \(Q_G\le N^{.00056}\)
+the first bound in \eqref{eq:chen-harmonic-kernel}
+saves at least \(.000281\) before \(o(1)\).
+For larger \(Q_G\) its second bound saves at least
+\(.000280\) before \(o(1)\).
+Use the uniform kernel bound \(O(N^{-.000277})\).
+The scale identity in
+Lemma~\ref{lem:chen-window-nested} still gives the
+factor \(1/G\) and the diagonal \(N^{-\rho+o(1)}\)
+in the normalized square. After averaging \(h\) we
+obtain a saving exponent \(.0001375\), up to \(o(1)\)
+losses, on the nested sums. The true right coefficients
+and product intervals have the same quantifiers as
+in that lemma.
+
+\paragraph{Propagation through the prime sums.}
+For unit moduli up to \(N^{.3329}\) use
+\(U=V=N^{.333475}\) in Vaughan's identity.
+The Type~I period is at most \(N^{.99985}\).
+Both Type~II legs are larger than \(N^{.333475}\),
+so the modulus-ratio exponent is at least \(.000575\)
+before dyadic losses. This covers the entire lower
+sieve and the smaller true right words.
+In the Type~I terms use \eqref{eq:chen-harmonic-type-one},
+including the usual divisor multiplicity.
+The \(n<N^{.99985}\) terms and prime-power errors
+are discarded absolutely as in
+Corollary~\ref{cor:chen-window-prime-rosser}.
+The former cost \(N^{.99985+o(1)}\), also for arbitrary
+unit classes at these moduli.
+
+For the remaining true right words use the Rosser
+subset-gap bound of Lemma~\ref{lem:chen-rosser-tail-gaps}.
+In the adaptive prime decomposition take
+\begin{equation}\label{eq:chen-harmonic-parameters}
+ \begin{gathered}
+ \chi_0=.99984,\quad \delta_0=.00058,\quad
+ u=.00095,\quad \nu=.49964,\quad v=.49973,\\
+ A=.16820,\quad B_* =.33265,\qquad\omega=.0001.
+ \end{gathered}
+\end{equation}
+Keep \(n\ge N^{.99985}\), which gives \(a+b\ge\chi_0\)
+in all retained dyadic products, and use \(K_0=.499\).
+The first Type~I period exponent is \(.99968\).
+Both legs above \(N^\nu\) give the full-square
+range, since \(\nu-.499=.00064\).
+
+For the other boxes, the short exponent satisfies
+\(a\ge u-o(1)>\delta_0\).
+Write \(\kappa\) for the word exponent and \(Q_*\)
+for its distinguished-prime exponent. Here
+\(\kappa>.3329\), \(Q_*\le.332\), and
+\(\beta=\kappa-Q_*>.0009\).
+The low outer-factor windows with margin \(\delta_0\)
+cover up to at least \(\chi_0-.499-.332-\delta_0=.16826\);
+their widths exceed the subset-gap bound by at least
+\(.00068\). They cover the entire required low range.
+At \(a\in[B_*,\nu]\), the lower endpoint of the high
+inner-factor interval
+\[
+  [\,\max(\delta_0,\kappa-a+\delta_0),\
+                         \chi_0-\kappa-a-\delta_0\,]
+\]
+is at most \(\beta\).
+Its width exceeds the subset-gap bound by at least
+\(\chi_0-.499-\nu-2\delta_0=.00004\).
+Thus it meets the actual subset sums.
+These are the real divisor choices with all margins
+\(\delta_0\). After dyadic subdivision the margins
+remain at least \(.00056\).
+
+For \(A<a<B_*\) repeat Vaughan with
+\(w(a)=B_*-a+\omega\).
+The second Type~I exponent is at most
+\(2B_*-A+.499+2\omega=.99630\).
+As \(3B_*<\chi_0\), both regrouped legs exceed
+\(N^{B_*}\) by a fixed power.
+They meet the high nested range or the full-square
+range above \(\nu\).
+Factor-interval completion in this regrouping
+multiplies only the two individual coefficients,
+leaving the common additive frequency on their product.
+This proves the average of the actual prime sums
+over each \(h\sim H\) with error
+\(O(N^{1-.0001375+o(1)})\), uniformly in the choice
+of signed right subfamily.
+All thin-window-dependent residue and interval choices
+are allowed within the established geometric estimates.
+
+\paragraph{The switched sum and the Haar term.}
+Delete actual switched triples \(v<N^{.9998}\) at
+absolute cost \(O(N^{.9998})\).
+On the remaining triples use the exact log-cut
+separations of Lemma~\ref{lem:chen-quantitative-log-cuts}
+for the finite rational level cells of
+Proposition~\ref{prop:chen-full-square-budget}.
+The gap between the shorter product leg and the modulus
+exponent is at least
+\[
+              (.9998-.998)\min(t_-,1-t_+)+o(1)
+                          \ \ge\ .0005976+o(1),
+\]
+relative to \(N\).
+The shorter leg itself exceeds \(N^{.33}\)
+for sufficiently large \(N\).
+This is in the averaged full-square range.
+The finite separations and dyadic product boxes cost only
+powers of \(\log N\), and \(v=N-n\) changes the sign
+of the additive frequency.
+Thus the averaged switched error saves
+\(N^{-.000141+o(1)}\) on every harmonic block.
+
+\begin{proof}[Proof of Theorem~\ref{thm:chen-harmonic-average-thin-overlap}]
+Use the exact overlap minorant of
+Theorem~\ref{thm:chen-actual-overlap-lower}, with
+erosion \(N^{-.000150}\) and Fourier cutoff \(N^{.01}\),
+or any fixed larger polynomial cutoff.
+The variation of the minorant is uniformly bounded,
+so the \(h\sim H\) weights are \(O(1/H)\).
+Consequently each preceding averaged estimate controls
+that block of the minorant's Fourier contribution,
+with only logarithmically many blocks.
+The smooth kernel gives an arbitrarily small fixed
+negative power for the discarded Fourier tail.
+The measure loss is \(O(N^{-.000150})\).
+
+For \(m_0\mid g\) the complete digit conditions are
+already fixed on the rotation overlap.
+For general \(m_0\), expand the digit indicator on the
+exact support before Fourier truncation, as in the
+proof of Theorem~\ref{thm:chen-actual-overlap-lower}.
+The resonant part contributes \(d^2/m_0^2\); the
+nonresonant phases have their existing twist-uniform
+power savings, including on the switched boxes after
+exact factor separation.
+The remaining zero-frequency prime and convolution
+calculations use the original logarithmic
+Bombieri--Vinogradov errors multiplied by the mean
+of the minorant. This is the same relative error and
+the same fixed rational lower budget as before.
+The original CRT local factors and the actual Haar
+measure are therefore unchanged.
+The absolute error exponent \(.000135\) follows from
+the stated strict margins, after all logarithmic losses.
+\end{proof}
+
+For comparison with the short-block formulation, suppose
+a single block is imposed as a class modulo a growing
+denominator \(q\), with \((q,k)=1\) for the right sieve
+modulus \(k\). The resulting modulus is \(qk\).
+At \(k\) of scale \(N^{.499}\), a denominator
+\(q>N^{.001+\epsilon}\) puts it beyond the ordinary
+one-half distribution range. Even below that threshold
+the standard absolute Bombieri--Vinogradov error
+\(O_H(N(\log N)^{-H})\) gives no relative control at a
+main scale \(N/(q(\log N)^2)\) for \(q\) a fixed positive
+power of \(N\). The preceding averaging proof retains
+the original zero-mode scale and uses the positive
+modulus ratios in the oscillatory terms. The exact
+log-cut decomposition removes a separate source of
+interval error on the switched side.

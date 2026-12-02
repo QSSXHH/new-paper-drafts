@@ -1,0 +1,253 @@
+\section{Arithmetic transfer of a reflected Fourier bound}
+\label{sec:arithmetic-transfer}
+
+Drmota, M\"ullner and Spiegelhofer \cite[Theorem~2.4]{dms-fibonacci}
+obtain level of distribution one for a single Zeckendorf digit phase.
+We prove a transfer result for two reflected phases in any Ostrowski
+system with bounded partial quotients. It uses a single
+van der Corput step and retains uniformity in the reflection parameter.
+
+Fix \(\alpha\) with bounded partial quotients and
+\(\theta_1,\theta_2\in\R/\Z\). Write
+\(g_N(n)=\e(\theta_1z_\alpha(n)+\theta_2z_\alpha(N-n))\) for \(0\le n\le N\).
+The spectral hypothesis is
+\begin{equation}\tag{\thesection.1}\label{eq:arith-spectral}
+  \sup_{\xi\in\R}|F_N(\theta_1,\theta_2;\xi)|
+  \ll (N+1)^{1-\delta}\qquad (N\ge0)
+\end{equation}
+for some \(0<\delta\le 1/10\). We can decrease any positive saving to
+satisfy this restriction.
+
+\begin{theorem}\label{thm:arith-type-one}
+Suppose \eqref{eq:arith-spectral} holds. For each \(0<\varepsilon<1/3\)
+and \(B\ge0\), there exists \(c>0\) such that, for every integer \(H\ge2\),
+\begin{equation}\tag{\thesection.2}\label{eq:arith-type-one}
+ \sup_{N\ge H-1}
+ \sum_{d\le H^{1/3-\varepsilon}}\tau(d)^B
+ \max_{b\bmod d}
+ \sup_{\substack{I\subset[0,N]\text{ an integer interval}\\
+                       |I|=H,\ \xi\in\R}}
+ \left|\sum_{\substack{n\in I\\n\equiv b\bmod d}}g_N(n)\e(\xi n)\right|
+ \ll H^{1-c}.
+\end{equation}
+Here \(\tau\) is the divisor function. The constants depend on \(\alpha\),
+the constants of \eqref{eq:arith-spectral}, \(\varepsilon\) and \(B\).
+\end{theorem}
+
+\begin{proof}
+Fix \(N\). With the digits of index at least \(k\) fixed, the admissible
+lower parts fill \([0,q_k-1]\), or \([0,q_{k-1}-1]\) when the fixed digit of
+index \(k\) reaches its cap. This gives a partition of the nonnegative
+integers into intervals of lengths \(q_k,q_{k-1}\). See also
+\cite[Lemmas~2.5--2.6]{spiegelhofer-ostrowski}. Bounded partial quotients
+give \(q_{k-1}\asymp_\alpha q_k\). Write \(q=q_k\). The partitions for
+\(n\) and \(N-n\) together divide an interval of length \(H\) into
+\(O_\alpha(H/q+1)\) pieces. On a piece with high parts \(L,L'\), set
+\(M=N-L-L'\) and \(x=n-L\). Then \(0\le x\le M\le2q-2\), and
+\(g_N(n)\) is a unit constant times \(g_M(x)\). Fourier completion of
+the piece uses a Dirichlet kernel with \(L^1\) norm \(O(\log(2q))\).
+Thus \eqref{eq:arith-spectral} bounds its sum, with any additive twist,
+by \(O(q^{1-\delta}\log(2q))\).
+
+The rotation coding following \eqref{eq:floor} writes the sum of the
+lowest \(k\) digits as a step function \(s_k\) on \(\mathbb T=\R/\Z\),
+with at most \(q\) intervals and argument \(t_n=\{(n+1)\alpha\}\).
+Let \(u_N=\{(N+2)\alpha\}\) and set
+\[
+ f_{k,u}(t)=\e\bigl(\theta_1s_k(t)+\theta_2s_k(u-t)\bigr)
+ \qquad (u,t\in\mathbb T).
+\]
+Since \(t_{N-n}=u_N-t_n\) on the circle, the same piecewise estimate gives
+\[
+ \left|\sum_{n=0}^N f_{k,u_N}(t_n)\e(-\ell t_n)\right|
+       \ll (N/q+1)q^{1-\delta}\log(2q).
+\]
+Fix \(k,u,\ell\) and take
+\(N_j\to\infty\) with \(u_{N_j}\to u\). The variation of the tested
+step function times \(\e(-\ell t)\) is \(O(q+|\ell|)\), uniformly in
+\(u\). Rotation equidistribution and continuity of translations in
+\(L^1(\mathbb T)\) therefore give
+\[
+ \sup_{u,\ell}|\widehat f_{k,u}(\ell)|\ll q^{-\delta}\log(2q).
+\]
+For \(C_u(v)=\int_{\mathbb T}f_{k,u}(t+v)\overline{f_{k,u}(t)}\,dt\),
+variation and Parseval now give
+\begin{equation}\tag{\thesection.3}\label{eq:arith-corr}
+ \operatorname{Lip}(C_u)\ll q,\qquad
+ \|C_u\|_2^2=\sum_\ell |\widehat f_{k,u}(\ell)|^4
+       \ll q^{-2\delta}\log^2(2q).
+\end{equation}
+
+Consider \(D\le d<2D\), \(1\le r<R\) and \(h=rd\), with \(DR=o(H)\).
+On the progression \(n\equiv b\bmod d\), restrict to \(n,n+h\in I\).
+Crossing a high-part boundary in either argument affects at most
+\(r+1\) progression points per boundary. There are
+\(O_\alpha(H/q+1)\) boundaries. Replacing the phase
+\(g_N(n+h)\overline{g_N(n)}\) by
+\(f_{k,u_N}(t_n+h\alpha)\overline{f_{k,u_N}(t_n)}\) thus costs
+\[
+ O_\alpha(DR/q+DR/H)
+\]
+in the normalized correlation.
+
+Let \(\mathcal D_T(\beta)\) denote the interval discrepancy of a rotation
+orbit of length \(T\), maximized over its starting point. We use
+\begin{equation}\tag{\thesection.4}\label{eq:arith-discrepancy}
+ \frac1D\sum_{D\le d<2D}\sup_{T\ge T_*}\mathcal D_T(d\alpha)
+ \ll_\alpha \frac{\log(2D)}{\sqrt{T_*}} .
+\end{equation}
+Indeed, for integer \(\ell\ge1\) the points \(\ell d\alpha\) and \(0\)
+are separated on the circle by \(\gg_\alpha(\ell D)^{-1}\). The
+\(j\)-th distance of these points to \(0\) is
+\(\gg_\alpha j/(\ell D)\). Consequently the average over \(d\) of
+\(\min(1,(T_*\|\ell d\alpha\|)^{-1})\) is
+\(O_\alpha(\ell\log(2D)/T_*)\). Apply the Erd\H{o}s--Tur\'an inequality
+and the geometric sum bound, with cutoff \(\lfloor\sqrt{T_*}\rfloor\).
+This proves \eqref{eq:arith-discrepancy}, in the form needed when the
+progression lengths vary. Compare \cite[Proposition~6.2]{dms-fibonacci}.
+The truncated correlation has variation \(O(q)\). With
+\(T_*\asymp H/D\) and the discrepancy bound, its replacement by
+\(C_{u_N}(rd\alpha)\) has mean error
+\(O_\alpha(q\sqrt{D/H}\log(2H))\), uniformly in the progression and
+interval choices.
+
+Take \(\lambda=\varepsilon/10\), \(R=\lfloor H^\lambda\rfloor\),
+\(\eta=\delta\lambda/16\), and the first denominator \(q\ge DRH^\eta\).
+Thus \(q\asymp_\alpha DRH^\eta\). Bad approximability separates the
+points \(h\alpha\), \(1\le h\le 2DR\), by \(\gg_\alpha(DR)^{-1}\).
+Around them take disjoint intervals of radius \(q^{-1-\delta/4}\).
+Using \eqref{eq:arith-corr} to compare each point with its interval
+average gives
+\[
+ \frac1{DR}\sum_{h\le 2DR}|C_{u_N}(h\alpha)|^2
+ \ll \frac{q^{1+\delta/4}}{DR}q^{-2\delta}\log^2(2q)
+           +q^{-\delta/2}
+ \ll q^{-\delta/2},
+\]
+as \(q/(DR)\ll H^\eta\ll q^{\delta/16}\). The number of pairs
+\((d,r)\) with product \(h\) is at most
+\(\tau(h)\ll_\delta q^{\delta/8}\). Cauchy--Schwarz yields
+\[
+ \frac1{DR}\sum_{D\le d<2D}\sum_{1\le r<R}|C_{u_N}(rd\alpha)|
+ \ll q^{-3\delta/16}.
+\]
+The estimate is uniform in the common value \(u_N\).
+
+Apply van der Corput on each progression. Its additive twist yields
+only a unit constant in the shifted correlation. Averaging over \(d\)
+bounds the mean squared normalized sums by a constant times
+\[
+ R^{-1}+DR/q+DR/H+q\sqrt{D/H}\log(2H)+q^{-3\delta/16}.
+\]
+All five terms save a positive power of \(H\) for
+\(D\le H^{1/3-\varepsilon}\). For the fourth term use
+\(q\sqrt{D/H}\ll H^{-3\varepsilon/2+\lambda+\eta}\).
+The bounds preceding the \(d\)-average were uniform in \(b,I,\xi\).
+A final Cauchy--Schwarz, restoring the progression lengths \(O(H/D)\),
+gives a power saving on the dyadic block. The dyadic sum and the weights
+\(\tau(d)^B\le H^{o(1)}\) preserve some positive power saving. The proof
+keeps \(N\) fixed throughout the modulus average, with a uniform bound.
+\end{proof}
+
+\begin{corollary}\label{cor:arith-almost-prime}
+Fix \(m\ge2\) and suppose \eqref{eq:arith-spectral} holds for every
+nontrivial pair in \((m^{-1}\Z/\Z)^2\). For every even \(N\), every
+interval \(I\subset[1,N-1]\) of integer length \(H\) sufficiently large,
+and every \(a,b\bmod m\), there are
+\(\gg_{\alpha,m}H/(\log H)^2\) integers \(n\in I\) with
+\[
+ z_\alpha(n)\equiv a,\quad z_\alpha(N-n)\equiv b\pmod m,\qquad
+ P^-(n),P^-(N-n)\ge H^{1/13}.
+\]
+Here \(P^-(1)=+\infty\). For \(I=[1,N-1]\), the assertion holds with
+\(N^{1/13}\) in place of \(H^{1/13}\). Both summands then have at most
+12 prime factors counted with multiplicity, giving
+\(P_{12}+P_{12}\) representations with the prescribed digit conditions.
+\end{corollary}
+
+\begin{proof}
+Restrict to odd \(n\), so \(n\) and \(N-n\) are odd. For an odd squarefree
+\(d\), impose \(d\mid n(N-n)\). There are
+\(\rho_N(d)=\prod_{p\mid d}\rho_N(p)\) classes modulo \(2d\), where
+\(\rho_N(p)=1\) for \(p\mid N\) and 2 otherwise. Write \(A_d\) for the
+number in these classes meeting both digit conditions. Character
+inversion and Theorem~\ref{thm:arith-type-one} give
+\[
+ A_d=\frac{H}{2m^2}\frac{\rho_N(d)}d+\mathcal R_d,\qquad
+ \sum_{\substack{d\le H^{33/100}/2\\d\text{ odd and squarefree}}}
+   \tau(d)^B|\mathcal R_d|\ll_{\alpha,m,B}H^{1-c_B}
+\]
+for every fixed \(B\). The trivial character contributes a rounding
+error \(O(\rho_N(d))\). For the others apply the theorem at modulus
+\(2d\) and absorb \(\rho_N(d)\le\tau(d)\) into the weight.
+Since \(\rho_N(p)/p\le2/p\) at odd primes, Mertens' estimate gives the
+dimension-two product condition
+\[
+  \prod_{\substack{w\le p<z\\p>2}}(1-\rho_N(p)/p)^{-1}
+  \le \left(\frac{\log z}{\log w}\right)^2
+        \bigl(1+O((\log w)^{-1})\bigr) \qquad (2\le w<z)
+\]
+uniformly in \(N\). In particular
+\(\prod_{2<p<z}(1-\rho_N(p)/p)\gg(\log z)^{-2}\).
+The dimension-two lower sieve
+\cite[Theorem~9.1 and Table~17.1]{diamond-halberstam-sieve} has
+sifting limit \(\beta_2=4.266\ldots\). Take level \(H^{33/100}/2\)
+and \(z=H^{1/13}\). The ratio of their logarithms tends to
+\(429/100>\beta_2\), so the sieve gives the stated lower bound.
+The same limit holds for \(H=N-1,\ z=N^{1/13}\).
+Thirteen prime factors of size at least \(N^{1/13}\) would yield a
+summand of size at least \(N\).
+\end{proof}
+
+Theorems~\ref{thm:positive}, \ref{thm:tail} and \ref{thm:sparse} supply
+the spectral hypothesis of Corollary~\ref{cor:arith-almost-prime}
+for every fixed \(m\) in the Fibonacci, alternating and sparse
+systems and their finite-prefix variants. For the Pell tail the
+corollary applies to odd \(m\).
+
+\begin{lemma}\label{lem:arith-fixed-shift}
+Let \(\alpha\) have bounded partial quotients. For every fixed integer
+\(h\ge1\), pair of phases and \(u\in\mathbb T\), there are an integer
+\(\ell\) and integers \(N_j\to\infty\) with \(u_{N_j}\to u\) such that
+\[
+ \lim_{j\to\infty}\frac1{N_j+1}
+ \left|\sum_{n=0}^{N_j-h}
+  g_{N_j}(n+h)\overline{g_{N_j}(n)}\e(-\ell\alpha n)\right|>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(W_{k,u}(t)=f_{k,u}(t+h\alpha)\overline{f_{k,u}(t)}\).
+For \(N=N_j\), the normalized average absolute difference between the
+true shifted phase and \(W_{k,u_N}(t_n)\) is
+\(O_\alpha(h/q_k+h/(N+1))\), by counting the crossed boundaries.
+Compare two cutoffs \(k,k'\) to the true phase and let \(j\to\infty\).
+Equidistribution and \(L^1\) continuity of translations give
+\(\|W_{k,u}-W_{k',u}\|_1\ll_\alpha h/q_k+h/q_{k'}\).
+The \(L^1\) limit \(W_u\) has modulus one almost everywhere, so
+\(\widehat W_u(\ell)\ne0\) for some integer \(\ell\).
+The same boundary estimate for the averages twisted by
+\(\e(-\ell\alpha n)\), first sending \(j\to\infty\) and then \(k\to\infty\),
+identifies the limit of their normalized magnitudes with
+\(|\widehat W_u(\ell)|\).
+\end{proof}
+
+\paragraph{A higher-order question.}
+The single-sided Type II argument in \cite[Sections~4 and~7]{dms-fibonacci}
+uses Gowers norms of truncated rotation functions. For a phase pair
+satisfying \eqref{eq:arith-spectral}, does there exist \(\eta_3>0\) with
+\[
+ \sup_{u\in\mathbb T}\|f_{k,u}\|_{U^3(\mathbb T)}
+       \ll q_k^{-\eta_3}\,?
+\]
+Such an estimate would control nonzero frequencies of the shifted phase
+on average over shifts. Indeed, with
+\(\Delta_v f(t)=f(t+v)\overline{f(t)}\), the function
+\(\|\Delta_v f_{k,u}\|_{U^2}^4\) is \(O(q_k)\)-Lipschitz in \(v\), has
+integral \(\|f_{k,u}\|_{U^3}^8\), and dominates every fourth power of a
+Fourier coefficient of \(\Delta_v f_{k,u}\). The separated-circle sampling
+argument above would give power saving for the shift-averaged maximum
+coefficient in a window with \(DR\le q_k\ll DRq_k^{\eta_3}\).
+The remaining Type II step would require a bilinear estimate with
+independent coefficients. Lemma~\ref{lem:arith-fixed-shift} explains
+why a pointwise all-frequency bound over all shifts is unavailable.

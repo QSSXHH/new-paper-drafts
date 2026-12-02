@@ -1,0 +1,122 @@
+\subsection{A relative integer sieve in intermediate windows}
+\label{sec:chen-intermediate-integer-sieve}
+
+\begin{lemma}[Averaged discrepancy to the window scale]
+\label{lem:chen-mean-window-discrepancy}
+Fix a bounded-type rotation \(\alpha\), a positive integer \(b\),
+and a fixed bound on the number of components of \(I\).
+For each \(h\), allow the starting point \(x\), the union of
+arcs \(I\), and the integer \(T\ll N/h+1\) to be chosen separately.
+For \(1\le D\le N\) and every fixed \(B\ge0\) one has
+\[
+ \sum_{h\le D}\tau(h)^B
+ \sup_{x,I,T}\left|\sum_{0\le t<T}{\bf1}_I(x+tbh\alpha)
+                              -T\mu(I)\right|\ll D N^{o(1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Use Erd\H{o}s--Tur\'an with cutoff \(N^2\) and the geometric
+bound \(\|lbh\alpha\|^{-1}\) for each nonzero frequency \(l\).
+The cutoff error, summed in \(h\), is \(O(N^{-1+o(1)})\).
+On \(l\sim L\) the product \(lh\) has divisor-bounded multiplicity
+including the weights in \(h\). All such products are at most
+\(2LD\). Since \(b\alpha\) is badly approximable, their values
+modulo one have separation \(\gg_\alpha (LD)^{-1}\), both from
+zero and from each other after identifying equal products.
+Summing inverse distances costs \(O(LD\log(2LD))\).
+The Erd\H{o}s--Tur\'an coefficient \(O(L^{-1})\) gives
+\(D N^{o(1)}\) per block. There are \(O(\log N)\) blocks.
+\end{proof}
+
+\begin{theorem}[Almost-prime pairs close to the critical scale]
+\label{thm:chen-intermediate-integer-sieve}
+Use the double-unit progressions and windows of
+\eqref{eq:chen-haar-sets}, and write \(M=N\mathcal M_N(a,b;M_0)\).
+Let \(0<\epsilon\le1\) be fixed and suppose \(M\ge N^\epsilon\).
+There is an absolute constant \(C_*\) such that
+\[
+ R_\epsilon=\lceil 2/\epsilon\rceil+C_*
+\]
+suffices for at least \(\gg M/(\log N)^2\) representations
+\(N=u+v\) with \(u,v\) in the windows and with at most
+\(R_\epsilon\) prime factors each, counted with multiplicity.
+The representations satisfy the two projected digit prescriptions
+modulo \(d\), hence the original prescriptions whenever \(m_0\mid g\).
+The statement also holds for arbitrary windows with a fixed bound
+on their number of components, in any fixed union of double-unit
+progressions. The constants may depend on the fixed data and
+\(\epsilon\). The two summands can both be required to have no prime
+factor below a positive fixed power of \(M\).
+\end{theorem}
+
+\begin{proof}
+Let \(\mathcal A\) be the integers \(0<n<N\) in the stipulated
+progressions and windows. For squarefree \(h\) supported away
+from \(M_0\), let \(A_h\) count \(n\in\mathcal A\) with
+\(h\mid n(N-n)\). Put \(\omega(h)=\prod_{\ell\mid h}\omega(\ell)\),
+where \(\omega(\ell)=1\) on primes dividing \(N\), and two otherwise.
+Because \(N\) is even, the factor at \(2\) always has one root.
+By the Chinese remainder theorem there are \(\omega(h)\)
+progressions of step \(M_0 h\) within each residue.
+On each progression the normalized rotation step is
+\((M_0/d)h\alpha\). An \(O(1)\) error in its number of terms
+is harmless by Lemma~\ref{lem:chen-mean-window-discrepancy}.
+Consequently
+\[
+ A_h=\frac{M}{M_0}\frac{\omega(h)}{h}+r_h,\qquad
+ \sum_{h\le D}\tau(h)^B|r_h|\ll D N^{o(1)} .
+\]
+The same discrepancy sum applies to the single progression
+conditions \(p^2\mid n\) or \(p^2\mid N-n\), for \(p^2\le D\).
+
+Put \(D=M^{1-\epsilon/4}\), \(y=D^{1/2}\), and \(z=D^{1/s_0}\)
+for an absolute constant \(s_0>2\) sufficiently large.
+Let \(V_2(z)=\prod_{\ell<z,\ \ell\nmid M_0}(1-\omega(\ell)/\ell)\).
+The dimension condition is uniform, since \(\omega(\ell)\le2\)
+and the factor at \(2\) is admissible.
+The upper and lower fundamental sieve lemmas
+\cite[Chapter~4]{diamond-halberstam-sieve} at \(z\) and levels at
+least \(D^{1/2}\) give lower and upper coefficients \(1/2\)
+and \(2\), by taking fixed \(s_0\) large.
+Each divisor-bounded remainder sum costs \(D N^{o(1)}=o(M V_2(z))\)
+because \(M\ge N^\epsilon\) and \(V_2(z)\gg(\log N)^{-2}\).
+Thus the count of \(z\)-rough pairs is at least
+\((1/2+o(1))(M/M_0)V_2(z)\).
+
+Use the Richert weight on these pairs
+\[
+  1-\frac{1}{B_0}\sum_{z\le p<y}
+       \left(1-\frac{\log p}{\log y}\right)
+                  ({\bf1}_{p\mid n}+{\bf1}_{p\mid N-n}),
+\]
+where \(B_0\) is an absolute constant.
+For each \(p\) bound the sum with \(p\mid n(N-n)\) by the upper
+sieve at level \(D/p\), with local main term
+\((M/M_0)\omega(p)/p\). Each \(p\) is outside the sifting primes
+and the condition \(p\mid n\) or \(p\mid N-n\) contributes at
+most twice this bound. The total penalty before division by \(B_0\)
+is \(O((M/M_0)V_2(z))\), with an absolute constant, by
+\(\sum_{z\le p<y}p^{-1}\ll 1+\log(s_0/2)\).
+The combined remainders still cost \(D N^{o(1)}\): merge \(p,h\)
+into \(ph\le D\) and use divisor-bounded multiplicity.
+Choose \(B_0\) large enough that the weighted sum is
+\(\gg M V_2(z)\).
+
+Remove pairs with a squared prime in \([z,y)\) in either summand.
+Their number is \(O(M/z+D N^{o(1)})=o(M V_2(z))\), using the
+single progression estimate and \(p^2\le D\).
+The removed weights are bounded above by one.
+In a remaining pair of positive weight, the prime sum for either
+leg is less than \(B_0\). Adding the nonpositive terms for prime
+factors at least \(y\), with their multiplicities, gives
+\[
+ \Omega(n)< B_0+\log N/\log y
+        \le B_0+\frac{2}{\epsilon(1-\epsilon/4)}
+        \le B_0+2/\epsilon+1
+\]
+and the same bound on \(N-n\).
+The total positive weight is at most the number of positive pairs,
+which proves the theorem. The sifting threshold \(z\) supplies
+the claimed lower bound on each prime factor.
+\end{proof}

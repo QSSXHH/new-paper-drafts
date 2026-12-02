@@ -1,0 +1,162 @@
+\subsection{Full digit sums on integer intervals}
+\label{sec:integer-reflected-gowers}
+
+The local pairings in the proof of
+Theorem~\ref{thm:all-target-cubes} also apply to counting measure.
+In this version both digit sums can be kept in full.
+
+\begin{theorem}\label{thm:integer-reflected-gowers}
+For Fibonacci numeration, let \(I=[a,b]\cap\Z\subset[0,N]\)
+have size \(H\ge2\). Put \(F(n)=1_I(n)g_N(n)\) on \(\Z\).
+For every fixed nontrivial phase pair,
+\begin{equation}\label{eq:integer-reflected-gowers}
+ H^{-4}\sum_{x,h_1,h_2,h_3\in\Z}
+   \prod_{\varepsilon\in\{0,1\}^3}
+    \mathcal C^{|\varepsilon|} F(x+\varepsilon\cdot h)
+     \ll H^{-\kappa(\|\theta_1\|^2+\|\theta_2\|^2)}
+\end{equation}
+with an absolute \(\kappa>0\), uniformly in \(N,I\) and the
+phase pair. Here \(\mathcal C\) is complex conjugation.
+\end{theorem}
+
+\begin{proof}
+When the cube contributes, all its vertices are in \(I\).
+Reverse the directions of the negative steps and move the base
+point to the minimum vertex. This preserves the contribution
+or conjugates it, according to the number of reversals.
+The cubes with a zero step contribute \(O(H^3)\).
+It suffices to bound the sum over \(n_0,n_1,n_2,n_3\ge0\) with
+\[
+ a\le n_0,\qquad n_0+n_1+n_2+n_3\le b,\qquad
+ n_1,n_2,n_3\le H-1,
+\]
+where the variables are the base and the three nonnegative
+steps. The three possible zero steps may be left in this sum,
+at the same error.
+
+Choose a depth \(h\) with \(q_h\asymp\sqrt H\).
+Fixing all digits at places \(h,h+1,\ldots\) in a nonnegative
+integer leaves a contiguous interval of lower words with
+length \(q_h\) or \(q_{h-1}\). The length is \(q_{h-1}\)
+when the first fixed digit is one, since the adjacent lower
+digit is then zero. Thus each of the four axes is partitioned
+into contiguous high-word intervals of length at most \(q_h\).
+Discard product boxes which meet, but are not contained in,
+the contributing domain. Any discarded cube is within \(4q_h\)
+of one of its boundary hyperplanes. Since all four axes
+range over intervals of size at most \(H+O(q_h)\) here,
+at most \(O(q_h H^3)\) contributing tuples are discarded.
+
+On a retained product box take a digit cutoff \(k\) so large
+that \(q_k>N\). For each variable all low encodings at any
+depth are those of its actual integer. In particular the
+phase at a vertex of the arithmetic cube is precisely
+\(G_{k,U}\) at the vertex of the circle cube with free variables
+\(n_i\alpha\), where \(U=\{N\alpha\}\). The breakpoints of
+a depth-\(k\) Fibonacci cylinder are rotations of negative
+integers. Indeed for its lower word \(d\) they are at the
+orbit integers \(d-q_k\) and \(d-q_{k-1}-\iota q_k\),
+where \(\iota\) is the last digit of the word. The latter
+is negative also when \(\iota=0\), since then \(d<q_{k-1}\).
+Hence all actually sampled nonnegative vertices and their
+nonnegative reflections are interior points of their
+depth-\(k\) cylinders.
+
+For a complete block of the uniform pairing proof lying
+below \(h\), use the actual depths \(b'\) and \(\nu\) of its
+chosen local pairing, with \(b\le b'<\nu\le b+B_0\).
+Fix the incoming low words of the four variables at depth
+\(b'\). Group the admissible child prefixes at depth \(\nu\)
+by their four last bits.
+The numbers of high-suffix completions are the same for children
+in each group because admissibility across the join depends
+only on those last bits. The two specially chosen child prefixes
+in that group have a bijection obtained by keeping each higher
+integer digit fixed. On their circle coordinates this is exactly
+the common-tail translation used in the local pairing proof.
+Their integrands therefore have the same constant phase ratio
+as for the circle cubes. The almost everywhere identity of that
+proof gives the ratio at every sampled tuple as well. The original
+and translated integrands are locally constant around each
+such tuple because all their vertices are interior at depth \(k\).
+
+The counting fraction of the two children in any nonempty
+last-bit group is at least \(2^{1-4B_0}\), where \(B_0\) is the
+fixed block length in the uniform pairing. Within a group,
+combine the two averages by their phase ratio and bound all
+other child averages in absolute value. Let \(M_j\) be the maximum of the absolute normalized cube
+averages over nonempty prefixes at depth \(j\) in this box.
+The group comparison gives
+\(M_{b'}\le(1-c(\|\theta_1\|^2+\|\theta_2\|^2))M_\nu\).
+Monotonicity at intermediate depths gives the same contraction
+from \(M_b\) to \(M_{b+B_0}\).
+The endpoints of the product box and the prescribed upper
+digits are unchanged by these matchings. Iterating through
+the complete blocks below \(h\), and using \(M_h\le1\),
+gives \(O(H^{-\kappa(\|\theta_1\|^2+\|\theta_2\|^2)})\)
+for the average in each box. The boundary loss after
+normalization is \(O(H^{-1/2})\), proving
+\eqref{eq:integer-reflected-gowers}.
+\end{proof}
+
+\begin{corollary}\label{cor:reflected-four-progressions}
+Fix a digit modulus \(m_0\ge2\) and eight residue classes
+\(b_j,c_j\bmod m_0\), \(0\le j\le3\). Let \(\mathcal A_I\)
+be the number of integer pairs \((a',d')\) such that
+\(a'+jd'\in I\) for \(0\le j\le3\).
+The number of these pairs which satisfy
+\[
+ z(a'+jd')\equiv b_j\bmod m_0,\qquad
+ z(N-a'-jd')\equiv c_j\bmod m_0,\qquad 0\le j\le3
+\]
+is
+\[
+ \frac{\mathcal A_I}{m_0^8}+O\bigl(H^2 e^{-c_1(\log H)/m_0^2}\bigr)
+\]
+for an absolute \(c_1>0\), uniformly in \(N,I\), \(m_0\)
+and the classes. If only positive steps are counted, use
+their count as \(\mathcal A_I\) and multiply the error by
+\(O(\log(2H))\). In either case this is an asymptotic for
+\(m_0=o(\sqrt{\log H/\log\log H})\).
+\end{corollary}
+
+\begin{proof}
+Expand the eight congruence indicators into their finite
+characters. The trivial character gives the claimed main
+term. In every other term a factor at one of the four
+linear forms has a nontrivial phase pair.
+Translate \(I\) to \([0,H-1]\) and embed it in a cyclic group
+of prime order \(P\) with \(8H<P<16H\). Extend each factor
+by zero. Every supported progression in the cyclic group
+lifts to an integer progression: successive differences
+are congruent modulo \(P\) and their magnitudes are less than
+\(H\). Similarly, all supported circle-group cubes in the
+discrete \(U^3\) norm lift to integer cubes, since each
+vertex of the lifted cube lies between \(-3H\) and \(4H\).
+
+The normalized four-progression correlation on this group
+is bounded by the \(U^3\) norm of the nontrivial factor.
+For this Cauchy--Schwarz estimate, keep that factor at the
+base coordinate \(x\). Write the other three factors as
+functions of \(x+c_j d\) with distinct nonzero \(c_j\).
+For each of those factors use one Cauchy--Schwarz inequality
+along the line where its argument is constant. A shift by
+\(t\) in \(x\) on that line changes \(d\) by \(-t/c_j\).
+This eliminates the chosen factor and places a cube
+difference on each factor left. The three shifts are
+independent and uniform; after the third step only the
+eightfold cube of the distinguished factor remains.
+Using \eqref{eq:integer-reflected-gowers} and \(P\asymp H\)
+gives the bound for each nontrivial character, since its
+phase pair has squared distance at least \(m_0^{-2}\).
+For positive steps insert the cyclic interval indicator
+\(1_{[1,H-1]}(d')\), whose Fourier coefficients have
+\(\ell^1\)-norm \(O(\log(2H))\) by a geometric-sum bound.
+A linear character in \(d'\) splits into opposite
+characters on \(a'+d'\) and \(a'\) and preserves the
+corresponding \(U^3\) norms.
+Summing the normalized character expansion gives both claims.
+In both cases \(\mathcal A_I\asymp H^2\) for large \(H\),
+so the stated range of \(m_0\) makes the error smaller
+than the main term.
+\end{proof}

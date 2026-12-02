@@ -1,0 +1,307 @@
+\subsection{Type I beyond the square-root level for Fibonacci reflection}
+\label{sec:fibonacci-type-one-high}
+
+The eighth-order estimate gives an arithmetic transfer in
+which the progression step may exceed its length. We use
+the one-, two- and three-dimensional detection estimates
+of \cite[Propositions~6.2, 6.3 and 6.5]{dms-fibonacci}.
+Five unequal widths are sufficient.
+
+We first specify the forbidden margin words used below.
+Let \(a<a'<b'<b\) be integer digit indices, with both margins
+of width at least eight. Suppose \(kd,k'd\) have zero digits
+on \([a,b)\), and \(n,n+(k-k')d\) are nonnegative.
+Outside a fixed list of at most four words on each of
+\([a+6,a')\) and \([b',b-6)\), the digits in \([a',b')\)
+agree at the two arguments.
+
+For the lower margin, fix the higher word at indices
+at least \(a'\). Its lower words form one contiguous
+integer interval, of length \(F_{a'}\) or \(F_{a'-1}\).
+Partition this interval by fixing the extra digits in
+\([a+6,a')\). These subintervals have lengths \(F_{a+6}\)
+or \(F_{a+5}\). Their order relative to the beginning of
+the original interval depends only on its first fixed bit,
+because the only constraint at the join is adjacency.
+Exclude the first and last subinterval word for each
+of the two possible first fixed bits. Then the signed
+difference of the two lower words of \(kd,k'd\) below
+\(a\), of magnitude less than \(F_a\), keeps the argument
+inside the same original interval. All digits at and above
+\(a'\) are preserved at this intermediate point.
+
+For the upper margin, fix the lower word below \(b'\)
+and its true rotation cylinder. Partition this cylinder
+into subcylinders by recording the extra digits in
+\([b',b-6)\). Their order relative to the parent
+translation depends only on the last bit of the lower word.
+Exclude the first and last subcylinder word for each of
+its two possible values. The intervening subcylinders
+are separated from both endpoints of the parent by at
+least the minimum child-cylinder length, which is
+at least \(\varphi^{-(b-6)}\). The signed difference of the
+two upper words of \(kd,k'd\) at indices at least \(b\)
+has rotation displacement of absolute size at most
+\(\sum_{j\ge b}\varphi^{-j}<3\varphi^{-b}\).
+The upper margin word was preserved in the preceding
+lower addition. The resulting point is thus inside the
+same parent cylinder, so the addition of this upper
+difference preserves every digit below \(b'\).
+The two comparisons prove the stated margin property.
+In particular the list sizes and their detection volumes
+are uniform in \(a,a',b',b\).
+
+\begin{theorem}\label{thm:fibonacci-type-one-high}
+In Fibonacci numeration, fix a nontrivial pair
+\((\theta_1,\theta_2)\bmod\Z^2\) and \(B_0\ge0\).
+For some \(c>0\) and every integer \(H\ge2\),
+\[
+ \sup_{N\ge H-1}
+ \sum_{d\le H^{9/16}}\tau(d)^{B_0}
+ \max_{b\bmod d}
+ \sup_{\substack{I\subset[0,N],\ |I|=H\\ \xi\in\R}}
+ \left|\sum_{\substack{n\in I\\n\equiv b\bmod d}}
+       g_N(n)\e(\xi n)\right|\ll H^{1-c}.
+\]
+\end{theorem}
+
+\begin{proof}
+\textit{A dyadic progression estimate.}\enspace
+Use \(F_i\) for the Fibonacci numbers in the digit indexing
+of \cite{dms-fibonacci}, and let \(\varphi=1/\alpha\).
+Let \(T\) be the number of terms of a progression,
+let \(D\le d<2D\), and suppose
+\[
+ T^{1/2}\le D\le T^{129/100}.
+\]
+For a fixed \(N\), define
+\[
+ {\cal A}=\frac1D\sum_{d\sim D}
+ \sup_{a,\xi}
+ \left|\frac1T\sum_{j=0}^{T-1}g_N(a+dj)\e(\xi j)\right|,
+\]
+where \(a\ge0\), \(a+(T-1)d\le N\), and an empty supremum
+is zero. We prove \({\cal A}\ll T^{-c_1}\) uniformly in
+\(N\). All cutoffs use digit indices in the \(F_i\)
+notation, so a cutoff below index \(b\) uses \(G_{b-1,U}\)
+with \(U=\{N\alpha\}\). Denote that function by \(f_b\).
+
+Apply van der Corput in \(j\) with shifts \(0<r<R\).
+The exponential twist becomes a constant on a correlation.
+Dropping the digits of index at least \(\lambda\) costs
+\(O(RD/F_\lambda+R/T)\). For either argument \(a+dj\) or
+\(N-a-dj\), the high-word intervals have length comparable
+to \(F_\lambda\). At each boundary \(O(r)\) sampled terms
+can cross under the shift, and \(O(Td/F_\lambda+1)\)
+boundaries are met. This proves the carry cost for both legs.
+The diagonal \(r=0\) costs \(O(1/R)\).
+
+Fix successive integer cuts
+\[
+ c_0=\lambda>c_1>\cdots>c_5=\nu,\qquad w_i=c_{i-1}-c_i,
+ \qquad a_i=c_i-\sigma,\quad b_i=c_{i-1}+\sigma .
+\]
+For \(1\le i\le5\) use the auxiliary shifts
+\[
+ K_i(d)=\{0\le k<B:\ \delta_j(kd)=0
+                         \text{ for }a_i\le j<b_i\}.
+\]
+They all contain zero. Applying generalized van der Corput
+with \(K_i(d)\) in succession inserts the increments
+\((k_i-k'_i)d\) for two uniform \(k_i,k'_i\in K_i(d)\).
+To verify the boundary convention, extend the truncated
+correlation by zero outside the current index interval,
+apply \cite[Proposition~6.14]{dms-fibonacci}, and expand
+back to all \(0\le j<T\) only after the digit estimates at
+valid vertices. At most \(O(R+B)\) indices per shift tuple
+are then added or removed, since there are five cuts.
+There is no change of \(N\) or of either full digit
+argument at the valid vertices.
+
+Outside the specified margin exceptions, the two vertices
+differing in the \(i\)-th increment have identical digits in
+\([c_i,c_{i-1})\) in the forward leg. For the reflected
+leg apply the same margin property with \(k_i,k'_i\) interchanged
+and with the reflected initial integer. This preserves
+that window on the second leg as well. Discard a tuple
+if any valid vertex on either leg has a forbidden margin
+word. The list of words per margin has bounded size,
+and each has detection volume \(O(\varphi^{-\sigma})\).
+The mean over \(d\) of the excluded proportion is
+\begin{equation}
+ \ll \varphi^{-\sigma}
+ +(\log(2DT))^2
+ \left(T^{-1/4}+\varphi^{-\nu/2}
+       +\frac{\varphi^{\lambda+\sigma}}{D\sqrt T}
+       +D^{-1}\right).\label{eq:fibonacci-type-one-margin}
+\end{equation}
+This is \cite[Proposition~6.3]{dms-fibonacci} applied to
+the two margins of each window. For a descending reflected
+progression, reverse its order. For any partial set of
+valid indices, it is enough to count over a full \(T\)
+terms from its first nonnegative integer, since the
+exception indicators are nonnegative. The bound is thus
+independent of the shifts, including the elements of
+\(K_i(d)\) and the maximizing \(a\). The common \(N\)
+is kept throughout.
+
+All windows above \(\nu\) now cancel in the cube. Jensen's
+inequality through the six differencing steps bounds
+\({\cal A}^{64}\) by the errors above plus the mean
+absolute value of the resulting normalized sum of an
+order-six cube of \(f_\nu\). Its base is \((a+dj)\alpha\)
+and its directions are \(rd\alpha,(k_i-k'_i)d\alpha\).
+All lower digit functions are defined on the entire
+circle, so extending this final sum at the lost boundary
+indices costs \(O((R+B)/T)\).
+
+\medskip\noindent
+\textit{Passage to integrals.}\enspace
+Put \(Q=F_\nu\). Each test in any single rotation variable
+is a step function of total variation \(O(Q)\), because
+the two-sided function has \(O(Q)\) breakpoints and the
+number of factors is fixed. Averaged discrepancy from
+\cite[Proposition~6.2]{dms-fibonacci} allows the \(j\)-average
+to be replaced by the circle integral in the base
+variable \(x\), with error
+\(O(QT^{-1/2}\log(2DT))\).
+Apply Cauchy--Schwarz to the remaining average of the
+absolute value of this integral. Squaring introduces
+one more uniform direction \(y=x'-x\).
+The same discrepancy estimate with length \(R\) replaces
+the \(r\)-direction by a uniform \(z\), with error
+\(O(QR^{-1/2}\log(2DR))\).
+
+For each \(i<5\), three-dimensional detection replaces
+\((k_i-k'_i)d\alpha\) in the integral by a uniform circle
+variable. The zero-word detection volume is
+\(\asymp\varphi^{-w_i-2\sigma}\).
+Normalize the detection measure by its actual mass
+\(|K_i(d)|/B\). If that mass differs from its volume by
+at most half the volume, the normalized discrepancy is
+at most a constant times the unnormalized discrepancy
+divided by the volume. On the remaining \(d\)'s the
+unit bound has the same estimate after averaging, by
+the mass discrepancy. It suffices to replace \(k_i\)
+with \(k'_i\) fixed, since the test discrepancy is
+uniform after shifts. From \cite[Proposition~6.5]{dms-fibonacci}
+the mean error for this replacement is bounded by
+\begin{equation}
+ \begin{split}
+ \ll Q\varphi^{w_i+2\sigma}\left[
+    (D^{-1}+B^{-1/4}+\varphi^{-b_i/4})(\log(2B))^3
+   +\frac{\varphi^{b_i}}{D\sqrt B}(\log(2B))^2\right].
+ \end{split}\label{eq:fibonacci-type-one-replace}
+\end{equation}
+The remaining \(k'_i\) can be omitted by translation
+invariance of the circle integral.
+
+The last window overlaps the lowest retained digit block,
+so we use its actual circle support for \(k_5d\alpha\).
+As in \cite[Equation~(6.54)]{dms-fibonacci}, it is a
+union \(J_*\) of \(F_{a_5}\) disjoint translates of the
+same true zero interval at the upper depth.
+Its measure is \(\beta_*\asymp\varphi^{-w_5-2\sigma}\).
+The \(O(Q)\) jumps and the \(F_{a_5}\) intervals together
+give \(O(Q+F_{a_5})\) intervals on which any given test is
+constant on \(J_*\). Using ordinary discrepancy on each
+of these intervals, with the same normalization argument,
+we can replace \(k_5\) by the uniform measure on \(J_*\)
+at mean cost
+\begin{equation}
+ O\!\left((Q+F_{a_5})\beta_*^{-1} B^{-1/2}\log(2DB)\right).\label{eq:fibonacci-type-one-last}
+\end{equation}
+The difference from \(k'_5\) translates this set by
+\(-k'_5d\alpha\).
+
+At this point there are six uniform directions, namely
+\(y,z\) and the first four window shifts.
+With their values denoted by \(\mathbf u\), let
+\(F_{\mathbf u}\) be the corresponding order-six
+multiplicative difference of \(f_\nu\).
+For the last direction \(v\) insert
+\[
+ L_{\mathbf u}(v)
+   =\left|\int_{\mathbb T}
+          F_{\mathbf u}(x+v)\overline{F_{\mathbf u}(x)}\,dx\right|.
+\]
+This function takes values in \([0,1]\) and is
+\(O(Q)\)-Lipschitz. The centers of the translated intervals
+in \(J_*\) are spaced by \(\gg 1/F_{a_5}\). For any
+translate of this union, at a common relative position
+in its intervals, draw an arc of radius comparable to
+\(L_{\mathbf u}(v)/Q\) around each point. The arcs can be
+made disjoint, and each contains integral of size
+\(\gg L_{\mathbf u}(v)^2/Q\).
+Cauchy--Schwarz on these samples and integration over
+the relative position show that the average of \(L_{\mathbf u}\)
+on the translated union is at most
+\[
+ C(Q/F_{a_5})^{1/2}
+          \left(\int_{\mathbb T} L_{\mathbf u}(v)\,dv\right)^{1/2}.
+\]
+Average in \(\mathbf u\) and use Cauchy--Schwarz in \(v\).
+The two directions supplied by the square of the last
+correlation are \(v\) and the difference of its two
+base variables. Therefore
+\[
+ \int_{\mathbb T^7}L_{\mathbf u}(v)^2\,d\mathbf u\,dv
+       =\|f_\nu\|_{U^8}^{256}.
+\]
+The remaining main term is bounded by
+\(C\varphi^{\sigma/2}\bigl(\|f_\nu\|_{U^8}^{256}\bigr)^{1/4}\).
+All error terms listed above bound the error after the
+Cauchy--Schwarz step as well, after changing constants
+since the normalized correlations are bounded.
+
+\medskip\noindent
+\textit{Choice of widths.}\enspace
+Take \(R=\lfloor T^{0.005}\rfloor\),
+\(B=\lfloor T^{0.99}\rfloor\), and
+\(\nu=\lfloor 0.001\log_\varphi T\rfloor\).
+Take \(\sigma=\lfloor\zeta\log_\varphi T\rfloor\) with
+\(0<\zeta\le0.0001\) small enough for
+Theorem~\ref{thm:uniform-reflection-orders-four-eight}
+to give a power saving in the last main term.
+Choose \(\varphi^\lambda\asymp DR\varphi^\sigma\).
+Divide \(\lambda-\nu\) into five widths in proportions
+\[
+ (0.24,0.24,0.20,0.15,0.47)/1.30,
+\]
+with bounded rounding errors. There is room for the
+margin and all cutoffs when \(T\) is large.
+In units of \(\log_\varphi T\), their total width lies
+between \(0.50\) and \(1.30\).
+For \(i<5\) the suffix sum of the five unscaled widths,
+starting at \(i\), exceeds \(4\) times the \(i\)-th width
+by at least \(0.02\). After rescaling this still exceeds
+the loss \(3\cdot0.001+7\zeta\).
+This verifies the \(\varphi^{-b_i/4}\) term of
+\eqref{eq:fibonacci-type-one-replace}.
+The other terms there use
+\(0.24+0.001+2\zeta<0.99/4\),
+\(\log D/\log T\ge1/2\), and
+\(\varphi^{b_i}\ll DT^{0.005+2\zeta}\).
+The last-window bound uses
+\(0.47+0.001+2\zeta<0.99/2\).
+All remaining errors, including \eqref{eq:fibonacci-type-one-margin}
+and \(Q/\sqrt R\), have a fixed power saving.
+Taking the \(128\)-th root gives
+\({\cal A}\ll T^{-c_1}\).
+
+Finally sum in dyadic \(D\) for an interval of length \(H\).
+For \(D\le H^{2/5}\),
+Theorem~\ref{thm:arith-type-one} applies.
+For \(H^{2/5}<D\le H^{9/16}\), each allowed progression
+of length at most \(H/D+1\) splits into blocks of dyadic
+length, at most one of each size. Put \(T_0=H/D\).
+Lengths below \(T_0^{0.999}\) contribute
+\(O(DT_0^{0.999})\) in total before the divisor weights.
+Every remaining length \(T\) satisfies
+\(T^{1/2}\le D\le T^{1.29}\) for large \(H\),
+since \((9/7)/0.999<1.29\).
+Use the dyadic progression estimate uniformly for each
+such block. The fixed divisor weights and the logarithmic
+number of scales are absorbed by shrinking the saving
+exponent. This proves the theorem.
+\end{proof}
