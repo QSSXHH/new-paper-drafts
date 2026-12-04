@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ee}{\mathrm e}
+\title{Arbitrary high blocks in the two-track Chen sieve}
+\author{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+{\small University of Oxford}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The two-track prime and switching estimates in the digit-sum Chen
+sieve retain power savings under arbitrary weights on high blocks.
+In the bilinear terms the first difference cancels the high-block
+weight, while a new decomposition threshold places the Type~I
+moduli below the block scale. Consequently the simultaneous
+digit-sum Chen bound applies when the requisite mixing holds only
+in the lower part of the target word.
+\end{abstract}
+
+\section{Statements}
+
+Fix the base \(q\ge2\), the Chen parameter \(0<\delta<1/100\), a
+fixed \(v\ge4\), and \(0<\xi<\delta\). Use the factorability
+convention of Part~II \cite[Definition~4.1]{II}, with the primes
+dividing \(qb_0\) omitted and with any further fixed prime
+restrictions on the sieve weights. Let \(N\) be large and let
+\[
+ N^{1-\delta+\xi}\le H=q^\ell\le N,\qquad
+ Y_0=N^{1/3-\delta},\quad
+ D_A=N^{1/2-\delta},\quad D_B=N^{1/2-2\delta}.
+\]
+Write \(K\) for the base-\(q\) digit length of \(N\).
+For \(a\ge0\) let \(a_0=a\bmod H\) and
+\(T=H-1-a_0\), with \(T\) viewed as an \(\ell\)-digit word.
+A position \(j\ge1\) of this word is mixing if its digit is in
+\([1,q-2]\) or if the digits at \(j-1,j\) are \(0,q-1\) in either
+order. For \(\eta>0\) impose the condition
+\[
+ \begin{split}
+ \eta^2K\le m,\quad \eta^2K\le r,\quad m+r\le\ell
+ \quad\Longrightarrow\quad
+ [m,m+r)\text{ has at least }\eta r\text{ mixing positions.}
+ \end{split}                                                     \tag{M}
+\]
+Put \(f_j(n)=\ee^{2\pi i\theta_j s_q(n)}\), with
+\((q-1)\theta_j\notin\mathbb Z\) for \(j=1,2\).
+For \(n=Hb+u\), \(0\le u<H\), we use either
+\[
+ \Phi(n)=w(b)f_1(n)\overline{f_2(n+a)}
+ \quad\text{or}\quad
+ \Phi(n)=w(b)\mathbf1_{u\in I}
+          f_1(u)\overline{f_2((u+a_0)\bmod H)},                  \tag{1}
+\]
+where \(|w(b)|\le1\) and \(I\subseteq[0,H)\) is any interval.
+
+\begin{theorem}\label{thm:levels}
+For each sufficiently small fixed \(\eta>0\) depending only on
+\(q,\delta,\xi,\theta_1,\theta_2\), suppose \textup{(M)} holds.
+Fix \(C\) and \(\kappa\ge1\), let \(0<|b_0|\le2N\) and let
+\((c^\circ,q)=1\). Then the estimates
+\[
+ \begin{split}
+ \left|\sum_d\lambda(d)
+  \sum_{\substack{p<y,\ p\equiv b_0\ (d)\\p\equiv c^\circ\ (q^\kappa)}}
+  \Phi(p)\right|&\ll N^{1-c} \qquad (y\le N),\\
+ \left|\sum_d\lambda(d)
+  \sum_{\substack{n\in\mathcal R,\ n\equiv b_0\ (d)\\
+                         n\equiv c^\circ\ (q^\kappa)}}\Phi(n)\right|
+    &\ll N^{1-c}
+ \end{split}                                                     \tag{2}
+\]
+hold with \(c>0\) for the \((D_A,Y_0)\)-factorable and
+\((D_B,1)\)-factorable weights, respectively. Here
+\(|\lambda(d)|\le\tau(d)^C\), \((d,qb_0)=1\) on their support, and
+\(\mathcal R\) is either switched region of Part~II,
+\(\mathcal R_2\) or \(\mathcal R'_2\), with \(z=N^{1/v}\)
+and upper product bound in \([N/2,2N]\).
+The bounds are uniform in \(a,H,b_0,c^\circ,\lambda,w,I\).
+\end{theorem}
+
+\begin{corollary}\label{cor:chen}
+Fix \(q,m_1,m_2\) and the sieve parameters of Part~IV \cite{IV}.
+For all sufficiently large even \(N\) satisfying the local
+conditions of its Theorem~G, suppose some such \(H\) satisfies
+\textup{(M)} with \(T=N\bmod H\).
+Then for each allowed pair \(a_1,a_2\) there are
+\(\gg N/(\log N)^2\) representations \(N=p+u\) with
+\(\Omega(u)\le2\), \(s_q(p)\equiv a_1\pmod{m_1}\) and
+\(s_q(u)\equiv a_2\pmod{m_2}\).
+The lower bound and singular series of Theorem~G are unchanged.
+\end{corollary}
+
+\section{Type II on the original long variables}
+
+Use \(0<\varepsilon\le\min(\delta,\xi)/100\) in the proofs of
+Part~II, Theorems~8.4 and~8.5. Boxes of product scale
+\(x=AB\le N^{1-3\varepsilon}\) are estimated by the original
+divisor bound. For the remaining boxes the decomposition below,
+and the original switched decomposition, have \(A\ll N^{1/2}\).
+For either level \(D_s=D_A,D_B\) put
+\[
+ D_{\rm out}=\min(Ax^{-2\varepsilon},D_s),\qquad
+ D_{\rm in}=D_s/D_{\rm out}.
+\]
+After the first Cauchy--Schwarz in Theorem~8.4, the common inner
+progression modulus \(\mathfrak m\) is at most a constant times
+\(D_{\rm in}^2D_{\rm out}\). Indeed the larger dyadic factor is
+moved to the outer position, and this only decreases the bound
+with the smaller factor squared. The affine slopes are at most
+a constant times
+\[
+ A\mathfrak m\ll
+ \begin{cases}
+ D_s^2x^{2\varepsilon}, &D_{\rm out}=Ax^{-2\varepsilon},\\
+ AD_s, &D_{\rm out}=D_s.
+ \end{cases}                                                     \tag{3}
+\]
+The second line is \(\ll N^{1-\delta}\), as is the first.
+For a small outer factor the original reduction to Theorem~8.2
+has slope \(\ll N^{1/2+6\varepsilon+o(1)}\).
+Characters for the fixed class modulo \(q^\kappa\) do not
+increase these slopes.
+
+In Proposition~T and its factorable version the digit cutoff is
+\(q^\lambda\), with \(q^\nu\) of the order of the slope scale and
+\(q^{\lambda-\nu}\ll_{\varepsilon,q}q^\mu\le
+O_{\varepsilon,q}(x^{\varepsilon/400})\). These inequalities follow
+from the original definitions of \(\mu,\rho',\gamma_0,\lambda\)
+(Part~II, \S6.4). Thus (3) gives \(q^\lambda<H\) for all pieces.
+The lower endpoints and lengths of the Gowers windows are
+\(\gg_\varepsilon\log_q N\) by Part~II, Remark~22.10.
+Their upper endpoints are at most \(\ell\).
+Their window residues are those of \(T\) or of its window value
+minus one. Apply the mixing-window lemma of Part~IV, using the
+density in \textup{(M)} and the original loss of at most two
+mixing positions at the lower boundary and the subtraction.
+For sufficiently small fixed \(\eta\) this gives the required
+power decay at every order \(5\le k\le1300\varepsilon^{-2}+2\).
+
+For the dependence on \(w\), first take all \(|w(b)|=1\).
+Consider the first difference in Part~II, Proposition~22.7, for a
+correlation with affine forms \(u(n)=\alpha n+\beta\) and
+\(u'(n)=\gamma n+\gamma_0'\).
+The four digit arguments are \(u,u+a,u',u'+a\) for the first
+choice in (1), with \(a_0\) in place of \(a\) for the second.
+Off the original digit-carry exceptions each argument and its
+translate lie in the same \(q^\lambda\)-block. For \(u,u'\) this
+also fixes their respective \(H\)-blocks. Each high-block weight
+cancels against its conjugate. For the second choice the
+\(\ell\)-digit periodic phases have precisely the same truncated
+first ratios as the original digit phases at cutoff \(\lambda\).
+If an extra factor \(\ee^{2\pi i\omega n}\) is present, its first
+ratio on an affine form is a unit scalar independent of the
+summation variable. The original first-difference bound therefore
+has the same error set and the same truncated main products.
+In particular all subsequent digit removal, discrepancy and
+last-floor estimates use the original lengths \(A,B\).
+Part~IV's factorable Proposition~T has the same conclusion,
+because its modifications to Proposition~22.7 are precisely the
+five changes of the slope family.
+
+For the interval in the second choice in (1) expand its
+indicator on \(\mathbb Z/H\mathbb Z\). Its normalized Fourier
+coefficients have sum of absolute values \(O(\log(2H))\).
+Each term is an additive phase already treated, uniformly over
+the frequency. This step is taken in the bilinear sums of (2).
+Finite convex combinations of unit weights handle \(|w(b)|\le1\)
+in those same linear sums, since only finitely many \(b\) occur
+in any of the boxes, including after Perron separation. Hence
+the factorable Type~II estimates have a fixed power saving
+throughout the needed range.
+
+\section{Type I at scale \(H\)}
+
+In the prime proof discard small product boxes as above. Raise
+the length threshold for sending a smooth factor \(L\) to
+Type~I to \(L\ge N^{1/2-\xi/2}\). Then the remaining product
+variable \(m\ll N/L\) and the factorable sieve moduli give
+\[
+ Q=q^\kappa md\ll N^{1-\delta+\xi/2}\le H^{1-\xi/4}.
+                                                               \tag{4}
+\]
+Boxes with a smooth factor between the old threshold
+\(N^{1/2-\delta+3\varepsilon}\) and the new one can take this factor
+as \(A\) in Type~II. It is below \(N^{1/2}\) and above
+\(Y_0 x^{2\varepsilon}\), and \(D_{\rm out}=D_A\) for large \(N\).
+Where no smooth factor reaches the old threshold use the
+original grouping lemma. It yields
+\(N^{1/3-\delta/2-3\varepsilon-o(1)}\le A\ll N^{1/2}\).
+For both families \(D_{\rm out}\ge Y_0\),
+\(D_{\rm in}\le Ax^{-2\varepsilon}\), and
+\(D_{\rm in}^2D_{\rm out}\le Bx^{-\varepsilon}/q\), by the original
+box inequalities. The switched proof uses only Type~II; the
+original choice of the middle or least prime satisfies the
+Type~II size bounds. The switched weights are factorable down
+to~1, so this step allows \(D_{
+m out}<Y_0\). The Perron and divisor losses are
+absorbed by fixed power savings.
+
+In Type~I keep the interval in the smooth factor. For any
+single progression in the product variable, intersect it with
+each \(H\)-block separately. For the first choice of (1), the
+split at \(u=H-a_0\) gives, on either piece,
+\[
+ \Phi(Hb+u)=w(b)f_1(b)
+      \overline{f_2(\lfloor a/H\rfloor+b+\mathbf1_{u+a_0\ge H})}
+      f_1(u)\overline{f_2((u+a_0)\bmod H)} .
+\]
+On the piece the low phase is a constant multiple of
+\(G_{a_0}(u)= f_1(u)\overline{f_2(u+a_0)}\).
+The same conclusion holds after intersection with \(I\) for
+the second choice of (1). Translation to \([0,H)\) changes
+only the endpoints and the residue of that progression.
+
+Use the proof of Part~IV's level-one estimate for resonant
+phases, with scale \(H\), lower word \(T\), and exponent
+\(\xi/4\) in the modulus bound. Its small-modulus window is
+\((\lfloor\ell/8\rfloor,\lfloor\ell/4\rfloor)\). For the larger
+moduli the proof applies Part~II, Proposition~22.14, at scales
+with \(Q>H^{\delta_1}\), where \(\delta_1\) is proportional to
+\(\eta\) with fixed positive constant. Its window endpoints and
+lengths are bounded below by a fixed positive multiple of
+\(\delta_1\ell\), and its upper cutoff is \(<\ell\).
+These windows lie in \textup{(M)} for sufficiently small
+\(\eta\), since \(K\asymp\ell\). The original proof uses only the
+specified window residues and allows all interval endpoints
+and progression classes. With the notation \(E\) of Part~II,
+it gives
+\[
+ \sum_{Q\le H^{1-\xi/4}} E_{G_{a_0}}(Q;H)\ll H^{1-c_1}.
+\]
+Consequently for the intervals at scale \(N\) the total
+progression error is \(\ll(1+N/H)H^{1-c_1}\ll NH^{-c_1}\).
+Grouping \((m,d)\) by \(Q\), bounding their divisor weights by
+\(N^{o(1)}\), and partially summing a logarithmic smooth
+coefficient preserve a fixed power saving. Prime powers and
+endpoint partial summation then give the first assertion of
+(2). The earlier Type~II argument gives the switched assertion
+and completes the proof of Theorem~\ref{thm:levels}.
+
+\section{Two specified digit sums}
+
+For \(h_N=q^K-1-N\) we have \(H-1-(h_N\bmod H)=N\bmod H\).
+Digit complementation rewrites each two-track phase as a
+constant times \(G_{h_N}\), with the phases exchanged when
+switching. Apply Theorem~\ref{thm:levels} with \(w=1\) to the cross
+terms in Part~IV. The single-track terms and the periodic
+density in its digital expansion use the original estimates.
+Thus the two factorable remainders in the two-sided switching
+proposition are small enough at the original levels. The prime
+and switched main terms, the noncoprime errors and the local
+factors use the same assembly. This proves
+Corollary~\ref{cor:chen}.
+
+For example, in base two choose the lowest \(\ell\) digits
+alternating, ending in zero, and set all higher digits to zero
+apart from the leading one. With \(\ell\) near
+\((1-\delta+\xi)\log_2 N\), the low word meets \textup{(M)} and
+the high run of zeros can put \(N\) in the exceptional set
+of the original full-word criterion. The corollary supplies
+both independently specified Thue--Morse signs on this family.
+More generally, in (2) one may align \(w(b)\) with each block
+sum's phase. This bounds the sum of absolute block errors
+for the same choice of factorable weight in every block.
+
+\begin{thebibliography}{9}
+\bibitem{II} Z. Shen, \emph{Goldbach problems for automatic
+sequences II: Chen's theorem}, working draft, v2.0.2.
+\bibitem{IV} Z. Shen, \emph{Goldbach problems for automatic
+sequences IV: Chen's theorem with conditions on both summands},
+working draft, v1.0.2.
+\end{thebibliography}
+\end{document}

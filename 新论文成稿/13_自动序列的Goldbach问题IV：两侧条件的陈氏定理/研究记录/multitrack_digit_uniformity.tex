@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ed}[1]{e_m\bigl(#1\bigr)}
+\title{Uniformity of products of translated digit phases}
+\author{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+{\small University of Oxford}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We characterize Gowers power savings for a product of any fixed
+number of finite-memory digit phases, uniformly over arbitrary
+cyclic translations of the factors. The criterion is the absence
+of an integer additive phase in the sum of the local tables
+after eliminating boundary terms. A finite choice of digit scales
+groups almost coincident translations and produces local
+differences for the resulting tables. Reflections are allowed by
+complementing digits. As an application, three different binary
+statistics are jointly equidistributed on arbitrary translates
+and reflections, even after restricting to subintervals and
+arithmetic progressions of polynomial relative density.
+\end{abstract}
+
+\section{The criterion}
+
+Fix integers \(q,m\ge2\), and set \(e_m(x)=\exp(2\pi ix/m)\).
+A table \(\phi\) of memory \(R\) gives the exponent
+\[
+ A_{\phi,L}(n)=\sum_{j=0}^{L-R-1}\phi(n_j,\ldots,n_{j+R})
+       \quad\text{in }\Z/m\Z,\qquad 0\le n<q^L,
+\]
+where \(n_j\) are the digits starting at the least significant end.
+A shorter table can be padded to memory \(R\) with a correction
+depending on only the last \(R\) digits.
+If \(\phi(a,z,b)\) has zero mixed differences in the outer digits
+for each fixed interior \(z\), write it as \(f(a,z)+g(z,b)\).
+Replace it by \(f+g\) on words one digit shorter. The change in
+the exponent is a sum of two functions of the end words.
+Repeat until the table has memory zero or a nonzero outer mixed
+difference. At positive residual memory the mixed difference
+can be witnessed by varying two interior digits that far apart,
+so no further reduction up to end words is possible.
+
+Call a table integer additive up to boundary when its reduced
+memory-zero weight is \(c+\lambda a\) with \((q-1)\lambda=0\) in
+\(\Z/m\Z\). This gives a length-dependent constant, the phase
+\(\lambda n\), and end-word corrections. The class is a submodule
+of the tables at any padded memory.
+
+\begin{theorem}\label{thm:uniform}
+Fix \(t\) tables \(\phi_1,\dots,\phi_t\) and \(s\ge2\).
+Let \(M=q^L\), and for \(\mathbf a\in(\Z/M\Z)^t\) put
+\[
+ F_{\mathbf a}(n)=\ed{\sum_{i=1}^t
+                   A_{\phi_i,L}((n+a_i)\bmod M)} .
+\]
+There is a power saving \(\|B F_{\mathbf a}\|_{U^s(\Z/M\Z)}
+\ll M^{-\eta}\) for some \(\eta>0\), uniformly in \(\mathbf a\)
+and all weights \(|B|\le1\) on fixed-length end words of the
+tracks, if and only if \(\sum_i\phi_i\) is not integer additive
+up to boundary. When the criterion fails, a common translation
+obstructs the saving for \(B=1\).
+\end{theorem}
+
+To include a track \(a_i-n\bmod M\), complement its table
+and translate by \(M-1-a_i\). In the special case of an odd
+number of copies of binary Thue--Morse, the criterion always
+holds, with an exponent independent of their shifts.
+Baake and Coons \cite{BC} establish the vanishing of fixed-shift
+odd-order correlations. The uniformity here concerns products
+of shifts that can vary with \(L\), at every fixed Gowers order.
+Single-sequence decompositions \cite{BKM} and single-sequence
+Gowers estimates \cite{FK,K} give related types of bounds.
+
+\section{A local difference with unchanged outgoing data}
+
+Fix an integer \(s\ge2\). Choose a positive \(D_0\) prime to \(q\)
+and a fixed \(B_0\ge R+2\) so that any positive multiple \(D\)
+of \(q^{B_0}D_0\) is at least \(s\) and satisfies
+\[
+        m\mid {D\choose j}\qquad (1\le j<s).
+\]
+It suffices to make \(q^{B_0}D_0\) a multiple of \(m(s-1)!\).
+Over \((\Z/m\Z)[T]\) it follows that \(T^D-1\) is divisible by
+\((T-1)^s\). A nonzero step-\(D\) difference gives a nonzero
+unit \(s\)-th difference somewhere between the endpoints.
+
+For a digit weight \(\theta\) normalized at zero, write
+\(V(n)=\sum_j\theta(n_j)\) and \(g(n)=V(n+1)-V(n)\).
+If \(g\) is \(D_0\)-periodic, then
+\(V(n+D_0)-V(n)=c_0\) is constant. Choose large \(j\) with
+\(q^j\equiv1\bmod D_0\). The identity \(V(q^j)=V(1)\)
+gives \((q^j-1)c_0/D_0=0\).
+Thus \(V(a+b)=V(a+q^jb)=V(a)+V(b)\) whenever \(a<q^j\).
+It follows that \(\theta\) is integer additive.
+For every nonadditive memory-zero subset sum of the tables,
+choose a witness \(y\) with \(g(y+D_0)\ne g(y)\).
+Choose a common \(h\) with \(q^h>y+D_0+1\) for this finite list.
+
+Consider a block of \(J\) digits with shifts \(A_i\) and
+arbitrary fixed incoming memories. Use \(R\ge1\) by padding
+if needed. Set \(w=R+h+2\) and consider the \(\binom t2+1\)
+disjoint integer intervals \([B,B+w)\) for
+\(B=B_0+jw\), \(0\le j\le\binom t2\).
+One contains no finite \(q\)-adic valuation of a shift
+difference. For this \(B\), grouping the shifts modulo
+\(q^B\) gives the same groups as modulo \(q^{B+w}\).
+Each group \(E\) has a single table \(\Phi_E=\sum_{i\in E}\phi_i\)
+for terms that depend on those first \(B+w\) digits.
+Some group table is nonadditive if the total table is
+nonadditive. The argument below also works whenever the
+selected grouping has a nonadditive member.
+
+Work in a longest interval of \(n\in[0,q^J)\) on which
+each shifted word has constant outgoing carry and last \(R\)
+digits. At most \(t(q^R+1)+1\) intervals are needed.
+Take \(J\) large in terms of the fixed data. The longest
+interval then accommodates all bounded step sizes and
+congruence classes used below. All phase differences include
+the terms intersecting the incoming memories.
+
+\paragraph{Positive residual memory.}
+Let \(r>0\) be the largest residual memory among the group
+tables and take an active group of memory \(r\).
+Use \(z=n+A_E\) as the coordinate, choosing a representative
+shift from that group, and cut at \(P=q^{B+1}\).
+Its top lower digit has a prescribed internal jump
+\(a\mapsto a+1\) at an adjacent pair of lower words.
+The shifted top-digit grids of other groups are disjoint
+from this grid because their offsets differ modulo \(P/q\).
+In particular, no group changes its carry into the upper
+word across this jump.
+
+Choose the first \(r\) upper digits on the active track
+to realize a nonzero mixed difference in its outer digits.
+A step \(cP\), with \(c\bmod q^r\) prescribed and \(D_0\mid c\),
+changes only the last of the first \(r\) upper digits.
+All words and both step endpoints can be selected in the
+fixed outgoing interval by choosing the corresponding residue
+of \(n\). In the mixed difference across the lower jump and
+the step, terms wholly below or wholly above the cut vanish.
+The terms straddling the cut depend only on the first
+\(B+1+R\) digits, so the group tables apply. Their reductions
+change only terms on separate sides of the cut and hence do
+not affect this mixed difference.
+At memory \(r\), varying the \(r\)-th upper digit can affect
+only the term whose single lower digit is the top lower digit.
+Groups of smaller memory give zero. The active group's
+mixed difference is therefore the entire mixed difference
+and is nonzero. At least one of the two step-\(cP\) differences
+is nonzero.
+
+\paragraph{All group tables have memory zero.}
+Choose a nonadditive group \(E\) and its witness \(y\).
+Take \(n\) with \(n+A_E+1\equiv q^B(y+1)\bmod q^{B+h}\)
+and put \(D=q^B D_0\).
+Compare the unit differences at \(n\) and \(n+D\).
+On the active group the carry in each unit step stops
+below position \(B+h\), since \(y+D_0+1<q^h\).
+On all other groups it stops below \(B\).
+Within each group the shifts agree on the first \(B+h+R\)
+digits. The terms affected by a unit step therefore use
+a common group table over these digits and possibly the
+individual incoming memories. The high end correction in
+reducing the group table is unchanged in each unit step.
+The low end corrections and incoming-memory contributions
+are the same in both unit differences, since \(q^R\mid D\).
+For the normalized digit weights all inactive groups give
+equal unit differences at \(n,n+D\). The active group gives
+the difference \(g(y+D_0)-g(y)\), which is nonzero. Thus one
+of the step-\(D\) differences at \(n,n+1\) is nonzero.
+
+In both cases a nonzero unit \(s\)-th difference lies in the
+interval of constant outgoing data. All choices of \(B,h\),
+step sizes and residue periods are bounded independently of
+the block shifts.
+
+\section{Cube iteration}
+
+Evaluate the cyclic \(U^s\) expression from the least
+significant digits of the cube base point and increments.
+The state stores each track's carry and last \(R\) digits
+at every cube vertex. A transition is an average of unit
+phases and has absolute row sum at most one. Carries are
+bounded by \(s+2\) by the digit-addition recurrence.
+
+Give each main block a prefix of \(b_0\) digits.
+Set all increment words in the prefix to zero. Vary the
+base word from \(0\) to \(t(s+2)\).
+Within each track the raw new values for all vertices
+have diameter at most \(s+2\), and the thresholds for
+carry or final memory are spaced by \(q^{b_0-R}\).
+Choose \(q^{b_0-R}>(t+2)(s+2)\). Each track encounters
+at most one threshold during this search, which excludes
+at most \(s+2\) base words. Some base word synchronizes
+the incoming carries and memories at all vertices in
+every track. The outgoing prefix carries are zero or one.
+
+Apply the local result to the main block, incorporating
+these common carries into its shifts.
+Use the same prefix and base word for two cube paths,
+with all main increment words respectively one and zero,
+the base word being the witness for the unit difference.
+They have identical terminal states and unit phases
+differing by a nontrivial \(m\)-th root of unity.
+Each path has mass \(q^{-(s+1)(b_0+J)}\), so the absolute
+row sum loses at least this mass times \(2-2\cos(\pi/m)\).
+Iterating over the interior blocks gives a uniform
+power of \(M\). Fix the input digits at the bottom
+and leave enough digits at the top for the bounded boundary
+weights. Their product on the cube has absolute value at most
+one and does not change the interior contraction.
+
+For the converse put all shifts equal to zero. If the
+total table is integer additive up to boundary, restrict
+to a fixed end-word cell of positive relative size.
+On it the phase equals a constant times
+\(\exp(2\pi i\lambda n/m)\).
+The conjugate phase times that cell's indicator has cyclic
+Fourier one-norm \(O(\log(2M))\), by completion on the fixed
+low-word progression inside the high-word interval.
+Thus \(F_{\mathbf 0}\) has a cyclic Fourier coefficient
+\(\gg 1/\log(2M)\). This also lower bounds its \(U^s\) norm.
+
+\section{Three binary digit statistics}
+
+\begin{corollary}
+Take \(q=2\) and any fixed \(m\ge2\).
+On three shifted or reflected \(L\)-digit arguments of
+one integer \(n\), respectively prescribe the digit sum,
+adjacent digit product sum, and consecutive triple digit
+product sum, each modulo \(m\).
+Uniformly in the three shifts and signs, any interval
+\(I\subset[0,2^L)\), positive integer \(W\), and residue \(b\),
+the count is
+\[
+    \frac{\#\{n\in I:n\equiv b\bmod W\}}{m^3}
+                   +O_m\big(2^{L(1-\eta)}\big)
+\]
+for some \(\eta>0\).
+\end{corollary}
+
+\begin{proof}
+After complementing reflected factors, the highest
+nonzero Fourier coefficient of the three statistics has
+effective memory equal to its degree minus one if that
+degree is at least two. Take all intermediate digits
+equal to one in the original table, or zero in its complement,
+to see the outer mixed difference. In degree one, a
+nonzero binary digit weight is nonadditive since \(q-1=1\).
+Apply Theorem~\ref{thm:uniform} for \(s=2\).
+The resulting uniform bound for the cyclic Fourier
+coefficients gives a bound \(O_m(M^{1-\eta_0}\log(2M))\)
+on any interval with any real additive twist, by
+geometric-series completion. The progression indicator
+is an average of such twists, and Fourier inversion
+over the three classes gives the stated formula after
+reducing the exponent.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BC} M. Baake and M. Coons, \emph{Correlations of the
+Thue--Morse sequence}, \href{https://arxiv.org/abs/2209.07102}{arXiv:2209.07102}.
+\bibitem{BKM} J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences},
+\href{https://arxiv.org/abs/2002.09509}{arXiv:2002.09509}.
+\bibitem{FK} A. Fan and J. Konieczny, \emph{On uniformity of
+\(q\)-multiplicative sequences},
+\href{https://arxiv.org/abs/1806.04267}{arXiv:1806.04267}.
+\bibitem{K} J. Konieczny, \emph{Gowers norms for the
+Thue--Morse and Rudin--Shapiro sequences},
+\href{https://arxiv.org/abs/1611.09985}{arXiv:1611.09985}.
+\end{thebibliography}
+\end{document}
+

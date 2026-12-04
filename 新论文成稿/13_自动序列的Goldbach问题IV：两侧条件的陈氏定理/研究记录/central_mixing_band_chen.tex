@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ee}{\mathrm e}
+\title{A single mixed band suffices for the two-sided digit-sum Chen theorem}
+\author{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+{\small University of Oxford}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A positive total number of mixing positions in one prescribed
+band of the target digits suffices for the resonant two-sided
+Chen bound. A different residue-class splitting for each
+progression slope places its active digit window over the same
+selected subinterval of the band. The prime and switching
+estimates retain their original sieve levels, including with
+arbitrary weights on high blocks. The mixed locations may
+concentrate in only a small part of the band.
+\end{abstract}
+
+\section{Statements}
+
+Use the base \(q\), the factorable sieve parameters
+\(0<\delta<1/100\), \(v\), and the local congruence
+conditions of Theorem~G in Part~IV \cite{IV}.
+In particular use an admissible choice with positive Chen
+constant. Fix \(0<\Delta_2<\Delta_1<\delta\), and put
+\[
+ I_K=[\lfloor(1-\Delta_1)K\rfloor,\ \lceil(1-\Delta_2)K\rceil),
+ \qquad \ell=\lfloor(1-\Delta_2/2)\log_q N\rfloor,\qquad H=q^\ell,
+\]
+where \(K\) is the digit length of \(N\).
+A digit position \(j\ge1\) is mixing when its digit is in
+\([1,q-2]\) or the adjacent digits at \(j-1,j\) are
+\(0,q-1\) in either order.
+
+\begin{theorem}\label{thm:main}
+Fix \(\sigma>0\) and the digit-sum moduli on the two summands.
+Theorem~G's lower bound and main term hold for every
+sufficiently large even \(N\) satisfying its local conditions
+for which \(I_K\) contains at least \(\sigma K\) mixing
+positions. This includes resonant pairs of digit-sum classes.
+\end{theorem}
+
+\begin{corollary}\label{cor:exception}
+With the same \(\delta\), for every \(\gamma<\delta\) one can
+choose \(\Delta_1,\Delta_2,\sigma\) so that at most
+\(O(X^{1-\gamma})\) targets up to \(X\) fail the digit hypothesis
+of Theorem~\ref{thm:main}.
+\end{corollary}
+
+We prove the following analytic form. Write
+\(G_a(n)=f_1(n)\overline{f_2(n+a)}\), where
+\(a=q^K-1-N\), \(f_j(n)=\exp(2\pi i\theta_js_q(n))\), and
+\((q-1)\theta_j\notin\mathbb Z\).
+For either phase order, the two factorable sums in
+Part~IV's two-sided switching proposition, on the primes
+and on both switched regions, satisfy \(O(N^{1-c_*})\)
+even after multiplying \(G_a(n)\) by any
+\(w(\lfloor n/H\rfloor)\) with \(|w|\le1\).
+The constants are uniform in the mask, the fixed residue
+class modulo \(q^\kappa\), and the allowed sieve weights
+of fixed divisor bound. The exponent \(c_*>0\) is fixed.
+Choosing the conjugate phase of each block sum as \(w\)
+also bounds the sum of absolute block errors with the
+same sieve weight in every block.
+
+\section{Splitting at a slope-dependent number of digits}
+
+For \(n=q^t y+b\), \(0\le b<q^t\),
+\(a=q^t a_t+b_a\), and \(e_b=\mathbf1_{b+b_a\ge q^t}\),
+the digit sum gives the exact identity
+\[
+ G_a(n)=A_t(b)G_{a_t+e_b}(y),\qquad
+ |A_t(b)|=1,\qquad
+ \lfloor n/H\rfloor=\lfloor y/q^{\ell-t}\rfloor
+ \quad (t\le\ell).                                             \tag{1}
+\]
+Apply this to both affine forms after splitting their common
+long variable into residue classes modulo \(q^t\). Each form
+keeps its slope. Its new intercept is nonnegative and the
+shift is \(a_t\) or \(a_t+1\), determined by that residue and
+the original intercept.
+
+The estimates of Part~II, Proposition~22.7, and Part~IV's
+factorable version apply with separate fixed shifts on the
+two affine forms. In the first difference and digit removal,
+each of the four digit arguments uses its own intercept.
+In the Beatty boxes the carry cut for each slope uses its
+own shifted position, and the later sum already ranges over
+all applicable carry branches. The two Gowers applications
+are separated by Cauchy--Schwarz and use their respective
+shift residues. The discrepancy and valuation steps involve
+only the slopes. This proves the two-shift version with
+Gowers decay on the actual windows for both shifts; to use
+(1), sum over the four discrete choices of the shift pair.
+For the factorable family first fix \(g,D_o,E,E'\) and its
+slope piece. The relevant subfamilies can be extended back
+to that fixed family after taking absolute values.
+In the same first difference, a cutoff \(q^\lambda\) with
+\(t+\lambda<\ell\) makes the original discarded set suffice
+for the new high mask, since each \(q^\lambda\) block lies in
+a \(q^{\ell-t}\) block. Unit masks cancel there. Bounded masks
+follow by convexity in the final linear estimate, as in
+\cite{low}.
+
+For either shift \(a_t+e_b\), a window with new positions
+\([m,m+r)\) uses the original word of \(N\) on
+\([t+m,t+m+r)\), minus at most two in the word modulus.
+One subtraction comes from the low carry in the kept factor
+and the other from the possible increment of \(a_t\).
+Each subtraction of one can lose at most one internal
+mixing position. Apart from the possibly excluded first
+position, the remaining positions therefore retain the
+decay in their count from Part~II, Lemma~22.4.
+For the truncated shift \(a\bmod H\) the same statement
+holds whenever the cut is below \(\ell\).
+
+\section{The windows used by the sieve}
+
+Choose the small internal exponent
+\(\varepsilon>0\) sufficiently small in terms of
+\(\delta,\Delta_2,\delta-\Delta_1\).
+In the original long boxes \(x=AB>N^{1-3\varepsilon}\),
+the two sieve levels remain \(D_s=N^{1/2-\delta}\) and
+\(N^{1/2-2\delta}\). Use
+\(D_o^{\rm max}=\min(Ax^{-2\varepsilon},D_s)\) and
+\(D_i^{\rm max}=D_s/D_o^{\rm max}\).
+As in \cite{low}, \(A\ll N^{1/2}\) and the affine slope
+scale \(AM\), with \(M\) the common progression scale
+after Cauchy--Schwarz, satisfies
+\[
+        AM\ll D_s^2x^{2\varepsilon}+A D_s\ll N^{1-\delta}.
+                                                                    \tag{2}
+\]
+For the small outer factor treated by ordinary
+Proposition~T, the slope is at most \(O(N^{1/2+6\varepsilon})\).
+The trivial treatment of smaller boxes still applies.
+
+Fix a slope piece \(q^\nu\asymp AM\) or \(q^\nu\asymp AD\)
+in ordinary Proposition~T, with \(D\) its modulus scale.
+The number of pieces at each fixed tuple of dyadic scales
+is bounded by an absolute constant.
+Let \(c\) be any endpoint within \(I_K\), to be chosen below.
+Use \(t=c-\nu\ge0\) and replace \(B\) by \(B'=B/q^t\).
+The new reference length is comparable to \(x/q^c\),
+hence between constant multiples of \(N^{\Delta_2-3\varepsilon}\)
+and \(N^{\Delta_1}\). The progression scales relative to
+\(A\) retain the old inequalities. Relative to \(B'\) the
+fixed power margin follows from this new length.
+In the factorable proof one can first discard the
+\(g>N^{\varepsilon/400}\) layers by the original bound.
+Then \(g\le (AB')^{\varepsilon/100}\), since
+\(AB'\ge A\gg N^{1/4}\); this is the threshold used by the
+arithmetic counting lemmas. The outer factors and the
+slope families retain their admissibility.
+The possible length discrepancies \(O(1)\) after splitting
+are absorbed by the fixed power margin, and summing over
+\(q^t\) residues recovers the original reference length.
+
+The original window parameters in the shortened instance
+give \(m_*=(J+1)\mu\), \(\rho'=\nu-m_*\), and
+\(\lambda=\nu+\omega\).
+Their full-word window is
+\([c-\rho',c+\omega)\).
+Here \(J\) is bounded in terms of the fixed parameters,
+\(\rho'\gg\log_q N\), and
+\(\omega\le\mu+O(1)\), with
+\(q^\mu\ll( x/q^c)^{\varepsilon/400}\).
+Thus \(c+\omega<\ell\) for all such \(c\) by taking
+\(\varepsilon\) sufficiently small. The lower bound
+for \(\rho'\) is uniform in \(c\); it is independent of
+the later choice of a Gowers decay exponent.
+
+For Type~I raise the threshold for the smooth factor to
+\(L\ge N^{1/2-(\delta-\Delta_1)/2}\). A smooth factor
+between this and the old threshold \(N^{1/2-\delta+3\varepsilon}\)
+can be taken as the \(A\)-factor in a saturated
+factorable Type~II box. It is below \(N^{1/2}\), above
+\(Y_0=N^{1/3-\delta}\), and \(Ax^{-2\varepsilon}\gg D_s\)
+for the prime level. Keep the original grouping elsewhere.
+The retained Type~I moduli satisfy
+\[
+ Q=q^\kappa md\ll N^{1-(\delta+\Delta_1)/2}\ll q^c
+                    \qquad (c\in I_K).                         \tag{3}
+\]
+Divide each physical interval into \(H\) blocks, and at
+the low carry within a block. Shift both pieces to
+\([0,H)\) and use the phase \(G_{a_0}\), \(a_0=a\bmod H\),
+times a constant. Thus it suffices to bound
+\(\sum_Q E^{[0,H)}_{G_{a_0}}(Q;H)\) over (3) by \(H N^{-c_1}\).
+Here the discrepancy is restricted to intervals in the block.
+Divisor coefficients and the logarithmic smooth weight
+cost \(N^{o(1)}\), as in \cite{low}.
+
+For small \(Q\) use Part~II, Proposition~22.11, with the
+whole window \(I_K\). The incomplete-block term is at
+most \(O(N^{1-\Delta_2})\), and is a power smaller than \(H\).
+The mixing count of the whole window gives power saving
+in every Fourier sum on an interval of length at most
+\(H\); use the trivial estimate for intervals shorter
+than the window scale. Orthogonality of the congruence
+conditions then allows \(Q\le N^{\delta_1}\) for some fixed
+\(\delta_1>0\) determined by the whole band.
+
+For \(Q\sim D>N^{\delta_1}/2\), choose \(q^\nu\asymp D\)
+as in Part~II, Proposition~22.14, and \(t=c-\nu\).
+As in its proof, the progression indices can be divided
+into \(q^t\) classes and each interval completed at a common
+length \(L_0=\lfloor H/(Dq^t)\rfloor+3\asymp H/q^c\).
+The additive completion costs \(O(\log(2L_0))\) by the
+geometric-series bound on its absolute Fourier coefficients.
+The shift in (1) has two possible values and we sum their
+bounds. In Proposition~22.14 we can fix
+\(\rho_1=\delta_1/2,\ \rho_2=4/\Delta_2\), since
+\(N^{\Delta_2/2}\ll L_0\ll N^{\Delta_1}\).
+Its full-word window is \([c-\widetilde\rho,c+\omega)\),
+with \(\widetilde\rho\gg_{\delta_1,\Delta_2}\log_q N\) and
+\(\omega\le(\log_q L_0)/18+O(1)\).
+The right endpoint is therefore below \(\ell\).
+The left margin is uniform in \(c\).
+
+\section{Choosing the common subinterval}
+
+The two lower bounds for the left margin in the preceding
+section are fixed positive multiples of \(K\).
+Choose a smaller fixed multiple \(J_0=\lfloor\zeta K\rfloor\)
+with \(\zeta<\sigma/8\). Divide \(I_K\) into intervals of
+length \(J_0\), except for its final remainder.
+The removed remainder has fewer than \(J_0\) mixing positions.
+Some full interval contains at least a fixed positive
+multiple of \(K\) mixing positions, by averaging over the
+bounded number of full intervals. Let \(c\) be its right
+endpoint. Every needed large-modulus or bilinear digit
+window contains that interval. By the subtraction argument
+following (1), all these windows now have uniform Gowers
+power decay on the two kept factors at the required orders.
+The small-modulus estimate already used the whole \(I_K\).
+
+The shortened large-modulus bound, after completion and
+summing over the \(q^t\) classes, is
+\(O(q^t D L_0^{1-c_2}\log(2L_0))=O(HN^{-c_3})\)
+on each dyadic segment. In Type~II the powers saved at
+scale \(AB'\) are fixed powers of \(N\), so summing over
+the shortened classes and the original slope families
+preserves the original sieve-weighted power saving.
+The Perron cutoffs and the small boxes in Part~II,
+Theorem~8.5, have their original budgets.
+This proves the claimed masked estimates.
+For Theorem~\ref{thm:main} set \(w=1\) and use the
+original single-track inputs. The two new cross inputs
+replace those of the proof of the resonant Part~IV theorem.
+Its local coefficients and the two switching main terms
+are unchanged, so its original Chen lower bound follows.
+
+For Corollary~\ref{cor:exception}, choose the width
+\(\Delta_1-\Delta_2>\gamma\).
+In a word of length \(B=|I_K|\) with at most \(\sigma K\)
+mixing positions, specify the first digit and the set of
+those positions. Each selected position has at most \(q\)
+choices. At other positions an extreme digit is forced
+unless the preceding digit is an interior digit. Such
+exceptions occur at most \(\sigma K+1\) times.
+Thus the number of band words is at most
+\[
+  2q(2q)^{\sigma K}\sum_{j\le \sigma K}\binom Bj.
+\]
+Its logarithm divided by \(B\log q\) tends to zero with
+\(\sigma\). For small enough \(\sigma\), the resulting
+loss from prescribing the band exceeds \(\gamma K\)
+in base-\(q\) exponent. The outside digits are free and
+summing over \(K\) proves the stated exception bound.
+
+For a concrete binary family, take only a short alternating
+cluster strictly inside \(I_K\), of length \(\lceil\sigma K\rceil+2\),
+and set the rest of the word to zero apart from its leading one.
+This gives even \(N\) with a mixed central cluster and two
+long constant ranges. The local congruence condition is automatic,
+so all pairs of Thue--Morse signs occur in the Chen representation.
+
+\begin{thebibliography}{9}
+\bibitem{II} Z. Shen, \emph{Goldbach problems for automatic
+sequences II: Chen's theorem}, working draft, v2.0.2.
+\bibitem{IV} Z. Shen, \emph{Goldbach problems for automatic
+sequences IV: Chen's theorem with conditions on both summands},
+working draft, v1.0.2.
+\bibitem{low} Z. Shen, \emph{Arbitrary high blocks in the
+two-track Chen sieve}, research note accompanying Part~IV.
+\end{thebibliography}
+\end{document}

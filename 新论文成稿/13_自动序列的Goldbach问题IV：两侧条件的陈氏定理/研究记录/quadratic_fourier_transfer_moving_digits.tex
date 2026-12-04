@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\title{Quadratic Fourier transfer for moving digit statistics and three primes}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\section{The carry and Fourier criteria}
+
+Fix the base \(q\ge2\), memory \(R\), number \(t\) of tracks,
+and a fixed length for end weights. For a real phase table
+\(\phi_i\) with values in \(\T=\mathbb R/\Z\), let \(A_{\phi_i,K}\)
+sum its entries over the consecutive \((R+1)\)-digit windows
+of a \(K\)-digit word. Let
+\[
+ F_{\mathbf a,K}(n)=\ee\left(\sum_{i=1}^t
+   A_{\phi_i,K}((n+a_i)\bmod q^K)\right),\qquad
+ \ee(u)=\exp(2\pi i u).
+\]
+A reflected track with argument \(b_i-n\bmod q^K\) uses the
+complemented table and offset \(-1-b_i\bmod q^K\).
+Let \(\mathcal A\) be the subgroup of table tuples whose sum,
+after this convention, has the form
+\begin{equation}\label{eq:additive}
+ c+\lambda d_R+P(d_1,\ldots,d_R)-P(d_0,\ldots,d_{R-1}),
+ \qquad (q-1)\lambda=0\quad\text{in }\T.
+\end{equation}
+Omit \(P\) for \(R=0\). Put
+\(\Delta=\operatorname{dist}_\infty(\boldsymbol\phi,\mathcal A)\).
+
+\begin{theorem}\label{thm:twists}
+For the fixed data above there are \(c,C>0\) such that, uniformly
+in the table values, offsets, \(\beta\in\R\), and \(2\le X\le q^K\),
+\[
+ \sup_{I\subset [0,X)}
+ \left|\sum_{n\in I}\Lambda(n) B(n)F_{\mathbf a,K}(n)\ee(\beta n)\right|
+ \ll X(\log(2X))^C\exp(-c\Delta^2\log X).
+ \tag{1}
+\]
+Here \(I\) ranges over intervals and \(|B|\le1\) is any function of
+the specified end words on the tracks. The estimate also holds
+with a restriction \(n\equiv b\pmod Q\), uniformly in \(b,Q\).
+For \(\Delta=0\) the stated bound follows trivially.
+\end{theorem}
+
+\begin{proof}
+The lengths \(K<R\) give bounded \(X\), so assume \(K\ge R\).
+First take the representatives \(0\le a_i<q^K\) as infinite
+digit words by appending zeros. More generally, we may use
+any \(q\)-adic extension with infinitely many digits different
+from \(q-1\) on each track. Write \(\mathbf d_j(z)\) for the
+digits of \(z\) at positions \(j,\ldots,j+R\). Define
+\[
+ f(n)=\ee\left(\sum_i\sum_{j\ge0}
+    \bigl(\phi_i(\mathbf d_j(a_i+n))-\phi_i(\mathbf d_j(a_i))\bigr)\right).
+ \tag{2}
+\]
+Addition by a fixed \(n\ge0\) affects finitely many digits on
+each track, so (2) is defined. Use the actual input truncation
+\(f^{(T)}(n)=f(n\bmod q^T)\), as in \cite[Def.~3.1]{Hanna}.
+
+Let \(T=\kappa+b\), \(1\le b<\lambda\), and
+\(n=lq^\kappa+k_1\), \(0\le k_1,k_2<q^\kappa\).
+Exclude \(l\) for which some such pair \(n,n+k_2\) crosses
+the unshifted \(q^T\)-grid, or a pair \(a_i+n,a_i+n+k_2\)
+crosses the \(q^{T-R}\)-grid on some track. When \(b>R\)
+each shifted grid excludes \(O(1)\) residue classes of
+\(l\bmod q^{b-R}\). The unshifted grid gives the same bound,
+with modulus \(q^b\). Thus at most
+\(O_{q,R,t}(q^{\lambda-b})\) indices \(0\le l<q^\lambda\)
+are excluded. For \(b\le R\) the bound holds trivially.
+On the complement the unshifted reductions subtract the
+same multiple of \(q^T\). All changes in windows below
+position \(T\) agree before and after reduction. Each window
+that reaches position \(T\) or higher is unchanged in the
+pair, since its first digit is at position at least \(T-R\).
+Thus
+\[
+ f(n+k_2)\overline{f(n)}
+    =f^{(T)}(n+k_2)\overline{f^{(T)}(n)}.
+\]
+This proves the carry criterion of \cite[Def.~1]{MR}, and in
+particular the weak criterion of \cite[Def.~1.1]{Hanna}, with a
+constant uniform in the offsets and phases.
+
+For the Fourier criterion, consider \(f(q^\kappa v)\),
+\(0\le v<q^\lambda\). The lower \(\kappa\) digits of each
+track are fixed. Read the next \(\lambda\) digits as a finite
+track with offset
+\(\lfloor a_i/q^\kappa\rfloor\bmod q^\lambda\), where the quotient
+denotes the shifted \(q\)-adic digit word. The words above this
+block are fixed on each piece of a partition at at most \(t\)
+carry thresholds in \(v\). The crossing windows at the ends
+give fixed-length boundary weights.
+By the cyclic quantitative \(U^2\) estimate of \cite{gap},
+every normalized Fourier coefficient of the middle block
+with these weights is \(O(\exp(-c_0\Delta^2\lambda))\).
+The normalized discrete Fourier one-norm of a real linear
+twist times an interval indicator is \(O_q(1+\lambda)\) on
+\(\Z/q^\lambda\Z\), by the geometric sum estimate.
+Applying this on each piece gives
+\begin{equation}\label{eq:ray}
+ \sup_{\theta\in\R}
+ \left|q^{-\lambda}\sum_{v<q^\lambda}
+         f(q^\kappa v)\ee(-\theta v)\right|
+ \ll (1+\lambda)^C\exp(-c_0\Delta^2\lambda)
+ \qquad(\kappa\ge0).
+\end{equation}
+In particular the length condition \(\kappa\le c_1\lambda\)
+in \cite[Def.~1.2]{Hanna} and \cite[Def.~2]{MR} holds for any
+fixed \(c_1\), including \(c_1=10\) required in \cite[Thm.~1]{MR}.
+For \(\Delta>0\), a nondecreasing admissible choice is
+\[
+ \gamma(\lambda)=\max\{0,c_2\Delta^2\lambda-C_2\log(2+\lambda)\}.
+\]
+Take its value at \(\lfloor\lambda\rfloor\) if needed.
+The positive part is increasing once it is nonzero. Choose
+the constants so that \(\gamma\le\lambda/2\), and use the
+trivial Fourier bound when \(\gamma=0\).
+
+The linear prime twist bound of \cite[Thm.~1, Eq.~(8)]{MR}
+uses \(q^{-\gamma(2\lfloor\log_q X/80\rfloor)/20}\).
+All dependence on \(f\) in that proof is through the carry
+constant and the Fourier criterion above. In particular its
+Lemma~11 uses the Fourier criterion on \(u\mapsto f(q^{\mu_0}u)\)
+after completion, with the low truncation made periodic.
+This yields \(X(\log(2X))^C\exp(-c\Delta^2\log X)\), also
+obtained from \cite[Thm.~1.3]{Hanna}, whose logarithm in the
+saving costs a power of \(\log X\). For bounded or zero
+\(\gamma(2\lfloor\log_q X/80\rfloor)\) the trivial bound fits
+after enlarging the logarithmic power.
+
+On \([0,q^K)\) the quotient of \(f\) by \(F_{\mathbf a,K}\)
+depends only on the words above position \(K-R\), up to a
+constant coming from the baseline in (2). These words
+are piecewise constant with \(O_{q,R,t}(1)\) intervals.
+The upper parts of \(B\) require only another fixed number
+of such cuts. Its lower parts depend on \(n\) modulo a fixed
+power of \(q\) and may be expanded in additive characters.
+This reduces each interval estimate to finitely many
+differences of initial sums. An extra restriction modulo
+\(Q\) uses a normalized average of additive characters.
+\end{proof}
+
+\begin{corollary}\label{cor:ternary}
+In the ternary pattern-count asymptotic of \cite{circle}, fix
+the three bases \(q_i\), pattern lengths \(\ell_i\), and
+\(0<\varepsilon<1/2\). The pattern count moduli may vary with
+\(2\le m_i\le(\log X)^{1/2-\varepsilon}\).
+Keep \(q_i^{\ell_i-1}(m_i,q_i-1)\mid Q_i\) and
+\(Q_i\le(\log X)^B\) with fixed \(B\).
+The same weighted and unweighted formulas hold with
+absolute error \(O_A(X^2(\log X)^{-A})\) for every fixed \(A\).
+On compatible cells with \(\mathfrak J\gg X^2/(\log X)^{C_0}\)
+for fixed \(C_0\), the true-prime count is
+\[
+  (1+O_D((\log X)^{-D}))
+  \left(\prod_{i=1}^3
+  \frac{(m_i,q_i-1)}{m_i^{q_i^{\ell_i}-q_i^{\ell_i-1}}}\right)
+     \mathfrak S\,\mathfrak J_{\log}
+\]
+for every fixed \(D\).
+\end{corollary}
+
+\begin{proof}
+The additive subgroup for one track is defined by finitely
+many integer equations independent of \(m_i\). A Fourier
+table on \((m_i^{-1}\Z/\Z)^{q_i^{\ell_i}}\) outside it
+violates at least one equation by distance at least \(1/m_i\)
+in \(\T\), so \(\Delta\gg m_i^{-1}\). Formula (1) is
+superpolynomially small in \(\log X\) for those modes.
+Their Fourier coefficients have total absolute mass at
+most one, since the indicator is an average over all tables.
+The additive modes have \(\lambda\) of order dividing
+\((m_i,q_i-1)\) in \eqref{eq:additive}. On an endpoint and
+progression cell their phases are fixed by the flow, length,
+and residue conditions from \cite{circle}. They give exactly
+\((m_i,q_i-1)/m_i^{q_i^{\ell_i}-q_i^{\ell_i-1}}\).
+If only the low-digit power is included in \(Q_i\), first
+refine by the divisor \((m_i,q_i-1)\) of the fixed \(q_i-1\).
+
+Telescope the three sums as in \cite{circle}. Two factors
+each have \(L^2\) norm \(O(\sqrt X\log X)\). If
+\(m_*=\max_i m_i\), digital replacement costs
+\(O(X^2(\log X)^C\exp(-c\log X/m_*^2))\).
+The ordinary circle calculation, prime-power removal and
+partial summation are uniform on the corresponding cells.
+The positive local factor satisfies
+\(\mathfrak S\gg 1/\prod_i\varphi(Q_i)\), while the
+archimedean logarithmic weight is bounded below by
+\((\log X)^{-3}\) pointwise on its region. Every compatible
+main term therefore loses at most a fixed power of \(\log X\).
+Choosing the exponent of the ordinary error sufficiently
+large yields the asserted relative error.
+\end{proof}
+
+\paragraph{Typical repeated tracks.}
+Let \(\mathcal A_{\rm ind}\) consist of tuples for which each
+table separately has form \eqref{eq:additive}. Put
+\(\Delta_{\rm ind}=\operatorname{dist}_\infty
+  (\boldsymbol\phi,\mathcal A_{\rm ind})\).
+For a fixed \(t\), the digit separation test of \cite{gap}
+gives (1), with \(\Delta_{\rm ind}\) in place of \(\Delta\),
+for all but an \(O(K^2\exp(-cK))\) proportion of offset
+tuples, on the scale \(X\asymp q^K\).
+In fact take the fixed block length \(D_0\) from the order
+two contraction argument there, increased at its end by
+one digit if necessary. Choose its test length \(h\) so that
+\(5\binom{t}{2}<q^h/4\). A block qualifies when the
+offset residues on the specified \(h\) digits have pairwise
+cyclic distance greater than two. Require at least half the
+whole blocks in each consecutive run of length
+\(K/(1000D_0)\) or more to qualify. The tests on disjoint
+blocks are independent under uniform offsets and the failure
+probability of each is at most \(5\binom{t}{2}/q^h\).
+This also holds with one offset fixed. A binomial tail
+bound and a union bound over runs give the stated exception.
+
+To apply the all-length Fourier criterion, extend these
+offsets \(q\)-adically above position \(K\). Make every
+complete new block qualify, and put zero in its last
+digit. This makes (2) valid at all nonnegative integers.
+It leaves at most one block at the join. In each window of
+length \(\lambda\ge K/200\), discard at most one partial block at each end. A fixed positive proportion of
+the complete blocks qualifies, either by the finite-word
+condition or by the extension. The order two contraction
+of \cite{gap} yields \eqref{eq:ray} with
+\(\Delta_{\rm ind}\) in those windows. Set
+\(\gamma(\lambda)=0\) below \(K/200\) and use the preceding
+\(\gamma\) with \(\Delta_{\rm ind}\) above that length.
+The prime theorem queries lengths at least \(K/80-O(1)\)
+for initial sums with endpoints \(y\ge q^{K/2}\).
+Smaller initial sums can be bounded trivially.
+The finite-word comparison in the proof of
+Theorem~\ref{thm:twists} remains valid with the infinite
+extension, so the resulting estimate concerns the original
+finite offset tuple.
+
+For instance, on each prime prescribe the same adjacent
+digit-product statistic independently on any fixed number
+of translated or reflected tracks, with common modulus
+\(m_i\le(\log X)^{1/2-\varepsilon}\) on side \(i\).
+The table \(u d_0d_1/m_i\) has mixed difference \(u/m_i\)
+on the digits \(0,1\), and complementation preserves this
+mixed difference. Thus every nonconstant Fourier mode has
+\(\Delta_{\rm ind}\gg1/m_i\). For the qualifying offset tuples
+the same ternary formula then has digital density
+\(\prod_i m_i^{-t_i}\), in addition to the ordinary local
+and real factors, with the same relative error condition.
+Coincident tracks can force identical residues, so the
+typical-offset conclusion has a genuine restriction.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Hanna} G. Hanna, \emph{Sur les occurrences des mots dans les
+nombres premiers}, Acta Arith. 178 (2017), 15--42.
+\href{https://doi.org/10.4064/aa8337-8-2016}{DOI}.
+\bibitem{MR} C. Mauduit and J. Rivat, \emph{Prime numbers along
+Rudin--Shapiro sequences}, J. Eur. Math. Soc. 17 (2015), 2595--2642.
+\href{https://doi.org/10.4171/JEMS/566}{DOI}.
+\bibitem{gap} Z. Shen, \emph{A quantitative gap for digit phase tables
+and growing pattern moduli on the primes}, Part IV research note.
+\bibitem{circle} Z. Shen, \emph{Three primes with independent
+digit-pattern classes}, Part IV research note.
+\end{thebibliography}
+\end{document}

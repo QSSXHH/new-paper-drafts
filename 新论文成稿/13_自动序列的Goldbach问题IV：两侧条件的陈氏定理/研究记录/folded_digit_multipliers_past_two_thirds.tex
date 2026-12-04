@@ -1,0 +1,545 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{Folded Fourier multipliers and digit statistics past two thirds}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Fourier multiplier on the quotient digits can be inserted into
+a folded prime sum. The principal rows are controlled by the
+maximum Fourier coefficient of the multiplier, using a large sieve
+over the original residue rows. The error is controlled by its
+Fourier one-norm and retains the saving of the ordinary folded model
+when that norm grows sufficiently slowly. For sufficiently large
+fixed bases this gives exact digit statistics on two prime summands
+in every prescribed compatible even class modulo \(q^h\le X^\vartheta\),
+for any fixed \(\vartheta<253/347\). For every fixed base the same
+range gives positive counts in fixed-width central digit boxes and
+an asymptotic for slowly growing widths.
+\end{abstract}
+
+\section{Fourier multipliers on the quotient}
+
+Write \(\e(t)=\exp(2\pi i t)\) and \(\ell=\log(3X)\).
+Fix \(0<\varepsilon_0<\vartheta<253/347\).
+Suppose \(X^{\varepsilon_0}\le D\le X^\vartheta\) and all prime
+factors of \(D\) are bounded by a fixed power of \(\ell\).
+Put \(Y=X/D\). For \(0\le a<D\) use the rows
+\[
+ S_a(\beta)=\sum_{p=a+Dk}(\log p)e^{-p/X}\e(k\beta),
+ \qquad
+ {\cal N}(G)=\left(\sum_{a\bmod D}|G_a|^2\right)^{1/2}.
+\]
+Let \(F\) be periodic of period \(Q\), with \(1\le Q\le C_0Y\ell^B\)
+for fixed \(C_0,B\). Normalize Fourier coefficients by \(1/Q\).
+Let \(S_{a,F}\) have the additional factor \(F(k)\).
+
+\begin{theorem}\label{thm:mult}
+There are constants \(C,\eta>0\), independent of \(F,Q,\beta\),
+such that
+\[
+ \sup_{\beta\in\T}{\cal N}(S_F(\beta))
+ \ll
+ \frac{X\ell^C}{\sqrt D}
+      \bigl(\|\widehat F\|_\infty+X^{-\eta}\|\widehat F\|_1\bigr).
+ \tag{1}\label{eq:mult}
+\]
+For \(D\le X^\vartheta\), \(\vartheta<5/7\), the same statement
+holds for arbitrary \(D\ge X^{\varepsilon_0}\).
+Fixed reduced progression conditions of modulus coprime to \(D\)
+and arbitrary 1-bounded factors depending on \(a\) can be included.
+The analytic prime input is the public Dirichlet \(7/8\) theorem.
+\end{theorem}
+
+\begin{proof}
+Use the ordinary folded model of \cite[Theorem~1]{ordinary}.
+In the quotient \(\beta=u/s+D\lambda\) on the arcs
+\[
+     (u,s)=1,\quad s\le P,\quad
+           |\beta-u/s|\le P/(sY),
+\]
+with \(P=X^\rho\), its unit row is zero when \((s,D)>1\);
+for \((s,D)=1\) it is
+\[
+ \frac{\mu_{\rm M}(s)}{\varphi(D)\varphi(s)}V(\lambda)
+       \e(-a u\overline D/s-a\lambda),\qquad
+ V(\lambda)=\sum_{n\ge1}e^{-n/X}\e(n\lambda).
+ \tag{2}\label{eq:row}
+\]
+Here \(\overline D\) is the inverse modulo \(s\), and \(\mu_{\rm M}\)
+is the M\"obius function. The form follows by completing the
+progression \(a+Dk\) modulo \(Ds\) and summing a Ramanujan sum
+in \(k\). Additive Parseval identifies the folded error with
+the row norm of the error in (2). Removing proper prime powers
+costs \(O((X^{3/4}/\sqrt D)\ell^C)\), by multiplying their total
+log weight \(O(X^{1/2}\ell^C)\) by a row bound \(O(Y\ell^C)\)
+before taking a square root.
+
+The cutoff initially supplied by \cite{ordinary} may be decreased
+to any smaller fixed power. In the layer removed in this way,
+either \(s>P\) or \(|\lambda|>P/(sX)\) in (2).
+The bound \(|V(\lambda)|\ll X/(1+X|\lambda|)\) gives a row norm
+at most \((X/\sqrt D)\ell^C/P\) there. Choose \(\rho>0\) small
+enough that \(P^2<D\), \(P^3\ll Y\), and keep a fixed saving \(\eta\)
+after this change.
+
+Expanding the multiplier gives
+\[
+ S_{a,F}(\beta)=\sum_{t\bmod Q}\widehat F(t)S_a(\beta+t/Q).
+\]
+The total folded error is bounded by its uniform row norm times
+\(\|\widehat F\|_1\).
+For the model, fix \((s,u)\) and take the \(t\)'s for which
+\(\beta+t/Q\) is in this arc on the circle.
+Write the associated offsets as \(\lambda_t\).
+The grid of \(t\)'s and the bound for \(V\) give
+\[
+ \sum_{t\ {\rm on\ arc}}|V(\lambda_t)|
+ \ll X\left(1+\frac{Q}{Y}\log(2Q)\right)\ll X\ell^{B+1}.
+ \tag{3}\label{eq:grid}
+\]
+Indeed the number of points at each consecutive distance
+\(1/Q\) from the centre is at most two on either side.
+The scale of decay in the quotient variable is \(1/Y\).
+
+Expand \(\e(-a\lambda_t)\) as
+\(\sum_{j\ge0}(-2\pi i)^j(a/D)^j(D\lambda_t)^j/j!\).
+For each \(j\), use the dual large sieve \cite{MV} over \(0\le a<D\)
+at the reduced points \(u\overline D/s\).
+For each \(s\), multiplication by \(\overline D\) permutes the
+reduced residues. Points from different denominators
+stay distinct and have separation at least \(P^{-2}\).
+Dropping nonunit rows and multiplying by \((a/D)^j\) cost
+at most one. As \(|D\lambda_t|\le P/Y<1\), the squared norm at
+this Taylor order, before its factor \((2\pi)^j/j!\), is
+\[
+ \ll (D+P^2)\frac{X^2\ell^{2B+2}}{\varphi(D)^2}
+      \|\widehat F\|_\infty^2
+       \sum_{s\le P}\frac{\mu_{\rm M}(s)^2}{\varphi(s)} .
+\]
+The final sum is \(O(\log(2P))\).
+Summing the square-root bounds with the Taylor factors proves
+the principal part of (1).
+A progression condition is a finite Fourier expansion in
+\(a+Dk\). It shifts \(\beta\) and inserts a unit row factor.
+Multiplying a row by a bounded function of \(a\) preserves its
+norm. This proves (1).
+\end{proof}
+
+\section{Two estimates for the digit multiplier}\label{sec:digit}
+
+Fix a base \(q\) and a finite integer digit table
+\(g:\{0,\ldots,q-1\}\to\Z^d\) with \(g(0)=0\).
+Let \(T_g(n)\) sum \(g(d_j(n))\) over all digits of \(n\).
+On a \(J\)-digit word set \(F_\theta(n)=\e(\theta\cdot T_g(n))\).
+Write \(\Phi_J(t)=q^{-J}\sum_{n<q^J}F_\theta(n)\e(-nt)\).
+With \(H_g\) the additive group
+\[
+ H_g=\{\theta\in\T^d:
+     \theta\cdot g(v)=\lambda v\ \text{for all }v,\ 
+                  (q-1)\lambda=0\},
+\]
+suppose \(H_g\) is finite. The two consecutive digit factors in
+\(\Phi_J\) give
+\[
+ \|\widehat F_\theta\|_\infty
+       \ll_q\exp(-c_q J\,\operatorname{dist}(\theta,H_g)^2).
+ \tag{4}\label{eq:gap}
+\]
+For the gap, if both factors are nearly of unit modulus after
+normalization, their phases are close to a common linear digit
+table with slopes \(t\) and \(qt\). The \(v=1\) component then
+forces \((q-1)t\) close to an integer. The finite integer table
+map bounds distance to its zero set by the character residuals,
+as in \cite[Section~2]{power}. Taking the gap for each pair of
+successive digit factors proves (4).
+
+Define the shifted-grid norm
+\[
+ A_J(\theta)=\sup_{0\le u<1}\sum_{h<q^J}
+                 |\Phi_J((h+u)/q^J)|.
+\]
+The exact identity \(\Phi_{r+s}(t)=\Phi_r(t)\Phi_s(q^r t)\)
+gives \(A_{r+s}\le A_r A_s\). To see it, write \(h=a+q^s b\)
+and sum in \(b\) first. In particular
+\(\|\widehat F_\theta\|_1\le A_J(\theta)\).
+
+\begin{lemma}\label{lem:digit}
+The following bounds hold.
+\begin{enumerate}
+\item If \(g\) is affine on each of at most \(R\) consecutive
+digit intervals in \([0,q)\), then, uniformly in \(\theta\),
+\[
+             A_J(\theta)\le [R(4+2\log q)]^J .
+             \tag{5}\label{eq:largeq}
+\]
+\item For every fixed \(q,g\) and \(\nu>0\), there exists \(a_0>0\)
+such that
+\[
+     A_J(\theta)\ll_{q,g,\nu} q^{\nu J}
+                 \qquad(\|\theta\|_\infty\le a_0).
+                 \tag{6}\label{eq:cap}
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On one affine interval the one-digit trigonometric sum is a
+geometric sum of length at most \(q\), times a unit constant.
+Its normalized magnitude is at most
+\(\min(1,(2q\|t-t_0\|_{\T})^{-1})\) for the relevant slope \(t_0\).
+Summing over the shifted grid of \(q\) points gives at most
+\(4+2\log q\), by grouping distances in intervals of length
+\(1/q\). This proves (5) by submultiplicativity. For ordinary
+digit sums the sharper bound in \cite[Lemma~5]{DMRpoly} is also
+available.
+
+For (6) fix a block length \(b\) so large that
+\(2(4+2\log(q^b))\le q^{\nu b}\).
+At \(\theta=0\), \(\Phi_b\) is the normalized Dirichlet kernel
+of length \(q^b\), so \(A_b(0)\le4+2\log(q^b)\).
+The maximum over the shift is continuous in \(\theta\) on this
+fixed grid. On a sufficiently small fixed cube,
+\(A_b(\theta)\le2(4+2\log(q^b))\).
+Break \(J\) into blocks of length \(b\) and a fixed remainder
+to obtain (6).
+\end{proof}
+
+\section{The exact joint local law}
+
+Here \(g_i\) are two fixed finite-dimensional digit tables in
+base \(q\) with finite additive groups \(H_i\).
+Let \(d=d_1+d_2\) and choose \(0<\delta<1/(3(d+3))\).
+Use the notation
+\[
+  L=\left\lceil\log_q(X(\log(3X))^3)\right\rceil,\qquad
+  D=q^h\le X^\vartheta,\quad
+  J=L-h,\quad Q=q^J,\quad M=q-1.
+\]
+Fix \(2/3<\vartheta<253/347\).
+For \(D<X^{2/3-\varepsilon}\) with a fixed small \(\varepsilon>0\),
+the corresponding theorem in \cite{power} already applies.
+In the remaining range Theorem~\ref{thm:mult} applies uniformly.
+
+As in \cite{power}, take \(N\in[X,2X]\) even and fix compatible
+classes \(N\equiv r\bmod D\) and \(p_i\equiv b_i\bmod M\),
+with each \(b_i\) reduced
+and the two \(b_i\)'s adding to \(N\bmod M\). The condition modulo
+\(M=1\) is vacuous. Let
+\[
+ {\cal A}_r=\{a\bmod D:(a,D)=((r-a),D)=1\},\qquad
+ Z_r=(T_{g_1}(A),T_{g_2}(b_r(A))),
+\]
+where \(A\) is uniform on the nonempty \({\cal A}_r\) and
+\(b_r(a)\) is the representative of \(r-a\) in \([0,D)\).
+With \(U_0\) a uniform digit, put
+\[
+ \begin{split}
+ \mu_r&=\E Z_r+J(\E g_1(U_0),\E g_2(U_0)),\\
+ \Gamma_r&=L^{-1}\bigl[
+       \operatorname{Cov}(Z_r)+
+       J(\operatorname{Cov}(g_1(U_0))\oplus
+                       \operatorname{Cov}(g_2(U_0)))\bigr].
+ \end{split}
+ \tag{7}\label{eq:cov}
+\]
+Write \({\cal C}_r(N)\) for the ordinary binary singular factor
+with these progression conditions,
+\[
+ {\cal C}_r(N)=\frac{MD\,|{\cal A}_r|}{\varphi(MD)^2}
+       \sum_{(s,MD)=1}\frac{\mu_{\rm M}(s)^2 c_s(N)}{\varphi(s)^2}.
+\]
+The finite lattice factor \(\chi_{\mathbf b}(\mathbf y)\) is the
+product, over the two sides, of \(|H_i|\) times the indicator that
+\(\gamma\cdot y_i=\lambda(\gamma)b_i\) for each \(\gamma\in H_i\).
+
+\begin{theorem}\label{thm:exact}
+Suppose both tables are affine on at most \(R\) consecutive digit
+intervals. For each fixed \(R,\vartheta\), take the fixed base
+\(q\) sufficiently large. Then the number of ordered true-prime
+representations with \(p_i\equiv b_i\bmod M\) and
+\(T_{g_i}(p_i)=y_i\) is
+\[
+ \frac{(N-1){\cal C}_r(N)}{(\log X)^2 L^{d/2}}
+ \left[
+   \chi_{\mathbf b}(\mathbf y)
+   g_{\Gamma_r}\!\left(\frac{\mathbf y-\mu_r}{\sqrt L}\right)
+          +O_{A_0}(L^{-\zeta})
+ \right].
+ \tag{8}\label{eq:local}
+\]
+Here \(g_\Gamma\) is the centered Gaussian density of covariance
+\(\Gamma\), the matrices \(\Gamma_r\) are uniformly elliptic,
+and \(\zeta>0\).
+For every fixed \(A_0>0\), the estimate holds outside
+\(O_{A_0}((X/D)\exp(-A_0L^\delta))\) targets, uniformly in all
+exact values in each prescribed compatible class.
+\end{theorem}
+
+\begin{proof}
+The folded-model exponent \(\eta\) of Theorem~\ref{thm:mult}
+can be chosen independently of the fixed base \(q\).
+Indeed the smooth-modulus result can use \(P^+(D)\le\ell^C\)
+with the same fixed \(C\) for every fixed \(q\) and all sufficiently
+large \(X\). Take \(q\) so large that
+\(\log(R(4+2\log q))/\log q<\eta/3\).
+Thus (5) and \(Q\ll_q Y\ell^3\) absorb the error term in (1).
+The lower digit phase in a unit row is a unit row factor.
+Apart from the negligible \(p\ge q^L\) exponential tail,
+the upper phase is \(F_{\theta_i}(k)\).
+Equations (1) and (4) imply the uniform bound
+\[
+ \sup_{\beta}{\cal N}(S_{F_{\theta_i}}(\beta))
+ \ll \frac{X\ell^C}{\sqrt D}
+          \left(e^{-c J\operatorname{dist}(\theta_i,H_i)^2}
+                          +X^{-\eta/2}\right).
+ \tag{9}\label{eq:fine}
+\]
+This is the precise substitute for the masked digit estimate
+of \cite[Eq.~(8)]{power}. For a high frequency on one side,
+the other row vector has integrated square \(O(X\ell^C)\)
+by Parseval. Cauchy--Schwarz over rows and Parseval in the
+quotient variable therefore give \(X^{3/2}/\sqrt D\) times
+the saving in (9) as a bound for the target coefficient
+two-norm. Minkowski over the digit frequencies and Chebyshev
+give a single per-class exceptional set with the stated size.
+
+For clarity, the low-frequency comparison in \cite{power}
+uses the ordinary folded model only. Its smaller arcs have
+cutoff \(e^{c\sqrt L}\), after discarding larger denominators
+in (2). That model applies here at \(D\) and at \(MD\) by the
+smooth range and a strict margin in \(\vartheta\).
+For \(N=r+Dk\) the lower words are kept exactly.
+The comparison uses the upper words \(U,k-c(A)-U\bmod Q\),
+where \(c(A)=(A+b_r(A)-r)/D\) is the carry.
+The comparison of moments through order \(O(L^\delta)\)
+deletes unequal upper frequencies using the small ordinary arcs.
+Their largest possible denominator is \(Qq^{-\lceil\sqrt L\rceil}\).
+The two upper words have conditional uniform marginals, and
+their cross covariance is \(O(L^{3/4})\) outside
+\(O((X/D)e^{-c\sqrt L})\) targets. The lower covariance stays
+in (7). The endpoint moment bounds use \(Dq^{O(\sqrt L)}<X\)
+by a fixed power margin. These steps use \(J\gg L\) and do not
+use a smaller upper threshold on \(D\).
+The Gaussian inversion in the small neighborhoods of \(H_1,H_2\)
+then supplies the lattice factor and the main term.
+Log weights can be removed at the end, as in \cite{power}.
+\end{proof}
+
+For example take ordinary digit sums, \(\vartheta_0=18/25\),
+\(D\asymp X^{\vartheta_0}\), and \(r=D-2\).
+Among the \(O(X^{7/25})\) targets in any fixed compatible
+class of this form, almost all have the exact count (8).
+For central compatible exact pairs the count is
+\(\gg_q X/(\log X)^3\).
+The two low words satisfy the exact complement identity
+\(b_r(A)=D-1-(A+1\bmod D)\).
+Since \(A\) is uniform after its lowest digit, the squared
+digit-sum change on adding \(1\) is \(O_q(1)\) in expectation.
+This follows from the geometric tail of the trailing
+\(q-1\) run, with the full rollover included.
+Each low marginal has variance
+\((h-1)(q^2-1)/12+O_q(1)\).
+The low sum has bounded variance and the upper block adds
+the two diagonal variances \(J(q^2-1)/12\).
+The correlation of the Gaussian in (8) is
+\(-h/L+O_q(1/L)\), tending to \(-18/25\).
+The piecewise affine theorem also applies to
+\(g(v)=(v,\mathbf 1_{v\ge q/2})\) for \(q\ge4\):
+the first two low digits determine the linear slope in an
+additive resonance and any high digit then forces its second
+angle to vanish. This gives a simultaneous count of full
+digit sums and numbers of high digits.
+
+\section{Averaging the individual summand splits}
+
+The same transfer gives a version which retains the two individual
+low words. Fix the two reduced classes \(b_i\bmod M\) as before.
+For all but \(O_{A_0}(D^2e^{-A_0L^\delta})\) of the ordered
+unit pairs \(a_1,a_2\bmod D\), the following holds for all but
+\(O_{A_0}((X/D)e^{-A_0L^\delta})\) even targets in the resulting
+compatible class. Impose \(p_i\equiv a_i\bmod D\). Replace (7) by
+\[
+ \begin{split}
+ \mu_{\mathbf a}&=(T_{g_1}(a_1),T_{g_2}(a_2))
+                              +J(\E g_1(U_0),\E g_2(U_0)),\\
+ \Gamma_{\mathbf a}&=(J/L)\bigl(\operatorname{Cov}(g_1(U_0))
+                              \oplus\operatorname{Cov}(g_2(U_0))\bigr).
+ \end{split}
+\]
+In (8) the same lattice factor occurs and the singular factor is
+\({\cal C}_{a_1+a_2\bmod D}(N)/|{\cal A}_{a_1+a_2\bmod D}|\).
+This assertion averages the excluded pairs over all residue
+pairs.
+
+To prove it, take Parseval on the product of the two rows at
+each pair. Summing the squares over all pairs gives the bound
+\[
+ \sum_{a,b}\int |G_a(\beta)H_b(\beta)|^2\,d\beta
+ \le \sup_\beta{\cal N}(G(\beta))^2
+           \int{\cal N}(H(\beta))^2\,d\beta .
+\]
+With (9) this has scale \(X^3/D=D^2Y^3\) times the squared saving,
+the correct scale for \(D^2\) pairs, \(O(Y)\) targets, and
+per-target main size \(Y\). For the ordinary asymptotic and the
+low-moment comparison apply the same inequality when replacing
+one row by its ordinary model or putting one shifted row off its
+small arcs. At equal frequencies the ordinary individual model
+coefficient is independent of the pair, as in
+\cite[Eq.~(6)]{alloc}. The common Fourier phase records
+\((N-a_1-a_2)/D\), so the carrier now fixes the lower words
+and reflects just the two upper words. Their cross covariance
+is \(O(L^{3/4})\) off the same type of exceptional set.
+For the endpoint comparison fix the prime carrying the end
+and then the other low word. Its complementary prime weight
+is \(O(Y)\) by Brun--Titchmarsh. The ordinary lower bound for
+the fixed pair is \(\gg Y\) on the good targets. Summation over
+the other low word gives \(O(D^2Y\ell^C(Cj\sqrt L)^j)\)
+for the \(j\)-th powers of the discarded second moments.
+Thus comparison and inversion go through with the fixed
+lower words. Removing small-prime endpoints costs
+\(O(Y\ell^{-B_1}+1)\) for any chosen fixed \(B_1\), since
+each small prime lies in a single progression modulo \(D\).
+Apply Chebyshev first to the target coefficients and then to
+the counts of bad targets for the pairs, using a larger
+exception exponent at the first step.
+
+\section{Fixed bases and bounded-width digit boxes}
+
+\begin{corollary}\label{cor:boxes}
+For any fixed \(q,g_1,g_2\) with finite \(H_i\), retain all
+the hypotheses and notation preceding Theorem~\ref{thm:exact},
+without the affine or large-base assumptions.
+There exists a fixed \(a>0\) such that for boxes
+\({\cal B}=\prod_{j=1}^d I_j\) with lengths
+\(W_0\le W_j\le L^{1/4}\) and centers \(\mathbf y\)
+satisfying \(|\mathbf y-\mu_r|\le C_1\sqrt L\),
+the number of ordered true-prime representations with
+\((T_{g_1}(p_1),T_{g_2}(p_2))\in{\cal B}\) equals
+\[
+ \frac{(N-1){\cal C}_r(N)\prod_j W_j}
+      {(\log X)^2 L^{d/2}}
+ \left[
+    g_{\Gamma_r}\!\left(\frac{\mathbf y-\mu_r}{\sqrt L}\right)
+       +O\!\left(\sum_j\frac{1}{a W_j}\right)+O(L^{-\zeta})
+ \right].
+ \tag{10}\label{eq:boxes}
+\]
+The constants may depend on \(a,C_1\), and \(W_0\) can be chosen
+so the count has a positive lower bound of this order.
+The same uniform exceptional bound in \(N\) holds.
+\end{corollary}
+
+\begin{proof}
+Take the cube \([-a,a]^d\) from (6) with \(\nu<\eta/3\),
+small enough to contain no nonzero additive resonance.
+The proof of (9) works in this cube, with the only peak at zero.
+For the smaller moduli use the row estimate of \cite[Eq.~(8)]{power}.
+Use the box majorant obtained by multiplying the one-dimensional
+Selberg majorants of bandwidth \(a\) for the intervals \cite{Vaaler}.
+For the minorant, subtract from the product the sum obtained
+by replacing one factor by its majorant-minus-minorant
+difference. The one-dimensional integrals are \(W_j\pm1/a\),
+so the two integrals differ from \(\prod_jW_j\)
+by \(O((\prod_jW_j)\sum_j(aW_j)^{-1})\).
+The product majorant and the sum minorant enclose the
+box indicator by telescoping.
+
+The transforms are supported in the cube. After removing
+the translation to the box center, their supremum is
+\(O_a(\prod_j W_j)\). On \(|\theta|\ll L^{-1/2+\delta/2}\)
+each transform equals its value at zero plus
+\(O((\prod_j W_j)L^{-\zeta_0})\) for a fixed \(\zeta_0>0\).
+For example the one-variable transform changes by at most
+\(O_a(W_j^2|\theta|+|\theta|\log(2/|\theta|))\),
+using the standard quadratic tails of the Selberg error
+around the interval endpoints. This gives the claimed
+estimate since \(W_j\le L^{1/4}\).
+The high-frequency integral within the cube is uniformly
+negligible outside the same type of exceptional set by (9).
+At zero the same Gaussian approximation gives (10).
+All these estimates depend on the sides through their lengths
+and centered Fourier transforms, so the exceptional set
+is common to the stated boxes.
+\end{proof}
+
+For ordinary binary digit sums this gives positive
+representations with both full digit sums in any prescribed
+central boxes of sufficiently large fixed width,
+even for \(D=2^h\asymp X^{18/25}\).
+The Fourier-window restriction has a genuine limitation for
+individual integer values.
+The binomial law \(\operatorname{Bin}(m,1/2)\) and the same
+law conditioned on an even value have characteristic functions
+differing by \(O((\sin\pi a)^m)\) on \([-a,a]\), for \(a<1/2\).
+The odd integer probabilities differ at their natural local
+scale. This follows by adding the characteristic function
+translated by \(1/2\) when imposing even parity.
+
+\section*{Relation to earlier estimates}
+
+Drmota, Mauduit and Rivat \cite{DMRpoly} give the large-base
+digit coefficient bounds used in (4)--(5) for ordinary digit sums.
+Their single-prime local theorem \cite{DMRprime} determines
+the marginal distribution at one prime.
+The multiplier estimate (1) applies to the folded prime
+rows in a prescribed large target class and preserves the
+binary carry covariance in (7).
+Salmensuu \cite{Salmensuu} addresses two ordinary primes in
+summand progressions for almost all moduli up to the square-root
+scale. Cumberbatch \cite{Cumberbatch} puts the digital condition
+on the target and estimates its Goldbach exceptions.
+The range \(253/347\) comes from the ordinary folded model,
+which uses the fixed-modulus density bounds of
+\cite{CGL} and the Dirichlet nonvanishing theorem
+\cite{nonvanish}. This is a result on prescribed target classes.
+The bound for arbitrary digital masks at every frequency in
+a small fixed base and the removal of all even-target
+exceptions remain open here.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{power} Z. Shen, \emph{Exact digit statistics of two primes
+in power target classes}, Part IV research note.
+\bibitem{alloc} Z. Shen, \emph{Goldbach representations with prescribed
+summand classes for large moduli}, Part II research note.
+\bibitem{ordinary} Z. Shen, \emph{Folded prime sums past the
+two-thirds scale}, Part II research note.
+\bibitem{CGL} B. Chen et al.,
+\emph{Large value estimates for Dirichlet polynomials, and
+the density of zeros of Dirichlet's \(L\)-functions},
+\href{https://arxiv.org/abs/2507.08296}{arXiv:2507.08296}.
+\bibitem{nonvanish} OpenAI, \emph{Nonvanishing of Dirichlet L-functions
+to the right of seven eighths},
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean#L17-L22}{public Lean statement}.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+\emph{The large sieve}, Mathematika 20 (1973), 119--134.
+\bibitem{DMRpoly} M. Drmota, C. Mauduit and J. Rivat,
+\emph{The sum-of-digits function of polynomial sequences},
+J. Lond. Math. Soc. 84 (2011), 81--102.
+\bibitem{DMRprime} M. Drmota, C. Mauduit and J. Rivat,
+\emph{Primes with an average sum of digits},
+Compos. Math. 145 (2009), 271--292.
+\bibitem{Salmensuu} J. Salmensuu,
+\emph{The Goldbach conjecture with summands in arithmetic
+progressions}, Q. J. Math. 73 (2022), 1375--1401.
+\href{https://arxiv.org/abs/2106.00778}{arXiv:2106.00778}.
+\bibitem{Cumberbatch} J. Cumberbatch,
+\emph{Digitally restricted sets and the Goldbach conjecture},
+Bull. Aust. Math. Soc. 111 (2025), 469--477.
+\href{https://doi.org/10.1017/S0004972724001096}{DOI}.
+\bibitem{Vaaler} J. D. Vaaler, \emph{Some extremal functions in
+Fourier analysis}, Bull. Amer. Math. Soc. 12 (1985), 183--216.
+\end{thebibliography}
+\end{document}

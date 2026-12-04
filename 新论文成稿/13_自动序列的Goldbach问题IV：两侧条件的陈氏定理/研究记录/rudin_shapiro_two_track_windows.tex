@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\bits}{\mathrm{s}_2}
+\title{Two-track Rudin--Shapiro windows and a two-sided Chen application}
+\newcommand{\rootauthor}{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+  Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+  {\small University of Oxford}}
+\author{\rootauthor}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove power decay of the cyclic Gowers norms of the product of
+a Rudin--Shapiro phase with a reflected binary digit-sum phase,
+uniformly in every reflection target and in the two boundary words.
+For two Rudin--Shapiro phases multiplied by binary digit-sum
+characters, unequal characters give the same uniform decay.
+Equal characters give decay in the number of binary transitions,
+and a constant target word has a structured boundary phase.
+A finite-difference witness constructs two input words with the
+same terminal carries and unequal phases. With the two-sided
+Chen theorem of Part IV, the uniform cases give representations
+for every sufficiently large even integer.
+\end{abstract}
+
+\section{The window estimate}
+
+For \(n\ge0\), let \(\bits(n)\) be the sum of its binary digits, let
+\(R(n)=\sum_{j\ge0}n_jn_{j+1}\) count adjacent pairs of ones, and
+put \(r(n)=(-1)^{R(n)}\). Fix roots of unity \(z_1,z_2\) and
+\(\epsilon\in\{0,1\}\). With \(M=2^L\), let
+\[
+ F_{C,L}(w)=r(w) z_1^{\bits(w)}
+             r((C-w)\bmod M)^\epsilon
+             z_2^{\bits((C-w)\bmod M)},\qquad 0\le w<M .
+\]
+A boundary weight is a complex function of absolute value at
+most one of the first and last \(b\) binary digits of each of
+\(w,(C-w)\bmod M\), for a fixed \(b\). First and last are with
+respect to the order from the least significant bit.
+Put \(m_L(C)=\#\{0\le j<L-1:C_j\ne C_{j+1}\}\).
+
+\begin{theorem}\label{thm:main}
+For every fixed \(s\ge2\) and \(b\ge0\) there are constants
+\(A,\eta>0\), depending only on \(s,b,z_1,z_2\), such that for
+every \(L,C\) and every boundary weight \(B\),
+\begin{align*}
+ \|B F_{C,L}\|_{U^s(\Z/M)}^{2^s}
+     &\le A 2^{-\eta L}
+       &&\text{if }\epsilon=0\text{ or }z_1\ne z_2,\\
+ \|B F_{C,L}\|_{U^s(\Z/M)}^{2^s}
+     &\le A 2^{-\eta m_L(C)}
+       &&\text{if }\epsilon=1\text{ and }z_1=z_2.
+\end{align*}
+In the second case, a bound of the first type fails for suitable
+one-bit boundary weights along \(C=M-1\).
+\end{theorem}
+
+For \(0\le v<M\) the complement identities are
+\[
+ \bits(M-1-v)=L-\bits(v),\qquad
+ R(M-1-v)\equiv R(v)+L-1+v_0+v_{L-1}\pmod 2 .
+ \tag{1}\label{eq:complement}
+\]
+Thus we work with a shifted product, with \(H=M-1-C\)
+and the second character replaced by \(z_2^{-1}\).
+The complement preserves the boundary-weight class and the
+number of adjacent changes. In the shifted notation write \(z\)
+for the character on the second track. In particular the
+non-resonance condition on a pair with \(\epsilon=1\) is
+\(z_1z\ne1\).
+
+\section{Finite differences inside a carry cell}
+
+We use two elementary facts. For an integer torsion modulus
+\(d\) and \(D\ge s\), if \(d\mid\binom{D}{j}\) for
+\(1\le j<s\), then \(T^D-1\) is divisible by
+\((T-1)^s\) in \((\Z/d)[T]\).
+For a prime \(p\mid d\) the sufficient inequalities
+\(\nu_p(D)\ge\nu_p(d)+\lfloor\log_p(s-1)\rfloor\)
+follow from \(\binom Dj=(D/j)\binom{D-1}{j-1}\).
+Consequently a nonzero step-\(D\) difference of a
+\(\Z/d\)-valued sequence inside an interval forces a nonzero
+\(s\)-th unit difference somewhere between those endpoints.
+
+Let \(2^v o\), \(o\) odd, be a common multiple of the orders of
+\(z_1,z\) and \(2\), with \(v\ge1\). In a block of \(k+6\) digits
+put \(P=2^k\) and \(J=64P\). The integer \(k\ge3\) is fixed
+sufficiently large in terms of \(s,v,o\). In particular
+\(P/4\) is an admissible step \(D\) for \(d=2^v\) above.
+If \(o>1\), choose an odd \(D_o\ge s\) supported on the primes of
+\(o\) and satisfying the sufficient inequalities for \(d=o\).
+Choose an integer \(a\) with \(2^a>D_o\) and \((a,o)=1\).
+We also require \(2^a<P/4\) and that \(P/8\) be an admissible
+step for \(d=2^v\). All these choices are fixed before the
+shift is specified.
+
+Let \(A=H_{\rm block}+c\in[0,J]\), where \(H_{\rm block}\)
+is the corresponding word of \(H\) and \(c\in\{0,1\}\) its
+common incoming shifted carry. Let \(x,y\in\{0,1\}\) be the
+digits just below the block on the two tracks. In the iteration
+the synchronizing prefix sets \(x=0\).
+On \(0\le n<J\) put \(n'=(n+A)\bmod J\) and
+\[
+ f_A(n)=
+ (-1)^{R(n)+x n_0+\epsilon(R(n')+y n'_0)}
+                        z_1^{\bits(n)}z^{\bits(n')}.
+\]
+Partition the \(n\)-interval at the cut for the carry out of
+\(n+A\), and at the cuts for the top bits of \(n,n'\).
+There are at most four intervals. One of them contains nine
+consecutive aligned blocks \([Pu,P(u+1))\).
+Throughout it the output carry and both output digits are constant.
+On that interval integers \(n+A\) can be used in place of \(n'\)
+in the phase, up to a constant factor, by adding the single
+leading bit. This uses the constancy of \(n'\)'s top bit for
+the extra adjacency term.
+
+\begin{lemma}[A witness with fixed output]\label{lem:witness}
+On one such interval there are consecutive starting and ending
+values \(n,n+s\) whose order-\(s\) multiplicative unit difference
+of \(f_A\) is different from one in either of the following cases.
+\begin{enumerate}
+\item \(\epsilon=0\), or \(\epsilon=1\) and \(z_1z\ne1\).
+\item \(\epsilon=1\) and \(A\bmod P\notin\{0,P/2\}\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write \(n=Pu+w\), \(A=P U+h\), \(0\le w,h<P\), and let
+\(\kappa=\mathbf1[w+h\ge P]\).
+In the ratio \(f_A(n+P)/f_A(n)\), the dependence on \(w\) comes
+from carry class \(\kappa\) and from the factor
+\[
+ (-1)^{w_{k-1}+\epsilon((w+h)\bmod P)_{k-1}}.
+ \tag{2}\label{eq:seam}
+\]
+Indeed \(R(Pu+w)=R(u)+R(w)+u_0w_{k-1}\), and incrementing
+\(u\) flips \(u_0\). The lower digit-sum factors and the
+incoming boundary contributions cancel. We can take both
+aligned \(u\)-blocks inside the chosen interval.
+
+If \(\epsilon=0\) and \(h\ne P/2\), one carry class contains
+both top-bit values, so the ratio takes opposite values there.
+For \(h=P/2\), compare \(w=0\) and \(w=P/2\).
+The ratio of their ratios is
+\(-z^{\Delta(t+1)-\Delta(t)}\) for \(t=u+U\), where
+\(\Delta(t)=\bits(t+1)-\bits(t)\).
+For \(t\equiv1\bmod4\) the exponent difference is \(1\), and
+for \(t\equiv3\bmod8\) it is \(2\).
+Both choices occur among eight consecutive eligible \(u\)'s.
+The same arguments apply to \(f_A^o\) with \(z^o\) in place of \(z\),
+since its Rudin--Shapiro sign is unchanged.
+At least one of the two comparison ratios is different from one:
+a unit \(Z\) cannot satisfy both \(Z=-1\) and \(Z^2=-1\).
+Thus a phase exponent of \(f_A^o\) in \(\Z/2^v\) has a nonzero
+step-\(P\) difference.
+
+If \(\epsilon=1\) and \(0<h<P/2\), take \(w=0,P/2-h\)
+within carry class zero. They give different signs in
+\eqref{eq:seam}. If \(P/2<h<P\), take \(w=P-h,P/2\)
+within carry class one. Again their signs differ.
+These arguments give the step-\(P\) witness for \(f_A^o\)
+whenever \(h\notin\{0,P/2\}\), in particular in case (2).
+
+It remains to handle \(\epsilon=1\), \(h\in\{0,P/2\}\) and
+\(z_1z\ne1\). Fix one eligible \(u\) and restrict to
+\(0\le w<P/2\) in its aligned block.
+The two low words are \(w\) and either \(w\) or \(w+P/2\).
+The extra top bit in the latter case changes \(R(w)\) by
+\(w_{k-2}\). Restrict further to \(0\le w<P/4\), so both
+Rudin--Shapiro exponents cancel apart from a fixed constant
+and a possible sign on \(w_0\).
+On this segment the phase is a constant times
+\((-1)^{(x+y)w_0}(z_1z)^{\bits(w)}\).
+If \((z_1z)^o\ne1\), compare \(w=0,P/8\) in \(f_A^o\).
+The step difference is nonzero modulo \(2^v\).
+Otherwise \(Z=(z_1z)^{2^v}\ne1\) has order dividing \(o\).
+The corresponding phase in \(f_A^{2^v}\) is a constant
+times \(Z^{\bits(w)}\).
+With \(w_*=2^a-1-D_o\) even, the difference of the two
+step-\(D_o\) digit-sum increments at \(w_*+1,w_*\) is \(-a\).
+This follows by comparing the unit digit-sum increments
+at \(w_*\) and \(2^a-1\).
+Since \((a,o)=1\), at least one step-\(D_o\) increment
+has a nontrivial \(Z\)-phase. Both endpoints are below \(P/4\).
+
+In each case the finite-difference divisibility gives the
+required order-\(s\) unit difference for a power of \(f_A\),
+and hence also for \(f_A\).
+\end{proof}
+
+\section{Iteration over binary blocks}
+
+In an \(s\)-cube let \(a_0,\ldots,a_s\) be the base point and the
+\(s\) increments. Read the words from the least significant end,
+tracking at every vertex the two carries and the previous two
+digits. The two digit sums at a vertex are for
+\(a_0+\sum_{i\in\omega}a_i\) and that sum plus the fixed shift.
+The first carry stays in \([0,s]\), the second in \([0,s+1]\).
+Indeed a column sums at most \(s+1\) input bits on the first
+track and one more fixed bit on the second before adding the
+respective carry. The state is the tuple of these two carries
+and two previous bits at every vertex. A matrix entry sums
+over inputs leading to one specified next state, with probability
+times the two new digit phases, conjugated at odd vertices.
+The normalized cube average is the corresponding matrix
+product. The maximum absolute row sum is at most one.
+
+A fixed prefix of \(b_0\) bits serves to put the carries and
+the previous bits in common states across vertices.
+Choose \(M_0=2^{b_0}\ge16(s+3)\).
+Set all increment words to zero, and take the base-point word
+from \(0,\ldots,2(s+2)\).
+The first track never reaches \(M_0/2\), so it has zero
+new carry and zero top bit. On the second track avoid the
+\(s+2\) integers just before a wrap and the \(s+2\)
+just before the change of top bit, modulo \(M_0\).
+At most \(2(s+2)\) choices are excluded, and the remaining
+choice gives one common output carry in \(\{0,1\}\) and
+one common top bit. The choice can depend on the shift word.
+
+Use this same prefix for two inputs, then apply
+Lemma~\ref{lem:witness} in the next \(k+6\) digits, with the
+common carry added to the shift word.
+Use the witness as the base point with all \(s\) increments
+equal to one, and compare with the same base point and all
+increments zero. Every vertex is inside the chosen interval.
+The terminal carries and last bits are identical for both
+inputs, while their phase factors differ.
+Each has weight \(2^{-(s+1)B_0}\), where \(B_0=b_0+k+6\).
+With \(d_*=2^v o\), the sum of the two phases has modulus at most
+\(2\cos(\pi/d_*)\).
+The block's row-sum norm therefore contracts by at least
+\[
+             \delta_s=2^{-(s+1)B_0}\bigl(2-2\cos(\pi/d_*)\bigr)>0 .
+\]
+In the uniform case we use disjoint blocks of length \(B_0\)
+throughout the word. For the mixing bound start the main
+part at a digit whose successor differs from it, whenever
+the whole block fits. The first two bits then differ, so
+before adding the carry the lower \(k-1\) bits are neither
+all zero nor all one. After addition of either carry
+the low \(k\)-bit value \(h\) is still outside \(\{0,P/2\}\).
+Selecting disjoint blocks greedily retains at least
+\((m_L(H)-O(B_0+b))/B_0\) of these opportunities.
+Condition first on the lowest \(b\) input bits of the base
+point and increments; these fix all lower boundary data.
+After contraction in the interior, integrate the highest \(b\)
+bits from each terminal state with those data fixed. Their
+weights have modulus at most one. This also handles weights
+that jointly depend on both ends.
+The contracted matrix product, followed by
+\eqref{eq:complement}, gives the claimed bounds.
+
+If \(\epsilon=1,z_1=z_2,C=M-1\), the product by
+\eqref{eq:complement} is a constant times
+\((-1)^{w_0+w_{L-1}}\). A one-bit weight can cancel this
+factor, or restrict to the two boundary digits being zero.
+The \(U^s\) norm is bounded below in either example.
+This proves Theorem~\ref{thm:main}.
+
+\section{Chen's theorem with two prescribed digital values}
+
+\begin{corollary}\label{cor:chen}
+Fix \(m\ge2\), a sign \(\sigma\) and a residue \(a\bmod m\).
+Every sufficiently large even \(N\) has
+\(\gg_m N/\log^2N\) representations \(N=p+P_2\) with
+\(r(p)=\sigma\) and \(\bits(P_2)\equiv a\bmod m\).
+Here \(P_2\) has at most two prime factors counted with multiplicity.
+The two conditions can be exchanged.
+The same lower bound holds when the two prescribed conditions
+are signs of \(r\) and of \(r(-1)^{\bits}\), respectively.
+For two prescribed signs of \(r\) it holds outside the
+binary mixing exceptional set of Part~IV.
+The lower bound has the respective constants
+\(1/(2m)\), \(1/4\), and \(1/4\) times
+\((\Phi_2-o(1))v\ee^{-\gamma}\mathfrak S(N)N/\log^2N\),
+in the notation of that paper.
+\end{corollary}
+
+\begin{proof}
+Use the two-sided Chen theorem \(G_{\mathrm{aut}}\) of
+\cite[Theorem~4.5]{IV} with its window bounds (UW) and (MW).
+For \(r\) the natural two-state group extension reads the
+digits from the most significant end. From state \(a\)
+digit \(b\) replaces the state by \(b\) and records the sign
+\((-1)^{ab}\). Thus every kept factor is \(r\) times a
+function of the two boundary digits. For \(r(-1)^{\bits}\)
+multiply the recorded sign by \((-1)^b\).
+For \(\bits\bmod m\) the nonconstant components are the
+ordinary digit-sum characters. Grouping a fixed number of
+binary digits preserves these formulas and the window bound.
+A mixing position in a base \(2^t\) word contains a binary
+change within its block or at the incoming boundary.
+
+These are efficient extensions in the sense of
+\cite[\S5.2, (T1)--(T3)]{bkm}, with \(G_0=G\) and \(d'=1\).
+The digit zero synchronizes while recording the identity.
+For both sign sequences the words \(000\) and \(110\) from
+state zero return there with opposite labels. An additional
+final digit permits either end state. After a leading zero
+these constructions work from any starting state, and padding
+gives arbitrary sufficiently large lengths. To check the
+odd-part gcd in (T3), fix any such terminal word of value \(n\).
+Place two isolated ones, separated from it by zeros, in positions
+\(K,K+2\) or \(K,K+3\).
+The values \(n,n+5\cdot2^K,n+9\cdot2^K\) have the same label
+and terminal state. Their common divisor prime to two is one.
+For the stateless digit-sum extension one can place \(m\)
+additional ones and move one of them from position \(K\)
+to an unoccupied position \(K+1\). The two values differ
+by a power of two and have the same label modulo \(m\).
+This proves (T3) there as well, and any label is obtainable
+by a fixed number of ones. The checks remain true after
+grouping binary digits.
+
+Expand the sign indicator as \((1+\sigma r)/2\) and the
+residue indicator by \(m\)-th roots of unity. These are explicit
+decompositions into structured constants and basic sequences
+from the efficient extensions just checked. The proof of
+Theorem~4.5 applies to them as in its quaternion example:
+the constants satisfy its structured input and the basic
+terms use only the one-track and two-track kept-factor bounds.
+In a Rudin--Shapiro factor the kept mask is
+\(\mathbf1[w_0=p'](-1)^{p w_{L-1}}\) for initial and
+terminal states \(p,p'\), with a boundary digit character
+on it if specified.
+For clarity, the nonconstant
+Rudin--Shapiro components are orthogonal to fixed arithmetic
+progressions by Theorem~\ref{thm:main} with constant second
+track. For a nontrivial digit-sum character \(Z\), the normalized
+Fourier sum is \(\prod_{j<L}(1+Z\ee(2^j\alpha))/2\). Each
+two consecutive factors have product with maximum modulus
+strictly less than one, since equality would force \(Z=1\).
+Both claims are uniform in additive frequencies.
+On restricting cyclic Gowers estimates to an interval in
+\([0,M)\), an additive character of arbitrary real frequency
+and the interval cutoff cost \(O(\log(2M))\) in Fourier one-norm,
+by the geometric progression formula. Thus the one-track
+assertions also apply on any fixed congruence class.
+
+For pairs in the uniform cases, choose \(M\asymp N\) with
+\(M>N\) and apply the \(U^2\) bound to the cross terms in the
+integer local count, with its interval and congruences.
+The count restricted to any fixed congruence class has the
+product density up to \(O(N^{1-c})\) for some \(c>0\).
+On the odd class the main term is \(N/(4m)\), or \(N/8\)
+for the two sign conditions. For the two equal \(r\) tracks,
+use the counting lemma in \cite{IV} in the (MW) range,
+with binary exceptional set by its regrouping lemma.
+Only the product of the structured constants then contributes
+to the leading local count. Fixed coprimality conditions have
+positive density for every even \(N\).
+This verifies the local condition in each application.
+\end{proof}
+
+\section{A Fourier one-norm obstruction}
+
+For \(C=M-1\), a single Rudin--Shapiro track against a digit-sum
+character has, up to a constant, the polynomial
+\(P_L(\alpha)=\sum_{n<M}r(n)Z^{\bits(n)}\ee(n\alpha)\).
+Let \(Q_L\) have the extra sign \((-1)^{n_{L-1}}\).
+Appending a most significant bit gives
+\(P_{L+1}=P_L+Z\ee(M\alpha)Q_L\) and
+\(Q_{L+1}=P_L-Z\ee(M\alpha)Q_L\).
+Starting from \(P_0=Q_0=1\), one gets
+\(|P_L|^2+|Q_L|^2=2M\).
+By Parseval the normalized cyclic Fourier coefficients of
+the phase have square sum one and supremum at most
+\(\sqrt{2/M}\). Their one-norm is at least \(\sqrt{M/2}\).
+The same order persists with the even low bit kept, by
+passing from \(n=2u\) to \(u\).
+Thus the upper order \(\sqrt M\) for Fourier one-norm is
+sharp within the family, even for kept factors with an
+all-order Gowers power saving.
+
+\paragraph{Prior results.}
+Konieczny \cite{kon} proves all-order bounds for the individual
+Thue--Morse and Rudin--Shapiro sequences.
+Byszewski, Konieczny and M\"ullner \cite{bkm} treat a fixed
+automatic sequence with its structured decomposition.
+The estimate here is uniform when the shift changes with
+the window length. The two inputs are joined before the
+window norm is taken. The Chen consequence prescribes the
+digital values on two different summands, whereas
+Mauduit and Rivat \cite{mr} prescribe a digit condition
+on a single prime.
+
+\begin{thebibliography}{9}
+\bibitem{IV}
+Z. Shen, \emph{The Goldbach problem for automatic sequences IV:
+Chen's theorem with conditions on both summands}, v1.0.2,
+\href{../goldbach_automatic_IV_v1.0.2.pdf}{Part IV manuscript}.
+
+\bibitem{kon}
+J. Konieczny, \emph{Gowers norms for the Thue--Morse and
+Rudin--Shapiro sequences}, Ann. Inst. Fourier 69 (2019), 1897--1913.
+\href{https://doi.org/10.5802/aif.3285}{doi:10.5802/aif.3285}.
+
+\bibitem{bkm}
+J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences},
+Discrete Anal. (2023), Paper No. 4.
+\href{https://doi.org/10.19086/da.75201}{doi:10.19086/da.75201}.
+
+\bibitem{mr}
+C. Mauduit and J. Rivat, \emph{Prime numbers along
+Rudin--Shapiro sequences}, J. Eur. Math. Soc. 17 (2015), 2595--2642.
+\href{https://doi.org/10.4171/JEMS/566}{doi:10.4171/JEMS/566}.
+\end{thebibliography}
+\end{document}

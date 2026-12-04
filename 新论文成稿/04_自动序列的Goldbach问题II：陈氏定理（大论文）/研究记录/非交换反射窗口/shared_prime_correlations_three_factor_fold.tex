@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=24mm,vmargin=19mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Shared-prime correlations in the three-factor fold},
+ pdfsubject={Research note for Article 04}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ee}{\mathrm e}
+\title{Shared-prime correlations in the three-factor fold}
+\author{Research note for Article 04}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the balanced \(g=r=1\) one-completion Gram, two actual right
+moduli may have a common prime. We evaluate their shared-prime sum
+as a classical Kloosterman sum plus an explicit complementary
+term. The complementary term and all one-sided cross-divisibility
+terms give power savings over the required shared-family budget.
+We give the precise weighted rank-two average that remains and
+show that a bound using only the fixed-prime operator norm loses
+the required factor.
+\end{abstract}
+
+\section{Setup and bounds}
+
+Let \(N=\sqrt K\), \(W=KH\), and \(K^{h_0}\le H\le K^{1/100}\) for
+a fixed \(h_0>0\). Let \(s,u,v\) be distinct primes of size \(N\), and
+put \(q=su\), \(q'=sv\), \(\mathcal L=suv\). The ordered pair
+\((q,q')\) uses the actual right moduli, with right weights
+\(\beta_q\ll_\epsilon K^\epsilon\). The estimates are uniform over
+restrictions of this support. Let \(p=2\) or \(3\), and take \(C\) to
+be the original power of \(p\) in a separated branch, with
+\(C\asymp N^3/H\). Thus \(C\) is a unit at the three right primes.
+Define
+\[
+ F_q(k)=1_{(k,q)=1}\sum_{(b,q)=1}\eta(b/N)\ee_q(C\overline{kb}),
+ \qquad
+ H_q(w)=\frac1{\sqrt q}\sum_{k\bmod q}F_q(k)\ee_q(kw),
+\]
+where \(\eta\) is smooth with fixed compact support in \((0,\infty)\),
+and \(\ee_q(x)=\exp(2\pi i x/q)\). For a fixed nonnegative even
+Schwartz weight \(\Psi\), set
+\[
+ T_m(s,u,v)=
+ \sum_{\substack{k\bmod su,\;\ell\bmod sv\\vk-u\ell\equiv m\;(\bmod\mathcal L)}}
+ F_{su}(k)\overline{F_{sv}(\ell)}.
+\]
+By Poisson summation the shared part of the Gram equals
+\begin{equation}
+ H\sum_{s,u,v}\beta_{su}\overline{\beta_{sv}}\,
+ \frac{K}{\sqrt{su\cdot sv}}\sum_{m\in\mathbb Z}
+         \widehat\Psi(mW/\mathcal L)T_m(s,u,v).
+ \label{eq:gram}
+\end{equation}
+Here \(\widehat\Psi(y)=\int \Psi(x)\exp(-2\pi i xy)\,dx\). The
+desired bound for \eqref{eq:gram} is \(O_\epsilon(K^{3+\epsilon}/H)\).
+
+\begin{proposition}\label{prop:bounds}
+For all unit \(m\bmod\mathcal L\),
+\begin{align}
+ T_m={}&\sum_{\substack{(b,su)=1\\(b',sv)=1}}
+       \eta(b/N)\overline{\eta(b'/N)}
+ \bigl[\ee_{su}(Cv\overline{mb})\ee_{sv}(Cu\overline{mb'})
+                S_s(1,C^2\overline{m^2bb'})
+ \notag\\[-2pt]
+ &\hspace{49mm}
+       -\ee_u(Cv\overline{smb})\ee_v(Cu\overline{smb'})\bigr],
+ \label{eq:completion}
+\end{align}
+where \(S_s(a,b)=\sum_{x\bmod s}^{*}\ee_s(ax+b/x)\).
+The second term contributes \(O_\epsilon(K^{5/2+\epsilon})\) to
+\eqref{eq:gram}. The first term restricted by \(v\mid b\) or
+\(u\mid b'\) contributes \(O_\epsilon(K^{11/4+\epsilon})\).
+Both estimates cover the full natural dual frequency range.
+They save respectively \(H/\sqrt K\) and \(H/K^{1/4}\) relative to
+\(K^3/H\).
+\end{proposition}
+
+The original time coefficient is
+\[
+ \lambda(w)=
+ \sum_{id\nu=w} A(i/N)D(d/H)\ee(\omega d)T(\nu/N)
+                         (1_{p\mid\nu}-1/p).
+\]
+As in the preceding one-completion note, \(i,\nu\) have scale \(N\)
+and \(d\) has scale \(H\). The divisor bound gives
+\(\|\lambda\|_2^2\ll_\epsilon WK^\epsilon\) uniformly in \(\omega\).
+Cauchy--Schwarz on the scalar
+\(\sum_w\lambda(w)\sum_q\beta_qH_q(w)\) gives the budget in
+\eqref{eq:gram}. The signed third-leg weight and the actual integer
+\(C\) remain in their original positions.
+
+\section{Poisson and the shared-prime evaluation}
+
+The frequency difference in the Gram sum is
+\[
+ \frac{k}{su}-\frac{\ell}{sv}=\frac{vk-u\ell}{suv}.
+\]
+With the Fourier convention above, Poisson gives \eqref{eq:gram}
+because \(\Psi\) is even. If \((m,uv)>1\), one of the two
+frequencies is forced to be a nonunit. Fix \(0<\epsilon_0<h_0\).
+Schwartz decay and the crude bound \(T_m=O(N^3)\) make the
+contribution of \(|m|>(N/H)K^{\epsilon_0}\) smaller than any fixed
+power of \(K\). In the remaining range all contributing \(m\)
+are units modulo \(suv\). For upper bounds one can use
+\begin{equation}
+ \sum_m|\widehat\Psi(mW/\mathcal L)|\ll N/H .
+ \label{eq:mode-mass}
+\end{equation}
+This avoids a truncation loss when counting the modes.
+
+Fix \(b,b'\) in the expansion of \(T_m\). The congruence gives
+\(k\equiv m\bar v\pmod u\) and
+\(\ell\equiv-m\bar u\pmod v\). At these two primes the phases are
+\(\ee_u(Cv\overline{smb})\) and
+\(\ee_v(Cu\overline{smb'})\). At \(s\) write
+\(k=mt/v\) and \(\ell=m(t-1)/u\). In \(\mathbb F_s\) put
+\[
+ A_0=\frac{Cv}{umb},\qquad B_0=\frac{Cu}{vmb'}.
+\]
+The unit conditions are \(t\ne0,1\). The change
+\(z=t/(t-1)\) sends the local phase to
+\(A_0+B_0-A_0/z-B_0z\). Completing the missing \(z=1\) term and
+setting \(x=-B_0z\) gives
+\begin{equation}
+ \sum_{t\ne0,1}\ee_s(A_0/t-B_0/(t-1))
+    =\ee_s(A_0+B_0)S_s(1,A_0 B_0)-1 .
+ \label{eq:local}
+\end{equation}
+The product \(A_0B_0=C^2/(m^2bb')\) is independent of \(u,v\).
+Combining \(\ee_s(A_0+B_0)\) with the exclusive phases gives the
+two composite-modulus phases in \eqref{eq:completion}. The
+conjugate and the minus sign in \(\ell\pmod v\) make the second
+phase positive as written there.
+
+\section{Estimates for the two deletions}
+
+The complementary term of \eqref{eq:completion} factors into two
+sums over \(b,b'\), with respective prime moduli \(u,v\). The
+additional unit restrictions at \(s\) delete \(O(1)\) terms per sum. The smooth sums of length comparable to their prime
+moduli have bounded Fourier completion costs. For example the
+first completed sums are \(S_u(h,Cv\overline{sm})\). Their
+second argument is a unit, so Weil's bound gives \(O(\sqrt u)\)
+uniformly over \(h\). The product is \(O(N)\). There are \(O(N^3)\)
+triples \(s,u,v\), the factor \(W/\sqrt{qq'}\) is \(O(H)\), and
+\eqref{eq:mode-mass} applies. This proves the complementary-term bound.
+
+For the cross-divisible terms, first restrict the \(b\) sum to
+\(v\mid b\). Denote the resulting left coefficient by \(F_{su}^{(v)}(k)\).
+Fix the residue of \(k\bmod u\) specified by \(m\), and use the
+same convention for \(\ell\bmod v\). On the shared prime,
+\(\bar k\) and \(\bar\ell\) permute the nonzero indices. The
+remaining phase in each sum is a complete additive Fourier
+coefficient with frequency a unit multiple of the reciprocal of
+\(b\) or \(b'\) modulo \(s\). The original smooth support gives
+\(O(1)\) representatives per class. The restricted \(b\) sum
+has only \(O(1)\) terms. Parseval therefore yields
+\[
+ \sum_{k\bmod s,\ k\ne0}|F_{su}^{(v)}(k)|^2\ll s,\qquad
+ \sum_{\ell\bmod s,\ \ell\ne0}|F_{sv}(\ell)|^2\ll sN .
+\]
+The affine permutation \(\ell=(vk-m)/u\) permits Cauchy--Schwarz,
+with bound \(O(s\sqrt N)\). The same argument works with the
+restriction \(u\mid b'\), and with both restrictions. Their union
+is estimated by inclusion--exclusion. The complementary term
+with either restriction uses the same prime completion on the
+unrestricted side and at most \(O(1)\) points on the restricted
+side. Thus the bound \(O(N^{3/2})\) per \(T_m\) applies to the
+rank-two term on the union. Summing as before gives
+\(O_\epsilon(N^{11/2}K^\epsilon)\), proving Proposition~\ref{prop:bounds}.
+
+A further family can be removed within the rank-two term.
+Allow \(\overline b b'\bmod s\) to lie in any given set of \(R\)
+residues for each fixed \(s,u,v,m\). There are \(O(NR)\) pairs
+\(b,b'\) by the support lengths. The classical Weil bound in
+\eqref{eq:local} gives \(O(N^{3/2}R)\) per \(T_m\) and
+\(O_\epsilon(N^{11/2}RK^\epsilon)\) in \eqref{eq:gram}.
+This is a saving when \(R\le N^{1/2-\delta}/H\), for example for
+a fixed number of specified ratios.
+
+\section{The fixed-prime operator and the residual}
+
+Fix \(s,u,v,m\) in the unit range and use
+\(\xi=\bar b,\ \zeta=\bar b'\bmod s\). The local matrix before
+completion is
+\[
+ {\cal M}(\xi,\zeta)=
+ \sum_{\substack{x\bmod s\\x(vx-m)\ne0}}
+ \ee_s(\xi a_x-\zeta d_x),
+ \qquad a_x=\frac C{ux},\quad d_x=\frac{Cu}{v(vx-m)}.
+\]
+Both maps \(x\mapsto a_x\) and \(x\mapsto d_x\) are injective.
+Let \(U_{\xi,a}=s^{-1/2}\ee_s(\xi a)\) be the Fourier unitary
+on all \(s\) residues. Then \({\cal M}=sUPU^*\), where
+\(P=\sum_x e_{a_x}e_{d_x}^*\) is a partial permutation of rank
+\(s-2\) and \(e_a\) denotes a coordinate vector. The matrix
+stretches norms by exactly \(s\) on its \(s-2\) dimensional
+initial subspace. Restricting to unit rows and columns removes
+at most two dimensions of this subspace, by imposing zero input
+and output at the deleted coordinates. Removing the constant
+complementary term in \eqref{eq:local} takes one further
+linear condition. The rank-two term still stretches norms by
+\(s\) on a subspace of dimension at least \(s-5\). Thus a bound
+using only the two local \(\ell^2\) norms and the fixed-prime
+operator norm saturates this estimate at scale \(sN\).
+
+After the deletions, let
+\[
+ {\cal K}_m(s,u,v)=
+ \sum_{(bb',suv)=1}\eta(b/N)\overline{\eta(b'/N)}
+ \ee_{su}(Cv\overline{mb})\ee_{sv}(Cu\overline{mb'})
+ S_s(1,C^2\overline{m^2bb'}).
+\]
+The remaining shared-prime estimate is
+\begin{equation}
+ \left|\sum_{s,u,v}\beta_{su}\overline{\beta_{sv}}\,
+ \frac{K}{\sqrt{su\cdot sv}}
+ \sum_{1\le |m|\le (N/H)K^{\epsilon_0}}
+       \widehat\Psi(mW/\mathcal L){\cal K}_m(s,u,v)\right|
+ \ll_\epsilon \frac{K^{3+\epsilon}}{H^2}.
+ \label{eq:residual}
+\end{equation}
+The short \(m\) average and the two different reciprocal phases
+enter with their original signs. Grimmelt--Merikoski's
+shared-factor correlation uses a common linear variable and an
+additional coprime difference factor. The bound in their
+Lemma~2.4 contains a term \(L^{1/2}s^{1/4}U^{1/2}\) for interval
+length \(L\), up to divisor factors. At \(s,U\asymp N\) this
+requires \(L\gg N^{3/2}\) for a saving. The length here is
+\(N/H\), with two additional reciprocal phases.
+\href{https://arxiv.org/pdf/2508.17979\#page=7}{[Grimmelt--Merikoski, Lemma 2.4 and Proposition 3.1]}
+
+The fixed-modulus interval estimate of Blomer--Pascadi works
+with two interval lengths near \(\sqrt{s}\). In
+\eqref{eq:residual} the two \(b\)-weights span length \(N\asymp s\)
+and are twisted at different exclusive primes. The operator
+calculation above detects the missing use of those actual
+weights. \href{https://arxiv.org/html/2607.24311v1\#S1.Thmtheoremx1}
+{[Blomer--Pascadi, Theorem 1.1]}
+
+The finite CRT checks are in \texttt{v140\_triple\_shared\_prime.py}.
+This Gram route to improving \(2/3\) still requires
+\eqref{eq:residual} and the preceding note's central coprime average.
+\end{document}

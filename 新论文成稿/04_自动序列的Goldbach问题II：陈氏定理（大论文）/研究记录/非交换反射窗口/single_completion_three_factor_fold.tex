@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Single completion in the three-factor fold},pdfsubject={Research note for Article 04}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sfpart}{\mathrm{sf}}
+\newcommand{\powpart}{\mathrm{pow}}
+\title{Single completion in the three-factor fold}
+\author{Research note for Article 04}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We bound the nonzero physical frequencies in the three-factor fold when
+their greatest common divisor with the right product is at least
+\(K^{83/400}\). The bound applies to all right moduli and to the remaining
+three-free-factor Heath--Brown boxes with each factor above \(Z^{1/4}\)
+by a fixed power. Completing one left leg gives a short second moment
+for a sum of classical Kloosterman sums with a smooth second leg.
+A complete three-variable correlation controls this moment, and the
+weight contributed by prime powers is summable over the right moduli.
+The resulting bound saves \(K^{-1/400}\) in the physical remainder.
+\end{abstract}
+
+\section{The physical sum}
+
+Fix \(p=2\) or \(3\). Let \(Z\) be the local scale, \(P\asymp Z\) a
+power of \(p\), \(B\asymp Z^{1/200}\) a power of \(p\) dividing \(P\),
+and \(Q=P/B\). Let \(u\) be a positive integer coprime to \(p\). Write
+\[
+ M_1\le M_2\le M_3,\qquad L=M_1M_2M_3\asymp Z/u,\qquad
+ M_i\ge Z^\lambda\quad(\lambda>1/4\text{ fixed}).
+\]
+The functions \(A_1,A_2,\psi\) have compact support at positive fixed
+multiples of unit scale. A logarithmic weight on one leg is allowed.
+After scaling, we allow bounded powers of \(\log Z\) in their smooth
+seminorms. A smooth product restriction can also be kept. Derivative
+losses from a narrow smooth transition are absorbed in \(Z^\epsilon\)
+by first choosing the transition exponent sufficiently small.
+
+Define \(x=ab\), \(x'=a'b'\), and
+\[
+ \gamma_x=\sum_{\substack{ab=x\\p\nmid ab}}
+       A_1(a/M_1) A_2(b/M_2),\qquad
+ G_{x,x',h}(s)=\psi(s/M_3)\,
+       \overline{\psi((xs-Qh)/(x'M_3))}.
+\]
+Fourier transforms use \(\widehat G(y)=\int G(s)\ee(-sy)\,ds\), where
+\(\ee(y)=\exp(2\pi i y)\) and \(\ee_v(y)=\ee(y/v)\).
+The nonzero shifts satisfy \(0<|h|\ll L/Q\). For \(g=(x,x')\) only \(g\mid h\)
+is possible, since \(p\nmid xx'\). Put \(K=M_1M_2/g\), \(x=gv\), \(x'=gv'\),
+\(d=h/g\), and \(\vartheta_p(\nu)=1_{p\mid\nu}-1/p\).
+The physical congruence is \(c\equiv Qd\bar v\pmod{v'}\).
+Poisson summation in the third leg, subtracting the progression \(p\mid c\),
+gives the following contribution of the nonzero frequencies at fixed \(g\):
+\[
+ \mathcal N_g=
+ \sum_{\substack{0<|h|\ll L/Q\\g\mid h}}
+ \ee(uth/B+\alpha u Qh)
+ \sum_{\substack{v,v'\\(v,v')=1\\p\nmid vv'}}
+ \frac{\gamma_{gv}\overline{\gamma_{gv'}}}{v'}
+ \sum_{\nu\ne0} \vartheta_p(\nu)
+ \widehat G_{gv,gv',h}\!\left(\frac{\nu}{pv'}\right)
+ \ee_{v'}\!\left((Q/p)d\nu\bar v\right).
+ \tag{1}
+\]
+Here \(t\) is any fixed residue class modulo \(B\), and \(\alpha\in\mathbb R\).
+The third-leg zero frequency belongs to the ordinary rational model.
+
+\begin{theorem}
+In (1) restrict the terms to
+\[
+             r=(|d\nu|,v')\ge K^{83/400}.
+\]
+For every \(t,\alpha\) the resulting sum is
+\[
+             O_\epsilon\bigl((L/g) Z^\epsilon K^{-1/400}\bigr).
+\]
+The bound permits an arbitrary restriction of the actual right moduli
+\(v'\), including restrictions that depend on \(g,r\).
+\end{theorem}
+
+\section{A short single-modulus second moment}
+
+Write \(S(i,j;q)=\sum_{x\bmod q}^{*}\ee_q(ix+j\bar x)\) and
+\(k_q(j)=q^{-1/2}S(1,j;q)\). Factor \(q=q_{\sfpart}q_{\powpart}\),
+where \(q_{\sfpart}\) is the product of primes occurring to exponent one,
+and \(q_{\powpart}\) contains the remaining prime powers.
+
+\begin{lemma}\label{lem:moment}
+For a smooth weight \(\eta\) of fixed compact support, a nonnegative
+even Schwartz function \(\Psi\), and a unit \(C\bmod q\), set
+\[
+ H_q(w)=\sum_{(b,q)=1}\eta(b/V)k_q(Cw\bar b).
+\]
+For \(V\ge1\), \(W>0\), one has
+\[
+ \sum_{w\in\mathbb Z}\Psi(w/W)|H_q(w)|^2
+ \ll_\epsilon q^\epsilon
+   \left[WV(1+V/q)+q^{3/2}q_{\powpart}^{1/2}(1+V/q)^2\right].
+ \tag{2}
+\]
+The implied constant depends on finitely many seminorms of the weights.
+\end{lemma}
+
+\begin{proof}
+Put \(F_q(m)=1_{(m,q)=1}\sum_{(b,q)=1}\eta(b/V)
+\ee_q(C\overline{mb})\) and
+\(D_q(h)=\sum_{m\bmod q}F_q(m+h)\overline{F_q(m)}\).
+The substitution \(x=C/(bm)\) gives
+\(H_q(w)=q^{-1/2}\sum_{m\bmod q}F_q(m)\ee_q(mw)\).
+Hence Poisson summation and the evenness of \(\Psi\) give
+\[
+ \sum_w\Psi(w/W)|H_q(w)|^2
+     =\frac Wq\sum_{h\in\mathbb Z}\widehat\Psi(hW/q)D_q(h).
+ \tag{3}
+\]
+In the diagonal \(D_q(0)\), change variables from \(m\) to \(C\bar m\)
+and enlarge to all residue classes. Orthogonality yields
+\[
+ D_q(0)\le q\sum_{c\bmod q}
+            \left|\sum_{\substack{b\equiv c\ (q)\\(b,q)=1}}\eta(b/V)\right|^2
+          \ll qV(1+V/q).
+ \tag{4}
+\]
+
+For \(h\ne0\), complete the two \(b\)-sums. The product of the absolute
+Fourier masses is \(O((1+V/q)^2)\). The complete correlation is
+\[
+ \sum_{\substack{m\bmod q\\(m(m+h),q)=1}}
+    S(i,C\overline{m+h};q)\overline{S(j,C\bar m;q)}.
+ \tag{5}
+\]
+By the Chinese remainder theorem, first consider \(\ell\Vert q\).
+For \(\ell\nmid h\) and local units \(i,j\), the two normalized
+Kloosterman sheaves are totally wild at the distinct finite
+points \(-h\) and \(0\), respectively. At either point the other factor
+is lisse. Total wildness gives no wild-inertia fixed vectors, so the
+tensor product has no geometrically trivial quotient. The conductor
+is absolutely bounded. The trace formula and Deligne's bound give
+\(O(\sqrt\ell)\) for the normalized sum, hence \(O(\ell^{3/2})\)
+for the local factor in (5). The same bound follows by the Ramanujan
+value \(-1\) and the pointwise Weil bound if \(i\) or \(j\) is zero
+modulo \(\ell\). If \(\ell\mid h\), the bound \(O(\ell^2)\) suffices.
+For \(\ell^e\Vert q\) with \(e\ge2\), each Kloosterman sum has a
+unit second argument. Two pointwise bounds and the trivial \(m\)-sum
+give \(O(\tau(\ell^e)^2\ell^{2e})\). These facts use the local
+properties in \cite[\S 0.1]{HNY} and the all-modulus Weil bound
+in \cite[Lemmas 3.2--3.3]{PascadiNA}. Consequently (5) is
+\[
+             \ll_\epsilon q^{3/2+\epsilon}
+                       q_{\powpart}^{1/2}(q_{\sfpart},h)^{1/2}.
+\]
+In (3), majorize the last factor by
+\(\sum_{d\mid(q_{\sfpart},h)}\sqrt d\).
+For each \(d\) the sum of the absolute Fourier weights over nonzero
+multiples of \(d\) is \(O(q/(dW))\), including when \(W>q\).
+Summing \(d^{-1/2}\) over \(d\mid q_{\sfpart}\), and using (4),
+proves (2). The convention \(k_1=1\) also satisfies (2).
+\end{proof}
+
+\section{Returning to the physical sum}
+
+The natural third-leg Fourier length is \(T=K/M_3\), and
+\(|d|\ll H_g=L/(gQ)\). For an arbitrarily small fixed \(\delta>0\)
+we truncate to \(0<|d\nu|\le A\), where
+\[
+ A\ll Z^\delta K^2/Q,\qquad A\le K^{41/80}.
+ \tag{6}
+\]
+The omitted tails have arbitrarily large power savings. For the second
+inequality, \(K^{3/2}\le L/g^{3/2}\), \(g\ll B/u\), and
+\(K\gg Z^{2\lambda-1/200}\). The exponent \(\delta\) can be
+chosen after making these comparisons.
+
+Fix \(r\) and write \(q=v'/r\asymp X=K/r\), \(n=d\nu/r\).
+Then \(n\) is a unit modulo \(q\). Split the two left factors of \(gv\)
+according to their allocations of \(g\). Expand the extra coprimality
+conditions away from \(q\) by M\"obius inversion. For instance the
+allocation \(g_1=(a,g)\), \(g_2=g/g_1\) leaves \(a=g_1a_0\),
+\(b=g_2b_0\) and \((a_0,g_2)=1\). The factors from the subsequent
+M\"obius sums divide products of \(p,r,g\). The \(q\)-unit conditions
+stay inside the completed sum. There are \(Z^\epsilon\) allowed
+splits, each with smooth left legs at scales \(U,V\), ordered
+\(U\le V\), and \(UV=K/S\) for an integer \(S\ge1\).
+In particular \(U\le\sqrt K\) and \(V\ll M_2\).
+
+Extract \(M_3/K\) from the amplitude in (1). The remaining amplitude
+is smooth in the scaled variables \(a/U,b/V,d/H_g,\nu/T,q/X\).
+Separate \(b/V\) by a compactly supported Fourier expansion.
+The fixed seminorms of a resulting \(b\)-weight grow polynomially
+in its mode, and the coefficient, together with its \(a/U\) derivatives,
+decays to arbitrary order in that mode. The product of these costs
+is summable. One can keep the dependence on \(q/X\) in this coefficient
+because the upcoming use of Cauchy--Schwarz is for each \(q\) separately.
+
+Complete only the \(a\)-leg. It contributes \(U/q\) times
+\(S(i,Cn\bar b;q)\), with \(C\) a unit, and \(i\) has scale \(X/U\),
+up to the rapidly decreasing tail. For \(i=0\) this sum is \(\mu(q)\).
+The total cost of \(i=0\) relative to \(M_3K\) is
+\(\ll_\epsilon Z^\epsilon A/K\), by summing
+\(UV A/(K^2r)\) over \(r\). When \(i\) is a unit, set \(w=in\)
+and use \(H_q(w)\) from Lemma~\ref{lem:moment}. The prefactor is
+\(M_3 U/(K\sqrt q)\). The coefficient of \(w\) is allowed to
+depend on \(q\), including its unit restriction. Its squared norm is
+\(\ll_\epsilon Z^\epsilon W_1\), with \(W_1=XA/(Ur)\).
+This follows by counting the two factorizations \(w=in\) and
+\(rn=d\nu\). The phase in \(h\) and \(\vartheta_p(\nu)\) are part of
+this actual coefficient.
+
+For a nonunit \(i\ne0\), a prime-power factor \(\ell^e\Vert q\) with
+\(e\ge2\) and \(\ell\mid i\) gives zero, by summing over the lifts
+\(a\mapsto a+\ell^{e-1}\). Otherwise \(s=(i,q)\) consists only of
+primes occurring once in \(q\). Write \(q=sq_0\), \(i=si_0\). The
+factor at \(s\) is \(\mu(s)\), and the remaining factor is normalized
+as \(k_{q_0}\) with a unit multiplier. Expand \((b,s)=1\) by
+\(b=t_1 b_0\), \(t_1\mid s\). The lengths are now
+\[
+ X_0=X/s,\qquad V_0=V/t_1,\qquad W_0=W_1/s,
+\]
+and the prefactor is \(M_3 U/(K s\sqrt{q_0})\).
+The squared coefficient norm is \(\ll_\epsilon Z^\epsilon W_0\).
+A branch with no nonzero integer \(i_0n\) or no positive \(b_0\)
+is empty. A nonempty branch with \(V_0<1\) has \(V_0\asymp1\), so we may rescale it to unit length. Lengths can be enlarged by an arbitrarily small fixed
+power to cover the Schwartz truncations.
+
+The right weights are bounded pointwise by \(Z^\epsilon\), by the
+divisor bound for \(\gamma_{grq}\). The factor from prime powers
+after the square root in (2) is summable, since
+\[
+ \sum_{q_0\asymp X_0}(q_0)_{\powpart}^{1/4}
+ \ll X_0\sum_{\substack{j\ge1\\j\ {\rm squarefull}}}j^{-3/4}
+ \ll X_0.
+ \tag{7}
+\]
+One may write each squarefull \(j\) as \(a^2c^3\) with \(c\)
+squarefree to see convergence. Thus Cauchy--Schwarz, (2) and (7)
+give the following bound relative to \(M_3K\) for each \(s,t_1\):
+\[
+ \frac{Z^\epsilon U}{s K^2}\sqrt{X_0W_0}
+ \left[\sqrt{W_0 V_0}\sqrt{1+V_0/X_0}
+             + X_0^{3/4}(1+V_0/X_0)\right].
+ \tag{8}
+\]
+For \(r\le K^{13/50}\), one has \(V/X\ll gr/M_1\ll1\).
+Here \(M_1/g\gg K^{9/25}\) follows from the stated \(\lambda\)
+and the bound on \(g\). The \(s,t_1\) losses before the factors
+\(1+V_0/X_0\) are \(s^{-5/2}t_1^{-1/2}\) and \(s^{-11/4}\).
+Even if \(V_0>X_0\), the extra factors \(O(1+\sqrt s)\) and \(O(1+s)\)
+leave absolutely summable bounds. Equation (8) therefore yields the
+relative bound at each \(r\),
+\[
+ Z^\epsilon
+ \left[\frac{A\sqrt V}{\sqrt K r^{5/2}}
+      +\frac{\sqrt A\sqrt U}{K^{1/4}r^{9/4}}\right].
+\]
+Summing for \(R_0=K^{83/400}\le r\le K^{13/50}\) and using
+\(U\le\sqrt K\), the two relative terms are
+\[
+ Z^\epsilon\left[
+     A\sqrt{M_2}K^{-1/2}R_0^{-3/2}
+                         +\sqrt A\,R_0^{-5/4}\right].
+ \tag{9}
+\]
+The second term has \(K\)-exponent at most \(-1/320\) by (6).
+For the first put \(c=(3/2)(1-83/400)=951/800\).
+By (6) it is, before the factor \(Z^\epsilon\), at most
+\(Z^\delta K^c M_2^{1/2}/Q\).
+If \(M_2\le L^{1/3}\), use \(M_1M_2\le M_2^2\).
+If \(M_2>L^{1/3}\), use \(M_1M_2\le L/M_2\) and \(c>1/2\).
+Both cases give \(K^c M_2^{1/2}\le L^{1151/1200}\), leaving
+a \(Z^{-43/1200+\delta}\) factor. This covers the full range
+\(M_1\le M_2\le M_3\) in the theorem.
+
+For \(r\ge K^{13/50}\), one can use the simpler estimate obtained by
+completing both left factors. The complete two-variable sum
+\(\sum_{a,b}^{*}\ee_q(Cn\overline{ab}+ia+jb)\) is
+\(O_\epsilon(q^{1+\epsilon})\). At a prime this is the rank-three
+Kloosterman bound for unit \(i,j\), and the axes follow from
+Ramanujan sums. At \(\ell^e\), \(e\ge2\), summing over the upper
+digits gives the stationary condition \(ia=jb=Cn/(ab)\). The
+common value satisfies \(w^3=Cnij\) modulo \(\ell^{\lfloor e/2\rfloor}\),
+with at most three unit roots. For odd \(e\), the middle-digit quadratic
+form has determinant a unit times \(3\) and gives a two-dimensional
+Gauss bound. The primes \(2,3\) cost only a fixed factor in this step.
+The Chinese remainder theorem gives the asserted bound.
+Completion then gives \(O_\epsilon(Z^\epsilon(q+U+V+K/q))\)
+for the two left factors. There are \(O(K/r)\) right moduli and
+\(O_\epsilon(Z^\epsilon A/r)\) frequency pairs at each \(r\).
+Before the extra M\"obius splits the two left scales have product \(K\)
+and minimum \(U_{\min}\gg K^{9/25}\). The omitted tail relative to
+\(M_3K\) is therefore bounded by
+\[
+ Z^\epsilon\left(A K^{-26/50}
+    + A K^{-13/50}/U_{\min}+ A/K\right).
+\]
+All terms save more than \(K^{-1/400}\). Combining with (9), and
+allowing an arbitrarily small fixed power for the smooth truncations,
+proves the theorem.
+
+For the natural length in (6) one can also retain \(K^2/Q\)
+in the second term of (9). If \(B\asymp Z^\beta\) and \(R_0=K^\rho\),
+the two terms have \(Z\)-exponents at most
+\(1/6+\beta-\rho+\delta\) and
+\((1+3\beta-5\rho)/6+\delta/2\), using \(K\ll Z^{2/3}\).
+At \(\beta=1/200\) and \(\rho=411/2000\) the second exponent before the
+truncation is \(-1/480\), which gives \(K^{-1/320}\). Thus this
+natural cutoff still allows the saving \(K^{-1/400}\) when the threshold
+is \(K^{411/2000}\).
+
+\medskip
+The smaller-\(r\) part, including \(g=r=1\) in a balanced box, remains
+in the three-factor remainder. For that case the one-completion
+correlation at coprime \(q,q'\) takes the form
+\[
+ \frac{W_1}{\sqrt{qq'}}\sum_{m\in\mathbb Z}
+     \widehat\Psi\!\left(\frac{mW_1}{qq'}\right)
+     F_q(m\overline{q'})\,\overline{F_{q'}(-m\bar q)}.
+\]
+The two arguments are forced by matching the difference of the two
+Fourier fractions to \(m/(qq')\).
+Here \(W_1\asymp K(L/Q)\), and the dual length is \(K/(L/Q)\).
+A signed estimate across the changing right moduli is still needed.
+The theorem gives a smaller remainder for the same \(2/3\) endpoint.
+
+\begin{thebibliography}{9}
+\bibitem{HNY}
+J. Heinloth, B.-C. Ng\^{o}, and Z. Yun,
+\emph{Kloosterman sheaves for reductive groups},
+Ann. of Math. \textbf{177} (2013), 241--310.
+\href{https://www.math.uchicago.edu/~ngo/Kloosterman.pdf}{Author manuscript}.
+\bibitem{PascadiNA}
+A. Pascadi, \emph{Non-abelian amplification and bilinear forms with
+Kloosterman sums}, Geom. Funct. Anal. (2026).
+\href{https://doi.org/10.1007/s00039-026-00746-0}{DOI}.
+\end{thebibliography}
+\end{document}

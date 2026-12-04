@@ -1,0 +1,466 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Local Gaussian laws for moving digit statistics on primes}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study fixed vectors of finite-memory digit statistics on translated
+and reflected words of a prime. The offsets can depend arbitrarily on
+the scale. The limiting Gaussian uses the actual covariance matrix of
+the integer carrier. A comparison of internal digit moments at
+logarithmically many orders, combined with a quantitative prime
+Fourier bound, gives a local central limit theorem and a wrapped
+Gaussian at the critical modulus. An exact carry recursion computes
+the covariance. For two binary digit sums at a moving alternating
+offset, the covariance on the primes has limiting correlation
+\(-1/3\) in the Gaussian law.
+\end{abstract}
+
+\section{Statements}
+
+Fix a base \(q\ge2\), a memory \(R\ge0\), a number of tracks \(t\),
+and a target dimension \(d\). For a real parameter \(X\ge2\), choose
+\(L\) with \(q^{L-1}\le X<q^L\). The \(i\)-th track is the
+\(L\)-digit word of \((n+a_i)\bmod q^L\) with arbitrary \(a_i\),
+or its digitwise complement. A reflected argument can always be
+written in this form after changing \(a_i\).
+On track \(i\) take a fixed table
+\(G_i\colon\{0,\ldots,q-1\}^{R+1}\to\Z^d\), absorbing a complement
+into \(G_i\) when necessary. Sum the \(G_i\) over all \(L-R\)
+windows and all tracks to get \(S_L(n)\).
+Let \(U\) be uniform on \([0,q^L)\cap\Z\), and set
+\[
+ \mu_L=\EE S_L(U)=(L-R)\sum_i\overline G_i,\qquad
+ \Sigma_L=\operatorname{Cov}(S_L(U)).
+\]
+Here \(\overline G_i\) is the uniform table average.
+Let \(P\) be uniform on primes in an arbitrary interval
+\(I\subseteq[1,X]\) of length at least \(X/L^{B_0}\) in a reduced
+residue class \(b\bmod Q\) with \(Q\le L^{B_0}\), where \(B_0\) is fixed.
+All estimates below are uniform in
+the offsets, the interval and the reduced class.
+
+Write \(\phi_i^\theta=\theta\cdot G_i\) for \(\theta\in\T^d\).
+A scalar table is additive up to boundary if it has the form
+\[
+ c+\lambda d_R+B(d_1,\ldots,d_R)-B(d_0,\ldots,d_{R-1}),
+ \qquad (q-1)\lambda=0 \quad\text{in }\T .
+ \tag{1}\label{eq:add}
+\]
+For \(R=0\) omit the two boundary terms.
+The aggregate kernel consists of the \(\theta\) for which the
+table \(\sum_i\phi_i^\theta\) has form \eqref{eq:add}.
+For the separated-offset statement below, use the individual
+kernel, in which every \(\phi_i^\theta\) must have that form.
+
+\begin{theorem}\label{thm:main}
+Uniformly for \(u\) in any fixed compact subset of \(\mathbb R^d\),
+\[
+ \EE \exp(iu\cdot(S_L(P)-\mu_L)/\sqrt L)
+       =\exp(-u^T\Sigma_L u/(2L))+o(1).
+ \tag{2}\label{eq:clt}
+\]
+If the aggregate kernel is trivial, then
+\(cL\,\mathrm{Id}\le\Sigma_L\le CL\,\mathrm{Id}\) for \(L\) large
+and, uniformly in \(v\in\Z^d\),
+\[
+ \PP(S_L(P)=v)=
+ \frac{\exp(-\tfrac12(v-\mu_L)^T\Sigma_L^{-1}(v-\mu_L))}
+      {(2\pi)^{d/2}\sqrt{\det\Sigma_L}}
+ +O(L^{-d/2-1/10}).
+ \tag{3}\label{eq:llt}
+\]
+The ellipticity and \eqref{eq:llt} also hold with the individual
+kernel and the separated-offset condition of \cite[Typical repeated tracks]{quad}.
+This condition holds outside \(O(L^2e^{-cL})\) of the uniformly
+sampled tuples of offsets, including when one offset is fixed.
+\end{theorem}
+
+\begin{corollary}\label{cor:mod}
+Under the local theorem, uniformly for integers \(m\) with
+\(c\sqrt L\le m\le C\sqrt L\), and \(v\bmod m\), the probability
+of \(S_L(P)\equiv v\bmod m\) is
+\[
+ \frac1{m^d}\left[
+ \sum_{h\in\Z^d}\ee\bigl(h\cdot(\mu_L-v)/m\bigr)
+             \exp(-2\pi^2h^T\Sigma_Lh/m^2)+O(L^{-1/10})\right],
+ \qquad \ee(z)=\exp(2\pi iz).
+ \tag{4}\label{eq:wrapped}
+\]
+The term in brackets before the error is the periodized Gaussian
+density after rescaling. It is uniformly positive in this range.
+For \(m/\sqrt L\to\infty\), the residue law is concentrated on
+a vanishing proportion of its classes in the sense that sets with
+uniform mass \(o(1)\) have prime mass \(1-o(1)\).
+\end{corollary}
+
+\section{Comparison of internal windows}
+
+Let \(J_0=\lceil\sqrt L\rceil\).
+Retain windows whose starting digit is at least \(J_0\)
+and whose last digit is below \(L-J_0\). Write \(S_L^\circ\) for this sum and \(\mu_L^\circ\)
+for its expectation on \(U\).
+
+\begin{lemma}\label{lem:window}
+For any fixed \(C_0\), if \(k\le C_0\log(3L)\), a product of \(k\)
+word indicators on retained windows has expectations at \(P\)
+and at \(U\) differing by \(O(e^{-cJ_0})\).
+The windows may occur on any of the tracks. The constant \(c>0\)
+can be chosen independently of the windows and offsets.
+\end{lemma}
+
+\begin{proof}
+Each indicator for a word starting at position \(r\) is an
+interval modulo \(q^{r+R+1}\) of length \(q^r\), with a translated
+origin. Its normalized Fourier coefficients have sum of absolute
+values \(O(1+L)\), by the geometric sum. Complementing a word only
+changes the interval chosen.
+
+Sort the starting positions and place a cut wherever consecutive
+positions differ by more than \(\Delta=\lfloor J_0/10\rfloor\).
+A group with smallest start \(a\) and largest end \(b-1\) has a
+product indicator of period \(q^b\). In that period it is a union
+of \(O(kq^{b-a})\) intervals since every new endpoint comes from
+one of the original masks. Its Fourier norm is also at most
+\((C(1+L))^{k'}\) for its number \(k'\) of masks, by convolution
+after lifting each to the common period.
+
+Delete the nonzero frequencies of this group whose denominator
+divides \(D_0=q^{a-\lfloor\Delta/2\rfloor}\).
+For an interval in the full period the coefficient at \(h/D_0\)
+has absolute value at most \(C/(q^b\|h/D_0\|_{\T})\).
+After summing over the intervals and \(h\), the deletion has
+uniform cost \(O(k(1+L)q^{-\lfloor\Delta/2\rfloor})\).
+The constant term is kept. Products of the deleted polynomials
+differ from the original one by \(O(e^{-cJ_0})\),
+using the uniform norm \(1+O(k(1+L)q^{-\lfloor\Delta/2\rfloor})\)
+for each modified mask.
+
+In a term of the product, take the highest active group.
+If its last retained frequency is nonzero, its denominator
+does not divide \(D_0\), while the periods of every lower group
+divide \(D_0\) because \(R+1\) is fixed.
+At some prime factor \(\ell\mid q\) the highest active frequency
+has larger denominator exponent than \(D_0\).
+This exponent survives the lower group frequencies and
+an additive twist by \(j/Q\) for \(L\) large. In particular the
+final reduced denominator \(D\) satisfies
+\[
+           e^{c_q J_0}\le D\le Q q^{L-J_0}
+                              \le X e^{-c_q J_0}.
+\]
+In the uniform word average there is no AP twist, and all
+these nonzero frequencies vanish. In the prime average use
+Vaughan's rational-frequency estimate \cite{Vaughan} for
+\(\Lambda\), with upper bound
+\((X/\sqrt D+X^{4/5}+\sqrt{XD})(\log(2X))^C\).
+It bounds arbitrary partial sums with endpoint at most \(X\):
+when the endpoint is below \(D\) the trivial estimate suffices.
+After removing prime powers, partial summation gives the same
+exponential saving for the unweighted sums divided by the
+prime mass \(\gg X/L^{2B_0+1}\), by Siegel--Walfisz.
+The AP restriction has an additive expansion of Fourier norm one. The all-constant term has its
+constant expectation in both averages. The total Fourier norm
+is \(\exp(O(k\log(2L)))\), which is absorbed by
+\(e^{-cJ_0}\).
+\end{proof}
+
+\begin{lemma}\label{lem:edges}
+For \(W=U\) or \(W=P\),
+\[
+ \EE\left| (S_L(W)-\mu_L)-
+                   (S_L^\circ(W)-\mu_L^\circ)\right|^2
+                    \ll J_0+1.
+ \tag{5}\label{eq:edges}
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to bound the second moment of each centered end
+segment on each track. On the full uniform word the shifted
+word is uniform, so its digits are independent. The end
+segment has \(O(J_0+R+1)\) windows. Windows at distance
+greater than \(R\) have zero covariance, giving the bound.
+
+For primes the normalizing count is
+\(\asymp |I|/(\varphi(Q)\log X)\) by Siegel--Walfisz.
+Consider end words of length \(j=J_0+R+2\).
+For the low end a prescribed word fixes one residue modulo \(q^j\).
+Combine it with the original class modulo \(Q\).
+Brun--Titchmarsh on \(I\) \cite{MV} shows that its probability is at most
+\(C\varphi(Q)/\varphi(\operatorname{lcm}(Q,q^j))\)
+for a reduced residue. The primes dividing \(q\) make a negligible
+contribution. Put \(Q_q=\gcd(Q,q^j)\). The displayed bound is
+\(O(Q_q/q^j)\) since \(q\) is fixed.
+Thus this measure on low words is dominated by a constant times
+the uniform law conditioned to the one required residue modulo
+\(Q_q\), shifted or complemented accordingly.
+The latter condition only uses the first \(O(\log(3L))\) digits.
+Among the remaining low digits the windows have the uniform
+mean and bounded covariance range. The exceptional windows
+contribute \(O(\log^2(3L))\) to the centered second moment.
+
+At the high end the rotated image of \(I\) in the cyclic word
+interval consists of at most two intervals. Cover it by complete
+aligned blocks of length \(q^{L-D}\), where
+\(q^{L-D}\le |I|<q^{L-D+1}\). Their total length is \(O(|I|)\),
+and \(D=O(\log(3L))\).
+Each such block is a union of high-word cells of length \(q^{L-j}\).
+The inverse image of a cell consists of at most two intervals of
+that length, after enlargement if needed.
+Brun--Titchmarsh with the original modulus \(Q\) bounds the cell
+probability by \(O(q^{L-j}/|I|)\).
+On each complete aligned block the top \(D\) digits are fixed
+and the remaining high digits have independent uniform law.
+Thus the squared centered cost there is \(O(J_0+\log^2(3L))\),
+which is \(O(J_0+1)\).
+Apply these bounds to each end segment and each track.
+\end{proof}
+
+\section{Gaussian comparison}
+
+There is a uniform coupling of the carry states.
+If the \(i\)-th offset digit at a step is \(a\) and the uniform
+input digit is \(x\), the new carry from an old carry \(c\)
+is \(1_{x+a+c\ge q}\).
+Two different carries can remain different only at
+\(x=q-1-a\). Thus after \(h\) independent input digits
+the probability of a remaining disagreement on any track is
+at most \(tq^{-h}\). In particular the covariance of two
+bounded window contributions at distance \(h\) in the
+uniform word is \(O(q^{-(h-R-1)_+})\).
+To see this, reset every carry after the earlier window and
+couple the later contribution using the actual intervening
+digits. The reset contribution is independent of the earlier
+window. For any selection of windows the variance of their
+bounded scalar sum is at most a constant times the number
+selected, for any fixed unit direction.
+
+This coupling also gives a uniform bound on Doob martingale
+increments when the raw digits are exposed from low to high.
+Changing the currently exposed digit affects \(O(R+1)\) nearby
+windows. The difference between conditional expectations of
+all later contributions is bounded by a convergent geometric
+sum of carry disagreement probabilities. This applies to
+any selected windows. The bounded-difference martingale
+estimate consequently gives, for unit \(u\) and every \(j\ge1\),
+\[
+ \EE\left|u\cdot(S_L^\circ(U)-\mu_L^\circ)/\sqrt L\right|^{2j}
+                          \le (Cj)^j .
+ \tag{6}\label{eq:moments}
+\]
+
+For the Gaussian approximation on \(U\), split the raw digits
+into consecutive chunks of length \(b=\lfloor L^{1/4}\rfloor\).
+Omit the first \(H=\lceil 6\log_q(3L)\rceil\) positions in each
+chunk, the windows crossing its last position, and the final
+incomplete chunk. By the covariance estimate, their centered
+sum divided by \(\sqrt L\) has mean square
+\(O((H+R)/b+b/L)\).
+Reset all carries at the start of each chunk. With probability
+\(1-O(tLq^{-H})\), the retained contributions agree with those
+of the original word. The normalized square loss from the
+reset is \(O(L^2q^{-H})\), since a whole word has size \(O(L)\).
+The recentered sums from different chunks are now independent,
+each of size \(O(b)\), with total variance \(O(L)\).
+Taylor expansion of their characteristic functions shows that
+\[
+ \EE\exp(iu\cdot(S_L(U)-\mu_L)/\sqrt L)
+  =\exp(-u^T\Sigma_Lu/(2L))
+    +O((1+|u|)^4 L^{-1/8}\sqrt{\log(3L)}).
+ \tag{7}\label{eq:intgauss}
+\]
+Here it suffices that \(|u|\) is at most a fixed power of
+\(\log(3L)\). Indeed the error in the sum of the independent
+logarithms is \(O(|u|^3 b/\sqrt L+|u|^4 b^2/L)\).
+Cauchy--Schwarz and the normalized square loss bound the
+change in the normalized covariance by
+\(O(\sqrt{(H+R)/b+b/L}+Lq^{-H/2})\).
+The Lipschitz bound for the exponential handles the same
+loss in the characteristic functions. These estimates
+give \eqref{eq:intgauss}.
+
+For the transfer to primes, fix \(D_1>0\). For
+\(|u|\le D_1\sqrt{\log(3L)}\), we claim that
+\[
+ \left|\EE\exp(iu\cdot(S_L(P)-\mu_L)/\sqrt L)-
+             \EE\exp(iu\cdot(S_L(U)-\mu_L)/\sqrt L)\right|
+                        \ll L^{-1/5}.
+ \tag{8}\label{eq:transfer}
+\]
+By \eqref{eq:edges}, the replacement by the internal sums costs
+\(O(|u|\sqrt{(J_0+1)/L})\).
+The moments of the normalized internal sums through order
+\(2J\), \(J=\lceil C_1\log(3L)\rceil\), differ by
+\(O(e^{-cJ_0})\) for each unit direction.
+Expand the sums in their window indicators and apply
+Lemma~\ref{lem:window}. The cost in the number and
+size of terms, including the centering constants, is
+\(\exp(O(J\log(3L)))\).
+For both measures expand the characteristic function to
+degree \(2J-1\) with remainder bounded by
+\(|u|^{2J}\) times the absolute moment of order \(2J\)
+divided by \((2J)!\).
+Estimate \eqref{eq:moments} and the even-moment
+comparison bound this remainder by
+\(O((C|u|^2/J)^J)+O(e^{-cJ_0/2})\).
+Choose \(C_1\) large in terms of \(D_1\) so the Taylor error
+is \(O(L^{-1})\). The edge loss proves \eqref{eq:transfer}.
+Together with \eqref{eq:intgauss}, this proves
+\eqref{eq:clt}. At orders one and two the same argument,
+using \eqref{eq:edges} and Cauchy--Schwarz, gives
+\[
+ \EE S_L(P)=\mu_L+O(L^{1/4}),\qquad
+ \operatorname{Cov}(S_L(P))=\Sigma_L+O(L^{3/4}).
+\]
+
+\section{Fourier inversion}
+
+For a trivial aggregate kernel, the distance of the
+phase tuple \(\phi^\theta\) to the additive subgroup
+is \(\gg\|\theta\|_{\T^d}\). Indeed its annihilator
+equations are integer equations in \(\theta\) and have
+only the zero solution. Smith normal form bounds the
+distance to this solution by a fixed multiple of the
+largest equation residual. The same argument works for
+the individual kernel and the separated estimates.
+The uniform integer Fourier estimate of \cite{gap}
+then gives
+\[
+       |\EE\ee(\theta\cdot S_L(U))|\le C e^{-cL\|\theta\|_{\T^d}^2}.
+ \tag{9}\label{eq:intfreq}
+\]
+For separated offsets use the qualified blocks in the
+full word as in \cite{quad}.
+Putting \(\theta=M u/(2\pi\sqrt L)\) for a unit vector
+\(u\) and a sufficiently large fixed \(M\),
+\eqref{eq:intfreq} gives absolute characteristic value below
+\(1/2\). Since
+\(1-|\EE e^{iZ}|\le\EE (1-\cos(Z-\EE Z))\le
+\operatorname{Var}(Z)/2\),
+this gives \(u^T\Sigma_Lu/L\gg1\), uniformly in \(u\).
+The upper bound follows from covariance decay.
+
+The linear prime Fourier transfer \cite[Theorem~1]{quad},
+with the interval and fixed progression restrictions
+and with prime weights removed by partial summation,
+gives
+\[
+       |\EE\ee(\theta\cdot S_L(P))|
+          \ll L^C e^{-cL\|\theta\|_{\T^d}^2}.
+ \tag{10}\label{eq:primefreq}
+\]
+For partial summation, the transfer applies at all
+endpoints \(Y\le X\) with the same word length and
+offsets. Endpoints \(Y<\sqrt X\) are negligible by the
+trivial bound. On the remaining range the exponential
+bound is uniform after changing \(c\).
+
+In Fourier inversion of the probability of a given
+\(v\in\Z^d\), off the ball
+\(\|\theta\|\le D_2\sqrt{\log(3L)/L}\) the bound
+\eqref{eq:primefreq} is \(O(L^{-d-1})\) for \(D_2\)
+sufficiently large.
+On the ball compare with the Gaussian characteristic
+function by \eqref{eq:intgauss} and \eqref{eq:transfer}
+with \(u=2\pi\sqrt L\,\theta\).
+They give a uniform error \(O(L^{-1/9})\) on the ball.
+The integrated error is \(O(L^{-d/2-1/10})\), independently
+of the inversion phase \(v\). The Gaussian integral can
+be taken over \(\mathbb R^d\) by ellipticity.
+This proves \eqref{eq:llt}. The discrete inversion for
+\eqref{eq:wrapped} is identical, using signed grid
+representatives and a tail of a Gaussian sum. The
+positive lower bound follows by Poisson summation and
+ellipticity on the compact range of \(m/\sqrt L\).
+For \(m/\sqrt L\to\infty\), choose \(K\to\infty\) so slowly
+that \(K\sqrt L/m\to0\). The prime variance bound
+\(\EE|S_L(P)-\mu_L|^2\ll L\) follows from
+Lemmas~\ref{lem:window} and \ref{lem:edges} at orders two
+and one. The residues represented within
+\(K\sqrt L\) of \(\mu_L\) have the asserted masses.
+
+\section{The covariance and an alternating offset}
+
+The covariance is computable on the integer carrier.
+Keep a state of all carries and the last \(R\) output digits
+of each track. At each step enumerate the \(q\) input digits
+and read the offset digits at that position. If a transition
+from a state \(x\) to \(y\) adds \(g\) to the accumulated
+vector, send
+\[
+ (P_x,\ M_x+P_xg,\ C_x+M_xg^T+gM_x^T+P_xgg^T)/q
+\]
+to the new probability, first moment and second moment
+at \(y\). Initialize with zero carry and zero accumulated
+vector. The first \(R\) steps add zero since no full window
+has been read. Summing the terminal second moments and
+subtracting \(\mu_L\mu_L^T\) gives \(\Sigma_L\) exactly.
+The number of states only depends on the fixed data.
+
+For \(q=2\) let \(S_L=(s_2(n),s_2((n+a_L)\bmod2^L))\)
+with \(a_L\) having alternating bits \(1,0,1,0,\ldots\)
+from the low end. The two diagonal variances are \(L/4\).
+Raw and shifted digits at distinct positions have zero
+covariance, by conditioning below the higher digit.
+At position \(j\), the carry into that position has chance
+\(u_j=(a_L\bmod2^j)/2^j\). The cross-covariance at that
+position is
+\[
+             \tfrac14(-1)^{(a_L)_j}(1-2u_j).
+\]
+The values \(u_j\) approach \(1/3\) at positions with offset
+digit \(1\), and \(2/3\) at positions with digit \(0\),
+with a geometric error. Thus the total off-diagonal
+covariance is \(-L/12+O(1)\).
+The alternating pair satisfies the separated condition
+for all sufficiently long digit windows, since each main
+block has separated low offset words for any fixed
+separation length \(h\ge5\).
+Each individual binary sum table has trivial additive
+kernel. Theorem~\ref{thm:main} therefore gives the
+corresponding bivariate local law on the same primes.
+The ordinary single digit-sum local theorem, including its
+internal-position moment comparison, appears in
+\cite[Theorem~1.1 and Section~4.2]{DMR}.
+M\"ullner and Shubin announced a two-base local theorem in
+\cite{MS}. Here the offsets vary in one base, and the covariance can
+depend on the moving offset and the proof covers general
+fixed finite-memory tables.
+
+\begin{thebibliography}{8}
+\bibitem{Vaughan}
+R. C. Vaughan, \emph{The Hardy--Littlewood Method}, 2nd ed.,
+Cambridge University Press, 1997, Theorem~3.1.
+\bibitem{MV}
+H. L. Montgomery and R. C. Vaughan,
+The large sieve, \emph{Mathematika} 20 (1973), 119--134.
+\bibitem{DMR}
+M. Drmota, C. Mauduit and J. Rivat,
+Primes with an average sum of digits,
+\emph{Compositio Math.} 145 (2009), 271--292.
+\bibitem{MS}
+A. Shubin, Primes in Several Bases, talk on joint work with
+C. M\"ullner, Steklov Mathematical Institute, October 2026.
+\href{https://www.mathnet.ru/eng/present52310}{Seminar abstract}.
+\bibitem{gap}
+Z. Shen, A quantitative gap for digit phase tables and
+growing pattern moduli on the primes, Part IV research note.
+\bibitem{quad}
+Z. Shen, Quadratic Fourier transfer for moving digit statistics
+and three primes, Part IV research note.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ed}[1]{\ee_d\bigl(#1\bigr)}
+\title{Reflected adjacent-digit phases and a two-sided Chen theorem}
+\author{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+{\small University of Oxford}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an arbitrary base \(q\ge3\) and a modulus dividing \(q\),
+a first difference across an adjacent-digit seam detects
+non-resonance of two reflected block-additive phases.
+The resulting Gowers estimates are uniform in the reflection
+target and in prescribed boundary data.
+For odd moduli the complementary digit sum removes the only
+remaining resonance for two copies of the same quadratic
+adjacent-digit observable. Thus every sufficiently large even
+integer admits a Chen representation in each pair of its classes.
+\end{abstract}
+
+\section{Statements}
+
+Fix integers \(q\ge3\) and \(d>1\) with \(d\mid q\), and put \(\ee_d(u)=\exp(2\pi i u/d)\).
+For a base-\(q\) word \(w\) of length \(L\) counted from the
+least significant end, put
+\[
+ S(w)=\sum_{0\le j<L}w_j,\qquad R(w)=\sum_{0\le j<L-1}w_jw_{j+1}.
+\]
+Padding with leading zeros preserves \(S,R\). Let \(M=q^L\),
+\(a_1,a_2\in\Z/d\Z\) with \((a_1,a_2)\ne(0,0)\), and let
+\(z_1,z_2\) be roots of unity. For \(v=(C-w)\bmod M\) write
+\[
+ F_C(w)=\ed{a_1R(w)+a_2R(v)}\, z_1^{S(w)}z_2^{S(v)},\qquad
+ Z=z_1\overline{z_2}\ed{2a_2}.
+\]
+A boundary weight \(B(w)\), of modulus at most one, can depend
+on the first and last \(b\) digits of both \(w,v\), where \(b\)
+is fixed. Say a position \(1\le j<L\) is mixing for \(C\) if
+\(1\le C_j\le q-2\) or \(\{C_{j-1},C_j\}=\{0,q-1\}\);
+let \(\mathrm{mix}(C)\) count these positions.
+
+\begin{theorem}\label{thm:windows}
+For each fixed \(s\ge2\) and \(b\ge0\) there are \(A,c>0\)
+depending only on the fixed parameters such that
+\[
+ \|BF_C\|_{U^s(\Z/M\Z)}^{2^s}\le A q^{-cL}
+ \quad\text{if }\ a_1+a_2\ne0\text{ in }\Z/d\Z
+                   \ \text{or }\ Z^{q-1}\ne1.
+ \tag{1}
+\]
+In all cases the left side is \(\le A q^{-c\,\mathrm{mix}(C)}\).
+If both resonance conditions \(a_1+a_2=0\) and
+\(Z^{q-1}=1\) hold, there are boundary weights with \(b=1\)
+along \(C=M-1\) for which the left side is bounded below
+independently of \(L\).
+\end{theorem}
+
+\begin{corollary}\label{cor:chen}
+If \(d>1\) is an odd divisor of \(q\), for every pair of classes
+\(c_1,c_2\bmod d\), every sufficiently large even \(N\) has
+\(\gg_{q,d}N/\log^2N\) representations \(N=p+u\) with
+\(p\) prime, \(\Omega(u)\le2\), and
+\[
+                  R(p)\equiv c_1,\qquad R(u)\equiv c_2\pmod d.
+\]
+\end{corollary}
+
+\section{A local phase difference}
+
+Complementation has the exact consequence
+\[
+ R(M-1-w)\equiv R(w)+2S(w)-w_0-w_{L-1}+L-1\pmod d. \tag{2}
+\]
+Indeed, in each adjacent pair replace both digits \(x\) by
+\(q-1-x\equiv-1-x\bmod d\). Also \(S(M-1-w)=L(q-1)-S(w)\).
+Thus for \(h=M-1-C\) we can work with \(w\) and
+\((w+h)\bmod M\), replace \(z_2\) by
+\(z=\overline{z_2}\ed{2a_2}\), and absorb the other factors
+in the boundary weight. Complementation preserves the number
+of mixing positions.
+
+Let \(m\) be a common multiple of \(d\) and the orders of \(z_1,z\).
+Write \(m=m_q m_\perp\), where \(m_q\) contains the prime powers
+supported on \(q\), and \((m_\perp,q)=1\). We use that if
+\[
+                   m'\mid \binom{D}{j}\quad (1\le j<s), \tag{3}
+\]
+then on exponent sequences modulo \(m'\) a nonzero difference
+over a step \(D\) implies a nonzero \(s\)-th unit difference
+between those endpoints. In \((\Z/m'\Z)[T]\) this is the
+divisibility of \(T^D-1\) by \((T-1)^s\), and (3) follows
+from \(\nu_\ell(D)\ge\nu_\ell(m')+
+\lfloor\log_\ell(s-1)\rfloor\) for every prime \(\ell\mid m'\).
+
+Fix a sufficiently large \(k\), put \(P=q^k\) and
+\(J=q^4P\). For a main block of length \(k+4\), let \(A_0\)
+be the shift word plus its common incoming carry,
+so \(0\le A_0\le J\). With incoming digits \(x,y\) the
+phase on \(n\in[0,J)\) is
+\[
+  f(n)=\ed{a_1(R(n)+x n_0)+a_2(R(n')+y n'_0)}
+          z_1^{S(n)}z^{S(n')},\qquad n'=(n+A_0)\bmod J.
+\]
+There are at most \(2q\) intervals on which the outgoing carry
+and the top digits of \(n,n'\) are all constant. One interval
+contains at least two consecutive full \(P\)-blocks. We work
+inside these aligned \(P\)-blocks so that every witness
+has the same outgoing data.
+
+Write \(n=Pu+w\), \(A_0=PU+h_0\) with \(0\le h_0<P\).
+Put \(S_0=P/q\) and \(\kappa=\mathbf1[w+h_0\ge P]\).
+In the ratio \(f(n+P)/f(n)\), the only dependence on \(w\)
+inside one carry class comes from
+\[
+             \ed{a_1\lfloor w/S_0\rfloor
+                 +a_2\lfloor ((w+h_0)\bmod P)/S_0\rfloor}.
+ \tag{4}
+\]
+The other factors depend only on \(u,U,\kappa\).
+In fact the increment of the low digit of each upper word
+is \(1\bmod q\), which is \(1\bmod d\), while the lower
+word is unchanged. This proves (4) by the contribution of
+the adjacent pair joining the two words.
+
+If \(h_0\) is not a multiple of \(S_0\), the two sets of
+top-digit jump positions are disjoint. For \(a_1\ne0\) use an
+unshifted jump \(jS_0\), \(1\le j<q\). This is inside one
+carry class and the shifted top digit is unchanged across it.
+For \(a_1=0\) use a shifted jump \(jS_0-h_0\bmod P\),
+\(1\le j<q\), with \(a_2\ne0\). It avoids the carry cut for
+the same reason. Hence at least one of the step-\(P\)
+ratios is nontrivial after raising to \(m_\perp\).
+If \(h_0=tS_0\) and \(a_1+a_2\ne0\), a carry class contains
+two adjacent choices of the top digit, since \(q\ge3\).
+Both digits increase by one and detect \(a_1+a_2\).
+Again raising to \(m_\perp\) preserves this difference.
+Choose \(k\) so that (3) holds for \(D=P\), \(m'=m_q\).
+
+Now take \(h_0=tS_0\) and \(a_1+a_2=0\).
+On \(0\le w<P/q^2\) the lower adjacent products of the two
+words cancel exactly. The only remaining variable factors are
+\(\ed{(a_1x+a_2y)w_0} Z^{S(w)}\).
+If \(Z^{m_\perp}\ne1\), compare \(w=0,q^j\) for a fixed \(j\)
+sufficiently large for (3) with \(m'=m_q\). These digits have
+the same \(w_0\), and \(S(q^j)=1\).
+Otherwise \(Z_*=Z^{m_q}\) has order dividing \(m_\perp\).
+If \(Z^{q-1}\ne1\), then \(Z_*^{q-1}\ne1\).
+Raising the phase to \(m_q\) leaves only \(Z_*^{S(w)}\).
+Choose \(D_*\ge s\), supported on the primes of \(m_\perp\),
+satisfying (3) with \(m'=m_\perp\).
+Take \(j\) prime to \(m_\perp\) with \(q^j>D_*+1\), and
+\(w_*=q^j-1-D_*\).
+The two step-\(D_*\) digit-sum increments starting at
+\(w_*,w_*+1\) differ by \(-(q-1)j\).
+Indeed the difference of unit increments is the increment
+at \(q^j-1\) minus the increment at \(w_*\), and the latter
+has no carry because \(q\nmid D_*\).
+Thus one step detects \(Z_*\). Choose the initial \(k\)
+large enough that these endpoints and \(q^j\) from the
+first case all fit below \(P/q^2\).
+
+In every active case we have obtained an \(s\)-th unit difference
+of \(f\) with nontrivial phase and with all \(s+1\) points
+inside one cell of constant outgoing data. In particular this
+works for every \(A_0\) under the hypothesis of (1),
+and whenever \(h_0\ne0\bmod S_0\) without that hypothesis.
+
+\section{Iteration over carry states}
+
+Read any \(s\)-cube from the least significant end, keeping
+at every vertex the carries for both tracks and the preceding
+two digits (one per track). The digit blocks of the base point
+and \(s\) increments are independent and uniform.
+This writes the normalized cube sum as a product of finite
+transition matrices with row-sum norm at most one.
+Each transition coefficient is a \(1/m\)-torsion phase times
+a path probability, with conjugation at the odd vertices.
+
+For arbitrary input states use a fixed prefix of \(b_0\) digits
+to synchronize. Set the increment words to zero and choose
+the base-point word from \(0,\ldots,2(s+2)\).
+Take \(q^{b_0}/q>8(s+3)\).
+Since each carry is \(\le s+2\), the first track ends with
+zero carry and top digit zero. On the shifted track the
+possible raw sums as the base point varies lie in an interval
+of length \(3(s+2)\). The thresholds for the output top digit
+or carry are \(q^{b_0}/q\) apart. At most one threshold can
+meet that whole interval, and at most \(s+2\) base-point
+choices can straddle it across the incoming carries.
+One choice therefore gives the same outgoing top digit and
+carry at every vertex on each track.
+
+After the prefix apply the local witness to the next \(k+4\)
+digits. Compare the input with the witness base point and all
+increment words equal to one, against the same base point with
+all increment words zero. The ending states agree, and the
+phase ratio is the nontrivial unit difference.
+Each input path has probability \(q^{-(s+1)(b_0+k+4)}\).
+Their joint contribution has modulus less than the sum of their
+moduli by at least
+\[
+            q^{-(s+1)(b_0+k+4)}\bigl(2-2\cos(\pi/m)\bigr).
+\]
+Thus the entire block has a fixed strict row-norm contraction.
+This is uniform over the input states and the admissible target words.
+For the mixing bound start the main part of the block at the
+predecessor of a mixing position (use its first two digits),
+and reserve the \(b_0\) prefix digits before it. The first
+\(k-1\) digits are neither all zeros nor all \(q-1\). Adding
+the incoming shifted carry, at most one, keeps the word
+nonzero modulo \(S_0=q^{k-1}\). Greedy disjoint blocks retain
+a fixed proportion of the mixing positions, up to \(O_{s,b,q,m}(1)\).
+Under (1) use all disjoint blocks. The boundary weights are
+handled by conditioning on the first \(b\) digits and
+absorbing the last \(b\) digits in the terminal calculation.
+This proves both upper estimates in Theorem~\ref{thm:windows}.
+
+Along \(C=M-1\), remove the endpoint phases from (2) with
+\(B\). In the resonant case the remaining sequence is a constant
+times \(Z^{S(w)}=Z^w\). A nearest cyclic Fourier character has
+a normalized coefficient of modulus at least \(2/\pi\).
+Monotonicity of \(U^s\) gives the lower bound.
+
+\section{The same observable on the two summands}
+
+For odd \(d\) take \(z_1=z_2=1\). If \(a_1+a_2=0\bmod d\)
+and the pair is nonzero, then \(Z=\ed{2a_2}\) has
+\(Z^{q-1}\ne1\), as \((2(q-1),d)=1\).
+Therefore all nonconstant reflected phases have \textup{(UW)}
+of Part~IV \cite[Theorem~4.5]{IV}, uniformly in every target.
+
+For the indicator of \(R(n)\bmod d\), take the natural cyclic
+group extension with digit state \(a\) updated to the new
+digit \(b\) and edge label \(ab\bmod d\).
+It is synchronizing after one digit.
+From any initial state a zero resets the state and has label
+zero. From there repeated words \(110\) give arbitrary
+labels, a final separated digit gives any terminal state,
+and zero padding gives every sufficiently large length.
+For the part of the gcd condition prime to \(q\), place an
+additional isolated digit one in a padded interior position
+\(j\), leaving both neighboring digits zero. This changes
+the represented integer by \(q^j\) while preserving the state
+and edge labels. The two words thus remove every possible
+non-\(q\) common divisor. The same construction can fix the
+first digit to one by beginning with \(10\) and compensating
+for its initial-state label in the following copies of \(110\). These checks give the efficient
+extension with \(G_0=\Z/d\Z\) and carry over after grouping
+digits. The structured part of each indicator is \(1/d\).
+Every kept factor is a phase times a boundary weight, since
+the start state affects only the first edge and the end-state
+condition fixes only the last digit.
+
+For the local count of Part~IV, take \(W=\operatorname{rad}(q)\).
+Fourier-expand both indicators on the integer splittings of
+\(N\), and restrict \(w\) to \([0,N]\) and to a fixed class
+modulo \(W\). On a cyclic interval of length \(M\asymp N\)
+the restriction costs \(O_W(\log(2M))\) in Fourier one-norm,
+by completion of interval sums of a real additive phase.
+The \(U^2\) estimate bounds all nonconstant terms by
+\(O(N^{1-c'})\) for some \(c'>0\).
+Thus the local count equals \(d^{-2}\) times the count with
+\((w(N-w),W)=1\), up to a power-saving error. This latter
+count is \(\gg_q N\) for every even \(N\).
+Apply Part~IV, Theorem~4.5(b), to obtain
+Corollary~\ref{cor:chen}.
+
+Konieczny's individual binary Rudin--Shapiro estimate
+\cite{kon} and the general decomposition for fixed automatic
+sequences \cite{bkm} provide one-sequence uniformity tools.
+Here the phase involves two kept factors with a common target
+varying at the scale of the word. Menon's estimates for
+digit-sum primes \cite{menon} apply to finite-complexity linear
+patterns. The two forms in the corollary are compared at each
+fixed target using the reflected-window estimate.
+
+\begin{thebibliography}{9}
+\bibitem{IV} Z. Shen, \emph{Goldbach problems for automatic
+sequences IV: Chen's theorem with conditions on both summands},
+working draft, v1.0.2.
+\bibitem{kon} J. Konieczny, \emph{Gowers norms for the Thue--Morse
+and Rudin--Shapiro sequences}, Ann. Inst. Fourier 69 (2019),
+1897--1913. \href{https://doi.org/10.5802/aif.3285}{doi:10.5802/aif.3285}.
+\bibitem{bkm} J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences}, Discrete Anal. (2023),
+Paper No. 4. \href{https://doi.org/10.19086/da.75201}{doi:10.19086/da.75201}.
+\bibitem{menon} S. Menon, \emph{Gowers uniformity of primes with sum-of-digits
+restrictions}, \href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}.
+\end{thebibliography}
+\end{document}

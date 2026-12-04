@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\title{Digit-pattern classes and Chen representations\texorpdfstring{\\}{ }near powers of the base}
+\author{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]{\small University of Oxford}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the attainable simultaneous residue classes of all
+fixed-length digit-pattern counts in a specified endpoint and
+arithmetic-progression cell. Their distribution is uniform on an
+explicit affine subgroup of the de Bruijn edge space. The
+prime-to-base modulus of the associated efficient group extension
+is exactly the greatest common divisor of the count modulus and
+one less than the base. Near powers of the base, a short
+low-digit calculation then identifies compatible pattern classes
+on the two summands. On each reduced cell this gives a Chen
+lower bound with the original local factor. The same calculation
+applies to prescribed patterns on shifted Chen pairs. A ternary example
+shows that two conditions separately attainable in the same
+cell may have no simultaneous integer splitting.
+\end{abstract}
+
+\section{Pattern counts in cells}
+
+Fix a base \(q\ge2\), a pattern length \(\ell\ge2\), and a
+modulus \(m\ge2\). Write \(d=\ell-1\). The de Bruijn digraph has
+vertex set \(V=\{0,\ldots,q-1\}^d\) and edge set
+\(E=\{0,\ldots,q-1\}^{\ell}\). An edge goes from its
+prefix to its suffix of length \(d\). Read digits from low to
+high, and let \(C_K(w)\) count the edges of the \(K\)-digit
+word for \(w\in[0,q^K)\). This includes zero padding. Put
+\[
+ \partial e=\delta_{\operatorname{head}(e)}-\delta_{\operatorname{tail}(e)},
+ \qquad D(x)=\sum_e x_e\operatorname{last}(e),\qquad d_0=(m,q-1),
+\]
+and let
+\[
+ H=\{x\in(\Z/m)^E:\partial x=0,\ \sum_e x_e=0\}.
+\]
+Strong connectivity makes \(\partial\) onto the zero-sum vertex
+vectors. The zero loop is independent of this constraint, so
+\(|H|=m^{|E|-|V|}\), also for composite \(m\).
+
+\begin{theorem}\label{thm:cells}
+Fix the lowest and highest \(d\) digits \(s,t\). Within the
+interval specified by \(t\), take any subinterval \(I\), and put
+\[
+ \mathcal B=\{w\in I:\ w\text{ has low word }s,\ w\equiv b\pmod W\},
+ \qquad g=(d_0,W).
+\]
+The necessary conditions for \(C_K(w)\equiv x\pmod m\) on
+this set are
+\begin{equation}\label{eq:cells}
+ \partial x=\delta_t-\delta_s,\qquad \sum_e x_e=K-d\pmod m,
+ \qquad S_q(s)+D(x)\equiv b\pmod g .
+\end{equation}
+If they hold, the count is
+\begin{equation}\label{eq:density}
+          \frac{g}{|H|}\#\mathcal B+O(q^{K(1-\eta)})
+\end{equation}
+for some \(\eta>0\) depending only on \(q,\ell,m\), uniformly
+in the interval and the congruence. In particular, on cells with
+\(\#\mathcal B\gg q^K/(\log q^K)^A\) the conditions are sufficient
+for all sufficiently large \(K\).
+\end{theorem}
+
+\begin{proof}
+The first two conditions record the endpoints and the length of
+the path. Indeed \(S_q(w)=S_q(s)+D(C_K(w))\), and \(w\equiv
+S_q(w)\pmod{q-1}\), giving the last condition.
+
+Expand the edge-count indicator over the tables
+\(a\in(\Z/m)^E\). An integer-additive table up to boundary has
+exactly the form
+\begin{equation}\label{eq:table}
+ a_e=c+\lambda\operatorname{last}(e)+F(\operatorname{head}(e))
+           -F(\operatorname{tail}(e)),\qquad (q-1)\lambda=0\pmod m .
+\end{equation}
+To see this, the endpoint reduction of \cite{criterion} replaces
+\(f(\mathrm{tail})+g(\mathrm{head})\) by
+\(f(\mathrm{tail})+g(\mathrm{tail})\), leaving a vertex
+potential difference. Lift successive potential differences
+through the prefix maps. At memory zero one has a constant
+and an additive digit weight, with the last digit in place of
+the first after another potential difference. The converse
+follows by telescoping. The parameters in \eqref{eq:table} are
+unique up to a constant in \(F\): evaluate at the loops labelled
+\(0^\ell,1^\ell\), then use connectivity.
+
+The single-track case of \cite{criterion} gives power decay
+in \(U^2(\Z/q^K\Z)\) for every other table. Interval completion
+against each additive frequency for the class restriction has
+Fourier one-norm \(O(\log(2q^K))\). Averaging the class
+frequencies preserves this bound. The total contribution of
+these tables is \(O(q^{K(1-\eta)})\) after decreasing \(\eta\).
+
+In \eqref{eq:table}, \(a\cdot C_K(w)=c(K-d)+F(t)-F(s)
++\lambda(w-S_q(s))\) modulo \(m\). The integers of \(\mathcal B\)
+form a progression of step \(\mathrm{lcm}(W,q^d)\) within \(I\).
+The order of \(\lambda\) in \(\Z/m\) divides \(q-1\), so this
+progression is constant for the corresponding character exactly
+when the order divides \(g\). Otherwise its character sum is
+\(O(m)\). Orthogonality in \(F,c,\lambda\) now gives precisely
+\eqref{eq:cells}, with coefficient \(g m^{|V|}/m^{|E|}\).
+\end{proof}
+
+Several pattern moduli can be handled by taking their common
+multiple and projecting the affine class in Theorem~\ref{thm:cells}.
+The edge-count constraints are those underlying the classical
+transition-count formulas of Whittle \cite{whittle}.
+
+\section{The efficient extension}
+
+Let \(o=0^d\) and let \(e_0\) denote the zero loop. For a vertex
+\(v\), let \(Z_v\) count the edges when reading \(0^d\) from
+\(v\). Put \(c_v=de_0-Z_v\). An edge \(u\to v\) receives the
+label \(L(e)=e-e_0+c_u-c_v\in H\). The label of a path of length
+\(n\) and edge counts \(C\) is \(C-ne_0+c_s-c_t\). Reading a
+word \(0^d\) resets the vertex and has label zero. Also
+\(D(L(e))=\operatorname{last}(e)\).
+
+We check the efficient-extension conditions of \cite[\S5.2]{bkm}.
+For (T1), fix two endpoints, a target label and a length modulo
+\(m\). The required edge residues have the prescribed divergence
+and total modulo \(m\). Lift to integer representatives, then
+adjust by \(m\) times an integer flow whose divergence is the
+required correction. Such a flow is obtained along paths from a
+root to the other vertices. Add a sufficiently large common
+multiple of \(m\) to every edge, keeping the divergence since
+each vertex has equal in-degree and out-degree. Add copies of the
+zero loop by multiples of \(m\) to reach any sufficiently large
+length in the chosen class. The resulting connected directed
+multigraph has an Euler trail, which reads the desired word.
+
+Let \(H_0=\ker(D:H\to\Z/d_0)\). Here \(D\) is onto, as witnessed
+by the difference of the loops labelled \(1^\ell\) and \(0^\ell\).
+The numerical residue of a read word modulo \(d_0\) is its
+label's \(D\)-value modulo \(d_0\), since \(q\equiv1\pmod{d_0}\).
+Together with (T1), this gives (T2) with the corresponding
+cosets of \(H_0\).
+
+For (T3), consider the gcd of numerical word values for fixed
+initial and terminal states, sufficiently large length, and
+fixed label in \(H_0\). It is a multiple of \(d_0\). To bound
+its part prime to \(q\), reserve a slot with zero padding at both
+ends, long enough to isolate a digit one at either of two
+adjacent positions. Moving the one leaves all pattern counts
+the same, and the numerical difference is \(q^j(q-1)\) up to
+sign. Another slot allows one to insert \(m\) well-separated
+ones, which preserves the group label. Its numerical difference
+is \(m\) modulo \(q-1\). Both pairs are compatible with the
+required length, states and label by (T1) on the remaining
+part of the word. Therefore the prime-to-\(q\) gcd is exactly
+\(d_0\). This reasoning also allows a common specified leading
+digit: append the resetting zeros and compensate its fixed
+initial label when constructing the remaining word.
+
+For most-significant-first reading, use the same construction
+on the reversed pattern coordinates. Grouping \(d\) digits into a
+digit in base \(q^d\) retains (T1)--(T3) and makes the grouped
+zero a reset symbol. From the root the label ignores leading
+zero padding. On a cell with fixed \(s,t,K\), the condition
+\(C_K(w)\equiv x\pmod m\) is a fixed total label condition,
+after subtracting the label of the fixed initial \(d\) digits.
+Its Fourier expansion has constant coefficients on that cell.
+The characters trivial on \(H_0\) give the residue condition
+modulo \(d_0\). The other characters are uniform basic sequences
+in Part~II \cite{partII}, with both twisted sieve bounds of
+its Proposition~21.24.
+
+\section{Compatible near-power targets}
+
+Write \(J\) for the coordinate permutation induced by
+complementing each digit of a pattern. Fix \(A>0\). Take an even
+target \(N=q^K-1+c\) with \(|c|\le(\log N)^A\), and let
+\(B\ge0\) satisfy \(2|c|<q^B\le(\log N)^{O(1)}\). On a specified
+low class \(p\bmod q^{B+d}\), suppose
+\begin{equation}\label{eq:gate}
+                 0\le (p\bmod q^B)-c<q^B .
+\end{equation}
+For \(w=p-c\) this means that all digits from position \(B\)
+upwards agree with those of \(p\). Any affected \(\ell\)-digit
+window starts before position \(B\). Thus the difference
+\[
+ \Delta=C_{B+d}(p\bmod q^{B+d})-C_{B+d}(w\bmod q^{B+d})
+\]
+is constant on the chosen low class and equals
+\(C_K(p)-C_K(w)\). On the range \(0\le p,w<q^K\), the other
+summand \(u=N-p=q^K-1-w\) is the complement of \(w\). Hence
+on this class the exact condition for two pattern vectors
+\(x,y\) is
+\begin{equation}\label{eq:compat}
+      C_K(p)\equiv x\pmod m,\qquad y=J(x-\Delta)\pmod m .
+\end{equation}
+For \(c=0\), this is just complementation. When \(c=1\) and
+\((p,q)=1\), subtracting one changes only the first pattern.
+
+\begin{theorem}\label{thm:chen}
+Fix a high word of length \(d\) and an interval \(I\) within
+its cell with \(|I|\asymp N\) and \(0<p,N-p<q^K\) on \(I\).
+Take a class \(p\equiv b\pmod Q\) with
+\(q^{B+d}d_0\mid Q\), \(Q\le(\log N)^{A'}\) for some fixed
+\(A'\), and \((b(N-b),Q)=1\). Suppose it satisfies
+\eqref{eq:gate}, \(y=J(x-\Delta)\bmod m\), and the constraints
+\eqref{eq:cells} for the single pattern class \(x\) on \(p\).
+Then the number of representations \(N=p+u\) in this cell with
+\(p\) prime, \(\Omega(u)\le2\), and pattern classes \(x,y\) is at least
+\begin{equation}\label{eq:chen}
+ (\Phi_2-o(1))\,\frac{d_0}{|H|}\,
+ v\ee^{-\gamma}\mathfrak S_Q(N)\frac{|I|}{\varphi(Q)\log^2N},
+\end{equation}
+with the sieve parameters and local factor of Part~II.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:compat} the weight on the fixed cell is a single
+pattern indicator on \(p\). Its periodic term on the given
+class is \(d_0/|H|\), and its remaining terms are the uniform
+basic components of the preceding section. The sifted variable
+is \(u=N-p\), on \(N-I\) and in class \(N-b\pmod Q\). Apply
+Part~II Lemma~9.5 with that interval and class, multiplied by
+the periodic coefficient. The uniform terms in the prime and
+switching remainders are bounded by \((U'_Q)\) of its
+Proposition~21.24. In Type~I, adjoining the class modulo \(Q\)
+only multiplies the progression modulus by at most a power of
+\(\log N\). In Type~II its multiplicative characters enter the
+bilinear coefficients by averaging. When \(Q\) has extra prime
+factors, omit them from the sifting primes, as in Part~IV's
+structured companion argument \cite{partIV}. Thus the class
+twists are uniform for the indicated growth of \(Q\). If needed,
+trim both ends by \(O(N/\log^C N)\) with fixed large \(C\), to
+satisfy the original interval hypothesis; this changes neither
+the leading length nor the lower bound. Such \(Q\) exist at the
+required scale since \(q^{B+d}\ll1+(\log N)^A\).
+\end{proof}
+
+Let \(W=\operatorname{rad}(q d_0)\) and let \(L_N\) count the
+integer splittings with pattern classes \(x,y\), both summands
+in \([1,q^K)\), and both prime to \(W\). The individual cell
+bounds give the aggregate lower bound
+\[
+ (\Phi_2-o(1)),v\ee^{-\gamma}\mathfrak S_W(N)
+       \frac{W}{\varphi(W)}\frac{L_N}{\log^2N}
+       -o\bigl(N/\log^2N\bigr).
+\]
+Indeed, take \(q^B\asymp (|c|+1)(\log N)^L\) with fixed large
+\(L\). At most \(O(N/(\log N)^L)\) choices of \(p\) fail
+\eqref{eq:gate}. Trim the same order of points at the physical
+endpoints. In the remaining cells take \(Q=q^{B+d}d_0\) and
+sum \eqref{eq:chen}. On compatible reduced cells,
+Theorem~\ref{thm:cells} counts \(d_0|I|/(|H|Q)\) up to a
+power-saving error. There are only polylogarithmically many
+cells, and \(Q/\varphi(Q)=W/\varphi(W)\),
+\(\mathfrak S_Q(N)=\mathfrak S_W(N)\). Since
+\(\mathfrak S_W(N)\ll\log N\), the omitted integer count
+contributes \(o(N/\log^2N)\) after normalization.
+
+\section{Three-digit ternary conditions}
+
+Take \(q=3,\ell=3,m=2\), and \(N=3^K-1\) with \(K\) odd.
+Let the low and high words on the prime be \((1,0)\) and
+\((0,1)\), respectively, in low-to-high order. Set
+\(I=[3^{K-1},3^{K-1}+3^{K-2})\) and \(p\equiv1\pmod{18}\),
+so \(u\equiv7\pmod{18}\). Prescribe \(x=e_{010}\).
+The digit sum condition is odd. The length and divergence can
+be checked using a word with a one at each endpoint and one
+isolated interior one, and zeros elsewhere. Hence the
+compatible class on \(u\) is \(y=e_{212}\). Formula
+\eqref{eq:chen} gives the lower bound
+\[
+ (\Phi_2-o(1))\,2^{-17}v\ee^{-\gamma}\mathfrak S_{18}(N)
+                         \frac{3^{K-2}}{6\log^2N}.
+\]
+At \(K=11\) a concrete representation in the cell is
+\(177146=59779+241\cdot487\), with each displayed factor prime.
+
+Replace the condition on \(u\) by
+\(y'=e_{212}+e_{000}+e_{222}\) modulo 2. The two added loops
+preserve the divergence, add an even length and contribute an
+even digit sum. The class \(y'\) therefore has the same density
+and the same one-track Chen lower bound in the same interval
+and progression as \(y\). There cannot be an integer splitting
+in that cell with the joint conditions \(x,y'\), since where
+\(x\) holds the other vector is exactly \(Jx=y\). At \(K=15\)
+an individual prime pair with the replacement class in this
+same cell is \(14348906=5296987+9051919\).
+
+\section{The shifted Chen pair}
+
+The same flow calculation applies with \(u=p+2\).
+Fix the lower \(B+d\) digits and require
+\(0\le (p\bmod q^B)+2<q^B\).
+At fixed length \(K\), the difference
+\(\Delta^{\rm tw}=C_K(p+2)-C_K(p)\) is then determined by
+those low digits alone. Hence the compatibility rule is
+\(y=x+\Delta^{\rm tw}\). On a reduced class \(b\bmod Q\) with
+\((b(b+2),Q)=1\) and \(q^{B+d}d_0\mid Q\), use the twin
+form of Part~II Lemma~9.5 on \(I+2\), in class \(b+2\).
+Part~II's \((U'_Q)\) handles the one remaining pattern
+indicator on the prime. The lower bound is
+\[
+ (\Phi_2-o(1))\,\frac{d_0}{|H|}
+                            \mathfrak C^{\rm tw}(X;Q,b+2,I+2)
+\]
+with \(X\asymp q^K\) an upper bound for the pair and
+the original twin main term.
+
+For example take \(q=3,\ell=3,m=2,B=2\), use odd \(K\),
+and fix \(p\equiv83\bmod162\) in
+\([3^{K-1},3^{K-1}+3^{K-2})\).
+The low four digits change from \(2000\) to \(1100\)
+in the low-to-high order.
+If the specified odd-count patterns on the prime are
+\(200,001,000\), the odd-count patterns on \(p+2\) are
+\(110,100,001\). The prime-side condition is compatible
+by the word with leading digit one, trailing digit two,
+and all other digits zero. Both sides of the progression
+are units modulo 162. The positive Chen bound gives
+infinitely many such pairs. The small example \(83+2=5\cdot17\)
+has these patterns with five ternary digits.
+
+\begin{thebibliography}{9}
+\bibitem{bkm} J. Byszewski, J. Konieczny and C. M\"ullner,
+  \emph{Gowers norms for automatic sequences}, Discrete Anal. (2023), no.~4.
+  \href{https://doi.org/10.19086/da.75201}{doi:10.19086/da.75201}.
+\bibitem{partII} Z. Shen, \emph{Goldbach problems for automatic sequences II:
+  Chen's theorem}, working draft, v2.0.2.
+\bibitem{partIV} Z. Shen, \emph{Goldbach problems for automatic sequences IV:
+  Chen's theorem with conditions on both summands}, working draft, v1.0.2.
+\bibitem{criterion} Z. Shen, \emph{A reflection criterion for finite-memory digit
+  phases and simultaneous conditions in Chen representations}, research note.
+\bibitem{whittle} P. Whittle, \emph{Some distribution and moment formulae for the
+  Markov chain}, J. Roy. Statist. Soc. Ser. B 17 (1955), 235--242.
+  \href{https://academic.oup.com/jrsssb/article/17/2/235/7026736}{Journal link}.
+\end{thebibliography}
+\end{document}

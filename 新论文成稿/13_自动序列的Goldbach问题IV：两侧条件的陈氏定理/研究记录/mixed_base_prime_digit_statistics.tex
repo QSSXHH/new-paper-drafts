@@ -1,0 +1,428 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\setlength{\emergencystretch}{1em}
+\title{Mixed-base exact digit statistics on prime summands}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Full words on two sides of a ternary sum}
+
+Let \(X\) tend to infinity and write \(L=\log X\).
+The two bases \(q_1,q_2\ge2\) are fixed, and may be
+different. Set \(K_i=\lceil\log_{q_i}X\rceil\) on sides
+\(i=1,2\). Let \(T_i\) sum fixed vector-valued finite-memory
+tables on a fixed number of translated or reflected
+\(K_i\)-digit words in base \(q_i\), with the word arguments
+read modulo \(q_i^{K_i}\).
+The dimensions \(d_i\) and the tables are fixed, and the
+offsets may move with \(X\). Each side has trivial aggregate
+additive kernel as in \cite{twist}.
+Write
+\[
+ d=d_1+d_2,\qquad
+ \mu_i=\mathbb E T_i(U_i),\qquad
+ \Gamma_i=L^{-1}\operatorname{Cov}(T_i(U_i)),
+\]
+where \(U_i\) is uniform on the corresponding full word.
+Let \(g_\Gamma\) be the centered Gaussian density
+with covariance \(\Gamma\).
+
+All three primes can be restricted to their respective
+intervals \(I_i\subset[2,X]\) and reduced classes
+\(b_i\bmod Q_i\), with \(Q_i\le L^B\).
+Let \(\mathfrak S\) and \(\mathfrak J_{\log}\) be their
+ordinary ternary local product and logarithmically
+weighted real overlap. Denote the unweighted area of
+the overlap by \(\mathfrak J\).
+
+\begin{theorem}\label{thm:three}
+For every odd \(N\) with positive local factors and
+\(\mathfrak J\gg X^2L^{-C}\), the number of ordered prime
+triples in these cells with \(T_1(p_1)=y_1\) and
+\(T_2(p_2)=y_2\) is
+\[
+ \mathfrak S\mathfrak J_{\log}L^{-d/2}
+ \left[\prod_{i=1}^2
+ g_{\Gamma_i}\left(\frac{y_i-\mu_i}{\sqrt L}\right)
+        +O(L^{-\eta})\right]
+\]
+for some \(\eta>0\), uniformly in the data and all exact
+integer values. The normalization for logarithmic prime
+weights uses \(\mathfrak J\).
+\end{theorem}
+
+\begin{proof}
+Cut \(H=\lfloor\sqrt L\rfloor\) digits at either end of
+each word. Expand products of interior windows in
+clusters \emph{within each side}, using gaps
+\(\Delta=\lfloor H/10\rfloor\), as in \cite{three}.
+A cluster with first start \(a\) and last end \(b-1\)
+has period \(q_i^b\). Its Fourier one-norm is at most
+\((CL)^k\) for \(k\) local factors, by convolution of
+the single-window one-norms. Its variation is at most
+\(C^k k q_i^{b-a}\).
+Delete its nonzero coefficients whose denominators
+divide \(q_i^{\lfloor a-\Delta/2\rfloor}\).
+Summation by parts over those coefficients bounds the
+deleted mass by \(C^k k L q_i^{-\Delta/2+O(1)}\),
+before paying the other one-norms.
+Thus the deletion costs \(\exp(-cH+O(k\log L))\).
+The highest remaining nonzero cluster on a side
+preserves a prime valuation in its reduced denominator,
+above those of every lower cluster.
+Each resulting nonzero frequency \(\alpha_i\) has
+denominator in \([\exp(cH),X\exp(-cH)]\).
+
+The third prime has no digital phase. For its usual
+exponential sum use major arcs of radius \(P/(rX)\)
+and denominator \(r\le P=\exp(c_0H)\).
+Choose \(c_0\) small in terms of the preceding constants.
+If the unshifted third frequency and the shifted
+\(i\)-th frequency were both major, their difference
+\(\alpha_i\) would be within \(2P/X\) of a rational
+with denominator at most \(P^2\).
+Equality contradicts the lower denominator bound.
+Distinctness gives separation
+\(\gg \exp(cH)/(XP^2)>2P/X\).
+So one factor is minor, and Vaughan's bound together
+with the other two \(L^2\) norms gives integrated error
+\(O(X^2\exp(-c'H))\).
+The phases remaining on the three sides are all zero.
+The coefficient of that term is the product of the two
+uniform-word interior expectations, up to the
+already bounded deletion error.
+Thus the moments of the retained prime statistics
+match the independent carriers \(U_1,U_2\), through
+degree \(C'\log L\), with exponentially small error.
+
+The endpoint argument of \cite{three} works on each
+digital side in its own base. It uses the binary
+Selberg upper bound in the fiber of the two other
+primes, followed by Brun--Titchmarsh on that side's
+end cells. Their centered second moments are
+\(O((H+\log^2 L)(\log L)^3)\).
+For the tails of the digit-frequency inversion,
+\cite{twist} applies to each digital side separately,
+with \(X\le q_i^{K_i}\). A large frequency on either
+side gives arbitrary logarithmic saving in the
+ternary integral by Cauchy--Schwarz.
+For the small frequencies, Taylor comparison of
+even order \(C'\log L\) gives the Gaussian from the
+independent carriers, by the bounded carry coupling
+and separated-block argument in \cite{three}.
+The same comparison supplies uniform ellipticity of
+\(\Gamma_i\). The ternary ordinary count, endpoint
+changes, and removal of the log weights then give
+the assertion.
+\end{proof}
+
+Finite additive kernels with trackwise additive
+resonances can also be included in Theorem~\ref{thm:three}.
+Use the fixed cell refinement of \cite{resonance}
+on each digital side in its own base, sum the resonance
+phases by finite orthogonality, and assign each cell
+its ordinary ternary local mass. The small overlaps
+contain \(O(\mathfrak J_{\mathbf C}+X)\) integer
+pairs in the two free coordinates, by summation
+over a coordinate in the real strip. This absorbs
+the small cells with arbitrary fixed logarithmic loss.
+In particular the full binary and ternary digit sums
+are allowed on the two digital sides. In the absence
+of progression restrictions the ternary-base digit
+sum is odd in its principal term and contributes the
+usual factor two for its compatible exact values.
+For example \(129027=33469+42577+52981\) is a prime
+triple whose first binary digit sum is \(8\) and whose
+second ternary digit sum is \(11\).
+At \(X=2^{16}\) the three primes lie in the respective
+intervals \([8X/16,9X/16),[10X/16,11X/16),[12X/16,13X/16)\)
+and in the classes \(1\bmod4,1\bmod12,1\bmod20\).
+
+\section{A binary theorem for two growing low words}
+
+Take fixed coprime bases \(q_1,q_2\ge2\) and numbers
+\(0<\gamma_i<1/12\). Now use the statistics on the
+lowest \(K_i=\lfloor\gamma_i\log_{q_i}X\rfloor\)
+digits, so they are periodic modulo \(M_i=q_i^{K_i}\).
+Keep the same table and kernel assumptions.
+The means and normalized covariances are those of
+uniform words of these shorter lengths.
+The two prime intervals and classes are fixed across
+target values, with \(Q_i\le L^B\).
+Use positive ordinary binary local product
+\(\mathfrak S_Q(N)\) and real overlap \(J(N)\gg XL^{-C}\)
+as in \cite{binary}.
+
+\begin{theorem}\label{thm:two}
+Assume the public Dirichlet \(7/8\) zero-free input
+used in \cite{binary}.
+For any fixed \(0<\delta<1/(3(d+3))\) and \(A>0\),
+outside \(O_A(X\exp(-A L^\delta))\) eligible even targets,
+the true-prime count with the two prescribed exact values
+is
+\[
+ \mathfrak S_Q(N)J_{\log}(N)L^{-d/2}
+ \left[\prod_{i=1}^2
+  g_{\Gamma_i}\left(\frac{y_i-\mu_i}{\sqrt L}\right)
+             +O_A(L^{-\eta})\right].
+\]
+Here \(J_{\log}(N)\) is the usual weighted real overlap.
+The error is uniform in the exact values. This gives
+relative exceptional size \(O_A(\exp(-A L^\delta))\)
+in a specified target class modulo \(D\le\exp(B' L^\delta)\),
+relative to \(X/D\), for every fixed \(B'\).
+\end{theorem}
+
+\begin{proof}
+The cluster calculation within each side is as above.
+The difference of the two surviving frequencies has
+denominator at most \(M_1M_2\le X^{\gamma_1+\gamma_2}\).
+Coprimality preserves the large witness prime valuation
+on a side with nonzero surviving frequency, and equality
+of the two total frequencies forces both to be zero.
+Apply narrow major arcs with \(P=\exp(c_0H)\) to
+the two shifted ordinary prime sums.
+Any unequal tuple gives an \(O(X^{3/2}\exp(-c_1H))\)
+target coefficient norm by Parseval, since the difference
+cannot occur between two major arcs. The product of
+denominator bounds is \(X^{\gamma_1+\gamma_2}P^2\ll X/P\).
+The retained zero tuple matches the independent word
+moments; finite cyclic uniformity is also immediate from
+the Chinese remainder theorem on \(M_1M_2\) for the
+inputs \(U,N-U\).
+The argument permits degree \(k=O(L^\delta)\).
+
+We record the high-frequency input for the periodic
+low-word phases, since truncating the full-word prime
+estimate does not by itself give it.
+Let \(M=q^K\le X^\gamma\), with \(K\asymp L\).
+For the cyclic phase \(F(n)\) of the low word write
+\(\widehat F\) for its normalized Fourier transform
+modulo \(M\). The cyclic phase gap of \cite{gap} gives
+\(\|\widehat F\|_\infty\ll \exp(-c\Delta_\theta^2 K)\),
+where \(\Delta_\theta\) is the distance of the aggregate
+table from the additive subgroup.
+Also \(\|\widehat F\|_1\le \sqrt M\).
+Choose a fixed \(p\) such that
+\[
+ \gamma<p<1/8-\gamma/2
+\]
+and, for a single ordinary prime sum \(S\), set
+\(P=X^p\). On its minor arcs
+\(\|S\|_{\infty,\mathrm{minor}}\ll X L^C P^{-1/2}\).
+The progression restriction costs only logarithms
+by starting at the smaller arc parameter
+\(P/L^{B+1}\).
+Thus the minor shifts in
+\(\sum_{h\bmod M}\widehat F(h)S(\alpha+h/M)\)
+have a fixed power saving.
+
+If two shifts are major, the difference of their
+arc centers is exactly their shift difference modulo
+one, since \(M P^3=o(X)\).
+Consequently all such centers belong to one translate of
+\(M^{-1}\Z/\Z\). For a center \(a/r\) the ordinary
+progression major coefficient has absolute value
+\(\le1/\varphi(r)\).
+This follows prime by prime. Above the progression depth
+a fixed unit class averages a nontrivial additive
+character to zero; at or below it the class contributes
+at most \(1/\varphi(r)\) locally. At unrestricted primes
+use the unit Ramanujan sum.
+For a translate of \(M^{-1}\Z/\Z\) the sum of
+\(1/\varphi(r)\) over its reduced denominators satisfies
+\[
+ \sum_{\text{lifts}}\frac{1}{\varphi(r)}
+       \ll_q \prod_{\ell\mid q}(1+v_\ell(M)).
+\]
+Indeed valuations outside \(q\) remain fixed.
+At \(\ell\mid q\), if the original denominator exponent
+exceeds \(v_\ell(M)\), all local lifts keep that exponent
+and their total reciprocal totient weight is \(O_\ell(1)\).
+Otherwise the lifts at each denominator depth cancel
+the reciprocal totient there, giving one per depth.
+The major model in the shifted expansion is therefore
+\(O(X L^C\|\widehat F\|_\infty)\).
+By the \(7/8\) progression estimate its error is
+\(O_\epsilon(\sqrt M P X^{7/8+\epsilon}L^C)\), which
+also saves a fixed power of \(X\).
+In particular the periodic low-word twisted prime sum
+is \(O(X L^C\exp(-c'\Delta_\theta^2L))\).
+
+For the endpoint moment comparison, Brun--Titchmarsh
+in modulus \(M_i\) bounds the logarithmic prime weight
+of each low word by \(O(X/M_i)\), uniformly, apart
+from the finitely many base primes. Thus the discarded
+\(O(H)\) boundary digits have prime-valued high moments
+bounded by the corresponding uniform-word moments,
+up to a constant on the unnormalized average.
+Jensen's inequality over target representations now
+gives the endpoint estimate of \cite{binary}.
+The independent carriers already have zero
+cross-covariance. Low-frequency Taylor comparison and
+Gaussian inversion, together with the periodic
+high-frequency bound just proved, give the same
+exponents and exceptional-set handling as in
+\cite{binary}. The ordinary main term and
+true-prime unweighting are unchanged.
+\end{proof}
+
+\section{Full binary words with independently averaged offsets}
+
+For this additional assertion use one track on each
+side and the full word lengths \(K_i=\lceil\log_{q_i}X\rceil\).
+The bases are arbitrary fixed bases. Write \(T_i^0\) for
+the fixed statistic of a word, with trivial additive
+kernel, and choose independent uniform offsets
+\(a_i\bmod q_i^{K_i}\).
+Let \(N\) be an eligible even target with ordinary
+true-prime count \(T_0(N)\gg XL^{-C}\).
+One may use logarithmic weights, with the same condition
+on the weighted count.
+Fix central values \(y_i-\mu_i=O(\sqrt L)\) before the
+offsets are drawn. Write
+\(P_i=\mathbb P(T_i^0(U_i)=y_i)\) for the exact uniform-word
+marginal.
+
+\begin{theorem}
+For some \(\eta>0\), outside an \(O(L^{-\eta})\) proportion
+of offset pairs, the count with the stated statistics
+on \((p_i+a_i)\bmod q_i^{K_i}\) is
+\[
+                  T_0(N)P_1P_2(1+O(L^{-\eta})).
+\]
+The probabilities \(P_i\) have the corresponding
+Gaussian leading terms of dimensions \(d_i\).
+For a prescribed finite set of targets having the ordinary
+lower bound and a prescribed pair of central values for
+each, outside an \(O(L^{-\eta'})\) proportion of offsets
+the assertion holds at all but an \(O(L^{-\eta'})\)
+proportion of those targets, for some \(\eta'>0\).
+\end{theorem}
+
+The ordinary lower bound can be supplied for almost
+all targets in a prescribed class or sparse set by
+the ordinary estimate of \cite{binary}.
+
+\begin{proof}
+We first give the needed integer two-word comparison.
+For a fixed base, consider \(T^0(U),T^0(U+\Delta)\)
+on one full cyclic word. The two-track separated-offset
+blocks of \cite{gap} give, for all but an \(\exp(-cL)\)
+proportion of shifts \(\Delta\), the cyclic bound
+\[
+ \left|\mathbb E\,
+        \ee(\theta_1\cdot T^0(U)+\theta_2\cdot T^0(U+\Delta))
+ \right|
+ \ll \exp(-cL(|\theta_1|^2+|\theta_2|^2)).
+\]
+In detail, keep the first offset zero and test the
+independent digits of the second offset in disjoint
+fixed blocks for the separation condition.
+The test succeeds in a positive proportion of blocks
+except with exponential probability. Those blocks
+use the individual-table lattice gap, and triviality
+of the single-track kernel controls each distance by
+the corresponding torus frequency norm.
+The cyclic \(U^2\) bound dominates the displayed mean.
+
+The shifted covariance proof of \cite{binary} gives
+cross covariance \(O(L^{3/4})\) except with probability
+\(\exp(-c\sqrt L)\). It applies to \(U,U+\Delta\)
+directly. The marginal covariances are fixed across
+shifts. The digit carry coupling and block argument
+give the Gaussian comparison on the small ball in
+the torus. Fourier inversion, using the preceding
+cyclic bound at other frequencies, gives uniformly
+for these good \(\Delta\)
+\[
+ \mathbb P(T^0(U)=y,\ T^0(U+\Delta)=y)
+   =\mathbb P(T^0(U)=y)^2+O(L^{-d_i-\eta_0}).
+\]
+The same one-word argument gives the marginal local
+law. In particular \(P_i\asymp L^{-d_i/2}\) on the
+stated central range.
+
+For the prime pairs the mean with respect to the two
+independent offsets is exactly \(T_0(N)P_1P_2\).
+Expand the variance by two representations of \(N\).
+If their first primes differ by \(\Delta\), their
+second primes differ by \(-\Delta\).
+On good shifts for both bases the product of the
+two joint probabilities differs from \((P_1P_2)^2\)
+by \(O(L^{-d-\eta_0})\).
+There are \(O(X\exp(-c\sqrt L))\) bad differences
+in \([-X,X]\), since each digit-word period is
+comparable to \(X\). Each difference occurs in at
+most \(O(X)\) ordered pairs of representations.
+The logarithmic weights cost at most \(O(L^4)\).
+The bad part of the variance is therefore
+\(O(X^2L^4\exp(-c\sqrt L))\).
+The ordinary lower bound absorbs it, and the total
+variance is \(O((T_0 P_1P_2)^2 L^{-\eta_0})\).
+Chebyshev gives the assertion for each target.
+Averaging the bad-target fraction over offsets and
+applying Markov gives the set assertion.
+\end{proof}
+
+\section{The full-length binary frequency obstruction}
+
+The narrow-arc argument for Theorem~\ref{thm:two}
+has a genuine limit when both available periods are
+at the full prime scale. Take \(A=2^a\), \(B=3^b\),
+both comparable to \(X\exp(-2H)\), and let
+\(h\) be the inverse of \(B\bmod A\) in \([1,A)\).
+Then \(j=(Bh-1)/A\) is an integer in \([0,B)\) and
+\[
+                        \frac{h}{A}-\frac{j}{B}
+                                      =\frac{1}{AB}.
+\]
+Both are reduced at their full denominators.
+At circle point \(-h/A\) the two translated
+frequencies belong to the ordinary major arc at zero.
+The corresponding full-period single-digit indicator
+coefficients are nonzero, since neither numerator
+is a multiple of its base prime.
+Frequency separation that ignores these Fourier
+weights therefore fails in the full-length binary case.
+
+Drmota--Mauduit--Rivat \cite{DMR} give additive twists
+of the product of two strongly multiplicative digital
+phases on the \emph{same} prime, in two coprime bases.
+Their Sections 7--8 separate truncations in bilinear
+sums, using a linear form in logarithms for the
+non-diagonal terms. Müllner and Shubin
+\cite{MS} report a two-base local law also for
+statistics on the same prime.
+Those settings leave open the needed weighted
+near-coincidence estimate for two different
+prime summands in the present full-length problem.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{DMR} M. Drmota, C. Mauduit and J. Rivat,
+\emph{Prime numbers in two bases}, Duke Math. J. 169 (2020).
+\href{https://doi.org/10.1215/00127094-2019-0083}{DOI}.
+\bibitem{MS} C. Müllner and A. Shubin, \emph{Primes in several bases}.
+\href{https://www.mathnet.ru/eng/present52310}{Steklov conference report},
+October 2026.
+\bibitem{binary} Z. Shen, \emph{Exact local digit statistics
+on two prime summands}, Part IV research note.
+\bibitem{three} Z. Shen, \emph{Exact local statistics on three
+prime summands}, Part IV research note.
+\bibitem{gap} Z. Shen, \emph{A quantitative gap for digit phase tables
+and growing pattern moduli on the primes}, Part IV research note.
+\bibitem{twist} Z. Shen, \emph{Quadratic Fourier transfer for moving digit
+statistics and three primes}, Part IV research note.
+\bibitem{resonance} Z. Shen, \emph{Finite additive resonances
+in the binary digit local law}, Part IV research note.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\title{Three primes with independent digit-pattern classes}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We obtain a fixed-target asymptotic for three primes with
+independently specified classes of all fixed-length digit-pattern
+counts. Each prime can also lie in its own interval, leading and
+trailing digit cells, and reduced residue class with a
+polylogarithmically growing modulus. The leading factor combines
+an explicit de Bruijn flow density, the three-interval convolution,
+and a local product for unequal moduli. The local criterion includes
+an obstruction when one prime alone is left free at a given odd
+prime. The digital estimates have power savings independently of
+the moduli. The public \(7/8\) zero-free half-plane for Dirichlet
+\(L\)-functions then gives a small-power range for all three moduli.
+\end{abstract}
+
+\section{The asymptotic}
+
+On each side \(i=1,2,3\), fix a base \(q_i\ge2\), a word length
+\(\ell_i\ge2\), and a count modulus \(m_i\ge2\). Write \(d_i=\ell_i-1\),
+and read words from low to high. In the de Bruijn digraph for this
+side, the edge set \(E_i\) consists of the \(\ell_i\)-digit words, and
+the vertices \(V_i\) are the \(d_i\)-digit words. An edge goes from
+its prefix to its suffix of length \(d_i\), and its divergence
+\(\partial e\) is head minus tail. Let \(C_i(n)\) be the vector of
+edge counts on the \(K_i\)-digit word of \(n\), with zero padding.
+Put \(d_{0,i}=(m_i,q_i-1)\) and
+\(D_i(x)=\sum_{e\in E_i}\operatorname{last}(e)x_e\).
+
+Let \(X\) tend to infinity, and let \(I_i\subset[2,X]\) be three
+independent intervals. For \(K_i\ge d_i\), require
+\(I_i\subset[0,q_i^{K_i})\) to lie
+in a high \(d_i\)-digit cell \(t_i\). Take a reduced class
+\(b_i\bmod Q_i\), with \(q_i^{d_i}d_{0,i}\mid Q_i\). It determines
+the low \(d_i\)-digit word \(s_i\); either digit cell may be
+refined further by \(I_i\) or the congruence. On side \(i\)
+prescribe \(x_i\bmod m_i\) satisfying
+\begin{equation}\label{eq:flow}
+\begin{aligned}
+ \partial x_i&=\delta_{t_i}-\delta_{s_i},&
+ \sum_e (x_i)_e&=K_i-d_i\pmod{m_i},\\
+ S_{q_i}(s_i)+D_i(x_i)&\equiv b_i\pmod{d_{0,i}} .
+\end{aligned}
+\end{equation}
+The first congruence is also modulo \(m_i\). The cell density is
+\(\rho_i=d_{0,i}/m_i^{|E_i|-|V_i|}\), as in \cite{patterns}.
+
+For an odd integer \(N\), set
+\[
+ \mathcal R=\{(u_1,u_2)\in I_1\times I_2:N-u_1-u_2\in I_3\},
+ \qquad \mathfrak J(N)=\int_{\mathcal R}du_1\,du_2 .
+\]
+In \(\mathfrak J_{\log}(N)\), use the same integral with integrand
+\(\prod_i(\log u_i)^{-1}\), where \(u_3=N-u_1-u_2\).
+The local factor \(\mathfrak S(N;\mathbf Q,\mathbf b)\) is given
+explicitly below. Let \(R(N)\) count ordered triples of primes with
+sum \(N\) and with all of the above conditions.
+
+\begin{theorem}\label{thm:main}
+Fix \(A,B>0\). If each \(Q_i\le(\log X)^B\), then uniformly in these
+data
+\[
+ R(N)=\rho_1\rho_2\rho_3\,
+          \mathfrak S(N;\mathbf Q,\mathbf b)\mathfrak J_{\log}(N)
+              +O_{A,B}\bigl(X^2(\log X)^{-A}\bigr).
+\]
+The corresponding count weighted by \(\prod_i\log p_i\) has
+the same formula with \(\mathfrak J\) in place of
+\(\mathfrak J_{\log}\). In particular these are asymptotic formulas
+whenever the local factors are positive and
+\(\mathfrak J(N)\gg X^2/(\log X)^C\) for a fixed \(C\).
+\end{theorem}
+
+Conditions \eqref{eq:flow} are necessary for the pattern class
+in each cell. For locating the real support, write \(I_i=[a_i,a_i+h_i]\)
+and \(T=N-\sum_i a_i\). Direct convolution gives
+\[
+ \mathfrak J(N)=\frac12
+ \sum_{S\subset\{1,2,3\}}(-1)^{|S|}
+              \left(T-\sum_{i\in S}h_i\right)_{+}^{2}.
+\]
+This permits arbitrary choices of the three intervals subject to
+the stated quantitative area condition.
+
+\section{Unequal moduli at a prime}
+
+Fix a prime \(p\), set \(v_i=v_p(Q_i)\), and let \(j\) count the
+indices with \(v_i=0\). When \(j=0\), put \(v_*=\min_i v_i\);
+the local factor is
+\begin{equation}\label{eq:fixed}
+ \sigma_p=
+ \frac{p^{v_*}}{\prod_i\varphi(p^{v_i})}
+       \mathbf1_{N\equiv b_1+b_2+b_3\ (p^{v_*})}.
+\end{equation}
+When \(j\ge1\), put \(T_p=N-\sum_{v_i>0}b_i\bmod p\), and define
+\[
+ A_{p,j}(T)=\#\{(u_1,\ldots,u_j)\in(\mathbb F_p^*)^j:\ \sum u_i=T\}
+ =\frac{(p-1)^j+(-1)^j(p\mathbf1_{T=0}-1)}{p}.
+\]
+The factor is
+\begin{equation}\label{eq:mixed}
+ \sigma_p=\frac{1}{\prod_{v_i>0}\varphi(p^{v_i})}\,
+                   \frac{p\,A_{p,j}(T_p)}{(p-1)^j}.
+\end{equation}
+Indeed, at a level \(p^k\) beyond all fixed ones the unit
+variables are independent and uniform. Each fixed class costs
+\(1/\varphi(p^{v_i})\). When all are fixed, their sum is uniform
+in the coset at level \(v_*\); otherwise, their sum beyond the
+first digit is uniform and only the displayed first-digit
+equation remains. The formula for \(A_{p,j}\) is additive
+orthogonality. The product of these factors is \(\mathfrak S\).
+
+For odd \(p\) with at least one free coordinate, the only possible
+zero occurs when exactly one coordinate is free and \(T_p=0\).
+That free summand would have to equal \(p\) in a prime solution.
+Thus the usual common-gcd condition alone can miss an obstruction.
+At \(p=2\), odd \(N\) makes every free case compatible. If all
+factors are positive, the unfixed parts in
+\eqref{eq:mixed} are bounded below uniformly in product by the
+convergent product over odd primes of \(1-(p-1)^{-2}\), and
+\begin{equation}\label{eq:lower}
+ \mathfrak S(N;\mathbf Q,\mathbf b)\gg
+              \frac{(Q_1,Q_2,Q_3)}{\prod_i\varphi(Q_i)} .
+\end{equation}
+
+\section{The ordinary circle calculation}
+
+Write \(L=\log X\), \(e(\alpha)=e^{2\pi i\alpha}\) and
+\[
+ S_i(\alpha)=\sum_{\substack{n\in I_i\\n\equiv b_i\ (Q_i)}}\Lambda(n)e(\alpha n),
+ \qquad V_i(\beta)=\int_{I_i}e(\beta u)\,du .
+\]
+The ordinary weighted count is the integral of
+\(\prod_i S_i(\alpha)e(-N\alpha)\) over \(\mathbb T\).
+Take the major arcs \(|\alpha-a/r|\le P/(rX)\) at reduced fractions
+with \(r\le P=L^H\). These arcs are disjoint for \(2P^2<X\).
+For the minor arcs use
+Dirichlet approximation with parameter \(X/P_0\), where
+\(P_0=L^{H_0}\) and \(P\ge P_0\max_i Q_i\).
+Every shift \(\alpha+h/Q_i\) of a minor-arc point is outside
+the corresponding arcs with denominator \(r\le P_0\)
+and radius \(P_0/(rX)\). Shifting back gives denominator
+\(r'\le Q_i r\), so \(P_0/(rX)\le P/(r'X)\).
+Thus a Dirichlet denominator lies between \(P_0\) and \(X/P_0\).
+Vaughan's bound \cite[Theorem 3.1]{vaughan}, applied to differences
+of initial intervals and averaged over the additive congruence characters,
+gives \(S_i(\alpha)\ll X L^{-A'}\) there, for \(H_0\) large in terms
+of \(A'\). Parseval gives \(\|S_i\|_2\ll \sqrt X L\).
+The minor arcs therefore contribute \(O(X^2L^{-A})\).
+
+On a major arc write \(\alpha=a/r+\beta\), where \(r\le P\)
+and \((a,r)=1\). Set \(M_i=[Q_i,r]\) and
+\[
+ B_i(a,r)=\frac{1}{\varphi(M_i)}
+ \sum_{\substack{w\bmod M_i\\(w,M_i)=1\\ w\equiv b_i\ (Q_i)}}e(aw/r).
+\]
+Siegel--Walfisz for modulus \(M_i\) and partial summation give
+\(S_i(\alpha)=B_i(a,r)V_i(\beta)+O(X L^{-A'})\) for arbitrary
+fixed \(A'\). Very small endpoints cost \(O(X L^{-A'})\)
+by a trivial estimate, so one may use Siegel--Walfisz at
+arguments whose logarithms are comparable to \(L\).
+Each prime dividing \(M_i\) contributes \(O(\log X)\) to the
+omitted prime powers. The number of classes summed is at most \(r\)
+and \(1+X|\beta|\le1+P/r\), so \(r(1+X|\beta|)\le2P\).
+The total major measure is \(O(P^2/X)\).
+The unextended main term sums \(a(r)\) times the real integral
+over \(|\beta|\le P/(rX)\) for each \(r\le P\), where
+\[
+ a(r)=\sum_{\substack{a\bmod r\\(a,r)=1}}
+                  e(-aN/r)\prod_i B_i(a,r).
+\]
+
+For clarity, \(a(r)\prod_i\varphi(Q_i)\) is multiplicative by
+CRT and averaging independent conditional unit classes.
+At a prime power \(p^h\), a fixed class of depth \(v_i>0\)
+contributes a constant phase if \(h\le v_i\) and zero otherwise.
+A free class contributes \(-1/(p-1)\) for \(h=1\) and zero for
+\(h>1\). Thus, writing \(Q_*=[Q_1,Q_2,Q_3]\), the part of a
+nonzero coefficient supported on primes dividing \(Q_*\) divides
+\[
+ D=\prod_{p\mid Q_*}p^{\max(1,\min_i v_p(Q_i))}\le Q_* .
+\]
+The sum of absolute normalized coefficients on divisors of \(D\)
+is at most \(D\), by bounding each coefficient by \(\varphi(p^h)\)
+at that prime power. Away from \(Q_*\) they are squarefree with
+absolute local coefficients \(O((p-1)^{-2})\), in fact at most
+\((p-1)^{-2}\). The product with an extra factor \(p^{1/2}\)
+still converges. Consequently
+\[
+ \sum_r |a(r)|r^{1/2}\ll\frac{D^{3/2}}{\prod_i\varphi(Q_i)}.
+\]
+The Euler factor of the sum is
+\eqref{eq:fixed} or \eqref{eq:mixed}. Equivalently, summing local
+additive frequencies of orders \(1,p,\ldots,p^k\) computes
+exactly the normalized unit count modulo \(p^k\), divided by the
+class densities already factored out of \(a(r)\).
+The full real integral equals \(\mathfrak J(N)\) by convolution.
+For \(r\le P\), its tail beyond \(P/(rX)\) is
+\(O(X^2(r/P)^2)\) by \(|V_i(\beta)|\ll\min(X,|\beta|^{-1})\).
+Bound \((r/P)^2\) by \((r/P)^{1/2}\) and use the same
+absolute coefficient moment for the series tail \(r>P\).
+Together they cost
+\(O(X^2P^{-1/2}D^{3/2}/\prod_i\varphi(Q_i))\).
+Taking \(H\) large in terms of \(A,B\) proves the claimed ordinary
+weighted formula.
+
+\section{Putting back the digit conditions}
+
+Expand the pattern indicator in edge tables
+\(a\in(\Z/m_i)^{E_i}\). By \cite{patterns} the integer-additive
+tables up to boundary are exactly
+\[
+ a_e=c+\lambda\operatorname{last}(e)+F(\operatorname{head}(e))
+            -F(\operatorname{tail}(e)),\qquad
+ (q_i-1)\lambda=0\pmod{m_i}.
+\]
+On a compatible cell their Fourier phases
+\(e((a\cdot(C_i(n)-x_i))/m_i)\) equal \(1\) by
+\eqref{eq:flow} and \(n\equiv b_i\pmod{d_{0,i}}\).
+There are \(d_{0,i}m_i^{|V_i|}\) such tables, counted by
+choosing \(c,\lambda\), and \(F\) modulo constants. Thus their
+structured value is \(\rho_i\).
+For the other tables apply the prime-weighted \(U^2\) bound
+of \cite{weighted} on the scale \(\min(X,q_i^{K_i})\), which
+contains \(I_i\). This gives a uniform additive Fourier bound
+\(O(X^{1-\eta})\) for each such mode.
+Here one may bound the mean by the interval \(U^2\) norm after
+a real linear twist. Partial interval completion and averaging
+characters for the congruence retain the power saving,
+uniformly in \(Q_i\). In particular, if \(S_i^{\rm dig}\) is
+the prime sum with its pattern class,
+\[
+       \|S_i^{\rm dig}-\rho_i S_i\|_{\infty}\ll X^{1-\eta}.
+\]
+On the circle, telescope the three factors. The two factors
+not replaced have \(L^2\) norms at most \(\sqrt X L\), also
+with the pattern restriction. Thus digital replacement costs
+\(O(X^{2-\eta'})\) for fixed \(\eta'>0\), independently of the
+sizes of the moduli. Prime powers and repeated primes contribute
+\(O(X^{3/2} L^{O(1)})\) or less. The weighted formula now
+follows. The estimate is uniform for the subintervals of the
+three cells. Apply partial summation in all three coordinates
+with \((\log u_i)^{-1}\) to obtain the unweighted formula,
+using their bounded total variations on \([2,X]\).
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Scope and an example}
+
+The public theorem \cite{ze} applies to every positive modulus
+and every Dirichlet character. It excludes zeros for
+\(\Re s>7/8\), with the principal pole at \(s=1\) set aside.
+Consequently, for a reduced class \(w\bmod M\) and \(y\ge2\),
+\[
+ \sum_{\substack{n\le y\\n\equiv w\ (M)}}\Lambda(n)
+   =\frac{y}{\varphi(M)}
+    +O_\varepsilon\bigl(y^{7/8+\varepsilon}\log^2(2My)\bigr).
+\]
+Indeed, first apply truncated Perron to \(-L'/L(s,\chi)\) at
+\(y_0=\lfloor y\rfloor+1/2\), with height \(y_0\), then move
+the line to \(7/8+\varepsilon<1\). The local logarithmic
+derivative formula \cite[Chs.~12 and 16]{davenport} gives
+\(O_\varepsilon(\log(2M(|t|+2)))\) on the contour after the
+principal pole is removed. Near zeros are at horizontal
+distance at least \(\varepsilon\). The imprimitive Euler factors
+cost \(O(\log(2M))\). Only the principal pole is crossed, and
+the integral on the new line gives the stated error.
+Average over characters to obtain the progression formula.
+
+For \(Q_i\le X^\delta\), take \(P_0=X^{1/40}\),
+\(P=P_0X^\delta\), and \(0<\delta\le1/1000\).
+The minor arcs save \(X^{1/80}\) up to logs. By the progression
+formula and \(r(1+X|\beta|)\le2P\), the individual major arc
+error is \(O_\varepsilon(P X^{7/8+\varepsilon}L^2)\).
+The measure bound gives an integrated product error
+\(O_\varepsilon(X^{1+7/8+\varepsilon}P^3L^4)\).
+The real and series tails with \(D\le X^{3\delta}\) both save
+at least \(X^{1/125}\). Taking \(\varepsilon=1/200\)
+gives ordinary integrated error \(O(X^{2-1/200})\).
+Hence the weighted and unweighted formulas have error
+\(O(X^{2-\min(1/200,\eta')})\) in this range.
+For compatible inputs they are asymptotic formulas when
+\(\mathfrak J(N)\gg X^{2-\omega}\) and
+\(3\delta+\omega<\min(1/200,\eta')\).
+
+Eminyan \cite{eminyan} already obtained a fixed-target asymptotic
+for three primes with even binary digit sums by uniform linear
+twists and Parseval. Martin--Mauduit--Rivat \cite{mmr} give
+linear-twist bounds for digit sums. As Menon \cite[Theorem~1.4
+and the remark following it]{menon} explains, these already
+give ternary asymptotics for fixed digit-sum classes. Menon's
+higher Gowers estimates cover systems of finite complexity.
+Leng--Sawhney \cite{ls} solve the ternary problem for primes
+missing a specified digit in a sufficiently large base, a distinct
+sparse condition. Here the edge-count description specifies dense
+pattern classes inside actual cells, and the main term keeps all
+three independent intervals and progressions. The independent
+large-modulus theorem of Halupczok \cite{halup} has almost-all
+quantifiers on the two growing moduli.
+
+For a binary illustration take even \(K\), \(X=2^K\), and
+\(N=63X/32+3\). Use the three intervals
+\([8X/16,9X/16)\), \([10X/16,11X/16)\), \([12X/16,13X/16)\)
+and moduli \(4,12,20\), all with residue 1. Impose the parity of
+all three-digit pattern counts. On the first two inputs the only
+odd patterns are \(100,001\), written low to high. On the third,
+also require \(000,011\) odd. These are the flow classes of
+the corresponding endpoints, checked on words with ones
+only at the specified ends. The congruence conditions hold,
+all densities are \(1/16\), and
+\(\mathfrak J(N)=3X^2/1024-9\).
+At \(K=18\) an exact prime triple in the three cells is
+\(516099=131617+172321+212161\).
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{davenport} H. Davenport, \emph{Multiplicative Number
+ Theory}, 3rd ed., Springer, 2000.
+\bibitem{eminyan} K.~M. Eminyan, \emph{The Goldbach problem with primes
+ having binary expansions of a special form}, Izv. Math. 78 (2014), 201--211.
+ \href{https://doi.org/10.1070/IM2014v078n01ABEH002685}{DOI}.
+\bibitem{halup} K. Halupczok, \emph{On the ternary Goldbach problem with
+ primes in independent arithmetic progressions}, \href{https://arxiv.org/abs/0803.0831}{arXiv:0803.0831}.
+\bibitem{ls} J. Leng and M. Sawhney, \emph{Vinogradov's theorem for primes
+ with restricted digits}, \href{https://arxiv.org/abs/2409.06894}{arXiv:2409.06894}.
+\bibitem{mmr} B. Martin, C. Mauduit and J. Rivat, \emph{Th\'eor\`eme
+ des nombres premiers pour les fonctions digitales}, Acta Arith. 165
+ (2014), 11--45. \href{https://doi.org/10.4064/aa165-1-2}{DOI}.
+\bibitem{menon} S. Menon, \emph{Gowers uniformity of primes with
+ sum-of-digits restrictions}, \href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}.
+\bibitem{patterns} Z. Shen, \emph{Digit-pattern classes and Chen
+ representations near powers of the base}, research note.
+\bibitem{weighted} Z. Shen, \emph{Prime-weighted Gowers bounds for
+ translated digit phases}, research note.
+\bibitem{vaughan} R.~C. Vaughan, \emph{The Hardy--Littlewood Method},
+ 2nd ed., Cambridge Tracts in Mathematics 125, 1997.
+\bibitem{ze} OpenAI Mathematics, \emph{The Quasi-Riemann Hypothesis:
+ A Zero-Free Half-Plane \(\Re(s)>7/8\)}. See the corresponding
+ \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean\#L17-L22}
+ {formal Dirichlet \(L\)-function theorem}.
+\end{thebibliography}
+\end{document}

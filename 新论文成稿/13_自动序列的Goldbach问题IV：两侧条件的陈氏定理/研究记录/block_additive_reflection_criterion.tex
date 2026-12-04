@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ed}[1]{e_m\bigl(#1\bigr)}
+\title{A reflection criterion for finite-memory digit phases\\
+and simultaneous conditions in Chen representations}
+\author{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+{\small University of Oxford}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For two block-additive phases with finite cyclic values, we
+characterize power-saving two-track Gowers bounds uniform over
+all reflection targets and boundary data. The criterion is
+the absence of an integer additive phase in the complemented
+diagonal product, after explicit endpoint elimination.
+The proof selects a digit cut according to the local shift.
+It gives uniform bounds for different effective memories
+and for many overlapping quadratic digit spectra. An application
+prescribes several lag correlations independently on the two
+summands in Chen's theorem. A family at powers of two shows
+that simultaneous conditions can be obstructed even when
+each shared lag is separately admissible.
+\end{abstract}
+
+\section{The criterion}
+
+Fix \(q\ge2\) and \(m\ge2\), and write \(e_m(t)=\exp(2\pi it/m)\).
+For a table \(\phi:\{0,\ldots,q-1\}^{R+1}\to\Z/m\Z\), let
+\[
+ A_\phi(w)=\sum_{j=0}^{L-R-1}\phi(w_j,\ldots,w_{j+R}),
+ \qquad 0\le w<M=q^L,
+\]
+where \(w_j\) are the \(L\) base-\(q\) digits, starting at the
+least significant end. We allow bounded weights on the first
+and last \(b\) digits of each word, for any fixed \(b\).
+Tables of shorter memory may be put at the same length by
+ignoring final digits, with a correction at the word boundary.
+
+Here is a reduction of a table, from memory \(R\) to \(R-1\).
+Check whether for every word \(z\) of length \(R-1\) the matrix
+\((\phi(a,z,b))_{a,b}\) is a sum of a row and column function.
+Equivalently all its additive mixed differences vanish.
+If so, write \(\phi(a,z,b)=f(a,z)+g(z,b)\), and replace
+\(\phi\) by \(f+g\) on \(R\)-digit words. This changes \(A_\phi\)
+only by a function of the two end words. Iterate while possible.
+If the process stops at memory \(r\ge1\), we call \(r\) the
+effective memory. It is minimal up to bounded boundary terms:
+vary two interior digits at distance \(r\) with the intervening
+word fixed. Exactly one local term sees both digits, and its
+mixed difference can be nonzero.
+
+The memory-zero table is a digit weight \(\theta\). Subtract
+\(\theta(0)\), which contributes only a length-dependent constant.
+Call a phase \emph{integer-additive up to boundary} if its
+reduction is memory zero with \(\theta(a)=\lambda a\bmod m\)
+and \((q-1)\lambda=0\bmod m\). Its digit sum is then
+\(\lambda w\bmod m\).
+The answer is independent of the reduction, since varying
+a single interior digit determines the normalized digit weight.
+
+For a second table \(\psi\), let
+\[
+ \psi^c(a_0,\ldots,a_R)=\psi(q-1-a_0,\ldots,q-1-a_R),
+ \qquad D=\phi+\psi^c .
+\]
+
+\begin{theorem}\label{thm:main}
+Put
+\[
+ F_C(w)=\ed{A_\phi(w)+A_\psi((C-w)\bmod M)} .
+\]
+If \(D\) is not integer-additive up to boundary, then for
+each \(s\ge2\) and fixed boundary length \(b\) there are
+\(A,c>0\) with
+\[
+             \|B F_C\|_{U^s(\Z/M\Z)}^{2^s}\le A q^{-cL}
+                                                                   \tag{1}
+\]
+uniformly in \(C,L\) and all boundary weights \(|B|\le1\).
+Conversely if \(D\) is integer-additive up to boundary,
+(1) fails along \(C=M-1\), even for \(B=1\).
+
+If at least one track is not integer-additive up to boundary,
+then in all cases
+\[
+             \|B F_C\|_{U^s(\Z/M\Z)}^{2^s}
+                       \le A q^{-c\,\operatorname{mix}(C)}.       \tag{2}
+\]
+This bound is possible exactly when at least one track
+is not integer-additive up to boundary. A mixing position
+is a digit in \([1,q-2]\) or the second digit of a
+transition \(0\leftrightarrow q-1\).
+\end{theorem}
+
+This is a finite test of the two tables. In particular, two
+phases of different effective memories, with the larger
+positive, satisfy (1). The condition concerns a reflection
+target that can vary arbitrarily with the word length.
+Single-sequence Gowers decompositions
+\cite{BKM} and order-two correlations of block-additive
+sequences \cite{MST} are related inputs with different
+quantifiers.
+
+\section{Finite differences and digit cuts}
+
+In a block of \(J_0\) digits write \(J=q^{J_0}\).
+After complementing the second word, use the shifted pair
+\(n,(n+A_0)\bmod J\), where \(0\le A_0\le J\).
+Allow arbitrary given incoming \(R\)-digit memories on
+both tracks. The local exponent includes the terms that
+intersect the incoming memories.
+There are at most \(2q^R+2\) intervals on which the final
+carry and the highest \(R\) digits of both words are constant.
+We find our witnesses in one such interval. We can make \(J_0\)
+as large as required in terms of the fixed parameters, so that
+one interval contains any required bounded number of complete
+aligned subblocks, for each of the finitely many scales used below.
+
+For an exponent sequence modulo \(m\), a nonzero difference
+at step \(D_0'>0\) implies a nonzero unit \(s\)-th difference
+somewhere between its endpoints, provided \(D_0'\ge s\) and
+\[
+                   m\mid \binom{D_0'}j\qquad(1\le j<s).          \tag{3}
+\]
+Indeed \(T^{D_0'}-1\) is then divisible by \((T-1)^s\) in
+\((\Z/m\Z)[T]\). A sufficient condition at each prime
+\(\ell\mid m\) is
+\(\nu_\ell(D_0')\ge\nu_\ell(m)+\lfloor\log_\ell(s-1)\rfloor\).
+Below we always use steps satisfying (3).
+
+Suppose first that the maximum effective memory is \(R\ge1\).
+For a cut \(P=q^k\), write
+\(n=Pu+w\) and \(A_0=P U+h_0\), \(0\le w,h_0<P\).
+On the shifted track the upper word starts at \(u+U+\kappa\)
+modulo the upper word size, with
+\(\kappa=1_{w+h_0\ge P}\).
+The numbers in the two tracks have lower words
+\(w,(w+h_0)\bmod P\).
+Changing \(n\) by \(cP\) keeps both lower words and adds \(c\)
+to both upper words.
+Choose \(c\) modulo \(q^R\) to change only the highest of
+the first \(R\) digits of the upper word, from \(b\) to \(b'\).
+For example, \(c\equiv (b'-b)q^{R-1}\bmod q^R\).
+Off the cut that changes \(\kappa\), the only crossing
+term affected in a table of memory \(R\) is
+\(\phi(a,z,b')-\phi(a,z,b)\), where \(a\) is the top
+digit of the lower word and \(z\) consists of the first
+\(R-1\) upper digits. Terms wholly in the upper word are
+independent of \(w\) on this carry class. The fixed incoming
+memory produces terms wholly in the lower word and the
+incoming memory, so these cancel in the step difference.
+Choose \(c>0\) by the Chinese remainder theorem so that
+it also contains the powers in (3) on primes not dividing
+\(q\). The factor \(P\) supplies (3) on the other primes
+when \(k\) is large enough.
+
+If \(h_0\) is not a multiple of \(P/q\), the jumps of the
+top digits of the two lower words are disjoint.
+In an active track of memory \(R\) there are adjacent
+rows \(a,a+1\) and choices \(z,b,b'\) giving a nonzero
+mixed difference. Such adjacent rows exist by telescoping
+across the rows of a nonseparable endpoint matrix.
+Use that top-digit jump, on either the unshifted or shifted
+grid. It is in one carry branch and the top digit of the
+other word does not change at the jump. In the active
+upper word choose \(u\bmod q^R\), with the fixed shift
+and carry absorbed when necessary, to prescribe \(z,b\).
+The step then has different phase increments at the two
+lower words on the sides of the jump. At least one of
+the step increments is nonzero. Enough full \(P\)-blocks
+in the interval of constant outgoing data ensure that
+both this choice of \(u\) and the entire step are allowed.
+
+Fix a sufficiently large baseline \(k_0\).
+If \(A_0\not\equiv0\bmod q^{k_0+R}\), let \(v\) be the
+highest exponent for which \(q^v\mid A_0\).
+Use the cut \(k=\max(k_0,v+2)\), at most \(k_0+R+1\).
+It has \(h_0\not\equiv0\bmod q^{k-1}\), so the preceding
+witness applies.
+If \(q^{k_0+R}\mid A_0\), use \(k=k_0\). Then \(h_0=0\)
+and the two upper words coincide on the first \(R\) digits.
+The mixed difference across the cut is precisely that
+of the diagonal table \(D\). To see this after any
+endpoint reductions, note that a mixed difference in
+the lower word and upper word removes their separate
+interiors and any functions of the two outside boundaries.
+It leaves only the crossing terms. When \(D\) has positive
+effective memory, apply the same top-digit step at that
+memory. When \(D\) reduces to a non-integer-additive digit
+weight, we use a witness inside one lower block, as follows.
+
+\section{Digit weights in the diagonal and zero-memory cases}
+
+For a normalized digit weight \(\theta(0)=0\), write
+\(A(n)=\sum_j\theta(n_j)\). If \(A\) is periodic with
+some period \(D_0\) prime to \(q\), it is integer-additive.
+In fact, for \(q^j>a\) and \(q^j\equiv1\bmod D_0\),
+splitting off the \(j\) low digits gives
+\(A(a+b)=A(a+q^j b)=A(a)+A(b)\).
+The same implication holds if its unit difference
+\(g(n)=A(n+1)-A(n)\) is periodic with this period.
+In that case \(A(n+D_0)-A(n)=c_0\) is constant.
+The relation \(A(q^j)=A(1)\) gives
+\((q^j-1)c_0/D_0=0\bmod m\) when \(q^j\equiv1\bmod D_0\),
+so replacing \(a+b\) by \(a+q^j b\) again preserves the phase.
+
+Choose \(D_0\) prime to \(q\) containing the requisite powers
+of primes not dividing \(q\) for (3).
+In the aligned case of the preceding section, for a
+nonadditive diagonal digit weight we can choose \(z\)
+with \(A(z+D_0)\ne A(z)\).
+Use the step \(q^B D_0\) between lower words
+\(q^B z,q^B(z+D_0)\), with \(B\ge R\) large enough to
+satisfy (3). Take the baseline \(k_0\) larger if needed
+so that these words lie below \(q^{k_0-R}\).
+Their first and last \(R\) digits are the same.
+The two crossing terms and incoming-memory terms cancel
+in the step, as do the bounded boundary corrections from
+reducing \(D\). Thus the step detects just \(A(z+D_0)-A(z)\).
+
+It remains to produce a witness when both tracks have
+memory zero and their sum is nonadditive.
+Choose \(B\ge2\) large. If \(q^B\mid A_0\), use a witness
+for the diagonal digit weight in the identical low words.
+A step \(q^{B'}D_0\) with \(B'\) fixed first suffices,
+taking \(B\) large enough to contain its endpoints.
+Otherwise choose a nonadditive track and use \(D'=q^B D_0\).
+For illustration it is the unshifted track.
+Its unit difference \(g\) has
+\(g(y+D_0)\ne g(y)\) for some \(y\), by the preceding
+periodicity observation. Choose \(x+1=q^B z\) with
+\(z-1\equiv y\bmod q^h\), where \(q^h>y+D_0+1\).
+Then
+\[
+ g(x+D')-g(x)=g(y+D_0)-g(y)\ne0.
+\]
+Here the \(-B\theta(q-1)\) terms in the two unit differences
+cancel, and the remaining differences are determined by
+\(z-1,z+D_0-1\bmod q^h\).
+On the other track the carry for adding one stops in the
+lowest \(B\) digits, since \(x+A_0+1\not\equiv0\bmod q^B\).
+Consequently its unit difference is unchanged by the step
+\(D'\). If the shifted track is active, translate this
+congruence condition for \(x\) by \(A_0\).
+Choose \(J_0\) so the long interval of constant outgoing data
+has length \(>q^{B+h}+D'+2\). After reserving the right-hand
+endpoints, it contains an \(x\) in the specified congruence.
+The step increments of the joint phase at \(x,x+1\) differ,
+so one is nonzero. This also gives the unaligned
+zero-memory witness without any condition on the
+diagonal sum, provided one track is nonadditive.
+
+\section{Iteration and the obstruction}
+
+To compute the cyclic \(U^s\) norm, read the \(s+1\) words
+for the cube base point and increments from their lowest
+digits. The state stores the two carries at each vertex and
+the last \(R\) digits in each track (using at least one
+digit of memory for the constant-outgoing-data construction).
+Each transition is an average of unit phases and its maximum
+absolute row sum is at most one. Both carries are at most
+\(s+2\), since each digit adds at most \(s+1\) input
+digits and one fixed shift digit.
+
+Before each witness block use a fixed short prefix to
+synchronize. Set the increment words to zero and let the
+base word range from \(0\) to \(2(s+2)\). Take the prefix
+length \(b_0\) with \(q^{b_0}/q^R>8(s+3)\).
+The unshifted track has zero final carry and zero highest
+\(R\) digits for all vertices. In the shifted track the
+raw sums lie in an interval of length at most \(3(s+2)\).
+The thresholds for new carry or highest \(R\) digits
+are \(q^{b_0}/q^R\) apart; at most one is met.
+At most \(s+2\) choices of base word straddle it across
+the incoming carries. One choice therefore synchronizes
+the two tracks at all vertices. The shifted carry is
+either zero or one.
+
+Now use a unit \(s\)-th difference obtained above at
+\(n,\ldots,n+s\). Compare the cube with all increment
+words equal to one against the cube with all increments
+zero, with the same base word and prefix.
+The terminal states coincide and the two phases differ.
+The two words have equal probability \(q^{-(s+1)(b_0+J_0)}\).
+Their contribution loses at least
+\(q^{-(s+1)(b_0+J_0)}(2-2\cos(\pi/m))>0\)
+from the absolute row budget. For (1) this holds for
+every target block and one iterates over disjoint blocks.
+
+For (2), put the start of the main block just before a
+mixing position, using the preceding \(b_0\) digits for
+its synchronizing prefix. The first two main digits are
+neither both zero nor both \(q-1\). Adding the common
+shifted carry of zero or one cannot make the low
+\(k_0-1\) digits vanish modulo \(q^{k_0-1}\).
+Use \(k_0\ge3\). Thus the first cut is unaligned
+in the positive-memory case; likewise \(q^B\nmid A_0\)
+in the zero-memory case. Pick disjoint blocks greedily
+to retain a positive fraction of the mixing positions,
+up to \(O(1)\) endpoints. To include \(B\), condition on
+the lowest \(b\) input digits first and leave the highest
+\(b\) digits for the terminal average. Its norm is at most
+one, including when the upper weights also use lower data.
+
+Finally \(C=M-1\) makes the two shifted words identical.
+If \(D\) is integer-additive up to boundary, on any fixed
+pair of endpoint words the phase is a constant times
+\(\ed{\lambda w}\). Restrict to one such endpoint cell,
+of size \(\gg M\), and test against the opposite additive
+phase on it. The Fourier one-norm of the test is
+\(O(\log(2M))\), by completion of one interval on a
+fixed residue class. Hence the full unweighted phase
+has a Fourier coefficient \(\gg1/\log(2M)\).
+As \(U^s\) dominates the largest Fourier coefficient
+for \(s\ge2\), this proves the obstruction to (1).
+If both tracks are separately integer-additive up to boundary,
+for every \(C\) cut at reflection wrap and at the top endpoint
+words of the two tracks. Some such interval has length
+\(\gg M\). Fixing the two low endpoint words then selects a
+fixed residue class within that interval. The same Fourier
+test gives \(\gg1/\log(2M)\) for \(B=1\) for every \(C\).
+Taking alternating extreme digits gives a linear mixing
+count and proves the obstruction to (2).
+
+\section{Several lag correlations on the two summands}
+
+Put \(R_j(n)=\sum_i n_i n_{i+j}\), for a fixed lag \(j\ge1\)
+with \(n_i\) the base-\(q\) digits and leading zeros allowed.
+On side \(i=1,2\), prescribe \(R_j\bmod m_{i,j}\) for finitely
+many \(j\); take \(m_{i,j}=1\) for absent coordinates.
+Let \(g_j=\gcd(m_{1,j},m_{2,j})\).
+
+\begin{corollary}\label{cor:chen}
+Suppose the \(g_j\) are pairwise coprime and each is
+coprime to \(2(q-1)\). Then every sufficiently large even
+\(N\) has \(\gg N/\log^2N\) representations \(N=p+P_2\)
+in every prescribed pair of lists of classes. The criterion
+on \(g_j\) is equivalent to all nonconstant Fourier pairs
+having (1).
+\end{corollary}
+
+\begin{proof}
+A Fourier pair has coefficients
+\(a_j\in m_{1,j}^{-1}\Z/\Z\),
+\(b_j\in m_{2,j}^{-1}\Z/\Z\).
+Complementation preserves the quadratic coefficients
+in the second track and adds a digit-sum coefficient
+\(-2(q-1)\sum_j b_j\) up to boundary terms.
+A nonzero \(a_j+b_j\) at largest such lag implies positive
+effective memory, by its endpoint mixed difference.
+If all cancel, \(b_j\in g_j^{-1}\Z/\Z\) and the diagonal
+phase is integer-additive exactly when
+\(2(q-1)^2\sum_j b_j=0\) modulo one.
+This linear map is injective precisely under the two stated
+conditions: a common prime between two \(g_j\) permits
+opposite fractions, and a common prime with \(2(q-1)\)
+is killed in a single coordinate. Conversely clear the
+pairwise coprime denominators and reduce modulo each one.
+
+Use the natural finite group extension, with state the
+preceding digit word of length the maximal lag, and the
+list of contributions \((d_{i-j}d_i)_j\) as output label.
+It is an efficient extension in the sense of \cite{BKM}.
+Indeed a long zero word resets the state. A pair of isolated
+ones at distance \(j\), with at least the maximal lag of
+zeros around it, adds one to exactly its \(j\)-th coordinate.
+Repeating these blocks permits every label. Append a
+separated prescribed terminal state and compensate for its
+fixed label in those blocks. Arbitrarily long padding by
+zeros is possible. Adding a single isolated one to a padded
+segment preserves all labels and changes the integer value
+by \(q^k\), so the common divisor prime to \(q\) of the
+fixed-label word values is one.
+This also proves efficiency after grouping digits.
+Every kept factor differs from its phase only by finitely
+many boundary digits, also in a grouped base. Conversely,
+with zero entering memory, summing over exit states
+recovers the whole phase. A Fourier pair for which (1)
+fails thus has at least one failing pair of kept factors.
+
+These explicit Fourier expansions have constant structured
+terms and efficient basic components. For the local product
+count in Part~IV \cite{IV} restrict to the admissible
+classes modulo \(W=\operatorname{rad}(q)\). The Fourier
+expansions and (1), with interval completion, give the
+product of the two constant densities on every such class,
+up to \(O(N^{1-c'})\). The pair count prime to \(W\)
+is \(\gg_q N\) for each even \(N\), by the Chinese remainder
+theorem, and the densities have fixed positive product.
+Theorem~4.5(b) of Part~IV yields the asserted \(p+P_2\)
+bound. Its proof applies to the natural expansions here
+through the constant inputs and their kept-factor tests,
+as in its quaternion application.
+\end{proof}
+
+For instance, the same binary statistic \(R_1\bmod3\) can
+be prescribed independently on both summands. There is also
+an actual obstruction for a list of two individually
+admissible shared lags. Take \(q=2\), \(N=2^K\), \(K\ge4\),
+and set \(T=R_2-R_1\). For odd \(p\), put \(x=p-1\), so
+\(x_0=0\), \(p\) flips that bit, and \(N-p\) complements \(x\).
+Then
+\[
+             T(N-p)-T(p)=2x_1-x_2+x_{K-2}-1\in[-2,2].
+\]
+For \(p=2\) the difference is \(-1\).
+Thus the classes \(R_1(p)=R_2(p)=0\),
+\(R_1(N-p)=0,\ R_2(N-p)=3\bmod7\) admit no representation.
+Either lag alone modulo seven satisfies the condition of the
+corollary.
+
+\begin{thebibliography}{9}
+\bibitem{IV} Z. Shen, \emph{Goldbach problems for automatic
+sequences IV: Chen's theorem with conditions on both summands},
+working draft, v1.0.2.
+\bibitem{BKM} J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences}, Discrete Anal. (2023),
+Paper No. 4. \href{https://doi.org/10.19086/da.75201}{doi:10.19086/da.75201}.
+\bibitem{MST} I. Marcovici, T. Stoll and P.-A. Tahay,
+\emph{Discrete correlations of order 2 of generalized
+Golay--Shapiro sequences: a combinatorial approach},
+Integers 21 (2021), A45.
+\href{https://math.colgate.edu/~integers/v45/v45.pdf}{Journal article}.
+\end{thebibliography}
+\end{document}

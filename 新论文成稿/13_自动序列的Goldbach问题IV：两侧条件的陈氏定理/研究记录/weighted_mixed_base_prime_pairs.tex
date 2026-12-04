@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{1em}
+\title{Weighted Fourier separation for mixed-base prime pairs}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+Fix coprime bases \(q_1,q_2\ge2\) and let \(L=\log X\).
+On side \(i\), let \(T_i\in\Z^{d_i}\) sum finitely many fixed
+vector tables of fixed memory on translated or reflected words of
+length \(K_i\). Each track is read modulo \(q_i^{K_i}\). Its offset
+can depend on \(X\) and is fixed across all target integers at that
+scale. The additive kernel is the subgroup of frequencies for which
+the sum of the track tables (after absorbing reflections by digit
+complementation) is cohomologous on the digit graph to an affine
+character of the integer, as in \cite[(1)]{binary}.
+Write \(U_i\) for independent uniform words, \(\mu_i=\E T_i(U_i)\),
+\(\Gamma_i=L^{-1}\operatorname{Cov}(T_i(U_i))\), and \(d=d_1+d_2\).
+
+On side \(i\) choose an interval \(I_i\subset[2,X]\) and a reduced
+class \(b_i\bmod Q_i\), with \(Q_i\le L^{B_0}\). Keep these data fixed
+across the targets. Let \(S_i(\alpha)\) be the ordinary exponential
+sum with weights \(\Lambda'(p)=\log p\) in this prime cell.
+Let \(R_0(N)\) be their ordered binary convolution. A target is
+eligible if it is even, the ordinary binary local product
+\(\mathfrak S_Q(N)\) with these progression constraints is positive,
+and the real overlap \(J(N)=|I_1\cap(N-I_2)|\gg XL^{-C_0}\).
+Write \(J_{\log}(N)\) for the overlap with weight
+\((\log u\log(N-u))^{-1}\). We use the ordinary estimate of
+\cite[Section~2]{binary}, with the public Dirichlet \(7/8\) input
+\cite{seven}.
+
+\begin{theorem}[Exact values on growing low words]\label{thm:half}
+Suppose that both aggregate additive kernels are trivial, and put
+\(K_i=\lfloor\gamma_i\log_{q_i}X\rfloor\), where
+\[
+  0<\gamma_i<253/347,\qquad \gamma_1+\gamma_2\le1.
+\]
+Fix \(0<\delta<1/(3(d+3))\). For every fixed \(A>0\), outside
+\(O_A(X\exp(-A L^\delta))\) eligible targets, the number of
+ordered prime pairs in the two cells with \(T_i(p_i)=y_i\) equals
+\[
+ \mathfrak S_Q(N)J_{\log}(N)L^{-d/2}
+ \left[\prod_{i=1}^2g_{\Gamma_i}\left(\frac{y_i-\mu_i}{\sqrt L}\right)
+                     +O_A(L^{-\eta})\right]
+\]
+for some \(\eta>0\), simultaneously for all integer values \(y_i\).
+Here \(g_\Gamma\) is the centered Gaussian density with covariance
+\(\Gamma\). The matrices \(\Gamma_i\) are uniformly elliptic. The
+logarithmically weighted version uses \(J(N)\).
+For any specified class modulo \(D\le\exp(BL^\delta)\), with fixed
+\(B\), the same conclusion has exception count
+\(O_{A,B}((X/D)\exp(-A L^\delta))\). For a specified set of at least
+\(X\exp(-BL^\delta)\) eligible targets this gives the same bound on
+its exceptional proportion.
+\end{theorem}
+
+\paragraph{One ordinary digit-sum side.}
+Theorem~\ref{thm:half} also holds when the second side is a single
+ordinary digit sum in any fixed base \(q_2\), with a fixed translated
+or reflected word. This allows the ordinary binary and ternary
+digit sums together. The exact values use the full integer lattice.
+
+\begin{theorem}[Full-word mixed moments]\label{thm:full}
+Take \(K_i=\lceil\log_{q_i}X\rceil\), and write \(T_i^\circ\) for
+the sum of the windows lying at least \(H=\lfloor\sqrt L\rfloor\)
+digits from both ends. For a monomial of degree at most
+\(c_0\log L/\log\log L\) in the coordinates of
+\(Z_i^\circ=(T_i^\circ-\E T_i^\circ(U_i))/\sqrt L\), its
+logarithmically weighted target count differs from \(R_0(N)\)
+times its expectation at \((U_1,U_2)\) by a sequence of norm
+\[
+                       \ll X^{3/2}\exp(-c_1 L^{1/8})
+                       \quad\text{in }\ell^2_N .
+\]
+The constants \(c_0,c_1>0\) are uniform in the offsets and prime
+cells. In particular, except on \(O_A(X\exp(-A L^\delta))\)
+eligible targets for every fixed \(A>0\) and \(0<\delta<1/8\), the
+full-word pair \(((T_i(p_i)-\mu_i)/\sqrt L)_{i=1,2}\), sampled
+from the ordered prime representations, is asymptotically Gaussian
+with the independent marginal covariance matrices \(\Gamma_i\).
+The same specified target classes and subsets as in
+Theorem~\ref{thm:half} are allowed, with this range of \(\delta\).
+The central limit statement allows singular marginal covariances.
+\end{theorem}
+
+\section{Periodic phases by folding}
+
+Let \(M=q^K\) for a fixed base, with \(K\asymp L\) and
+\(M\le X^\gamma\), \(\gamma<253/347\). Put
+\(S(\alpha)=\sum_{n\ge1}\Lambda(n)e^{-n/X}\e(\alpha n)\).
+The smooth-modulus case of \cite[Theorem~1]{fold} gives, uniformly
+in \(\alpha\),
+\[
+ \left(\sum_{h\bmod M}|S(\alpha+h/M)-M_M(\alpha+h/M)|^2\right)^{1/2}
+                                  \ll X^{1-\epsilon}.
+\]
+The principal model lives above the quotient arcs for \(M\alpha\).
+Above one quotient center \(b/r\), the lifts have centers
+\((b+hr)/(Mr)\), reduced denominators \(d_h\), and common signed
+physical displacement \(\lambda\). Their principal coefficients are
+\(\mu(d_h)V(\lambda)/\varphi(d_h)\), where \(|V(\lambda)|\ll X\).
+If \((r,M)>1\), a shared prime has exponent at least two in every
+\(d_h\). Otherwise the prime-to-\(M\) part of each denominator is
+\(r\). For each prime \(p\mid M\), the lift with local denominator
+\(1\) contributes one and the \(p-1\) lifts of local denominator \(p\)
+contribute one in total. Higher denominator depths have zero
+M\"obius coefficient. The Chinese remainder theorem gives
+\[
+ \sum_{h\bmod M}\frac{|\mu(d_h)|}{\varphi(d_h)}
+             \le \frac{2^{\omega(M)}}{\varphi(r)}\ll_q1.
+\]
+
+Take the periodic phase \(F(n)=\e(\theta\cdot T(n))\).
+Its normalized Fourier coefficients satisfy \(\|\widehat F\|_2=1\).
+The cyclic phase gap of \cite{gap} gives
+\(\|\widehat F\|_\infty\ll\exp(-c\Delta_\theta^2K)\), where
+\(\Delta_\theta\) is the distance to the aggregate additive kernel,
+up to a fixed constant in the exponent. Insert the folded model in
+\(\sum_h\widehat F(h)S(\alpha+h/M)\). Cauchy--Schwarz for the
+error and the preceding sum for the principal terms give
+\[
+ |\textstyle\sum_n\Lambda(n)e^{-n/X}F(n)\e(\alpha n)|
+    \ll X^{1-\epsilon}+ X\exp(-c\Delta_\theta^2K).
+\]
+For a physical interval \(I\subset[2,X]\), first truncate the
+smoothed sum at \(XL^2\), at a trivial cost \(O(XL^{O(1)}e^{-L^2})\).
+On a cyclic group of size greater than \(XL^2\), the multiplier
+\(e^{n/X}\mathbf1_I(n)\) has bounded variation and normalized
+Fourier one-norm \(O(L)\). Fourier completion removes the smoothing.
+Insert a progression by averaging additive twists, and subtract
+the proper prime powers at cost \(O(X^{1/2}L^2)\). Upon reducing
+\(c\), the result in either prime cell is
+\begin{equation}\label{eq:high}
+ \left|\sum_{p\in I,\,p\equiv b\bmod Q}\log p\,
+                  \e(\theta\cdot T(p)+\alpha p)\right|
+     \ll XL^C\exp(-c\Delta_\theta^2 L).
+\end{equation}
+
+\section{The exact theorem}
+
+Retain windows wholly between the first and last \(H\) digits. In
+each base separately collect the windows of a monomial by gaps in
+their starting places, using threshold \(\Delta=\lfloor H/10\rfloor\).
+A cluster with first place \(a\) and last end \(b-1\) has period
+\(q_i^b\), variation \(\ll C^k k q_i^{b-a}\), and normalized
+Fourier one-norm \(\le(CL)^k\) if it contains at most \(k\) factors.
+This follows by multiplying the single-window expansions, each
+with \(O(1)\) jumps in its own period; offsets and reflections
+preserve the number of jumps. Summation by parts removes the
+nonzero frequencies dividing \(q_i^{\lfloor a-\Delta/2\rfloor}\)
+at aggregate cost \(\exp(-cH+O(k\log L))\). A highest retained
+nonzero cluster has a prime valuation in its reduced denominator
+larger than every lower period on that side. Thus a nonzero
+frequency \(\alpha_i\) has denominator at least \(\exp(cH)\), and
+its period is at most \(X^{\gamma_i}\exp(-cH)\).
+
+Use ordinary arcs of denominator at most \(P=\exp(c' H)\) and
+radius \(P/(rX)\) about \(a/r\), with \(c'\) small. Because the
+bases are coprime, the difference of two surviving frequencies
+is either zero with both frequencies zero, or has denominator
+between \(\exp(cH)\) and \(X^{\gamma_1+\gamma_2}\exp(-cH)\).
+Its distance from any rational of denominator at most \(P^2\)
+exceeds \(2P/X\), including at \(\gamma_1+\gamma_2=1\). Thus the
+two shifted ordinary major sets are disjoint for every nonzero
+tuple. The minor-arc supremum and Parseval bound the associated
+target coefficient norm by \(X^{3/2}\exp(-c''H)\). The same
+bound absorbs the Fourier one-norms and the deleted frequencies
+for \(k=O(L^\delta)\). The surviving zero coefficient is the
+product of the two exact uniform-word expectations, up to that
+error. This gives the moment comparison with independent carriers.
+
+For endpoint moments, the modulus of either low word is at most
+\(X^\gamma\) with fixed \(\gamma<1\). Brun--Titchmarsh bounds the
+logarithmic prime mass of each reduced word by \(O(X/q_i^{K_i})\),
+with a fixed constant depending on the base and \(\gamma\). The
+finitely many primes dividing a base are negligible in the
+normalized target mean. Apply Jensen as in \cite[Section~3]{binary}
+to the centered endpoint sums. Digit carry coupling on each side
+gives the same uniform moments and Gaussian comparison as
+\cite[Section~4]{binary}, with no cross covariance for the independent
+carriers. For high frequencies, use \eqref{eq:high} on whichever
+side has the larger scaled frequency and the usual prime two-norm
+on the other. Minkowski bounds the target two-norm after the
+frequency integration. At low frequencies the Taylor comparison
+uses the moments just obtained through order \(C L^\delta\).
+The cutoff \(|u|\le C' L^{\delta/2}\) in scaled frequency gives
+the same bound \(\delta(d+3)/2<1/6\) as \cite[Section~5]{binary}.
+Increasing \(C'\) supplies the arbitrary constant \(A\) in the
+exception count. The ordinary main term and the removal of prime
+logarithms are as in \cite[Sections~2 and~5]{binary}. In the
+specified target classes or subsets use the global error with
+\(A\) increased by \(B\). This proves Theorem~\ref{thm:half}.
+
+As a finite check, take \(X=3^{25}\). The prime pair
+\(423644304739+508373165803=932017470542\) lies respectively
+in \([0.49X,0.51X)\) and \([0.59X,0.61X)\). The adjacent-digit
+product sums on the lowest 19 binary places of \(p_1+17\) and
+the lowest 12 ternary places of \(43-p_2\) are respectively
+\(3\) and \(6\). The accompanying script checks the prime pair,
+the squarefree lift identity, and sample close-pair matchings by
+exact arithmetic.
+
+For the ordinary digit-sum extension put \(q=q_2\) and
+\(M=q^{K_2}\). High frequencies in \eqref{eq:high} are measured
+from \((q-1)^{-1}\Z/\Z\) on that side. In a neighborhood of a
+nonzero resonant frequency \(\theta_0\), use the exact identity
+\(\e(\theta_0 s_q(w))=\e(\theta_0 w)\) for \(0\le w<M\).
+The extra phase \(\psi(n)=\e(\theta_0((\pm n+a)\bmod M))\) is
+kept in full, while Taylor expanding the small residual frequency
+with the same interior cutoff. Its discrete Fourier coefficients
+are bounded by
+\[
+                 C_q(1+\operatorname{dist}(h\mp\theta_0 M,M\Z))^{-1}.
+\]
+In particular their one-norm is \(O(L)\). Remove the coefficients
+with \(q^H\mid h\); their total weight is \(O(Lq^{-H})\), since
+\(\theta_0 M/q^H\) has fixed denominator greater than one coprime
+to \(q\). Every interior monomial frequency on this side has a
+numerator divisible by \(q^H\) when expressed modulo \(M\).
+After adding a retained \(\psi\) frequency, at some prime of
+\(q\) the reduced denominator therefore exceeds
+\(p^{(K_2-H)v_p(q)}\). The other base is coprime to \(q\).
+The total denominator is still at most \(X\exp(-cH)\) since the
+first side retains its upper cutoff. Thus all surviving tuples
+at a nonzero resonance separate the ordinary arcs and have the
+same exponentially small moment error. The Taylor and endpoint
+errors use \(|\psi|=1\) and their preceding bounds. The zero
+resonance yields the single Gaussian term of Theorem~\ref{thm:half}.
+
+\section{Weighted separation at full length}
+
+\begin{lemma}[Adaptive separation]\label{lem:sep}
+For \(k\le c_0\log L/\log\log L\), consider a signed sum of at
+most \(k\) terms \(h_j/q_{i(j)}^{a_j}\), with
+\(|h_j|\le T=\exp(L^{1/8})\) and
+\[c_*H\le a_j\log q_{i(j)}\le L-c_*H\]
+for a fixed \(c_*>0\). If this sum is zero, the two separate
+base sums are zero. If it is nonzero, its absolute value is at
+least \(X^{-1}\exp(c_*H/2)\) for large \(X\).
+\end{lemma}
+
+\begin{proof}
+Ignoring zero terms, sort \(x_j=a_j\log q_{i(j)}\) in ascending
+order. Make a cluster beginning at the smallest unused \(x_j\).
+While the current span is \(W\), absorb the next term when its
+gap from the last is at most
+\[
+                   C_1(W+\log T+\log(2k))\log L.
+\]
+Otherwise close that cluster and start again. At every step,
+\(W+\log T+\log(2k)\le(\log T+\log(2k))(C_2\log L)^k\).
+Taking \(c_0\) small gives
+\((W+\log T+\log(2k))\log L=o(H)\) for every cluster.
+
+Writing each base at its largest denominator in a cluster gives
+\(A_1/q_1^{b_1}+A_2/q_2^{b_2}\), where
+\(\log(2|A_i|)\ll W+\log T+\log(2k)\) for any nonzero
+numerator, and an absent base contributes zero. If both terms
+are nonzero and of opposite signs, apply Matveev's bound
+\cite[Corollary~2.3]{matveev} to
+\[
+        \log(|A_1/A_2|)-b_1\log q_1+b_2\log q_2 .
+\]
+The height is paid once, for the single rational \(|A_1/A_2|\).
+The other two heights are fixed, and \(b_i=O(L)\). The bound
+applies to a nonzero form even in the presence of dependence
+among the three logarithms. The usual comparison of \(|e^z-1|\)
+with \(|z|\) for \(|z|\le1\) gives, for any nonzero cluster sum,
+the lower bound
+\[
+ \exp\big(-x_{\max}-C_3(W+\log T+\log(2k))\log L\big).
+\]
+The same bound is immediate for terms of the same sign or with
+one term zero. If the cluster sum vanishes, coprimality of the
+denominators makes each of its base parts an integer. They
+have absolute value \(\le kT\exp(-c_*H)<1\), and so both vanish.
+Pick \(C_1>C_3+2\). The first nonzero cluster dominates the
+sum of all later terms, bounded by \(kT\exp(-x_{\rm next})\).
+Since \(x_{\max}\le L-c_*H\) and the loss is \(o(H)\), this gives
+the stated lower bound. The zero case has only zero clusters.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full}]
+For one local factor of period \(q_i^a\), write its centered
+discrete Fourier expansion with representative numerators
+\(|h|\le q_i^a/2\). Bounded variation gives coefficients
+\(O((1+|h|)^{-1})\), hence one-norm \(O(L)\) and two-norm
+\(O(T^{-1/2})\) on \(|h|>T\). The latter also bounds the
+normalized physical two-norm of the truncation error by Parseval.
+Lift all factors on a side to its largest period \(M_i\), still
+\(\ll X\exp(-cH)\). Lifting preserves the norms. Telescoping the
+products replaces their coefficient vectors by the products
+of truncated series at cost \((CL)^kT^{-1/2}\) in two-norm.
+All these products have one-norm at most \((CL)^k\).
+
+Use ordinary arcs with \(P=\exp(c_2 L^{1/8})\), \(c_2>0\) small.
+For two shifted major sets to intersect, the frequency difference
+must be within \(2P/X\) of a fixed center difference of
+denominator at most \(P^2\). For each such difference (at most
+\(O(P^4)\) choices), the close pairs on the two grids of mesh
+\(1/M_i\) form a partial matching: each frequency in either grid
+has at most one partner in the other grid. Cauchy--Schwarz on
+the matched coefficients bounds the total weight of the change
+from exact to truncated products on all close pairs by
+\(O(P^4(CL)^{2k}T^{-1/2})\). Use the arbitrary-shift target norm
+\(O(X^{3/2}L^C)\) for these terms. On non-close pairs one has the
+minor bound and can use the original Fourier one-norms.
+
+For a truncated pair the total frequency shift has absolute value
+\(\ll kT\exp(-cH)\). Thus the only relevant center difference of
+denominator at most \(P^2\) is zero. Lemma~\ref{lem:sep} limits the
+close truncated pairs to the single pair of zero frequencies.
+Its coefficient is the product of the exact cyclic means up to
+the same truncation error, and its target factor is precisely
+\(R_0(N)\). Taking \(c_2\) small makes the close-pair error
+\(\exp(-cL^{1/8})\) after absorbing \((CL)^{2k}\). The ordinary
+minor bound in \cite[Section~2]{binary} with arc parameter \(P\)
+also saves \(\exp(-cL^{1/8})\). Summing over the at most \(L^k\)
+position choices leaves the same form of saving for normalized
+statistics, proving the claimed two-norm estimate.
+
+Use the ordinary lower bound from \cite[Section~2]{binary} with
+its own larger arc parameter, and apply Markov on the target
+two-norms. All these normalized moments agree with the independent
+carriers to \(\exp(-cL^{1/8})\), outside at most
+\(O(X\exp(-c'L^{1/8}))\) eligible targets, taking a union over
+\(\exp(O(k\log L))\) monomials. The endpoint-moment comparison of
+\cite[Section~3]{binary} applies separately in each base. Top-word
+cells are intervals of length \(\asymp Xq_i^{-H+O(1)}\), and
+bottom-word cells are progressions with modulus \(q_i^{H+O(1)}\).
+Brun--Titchmarsh bounds both endpoint marginals by the uniform
+carrier up to a fixed constant. Jensen over the target and an
+even moment of order \(\asymp L^{1/8}\) then bound the normalized
+endpoint second moments by \(O(L^{-1/4})\) outside
+\(O(X\exp(-c''L^{1/8}\log L))\) eligible targets.
+
+Each uniform-word marginal has a Gaussian approximation and
+bounded moments by the carry coupling in \cite[Section~4]{binary};
+neither uses equality of the bases. The prime interior moments
+therefore give convergence of the joint characteristic function
+on each compact set in scaled frequency, by Taylor expansion
+and the uniform bounds \((Cj)^j\) on the moments of order \(2j\).
+The endpoint estimate restores the full-word statistics. The
+usual removal of log weights is also valid here. To see this,
+remove representations with either prime below \(XL^{-D_0}\),
+whose total weighted and rescaled unweighted masses are at most
+\(O(XL^{2-D_0})\) for each target, and then use uniform comparison
+of \(\log p_i\) with \(L\). Choose \(D_0\) larger than the fixed
+loss in the ordinary target lower bound. The moment and endpoint
+exceptions together imply the stated bounds on the eligible
+targets or any specified subclass.
+\end{proof}
+
+The full-word method compares moments only through order
+\(O(\log L/\log\log L)\). Its Taylor argument controls scaled
+frequencies up to a constant times \(\sqrt{\log L/\log\log L}\).
+The available full-word prime phase gap with its logarithmic
+prefactor supplies the required local-law error starting at a
+large constant times \(\sqrt{\log L}\). The intervening range
+remains open for exact values with general prescribed offsets.
+Related two-base estimates of Drmota--Mauduit--Rivat \cite{DMR} concern
+two strongly multiplicative digit phases on a single prime.
+Their Sections 7--8 also use a logarithmic form to separate
+frequencies. Here the two exponential sums belong to different
+prime summands, and the close pairs are treated as weighted
+matchings before applying the logarithmic-form bound.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{matveev} E. M. Matveev, \emph{An explicit lower bound for
+a homogeneous rational linear form in the logarithms of algebraic
+numbers. II}, Izv. Math. 64 (2000), 1217--1269.
+\href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{DOI}.
+\bibitem{DMR} M. Drmota, C. Mauduit and J. Rivat,
+\emph{Prime numbers in two bases}, Duke Math. J. 169 (2020).
+\href{https://doi.org/10.1215/00127094-2019-0083}{DOI}.
+\bibitem{binary} Z. Shen, \emph{Exact local digit statistics on two
+prime summands}, Part IV research note.
+\bibitem{fold} Z. Shen, \emph{Folded prime sums past the two-thirds
+scale}, Part II research note.
+\bibitem{gap} Z. Shen, \emph{A quantitative gap for digit phase
+tables and growing pattern moduli on the primes}, Part IV research note.
+\bibitem{seven} OAI, \emph{Nonvanishing of Dirichlet L-functions
+to the right of seven eighths},
+\href{https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{public Lean statement}.
+\end{thebibliography}
+\end{document}

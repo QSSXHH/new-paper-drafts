@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ed}[1]{e_m\bigl(#1\bigr)}
+\title{Prime-weighted Gowers bounds for translated digit phases}
+\author{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+{\small University of Oxford}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the prime-weighted Gowers estimate for a digit-sum
+phase to products of arbitrary fixed finite-memory tables at
+translations and reflections whose offsets can grow with the
+word length. The sum of the translated tables, after
+complementing reflected tracks, controls the estimate.
+We apply the result to joint distributions of binary digit
+statistics along arbitrary moving translates of the primes and
+to the relative prime model for full digit-pattern classes.
+\end{abstract}
+
+\section{Statement}
+
+Fix integers \(q,m\ge2\). Write \(e_m(x)=\exp(2\pi i x/m)\),
+and use the block exponents \(A_{\phi,L}\) of \cite{multi}.
+Tables may be padded to a shared memory \(R\), retaining the
+end-word corrections as boundary weights. Let
+\[
+ F_L(n)=\ed{\sum_{i=1}^t
+          A_{\phi_i,L}((n+a_i)\bmod q^L)} .
+\]
+A reflected argument \(a_i-n\) is included by complementing
+the table and using the corresponding translation.
+Write \(U^s[X]\) for the interval norm using integer cubes
+with vertices in \([0,X)\).
+
+\begin{theorem}\label{thm:prime}
+Suppose \(\sum_i\phi_i\) is not integer additive up to
+boundary in the sense of \cite{multi}. For each fixed
+\(s\ge2\), there is \(\eta>0\) such that, uniformly for
+\(2\le X\le q^L\), all offsets, and all joint weights
+\(|B|\le1\) on fixed-length end words of the tracks,
+\[
+                   \|\Lambda B F_L\|_{U^s[X]}\ll X^{-\eta}.
+ \tag{1}
+\]
+\end{theorem}
+
+For one track of memory zero this extends the setting of
+Menon's theorem \cite{Menon}. The proof uses the physical-space
+prime-weighted argument of that work. The point to prove is
+that after both multiplication and truncation its half-word
+averages have the same uniform bound for the whole family of
+phase tables and the new boundary weights.
+
+\section{The multiplicative pair average}
+
+Let \(\lambda=2j\), \(P=q^j\), and define \(F_\lambda\)
+using the same offsets restricted modulo \(P^2\).
+The crucial uniform estimate is
+\begin{equation}\label{eq:mult}
+ \mathbb E_{n,x\bmod P^2}
+ \|z\mapsto F_\lambda(nz)\overline{F_\lambda(xz)}\|_{U^s(\Z/P^2\Z)}^{2^s}
+                      \ll P^{-\xi}
+\end{equation}
+for some fixed \(\xi>0\).
+
+We use the coset inequality of \cite[Lemma 2.4]{Menon}.
+The \(2^s\)-th power of a cyclic norm on \(\Z/P^2\Z\)
+is bounded by the mean \(2^s\)-th power of the norms on the
+cosets modulo \(P\), with the inner variable in \(\Z/P\Z\).
+To see this, fix the low cube. Its upper cube has fixed carry
+shifts at its vertices. Gowers--Cauchy--Schwarz bounds the
+inner product by the product of the norms of the slices.
+H\"older on the low cube bounds the result by their mean
+\(2^s\)-th power.
+
+Write \(n=n_0+Pn_1,\ x=x_0+Px_1,\ z=z_0+Pz_1\).
+For fixed \(z_0,n_0\), the low word of the product in
+track \(i\) with offset \(a_{i,0}+Pa_{i,1}\) is
+\((n_0z_0+a_{i,0})\bmod P\).
+The high word is
+\[
+ n_0z_1+n_1z_0+a_{i,1}
+       +\lfloor(n_0z_0+a_{i,0})/P\rfloor\bmod P .
+\]
+Once the low word is fixed, the windows crossing the cut
+give a bounded weight on the first \(R\) digits of the high
+word, and the windows below the cut give a constant.
+Consequently the two functions of the unshifted high
+input, denoted \(G_1,G_2\), are individually in the original
+multitrack family with boundary weights. Their offsets and
+weights are fixed before averaging \(n_1,x_1,z_1\).
+Each satisfies the uniform \(U^{s+1}(\Z/P\Z)\) bound of
+\cite{multi}.
+
+Put \(d_z=(z_0,P),d_n=(n_0,P),d_x=(x_0,P)\).
+The proportion of triples where any of these exceeds
+\(P^\kappa\) is \(O_q(P^{-c_q\kappa})\), by considering the
+prime divisors of \(q\). For the other triples extend the
+averages over \(n_1z_0,x_1z_0\) to two independent full-group
+averages at cost \(d_z^2\); the quantity being averaged is
+a nonnegative norm power. Expanding the upper cube and
+absorbing its base point into the two independent base
+variables gives a product of two autocorrelation averages
+with common directions \(h_1,\ldots,h_s\).
+For the first average the directions are \(n_0h_j\),
+and for the second they are \(x_0h_j\).
+Cauchy--Schwarz in the common directions splits the
+averages. For instance the squared first average is
+bounded by
+\[
+ d_n^s\|G_1\|_{U^{s+1}(\Z/P\Z)}^{2^{s+1}},
+\]
+by extending each direction from the subgroup
+\(n_0\Z/P\Z\), then expressing the second base point as
+the first plus a new direction. This costs
+\(d_z^2(d_nd_x)^{s/2}\le P^{(s+2)\kappa}\) in total.
+Take \(\kappa\) small enough to absorb it into the fixed
+decay of the two \(U^{s+1}\) bounds.
+This proves \eqref{eq:mult} uniformly in the original offsets.
+
+\section{Type I, Type II, and the prime weight}
+
+For Type I take a power \(q^K\asymp X\) with \(K\le L\)
+and \(q^K\ge X\).
+Each shifted upper word relative to this cut is piecewise
+constant on \([0,X)\). Splitting at at most \(t\) carry
+thresholds leaves the lower \(K\)-word multitrack phase
+with an upper boundary weight on each piece.
+The cyclic bound from \cite{multi} gives the same power
+in the interval norm after completion. Indeed, lift the
+cyclic function to a group of order \(q^{K+c_s}\) large
+enough to avoid wrap for cubes in \([0,X)\); the lift
+preserves its norm, and an interval indicator costs
+\(O(\log(2X))\) by its Fourier one-norm.
+Thus \(F_L\) on any subinterval has a fixed power saving.
+For the terms with small divisor \(d\), expand
+\(1_{d\mid n}\) as an average of linear phases.
+Their multiplication preserves an interval \(U^s\) norm,
+and summing \(d\le X^{\eta_0/4}\) preserves a power saving
+if \(X^{-\eta_0}\) is the original saving.
+Partial summation deals with \(\log(n/d)\) at logarithmic cost.
+
+For Type II write \(M\le N\), \(Y\asymp MN\), with
+\(Y^\epsilon\le M\le N\), and take bounded dyadic coefficients
+on \(m\sim M,n\sim N\).
+Use \(1\le r<H\) for the van der Corput shifts in \(n\),
+and choose \(\lambda\) even with \(q^\lambda\asymp MH^2\).
+Here \(H\) is a sufficiently small power of \(Y\), so
+\(H^2\le N\) and \(\lambda\le L\) for the boxes meeting
+\([0,X)\). The product
+\(F_L((n+r)m)\overline{F_L(nm)}\) equals its truncated
+version unless at least one of the \(t\) shifted integers
+crosses a multiple of \(q^{\lambda-R}\).
+Indeed, without such a crossing every digit at or above
+\(\lambda-R\) is unchanged, and every local term omitted
+at truncation reads only those digits.
+A wrap at \(q^L\) is included in these crossings.
+For fixed \(m\) and track there are
+\(O(1+mN/q^{\lambda-R})\) relevant thresholds, each
+intersecting \(O(r+1)\) integers \(n\). Since \(H^2\le N\),
+the exceptional fraction is \(O_{q,R,t}(H^{-1})\).
+
+We give the rest of the dual-function reduction to specify
+the dependence on the phase. Normalize the original
+weighted Type II function to be 1-bounded by dividing by
+\(Y^{\epsilon'}\), using the divisor bound.
+Open its \(U^s\) dual in a cyclic group of size \(\asymp Y\)
+large enough for cubes in its support. Cauchy--Schwarz
+in \(m\) and differencing in \(n\) leave, apart from
+\(O(H^{-1}+H/N)\), the average of the absolute truncated
+correlations with two such dual functions at \(mn,m(n+r)\).
+
+For fixed \(n,r\), divide the directions in the two dual
+functions by \(n\) and \(n+r\), respectively.
+Fix the remainders. The quotient directions are in intervals
+of length \(O_s(M)\). At cost
+\(O_s((q^\lambda/M)^{2s+1})\), including the \(m\) average,
+put all variables in the group \(\Z/q^\lambda\Z\), with
+these interval restrictions as weights.
+The cost follows by counting at most \((O(N))^{2s}\)
+remainder tuples against the original normalization
+\(\asymp Y^{2s}\). On the support all the short quotient
+vertices can be read without wrap there.
+Fix the differences of the two lists of quotient directions.
+The product of the two dual functions, with their common
+origin removed, now has one bounded function on each
+nonzero cube vertex \(m+\omega\cdot\mathbf h\), and one
+bounded weight on each direction \(h_j\).
+The origin function is the truncated product on \(m\)
+restricted to its actual interval.
+
+The generalized von Neumann bound is the \(U^s\) norm of
+the origin function. In applying Cauchy--Schwarz, assign
+each nonzero vertex to a slot \(j\) with \(\omega_j=1\).
+Assign the weight of \(h_i\) to a different slot \(j\)
+using \(s\ge2\). In slot \(j\) all these functions are
+invariant when \(m\) and \(h_j\) are shifted by opposite
+amounts. In the coordinates \(m+\sum_i h_i,h_1,\dots,h_s\)
+the slot \(j\) is independent of \(h_j\).
+The \(s\) Cauchy--Schwarz steps therefore give the
+ordinary \(U^s\) cube at the origin.
+Removing its interval indicator costs \(O(\log(2Y))\)
+by Fourier completion, and extending \(n\sim N\) to a full
+period costs \(O(1+q^\lambda/N)\ll H^2\) by positivity.
+
+Multiplying \(m\) by a unit and dividing \(n\) by that unit
+allows an average over the unit multiples of \(r\) without
+changing this full-period \(U^s\) average.
+The unit orbit has index at most a constant times
+\((r,q^\lambda)\) in the additive group, in the sense that
+its size is \(\gg_q q^\lambda/(r,q^\lambda)\).
+Enlarging the shift average to the whole group thus costs
+\(O_q(H)\), after which (by H\"older) the bound is controlled
+by a fixed root of \eqref{eq:mult}.
+Altogether the nontrivial correlation is bounded by a fixed
+power of \(H\) times a fixed negative power of \(Y\), plus
+\(O(H^{-1}+H/N)\).
+Taking the exponent of \(H\) small enough gives a saving
+in the dual estimate. Finally take the normalization exponent
+\(\epsilon'\) sufficiently small to preserve that saving.
+This proves the required Type II bound.
+
+Apply Vaughan's identity as in \cite[\S3.3]{Menon}.
+Take the Vaughan threshold to be a small power of \(X\)
+within the above Type I range, including its square.
+The terms beyond this threshold decompose into \(O(\log^2 X)\)
+Type II boxes with both lengths bounded below by a fixed
+positive power of \(X\). The small-prime cutoff is trivial by
+boundedness and its shorter support. This gives (1) for \(B=1\).
+For boundary weights, split the joint upper endpoints into
+a fixed number of intervals and the lower endpoints into
+classes modulo a fixed power of \(q\). A class indicator is an
+average of linear phases, and interval completion again costs
+only \(O(\log(2X))\). Thus (1) holds for all stated weights.
+
+\section{Applications}
+
+For binary digit sum, adjacent digit product sum and
+consecutive triple digit product sum, the highest nonzero
+mode in a simultaneous Fourier expansion is nonadditive
+after any choices of signs and translations, as in \cite{multi}.
+Theorem~\ref{thm:prime} yields the prime-weighted count of
+any prescribed classes modulo a fixed \(m\) on these three
+arguments, uniformly in the offsets and on any subinterval.
+Its main term is \(m^{-3}\) times the ordinary prime-weighted
+count, with error \(O(X^{1-\eta})\) after reducing \(\eta\).
+Prime powers contribute \(O(X^{1/2}\log^2(2X))\).
+The same statement allows an additional arithmetic
+progression restriction, by averaging additive twists.
+
+For a full pattern vector, let \(H\) denote the fixed
+length-and-divergence kernel of the de Bruijn graph, with
+\(d_0=(m,q-1)\), as in \cite{patterns}.
+On an endpoint and congruence cell compatible with that
+vector, whose modulus includes \(d_0\), the structured Fourier
+terms have value \(d_0/|H|\).
+Every other mode is a nonadditive finite-memory table.
+Thus \(\Lambda\) times the difference from this structured
+density has a power-saving \(U^s\) norm for all fixed \(s\).
+For a fixed finite-complexity system of affine forms, one can
+use this estimate in the generalized von Neumann argument
+of \cite[Theorem 1.4]{Menon}. For compatible cells it gives,
+up to a power error, the product of the specified densities
+times the corresponding prime count in those cells.
+For example this treats simultaneous three-digit pattern
+classes on a three-term progression of primes with local
+conditions supplied by the cells.
+
+\begin{thebibliography}{9}
+\bibitem{Menon} S. Menon, \emph{Gowers uniformity of primes
+with sum-of-digits restrictions},
+\href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}.
+\bibitem{multi} Z. Shen, \emph{Uniformity of products of
+translated digit phases}, Part IV research note.
+\bibitem{patterns} Z. Shen, \emph{Digit-pattern classes and
+Chen representations near powers of the base},
+Part IV research note.
+\end{thebibliography}
+\end{document}
+

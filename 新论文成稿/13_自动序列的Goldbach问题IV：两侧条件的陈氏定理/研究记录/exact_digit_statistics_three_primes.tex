@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\title{Exact local statistics on three prime summands}
+\author{Zihao Shen}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+
+\section{A common base and a fixed odd target}
+
+Fix a common base \(q\ge2\) and put \(X=q^K\). On each side
+\(i=1,2,3\), let \(G_i\) be an integer vector statistic of fixed
+dimension \(d_i\), obtained by summing fixed integer-valued local
+tables over a fixed number of \(K\)-digit tracks. The tracks are
+arbitrary moving translations or reflections modulo \(q^K\).
+Reflect by complementing the table first. Use fixed memory
+\(R\) for all the tables, or pad smaller memories and keep the
+corresponding fixed endpoint terms.
+
+For \(\theta_i\in\T^{d_i}\) the phase of \(\ee(\theta_i\cdot G_i)\)
+is the tuple of the corresponding linear combinations of the
+tables. Assume that its sum is integer additive up to boundary
+only for \(\theta_i=0\) in \(\T^{d_i}\).
+Here integer additivity up to boundary means that the total
+table on a window \((v_0,\ldots,v_R)\) is
+\(c+\lambda v_R+P(v_1,\ldots,v_R)-P(v_0,\ldots,v_{R-1})\)
+with \((q-1)\lambda=0\) in \(\T\), as in \cite{twist}.
+For example the single statistic
+\(\sum_j v_jv_{j+1}\) satisfies this condition in every base,
+because the mixed difference on digits \(0,1\) is \(\theta_i\).
+
+Take \(I_i\subset[2,X]\) inside the \(K\)-digit range and fix
+reduced classes \(b_i\bmod Q_i\). For odd \(N\), write
+\(\mathfrak S\) for the ordinary ternary local product and
+\(\mathfrak J\) for the area of
+\(\{(u_1,u_2)\in I_1\times I_2:N-u_1-u_2\in I_3\}\).
+Write \(\mathfrak J_{\log}\) for the same area integral weighted
+by \(\prod_i(\log u_i)^{-1}\).
+For a uniform \(U_i\in\Z/q^K\Z\), put
+\[
+ d=\sum_i d_i,\qquad
+ \mathbf m_K=(\mathbb E G_i(U_i))_{i=1}^3,\qquad
+ \Gamma_K=\bigoplus_{i=1}^3 K^{-1}\operatorname{Cov}(G_i(U_i)).
+\]
+Let \(g_\Gamma\) be the centered Gaussian density with
+covariance \(\Gamma\).
+
+\begin{theorem}\label{thm:ternaryLLT}
+Assume \(\mathfrak S>0\), \(Q_i\le K^B\), and
+\(\mathfrak J\gg X^2 K^{-C_0}\) for fixed \(B,C_0\).
+There is an \(\eta>0\) such that uniformly over
+the allowed odd targets, offsets, intervals and progressions,
+the number of ordered prime triples with the above conditions and
+\(G_i(p_i)=y_i\) on each side is
+\[
+ \mathfrak S\mathfrak J_{\log}\,K^{-d/2}
+ \left(
+ g_{\Gamma_K}\left(\frac{\mathbf y-\mathbf m_K}{\sqrt K}\right)
+ +O(K^{-\eta})
+ \right)
+ \qquad(\mathbf y\in\Z^d).
+ \tag{1}
+\]
+For sufficiently large \(K\), the matrices \(\Gamma_K\) are uniformly positive definite
+and bounded. The weighted formula has \(\mathfrak J\) in place
+of \(\mathfrak J_{\log}\).
+\end{theorem}
+
+\paragraph{Interior moments.}
+The scalar prime-digit argument of Drmota--Mauduit--Rivat
+uses interior moment comparison \cite[Lemmas 4.5--4.6]{DMR}.
+Here common Fourier frequencies contribute because the
+three prime variables have a prescribed sum.
+Let \(H=\lfloor K^{1/2}\rfloor\), and keep windows fully
+contained in the digit positions \([H,K-H)\).
+Let \(T_0\) be the ordinary count weighted by \(\prod_i\Lambda(n_i)\). Its main term uses the polylogarithmic arcs of \cite{circle}. The larger arcs below only separate shifted frequencies.
+We compare moments under the resulting probability measure on
+ternary representations with the uniform model
+\[
+ U_1,U_2\text{ independent uniform modulo }q^K,\qquad
+ U_3=N-U_1-U_2\bmod q^K.
+ \tag{2}
+\]
+Consider any product of \(k=O(\log K)\) bounded interior local
+factors, assigning each factor to its side. Centered local factors
+are allowed. Pool their starting positions over all three sides.
+Put neighboring positions in the same cluster when their gap
+is at most \(\Delta=\lfloor H/10\rfloor\).
+For a cluster let \(a\) be its lowest starting position and \(b\)
+one plus its highest ending position. The cluster factors on
+side \(i\) give a function \(g_i\) on \(\Z/q^b\Z\), with
+\(g_i=1\) if that side has no factor in the cluster.
+
+A single factor is piecewise constant on translates of a grid,
+with \(O(q^{R+1})\) jumps in its least required period.
+Its normalized Fourier one-norm is \(O(K)\), by summation
+by parts. Periodic lifting leaves that norm unchanged.
+Convolution therefore gives
+\(\|\widehat g_i\|_1\le (C K)^k\). In the larger cluster period
+the total variation of \(g_i\) is
+\(O(C^k k q^{b-a})\), and partial summation also gives
+\[
+ |\widehat g_i(h)|\ll
+ \frac{C^k k q^{b-a}}{|h|_{q^b}}\quad(h\ne0),
+ \qquad |h|_{q^b}=\min_{v\in\Z}|h-vq^b|.
+ \tag{3}
+\]
+These bounds are uniform in all digit translations.
+
+Set \(A=\lfloor a-\Delta/2\rfloor\).
+In this cluster delete a Fourier tuple if any difference
+\(h_i-h_j\) is a nonzero multiple of \(M=q^{b-A}\) modulo \(q^b\).
+The distance of that difference from zero is at least \(M\).
+One of \(|h_i|_{q^b}\) and \(|h_j|_{q^b}\) is therefore at least
+\(M/2\). Freeze the other frequency and sum (3) over its
+translate of \(M\Z/q^b\Z\) with this lower cutoff.
+The resulting cost is \(O(C^k k K q^{A-a})\).
+Sum the other factors by their Fourier one-norms, and take the
+union over clusters and pairs. The deleted mass is
+\(O(\exp(Ck\log K-cH))\).
+
+Write \(\alpha_i\in\T\) for the sum of the surviving cluster
+frequencies on side \(i\). Suppose a pair has different
+frequencies in some cluster and use its highest such cluster.
+Its reduced difference denominator does not divide \(q^A\).
+Thus for some prime \(p\mid q\) its \(p\)-part exceeds
+\(p^{A v_p(q)}\). Earlier clusters have their upper positions
+below \(a-\Delta+R+1\le A\) for large \(K\).
+Their denominators cannot cancel this \(p\)-part. Higher
+clusters give zero difference for this pair. Consequently
+the reduced denominator of \(\alpha_i-\alpha_j\) lies between
+\(q^{c_q H}\) and \(q^{K-H}\) for a fixed \(c_q>0\).
+This argument includes composite bases.
+
+In the ordinary ternary circle calculation take
+\(P=q^{\epsilon_0 H}\) with
+\(\epsilon_0<\min(c_q/3,1/4)\).
+The arcs are \(|\alpha-a/r|\le P/(rX)\) for \(r\le P\).
+Vaughan's bound and the additive expansion of the progression
+restriction give \(O(Xe^{-c_1H})\) off these arcs, uniformly
+for \(Q_i\le K^B\), by first using \(P_0=q^{\epsilon_0 H/2}\)
+and \(P\ge P_0Q_i\). Each unshifted sum has
+\(L^2\) norm \(O(X^{1/2}K)\). If both shifts
+\(\alpha+\alpha_i,\alpha+\alpha_j\) were major, their difference
+would be within \(2P/X\) of a rational of denominator at most
+\(P^2\). Distinct rationals of the indicated denominators are
+at distance at least \(q^H/(XP^2)>2P/X\), and equality would
+give a denominator at most \(P^2<q^{c_qH}\).
+Thus at least one sum is minor at every \(\alpha\). Split
+according to such a sum and apply Cauchy--Schwarz to the other
+two. The corresponding ternary integral is \(O(X^2e^{-c_2H})\).
+
+The remaining configurations have identical frequencies on all
+three sides in each cluster. For a common total frequency
+\(\alpha_*\), the shifted circle integral is exactly
+\(\ee(\alpha_*N)T_0\) by translation. Under (2), additive
+orthogonality gives zero unless the three total frequencies
+coincide, and gives \(\ee(\alpha_*N)\) then.
+Since \(T_0\gg X^2K^{-C}\), the normalized discrepancy of the
+interior products is \(O(\exp(Ck\log K-cH))\).
+Expanding powers of centered sums costs at most \((C K)^k\)
+terms, already of this form. This proves the comparison of
+moments through any fixed multiple of \(\log K\).
+
+\paragraph{Endpoint second moments.}
+In (2) the endpoints of each individual track have centered
+second moment \(O(H+1)\), since a shifted carrier is uniform
+and bounded-memory windows with disjoint digits are independent.
+For the prime measure, fix the summand \(n_i\) and let \(j,k\)
+be the other two indices. Put
+\[
+ M=[Q_j,Q_k],\quad G=(Q_j,Q_k),\quad Q'=[Q_i,G],\qquad
+ V(u)=|I_j\cap(N-u-I_k)|.
+\]
+The fiber is empty unless \(n_i\equiv N-b_j-b_k\pmod G\).
+This gives a single reduced class modulo \(Q'\) together with
+the original condition on side \(i\), by local positivity.
+The positive support \(J_i\subset I_i\) of \(V\) is an interval,
+and \(V\) is nonnegative and concave there. In particular
+\(\max V\le 2\mathfrak J/|J_i|\) and \(|J_i|\gg XK^{-C_0}\).
+
+When \(V(n_i)\ge X^{1/2}\), the other two variables are
+two linear forms with slopes \(M,-M\) in an interval of
+length \(V(n_i)/M\). The classical Selberg upper bound for
+binary Goldbach \cite{Selberg} gives weighted size
+\[
+ \ll \frac{V(n_i)}{M}(\log K)^3+X^{1/2}K^C .
+ \tag{4}
+\]
+For detail, sieve the two forms at primes up to \(X^{c}\)
+for sufficiently small fixed \(c>0\). Outside \(M(N-n_i)\)
+there are two forbidden residues. Primes dividing \(M\)
+may be omitted, losing \(O((\log K)^2)\) by Mertens' bound,
+and the remaining primes dividing \(N-n_i\) have one forbidden residue,
+losing \(O(\log K)\). An identically nonunit form only
+contributes if the prime is the corresponding divisor
+of \(M\). If \(N-n_i\) is odd, a prime in the pair is \(2\)
+and the entire count is absorbed by the error.
+The sieve remainder, small primes, and proper
+prime powers are all absorbed by \(X^{1/2}K^C\).
+Indeed, with \(\nu(p)\) forbidden residues the square-free
+remainder in a parameter interval is \(O(2^{\omega(d)})\).
+The Selberg weights supported on \(d\le z=X^c\) cost at most
+\(z^2(\log z)^C\) against these remainders. The sieve
+denominator is at least a fixed multiple of
+\(\prod_{p\le z^{c'}}(1-\nu(p)/p)^{-1}\) for small fixed \(c'\).
+In its Euler-product expansion the mean of \(\log d\) is
+\(\sum_{p\le z^{c'}}\nu(p)\log p/p\le(\log z)/2\), so at least
+half of the mass lies at \(d\le z\). This proves the required
+upper bound uniformly in the varying slopes.
+For shorter fibers the trivial bound is absorbed by the
+same error. Summing those errors over \(n_i\), even after
+inserting a squared endpoint statistic, gives \(O(X^{3/2}K^C)\).
+
+The arithmetic normalizations cancel the moduli in (4).
+If \(g=(Q_1,Q_2,Q_3)\), then \(MQ'=\prod_i Q_i/g\).
+Using the local lower bound from \cite{circle},
+\[
+ M\varphi(Q')\,\mathfrak S
+ \gg \frac{\varphi(Q')}{Q'}\prod_i\frac{Q_i}{\varphi(Q_i)}
+ \ge 1.
+\]
+It follows that a nonnegative endpoint function of \(n_i\)
+bounded by a fixed power of \(K\) contributes
+to the normalized prime representation measure at most
+\(O((\log K)^3)\) times its one-prime weighted mean in
+\(J_i\) and the reduced class modulo \(Q'\), up to the
+negligible fiber errors. The normalization of this mean is
+\(|J_i|/\varphi(Q')\).
+
+For a bottom word, Brun--Titchmarsh in
+\(\operatorname{lcm}(Q',q^{H+O(R)})\) bounds this mean by a constant times
+the uniform mean over words compatible with the class. Nonreduced
+words only receive powers of the finitely many base primes,
+whose total weight is negligible.
+The ratio of class densities is bounded by \(q/\varphi(q)\).
+Conditional on the first \(D=O(\log K)\) digits, the other
+bottom digits are uniform, including after translation.
+For a top word translate \(J_i\), split at the wrap, and
+cover it by aligned blocks of length \(q^{K-D}\le |J_i|\)
+for \(D=O(\log K)\). Their total length is \(O(|J_i|)\).
+Each top word cuts an interval of length \(Xq^{-H+O(R)}\),
+where Brun--Titchmarsh in the specified residue class at modulus
+\(Q'\) bounds the prime mass by a constant times length
+over \(\varphi(Q')\). Within each aligned block the highest
+\(D\) digits are fixed and the subsequent digits are uniform.
+In both cases fixed digits change the centering by \(O(D)\)
+and the remaining bounded-memory windows have variance \(O(H)\).
+Thus the endpoint second moment under prime representations
+is \(O((H+\log^2 K)(\log K)^3)\).
+The vector bound follows by a fixed sum over tracks.
+
+\paragraph{Gaussian comparison and inversion.}
+The coordinates in (2) are pairwise independent. Therefore
+their covariance is precisely \(K\Gamma_K\).
+For the concentration and the central limit estimate, expose
+the pairs of independent input digits on \(U_1,U_2\) from low
+to high. Changing one input digit can affect a window \(h\)
+positions later only on a set of conditional probability
+\(O(q^{-h})\), up to the fixed memory. For a translated track of \(U_3\), absorb the offset into \(N\).
+With input digits \(x,y\), target digit \(a\) and borrow \(b\),
+the output digit is \(a-x-y-b\bmod q\) and the new borrow is
+\(-\lfloor(a-x-y-b)/q\rfloor\). The borrow lies in \(\{0,1,2\}\).
+After one shared step two borrows differ by at most one. A
+difference of one survives with probability \(1/q\) at each
+subsequent step because \(x+y\bmod q\) is conditionally uniform.
+Complementation leaves this coupling unchanged.
+The Doob increments for the sum of all the local tables
+are bounded. Azuma's inequality gives normalized centered
+moments \(O((C\sqrt k)^k)\), also for the truncated sums.
+
+Truncate each window's carry history to \(C\log K\) digits.
+The probability that any window changes is \(O(K^{-A_0})\)
+for arbitrarily large fixed \(A_0\) by taking \(C\) large.
+Divide into blocks of length \(K^{1/8}\) with guard gaps
+of \(O(\log K)\). The guard terms have centered variance
+\(O(K^{7/8}\log^2 K)\) by finite dependence. Thus the
+normalized characteristic function changes by at most
+\(O(|u|K^{-1/16}\log K)\) upon removing these terms.
+Carry failures give a negligible power error.
+The other blocks are independent, and their total third absolute
+moment is \(O(K^{5/4})\) even by the bound from their lengths.
+Cauchy--Schwarz compares their total covariance with
+\(K\Gamma_K\) at cost \(O(K^{15/16}\log K)\), since the
+full centered sums have variance \(O(K)\).
+Taylor expansion of their characteristic functions therefore
+gives the Gaussian with covariance \(\Gamma_K\) and a power
+error on the normalized Fourier range \(|u|\le C_1\sqrt{\log K}\).
+For a lower covariance bound in any direction, the cyclic
+phase gap of \cite{gap} and the trivial additive kernel give
+\(|\mathbb E\ee(A\,v\cdot G_i(U_i)/\sqrt K)|\le C e^{-cA^2}\)
+for every unit vector \(v\) and fixed \(A\).
+Take \(A\) with this bound below \(1/2\) and use
+\(1-|\mathbb E\ee(Z)|\le2\pi^2\operatorname{Var}(Z)\).
+The upper covariance bound follows from the bounded increments.
+
+Compare characteristic functions of the normalized centered
+interior sums by Taylor expansion of even order
+\(k=C_2\log K+O(1)\), with \(C_2\) sufficiently large.
+The even moment comparison supplies the Taylor remainder bound
+on the prime side as well as on the uniform side.
+The endpoint estimates cost at most
+\(O(|u|((H+\log^2 K)(\log K)^3/K)^{1/2})\) in the
+characteristic function.
+This gives a power error on \(|u|\le C_1\sqrt{\log K}\).
+
+For larger frequencies on the torus use \cite{twist} on a side
+whose parameter \(\theta_i\) is largest. The trivial additive
+kernel gives distance at least \(c|\theta_i|\) from the
+additive subgroup when \(\theta_i\) is represented in the
+centered unit cube, by the finite integer equations defining
+the subgroup. The bound is uniform in the circle frequency.
+Cauchy--Schwarz on the two other prime sums gives an arbitrarily
+large power saving in \(K\) after increasing \(C_1\).
+Fourier inversion and the Gaussian tail bound give (1) in
+the weighted case. The ordinary error for \(T_0\) is smaller
+than the error in (1).
+
+Remove prime powers at a power saving in \(X\).
+For the unweighted statement also discard the region where
+some \(p_i\le X K^{-A_1}\) with fixed \(A_1\) sufficiently
+large. At most \(O(X^2K^{-A_1})\) ordered integer triples
+lie there, with at most \(O(K^3)\) prime weight each.
+On the rest the product of the log weights is
+\((\log X)^3(1+O_{A_1}(\log K/K))\).
+The same split compares \(\mathfrak J_{\log}\) with
+\(\mathfrak J/(\log X)^3\). This proves (1) for true primes.
+
+For \(m\asymp\sqrt K\), discrete Fourier inversion gives
+the count with the three statistics prescribed modulo \(m\),
+divided by \(\mathfrak S\mathfrak J_{\log}\), as
+\[
+ K^{-d/2}\sum_{z\in\Z^d}
+ g_{\Gamma_K}\left(\frac{\mathbf y+mz-\mathbf m_K}{\sqrt K}\right)
+  +O(m^{-d}K^{-\eta}).
+\]
+There are only \(O((\log K)^{d/2})\) low frequencies.
+Use the discrete inversion first with logarithmic weights and then remove the weights as above. The wrapped Gaussian sum follows by Poisson summation
+and is bounded below uniformly after scaling by \(m^d\).
+
+For the binary adjacent-product statistic on each side,
+the mean of each coordinate is \((K-1)/4\).
+One digit-window has variance \(3/16\), the covariance
+of adjacent windows is \(1/16\), and distant windows
+are independent. Thus in this example
+\(\Gamma_K=(5K-7)(16K)^{-1}\operatorname{Id}_3\).
+
+Take \(K=\lceil\log_2 N\rceil\), \(X=2^K\), \(Q_i=1\),
+and all \(I_i=[N/6,N/2]\).
+Every sufficiently large odd \(N\) then has
+\(\gg N^2/(\log N)^{9/2}\) ordered prime representations
+with the number of adjacent \(11\) pairs on every summand
+equal to \(\lfloor(K-1)/4\rfloor\).
+Indeed the real area is \(\asymp N^2\), the ordinary odd local
+factor is bounded below, and the normalized Gaussian is evaluated
+at a point tending to its center.
+
+At \(K=16\), take the three intervals
+\([4X/16,5X/16),[8X/16,9X/16),[10X/16,11X/16)\) and
+the classes \(1\bmod4,1\bmod12,1\bmod20\), respectively.
+The triple \(96259=16829+36469+42961\) has adjacent-product
+count \(4\) on each side.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{DMR} M. Drmota, C. Mauduit and J. Rivat,
+\emph{Primes with an average sum of digits}, Compos. Math.
+145 (2009), 271--292.
+\href{https://doi.org/10.1112/S0010437X08003898}{DOI}.
+\bibitem{Selberg} R.~C. Vaughan, \emph{The Selberg Sieve},
+Math 571, Chapter 4, binary Goldbach application.
+\href{https://personal.science.psu.edu/rcv4/571s25/Class571-04.pdf#page=161}
+{Course notes}.
+\bibitem{gap} Z. Shen, \emph{A quantitative gap for digit phase tables
+and growing pattern moduli on the primes}, Part IV research note.
+\bibitem{circle} Z. Shen, \emph{Three primes with independent
+digit-pattern classes}, Part IV research note.
+\bibitem{twist} Z. Shen, \emph{Quadratic Fourier transfer for moving
+digit statistics and three primes}, Part IV research note.
+\end{thebibliography}
+\end{document}
