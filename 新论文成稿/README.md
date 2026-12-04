@@ -13,13 +13,13 @@
 | 02 | Zeckendorf 数字和的二元 Goldbach 型渐近式 | v1.1.1 | [12](<02_Zeckendorf数字和的二元Goldbach型渐近式/zeckendorf_binary_v1.1.1_submit.pdf>) | L5 | 两席核对，未发现错误。 |
 | 03 | 分形 Goldbach：素数加缺位数字整数 | v3.1.1 | [15](<03_分形Goldbach（十进制缺位数字）/missing_digit_goldbach_v3.1.1.pdf>) | L4–L5 | 两席核对。 |
 | | ***B1 层：每个 N 的 p+P₂，一侧数字条件*** | | | | |
-| 04 | 自动序列的 Goldbach 问题 II：陈氏定理 | v2.0.1 | [111](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.1_main.pdf>) ＋ 补充 [55](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.1_supplement.pdf>) | L3 | 单侧数字条件。N1–N7 换席核对；v2.0.1 起两侧部分移入 13 篇，第 22 节保留两轨 Gowers 工具。 |
+| 04 | 自动序列的 Goldbach 问题 II：陈氏定理 | v2.0.2 | [112](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.2_main.pdf>) ＋ 补充 [55](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.2_supplement.pdf>) | L3 | 单侧数字条件。N1–N7 换席核对；v2.0.1 起两侧部分移入 13 篇，第 22 节保留两轨 Gowers 工具。 |
 | 05 | 大进制下带数字条件的陈氏定理 | v1.0.1 | [76](<05_大进制下带数字条件的陈氏定理（原05与原08合并）/chen_digital_conditions_large_bases_v1.0.1_submit.pdf>) | L4，可能 L3 | 两篇原文各经两席核对，合并衔接已二读。 |
 | 06 | Zeckendorf 数字和的陈氏定理 | v0.2.3 | [37](<06_Zeckendorf数字和的陈氏定理/zeckendorf_chen_v0.2.3_submit.pdf>) | L3 | 关键模块独立重推，未发现缺口，把握约八成。v0.2.3 只改表述。 |
 | | ***B2/B3 层：两侧数字条件*** | | | | |
 | 07 | 自动序列的 Goldbach 问题 III：两侧 Thue–Morse 条件 | v1.1 | [134](<07_自动序列的Goldbach问题III：两侧Thue-Morse条件（C2）/goldbach_automatic_III_C2_v1.1_submit.pdf>) | L3 | 主要定理两席核对。冲 L2（每个 N 的固定 r）的路线挂起。 |
 | 08 | Zeckendorf 数字和两侧条件的 Goldbach 问题 | v0.5.1 | [27](<08_Zeckendorf数字和两侧条件的Goldbach问题/zeckendorf_twosided_goldbach_v0.5.1_submit.pdf>) | L4–L5 | 全文两席核对。 |
-| 13 | 自动序列的 Goldbach 问题 IV：两侧条件的陈氏定理 | v1.0.1 | [41](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.0.1.pdf>) | L2 候选 | 由 04 v1.9.1 的两侧部分拆出。SP1 成稿，SP3 冷读通过，SP4 修订；待专家审。 |
+| 13 | 自动序列的 Goldbach 问题 IV：两侧条件的陈氏定理 | v1.0.2 | [41](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.0.2.pdf>) | L2 候选 | 由 04 v1.9.1 的两侧部分拆出。SP1 成稿，SP3 冷读通过，SP4 修订；待专家审。 |
 | | ***系列之外的短文*** | | | | |
 | 09 | 近似 Cantor 素数 | v2.2.1 | [13](<09_近似Cantor素数/approx_cantor_primes_v2.2.1.pdf>) | 约 L5 | 主体已核对，一处只有梗概。 |
 | 10 | Thue–Morse 导数的 Fourier 性质 | v1.1.1 | [6](<10_Thue-Morse导数的Fourier性质（短文）/tm_derivative_fourier_v1.1.1.pdf>) | L5–L6 | 两席核对。 |
@@ -27,7 +27,7 @@
 | | ***新项目*** | | | | |
 | 12 | Ostrowski 数字与陈氏定理 | 核心稿 | [138](<12_Ostrowski进位谱隙与共振/研究记录/核心稿/核心稿_第01至22章_逐偶陈氏与极薄物理片.pdf>)（原稿 [325](<12_Ostrowski进位谱隙与共振/ostrowski_carry_spectral_gap.pdf>)，证明卷 [560](<12_Ostrowski进位谱隙与共振/chen_exact_rosser_proof_v1.01.pdf>)） | L2 候选 | 核心主链已独立重推，现行 §6–7 和外部输入待终读，由 GPT 维护。 |
 
-2026-12-04 经用户批准安装：04 v2.0.1、新篇 13（IV v1.0.1）、06 v0.2.3。旧版备份在 `chen-claude-team/lead/snapshots/p04_v1.9.1_p06_v0.2.2_before_split_install_2026-12-04/`。
+2026-12-04 经用户批准安装：04 v2.0.1、新篇 13（IV v1.0.1）、06 v0.2.3。旧版备份在 `chen-claude-team/lead/snapshots/p04_v1.9.1_p06_v0.2.2_before_split_install_2026-12-04/`。同日稍后换为 04 v2.0.2（补摘要；04 自己的四部分由 Part I–IV 改称 Part A–D，避免与系列编号混淆）和 13 v1.0.2（引言补一个条件），只改表述。
 
 ## 第 12 篇 · Ostrowski 数字与陈氏定理
 
@@ -62,7 +62,7 @@
 
 ## 第 04 篇 · 自动序列的陈氏定理
 
-**v2.0.1 正式稿（2026-12-04 拆分），主稿 111 页，补充 55 页。** 04 只保留单侧数字条件的结果（到 Theorem E）。第 22 节"Two-track Gowers bounds"保留 Theorem A 的 (A1) 和 §§7、15、18 要用的 12 块两轨工具。两侧部分（原第 22 节其余与第 23 节）移入第 13 篇。拆分经 SP1、SP2 成稿，SP3 冷读，SP4 修订，单侧证明不依赖移出的内容。整篇列 L3。 [04 主稿 PDF（111 页）](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.1_main.pdf>) · [04 补充 PDF（55 页）](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.1_supplement.pdf>) · [SP3 冷读](../chen-claude-team/agents/SP3_p13_coldread/REPORT.md) · [SP4 修订与核对](../chen-claude-team/agents/SP4_split_fixes/REPORT.md)
+**v2.0.2 正式稿（2026-12-04 拆分后再修表述），主稿 112 页，补充 55 页。** 04 只保留单侧数字条件的结果（到 Theorem E）。第 22 节"Two-track Gowers bounds"保留 Theorem A 的 (A1) 和 §§7、15、18 要用的 12 块两轨工具。两侧部分（原第 22 节其余与第 23 节）移入第 13 篇。拆分经 SP1、SP2 成稿，SP3 冷读，SP4 修订，单侧证明不依赖移出的内容。整篇列 L3。 [04 主稿 PDF（112 页）](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.2_main.pdf>) · [04 补充 PDF（55 页）](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.2_supplement.pdf>) · [SP3 冷读](../chen-claude-team/agents/SP3_p13_coldread/REPORT.md) · [SP4 修订与核对](../chen-claude-team/agents/SP4_split_fixes/REPORT.md)
 
 **v1.9.1（拆分前）。** Claude 于 2026-12-04 00:37 GMT 安装，已完成 N1–N7 换席核对。第 23 节在乘法相关进制下给出三档陈氏下界：幂次稀疏例外集外、\((\mathrm{UW})\) 下逐偶，以及 \((\mathrm{MW})\) 下在 \(\mathcal E_\eta\) 外逐偶。第 23.11 节允许一侧完全结构化时使用不同进制。这些两侧结果现在都在第 13 篇。旧版在 `chen-claude-team/lead/snapshots/p04_v1.9.1_p06_v0.2.2_before_split_install_2026-12-04/`。
 
@@ -121,4 +121,4 @@ Claude 03:49 GMT 回传 U3 的新 Type I 可读取模数尺度以下的窗口。
 
 ## 第 13 篇 · 自动序列的 Goldbach 问题 IV：两侧条件的陈氏定理
 
-**v1.0.1，41 页，L2 候选。** 2026-12-04 由第 04 篇 v1.9.1 的两侧部分拆出：Theorem G（非共振模数，满足 (LC) 的每个充分大偶数有两侧条件的 \(p+P_2\)）、共振定理（\(N\notin\mathcal E_\eta\)）、锁定进位障碍、切换的 \(P_4/P_3/P_2\) 各档，以及一般自动序列的两侧结果（\(G_{\rm aut}\)、定义 NR、\(Q_8\) 定理、一侧完全结构化）。数学内容照搬 v1.9.1，新写引言、"从 II 引入的设定与结果"和开放问题。对 04 的 334 处引用已冻结为 II v2.0.1 的编号，可独立编译。SP3 冷读通过，SP4 修订八处文字。对 Thue–Morse，本篇在 \(N\notin\mathcal E_\eta\) 上给 \(P_2\)，强于第 07 篇的 \(P_7\)（例外集定义略有不同）。待人类专家审阅。 [PDF（41 页）](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.0.1.pdf>) · [同版 TeX](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.0.1.tex>) · [拆分方案](../chen-claude-team/lead/SPLIT_PLAN_p04_2026-12-04.md) · [SP3 冷读](../chen-claude-team/agents/SP3_p13_coldread/REPORT.md) · [查新](../chen-claude-team/agents/LIT_IV_novelty/REPORT.md)
+**v1.0.2，41 页，L2 候选。** 2026-12-04 由第 04 篇 v1.9.1 的两侧部分拆出：Theorem G（非共振模数，满足 (LC) 的每个充分大偶数有两侧条件的 \(p+P_2\)）、共振定理（\(N\notin\mathcal E_\eta\)）、锁定进位障碍、切换的 \(P_4/P_3/P_2\) 各档，以及一般自动序列的两侧结果（\(G_{\rm aut}\)、定义 NR、\(Q_8\) 定理、一侧完全结构化）。数学内容照搬 v1.9.1，新写引言、"从 II 引入的设定与结果"和开放问题。对 04 的 334 处引用已冻结为 II v2.0.2 的编号，可独立编译。SP3 冷读通过，SP4 修订八处文字。对 Thue–Morse，本篇在 \(N\notin\mathcal E_\eta\) 上给 \(P_2\)，强于第 07 篇的 \(P_7\)（例外集定义略有不同）。待人类专家审阅。 [PDF（41 页）](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.0.2.pdf>) · [同版 TeX](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.0.2.tex>) · [拆分方案](../chen-claude-team/lead/SPLIT_PLAN_p04_2026-12-04.md) · [SP3 冷读](../chen-claude-team/agents/SP3_p13_coldread/REPORT.md) · [查新](../chen-claude-team/agents/LIT_IV_novelty/REPORT.md)
