@@ -4,7 +4,7 @@
 
 ## 总览：各篇现状
 
-截至 2026-12-04 的正式稿。全部署名 Zihao Shen。点页数打开 PDF；各篇详情见 [README.pdf](README.pdf)。档次按用户的期刊分级表：L1 为 Acta、Annals、Inventiones、JAMS、IHES；L2 为 CPAM、Duke、GAFA、JEMS、AJM；L3 到 L6 依次往下。档次是内部估计。表中的核对都由 AI 席位完成，还没有人类专家审过。
+截至 2026-12-04 的正式稿。全部署名 Zihao Shen。点页数打开 PDF；各篇详情见 [README.pdf](README.pdf)。档次按用户的期刊分级表：L1 为 Acta、Annals、Inventiones、JAMS、IHES；L2 为 CPAM、Duke、GAFA、JEMS、AJM；L3 到 L6 依次往下。档次是内部估计。"L2 候选"指：内容有可能够 L2，但还要专家确认证明无误、期刊认可其分量，所以先记作候选，算不上已经到 L2。表中的核对都由 AI 席位完成，还没有人类专家审过。
 
 | 编号 | 文章 | 版本 | 页数 | 档次 | 现状 |
 |---|---|---|---|---|---|
