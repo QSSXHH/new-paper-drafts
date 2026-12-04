@@ -457,8 +457,8 @@ python -I -B -X utf8 check_adaptive_middle_cap_groups.py
 
 | 文件 | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.70.tex](../研究记录/chen_exact_rosser_proof_v0.70.tex) | 5e968304ca7c89f70e3e6efa22bc432627f468681935f83b54002dcca9b8fa86 |
-| [chen_exact_rosser_proof_v0.70.pdf](../研究记录/chen_exact_rosser_proof_v0.70.pdf) | dfa384ae94b55335709ad5590a8917ba20ab2916553a4e7c8b8058c924ca5e0c |
+| chen_exact_rosser_proof_v0.70.tex（见本地历版） | 5e968304ca7c89f70e3e6efa22bc432627f468681935f83b54002dcca9b8fa86 |
+| chen_exact_rosser_proof_v0.70.pdf（见本地历版） | dfa384ae94b55335709ad5590a8917ba20ab2916553a4e7c8b8058c924ca5e0c |
 | [check_adaptive_middle_cap_groups.py](check_adaptive_middle_cap_groups.py) | f5700c61c0db66ca4a30edeb7ff281e54d5ba87a54c90ba47bb0ac497c1b7af7 |
 | [adaptive_middle_cap_groups_receipt.txt](adaptive_middle_cap_groups_receipt.txt) | da2a711dfde57bb1000bc9f6f3175a0a6583d7e19de722ae2145b4ba4a152b84 |
 
@@ -472,8 +472,8 @@ python -I -B -X utf8 check_colour_fourier_mixing.py
 
 | 文件 | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.71.tex](../研究记录/chen_exact_rosser_proof_v0.71.tex) | 8f550fd471ef744f62f25f589294df174137c57876a3b71cc7deb6e9ad59e267 |
-| [chen_exact_rosser_proof_v0.71.pdf](../研究记录/chen_exact_rosser_proof_v0.71.pdf) | c58d48ab0e243567026ea4dde4e92b20bce129f64f11c642d78e3d062354fcc2 |
+| chen_exact_rosser_proof_v0.71.tex（见本地历版） | 8f550fd471ef744f62f25f589294df174137c57876a3b71cc7deb6e9ad59e267 |
+| chen_exact_rosser_proof_v0.71.pdf（见本地历版） | c58d48ab0e243567026ea4dde4e92b20bce129f64f11c642d78e3d062354fcc2 |
 | [check_colour_fourier_mixing.py](check_colour_fourier_mixing.py) | c022ff43201b59b80fce59a3dfbd3b7e87d87b2eb377195ba0bcdc6eb3a8f8b5 |
 | [colour_fourier_mixing_receipt.txt](colour_fourier_mixing_receipt.txt) | cfef7e8722dacec59dec32e670374ff653b788b0326e814ed691941dca0fcf66 |
 
@@ -487,8 +487,8 @@ python -I -B -X utf8 check_adjacent_pair_colour_mixing.py
 
 | 文件 | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.72.tex](../研究记录/chen_exact_rosser_proof_v0.72.tex) | aa2888b1016ab120f452c21ea6161a0de2ffd72d73c659d92a3189b0c2f5e786 |
-| [chen_exact_rosser_proof_v0.72.pdf](../研究记录/chen_exact_rosser_proof_v0.72.pdf) | a79999d3f765acf7d1ff35e15b5530000bec6ff8cc48d27fa89f3fe4d6f0aae7 |
+| chen_exact_rosser_proof_v0.72.tex（见本地历版） | aa2888b1016ab120f452c21ea6161a0de2ffd72d73c659d92a3189b0c2f5e786 |
+| chen_exact_rosser_proof_v0.72.pdf（见本地历版） | a79999d3f765acf7d1ff35e15b5530000bec6ff8cc48d27fa89f3fe4d6f0aae7 |
 | [check_adjacent_pair_colour_mixing.py](check_adjacent_pair_colour_mixing.py) | 91d458c31f1e66ed42502b273a3123bccdd7bc49ec0130754d9de24b1cee77db |
 | [adjacent_pair_colour_mixing_receipt.txt](adjacent_pair_colour_mixing_receipt.txt) | d42766c6433f4e5275dd33d485f19dac529618b1cb2d6a039a0b44b8a93e0997 |
 | [check_adjacent_middle_cap_joint_colour.py](check_adjacent_middle_cap_joint_colour.py) | 5dc5c36eb6599f9342e01e5de38122a7edb4675186af01af8e1a2d68a16f8a5f |
@@ -503,8 +503,8 @@ python -I -B -X utf8 check_consecutive_exception_triple.py
 
 | 文件 | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.73.tex](../研究记录/chen_exact_rosser_proof_v0.73.tex) | 1d5509459750eb028b8ac70c07d8f043bcf7217bd9f3f212dd48de6f8d752e12 |
-| [chen_exact_rosser_proof_v0.73.pdf](../研究记录/chen_exact_rosser_proof_v0.73.pdf) | a4bbfd59f7802ac6858a94b1a1cf3bcf8fb584b249cc56c5ea7cca3f83f8089c |
+| chen_exact_rosser_proof_v0.73.tex（见本地历版） | 1d5509459750eb028b8ac70c07d8f043bcf7217bd9f3f212dd48de6f8d752e12 |
+| chen_exact_rosser_proof_v0.73.pdf（见本地历版） | a4bbfd59f7802ac6858a94b1a1cf3bcf8fb584b249cc56c5ea7cca3f83f8089c |
 | [check_consecutive_exception_triple.py](check_consecutive_exception_triple.py) | da989f2006cd443b66f6ef0dd798e5ee0d8f58a96a21c745fd8f5af56d7140ca |
 | [consecutive_exception_triple_receipt.txt](consecutive_exception_triple_receipt.txt) | 93e401722434feb8a506516ed62446c46fa97afbf3f3d8c02dfd5c1bdd6b3cf0 |
 | [check_single_middle_cap_colour.py](check_single_middle_cap_colour.py) | b6af029470bc140c3c5ccaf82f4c389c817424483b7bfd1dc196c89b70c339ad |
@@ -520,8 +520,8 @@ python -I -B -X utf8 check_growing_terminal_colour_groups.py
 
 | 文件 | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.74.tex](../研究记录/chen_exact_rosser_proof_v0.74.tex) | d01660806b1ccce219ca98f34071478748d9fabe3aabd5466f200793b2f4583d |
-| [chen_exact_rosser_proof_v0.74.pdf](../研究记录/chen_exact_rosser_proof_v0.74.pdf) | 796a6099ae7317cd7ddb39c631779c04d8a52f1189373bab06297fbbce621ba3 |
+| chen_exact_rosser_proof_v0.74.tex（见本地历版） | d01660806b1ccce219ca98f34071478748d9fabe3aabd5466f200793b2f4583d |
+| chen_exact_rosser_proof_v0.74.pdf（见本地历版） | 796a6099ae7317cd7ddb39c631779c04d8a52f1189373bab06297fbbce621ba3 |
 | [check_growing_terminal_colour_groups.py](check_growing_terminal_colour_groups.py) | f65f38157fc6a2590723ac52a0dc675ef6e652e999bab91571d77e7c8398586c |
 | [growing_terminal_colour_groups_receipt.txt](growing_terminal_colour_groups_receipt.txt) | 7b5217e1f4c2e231d86eb24b2f70758b6f2ee4921efcdbe1acb765b7b0c6b83f |
 
@@ -535,8 +535,8 @@ python -I -B -X utf8 chen_terminal_word_colour_classification_check.py
 
 | 文件 | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.75.tex](../研究记录/chen_exact_rosser_proof_v0.75.tex) | 1e355b2772f97248eb7d2f3c310715ccfc2493ac73f18bdeb62b03b11f2ec56c |
-| [chen_exact_rosser_proof_v0.75.pdf](../研究记录/chen_exact_rosser_proof_v0.75.pdf) | ecdca87f7116bb0e45cfcb14dfafe646ebef4dbb34c47e8636fd9f4597906825 |
+| chen_exact_rosser_proof_v0.75.tex（见本地历版） | 1e355b2772f97248eb7d2f3c310715ccfc2493ac73f18bdeb62b03b11f2ec56c |
+| chen_exact_rosser_proof_v0.75.pdf（见本地历版） | ecdca87f7116bb0e45cfcb14dfafe646ebef4dbb34c47e8636fd9f4597906825 |
 | [chen_terminal_word_colour_classification_check.py](chen_terminal_word_colour_classification_check.py) | 269f94759f06cc4ebec8e53a419217207669498d38452257616716c2fc0fc61a |
 | [chen_terminal_word_colour_classification_receipt.txt](chen_terminal_word_colour_classification_receipt.txt) | 278a3a803855d6fe387a3847ff339f6de2757a81f662c3e5edba5d1f15a238aa |
 | [check_growing_terminal_colour_groups.py](check_growing_terminal_colour_groups.py) | f65f38157fc6a2590723ac52a0dc675ef6e652e999bab91571d77e7c8398586c |
@@ -558,8 +558,8 @@ The replay uses the frozen terminal-word, single-cap and three-cap checks in thi
 | --- | --- |
 | [Composite check](chen_composite_conductor_colour_check.py) | `4d754d437527a707bc5e3d523cad5f92a5b231ae02db420e2cea65fbd00beccd` |
 | [Receipt](chen_composite_conductor_colour_receipt.txt) | `054cdae0a2578f7d2bd622d87cbd8f2f5dfc270c7978cead9c6fa14887db072b` |
-| [v0.76 TeX](../研究记录/chen_exact_rosser_proof_v0.76.tex) | `1b0b36e62d741ac3ce6376a7412b79702ac526312db208e812acac8e08bf31d9` |
-| [v0.76 PDF, 293 pages](../研究记录/chen_exact_rosser_proof_v0.76.pdf) | `4ab568301ad22fed12c96340b4319c994b5aff129755fe10b94c01bac3cbefa1` |
+| v0.76 TeX（见本地历版） | `1b0b36e62d741ac3ce6376a7412b79702ac526312db208e812acac8e08bf31d9` |
+| v0.76 PDF, 293 pages（见本地历版） | `4ab568301ad22fed12c96340b4319c994b5aff129755fe10b94c01bac3cbefa1` |
 
 ## v0.77 · Frequency mixing and growing physical progressions
 
@@ -576,8 +576,8 @@ python -I -B -X utf8 chen_polylog_physical_class_check.py
 | [growing_colour_frequency_receipt.txt](growing_colour_frequency_receipt.txt) | `cdedf08a5a5298a282f69533c89e5b4865f8c763c03bcdbd3c8642db96e4e57e` |
 | [chen_polylog_physical_class_check.py](chen_polylog_physical_class_check.py) | `c1ca1e322952a493ee7ba47af5079291c420ed6bb7f568cbdae5b8e2174adebd` |
 | [chen_polylog_physical_class_receipt.txt](chen_polylog_physical_class_receipt.txt) | `90f4c811f30ee97f966a17ab8828a79137a38c43feb376d861fb1cd101e93d5a` |
-| [chen_exact_rosser_proof_v0.77.tex](../研究记录/chen_exact_rosser_proof_v0.77.tex) | `d659926160f437b3e20eec1d4fbd0ab05e381617f70f5363765893d257dba93b` |
-| [chen_exact_rosser_proof_v0.77.pdf](../研究记录/chen_exact_rosser_proof_v0.77.pdf) | `dcaffc712e6cc73d23dcd5b51ab05eee72aeb2e6b777cf9a791545be9732dc06` |
+| chen_exact_rosser_proof_v0.77.tex（见本地历版） | `d659926160f437b3e20eec1d4fbd0ab05e381617f70f5363765893d257dba93b` |
+| chen_exact_rosser_proof_v0.77.pdf（见本地历版） | `dcaffc712e6cc73d23dcd5b51ab05eee72aeb2e6b777cf9a791545be9732dc06` |
 
 ## v0.78 · Power-size physical progressions and the critical colour law
 
@@ -594,8 +594,8 @@ python -I -B -X utf8 chen_critical_colour_heat_check.py
 | [chen_prime_averaged_physical_class_receipt.txt](chen_prime_averaged_physical_class_receipt.txt) | `e3862e70d1999b4df0cd9599345285b64a48717c502ac64c33093d27686c52d8` |
 | [chen_critical_colour_heat_check.py](chen_critical_colour_heat_check.py) | `d7d573578538e8625be6c5fd5c66abd4a0d5b54dfb3db79bf1ebd8ffa7870b64` |
 | [chen_critical_colour_heat_receipt.txt](chen_critical_colour_heat_receipt.txt) | `5d341b6819af141bf0a09e11d61fc4e163d6e6f7524782e39cddd2cdd5d11775` |
-| [chen_exact_rosser_proof_v0.78.tex](../研究记录/chen_exact_rosser_proof_v0.78.tex) | `e9a3d22a833a78262b1ad73902986fa32abac6239ae01dfefd85345426966e80` |
-| [chen_exact_rosser_proof_v0.78.pdf](../研究记录/chen_exact_rosser_proof_v0.78.pdf) | `8a6114a4279c29664476bed2ca9ef50595aa56717301a37a68117b8df42e6461` |
+| chen_exact_rosser_proof_v0.78.tex（见本地历版） | `e9a3d22a833a78262b1ad73902986fa32abac6239ae01dfefd85345426966e80` |
+| chen_exact_rosser_proof_v0.78.pdf（见本地历版） | `8a6114a4279c29664476bed2ca9ef50595aa56717301a37a68117b8df42e6461` |
 
 ## v0.79 · Growing intrinsic colours and the true heat profile
 
@@ -612,8 +612,8 @@ python -I -B -X utf8 chen_growing_intrinsic_overlay_check.py
 | [growing_intrinsic_colour_transfer_receipt.txt](growing_intrinsic_colour_transfer_receipt.txt) | `bcd94b3140dc3bbe151df94d575772760c4d0182b1e8bf1a95a62ce19a169b9e` |
 | [chen_growing_intrinsic_overlay_check.py](chen_growing_intrinsic_overlay_check.py) | `ba4dd3ccd6fa4fbab80a47967ee5079cdd28081f966a7bed610d22c1a77a45e3` |
 | [chen_growing_intrinsic_overlay_receipt.txt](chen_growing_intrinsic_overlay_receipt.txt) | `2b57e865e25e27efd2afa2c5f6e4b7616af3a38cdb541e9eeccf9c920f437aca` |
-| [chen_exact_rosser_proof_v0.79.tex](../研究记录/chen_exact_rosser_proof_v0.79.tex) | `2a5a2a6f131e42cc09181ab5c9682faa2725a327f993af0464b12ba9986bbbb5` |
-| [chen_exact_rosser_proof_v0.79.pdf](../研究记录/chen_exact_rosser_proof_v0.79.pdf) | `ad3915f3f2edd445dfd25fe23124635372ac33f04bbb74cb34fe8555f1041b6e` |
+| chen_exact_rosser_proof_v0.79.tex（见本地历版） | `2a5a2a6f131e42cc09181ab5c9682faa2725a327f993af0464b12ba9986bbbb5` |
+| chen_exact_rosser_proof_v0.79.pdf（见本地历版） | `ad3915f3f2edd445dfd25fe23124635372ac33f04bbb74cb34fe8555f1041b6e` |
 
 ## v0.80 · Two-scale reflection and arithmetic diagonal concentration
 
@@ -633,8 +633,8 @@ python -I -B -X utf8 check_growing_cap_physical_haar_addendum.py
 | [growing_cap_complement_obstruction_receipt.txt](growing_cap_complement_obstruction_receipt.txt) | `dc663be400232258c7cdb51e03129793610697354ceff9b800a4c7fd05c8ba7a` |
 | [check_growing_cap_physical_haar_addendum.py](check_growing_cap_physical_haar_addendum.py) | `3d7eb54a27f8b4bbf55a9bf91e69fe60767a643d8fabf5eb75244c24e3708847` |
 | [growing_cap_physical_haar_addendum_receipt.txt](growing_cap_physical_haar_addendum_receipt.txt) | `12916a19dfa506141ce7c4c9a81b8a1bc9576bba626b7a6a16208bec5d0122d7` |
-| [chen_exact_rosser_proof_v0.80.tex](../研究记录/chen_exact_rosser_proof_v0.80.tex) | `beebe64800878690031f9b83fc82bbe130206d3c53f06e4c6ca92d25eeeeae5c` |
-| [chen_exact_rosser_proof_v0.80.pdf](../研究记录/chen_exact_rosser_proof_v0.80.pdf) | `3fb0bba8ce82d3272600aee5141f971dd47589cab42523bd13a3a9d084e75a73` |
+| chen_exact_rosser_proof_v0.80.tex（见本地历版） | `beebe64800878690031f9b83fc82bbe130206d3c53f06e4c6ca92d25eeeeae5c` |
+| chen_exact_rosser_proof_v0.80.pdf（见本地历版） | `3fb0bba8ce82d3272600aee5141f971dd47589cab42523bd13a3a9d084e75a73` |
 
 ## v0.81 · 大常帽真筛四分之一窗与近峰
 
@@ -650,8 +650,8 @@ python -I -B -X utf8 check_chen_v081_large_cap_true_near.py
 | [chen_v081_end_block_replay.py](chen_v081_end_block_replay.py) | `b839f1a3ffe5053215c682aa50affe28c3b134ffa6f3f413464c38d117d11efe` |
 | [check_chen_v081_large_cap_true_near.py](check_chen_v081_large_cap_true_near.py) | `546e52e215d625749c13427010065a3f2ab755a0b6dc225eff2eb735a44ce987` |
 | [chen_v081_large_cap_true_near_receipt.txt](chen_v081_large_cap_true_near_receipt.txt) | `ba5965884ddf21e02a49e9443bcf16ccaead3351d889f68830d9af7b1d9b40a0` |
-| [chen_exact_rosser_proof_v0.81.tex](../研究记录/chen_exact_rosser_proof_v0.81.tex) | `cb27ba1943ee07eea15096f98edc268b3061fc45893430cad15d2c6f8bdb61ec` |
-| [chen_exact_rosser_proof_v0.81.pdf](../研究记录/chen_exact_rosser_proof_v0.81.pdf) | `5a31ba85f2c0a81294e3eb665c118e2f5f44c22a510c6fbef059d58f4b4a9387` |
+| chen_exact_rosser_proof_v0.81.tex（见本地历版） | `cb27ba1943ee07eea15096f98edc268b3061fc45893430cad15d2c6f8bdb61ec` |
+| chen_exact_rosser_proof_v0.81.pdf（见本地历版） | `5a31ba85f2c0a81294e3eb665c118e2f5f44c22a510c6fbef059d58f4b4a9387` |
 
 ## v0.82 · Dual-scale tail bounds and pointwise Chen inversion
 
@@ -671,8 +671,8 @@ The first replay checks 61,508 physical column gaps and 110 nested CRT rows. The
 | [check_chen_v082_large_cap_twisted_haar.py](check_chen_v082_large_cap_twisted_haar.py) | `9a71ace4aa1b789348a86a3d00c4cc45ef8ba5e2b1f1cad3fb887cc6c8488b97` |
 | [check_chen_v082_large_cap_all_orders.py](check_chen_v082_large_cap_all_orders.py) | `02c8b0a29777911933a9cd42bffe84f0b55d2b84116996d56d7d4c5cc219eaef` |
 | [chen_v082_large_cap_far_transfer_receipt.txt](chen_v082_large_cap_far_transfer_receipt.txt) | `9d7002a47572a4170cd78c745a5c7444ed4273c2fac7461c86ea433588148d02` |
-| [chen_exact_rosser_proof_v0.82.tex](../研究记录/chen_exact_rosser_proof_v0.82.tex) | `116c4ae7fd28546089419fcab40557cdd26f48e0365c7305ea08f4c6c8a7d680` |
-| [chen_exact_rosser_proof_v0.82.pdf](../研究记录/chen_exact_rosser_proof_v0.82.pdf) | `eef30a30e29cdc4747aada0466f7dd1c18bb1185506fd952f9193fb7165a5699` |
+| chen_exact_rosser_proof_v0.82.tex（见本地历版） | `116c4ae7fd28546089419fcab40557cdd26f48e0365c7305ea08f4c6c8a7d680` |
+| chen_exact_rosser_proof_v0.82.pdf（见本地历版） | `eef30a30e29cdc4747aada0466f7dd1c18bb1185506fd952f9193fb7165a5699` |
 
 ## v0.83 · Varying caps, wrapped local limits and Chen weights
 
@@ -692,8 +692,8 @@ The replays cover 27,656 Haar intersections and 3,348 unequal-cap cube vertices,
 | [check_chen_v083_mixed_cap_wrapped_llt.py](check_chen_v083_mixed_cap_wrapped_llt.py) | `5562a6af32841ab5db00434ddc856cc61bbc9550813d6ecfe2eb328f222eb46a` |
 | [check_chen_v083_adjacent_large_cap_true_sieve.py](check_chen_v083_adjacent_large_cap_true_sieve.py) | `4dca0afc1c23fede0d8a033ebff905fe44d848414b1dd5616781f8c687ba70b8` |
 | [chen_v083_adjacent_large_cap_true_sieve_receipt.txt](chen_v083_adjacent_large_cap_true_sieve_receipt.txt) | `4790c56459a4e4383aae7c5a572b8664fbf86a8fa71329b79ca933c4afc31c6d` |
-| [chen_exact_rosser_proof_v0.83.tex](../研究记录/chen_exact_rosser_proof_v0.83.tex) | `37387617bbaff51d9a70bba47e7577148563fd366baf1beacbeccde082ccc369` |
-| [chen_exact_rosser_proof_v0.83.pdf](../研究记录/chen_exact_rosser_proof_v0.83.pdf) | `72c6e8055a5fa95ef213033862164b3d8ddfa6e4f5c0599cda60f0df858410a7` |
+| chen_exact_rosser_proof_v0.83.tex（见本地历版） | `37387617bbaff51d9a70bba47e7577148563fd366baf1beacbeccde082ccc369` |
+| chen_exact_rosser_proof_v0.83.pdf（见本地历版） | `72c6e8055a5fa95ef213033862164b3d8ddfa6e4f5c0599cda60f0df858410a7` |
 
 ## v0.84 · Conditional lattices and a fixed unbounded numeration
 
@@ -713,8 +713,8 @@ The first script checks 132 unimodular decompositions, 1,980 Gaussian identities
 | [check_chen_v084_multicap_cutoff.py](check_chen_v084_multicap_cutoff.py) | `ac346a6040d3d6de73debc86690eca441894a348b3f9776aec40fdcf284b9f4c` |
 | [check_chen_v084_fixed_unbounded_sieve.py](check_chen_v084_fixed_unbounded_sieve.py) | `1baffbcdcdd83e264b556af47866cfb81fdc483b117902d1bfd687a4338dcde6` |
 | [chen_v084_fixed_unbounded_sieve_receipt.txt](chen_v084_fixed_unbounded_sieve_receipt.txt) | `a246cedcb711891c7f1d30083bb7df8a0f28ee1fd9af29aef202d8a1b1c1f9d7` |
-| [chen_exact_rosser_proof_v0.84.tex](../研究记录/chen_exact_rosser_proof_v0.84.tex) | `c2c16b7a2bf06b60a77fb1e3a1963b70b1248316486e76c9bb896587a5a0351b` |
-| [chen_exact_rosser_proof_v0.84.pdf](../研究记录/chen_exact_rosser_proof_v0.84.pdf) | `278133052427eb9a2edce0edcb8e1abb5b97f815fe2704510043d2292520109d` |
+| chen_exact_rosser_proof_v0.84.tex（见本地历版） | `c2c16b7a2bf06b60a77fb1e3a1963b70b1248316486e76c9bb896587a5a0351b` |
+| chen_exact_rosser_proof_v0.84.pdf（见本地历版） | `278133052427eb9a2edce0edcb8e1abb5b97f815fe2704510043d2292520109d` |
 
 ## v0.85 · Perturbed even targets and removal of the auxiliary modulus
 
@@ -732,8 +732,8 @@ python -I -B -X utf8 check_chen_v085_outer_modulus_summation.py
 | [check_chen_v085_offset_interval_true_sieve.py](check_chen_v085_offset_interval_true_sieve.py) | `d345af95bcf3cc1727187350990bb78efea8b3cfea261591d2c1da0841207b04` |
 | [check_chen_v085_outer_modulus_summation.py](check_chen_v085_outer_modulus_summation.py) | `459366121ffb210a76bb84be6f78b7a707aeccd76875c88fc883f1bc04be8277` |
 | [chen_v085_offset_interval_true_sieve_receipt.txt](chen_v085_offset_interval_true_sieve_receipt.txt) | `e8ef2f64bfeafa6c97b9e15f7ace5ce6d4fe1a7f6ddbda7b1d55924d78748e92` |
-| [chen_exact_rosser_proof_v0.85.tex](../chen_exact_rosser_proof_v0.85.tex) | `74a375f9a1ac743ec24fa3c0402c07bf0c36541b4505ccf1410dd7c5a4128035` |
-| [chen_exact_rosser_proof_v0.85.pdf](../chen_exact_rosser_proof_v0.85.pdf) | `7f02e6b56859fcfb8441a40fcf6452de0aa8d20848b1a4431d6c35446e6eee79` |
+| chen_exact_rosser_proof_v0.85.tex（见本地历版） | `74a375f9a1ac743ec24fa3c0402c07bf0c36541b4505ccf1410dd7c5a4128035` |
+| chen_exact_rosser_proof_v0.85.pdf（见本地历版） | `7f02e6b56859fcfb8441a40fcf6452de0aa8d20848b1a4431d6c35446e6eee79` |
 
 ## v0.86 · Rare carry laws and the upper-block transfer
 
@@ -748,8 +748,8 @@ python -I -B -X utf8 check_chen_v086_upper_offset_carry.py
 
 | File | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.86.pdf](../chen_exact_rosser_proof_v0.86.pdf) | `206a7f6fbd4ef1afec2c0ae987227a03b7d31eb343bb888c629e5cfa3b4ad9d6` |
-| [chen_exact_rosser_proof_v0.86.tex](../chen_exact_rosser_proof_v0.86.tex) | `91ee1e4e4adf5aa54bc6c900e85b5b2820259c8d92511b9118b876a55cc549af` |
+| chen_exact_rosser_proof_v0.86.pdf（见本地历版） | `206a7f6fbd4ef1afec2c0ae987227a03b7d31eb343bb888c629e5cfa3b4ad9d6` |
+| chen_exact_rosser_proof_v0.86.tex（见本地历版） | `91ee1e4e4adf5aa54bc6c900e85b5b2820259c8d92511b9118b876a55cc549af` |
 | [check_chen_v086_minus_one_carry_geometry.py](check_chen_v086_minus_one_carry_geometry.py) | `9435b7b95939d8545b594d9fb6a8658971269f9b89c46dfed39a346fda3d8414` |
 | [check_chen_v086_minus_one_compound_law.py](check_chen_v086_minus_one_compound_law.py) | `16cddcd0f22b2634ae1ef93d5f6efcc28c8a55617d425049b3b2c07c1a8147e1` |
 | [check_chen_v086_poisson_transfer.py](check_chen_v086_poisson_transfer.py) | `24f852b5be0ee6a4774a262c3caea1aa4090ad226b93accf9c7f2e10694a0a88` |
@@ -767,8 +767,8 @@ python -I -B -X utf8 check_chen_v087_typical_midblock_true_sieve.py
 
 | File | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.87.pdf](../chen_exact_rosser_proof_v0.87.pdf) | `595aad5656d54f12ef19d78eb7dafaa78b64d18907df5941b2cdccb966145665` |
-| [chen_exact_rosser_proof_v0.87.tex](../chen_exact_rosser_proof_v0.87.tex) | `e95bd950afcc010dc136d8b784e715a21dac954664f124aa9021cc070402d74e` |
+| chen_exact_rosser_proof_v0.87.pdf（见本地历版） | `595aad5656d54f12ef19d78eb7dafaa78b64d18907df5941b2cdccb966145665` |
+| chen_exact_rosser_proof_v0.87.tex（见本地历版） | `e95bd950afcc010dc136d8b784e715a21dac954664f124aa9021cc070402d74e` |
 | [check_chen_v087_middle_offset_geometry.py](check_chen_v087_middle_offset_geometry.py) | `b03c469b805a3e68ea2c9ad6776c42833a799d3793a171490d3a40fa9defac48` |
 | [check_chen_v087_typical_midblock_true_sieve.py](check_chen_v087_typical_midblock_true_sieve.py) | `c85dcea3e4de17b4729e15a5ac1c99d4ea12b8203630dc8c8e20a9369d0601fc` |
 | [chen_v087_typical_midblock_true_sieve_receipt.txt](chen_v087_typical_midblock_true_sieve_receipt.txt) | `6400f9de78d0405c60b4fd0eb63f562d8e2eae0006892c725ddbbd9d243b9bfe` |
@@ -786,8 +786,8 @@ python -I -B -X utf8 check_chen_v088_exact_reference_sieve.py
 
 | File | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.88.tex](../chen_exact_rosser_proof_v0.88.tex) | `883966f168c71c80b810ad2f7adb56205c034f72b7db5682069d80f20670b147` |
-| [chen_exact_rosser_proof_v0.88.pdf](../chen_exact_rosser_proof_v0.88.pdf) | `9f73f6e3afde9914c9714960786aa2df8c8560fbdb4b95ad1cf1ba1a7322e200` |
+| chen_exact_rosser_proof_v0.88.tex（见本地历版） | `883966f168c71c80b810ad2f7adb56205c034f72b7db5682069d80f20670b147` |
+| chen_exact_rosser_proof_v0.88.pdf（见本地历版） | `9f73f6e3afde9914c9714960786aa2df8c8560fbdb4b95ad1cf1ba1a7322e200` |
 | [check_chen_v088_true_reflection_width_chain.py](check_chen_v088_true_reflection_width_chain.py) | `2228aeca52c1814a47d3a94745fe64e3dd5b1544bde63e99cd5044b54561eedf` |
 | [check_chen_v088_short_width_chain_threshold.py](check_chen_v088_short_width_chain_threshold.py) | `363a8dfc9e8e4c0861bf20caf61bb1980d6de15d6dfa733d9ac19921ac052867` |
 | [check_chen_v088_critical_width_chain_audit.py](check_chen_v088_critical_width_chain_audit.py) | `8b733e09a57c2a9850da321eaf3620e8ed95aff001eb2b1cb3c876a5cc328e27` |
@@ -807,8 +807,8 @@ python -I -B -X utf8 check_chen_v089_bounded_defect_width.py
 
 | File | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.89.tex](../chen_exact_rosser_proof_v0.89.tex) | `b959dfc194c0c50d8a401ed214f9770e777f0ead3a38f73d7accfa8ccbba95e7` |
-| [chen_exact_rosser_proof_v0.89.pdf](../chen_exact_rosser_proof_v0.89.pdf) | `83d6461934282264e68d04e88eadf602b3a09a4bfd1491cf4df56a060bddf229` |
+| chen_exact_rosser_proof_v0.89.tex（见本地历版） | `b959dfc194c0c50d8a401ed214f9770e777f0ead3a38f73d7accfa8ccbba95e7` |
+| chen_exact_rosser_proof_v0.89.pdf（见本地历版） | `83d6461934282264e68d04e88eadf602b3a09a4bfd1491cf4df56a060bddf229` |
 | [v089_check_deterministic_wide_cap_true_sieve.py](v089_check_deterministic_wide_cap_true_sieve.py) | `e895750d4297e606c978af03893b29d32c7548d3db1c232a0818532d986b842e` |
 | [check_chen_v089_bounded_defect_width.py](check_chen_v089_bounded_defect_width.py) | `e575f4d4759f2463e6005fb5111374e30a545406be624ddcb34d8c9bf822776d` |
 | [v089_nt_replay_receipt.txt](v089_nt_replay_receipt.txt) | `905fc2a042e6b9b56dc3824019c8ed2712b7b14404132cc543841c8909e24c39` |
@@ -826,8 +826,8 @@ python -I -B -X utf8 check_chen_v090_sparse_cap_residue.py
 
 | File | SHA-256 |
 | --- | --- |
-| [chen_exact_rosser_proof_v0.90.tex](../chen_exact_rosser_proof_v0.90.tex) | `66627aa148f8f047c762130c24d0f9aa746af231a165f020735a581061543693` |
-| [chen_exact_rosser_proof_v0.90.pdf](../chen_exact_rosser_proof_v0.90.pdf) | `cf13f2b5d079ddc7f2072b68a2fd9730ed88bea7bcdeb1e85fc7f79c3aaebbb5` |
+| chen_exact_rosser_proof_v0.90.tex（见本地历版） | `66627aa148f8f047c762130c24d0f9aa746af231a165f020735a581061543693` |
+| chen_exact_rosser_proof_v0.90.pdf（见本地历版） | `cf13f2b5d079ddc7f2072b68a2fd9730ed88bea7bcdeb1e85fc7f79c3aaebbb5` |
 | [check_chen_v090_exact_diagonal_resonant_sieve.py](check_chen_v090_exact_diagonal_resonant_sieve.py) | `8513a14d18d8135e51c1364fd71c1553cf63b80ac180e1b86976fbe285c3a7f5` |
 | [check_chen_v090_sparse_cap_residue.py](check_chen_v090_sparse_cap_residue.py) | `97e80a294191119f2480fc048d5002add5be380615ba0a2ff9ca3e96d8685185` |
 | [v090_nt_replay_receipt.txt](v090_nt_replay_receipt.txt) | `da80addef6f056fd48a9c4d372f598f8e64789667ff533b56038e779091f8343` |
@@ -972,7 +972,7 @@ Finite replays test the identities, examples and exponent margins listed here.
 
 在工作区根目录运行 `python -E -s -B -X utf8 '研究接手/二读/check_chen_core04_small_defects.py'`。脚本使用同目录的 continued-fraction 复算模块，以整数和有理数核 2,010 个缺陷坐标、2,400 个切口相位恒等式和 800 个中点边带。复算的范围是命题 4.3 的离散与代数输入。格胞积分和谱下界由论文正文证明。 [幅值脚本](../../../研究接手/二读/check_chen_core04_small_defects.py) · [真柱与短末 cap 脚本](../../../研究接手/二读/check_sparse_cap_integer_resonance.py)
 
-本轮重跑原标记脚本，41,280 个顶点和 480 个质量比较通过。短末 cap 脚本通过 6,142 个切层，其中 3,020 次实际缩 cap。核心稿 TeX 单文件三遍编译，定理 1.1、命题 4.3 和定理 8.10 分别在第 2、20、63 页。 [64 页核心稿 PDF](../研究记录/核心稿/核心稿_第01至08章_逐偶陈氏主定理.pdf) · [同版 TeX](../研究记录/核心稿/核心稿_第01至08章_逐偶陈氏主定理.tex) · [原标记复算](../../../研究接手/二读/check_cap_marker_reflection.py)
+本轮重跑原标记脚本，41,280 个顶点和 480 个质量比较通过。短末 cap 脚本通过 6,142 个切层，其中 3,020 次实际缩 cap。核心稿 TeX 单文件三遍编译，定理 1.1、命题 4.3 和定理 8.10 分别在第 2、20、63 页。 64 页核心稿 PDF（见本地历版） · 同版 TeX（见本地历版） · [原标记复算](../../../研究接手/二读/check_cap_marker_reflection.py)
 
 | 文件 | SHA-256 |
 | --- | --- |
@@ -982,7 +982,7 @@ Finite replays test the identities, examples and exponent margins listed here.
 
 ## 第 1–10 章核心稿 · 增长位置类和余商
 
-在工作区根目录运行 `python -E -s -B -X utf8 '研究接手/二读/check_chen_resonant_position_quotient.py'`。精确核了 24 组余商阶、71,680 个 Zeckendorf 真实数字向量和 552 个两半圆交长。复算覆盖奇异和非奇异周期。增长区间的谱估计、线性核和陈氏权比较由正文给出。三遍编译 83 页，定理 9.6、10.6、推论 10.8 分列第 73、81、82 页。 [83 页核心稿 PDF](../研究记录/核心稿/核心稿_第01至10章_逐偶陈氏与共振.pdf) · [同版 TeX](../研究记录/核心稿/核心稿_第01至10章_逐偶陈氏与共振.tex) · [复算脚本](../../../研究接手/二读/check_chen_resonant_position_quotient.py)
+在工作区根目录运行 `python -E -s -B -X utf8 '研究接手/二读/check_chen_resonant_position_quotient.py'`。精确核了 24 组余商阶、71,680 个 Zeckendorf 真实数字向量和 552 个两半圆交长。复算覆盖奇异和非奇异周期。增长区间的谱估计、线性核和陈氏权比较由正文给出。三遍编译 83 页，定理 9.6、10.6、推论 10.8 分列第 73、81、82 页。 83 页核心稿 PDF（见本地历版） · 同版 TeX（见本地历版） · [复算脚本](../../../研究接手/二读/check_chen_resonant_position_quotient.py)
 
 | 文件 | SHA-256 |
 | --- | --- |

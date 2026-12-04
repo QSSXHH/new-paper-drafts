@@ -68,7 +68,11 @@ def main():
     blocks_of = run_path(str(root / PARSER_PATH))["blocks_of"]
     revisions = []
     for rel, expected in SOURCES:
-        data = (root / rel).read_bytes()
+        source = root / rel
+        if not source.is_file():
+            archive = root / "研究归档/第12篇历版"
+            source = archive / rel.relative_to(PROJECT)
+        data = source.read_bytes()
         assert sha256(data).hexdigest() == expected, rel
         lines = data.decode("utf-8").splitlines()
         revisions.append((lines, blocks_of(lines)))

@@ -109,7 +109,7 @@ P_{100}(L,t)&=L^4-(2+u)L^3-2L^2+(2+u)L+u^3-u^2-2u+1.
 \lambda=\max_{a=1,2}\|\theta_a\|^2,
 \]
 
-其中 \(b>0\) 固定。两项输入分别见 `thm:structural-reflected-cubes` 证明的真实柱公式和 `eq:zeckendorf-all-order-gowers`。[v0.51 技术稿](/E:/code/chen/新论文成稿/12_Ostrowski进位谱隙与共振/研究记录/chen_exact_rosser_proof_v0.51.tex)
+其中 \(b>0\) 固定。两项输入分别见 `thm:structural-reflected-cubes` 证明的真实柱公式和 `eq:zeckendorf-all-order-gowers`。[v0.51 技术稿](../../研究归档/第12篇历版/研究记录/chen_exact_rosser_proof_v0.51.tex)
 
 ### 指数混合
 
