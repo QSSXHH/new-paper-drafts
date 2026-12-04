@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cA}{\mathcal A}
+\setlength{\emergencystretch}{1em}
+\title{A full binary digit sum in a prescribed large Goldbach class}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+Fix \(2/3<\vartheta<253/347\), write \(L=\log X\), and let
+\(D=2^h\le X^\vartheta\) with \(h\ge1\) and \(Y=X/D\).
+Take a prescribed even class \(r\bmod D\), and consider targets
+\(N\in[X,2X]\) in that class. Let \(\mathfrak S(N)\) denote the
+ordinary binary Goldbach singular series. Write \(s_2(n)\) for
+the full binary digit sum, \(t(n)=(-1)^{s_2(n)}\), and put
+\[
+ K=\lceil\log_2(XL^3)\rceil,\qquad
+ \mu=(K+1)/2,\qquad \Gamma=(K-1)/(4L).
+\]
+The proof uses the ordinary smooth-modulus fold of
+\cite[Theorem~1]{fold}, with the public Dirichlet \(7/8\) input
+\cite{seven}. All power-saving constants may depend on the
+strict gap between \(\vartheta\) and \(253/347\).
+
+\begin{theorem}[One exact full-word marginal]\label{thm:local}
+Fix \(0<\delta<1/12\). For every \(A>0\), outside
+\(O_A(Y\exp(-A L^\delta))\) targets in the stated class, the
+number of ordered true-prime pairs with \(p_1+p_2=N\) and
+\(s_2(p_1)=y\) is, simultaneously for all integer \(y\),
+\[
+ \frac{(N-1)\mathfrak S(N)}{L^{5/2}}
+ \left[g_\Gamma\!\left(\frac{y-\mu}{\sqrt L}\right)
+                  +O_A(L^{-\eta})\right]
+\]
+for some \(\eta>0\), where \(g_\Gamma\) is the centered normal
+density of variance \(\Gamma\). With weights \((\log p_1)(\log p_2)\)
+replace \(L^{-5/2}\) by \(L^{-1/2}\). The same holds with the
+exact value prescribed on \(p_2\).
+\end{theorem}
+
+For a second result choose a fixed \(0<\sigma<(1-\vartheta)/4\).
+Let \(P_*\) be a set of positions in \([u,v)\), where
+\(u=\lceil\sigma\log_2 X\rceil\) and
+\(v=\lfloor\log_2Y-\sigma\log_2X\rfloor\).
+For an observation function \(W:\{0,1\}^{|P_*|}\to\mathbb C\)
+with \(|W|\le1\), put \(G(n)=W(d_{P_*}(\lfloor n/D\rfloor))\).
+Write \(\langle W\rangle\) for the mean over uniformly independent
+bits at the selected positions.
+
+\begin{theorem}[A full parity against selected upper positions]\label{thm:mask}
+There exist \(\kappa,c>0\), depending only on \(\vartheta,\sigma\),
+such that the following holds for \(|P_*|\le\kappa\log_2 X\).
+For any fixed \(W\), outside \(O(YX^{-c})\) targets in the
+prescribed class, and for \(e=0,1\), one has
+\[
+ \sum_{p_1+p_2=N}(\log p_1)(\log p_2)
+                1_{s_2(p_1)\equiv e\ (2)}G(p_2)
+ =\frac12\langle W\rangle(N-1)\mathfrak S(N)+O(X^{1-c}).
+ \tag{1}\label{eq:mask-main}
+\]
+For all exact digit patterns on all such sets of positions one
+may take a common exceptional set, after reducing \(\kappa,c\).
+Each of these patterns gives \(\gg X 2^{-|P_*|}/L^2\) unweighted
+representations for each parity, on the good targets.
+\end{theorem}
+
+\section{The one-sided folded comparison}
+
+For a function on the physical frequency circle put
+\[
+ \cA_D H(\alpha)=\left(D^{-1}\sum_{j\bmod D}|H(\alpha+j/D)|^2\right)^{1/2}.
+\]
+Write \(M_D\) for the ordinary smoothed principal model, with
+quotient arc parameter \(P\). Initially the folded theorem gives
+\(P=X^{\rho_0}\) for a small fixed \(\rho_0>0\). At any smaller
+parameter \(2\le P\le X^{\rho_0}\), the discarded layer has
+folded norm \(O(X L^C/(\sqrt D P))\). This uses the prime-to-\(D\)
+center denominator \(s\) and the bound
+\(|V(\lambda)|\ll X/(1+X|\lambda|)\) for the physical offset.
+In fact, its lift norm is
+\[\frac{|V(\lambda)|\,|\mu_{\rm M}(s)|}{\sqrt{\varphi(D)}\varphi(s)}\]
+for \((s,D)=1\), and the model vanishes on the other quotient
+arcs \cite[Equation~(4)]{fold}. Either \(s>P\), or else the
+discarded offset has \(X|\lambda|>P/s\).
+
+For \(D=2^h\), each nonzero physical principal center has
+denominator \(s\) or \(2s\) with \(s\le P\) odd. Its coefficient
+has absolute value \(\varphi(s)^{-1}\) or \(\varphi(2s)^{-1}\).
+Counting the centers at each denominator and integrating
+\(X/(1+X|\lambda|)\) proves
+\begin{equation}\label{eq:l1model}
+                              \|M_D\|_1\ll PL^C.
+\end{equation}
+
+Let \(S\) be the Fourier sum on true primes in \([2,2X]\)
+with log weights, with or without the factor \(e^{-p/X}\).
+We may write \(S=M+E\), with
+\begin{equation}\label{eq:separation}
+ \|M\|_1\ll PL^C,\qquad
+ \|\cA_D E\|_\infty\ll \frac X{\sqrt D}L^C
+                                (X^{-\eta_0}+P^{-1}).
+\end{equation}
+To include the cutoff, complete its multiplier on an integer
+cycle of length \(\asymp XL^2\). The indicator of \([2,2X]\), or
+its product with \(e^{n/X}\), has bounded variation and normalized
+discrete Fourier one-norm \(O(L)\). Apply the completion to the
+smoothed model and to its error. The folded model norm is uniform
+under physical frequency translation; the smoothed tails beyond
+the cycle are negligible. Removing proper prime powers costs at
+most \(O((X^{3/4}/\sqrt D)L^C)\) in row two-norm, by using their
+total weight \(O(\sqrt X L^C)\) and a row bound \(O(YL^C)\).
+Their contribution can be included in \(E\).
+
+The projection onto target coefficients in \(r\bmod D\) is
+\[
+ \mathcal P_r J(\alpha)=D^{-1}\sum_{j\bmod D}\e(-rj/D)J(\alpha+j/D).
+\]
+Hence for two physical sums \(H,E\),
+\begin{equation}\label{eq:projection}
+ \left\|[HE]^\wedge(N)\right\|_{\ell^2_{N\equiv r(D)}}
+       \le\|\cA_D E\|_\infty\|H\|_2.
+\end{equation}
+For the model, use the pointwise coefficient bound
+\(|[HM]^\wedge(N)|\le\|H\|_\infty\|M\|_1\). This bound pays only
+the physical principal denominators \(s,2s\), independently
+of the size of the target modulus.
+
+For the full digit phase \(H_\omega\) on the primes, the
+single-base digit prime estimate gives
+\begin{equation}\label{eq:digital}
+        \|H_\omega\|_\infty\ll XL^C\exp(-c\|\omega\|_{\T}^2L),
+                     \qquad \|H_\omega\|_2\ll \sqrt X L^C.
+\end{equation}
+One can use \cite[Theorem~1]{twist} with a single digit table.
+Exponential smoothing is harmless by partial summation.
+Equations \eqref{eq:separation}--\eqref{eq:digital} give
+\begin{equation}\label{eq:row}
+ \|[H_\omega S]^\wedge\|_{\ell^2_{N\in[X,2X],\,N\equiv r(D)}}
+ \ll X\sqrt Y L^C
+    \left(X^{-\eta_0}+P^{-1}+P\exp(-c\|\omega\|_{\T}^2L)\right).
+\end{equation}
+
+\section{Exact inversion for one full digit sum}
+
+Use the smoothed weighted count initially, with the deterministic
+factor \(e^{-N/X}\). Set \(J=K-h\). In a compatible low split
+\(a,b=r-a\bmod D\), the first upper word in the integer carrier
+is uniform \(U\bmod 2^J\), independent of the low word \(A\).
+The low word is uniform over the odd residues. Thus the full
+integer distribution on the first side is exactly
+\(1+\operatorname{Bin}(K-1,1/2)\).
+
+The low-angle proof of \cite[Sections~3--5]{power} transfers
+its moments on this prescribed class using just the ordinary
+folded model. We record the application. Keep every lower bit,
+and at first discard the first and last \(H=\lfloor\sqrt L\rfloor\)
+bits of the upper word. A lower-word monomial is an allowable
+weight on \(a\). For an interior monomial pool the digit
+positions at gaps \(\lfloor H/10\rfloor\), and remove nonzero
+cluster frequencies with denominator dividing the power of two
+ending halfway into the preceding gap. The variation at the
+earliest digit bounds their Fourier mass by
+\(\exp(-cH+O(k\log L))\) for total degree \(k\).
+The largest remaining nonzero cluster then supplies a denominator
+between \(\exp(cH)\) and \(2^{J-H}\ll YL^3 2^{-H}\).
+With a quotient arc cutoff \(e^{c_1H}\), \(c_1\) small, a shift
+by this frequency cannot put both ordinary factors on major
+arcs. The row sup norm on the minor side and the integrated
+row norm on the other give \(X\sqrt Y\exp(-c'H)\) in target
+two-norm after the Fourier costs for \(k=O(L^\delta)\).
+The remaining zero frequency supplies the uniform upper-word
+expectation. The ordinary weighted split formula of
+\cite[Equation~(6)]{power}, which also uses only the ordinary
+folded model, supplies the independent uniform odd lower word.
+
+The endpoint estimate is the same in this modulus range.
+Each bottom end word is a union of at most \(D\) progressions
+modulo \(D 2^H\), still bounded away from \(X\) by a fixed power.
+Each top end word is an interval of length \(O(XL^3 2^{-H})\).
+Brun--Titchmarsh bounds their prime log weights by the integer
+cell masses up to a fixed logarithmic factor. Jensen's
+inequality in each target representation measure, and the
+complementary prime weight \(O(Y)\) modulo \(D\), give a
+conditional endpoint second moment \(O(L^{1/2+2\delta})\) off
+\(O(Y\exp(-c L^\delta\log L))\) targets, taking an even moment
+of order \(\asymp L^\delta\). Here the ordinary weighted count
+is \(\gg X\) off \(O(Y\exp(-cH))\) targets.
+
+For \(u=\omega\sqrt L\), Taylor expansion through order
+\(C L^\delta\) compares the centered characteristic function
+on \(|u|\le C_2 L^{\delta/2}\) with the integer binomial carrier.
+Take \(C\) sufficiently large in terms of \(C_2\).
+The endpoint change in this region is
+\(O(|u| L^{-1/4+\delta})\), and the binomial characteristic
+function has its Gaussian expansion there by the cosine
+product. The integrated error on the rescaled interval is
+\(O(L^{-\eta})\) for \(\delta<1/12\), after the \(L^{-1/2}\)
+Jacobian for digit inversion. In the complement take
+\(P=\exp(c_2L^\delta)\) in \eqref{eq:row}. First choose \(c_2\)
+large in terms of \(A\), and then \(C_2\) large in terms of
+\(c_2,A\). The coefficient norm integrated on the remaining
+digit circle is at most \(X\sqrt Y\exp(-C_3 L^\delta)\), with
+\(C_3\) as large as needed. Markov gives the stated exceptional
+count, with a set independent of the requested digit value.
+The ordinary main term, after dividing by \(e^{-N/X}\), is
+\((N-1)\mathfrak S(N)\). This proves the weighted local formula.
+Discarding a summand below \(X L^{-10}\) costs \(O(XL^{-8})\)
+in weighted count per target. The remaining prime logarithms
+are \(L+O(\log L)\). Removing them proves Theorem~\ref{thm:local}.
+
+\section{Full parity against a sparse-position observation}
+
+Write \(Q=2^v\) and \(F(k)=W(d_{P_*}(k))\), read modulo \(Q\).
+The shifted-grid Fourier one-norm for selected digits and free
+runs from \cite[Section~1]{masks} gives
+\[
+ \|\widehat F\|_1\le\exp\left(C(m+1)\log\left(2+\frac{L}{m+1}\right)\right),
+                   \qquad m=|P_*|.
+\]
+For a general observation, expand it in the at most \(2^m\)
+specified patterns and absorb this factor in \(C\).
+On the physical group of size \(DQ\) we have \(G(a+Dk)=F(k)\).
+Its coefficient at \(b+Qj\) is
+\[
+ \widehat G(b+Qj)=\widehat F(b)\,
+                D^{-1}\sum_{a<D}\e(-(j+b/Q)a/D).
+\]
+The one-norm over \(j\bmod D\) of the Dirichlet factor is
+\(O(1+\log D)\), uniformly in \(b\). Thus the physical
+multiplication by \(G\) adds at most \(O(L\|\widehat F\|_1)\)
+to the model and error factors of \eqref{eq:separation}, by
+expanding the multiplication into physical frequency shifts.
+
+Take the first phase at \(\omega=1/2\). In \eqref{eq:digital}
+it has a fixed power saving. Choose \(P=X^\rho\) with \(\rho\)
+small compared to both that saving and the ordinary fold
+cutoff exponent, and choose \(\kappa\) so small that the
+observation Fourier costs leave a fixed power in both parts
+of \eqref{eq:row}. The signed count with \(t(p_1)G(p_2)\) has
+norm \(O(X\sqrt Y X^{-c_1})\) on the prescribed target class.
+For the unsigned count use \cite[Theorem~1]{masks} with the
+first position set empty. Given the lower split and target,
+the second upper word is conditionally uniform, so its
+observation expectation is \(\langle W\rangle\). Splitting the
+parity indicator into \((1+(-1)^e t)/2\) now gives
+\eqref{eq:mask-main} by Chebyshev. The number of exact digit
+patterns on such sparse position sets is bounded by the same
+entropy expression. Decrease \(\kappa\) to pay its union bound.
+For a specified pattern the mean is \(2^{-m}\), which
+dominates the power error after a further decrease of \(\kappa\).
+Using \((\log p_1)(\log p_2)\le(\log(2X))^2\) then proves
+the claimed unweighted lower bound.
+
+\section*{Boundary of the one-sided argument}
+
+The parity mask on the second upper word is allowed here on
+a sufficiently sparse collection of bits. For two full
+Thue--Morse phases the model replacement would require a
+separate estimate for the two digital discrepant factors.
+The positive bounded-weight example of \cite[Section~3]{masks}
+shows that the ordinary folded estimate and the smaller
+modulus digital bound cannot supply that estimate by themselves.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{fold} Z. Shen, \emph{Folded prime sums past the
+two-thirds scale}, Part II research note.
+\bibitem{power} Z. Shen, \emph{Exact digit statistics of two
+primes in power target classes}, Part IV research note.
+\bibitem{masks} Z. Shen, \emph{Prescribed digit positions on two
+prime summands in large target classes}, Part IV research note.
+\bibitem{twist} Z. Shen, \emph{Quadratic Fourier transfer for
+moving digit statistics and three primes}, Part IV research note.
+\bibitem{seven} OpenAI, \emph{Nonvanishing of Dirichlet
+L-functions to the right of seven eighths},
+\href{https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{public Lean statement}.
+\end{thebibliography}
+\end{document}

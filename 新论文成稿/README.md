@@ -9,7 +9,7 @@
 | 编号 | 文章 | 版本 | 页数 | 档次 | 现状 |
 |---|---|---|---|---|---|
 | | ***A 层：素数加带数字条件的整数，或几乎所有 N*** | | | | |
-| 01 | 自动序列的 Goldbach 问题 I（根文章） | v0.7.3 | [53](<01_自动序列的Goldbach问题I（起始性文章）/goldbach_automatic_I.pdf>) | 目标 L3 | 全文两席核对（含新 §6）。v0.7.3 只把 §6 标题改为 "Proof of Theorem C"。 |
+| 01 | 自动序列的 Goldbach 问题 I（根文章） | v0.7.4 | [53](<01_自动序列的Goldbach问题I（起始性文章）/goldbach_automatic_I.pdf>) | 目标 L3 | 全文两席核对（含新 §6）。v0.7.4 为上 Zenodo 而改附录 B 与 [15]（DOI 10.5281/zenodo.24819962，待用户发布）；GitHub 公开库已开。 |
 | 02 | Zeckendorf 数字和的二元 Goldbach 型渐近式 | v1.1.1 | [12](<02_Zeckendorf数字和的二元Goldbach型渐近式/zeckendorf_binary_v1.1.1_submit.pdf>) | L5 | 两席核对，未发现错误。 |
 | 03 | 分形 Goldbach：素数加缺位数字整数 | v3.1.1 | [15](<03_分形Goldbach（十进制缺位数字）/missing_digit_goldbach_v3.1.1.pdf>) | L4–L5 | 两席核对。 |
 | | ***B1 层：每个 N 的 p+P₂，一侧数字条件*** | | | | |
