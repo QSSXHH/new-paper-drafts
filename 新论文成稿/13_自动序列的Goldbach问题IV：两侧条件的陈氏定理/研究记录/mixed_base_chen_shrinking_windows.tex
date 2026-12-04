@@ -1,0 +1,418 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=23mm,right=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Shrinking mixed-base digit-sum windows in Chen's theorem},pdfauthor={Zihao Shen}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Gam}{\gamma_2}
+\title{Shrinking mixed-base digit-sum windows in Chen's theorem}
+\author{Zihao Shen}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We obtain Chen representations at every sufficiently large even
+target in two shrinking, moving windows for the full digit sums in
+multiplicatively independent bases. The Gaussian-normalized width
+is of order \(\sqrt{\log\log\log N/\log\log N}\), and the window
+centers may drift at the reciprocal scale. The argument transfers a
+growing number of digit moments through the prime term and both
+ordered Chen switches. A tapered Hermite kernel and positive
+upper and lower sieve tests then localize the genuine
+representation count.
+\end{abstract}
+
+\section{Statement}
+
+Fix two multiplicatively independent integer bases \(b_1,b_2\ge2\)
+and \(0<c<1/2\). Put \(X=N\) with \(N\) even, \(B=b_1b_2\),
+\(I=[cX,(1-c)X]\), \(L=\log X\), and \(t=\log L\). Set
+\(K_i=\lfloor\log_{b_i}X\rfloor+1\) and
+\(\sigma_i^2=(b_i^2-1)/12\). For the full words define
+\[
+ Z(x)=\left(
+ \frac{s_{b_1}(x)-K_1(b_1-1)/2}{\sigma_1\sqrt{K_1}},
+ \frac{s_{b_2}(N-x)-K_2(b_2-1)/2}{\sigma_2\sqrt{K_2}}
+ \right).
+\]
+We count actual representations with \(p\in I\) prime and \(N-p\)
+a squarefree integer with at most two prime factors. We require
+\((p(N-p),BN)=1\) and each prime factor of \(N-p\) to be at least
+\(z=X^{1/v}\), \(v=21/2\).
+Write \(R_N(J)\) for their number with \(Z(p)\in J\). The
+ordinary sieve normalization of \cite{v172} is
+\begin{align*}
+ \mu_B(N)&=B^{-1}\#\{u\bmod B:(u(N-u),B)=1\},&
+ V_N(z)&=\prod_{\substack{\ell<z,\ \ell\text{ prime}\\\ell\nmid BN}}
+                       \left(1-\frac1{\ell-1}\right),\\
+ \mathcal M_N&=\frac{B}{\ph(B)}\mu_B(N)V_N(z)\int_I\frac{du}{\log u}.
+\end{align*}
+It satisfies \(\mathcal M_N\gg_{B,c}X/L^2\).
+
+\begin{theorem}\label{thm:main}
+There are positive constants \(c_*,D,c_1\), depending only on the
+fixed data, with the following property. Let
+\[
+                 n=\left\lfloor c_*\,\frac{t}{\log(2+t)}\right\rfloor .
+\]
+For every sufficiently large even \(N\) and all real centers
+\(|a_i|\le\sqrt n/4\), uniformly,
+\begin{equation}\label{eq:main}
+ R_N\left(\prod_{i=1}^2[a_i-D/\sqrt n,a_i+D/\sqrt n]\right)
+ \ \ge\ c_1\,\frac{\mathcal M_N}{n}
+                 \exp\left(-\frac{a_1^2+a_2^2}{2}\right).
+\end{equation}
+\end{theorem}
+
+Thus for bases \(2\) and \(3\), for example, the unnormalized
+digit-sum half-width is \(O(\sqrt{L\log(2+t)/t})\).
+The center may drift by a fixed multiple of
+\(\sqrt{Lt/\log(2+t)}\) from its digit mean.
+The factor on the right of \eqref{eq:main} is comparable to
+the product Gaussian mass of the specified rectangle.
+
+\section{Growing-order digit transfer}
+
+Set
+\[
+ m=4n+2,\qquad H=\lceil L^{1/8}\rceil .
+\]
+Keep the same \(H\) for both sides and every test polynomial.
+Remove \(H\) digits at each end of each padded word and
+center the retained sums by their own digit means. Use the
+full-word denominators \(\sigma_i\sqrt{K_i}\) to obtain a vector
+\(\widetilde Z\). Thus
+\begin{equation}\label{eq:trim}
+ \sup_{x\in I\cap\mathbb Z}|\widetilde Z(x)-Z(x)|
+                \ll_B H/\sqrt L=o(n^{-1/2}).
+\end{equation}
+
+We use \(Y_0=X^{1/3-.005}\) and the original levels
+\(D_A=X^{.495}\), \(D_B=X^{.49}\).
+The three arithmetic functions \(f\) are the prime indicator
+and the two indicators of
+\begin{align*}
+ \cR&=\{p_1p_2p_3<X:z\le p_1<Y_0\le p_2\le p_3\},\\
+ \cR'&=\{p_1p_2p_3<X:Y_0\le p_1\le p_2\le p_3\},
+\end{align*}
+where \(p_j\) are primes. The physical progression is
+\(u\equiv N\pmod d\), \(d\) squarefree and \((d,BN)=1\).
+The physical digit variable \(x\) is \(u\) for the prime
+term and \(N-u\) for either switch.
+The weights \(\lambda_d\) are the original
+\((D_A,Y_0)\)-factorable prime weights, including the half-sum
+over a sifting prime, or the \((D_B,1)\)-factorable switch weights.
+Write \(U_B(u)=\mathbf1_{(u(N-u),B)=1}\), and let
+\(C_f(N)=B\mu_B(N)A_f(I)/\ph(B)\), where \(A_f(I)\)
+is the ordinary prime integral or the ordinary count in
+the corresponding actual switching region on \(I\).
+
+\begin{lemma}\label{lem:digits}
+Let \(D(x)\) be any assignment of at most \(m\) distinct
+digit positions from the retained words, and let \(\mu_D\)
+be its probability in the independent uniform digit model.
+For every fixed \(A>0\) one has
+\begin{equation}\label{eq:digits}
+ \sum_d\lambda_d\left(
+ \sum_{\substack{u\in I\\u\equiv N\ (d)}} f(u)U_B(u)D(x)
+ -\frac{\mu_D C_f(N)}{\ph(d)}\right)
+   =\mu_D E_f(N)+O_A(XL^{-4m-A}),
+\end{equation}
+uniformly over the positions, digit assignments and weights.
+Here \(E_f(N)\), independent of the assignment, is the
+signed remainder for the unit filter alone and satisfies
+\(E_f(N)\ll_A XL^{-A}\) for every fixed \(A\).
+\end{lemma}
+
+\begin{proof}
+Set \(E=20(m+A+C_0)\) for a fixed sufficiently large \(C_0\).
+Smooth each circular digit interval of length \(1/b\) by a
+centered probability kernel supported on \([-L^{-E},L^{-E}]\).
+Use \(\lceil L\rceil\) normalized rectangles of equal width
+whose convolution has this support. The Fourier coefficient
+at zero is \(1/b\). At every nonzero multiple of \(b\) it
+is still zero. The sinc estimate gives Fourier one-norm
+\(O(1+Et)\) and a tail \(O(\exp(-2Lt))\) after truncation at
+\(T=L^{E+4}\).
+
+For a retained digit its period \(P\) lies between
+\(\exp(c_BH)\) and \(X\exp(-c_BH)\) for some \(c_B>0\).
+The two digit endpoints affect \(O(X(L^{-E}+1/P+P/X))\)
+integer samples, by counting periods and a remainder.
+The total affected set for the chosen digits is
+\(O(mXL^{-E})\). Taking absolute sieve weights on that set
+and using Cauchy--Schwarz with the fixed divisor moment of
+\(N-u>0\) bounds the smoothing error by
+\(\sqrt m\,XL^{-E/2+O(1)}\).
+The tail is negligible even against \(XL^{O(1)}\) absolute
+divisor weight and the other \(m-1\) Fourier one-norms.
+
+For the successive position gaps within the two bases take
+thresholds \(\Delta_j=t^{4+3j}\), \(0\le j\le m+1\).
+Fewer than \(m\) gaps leave an empty layer
+\((\Delta_j,\Delta_{j+1}]\). Join successive positions
+with gap \(\le\Delta_j\). Each cluster has span \(\le m\Delta_j\)
+and successive clusters within a base have separation
+\(>\Delta_{j+1}\). Move the harmonics of a cluster to its
+largest denominator \(b^k\). The resulting numerator satisfies
+\(\log(2+|h|)\ll_B (E+4)t+m\Delta_j\ll_B m\Delta_j\).
+A cluster with any nonzero harmonic has nonzero total
+frequency. To see this, clear the denominator of its highest
+active position and reduce modulo \(b\). The highest harmonic
+is nonzero modulo \(b\), and all lower terms disappear.
+In particular the all-zero cluster term can arise only by
+taking zero at each of its digits.
+
+In each base the smallest active cluster denominator gives
+the leading term, with all other terms relatively at most
+\(\exp(O_B(m\Delta_j)-c_B\Delta_{j+1})\).
+If the two leading terms oppose and are comparable, their
+absolute ratio is \(|h_1/h_2|b_2^{k_2}/b_1^{k_1}\).
+It cannot equal one. The two prime valuation vectors are
+linearly independent, and equality would give
+\(k_1,k_2=O_B(m\Delta_j)\) by two independent coordinates.
+This contradicts \(k_i\ge H\).
+Matveev's lower bound \cite{matveev} gives relative separation
+\(\exp(-O_B(m\Delta_j t))\), using at most three logarithms.
+The other sign and size cases give constant relative
+separation. Since
+\[
+ \Delta_{j+1}/\Delta_j=t^3\gg mt,\qquad
+ mt\Delta_m\le L^{12c_*+o(1)}\ll H ,
+\]
+the tails do not obstruct this separation.
+Any nonzero harmonic vector therefore yields a physical
+frequency \(\beta\) with
+\[
+       X^{-1}\exp(c'_BH)\le|\beta|\le\exp(-c'_BH).
+\]
+Reflection gives the indicated sign within \(\beta\) and
+a factor of modulus one depending on \(N\).
+
+The fixed unit filter adds \(a/q\) with \(q\mid B\), so
+\(|\beta|<q^{-2}\). In the proof of the signed estimate
+of \cite[Lemma~2]{v172}, the actual Nath terms have the bound
+\[
+ XL^{C_2}\left(
+ X^{-\eta}+[q(1+X|\beta|)/X]^\eta+[q(1+X|\beta|)]^{-\eta}
+ \right)
+\]
+for some fixed \(C_2,\eta>0\). This follows from the displayed
+frequency factors in Nath's Lemma 5.5 and Corollaries 6.3 and
+6.4(a) \cite{nath}. The divisor Cauchy--Schwarz and the
+half-integer Perron separation of both real switch orderings
+cost only fixed logarithms. Hence all nonzero modes contribute
+\(O(X\exp(-c_2 H))\) after summing the at most
+\((C(1+Et))^m\) Fourier one-norm.
+This, the smoothing error and the truncation error are
+\(O(XL^{-4m-A})\).
+
+The zero vector gives exactly \(\mu_D U_B\).
+The fixed-modulus case of \cite[Theorem~1]{v166} gives the
+unit-filter remainder \(E_f(N)\).
+There is no dependence on the digit assignments in this
+remainder, in either physical orientation.
+This proves \eqref{eq:digits}.
+\end{proof}
+
+\section{Polynomial tests on actual representations}
+
+Let \(\Gam\) be the law of two independent standard normals.
+Fix a constant \(C_3\) and let \(W\) be a real polynomial of
+total degree \(\le m\) with monomial coefficient sum at most
+\(\exp(C_3m\log(m+2))\). The polynomials used in Section~\ref{sec:hermite}
+satisfy this with a fixed choice of \(C_3\).
+Expand \(W(\widetilde Z)\) as digit assignments, combining
+repeated positions. The total coefficient budget is
+\(L^m\exp(O_{B,C_3}(m\log(m+2)))\).
+In \eqref{eq:digits}, the terms \(\mu_D E_f(N)\) sum first,
+giving precisely \(\mathbb E_{\rm iid}W\,E_f(N)\), where
+\({\rm iid}\) denotes the independent retained-digit model.
+One thus obtains
+\begin{equation}\label{eq:polytransfer}
+ \sum_d\lambda_d\left(
+ \sum_{\substack{u\in I\\u\equiv N\ (d)}}f(u)U_B(u)W(\widetilde Z(x))
+ -\frac{C_f(N)\mathbb E_{\rm iid}W}{\ph(d)}\right)
+  \ll_A XL^{-A}(|\mathbb E_{\rm iid}W|+1)
+\end{equation}
+for each fixed \(A>0\). The fixed power of \(L^{-1}\) in the
+unit remainder is used only at this aggregated scale.
+
+For completeness, the independent digit model obeys
+\begin{equation}\label{eq:iid}
+       \mathbb E_{\rm iid}W=\int W\,d\Gam+O(L^{-1/4})
+\end{equation}
+after reducing \(c_*\) if necessary. For an order \(r\le m\)
+on one side, expand the normalized sum of centered bounded
+digits by partitions of its \(r\) factors according to their
+position. A part of size one contributes zero. The pairing
+part, for even \(r\), is the Gaussian moment times
+\(1+O(r^2/K_i+rH/K_i)\).
+Any other partition has at most \((r-1)/2\) parts, and hence
+gets an additional factor \(K_i^{-1/2}\) after normalization.
+There are at most \(r^r\) partitions and each digit moment is
+\(O_B(C_B^r)\) in this count. The two sides are independent.
+This bounds the mixed-moment error by
+\(L^{-1/2}\exp(O_B(m\log(m+2)))\).
+Multiplying by the coefficient budget of \(W\) still
+gives \eqref{eq:iid}, since \(m\log(m+2)=O(c_*t)\).
+
+Let \(\nu_N\) give mass \(1/\mathcal M_N\) to the trimmed vector
+\(\widetilde Z(p)\) of each actual rough squarefree representation.
+For \(W\ge0\), use the original Chen lower inequality
+\cite{partII,v172} with weight \(W\) at the physical splitting.
+The initial lower sieve, half-sum upper sieve, and the two
+actual switched upper sieves have the common factor
+\(\mathbb E_{\rm iid}W\) in \eqref{eq:polytransfer}.
+The two product-to-prime ratios on \(I\) are the original
+\(I_3+o(1),I'_3+o(1)\), by the actual clipped-window densities
+of \cite{v172}. Choose the fixed linear-sieve approximation
+parameter sufficiently small and retain, for the lower
+bound, \(c_{\rm lo}=\Phi_2/2>0\).
+For the upper bound, the same real representations are a
+subset of the initial positive sift. Apply the upper linear
+sieve to this set with weight \(W\), giving a fixed
+\(C_{\rm hi}>0\).
+All weights used for comparison are nonnegative pointwise.
+The square-factor and \(p\mid N\) errors are negligible,
+since on the physical support
+\(\sup |W(\widetilde Z)|\le L^{m/2}\exp(O(m\log(m+2)))=X^{o(1)}\).
+Consequently \eqref{eq:polytransfer}--\eqref{eq:iid} give
+\begin{equation}\label{eq:positive}
+ c_{\rm lo}\int W\,d\Gam-O(L^{-1/4})
+ \ \le\ \int W\,d\nu_N\ \le\
+ C_{\rm hi}\int W\,d\Gam+O(L^{-1/4})
+\end{equation}
+uniformly in these tests. The constants have room to
+absorb the fixed approximation error, the common relative
+sieve error and the \(o(1)\) in the switching densities.
+
+\section{Localization by a tapered Hermite kernel}
+\label{sec:hermite}
+
+Let \(\gamma\) be one-dimensional standard Gaussian measure.
+Take the orthonormal probabilists' Hermite polynomials \(h_k\),
+so that
+\(u h_k(u)=\sqrt{k+1}h_{k+1}(u)+\sqrt{k}h_{k-1}(u)\).
+Use \(K_d(a)=\sum_{k\le d}h_k(a)^2\).
+Mehler's formula \cite{dlmf}, in this normalization, gives
+\[
+ \Theta_r(a):=\sum_{k\ge0}r^kh_k(a)^2
+       =(1-r^2)^{-1/2}\exp\!\left(\frac{r a^2}{1+r}\right).
+\]
+Taking \(r=e^{-1/n}\) gives
+\(K_{n+2}(a)\ll\sqrt n\,e^{a^2/2}\) for all real \(a\).
+For the lower bound take \(r=e^{-16/n}\).
+The tail \(k>\lfloor n/2\rfloor\) is at most
+\(e^{-4}\Theta_{\sqrt r}(a)\), and
+\(\Theta_{\sqrt r}(a)/\Theta_r(a)\le\sqrt2\,e^{8a^2/n}\).
+When \(|a|\le\sqrt n/4\), this leaves at least
+\(\Theta_r(a)/2\) at \(k\le\lfloor n/2\rfloor\).
+Since \(r^k\le1\), we obtain
+\[
+     K_{\lfloor n/2\rfloor}(a)\gg\sqrt n\,e^{a^2/2}
+              \qquad(|a|\le\sqrt n/4).
+\]
+
+Take \(\chi(v)=1\) on \(0\le v\le1/2\), linear down to
+zero at \(v=1\), and zero thereafter. Define
+\[
+ P_{n,a}(u)=\sum_{k=0}^n\chi(k/n)h_k(a)h_k(u).
+\]
+The preceding bounds show
+\(\|P_{n,a}\|_{L^2(\gamma)}^2\asymp\sqrt n\,e^{a^2/2}\)
+in the allowed center range. The coefficient of \(h_k(u)\)
+in \((u-a)P_{n,a}(u)\) is
+\begin{align*}
+ &\sqrt{k}\,[\chi((k-1)/n)-\chi(k/n)]h_{k-1}(a)\\
+ &\hspace{18mm}
+ +\sqrt{k+1}\,[\chi((k+1)/n)-\chi(k/n)]h_{k+1}(a),
+\end{align*}
+with the first term zero at \(k=0\). Thus
+\begin{equation}\label{eq:wing}
+ \|(u-a)P_{n,a}\|_{L^2(\gamma)}^2
+      \ll n^{-1}K_{n+2}(a)
+      \ll n^{-1}\|P_{n,a}\|_{L^2(\gamma)}^2 .
+\end{equation}
+Cauchy--Schwarz also gives
+\(|P_{n,a}(u)|^2\le K_n(a)K_n(u)\ll n\exp((a^2+u^2)/2)\).
+The explicit monomial formula for \(h_k\) shows that its
+coefficient sum is at most \(e^2\sqrt{k!}\).
+For \(|a|\le\sqrt n/4\) the coefficient sum of \(P_{n,a}\)
+is therefore \(\exp(O(n\log(n+2)))\).
+
+Let \(P=P_{n,a_1}\otimes P_{n,a_2}\), \(\delta=D_0/\sqrt n\),
+and \(J_\delta=\prod_i[a_i-\delta,a_i+\delta]\).
+Define \(Q_i(u)=((u_i-a_i)/\delta)P(u)\).
+All three squares have degree \(\le4n+2\) and satisfy the
+coefficient budgets in \eqref{eq:positive}.
+By \eqref{eq:wing},
+\[
+ \int(Q_1^2+Q_2^2)\,d\Gam\le C_4D_0^{-2}\int P^2\,d\Gam
+\]
+for a fixed \(C_4\).
+Choose \(D_0\) fixed with \(C_{\rm hi}C_4D_0^{-2}\le c_{\rm lo}/4\).
+Outside \(J_\delta\) one has pointwise \(P^2\le Q_1^2+Q_2^2\).
+Using the lower estimate for \(P^2\) and the upper estimates
+for \(Q_i^2\) in \eqref{eq:positive} yields
+\[
+ \int_{J_\delta}P^2\,d\nu_N\ge
+ c_{\rm lo}\int P^2\,d\Gam
+ -C_{\rm hi}\int(Q_1^2+Q_2^2)\,d\Gam-O(L^{-1/4})
+ \ \ge\ \tfrac12c_{\rm lo}\int P^2\,d\Gam.
+\]
+The last step uses \(\int P^2\,d\Gam\gg n e^{(a_1^2+a_2^2)/2}\).
+On \(J_\delta\), \(u_i^2\le a_i^2+O_{D_0}(1)\), so
+\[
+ \sup_{J_\delta}P^2\ll_{D_0} n^2 e^{a_1^2+a_2^2}.
+\]
+Dividing gives
+\(\nu_N(J_\delta)\gg n^{-1}\exp(-(a_1^2+a_2^2)/2)\).
+Finally use \eqref{eq:trim} and \(D=D_0+1\) in the full
+digit-sum vector to obtain \eqref{eq:main}.
+
+\paragraph{Degree scale.}
+Every one-variable polynomial \(p\) of degree at most \(n\)
+has a relative squared-width lower bound of order \(1/(n+1)\)
+for this type of quadratic localization.
+Indeed for \(\psi=p\,e^{-u^2/4}\) the Hermite differentiation
+and recurrence formulas give
+\(\|\psi'\|_2\ll\sqrt{n+1}\|\psi\|_2\).
+Integrating the derivative of \((u-a)|\psi|^2\) and applying
+Cauchy--Schwarz gives
+\(\|(u-a)\psi\|_2\|\psi'\|_2\ge\|\psi\|_2^2/2\).
+The width in Theorem~\ref{thm:main} therefore uses the
+correct scale for the available polynomial degrees.
+It leaves open exact digital values and the identification
+of a unique limiting measure for all actual representations.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{partII} Z. Shen, \emph{Goldbach problems for automatic
+sequences II: Chen's theorem}, v2.0.2, the original sieve
+levels and Chen bracket.
+\bibitem{v166} \emph{A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve}, research note v166,
+Theorem~1.
+\bibitem{v172} Z. Shen, \emph{Gaussian windows for mixed-base
+digit sums in Chen's theorem}, research note v172.
+\bibitem{nath} K. Nath, \emph{Primes with a missing digit:
+distribution in arithmetic progressions and an application in
+sieve theory}, J. Lond. Math. Soc. 109 (2024), e12837.
+\bibitem{matveev} E. M. Matveev, \emph{An explicit lower bound
+for a homogeneous rational linear form in logarithms of
+algebraic numbers. II}, Izv. Math. 64 (2000), 1217--1269.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.18.E28}{Equation 18.18.28},
+Mehler's formula.
+\end{thebibliography}
+
+\end{document}

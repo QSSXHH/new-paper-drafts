@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\title{Smoothed carry masks at sparse central changes}
+\author{Research note for Part IV}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We improve the carry-mask estimate in the signed Chen sieve for targets
+with a sparse middle region. A final average over a common short
+interval deletes low-conductor frequencies after each step of the
+carry mask has been smoothed. The complete integer-density coefficient survives for
+\(O(K/\log\log K)\) central changes. A separate construction of one
+admissible sequence of borrow states has constant Fourier cost per
+piece and gives a true Chen bound in every admissible class with up
+to a sufficiently small positive proportion of central changes.
+\end{abstract}
+
+\section{Statements}
+
+Fix \(q\ge2\), \(m_1,m_2\ge1\) and \(0<\epsilon<1/4\).
+Write \(s_q(x)\) for the digit sum, and put
+\[
+ L=\operatorname{lcm}(m_1,m_2),\quad g_i=(m_i,q-1),\quad
+ G=(L,q-1),\quad W=qG .
+\]
+Let \(N\) be a large even target with \(K\) digits. Suppose its digits
+on \([0,s_0)\) are zero, and on \([s_1,K)\) all equal \(q-1\), where
+\[
+ \epsilon K\le s_0\le s_1\le(1-\epsilon)K .
+\]
+Partition \([s_0,s_1)\) into constant runs of zeros or maximal digits
+and arbitrary blocks. Let \(B\) be the total length of the arbitrary
+blocks, and \(r\) the number of pieces, including the top run.
+For specified \(a\bmod m_1\), \(b\bmod m_2\) put
+\[
+ D_N(a,b)=\#\left\{0<x<N:
+ \begin{gathered}
+ (x(N-x),q)=1,\\
+ s_q(x)\equiv a\pmod{m_1},\qquad s_q(N-x)\equiv b\pmod{m_2}
+ \end{gathered}\right\}.
+\]
+Let \(\mathcal N^\times_{a,b}(N)\) count these \(x\) with \(x\) prime
+and \(\Omega(N-x)\le2\). The local condition of Part IV requires
+\(a,N-a\) to be units modulo \(g_1\), \(b,N-b\) to be units modulo
+\(g_2\), and \(a+b\equiv N\pmod{(g_1,g_2)}\).
+The constants \(\Phi_2,v,\mathfrak S_W(N)\) have the normalization of
+the sieve in Part II \cite{ii}.
+
+\begin{theorem}\label{thm:main}
+There is \(c>0\), depending only on \(q,m_1,m_2,\epsilon\), such that
+for all the above targets and all pairs of classes satisfying the
+local condition the following conclusions hold.
+\begin{enumerate}
+\item If \(B+r\log_q\log K\le cK\), then
+\[
+ \mathcal N^\times_{a,b}(N)\ge
+  (\Phi_2-o(1))v\ee^{-\gamma}\mathfrak S_W(N)
+  \frac{W}{\varphi(W)}\frac{D_N(a,b)}{\log^2 N}.
+\]
+\item If \(B+r\le cK\), then
+\[
+ \mathcal N^\times_{a,b}(N)
+    \gg_{q,m_1,m_2,\epsilon}
+       \mathfrak S_W(N)\frac{Nq^{-B-4r}}{\log^2N}.
+\]
+\end{enumerate}
+The second conclusion holds with the same coefficient \(\Phi_2-o(1)\)
+as the first, with \(D_N(a,b)\) replaced by the mass of a nonnegative
+selector constructed below.
+\end{theorem}
+
+\section{Support-preserving smoothing and conductor removal}
+
+Use normalized Fourier coefficients and write \(\|f\|_{\mathcal A}\)
+for their \(\ell^1\) norm. A word constraint at positions \([u,v)\),
+\(u\ge s_0\), is an interval \(I_0=[a_0,a_0+H)\) of length \(H=q^u\)
+modulo \(P=q^v\). Let \(\Delta\) be a common power of \(q\), and choose
+an integer \(J\ge0\) with \(\Delta+J\le H/8\). On the integer cyclic
+group define \(\psi_{I_0}\) by
+\[
+ \psi_{I_0}(x)=\frac{1}{2J+1}\sum_{t=-J}^J
+       1_{[a_0+\Delta+J,a_0+H-\Delta-J)}(x-t).
+\]
+It takes values in \([0,1]\), is supported at distance at least
+\(\Delta\) from both edges and equals 1 on
+\([a_0+\Delta+2J,a_0+H-\Delta-2J)\). If \(\psi_{I_0}(x)>0\), the integers
+\(x,x+1,\ldots,x+\Delta-1\) all satisfy the original constraint.
+
+\begin{lemma}\label{lem:smooth}
+The norm of this function satisfies
+\[
+ \|\psi_{I_0}\|_{\mathcal A}\ll 1+\log\!\left(\frac{H}{J+1}\right).
+\]
+Suppose a family of pairwise disjoint events is described by
+intersections of word constraints or disjoint unions of such
+constraints at a single window. Replace each word interval by its
+function \(\psi_{I_0}\), take products along each event, and
+sum these products over any group of events with a common output
+class. Let \(\widetilde w_\chi\) denote these sums. On the common
+period \(U\), a power of \(q\), define
+\begin{equation}\label{e:global}
+ w_\chi(x)=\frac1\Delta\sum_{0\le j<\Delta}\widetilde w_\chi(x-j).
+\end{equation}
+If \(\Delta\mid U\), \(w_\chi\) remains between 0 and the indicator
+of the group of original events. It has the same mean as
+\(\widetilde w_\chi\), no larger Fourier norm, and vanishing Fourier
+coefficients at every nonconstant frequency with denominator dividing
+\(\Delta\).
+\end{lemma}
+
+\begin{proof}
+Write \(d=\min(h,P-h)\) for a nonzero frequency \(h\) on the integer
+period. The two geometric series give the bound
+\[
+ \ll \min(H/P,1/d)\min\{1,P/((J+1)d)\}.
+\]
+Summing on \(d\le P/H\) and on \(d\ge P/(J+1)\) costs \(O(1)\).
+The interval in between gives the logarithm. Lifting a periodic
+function from period \(P\) to a multiple of \(P\) preserves its
+Fourier norm. Each positive product at \(x-j\) requires every one
+of its word constraints to hold at \(x\), by the margin \(\Delta\).
+The sums of the products are bounded by 1 since the original events
+are disjoint. This proves the support and pointwise bounds in
+\eqref{e:global}. The average in that formula multiplies each
+Fourier coefficient by \(\Delta^{-1}\sum_{j<\Delta}\ee(-hj/U)\).
+At the zero frequency this is 1, its modulus is always at most 1,
+and it vanishes at the indicated nonconstant frequencies.
+\end{proof}
+
+The order of the two convolutions matters. The first one controls the
+Fourier norm of each physical word interval. The last one deletes
+low conductors of the aggregate, preserves its mean and keeps it
+inside the original constraints.
+
+\section{Signed sieve transfer}\label{sec:transfer}
+
+We recall the analytic input of \cite[Lemma~1]{v162}. For each
+\(\kappa>0\) fixed there is a fixed power saving for purely additive
+phases with denominator between \(N^\kappa\) and \(N^{1-\kappa}\),
+uniformly on intervals, in the signed prime and both switched
+remainders of Part II. The prime weights are the original
+\((N^{1/2-\delta},N^{1/3-\delta})\)-factorable ones.
+For a nonperiodic single-track digit harmonic, the same holds
+with an arbitrary extra additive phase. These bounds include any
+fixed unit progression modulo \(W\).
+
+Let \(I=[N/\log^{20}N,N-N/\log^{20}N]\). A collection of disjointly
+supported weights \(w_\chi(x)\in[0,1]\), \(\chi\bmod L\), will be
+used on \(I\). Its \(x\)'s with \((x(N-x),q)=1\) must satisfy
+\[
+ \chi\equiv a\pmod{m_1},\qquad
+ \chi\equiv s_q(N)+(q-1)C(x)-b\pmod{m_2},
+\]
+where \(C(x)\) is the total borrow count. Then imposing the single
+digit residue \(s_q(x)\equiv\chi\pmod L\) gives the required pair.
+Let \(D_w\) be the weighted integer mass after these restrictions.
+For such a selector first project out \(\widehat w_\chi(0)\),
+then apply the purely additive estimate to the remaining periodic
+digit harmonics and the one-track estimate to the other terms.
+If all nonconstant frequencies have denominator in a fixed
+intermediate power range, the resulting error is
+\[
+ O\!\left(N^{1-\eta}\sum_\chi\|w_\chi\|_{\mathcal A}\right)
+\]
+for some \(\eta>0\) in the prime, switched and integer sums.
+If the total error is \(o(D_w/\log^2 N)\) and
+\(N^{1-1/v}=o(D_w/\log^2N)\), insertion into Chen's inequality gives
+\begin{equation}\label{e:sieve}
+ \mathcal N^\times_{a,b}(N)\ge
+ (\Phi_2-o(1))v\ee^{-\gamma}\mathfrak S_W(N)
+     \frac{W}{\varphi(W)}\frac{D_w}{\log^2N}.
+\end{equation}
+Here the constant harmonics on any fixed progression modulo \(W\)
+come with the nonnegative factor \((G/L)\widehat w_\chi(0)\).
+The ordinary ChenAP remainder on that progression carries the
+same factor. Thus its logarithmic saving is relative to its model
+mass even when the means of the masks are small. For the integer
+mass, geometric sums and the one-track Fourier estimate give
+\[
+ D_w=\frac{|I|}{W}\frac GL
+   \sum_{\chi\bmod L}|\mathcal L_\chi|\widehat w_\chi(0)+o(D_w),
+\]
+where \(\mathcal L_\chi\) consists of the residues \(l\bmod W\)
+with \(l\equiv\chi\pmod G\) and \((l(N-l),q)=1\).
+For a compatible mask these are reduced pairs by the local condition.
+This compares two masses with the same coefficients \((G/L)\widehat
+w_\chi(0)\). In particular the factor \(W/\varphi(W)\) in
+\eqref{e:sieve} is preserved for sparse selectors. This is the
+aggregation of \cite[Section~4]{v162}.
+
+\section{The complete coefficient}
+
+The borrow entering position \(i\) is \(b_i\) with
+\(b_{i+1}=1_{x_i+b_i>N_i}\). For strict-unit inputs the bottom
+zero run contributes \(s_0\) and exits with borrow 1. On any constant
+run of digit \(d_0\in\{0,q-1\}\) the stable state is
+\(\beta=1_{d_0=0}\). If the entering state is \(\beta\), there is
+no word test and the borrow contribution is \(\beta\) times
+the length. Otherwise it reaches \(\beta\) at the first digit
+different from \(d_0\). Thus an unstable delay of \(d\) steps
+followed by a change is the test for \(d\) specified digits and
+one of \(q-1\) alternatives in the next position. It gives at most
+\(q-1\) disjoint intervals, each of length \(q^u\) modulo
+\(q^{u+d+1}\), for a run beginning at \(u\). If it never changes
+on a short run of length \(\ell\), the last event is the single
+specified word of length \(\ell\).
+
+Set \(T=\lceil4\log_q K\rceil\). On runs longer than \(T\) drop only
+inputs that remain unstable after \(T\) steps. Such a failure
+forces \(T\) specified digits and loses at most \(q^{K-T}\) integer
+inputs per run in the full word space. The retained tests have
+at most \(T+2\) outcomes per run, including the possible entering
+states as previously determined. For the arbitrary blocks use
+their full digit words. The resulting carry paths are disjoint
+and the borrow count is constant on each one. They all enter the
+stable state before the end of the top run.
+
+Apply Lemma~\ref{lem:smooth} with
+\[
+ \Delta=q^{s_0-T-7},\qquad
+ J=\lfloor q^u/(64K^4)\rfloor
+\]
+at a test starting at position \(u\). Each elementary interval
+loses only \(O(K^{-4})\) of its mass from the edge regions, and
+its Fourier norm is \(O(\log K)\). The union of the possible
+word intervals at one test has edge loss \(O(q^KK^{-4})\) in the
+full word space. For an arbitrary block the words partition
+its entire period. For a run with unstable entry the cylinders
+for the successive delays are disjoint and their densities sum
+to at most 1. These facts give the same edge bound for both
+types of test, without counting the number of intervals separately.
+
+There are at most \(q^B(T+2)^r\) paths. For a compatible
+\(\chi\bmod L\), form the sum of the products of smoothed word
+constraints along the paths giving \(\chi\), and apply the final
+convolution \eqref{e:global}. The total norm is
+\begin{equation}\label{e:normfull}
+ \sum_\chi\|w_\chi\|_{\mathcal A}
+ \le q^B(C_q(T+2)\log K)^r
+ \le \exp(B\log q+3r\log\log K)
+\end{equation}
+for sufficiently large \(K\). The original carry selector bounds
+the final selector pointwise. Since the convolution preserves
+each mean, summing the deficits over the full \(K\)-digit word
+space gives the same deficit before and after convolution. The
+loss from all edges and unstable inputs is at most
+\(O(rq^K(K^{-4}+q^{-T}))=o(N)\). Restricting to the prescribed
+strict-unit digit class and trimming the endpoints loses \(o(N)\)
+as well.
+
+For clarity, the integer class has uniformly positive density
+under the hypotheses on the bottom and top digits. If \(j\) is
+the first nonzero position of \(N\), then \(j\le s_1\) and the
+possible total borrow counts after the bottom unit choice fill
+\([j,K-1]\), by the carry-interval theorem \cite{local}. The local
+condition selects a congruence class of the borrow count modulo
+\((m_1,m_2)/(m_1,m_2,q-1)\), and the interval meets every residue
+for large \(K\). The same theorem gives \(D_N(a,b)\gg N\).
+Hence the retained mass \(D_w=(1-o(1))D_N(a,b)\).
+
+All masks have period dividing \(q^{s_1+T}\). A surviving nonzero
+denominator divides that period but does not divide \(\Delta\).
+Some \(p\mid q\) therefore contributes a prime power exceeding
+\(p^{v_p(q)(s_0-T-7)}\). The lower and upper bounds on \(s_0,s_1\)
+put these denominators in a fixed intermediate power range after
+the additional fixed residue detection modulo \(W\).
+With \(c\) sufficiently small, \eqref{e:normfull} costs less
+than half of the saving of Section~\ref{sec:transfer}. This
+proves part 1 of Theorem~\ref{thm:main}.
+
+\section{One admissible path with linear budget}
+
+Put \(d_*=(m_1,m_2)/(m_1,m_2,q-1)\). Again let \(j\) be the
+first nonzero digit of \(N\). Before \(j\) the borrow count is
+\(j\) and the entering state is 1. At \([j,j+2d_*)\) use the
+short tuning lemma \cite[Lemma~2]{local}. It gives one path for
+every residue of the block contribution modulo \(d_*\), all
+with the same exiting state. The block exists since \(j\le s_1\)
+and the top run is long.
+
+Above this tuning block choose one continuation from that
+common state. In every remaining constant run with unstable
+entry, choose a permitted first digit that changes the state
+immediately. All remaining positions of that run are then
+free. For each piece of an arbitrary block, fix its digits.
+This procedure also stabilizes the top run before the end.
+The final contribution above the tuning block is fixed.
+Choose the tuning residue to make the two digit residues
+compatible. This is possible by the local congruence. The
+resulting entire family of inputs uses one total borrow count
+and hence one prime digit class \(\chi\bmod L\).
+
+There are at most \(r+1\) forced word intervals and at most
+\(B+r+2d_*\) fixed digits. Merge successive forced words if
+there is at most one free position between them, fixing
+that position when necessary. This adds at most \(r\) fixed
+digits and creates disjoint forced words separated by at least
+two free positions. All constraints are at or above \(s_0\)
+and end by \(s_1+2d_*+1\). Before each resulting word fix its two
+immediately preceding digits to the two-digit value
+\(\lfloor q^2/2\rfloor\). These guard positions are disjoint from
+the constrained words and from one another. The lower word in
+the interval corresponding to each constraint then lies at a
+relative distance at least \(1/4\) from both edges. Adding
+the guards gives at most \(B+4r+2d_*+2\) fixed positions.
+
+Now use \(\Delta=q^{s_0-7}\) and \(J=\lfloor q^u/64\rfloor\) in
+Lemma~\ref{lem:smooth}, with one factor per merged forced word.
+The norm of their product is \(O_q(1)^r\); the final convolution
+\eqref{e:global} cannot increase it. On the guarded assignments
+the product equals 1 for every shift in that convolution:
+the margin \(\Delta+2J\) and the largest shift are together
+less than \(q^u/4\) at each constraint. The guards are used
+only to give a lower bound on the mass of the smooth selector.
+
+Select a bottom unit digit and choose the top two digits of
+\(x\) to be the two-digit value \(\lfloor q^2/2\rfloor\).
+The latter puts the input in the trimmed interval for large \(N\),
+because \(N/q^K=1-o(1)\). The top options are free since no
+forced word or guard reaches the last two positions. Below
+the lowest guard there are \(s_0-O(1)\) free low digits.
+For each assignment of the other free positions, their
+digit sums are equidistributed modulo fixed \(L\) with
+exponentially small relative error, by character orthogonality
+on an unrestricted digit word. The initial zero run keeps
+the borrow count fixed under these choices. Consequently
+\begin{equation}\label{e:masssparse}
+ D_w\gg_{q,m_1,m_2}q^{K-B-4r}\asymp_{q}Nq^{-B-4r}.
+\end{equation}
+
+The mask has period at most \(q^{s_1+2d_*+1}\), and the final
+convolution again deletes every nonconstant denominator
+dividing \(\Delta\). This gives the same fixed intermediate
+power range as in part 1. For \(B+r\le cK\) with \(c\) small,
+both the Fourier norm and the reciprocal density cost in
+\eqref{e:masssparse} use only a small fraction of the fixed
+power saving. The ordinary ChenAP error is multiplied by
+the zero Fourier mean, as in Section~\ref{sec:transfer}.
+The exceptional square factors are still of smaller order
+than \(D_w/\log^2 N\). The bound \eqref{e:sieve} completes the
+proof of part 2.
+
+An exact replay checks the two convolutions by integer arithmetic
+and uses complete residue counts to verify the excluded conductors.
+It also checks the guard construction on physical subtractions.
+
+\begin{thebibliography}{9}
+\bibitem{ii} Z. Shen, \emph{Automatic sequences and the Goldbach problem
+II: Chen's theorem}, project v2.0.2, ChenAP and the signed sieve.
+\bibitem{v162} \emph{Chen's sieve through sparse central carry changes},
+research note v1.62.
+\bibitem{local} \emph{Strict-unit carry support and uniform local density},
+research note v1.61, Lemma 2 and Theorem 1.
+\end{thebibliography}
+\end{document}

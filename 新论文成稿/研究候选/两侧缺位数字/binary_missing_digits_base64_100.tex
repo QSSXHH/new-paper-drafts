@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\title{Binary Goldbach with independently missing digits in bases 64 and 100}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+Let \(b\) be \(64\) or \(100\), \(X=b^k\), and
+\(f,g\in\{0,\ldots,b-1\}\). Write \(A_f,A_g\) for the
+positive \(k\)-digit integers omitting the indicated digit
+and coprime to \(b\). For even \(N\in[X/2,X)\), put
+\[
+ R_{f,g}(N)=\#\{x+y=N:x\in A_f,\ y\in A_g\},\qquad
+ \mathfrak S_b(N)=\prod_{p\nmid b}
+                      \left(1+\frac{c_p(N)}{(p-1)^2}\right).
+\]
+Here \(c_p\) is the Ramanujan sum. Set
+\(\alpha=\log_b(b-1)\) and
+\(\gamma=(1-1/b)\log_b(b-2)+(1/b)\log_b(b-1)\).
+For context, the large-base result of Leng--Sawhney
+\cite{ls} treats the ternary problem. Here the two
+Fourier transfers are evaluated in explicit bases and
+retain independently chosen binary restrictions.
+
+\begin{theorem}\label{thm:real}
+Assume Dirichlet GRH. There is \(c>0\) such that, outside
+\(O_b(Xe^{-c\sqrt{\log X}})\) even \(N\in[X/2,X)\),
+simultaneously for every \(f,g\),
+\[
+ \sum_{\substack{p+q=N\\p\in A_f,\ q\in A_g\\p,q\ {\rm prime}}}
+             \log p\,\log q
+    =\left(\prod_{p\mid b}\left(\frac p{p-1}\right)^2
+                    \mathfrak S_b(N)+O_b(e^{-c\sqrt{\log X}})\right)
+                  R_{f,g}(N).
+\]
+The Euler product has a strictly positive lower bound. For every
+fixed \(\varepsilon>0\) the additional exception to
+\(R_{f,g}(N)\gg_{b,\varepsilon}X^{\gamma-\varepsilon}\)
+has size \(O_{b,\varepsilon}(X^{1-c_\varepsilon})\).
+In particular both summands can be genuine primes with independently
+prescribed missing digits for almost every even target in this interval.
+\end{theorem}
+
+\section{Two finite Fourier transfers}
+
+Write \(D_r(\theta)=\sum_{0\le d<r}\e^{2\pi i d\theta}\).
+For a missing digit \(f\) set
+\[
+ F_f(\theta)=\frac{|D_b(\theta)-\e^{2\pi i f\theta}|}{b-1},
+ \qquad W(\theta)=1+|\sin\pi\theta|.
+\]
+For a target digit \(n\), let \(M_n(\theta)\) be the
+two-by-two carry matrix of the possible digit pairs
+\(a+d+i=n+bj\), \(a\ne f,d\ne g\), assigning
+\(\e^{2\pi i a\theta}\) to each pair. Each unweighted row
+has sum \(b-1\) for exactly one value of \(n\), and
+has sum \(b-2\) for every other \(n\).
+Let
+\[
+ L_b=(b-1)^2+(b-1)(b-2)^2,\quad
+ K_b(\theta)=L_b^{-1}\sum_{n=0}^{b-1}
+               M_n(\theta)\otimes\overline{M_n(\theta)},\quad
+ G_b(\theta)=\|K_b(\theta)\|_\infty^{1/2},
+\]
+with maximum absolute row-sum norm. We use a modulus
+valid for all forbidden pairs:
+\begin{equation}\label{eq:major}
+ G_b(\theta)\le J_b(\theta):=\min\left(1,\
+ \frac{\sqrt{b^{-1}\sum_{r=1}^b
+               (|D_r(\theta)|+|D_{b-r}(\theta)|)^2}+2}{b-2}\right).
+\end{equation}
+In fact, before the digit exclusions the two output
+intervals in a row have lengths \(r,b-r\). Removing at
+most two terms increases the sum of their magnitudes by
+at most two. For either incoming carry the \(b\) rows
+as \(n\) varies run through these lengths, up to replacing
+\(r=b\) by \(r=0\). Cauchy--Schwarz in \(n\) bounds each
+row of \(K_b\) by the product of the corresponding
+root mean squares divided by \(L_b\). Minkowski and
+\((L_b/b)^{1/2}\ge b-2\) give \eqref{eq:major};
+the row sums of \(K_b(0)\) are at most one.
+
+\begin{lemma}\label{lem:checks}
+For \(b=64,100\), all \(f\), and \(0\le t\le1\),
+\begin{align}
+ \sum_{a=0}^{b-1} F_f((a+t)/b)W((a+t)/b)
+                                  &\le (11/4) W(t), \label{eq:l1}\\
+ \sum_{a=0}^{b-1} J_{b,+}((a+t)/b) &\le 15/2, \label{eq:gram}
+\end{align}
+where \(J_{b,+}(\theta)=\sup_{|u|\le1/(65536b)}J_b(\theta+u)\).
+\end{lemma}
+
+\begin{proof}
+The integer enclosure
+\nolinkurl{v156_medium_base_binary_replay.py} evaluates
+the two sums at \(t=j/4096\), enclosing the geometric
+polynomial terms by powers of a fixed-point root of unity.
+It bounds the initial root by Machin's identity and Taylor
+remainders. With working scale \(2^{64}\), the propagated
+root error is less than \(8(819200)/2^{64}\), and after
+rescaling to \(2^{20}\) it is less than \(0.51\) of a
+unit per real coordinate. An interval sum of length \(r\)
+therefore needs fewer than \(r\) extra units for its modulus.
+All square roots and sums used in the upper bounds are
+rounded upwards. Digit reflection makes only
+\(0\le f<b/2\) necessary in \eqref{eq:l1}.
+
+For completeness the mesh-to-continuum errors are as follows.
+Centering the frequencies shows that \(F_f\) is
+\(\tfrac{\pi b^2}{2(b-1)}\)-Lipschitz.
+Since \(W\le2\), the left side of \eqref{eq:l1} minus
+its right side is \((4b+14)\)-Lipschitz in \(t\).
+Similarly each \(|D_r|+|D_{b-r}|\) has Lipschitz bound
+\(\tfrac\pi2(r^2+(b-r)^2)\). The norm and the cutoff
+in \eqref{eq:major} give a \(2b\)-Lipschitz majorant
+\(J_b\). Thus the corrections for the mesh and for the
+specified enlargement jointly cost at most
+\(2b(1/8192+1/65536)\) in \eqref{eq:gram}.
+The accompanying integer tests include both corrections.
+\end{proof}
+
+By the \(k\)-digit product structure and \eqref{eq:l1},
+the unrestricted torus \(L^1\) norm of \(S_{A_f}(\theta)
+=\sum_{x\in A_f}\e^{2\pi i x\theta}\) satisfies
+\begin{equation}\label{eq:l1A}
+   \|S_{A_f}\|_1
+       \ll_b |A_f|\left(\frac{11}{4b}\right)^{k-2}
+       \ll_b X^{\alpha+\log_b(11/4)-1}.
+\end{equation}
+Indeed the first and last digit each have normalized
+Fourier magnitude at most one. Iteration of the positive
+transfer operator with weight \(F_f\), dominated on \(W\)
+by \(11/4\), bounds the integral of the product on the
+other \(k-2\) positions.
+
+\section{The true binary fiber at a long cutoff}
+
+Put \(Q=X^{1/4}\exp(-\sqrt{\log X})\) and write
+\(\Lambda_Q(x)=\sum_{q\le Q}\mu(q)c_q(x)/\varphi(q)\).
+We prove that its binary model has the main term of
+Theorem~\ref{thm:real}, with exception and relative error
+of the same type, unconditionally. This is the carry
+transfer of \cite{decimal} for the enlarged digit
+alphabets. We include the changes of proof and uniform
+parameters.
+
+The units choices are nonempty for every even target
+digit. For \(64\) all \(32\) odd choices have odd
+partners before the exclusions. For \(100\) there are
+\(50\) odd choices and at most \(20\) exclusions by
+the two multiples-of-five conditions. Removing the
+two forbidden pairs leaves a choice. The first target
+digit is at least \(b/2\), so for each input carry the
+final carry can be zero with two nonzero allowed leading
+digits. The interior target digits are independent
+uniform digits when the even target and its two endpoint
+digits are taken as above.
+
+For a dyadic shell \(L\le r<2L\) coprime to \(b\), take \(h\)
+minimal with \(b^h\ge16L^2\). We use the first \(h\)
+interior digits after the units, whose product is
+\(T(\theta)\) at initial frequency \(\theta\).
+With \(\gamma_2=\tfrac12\log_b(L_b/b)\), independence
+gives
+\[
+ \E\max_{i,j}|T(\theta)_{ij}|
+        \le4b^{h\gamma_2}\prod_{\ell=0}^{h-1}J_b(b^\ell\theta).
+\]
+Each unweighted row of this product has mass at least
+\(b^{h(\gamma-1/1000)}\) outside a fraction
+\(O_b(e^{-c_bh})\), by the bounded-increment martingale
+inequality. Indeed the conditional mean of each logarithmic
+row increment is at least \(\gamma\log b\) by Jensen.
+
+Take \(Q_0=\exp(a_b\sqrt{\log X})\) with \(a_b>0\)
+sufficiently small. After these \(h\) positions leave up to
+\(\lfloor(\log Q_0)/100\rfloor\) more digits to get a
+target digit in \(\{b/2-1,b/2\}\). Either of its
+unweighted matrices has every entry at least two.
+Applied to the nonnegative suffix vector it makes its
+two coordinates comparable, and earlier intervening
+digits lose at most \((b-1)/(b-2)\) per step. The
+missing-guard probability is exponentially small in
+\(\sqrt{\log X}\). There is room for these digits
+since the largest \(L\) is at most \(Q^2\), so
+\(h\le k-(4/\log b)\sqrt{\log X}+O_b(1)\).
+The tilted suffix is bounded by the unweighted one.
+Thus the actual fiber Fourier sum
+\[
+ {\cal F}_N(a/r)=
+       \sum_{\substack{x+y=N\\x\in A_f,y\in A_g}}\e^{2\pi i ax/r}
+\]
+divided by \(R_{f,g}(N)\) is bounded on the good set
+by the prefix maximum at \(ba/r\), times
+\(C_b L^{2/1000}b^{-h(\gamma-1/1000)}\).
+
+The \(ba/r\) permute the Farey shell and are separated
+by \(1/(4L^2)\). Rounding to the grid of denominator
+\(65536 b^h\) is injective and moves every factor of
+the prefix by at most \(1/(65536 b)\). Group by the
+common fractional offset of the gridpoint in units of
+\(1/b^h\). Iterating \eqref{eq:gram} bounds the sum of
+the enlarged products by \(65536(15/2)^h\). Therefore
+the target average of the shell sum of
+\(|{\cal F}_N(a/r)|/R_{f,g}(N)\), divided by \(L\) and
+restricted to good targets, is \(O_b(L^{-1/100})\).
+Here \(\gamma_2-\gamma<1/1000\) and
+\(2\log_b(15/2)<98/100\), both certified by the
+integer exponent comparisons in the replay.
+Markov at \(L^{-1/200}\) and a union over
+\(Q_0/2\le L\le Q^2\) preserve a common exceptional
+set \(O_b(Xe^{-c_b\sqrt{\log X}})\).
+
+For \(r\le Q_0\) use disjoint pairs of internal positions.
+In each first row the longer output interval initially
+has length at least \(b/2\); deleting at most two
+choices preserves adjacent possibilities. A phase with
+distance at least \(1/(2b^2)\) to the integers gives a
+strict loss in that output. A following target digit
+in \(\{b/2-1,b/2\}\) propagates the loss to both outputs.
+Under multiplication by \(b^2\), each nonzero
+prime-to-\(b\) rational phase has a far phase in
+\(O_b(1+\log r)\) positions. The independent following
+digits supply a fixed positive proportion of contracting
+pairs outside a fraction \(O_b(e^{-c_b k/(1+\log r)})\).
+The union over \(r\le Q_0\) gives a fixed relative
+\(e^{-c_b\sqrt{\log X}}\) bound for these frequencies.
+
+Expand the two model weights into divisibility indicators,
+with individual coefficients \(\ll(\log X)^C\).
+Both summands are units for the base, so only
+\((de,b)=1\) is needed in this expansion.
+The two divisibility conditions at moduli \(d,e\) define
+one class when \((d,e)\mid N\). Their reduced frequency
+of denominator \(r\mid[d,e]\) has absolute coefficient
+at most \(1/[d,e]\). Grouping \([d,e]=rw\) costs
+\(\ll_\delta r^{-1+\delta}(\log X)^C\), since
+\(\tau(rw)^2\le\tau(r)^2\tau(w)^2\) and
+\(\tau(w)^2\le d_4(w)\). Choose \(\delta<1/200\);
+the small frequencies and the shell bounds remove
+the noncommon rational frequencies with the stated
+relative error. The two algebraic expansions represent
+the same periodic function of \(x\) for each \(N\), and so
+their reduced rational coefficients agree by additive
+character orthogonality on a common period. To evaluate
+the common frequencies in the reduced Ramanujan expansion, set
+\[
+ B_Q(r)=\sum_{\substack{s\mid\operatorname{rad}(b)\\sr\le Q}}
+                        \frac1{\varphi(s)} .
+\]
+On the units, a square-free modulus \(s\mid\operatorname{rad}(b)\)
+contributes \(\mu(s)c_s(x)=1\). Thus the diagonal factors
+give the series with terms
+\(B_Q(r)^2\,\mu(r)^2c_r(N)/\varphi(r)^2\) for
+\((r,b)=1\). For \(r\le Q/\operatorname{rad}(b)\)
+the factor \(B_Q(r)\) is \(\prod_{p\mid b}p/(p-1)\).
+For \(r>Q_0/\operatorname{rad}(b)\) the absolute tail
+has mean \(O_b(Q_0^{-3/4})\) by the divisor bound on
+\(|c_r(N)|\), since \(r\) is odd and the target interval
+has length comparable to \(X\). Markov gives the
+claimed Euler product and error on the good targets.
+The typical bound on \(R_{f,g}(N)\) is the same
+row-mass martingale bound applied to the full interior.
+
+\section{Moving from the model to both primes}
+
+By the unrestricted GRH Fourier estimate and the
+Ramanujan cutoff calculation \cite{mpr,cutoff},
+\[
+ \sup_\theta\left|\sum_{n\le X}
+                   (\Lambda(n)-\Lambda_Q(n))\e^{2\pi i n\theta}\right|
+                       \ll_b X^{3/4+o(1)}.
+\]
+The range above uses \(X/Q=X^{3/4+o(1)}\).
+By Fourier inversion and \eqref{eq:l1A}, the same
+error after restricting \(n\) to \(A_f\) is at most
+\(X^{3/4+\alpha+\log_b(11/4)-1+o(1)}\) in sup norm.
+Both individual restricted sums, weighted by either
+\(\Lambda\) or \(\Lambda_Q\), have torus \(L^2\) norm
+\(O_b(X^{\alpha/2+o(1)})\), by Parseval and the divisor
+bound on the model weights. The difference of the two
+Fourier products therefore has \(L^2\) norm at most
+\[
+          X^{3/2\alpha+\log_b(11/4)-1/4+o(1)}
+                       \le X^{\gamma+1/2-1/500+o(1)}.
+\]
+The last inequality is the rational-power check in the
+replay, namely
+\(\gamma+3/4-\tfrac32\alpha-\log_b(11/4)>1/500\).
+Parseval and the typical bare lower count bound the
+relative model replacement error by a fixed negative
+power outside an additional power-small set of targets.
+Prime powers contribute \(O_b(X^{1/2}(\log X)^C)\)
+pointwise, which is negligible there. Taking the finite
+union over the forbidden pairs proves the theorem.
+\qed
+
+\begin{thebibliography}{9}
+\bibitem{decimal}
+ Z. Shen, \emph{Carry Gram transfer for a long Ramanujan
+ model in base ten}, project note v1.55.
+\bibitem{cutoff}
+ \emph{The Fourier approximation and the size of the
+ Ramanujan cutoff}, independent project audit v1.55.
+\bibitem{mpr}
+ J. Maynard, M. Pandey, and M. Radziwi{\l}{\l},
+ \emph{Exponential sums over primes},
+ \href{https://arxiv.org/abs/2608.14777}{arXiv:2608.14777}.
+\bibitem{ls}
+ J. Leng and M. Sawhney, \emph{Vinogradov's theorem for
+ primes with restricted digits},
+ \href{https://arxiv.org/abs/2409.06894v3}{arXiv:2409.06894v3}.
+\end{thebibliography}
+\end{document}

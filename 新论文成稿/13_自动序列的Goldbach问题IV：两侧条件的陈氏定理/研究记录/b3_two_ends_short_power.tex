@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\Rtwo}{\mathcal R_2}
+\newcommand{\op}{\operatorname}
+\title{A fixed growing power factor in short-interval distribution\\
+and the two-ended Chen sieve}
+\author{Research note v1.66}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a short-interval, relative Bombieri--Vinogradov estimate
+for primes and both actual Chen switching sequences with a
+specified growing power factor in every modulus. For the small
+new conductors, the reciprocal conductor weight survives
+primitive projection and allows one to combine an improved
+zero-free region for small radicals with an aggregate density
+bound for the other characters. This accommodates a positive
+proportion of arbitrary digits at both ends of a target,
+without a Dirichlet GRH input. The localized sieve retains its
+original leading coefficient.
+\end{abstract}
+
+\section{Relative distribution on intervals of power length}
+
+Fix a base \(q\ge2\) and \(G\ge1\) coprime to \(q\).
+Write \(\Lx=\log X\), \(\delta=1/200\), \(v=21/2\),
+\(z=X^{1/v}\), \(Y_0=X^{1/3-\delta}\),
+\(D_A=X^{1/2-\delta}\) and \(D_B=X^{1/2-2\delta}\).
+The switched sequences are the indicators of the sorted products
+\[
+\begin{split}
+ \Rtwo&=\{p_1p_2p_3<X:z\le p_1<Y_0\le p_2\le p_3\},\\
+ \Rtwo'&=\{p_1p_2p_3<X:Y_0\le p_1\le p_2\le p_3\}.
+\end{split}
+\]
+Each integer is counted once in each region it belongs to.
+For such a sequence \(f\), let \(A_f(J)=\sum_{n\in J}f(n)\).
+For \(f=\mathbf 1_{\rm prime}\) use
+\(A_f(J)=\int_J dt/\log t\).
+
+\begin{theorem}\label{t:short}
+Fix \(\alpha,\xi>0\) with \(\alpha+\xi<\delta\).
+Let \(M=q^\ell G\le X^\alpha\), \(\ell\ge0\), and let
+\(X^{1-\xi}/2\le H\le X\).
+For every interval \(J\subset[X^{1-2\xi},X]\) of length at
+most \(H\), and any fixed \(C,A>0\),
+\[
+ \sum_{\substack{d\le D\\(d,M)=1}}\tau(d)^C
+   \max_{(a,Md)=1}\left|
+           \sum_{\substack{n\in J\\n\equiv a\ (Md)}} f(n)
+                     -\frac{A_f(J)}{\varphi(Md)}\right|
+       \ll \frac H{\varphi(M)\Lx^A}.                              \tag{1}
+\]
+Here \(D=D_A\) for primes and \(D=D_B\) for either switched
+sequence. The same reference \(H\) is valid for all subintervals
+of \(J\), with the same constants. The integers \(q,G\) are fixed.
+\end{theorem}
+
+\subsection{The short prime estimate at small new conductors}
+Set \(R=X^{1/100}\), \(T=X^{1/20}\).
+We need the following estimate at auxiliary scale \(x=X/b\) with
+\(1\le b\le X^{2/3}\), on any interval
+\(I=(y,y+h]\subset[X^{1-2\xi}/b,x]\) with \(h\le H/b\):
+\[
+ \sum_{\substack{e\le R\\(e,M)=1}}
+ \max_{(a,Me)=1}
+ \left|\sum_{\substack{n\in I\\n\equiv a\ (Me)}}\Lambda(n)
+                 -\frac{h}{\varphi(Me)}\right|
+       \ll_A \frac{H/b}{\varphi(M)\Lx^A}.                           \tag{2}
+\]
+In the explicit formula at height \(T\), subtract the two endpoints
+before bounding any zero contribution, including a real exceptional
+zero. The constant small-zero terms cancel, as in
+\cite[proof of Theorem 2.3, equation (4.2)]{tz}. The bound for each
+remaining zero uses
+\[
+  \left|\frac{(y+h)^\rho-y^\rho}{\rho}\right|
+       \le h y^{\beta-1},\qquad \rho=\beta+i\gamma.
+\]
+The total truncation and imprimitive prime-power corrections,
+summed over \(e\), are
+\(\ll R(x/T+\sqrt{x}+1)\Lx^3\); the \(\sqrt{x}\) term also
+allows conversion to the prime sum weighted by \(\log p\).
+This is power-small compared to \((H/b)/\varphi(M)\).
+For example, the \(x/T\) term has relative exponent at most
+\(1/100+\alpha+\xi-1/20<0\).
+
+Let \(r\mid e\) be the primitive conductor on the \(e\) side of
+the CRT, and \(s\mid M\) the conductor on the \(M\) side.
+A primitive character of conductor \(sr\) has a unique lift to
+each contributing \(Me\). The harmonic estimate
+\(\sum_{e\le R,\,r\mid e}\varphi(e)^{-1}\ll
+\Lx/\varphi(r)\) shows that the absolute zero terms are at most
+a constant times
+\[
+ \frac{h\Lx}{\varphi(M)}
+ \sum_{\substack{r\le R\\ (r,M)=1}}\frac1{\varphi(r)}
+ \sum_{s\mid M}\sum_{\chi\bmod sr}^{*}
+       \sum_{\substack{\rho\ {\rm of}\ L(s',\chi)\\|\gamma|\le T}}
+                      y^{\beta-1}.                               \tag{3}
+\]
+Here \(s'\) is the complex argument and the conductor-one
+factor is \(\zeta(s')\).
+
+The conductors \(sr\) in (3) are all distinct as pairs \((s,r)\)
+and are \(\le MR\). Put \(Q_*=MR\). Montgomery's density bound
+\cite[Theorem 1]{mont}, in its weaker form
+\[
+ \sum_{c\le Q_*}\sum_{\chi\bmod c}^{*}
+ N(\sigma,T,\chi)\ll (Q_*^2T)^{3(1-\sigma)}\Lx^{13}
+ \quad(1/2\le\sigma\le1),
+\]
+also allows the usual zeta term at \(c=1\).
+Since \(y\ge X^{1/3-2\xi}\) and \(Q_*^2T\le X^{2/25}\),
+partial summation over \(\beta\ge1/2\) bounds the sum of
+\(y^{\beta-1}\) over the entire family by \(O(\Lx^{13})\).
+For \(\beta<1/2\), the trivial zero count gives
+\(O(Q_*^2T\Lx\,y^{-1/2})=O(1)\). Indeed the ratio controlling
+both computations is power-small. For \(r>\Lx^B\) in (3),
+\(1/\varphi(r)\ll\Lx^{1-B}\), so these characters save any desired
+logarithmic power on taking \(B\) large enough.
+
+For \(r\le \Lx^B\), \(\op{rad}(sr)\le\op{rad}(qG)\Lx^B\).
+Iwaniec's zero-free region \cite{iw}, in the form
+\cite[equation (3.1)]{tz}, gives
+\(1-\beta\gg(\Lx\log\Lx)^{-3/4}\) up to height \(T\), except
+possibly for a real exceptional zero. A primitive real character
+of conductor dividing \(sr\) has conductor at most
+\(8\op{rad}(sr)\). Siegel's theorem applied to that conductor
+gives \(1-\beta\gg_B \Lx^{-1/4}\) for the exceptional zero.
+The ordinary zeta zero-free region is also sufficient.
+In the partial summation just used, the sum over these small
+radicals now starts at \(1-\beta\gg(\Lx\log\Lx)^{-3/4}\).
+It is consequently \(O_A(\Lx^{-A})\) for each \(A\).
+This proves (2). Partial summation proves the prime version
+with logarithmic-integral main term. Taking \(M=1,e=1\) also
+gives the unweighted total in \(I\) with this error.
+
+\subsection{Projection for true products and for primes}
+Expand the discrepancy in characters modulo \(M\) and \(d\),
+centering first at \(A^0_f(J)=\sum_{n\in J}f(n)\).
+For the part with conductor \(r\le R\) on the \(d\) side, keep
+the full \(M\)-character average. Möbius inversion of the
+primitive character sum over divisors \(e\mid r\) gives exactly
+\[
+  \sum_{\substack{r\mid d\\ r\le R}}\frac1{\varphi(d)}
+  \sum_{e\mid r}\mu(r/e)\varphi(e)
+     \left(\sum_{\substack{n\in J\\n\equiv a\ (Me)}} f_d(n)
+        -\frac{\sum_{n\in J}f_d(n)}{\varphi(Me)}\right),             \tag{4}
+\]
+where \(f_d=f\mathbf1_{(n,d)=1}\). When \(r=1\) the centering
+deletes the joint principal character, and for \(r>1\) it
+cancels by the sum of \(\mu\). Remove \(f_d\) in (4).
+For switched products each excluded prime is \(\ge z\), so
+in a reduced class modulo \(Me\) the per-prime costs are
+\(O(H/(pMe)+1)\) and \(O((H/p+1)/\varphi(Me))\).
+There are \(O(\Lx)\) primes to remove for each \(d\).
+Using the harmonic bound on \(d\) with \(r\mid d\), and
+\(\sum_{e\mid r}\varphi(e)=r\), the summed error is
+\[
+       O\bigl(\Lx^{O(1)}(H/(z\varphi(M))+R)\bigr).
+\]
+The same correction applies to the \(d\)-principal main term
+without \(R\). For the primes, or for the intermediate
+\(\Lambda\) calculation, an excluded prime dividing \(d\)
+contributes at most \(O(\Lx)\) over all of its powers. The
+summed contribution from (4) is again \(O(R\Lx^{O(1)})\).
+All these bounds are negligible at the relative scale.
+
+The two harmonic sums on \(r\mid d\) and \(e\mid r\) in (4)
+absorb the factor \(\varphi(e)\) at the cost of \(\Lx^2\).
+Thus it suffices to estimate the sum over \(e\le R\) of
+the ordinary discrepancy of \(f\) modulo \(Me\).
+For the primes this is (2) at \(b=1\).
+For a switch fix \(b=p_1p_2\), the two smallest factors.
+Then \(b\le X^{2/3}\) and it is prime to \(Me\) because
+\(R<z\) and \(qG\) is fixed. The variable \(p_3\) ranges
+over the actual interval \(J/b\), clipped at \(p_2\) and
+the fixed thresholds, with residue \(ab^{-1}\pmod{Me}\).
+The prime version of (2) applies with its reference \(H/b\)
+to every clipped interval. Replacing its \(\operatorname{Li}\)
+main term by the unrestricted prime total there uses (2)
+at modulus one and the harmonic sum over \(e\).
+Finally \(\sum_b 1/b\ll\Lx^2\). This proves the required
+low-conductor bounds for (1).
+
+\subsection{Large conductors}
+For \(r>R\) fix \(\chi\bmod M\) first. We recall the
+large-sieve calculation of \cite[Section 3]{long}.
+In a bilinear dyadic box \(A B\ll X\), Perron separation
+of the product interval costs a logarithmic factor.
+For the switches take the first prime as the first leg,
+the ordered product of the last two as the second.
+The extra ordering compares the first prime with the
+smaller prime factor of the second leg. Use a half-unit
+shift in the larger side of that comparison, and half-unit
+cuts for the product endpoints. Truncating at \(X^4\)
+then makes the errors power-small even after summing
+over all \(d\le D_B\). The monomial twists from each
+Perron integral preserve the coefficient bounds.
+
+For \(d=rs'\), removal of \((mn,s')=1\) is Möbius inversion
+with \(u\mid m,\ w\mid n,\ u,w\mid s'\). Summing the
+weights \(1/\varphi(rs')\) costs \(\ll\Lx^{O(1)}/
+(\varphi(r)[u,w])\). The primitive character mean on
+\(r\asymp T_0\), with \(A'=A/u,\ B'=B/w\), is bounded by
+\[
+ \Lx^{O(1)}\tau(u)^{O(1)}\tau(w)^{O(1)}
+  \left(\frac{A'B'}{T_0}+A'\sqrt{B'}+
+              B'\sqrt{A'}+T_0\sqrt{A'B'}\right)
+\]
+by the multiplicative large sieve. The scalar \(\chi\)
+can be absorbed in the coefficients. All sums over
+\(u,w\) converge because
+\(\sum_{u,w}\tau(u)^c\tau(w)^c/([u,w]\sqrt{uw})<\infty\)
+for fixed \(c\). Here \(A,B\gg z\). Thus the large-conductor
+contribution for switches is
+\(\ll\Lx^{O(1)}(X/R+X/\sqrt z+D_B\sqrt X)\), after
+the normalized \(\chi\bmod M\) average as well.
+
+For primes use Vaughan's identity for \(\Lambda\) with
+parameters \(U=V=X^{1/10}\). Removing the imprimitive
+coprimality restriction on the original \(\Lambda\)
+sum costs \(O(\Lx^2)\) per \(d\), because its support
+consists of prime powers. After this removal the
+sum over multiples \(d\) costs \(\ll\Lx/\varphi(r)\).
+The isolated \(\Lambda_{\le V}\) term vanishes on \(J\).
+The two Type I terms have first leg \(\le U V\)
+and second coefficient \(1\) or \(\log n\). Since
+\(\chi\psi\) with primitive \(\psi\bmod r\) is induced
+from a nonprincipal character of conductor dividing \(Mr\),
+P\'olya--Vinogradov and partial summation give
+\(O(\sqrt{Mr}\,\Lx^2)\) on its arbitrary intervals.
+The omitted primes of \(M\) add a fixed inclusion-exclusion
+factor. The Type I bound summed over \(r\le D_A\) is
+\(\ll X^{1/5}\sqrt M D_A^{3/2}\Lx^{O(1)}\).
+The Type II terms have both lengths \(\gg X^{1/10}\);
+the preceding large sieve bounds them by
+\((X/R+X^{19/20}+D_A\sqrt X)\Lx^{O(1)}\).
+Removing prime powers from the final \(\Lambda\) estimate
+costs \(\ll D_A\sqrt X\Lx^{O(1)}\).
+Each of the errors at large conductor therefore saves a
+fixed power relative to \(H/\varphi(M)\), by
+\(\alpha+\xi<\delta\).
+Ordinary prime partial summation uses uniform bounds for
+the same reference \(H\) on all prefix intervals.
+The comparison of \(A_f^0\) with \(A_f\) uses (2) at
+modulus one. For either unweighted sequence the individual
+centered discrepancies satisfy \(E_d\ll H/\varphi(Md)\),
+since \(Md\ll H\). Cauchy--Schwarz and
+\(\sum_{d\le D}\tau(d)^{2C}/\varphi(d)\ll\Lx^{O_C(1)}\)
+give the weighted assertion in (1).
+
+\subsection*{Transfer to other ordered prime products}
+The convolution argument applies also to any fixed number \(j\ge2\)
+of sorted prime factors, all at least \(X^\gamma\), in independently
+prescribed intervals for the separate factors. It gives (1) for these products
+through any fixed \(D=X^{1/2-\kappa}\), \(\kappa>0\), for
+sufficiently small \(\alpha,\xi>0\) depending on \(j,\gamma,\kappa\).
+To see this, let \(r_0=\min(\gamma/4,1/(100j))\) and use
+\(R=X^{r_0}\), \(T=X^{5r_0}\). Fixing the first \(j-1\) primes
+leaves a prime of scale \(X/b\ge X^{1/j}\);
+its true lower endpoint is at least \(X^{1/j-2\xi}\).
+If \(\alpha+\xi<\min(r_0/2,\kappa)\), then
+\(3(2(\alpha+r_0)+5r_0)<1/j-2\xi\).
+The truncated explicit formula and both conductor ranges
+are handled by the same inequalities as in (2)--(4).
+The large-conductor split uses the first prime and the product
+of the others, both with dyadic lower bound \(X^\gamma/2\).
+The ordering compares the first prime with the smallest prime
+in the other product, so the same half-integer Mellin separation
+works. The reciprocal prime-product sums and the fixed divisor
+moments cost only logarithms. Thus the low-conductor projection
+and the short reference length are usable independently of the
+two Chen regions.
+
+\section{Sieve consequences}
+
+Write \(K\) for the base-\(q\) length of an even target \(N\).
+Use the fixed moduli \(m_1,m_2\), local conditions of IV,
+\(G=(q-1,\operatorname{lcm}(m_1,m_2))\), \(W=qG\), and
+the strict integer mass \(D_N(a,b)\) from \cite{strict}.
+Let \(\mathcal N^\times_{a,b}(N)\) count the corresponding
+two-sided \(p+P_2\) representations and retain II's
+\(\Phi_2,v,\mathfrak S_W\) normalizations.
+
+\begin{corollary}[Two arbitrary end words]\label{c:ends}
+Under the central-word and synchronized-run conditions
+of \cite[Corollary 2]{long}, the arbitrary lower and upper
+words can \emph{both} have positive proportions of the digits:
+\(q^u\le N^\alpha\) and \(H=q^k\ge N^{1-\xi}\),
+where the fixed positive \(\alpha,\xi\) and the central
+complexity parameter \(\mu\) are sufficiently small in terms
+of the fixed parameters in that corollary. Then
+\[
+ \mathcal N^\times_{a,b}(N)\ \ge\
+ (\Phi_2-o(1))\,v e^{-\gamma}\mathfrak S_W(N)
+ \frac{W}{\varphi(W)}\,\frac{D_N(a,b)}{\log^2 N}.                    \tag{5}
+\]
+\end{corollary}
+
+Use the unchanged central masks and support construction of
+\cite[Section 4]{long}, taking the actual high intervals
+of length \(H\) and the residue classes modulo \(q^{u+T_1}G\),
+where \(T_1\asymp\log\log N\) is the synchronization length.
+Increase the exponent for \(M\) by a fixed small amount to
+absorb \(q^{T_1}G\). Trim both operands at
+\(Z=N/(\log N)^B\) with \(B>0\) fixed, using the actual
+interval intersections, of length \(\le H\).
+Two terminal fragments need no minimum length.
+The discarded mass is \(o(N)\), as in that construction.
+For the nonconstant phases, the established intermediate
+conductor and one-track signed estimates of \cite{central}
+save \(N^{-c}\) per phase and cell, with fixed \(c>0\).
+Enlarging \(\xi\) from a logarithmic size to a small fixed
+positive value still leaves
+\(M(1+N/H)N^{C_q\mu}N^{-c}=o(1)\).
+
+For the constant term the cell's coefficient is the same
+nonnegative integer model fraction. Apply (1) to the prime
+interval \(I\) and to the actual reflected interval \(N-I\)
+for the two switches, always with reference \(H\). The sum
+of all errors over \(O(M(1+N/H))\) cells is
+\(O(N\log^{-A}N)\), as \(M/\varphi(M)\) is fixed.
+Because of the trim at \(Z\), ordinary prime model mass is
+\((1+o(1))|I|/\log N\), uniformly. Each upper switching
+integral is at most its original constant times
+\((1+o(1))|I|/\log N\). Indeed, for \(b=p_1p_2\)
+one has \(\log p_3=\log(N/b)+O(\log\log N)\) throughout
+the clipped interval, and \(\log(N/b)\ge(\log N)/3\).
+Taking an upper bound by removing the clipping retains the
+necessary \(p_1p_2^2<N\), hence exactly the original upper
+integral. Nonnegative model masses permit the unmodified
+linear-sieve inequalities, including their signed lower
+and upper applications \cite{ii}. The integer model
+counts agree with the true total to \(o(N)\) after the same
+Fourier and synchronization bounds as in \cite{long}.
+For nonempty strict classes \(D_N\gg N\) by \cite{strict},
+so these errors give (5).
+
+\begin{corollary}[A near-locked region]\label{c:nl}
+Assume \(q,m_1,m_2\) fixed and fix \(\nu>0\).
+If a single run of \(0\) or \(q-1\) occupies \([e,k)\) and
+\(e+(K-k)\le(\delta-\nu)K\), the counting-form conclusion
+of NL in \cite{nl} holds using (1), without Dirichlet GRH.
+In every supported strict local class its main term is
+\(\gg N/\log^2N\). The same sieve coefficient \(\Phi_2-o(1)\)
+applies.
+\end{corollary}
+
+For clarity, one can use the original decomposition of NL
+with the uniform part treated \emph{globally}. It uses the
+one-sided and nonresonant inputs of II and IV, so here their
+power savings are not charged for a summation over end cells.
+Take the synchronizing length \(t\) to be \(\lceil\eta K\rceil\)
+with a small \(\eta>0\) in the slack \(\nu\).
+The phase-constant model is on cells indexed by
+\(n\bmod g_{12}q^{e+t}\) and \(\lfloor n/H\rfloor\).
+A finite mesh of \((\alpha,\xi)\) with
+\(\alpha+\xi<\delta\) accommodates all allowed exponent
+pairs and the factor \(g_{12}q^t\). Here \(g_{12}\) is fixed
+and divides \(q-1\).
+On each full regular piece put the model \emph{exactly}
+equal to the piece average of the actual nonnegative
+digit indicator. By \cite[Lemma 2.6]{nl} this changes the
+resonant model from its original value by \(O(\rho^{k-e-t})\)
+for \(\rho<1\). It is zero outside the required class modulo
+\(g_{12}\). On irregular pieces set the model to zero.
+Their residues form at most \(q^e\) classes modulo \(q^{e+t}\).
+For any sieve divisor \(d\) prime to \(qN\), their integer
+count in the required class is \(O(Nq^{-t}/d+q^e)\).
+This estimate pays both true sieve remainders after summing
+divisor weights at the original levels. The tiny possible
+last cell for a zero run has length \(<q^e\); for the maximal
+run every retained regular piece of the last cell is a full
+piece. These are exactly the two bounds in \cite{nl}.
+The everywhere-small change in the model costs
+\(\rho^{k-e-t}N\log^{O(1)}N\) against the sieve weights.
+Trim at \(Z=N/(\log N)^B\) on both legs. For the trimmed
+part the trivial weighted bound
+\(O((Z+D_A)\log^{O(1)}N)\) pays any prescribed logarithmic
+saving by taking \(B\) large enough. Directed residues for
+both legs remain reduced. The model's mass on the untrimmed
+regular part is the actual integer mass there, by its
+definition as an average. The remaining ordinary prime and
+switch inputs, short-cell main terms, and nonnegativity
+now follow exactly as in Corollary~\ref{c:ends}. Apply
+\cite{strict} to the mass with both unit conditions.
+The use of the sum of the two end exponents is specific
+to (1); the GRH balance in NL uses half the lower exponent.
+
+\begin{thebibliography}{10}
+\bibitem{mont} H. L. Montgomery, \emph{Zeros of \(L\)-functions},
+Invent. Math. \textbf{8} (1969), 346--354.
+\href{https://doi.org/10.1007/BF01404638}{DOI}.
+\bibitem{iw} H. Iwaniec, \emph{On zeros of Dirichlet's L series},
+Invent. Math. \textbf{23} (1974), 97--104.
+\href{https://doi.org/10.1007/BF01405163}{DOI}.
+\bibitem{tz} J. Thorner and A. Zaman, \emph{Refinements to the
+prime number theorem for arithmetic progressions},
+\href{https://arxiv.org/abs/2108.10878}{arXiv:2108.10878}.
+\bibitem{ii} Z. Shen, \emph{Goldbach problems for automatic
+sequences II}, v2.0.2, Proposition \texttt{s3:chen}.
+\bibitem{strict} \emph{Strict-unit carry support and density},
+research note v1.61.
+\bibitem{central} \emph{Sparse central borrows with unrestricted
+end words in the Chen sieve}, research note v1.62.
+\bibitem{long} \emph{A growing power factor for the two Chen switching
+sequences}, research note v1.63.
+\bibitem{nl} \emph{Theorem NL for near-locked targets}, B3G7
+notes, Section 2; close reading B3V7b.
+\end{thebibliography}
+\end{document}

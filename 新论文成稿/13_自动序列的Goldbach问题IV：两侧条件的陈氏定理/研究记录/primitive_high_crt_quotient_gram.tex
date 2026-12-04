@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\title{Quotient Gram bounds for reflected cofactor sums}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+Put \(D=2^h\), \(Y=X/D\), \(t(j)=(-1)^{s_2(j)}\), and
+\(s_0=1-\log(3)/\log(4)\). In the range of interest \(D\)
+and \(Y\) both grow as positive fixed powers of \(X\).
+Here \(\e(t)=\exp(2\pi i t)\). For \(N=D(n+1)\in[X,2X]\)
+use positive odd summands, with all arrays extended by zero
+when needed. For fixed physical weights \(U,V\), put
+\[
+ U_r(j)=U(Dj+r),\qquad V_r(j)=V(Dj+r),\qquad
+ {\cal G}(n)=\sum_{\substack{j+k=n\\r\ {\rm odd}\bmod D}}
+    t(j)t(k)U_r(j)V_{-r}(k).
+\]
+Residue representatives on both legs belong to \([0,D)\).
+Their two odd residues sum to \(D\), so \({\cal G}\) is
+the exact reflected sum at the original target. Let
+\(\mathcal U_r(\beta)=\sum_j t(j)U_r(j)\e(\beta j)\) and
+define \(\mathcal V_r\) likewise. Then
+\begin{equation}\label{eq:physical}
+ \sum_n {\cal G}(n)\e(\beta n)=\sum_r
+                         \mathcal U_r(\beta)\mathcal V_{-r}(\beta),
+ \qquad
+ \int_0^1\sum_r|\mathcal V_r(\beta)|^2\,d\beta=\sum_x|V(x)|^2 .
+\end{equation}
+This also holds for the two retained zero sums of \cite{height},
+after recovering their odd-residue vectors by inverse character
+transform and their quotient vectors by Fourier coefficients in
+\(\beta\), removing \(t(j)\) in the unsigned-weight notation.
+In that application the recovered weights are
+projections of the true legs, and the original coefficients
+are recovered up to the error in \cite{height}.
+
+\section{A block criterion in actual coordinates}
+For one leg, use the positive semidefinite quotient Gram matrix
+\[
+              \Gamma(j,k)=\sum_r U_r(j)\overline{U_r(k)}.
+\]
+On a quotient block \(I\), its contribution to the squared
+supremum norm concerns the form of \(\Gamma_I\) on the vector
+\(t(j)\e(-\beta j)\). A positive semidefinite Toeplitz matrix
+with diagonal \(B\) is the Gram matrix of vectors
+\(e_0,\ldots,e_{|I|-1}\), with \(\|e_0\|^2=B\).
+The shift between the spans of the first and last
+\(|I|-1\) vectors is an isometry, so it extends to a
+unitary on their ambient finite-dimensional span.
+The spectral measure of \(e_0\) for this unitary has mass
+\(B\) and represents the matrix. The interval bound
+\[
+          \sup_\beta\left|\sum_{j\in I} t(j)\e(\beta j)\right|
+                           \ll |I|^{1-s_0}
+\]
+then gives a quadratic bound \(O(B|I|^{2-2s_0})\).
+For the interval bound split into aligned dyadic pieces and
+use the binary product for their transforms, as in \cite{height}.
+
+\begin{proposition}\label{prop:local}
+Suppose the \(O(Y)\) relevant quotient positions can be
+partitioned into \(O(Y/H)\) actual consecutive blocks of
+length at most \(H\), for \(H\) a fixed positive power of \(Y\).
+Suppose each \(\Gamma_I\) admits a positive semidefinite
+Toeplitz comparison \(M_I\) with diagonal \(\ll D X^{o(1)}\)
+and
+\[
+                  \|\Gamma_I-M_I\|_{\rm op}
+                              \ll D X^{o(1)}H^{1-\delta}
+\]
+for a fixed \(\delta>0\).
+Against any fixed \(V\) with \(\sum_x|V(x)|^2\ll X^{1+o(1)}\)
+this proves
+\[
+ \|{\cal G}\|_{\ell^2_n}\ll X\sqrt Y\,X^{o(1)}
+                         (H^{-s_0}+H^{-\delta/2}).
+\]
+\end{proposition}
+Indeed the Toeplitz and error estimates on each block give a
+squared norm \(\ll D X^{o(1)}(H^{2-2s_0}+H^{2-\delta})\).
+Triangle inequality across the \(O(Y/H)\) blocks gives the
+supremum estimate on the full leg. Now use \eqref{eq:physical}
+and Cauchy--Schwarz on the lower residues. This criterion needs
+no approximation for cross-block entries. For true primes the
+Gram entries within one block are weighted arithmetic correlations
+of summands at the true displacement \(D(k-j)\).
+The requisite local Toeplitz comparison for those entries remains open.
+
+\section{An unconditional short-divisor calculation}
+\begin{theorem}\label{thm:short}
+Suppose \(U(x)=\sum_{q\le Q,\ q\ {\rm odd},\ q\mid x}\lambda_q\)
+on \(1\le x\le2X\), where \(\lambda_q\ll X^{o(1)}\) uniformly.
+Let \(V\) be fixed with support in \([1,2X]\) and
+\(V(x)\ll X^{o(1)}\). For arbitrary target-dependent scalar
+weights \(f_N\) on \(x\in[1,2X]\), with bounded variation and
+supremum \(\ll X^{o(1)}\) uniformly, put
+\[
+ {\cal G}_f(n)=
+ \sum_{\substack{j+k=n\\r\ {\rm odd}\bmod D}}
+     t(j)t(k) f_N(Dj+r)U_r(j)V_{-r}(k).
+\]
+Then on the original targets
+\[
+ \|{\cal G}_f\|_{\ell^2_n}
+   \ll X\sqrt Y\,X^{o(1)}
+              \left(\left(1+\frac{Q}{\sqrt D}\right)Y^{-s_0}
+                           +\frac1Y\right).
+\]
+The scalar weight can include a reflected bounded-variation
+weight on \(y=N-x\). In particular a power saving holds when
+\(Q^2\le D Y^{2s_0-\delta}\) for fixed \(\delta>0\).
+\end{theorem}
+
+\begin{proof}
+In ordinary full cells, the exact congruences on a lower
+residue \(r\) for a divisor pair \(q,q'\) are
+\(r\equiv-Dj\pmod q\) and \(r\equiv-Dk\pmod{q'}\).
+Their simultaneous odd solutions have density
+\(\one_{(q,q')\mid j-k}/(2[q,q'])\):
+both moduli are odd and \(D\) is invertible modulo them.
+Counting them in \([0,D)\) gives
+\begin{equation}\label{eq:crt-gram}
+ \Gamma(j,k)=M(j-k)+O(Q^2 X^{o(1)}),\qquad
+ M(\ell)=\frac D2\sum_{q,q'}\frac{\lambda_q\overline{\lambda_{q'}}}
+                         {[q,q']}\one_{(q,q')\mid \ell}.
+\end{equation}
+The Toeplitz form here is positive. One can obtain it by
+averaging the Gram form over complete lower-residue cycles
+modulo the common odd multiple of all \(q\), and multiplying
+by \(D/2\). Its diagonal is \(\ll D X^{o(1)}\):
+the sum of \(1/[q,q']\) over \(q,q'\le Q\) is
+\(O(\log^3(2Q))\), on writing \(q=d u,q'=d v\) and dropping
+the coprimality constraint.
+Using \eqref{eq:crt-gram} entry by entry would give a remainder
+\(O(X^{o(1)}Q^2J^2)\) on a length-\(J\) quotient interval \(I\).
+We instead expand in the short divisor characters before summing
+the two quotient indices. For the pair \(q,q'\), let
+\(\ell=[q,q']\) and \(g=(q,q')\). Write
+\[
+ K(h)=\sum_{\substack{0<r<D\\r\ {\rm odd}}}\e(hr/\ell),
+ \qquad S_I(z)=\sum_{j\in I} t(j)\e(zj).
+\]
+The \(q,q'\) contribution with factor \(\lambda_q\overline{\lambda_{q'}}\)
+removed is
+\[
+ \frac1{qq'}\sum_{a\bmod q,\; b\bmod q'}
+ K\!\left(\frac{\ell}{q}a-\frac{\ell}{q'}b\right)
+ S_I(\beta+Da/q)\,\overline{S_I(\beta+Db/q')}.
+\]
+The argument of \(K\) attains each class modulo \(\ell\)
+exactly \(g\) times, since \(\ell/q\) and \(\ell/q'\) are
+coprime. Its zero part is the Toeplitz contribution in
+\eqref{eq:crt-gram}. For the other classes, the odd-residue
+geometric sum gives
+\[
+ \sum_{h=1}^{\ell-1}|K(h)|\ll \ell\log(2\ell).
+\]
+Indeed multiplication by \(2\) permutes the nonzero residues
+modulo the odd \(\ell\). The combined factor from the \(g\)
+fibers and division by \(qq'\) is \(1/\ell\).
+Both quotient sums in each term obey Gelfond's interval bound.
+Thus even the nonzero-frequency part costs
+\(O(X^{o(1)}Q^2J^{2-2s_0})\), and
+\begin{equation}\label{eq:rows}
+ \sup_\beta\sum_r\left|\sum_{j\in I}
+                     t(j)U_r(j)\e(\beta j)\right|^2
+         \ll X^{o(1)}(D+Q^2)J^{2-2s_0}.
+\end{equation}
+One can start with complete cells and incorporate the edges of
+\([1,2X]\) into the scalar cutoff below.
+
+For general \(f_N\), move its weight on each cell to one chosen
+representative there. This costs \(D X^{o(1)}\) for each \(n\):
+the coefficient on each summand is bounded by a divisor bound,
+and the sum of the variations over the disjoint cells is bounded.
+The representative sequence has bounded variation. Summation
+by parts on \(j\) reduces its estimate to the maximum over partial
+quotient prefixes of the signed pair. Enclose the support in
+\(O(Y)\) consecutive cells, padded to a dyadic length. Each prefix
+is a union of at most one interval at each dyadic length.
+Cauchy--Schwarz on the lengths reduces the squared target norm
+to a logarithmic multiple of the sum of the norms squared for
+all dyadic intervals. On a length-\(J\) level, \eqref{eq:rows}
+and \eqref{eq:physical} give a total
+\[
+   \ll X^{1+o(1)}Y(D+Q^2)J^{1-2s_0}.
+\]
+This is largest at \(J\asymp Y\) since \(s_0<1/2\).
+The squared prefix error is \(\ll X^{o(1)}D^2Y\).
+These estimates prove the theorem.
+\end{proof}
+
+For the two true outer-factor ranges of \cite{height}, merge
+an outer factor \(a\) with the short cofactor divisor in \(q\).
+For example the two scalar terms of the Vaughan identity
+for an inner \(\Lambda\) have largest combined divisor at most
+\(X^\alpha U_0V_0\) when its two cutoffs are \(U_0,V_0\).
+Any harmless logarithmic factor in \(x\) is a scalar profile.
+The remaining bilinear term is the true restricted convolution,
+not a divisor model. Theorem~\ref{thm:short} is therefore useful
+for deleting scalar legs even when the other leg is a true
+prime or rough-composite cofactor. For the fixed-divisor side
+the bound has a wider range than the \(QY\) criterion of
+\cite{typei}; the profile here is scalar, uniform across \(q\).
+For example in the outer-factor box with \(\alpha=.147\)
+both cutoffs can be \(X^{.130}\). This size comparison uses
+the nonzero-frequency bound and leaves the two bilinear
+components untouched.
+
+\section{Two tests of frequency-only inference}
+\paragraph{An exact mirror in the true zero band.}
+For real fixed coefficients and profiles, the symmetric retained
+zero projection \(R_\chi\) in \cite{height} satisfies
+\[
+                 R_{\bar\chi}(-\beta)=\overline{R_\chi(\beta)} .
+\]
+Indeed \(\rho\mapsto\bar\rho\) maps the indexed zeros with
+multiplicity to those of the conjugate inducing character,
+and conjugates both Mellin factors. Thus for the same true leg
+\(\sum_\chi\int R_\chi(\beta)R_{\bar\chi}(-\beta)\,d\beta
+=\sum_\chi\int|R_\chi|^2\).
+This is nontrivial on actual primes. Take nonnegative coefficients
+one on an outer-prime power box and a fixed profile one on a
+smaller macro interval. The true character/quotient Parseval sum
+is \(\phi(D)\sum_x|\sum_{au=x}P(u)c(a)v(x)|^2\gg DX\log X\)
+by the prime number theorem and the reciprocal mass of the outer
+prime box. The principal pole has squared integrated norm \(O(DX)\)
+since \(A_{\chi_0}(1)=O(1)\) and the quotient Mellin coefficients
+are \(O(D)\). Prime powers cost \(o(DX)\) by the sparse support and
+bounded outside multiplicity. Physical smoothing changes coefficients
+on \(O(w+1)\) residues near the digit edges, with at most two
+quotient indices per argument; summation of macro variation on
+each residue gives the additional squared error \(O(D^2 L^C)\).
+The total squared integrated smoothing error is thus
+\(O(D(w+1)Y L^C+D^2L^C)=o(DX)\) for the smoothing width in
+\cite{height} with \(B_1\) large. The other explicit-formula
+error and the two deleted tails are \(o(DX)\) in the same norm.
+Consequently the mirror sum remains \(\gg DX\log X\) in the
+retained band. This rules out independent centered mirror legs.
+It imposes no lower bound on the original opposite, distinct
+outer-factor boxes paired at the same \(\beta\).
+In fact their true, unprojected mirror pairing integrated
+over \(\beta\) vanishes: both residue and quotient have to
+coincide, whereas a macro-scale semiprime cannot contain a
+prime from each of the two small, disjoint outer boxes.
+
+\paragraph{An exact-support spectral example with model inner weights.}
+Take a dyadic quotient block \(I\) of length \(\asymp Y\) with
+\(j+k+1\in[Y,2Y]\) for \(j,k\in I\); it can start at a multiple
+of its length between \(Y/2\) and \(Y/2+|I|\).
+Let \(b(x)=t(\lfloor x/D\rfloor)\one_{\lfloor x/D\rfloor\in I}\).
+Its primitive on the real axis is supported on the same
+physical block, with bound \(D\), by cancellation in adjacent
+even and odd quotient cells.
+Smooth at \(w=D L^{-B_1}\). In the logarithmic coordinate
+\(z=\log(x/X)\), define \(f(z)=e^{z/2}(b*\psi_w)(Xe^z)\).
+For the smoothed primitive \(P\) of \(b*\psi_w\),
+\(f=A'+A/2\) where \(A(z)=e^{-z/2}P(Xe^z)/X\) has
+\(L^2\)-norm \(O(Y^{-1})\).
+Consequently the squared low-height mass up to \(YL^{-B_2}\)
+is \(O(L^{-2B_2})\) by Plancherel. The mass above
+\(YL^{B_2}\) is also \(O(L^{-C})\) for any prescribed \(C\)
+on taking \(B_2\) large, by the derivative estimate in \cite{height}.
+Smoothing has \(L^2\) error \(O(L^{-B_1/2})\).
+
+Let \(f_B\) be the result of retaining just this continuous
+Fourier height band, and form a model inner weight
+\[
+       c_j=\frac1D\int_{Dj}^{D(j+1)}
+                 (x/X)^{-1/2}f_B(\log(x/X))\,dx
+                  \quad (j\in I).
+\]
+Jensen gives \(\sum_{j\in I}|c_j-t(j)|^2\ll YL^{-C}\)
+with large constants. On each axis use this model weight
+at \(x=a u\) with the actual outside divisibility \(a\mid x\)
+in the two disjoint prime boxes of \cite{height}. For any two
+quotient indices \(j,k\in I\), the number of matched odd
+residue pairs for distinct outside primes \(a,b\) is
+\(D/(2ab)+O(1)\), by the exact CRT on
+\(x+y=D(j+k+1)\). Both outer prime reciprocal sums are
+bounded below. Summing the CRT errors costs
+\(O(X^{\alpha_1+\alpha_2}Y^{3/2})\) in the target norm,
+where \(\alpha_1,\alpha_2\) are the two upper outer exponents.
+The main term is, up to \(o(X\sqrt Y)\) in that norm, a
+positive constant times \(D(\one_I*\one_I)(n)\):
+\(t(j)c_j\) is \(L^2\)-close to one, and Young's inequality
+controls the resulting two convolution errors.
+Since \(\|\one_I*\one_I\|_2\asymp Y^{3/2}\), the norm
+is \(\gg X\sqrt Y\). The individual arrays have the natural
+Parseval energy \(O(X)\) in residue and quotient coordinates.
+
+This example concerns continuous height support and genuine
+outer-factor CRT support, with selected model inner
+coefficients. It leaves actual prime weights, as well as
+the actual Dirichlet zero design and its coefficients,
+as essential arithmetic inputs.
+
+\paragraph{Replay.}
+The accompanying \nolinkurl{v165_height_audit_replay.py}
+checks the complete quotient Gram average, short-divisor
+frequency fibers and their zero/nonzero contributions, the
+physical target pairing with actual prime cofactors, the exact
+character mirror, and the full-sized coherent model on the
+same outer-factor geometry. The finite prime replay uses
+unit prime weights.
+
+\begin{thebibliography}{9}
+\bibitem{height} Z. Shen, \emph{Low cofactor heights and lower
+frequency classes in reflected digit sums}, Part IV research
+manuscript, 2026.
+\bibitem{typei} Z. Shen, \emph{Scalar Type I terms in the large-modulus
+reflected prime sum}, Part IV research manuscript, 2026.
+\end{thebibliography}
+\end{document}

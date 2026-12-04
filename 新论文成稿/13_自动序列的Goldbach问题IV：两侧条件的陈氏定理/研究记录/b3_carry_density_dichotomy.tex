@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{The carry-density dichotomy and the actual local mass in NL}
+\author{Research note v1.63}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\section{The carry-only conjecture}
+Fix a base \(q\ge2\) and a carry modulus \(m\ge2\).
+Let the even target \(N\) have \(K\) digits \(N_i\), \(d=N_0\), and
+let \(C_N(n)\) count the carries in \(n+(N-n)=N\).
+Use the weak bottom condition \(q\nmid n(N-n)\)
+in the statement of Conjecture D of the B3G7 note.
+
+\begin{theorem}
+Fix either a set of permitted bottom digits
+\(\mathcal U\subset\{0,\ldots,q-1\}\setminus\{0,d\}\),
+or take all bottom digits permitted by the weak condition.
+For sufficiently large \(K\), every carry class modulo
+\(m\) attained by a splitting with bottom digit in
+\(\mathcal U\) has at least \(q^{-2m-2} N\)
+such splittings. In the weak condition, the sets of
+attained carry counts are as follows.
+\[
+\begin{array}{c|c}
+ d&\text{attained counts}\\\hline
+ 0,1 &[j_-,K-1]\cap\mathbb Z\\
+ q-1 & [0,\max(K-1-j_+,0)]\cap\mathbb Z\\
+ 2\le d\le q-2 & [0,K-1]\cap\mathbb Z
+\end{array}
+\]
+Here \(j_-\) is the first nonzero digit at or above
+position 1, and \(j_+\) is the first digit other than
+\(q-1\) at or above position 1, with \(j_+=K\)
+if this position does not exist. In base 2 only the
+even case \(d=0\) is used.
+\end{theorem}
+
+For a permitted bottom digit \(u\), the carry entering
+position 1 is \(b=1_{u>d}\).
+The suffix intervals in v1.61, with bottom word length
+one, give exactly the first displayed interval when
+\(b=1\) and the second when \(b=0\).
+They apply to a prescribed bottom digit because no
+subsequent constraint involves that digit.
+For the weak condition \(u=1\) provides \(b=0\)
+if \(d\ge2\), and \(u=q-1\) provides \(b=1\)
+if \(d\le q-2\), since their products modulo \(q\)
+are \(d-1\) and \(-(d+1)\), respectively.
+The opposite states are unavailable when \(d=0,1\)
+or \(d=q-1\), respectively. In the middle case,
+if \(N_1=0\), the zero branch reaches \(K-2\)
+and the one branch contains \(K-1\). If \(N_1>0\),
+the one branch starts at 1 and the zero branch
+contains zero. These facts give the three rows.
+
+For the density bound, fix one permitted bottom digit
+and an attained carry residue. In state one, all digits
+of \(n\) preceding the first nonzero target digit
+above the bottom are free, and the carry stays one.
+In state zero the analogous free segment ends at the
+first nonmaximal target digit. If that position does
+not exist, the count is fixed and the remaining digits
+are all free. Otherwise call its index \(j\).
+If the tail length \(K-j\le 2m+1\), fix one witnessed
+tail. This fixes at most \(2m+2\) digits including the
+bottom digit. If the tail is longer, reserve its first
+\(2m\) digits for the tuning lemma of v1.61.
+For either entering state this lemma realizes every
+carry residue with one common exiting state.
+Fix the last digit of \(n\) to zero, so that the
+last carry is zero regardless of its entering state.
+Every assignment of digits outside the reserved block,
+the top digit, and the bottom digit now allows one tuned
+choice. Distinct assignments give distinct inputs.
+There are at least \(q^{K-2m-2}\) inputs in either case,
+which is at least the claimed constant times \(N\).
+
+When \(d=0\) or \(1\), the suffix \(N=Mq^{j_-}+d\)
+has leading length \(K-j_-\); its carry interval
+has that length. When \(d=q-1\) and \(j_+<K\),
+\(N=(M+1)q^{j_+}-1\) and the interval has length
+\(K-j_+\). For \(j_+=K\), it has length one and
+\(q^K-1=((q-1)+1)q^{K-1}-1\) is in the third family.
+For \(2\le d\le q-2\), either \(j_-=1\) or \(j_+=1\),
+and one interval has length \(K-1\).
+Thus outside the three short-tail families in Conjecture D
+all carry classes occur and have the uniform lower bound.
+This proves its density assertion, without a sharp constant.
+
+\section{The mass in the two-sided sieve}
+The literal Conjecture D uses \(q\nmid n(N-n)\). In
+contrast, Theorem NL in the B3G7 notes uses
+\((n(N-n),\operatorname{rad}(qg_{12}))=1\)
+in its local count \(\#^{(2)}_{a,b}(N)\).
+For composite \(q\), the support of the two tests may differ.
+For instance, for \(q=6,\ N=6^k+4\), the only strictly
+admissible bottom digit is \(u=5\), and the carry count
+is \(k\). The weak condition also permits \(u=1\) and
+attains the large carry-zero-branch interval.
+Consequently the weak classification does not specify the
+support of the actual sieve main term.
+
+For the actual NL count, interchange \(m_1,m_2\)
+as needed to match the two summands in v1.61 and apply
+that theorem with the strict unit test modulo \(q\).
+Under IV's local condition the digit sums force both
+legs to be units modulo \(g_{12}\): \(s_q(x)\equiv
+x\bmod g_i\), and the local condition applies to each
+specified residue and its partner in the decomposition.
+It follows that the v1.61 count is exactly the count in
+NL on a locally admissible class. Therefore
+\[
+                   \#^{(2)}_{a,b}(N)\in
+                         \{0\}\cup[c_{q,m_1,m_2}N,\infty).
+\]
+The support criterion uses the actual allowed residue
+digits, so it includes the composite-base locking
+phenomenon above. Once the analytic remainder of NL is
+established, a nonempty class gives the required Chen
+lower bound directly from this density. The other analytic
+inputs of NL are retained.
+\end{document}

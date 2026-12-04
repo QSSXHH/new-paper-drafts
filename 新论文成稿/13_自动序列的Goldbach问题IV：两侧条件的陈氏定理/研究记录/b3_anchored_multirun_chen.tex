@@ -1,0 +1,400 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\mix}{\operatorname{mix}}
+\title{Anchored windows for the separated multiple-run mask}
+\author{Independent research note v1.60}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a B3G6 mask whose upper and lower endpoints have a fixed
+macroscopic separation, the four window inputs require mixing only
+in one short block immediately below the lower endpoint. A complete
+period Fourier estimate supplies the small-modulus input. Large
+moduli reduced modulo the mask are moved only after a fixed
+exponentially small bottom group of residues has been removed. This
+keeps the reference length macroscopic independently of the mixing
+mass. A finite hierarchy of thresholds then chooses one physical
+mask simultaneously with the sparse upper block.
+\end{abstract}
+
+\section{Statement and geometry}
+
+Use the notation of IV \cite{iv} and B3G6 \cite{g6}. In particular
+\(K=K(N)\), \(\varepsilon=\delta/100\), and \(\mix(I)\) counts
+mixing positions of the target word on \(I\). We retain the local
+condition (LC) and fix \(q,m_1,m_2,c_0,\xi_0\) as in Theorem M.
+The proof below replaces its local-window assumptions. Its
+assembly uses the exact block decomposition and peeling estimate
+of B3G6.
+
+\begin{theorem}\label{t:anchor}
+There is a fixed \(r_*>0\), depending only on the fixed analytic
+parameters, such that the following condition suffices in place of
+\textup{(ii\({}_M\))} in the separated case of Theorem M. Assume
+\[
+k_2\in[(1-\delta+\xi_0)K,K],\qquad k_2-k_1\ge\xi_0K,\qquad
+c_0K\le k_1 .
+\]
+For a fixed \(s>0\), suppose that
+\begin{equation}\label{e:local}
+  \mix([k_1-\lfloor r_*K/2\rfloor,k_1))\ge sK .
+\end{equation}
+There is a \(\sigma_1(s)>0\) such that at most \(\sigma_1(s)K\)
+mixing positions in \((k_1,k_2)\) suffice. Then all the resonant
+inputs in Theorem M hold with a power saving for the fixed target.
+In particular the B3G6 assembly gives the conclusion of IV
+Theorem G for these targets.
+\end{theorem}
+
+The formulation \eqref{e:local} keeps just the short terminal
+block needed by all four arguments. In particular the anchored
+condition of B3G6 Remark 4.3 implies it if that condition extends
+down to \(r_*K/2\). There is one \(k_1\) for the decomposition and
+both frequency orders. The movable-window reference position is
+\(j=k_1-\lfloor sK/4\rfloor\).
+
+Here are choices of length constants. Put
+\begin{equation}\label{e:scales}
+ u=\frac{\min(c_0,\xi_0)}{16},\qquad
+ R_{\rm I}=\frac4u,\qquad J_{\rm I}=\lceil 3R_{\rm I}+5\rceil,\qquad
+ r_*=\min\left(\frac{c_0}{8},\frac{\varepsilon^2}{40000},
+                         \frac{u}{64(J_{\rm I}+2)}\right).
+\end{equation}
+Floors and bounded displacements of digit positions are absorbed
+by taking \(K\) large after all fixed parameters. In particular
+\(s\le r_*/2\) for a nonempty hypothesis.
+
+\begin{lemma}\label{l:clip}
+Let \(I\) be a window of physical digits. Suppose its internal
+anchor \(v\) satisfies \(j-O(1)\le v\le k_1+O(1)\), and \(I\)
+contains the positions from \(v-r_*K+O(1)\) to \(v-O(1)\).
+Then \(I\) contains at least \(3sK/4-O(1)\) mixing positions of
+the block in \eqref{e:local}. The same holds for top windows
+ending at \(k_1\) of length at least \(r_*K\).
+\end{lemma}
+
+\begin{proof}
+The left endpoints of the test windows are below the whole short
+block. Only the rightmost \(k_1-j+O(1)\) positions of that block
+can be omitted. This is at most \(sK/4+O(1)\).
+\end{proof}
+
+The relevant window value is always the original physical word
+minus a carry in \(\{0,1,2\}\). Ignoring its first digit loses at
+most one mixing position. Subtracting one changes an initial
+zero run into a run of \(q-1\)'s and affects at most two old
+mixing positions at its boundary. Subtracting two loses at most
+four. Thus the preceding lower bound on the actual window
+survives all branches of the moves. Part II, Lemma 22.4(b) in
+the old numbering, gives
+\begin{equation}\label{e:gowers}
+ \|g\|_{U^k(\mathbb Z/q^{|I|})}^{2^k}
+       \le C_k q^{-c_k sK}
+       \le C_k q^{-c_k s|I|}.
+\end{equation}
+for each of the required finitely many orders and both phase
+orders. We use the smaller of their constants. The scaled
+endpoints produced by the analytic arguments are verified below.
+
+\section{The two Type II inputs}
+
+For (G\(^{\rm top}\)) the window of \(L\) has upper endpoint
+\(k_1\). Its length is at least
+\(\varepsilon^2\log_q x/10^4\) in IV Proposition
+Tmask, with \(x>N^{1-3\varepsilon}\). This is larger than
+\(r_*K\). Both choices of the carry and both phase orders obey
+\eqref{l:clip}. Thus the above-mask and low-range inputs
+Tmask(a)--(c) retain precisely their original shape. Their
+uniformity in the two top functions and linear phases allows
+all terms in the exact multi-run decomposition.
+
+For the below-mask forms in B3G6 Proposition 3.3, let
+\(P=AD\) or \(AM\) according to the family. If
+\(\lfloor\log_qP\rfloor<j\), take
+\(t=j-\lfloor\log_qP\rfloor\), as in IV Proposition Tup. The
+reference length after division by \(q^t\) is at least a fixed
+multiple of \(x/q^{j+1}\) in both families. Since
+\(j\le(1-\xi_0)K-sK/4+1\), its logarithm is at least
+\((\varepsilon+s/4)K-O(1)\), using \(\xi_0\ge4\varepsilon\).
+The fixed \(sK/4\) margin gives the strict lower bound even
+when \(\xi_0=4\varepsilon\). The
+original below-mask conditions on \(A,D\), or on \(A,R,M\),
+remain valid. In the factorable families the outer gcd
+threshold is \(g\le N^{\varepsilon/400}\), as in IV Lemma
+IIwf. This also gives the required threshold at the smaller
+relative scale since \(x_t\ge A\ge N^{1/4}\). The discarded
+outer gcd range is treated trivially as in that lemma.
+
+For the moved window \(t+\nu=j+O_q(1)\) by the true slope
+piece, whereas in the natural case \(\nu\ge j-O_q(1)\) and
+\(\nu\le k_1+O_q(1)\). The slope bound
+\(\log_q A\ge K/4-O(1)\) and the reference lower bound, together
+with IV Lemma wloc(c), give left width
+\(\rho'\ge\varepsilon^2K/20000\) for large \(K\) in each case.
+The same bound holds with no move, since the defining
+reference length is at least a fixed multiple of \(x^\varepsilon\).
+All right endpoints lie below \(K\), using
+\(\xi_0\ge4\varepsilon\) and the upper-width estimate in wloc.
+These are the actual windows \([t+\nu-\rho',t+\lambda)\) or
+\([\nu-\rho',\lambda)\). Apply \eqref{l:clip} and \eqref{e:gowers}.
+The four pairs of shifted carries \(h_t+c,h_t+c'\) are
+estimated separately, as in IV T2. No maximum over shifts or
+independently selected digit windows is inserted into that
+proposition.
+
+\section{Type I: a complete-period small-modulus argument}
+
+Write \(\ell=k_1\), \(H=q^\ell\), \(H'=q^{k_2}\) and
+\[
+  Q_{\rm I}=2^{20}q N^{1-\delta+\xi_0/2},\qquad
+  L_0=L_D=\lfloor H'/D\rfloor+2,\qquad
+  F_D(Q)=\sup_{a\ge0,\xi}\left|\sum_{0\le k<L_0}L(kQ+a)\e(k\xi)\right| .
+\]
+For dyadic \(D\le Q_{\rm I}\) we have
+\(\log_q L_0\ge(\xi_0/2)K-O_q(1)\) and
+\(\log_q L_0\le K+O_q(1)\). The upper block separation gives
+\(H/H'\le q^{-\xi_0K}\).
+
+\begin{lemma}\label{l:full}
+With normalized Fourier transform on \(\mathbb Z/H\), for every
+integer \(Q\ge1\),
+\begin{equation}\label{e:fourier}
+ F_D(Q)\ll \|\widehat L\|_\infty
+       \big((Q,H)L_0+H\log(2H)\big),\qquad
+ \|\widehat L\|_\infty\ll q^{-a sK}
+\end{equation}
+for a fixed \(a>0\) depending on the phases and \(q\).
+\end{lemma}
+
+\begin{proof}
+Use the top window of length \(\lfloor r_*K\rfloor\). Split
+the \(H\)-period at its lower endpoint as in B3G6 Lemma 3.2.
+For each low residue the exact high function is the cyclic
+two-track window for one of the two carries and has the
+Gowers bound \eqref{e:gowers} at order two. In the full normalized Fourier
+coefficient, the high sum is a complete cyclic Fourier
+coefficient of that window, of modulus at most its \(U^2\)
+norm. The outer normalized average over low residues
+keeps this bound. There is no incomplete-interval error.
+
+Expanding \(L\) by its Fourier series gives a sum of geometric
+kernels centred at the points \(aQ/H+\xi\), with \(a\bmod H\).
+Write \(g=(Q,H)\). The grid of \(H/g\) distinct points is counted
+with multiplicity \(g\); its nearest points cost \(O(gL_0)\),
+the others \(O(H\log(2H))\). This proves \eqref{e:fourier}, including arbitrary
+linear frequencies.
+\end{proof}
+
+If \(D\le q^{4uK}\), then
+\(H/L_0\le HD/H'\le q^{-(\xi_0-4u)K}\). In this range \eqref{e:fourier}
+can be averaged over \(Q\), since
+\[
+ \sum_{D\le Q<2D}(Q,H)
+ \le\sum_{\substack{d\mid H\\d<2D}}\varphi(d)(D/d+1)
+ \le 3D\,\tau(H) .
+\]
+The divisor function of \(H=q^\ell\) grows polynomially in \(K\).
+It follows that \(\sum_{Q\sim D}F_D(Q)\ll
+L_0Dq^{-a' sK}\). In contrast to the interval version of
+W1, this cutoff is fixed independently of \(s\) and of the
+distance of the moved anchor from \(k_1\).
+
+\section{Type I: larger moduli and mask residues}
+
+Suppose now \(D>q^{4uK}\). First, if \(D<H/q^2\), no period
+reduction is needed. The shells \(D'=D\) in this case have
+\(q^\nu\asymp_q D'\), where \(\nu\) is least with
+\(q^{\nu+1}\ge2D'\). Take \(t=\max(0,j-\nu)\).
+If \(t>0\), \(L_{0,t}=\lfloor L_0/q^t\rfloor
+\gg_q q^{k_2-j}\). If \(t=0\), use \(L_0\) itself.
+
+If \(D\ge H/q^2\), reduce \(Q\) to \(Q'\bmod H\). Each residue
+occurs \(O_q(D/H)\) times. The residues
+\(Q'<Hq^{-uK}\), including zero, cost \(O_q(L_0Dq^{-uK})\)
+by counting. On every other residue shell \(Q'\sim D'\)
+retained in this range, \(D'\ge Hq^{-uK}/2\), so that
+\(\nu\ge k_1-uK-O_q(1)\). Again take \(t=\max(0,j-\nu)\).
+This time \(D'\) can be much smaller than \(D\); the valid
+margin is \(t\le uK+O_q(1)\), giving
+\begin{equation}\label{e:residue}
+\log_q L_{0,t}\ge(\xi_0/2-u)K-O_q(1).
+\end{equation}
+There is no density-dependent deletion of the residues up to
+\(q^j\). The Fourier estimate \eqref{e:fourier} by itself does not supply
+such a deletion with a fixed saving: summing its harmonic term
+over \(R\) residues and normalizing gives
+\(O(\|\widehat L\|_\infty R\log H/L_0)\), which may be large
+if \(R\) is close to \(q^j\). The small absolute bottom of the
+residue range could also be estimated by \eqref{e:fourier}, but the count
+above and the moderate moves give the uniform bound directly.
+
+In both cases the moved or natural reference length \(L\) and
+the shell satisfy \(\log_q L\ge uK\), \(\nu\ge uK\) for large
+\(K\) and \(D'\le q^K\). Take the fixed parameters
+\(\rho_1=u/4\), \(\rho_2=R_{\rm I}\) of II,
+equation \textup{(ts:eq:parL)} in v2.0.2. They contain all these
+scales \(L^{\rho_1}\le D'\le L^{\rho_2}\). The left half of its
+window has length
+\(\tilde\rho\ge\mu/8\ge\nu/(8(J+2))>r_*K\), using the
+parameter inequalities of II and the choices \eqref{e:scales}.
+When \(t>0\) its actual centre is \(j\), and for \(t=0\) it
+is \(\nu\ge j\). A natural window cut at \(k_1\) preserves
+the entire left half; \(\nu\le k_1\) for \(D'<H\), and its
+pull-back Gowers norm is the one on that cut window. This is
+the truncation in IV Proposition Imask, Step 2. On the moved
+window the shift of the right endpoint is
+\(\omega=\lfloor\gamma/2\rfloor\). Choose the input exponent
+\(\eta_G>0\) in \eqref{e:gowers} at most \(s\), decreasing its constant
+multiple if necessary. Since \(\gamma\le\eta_G\tilde\rho/24\)
+and \(\tilde\rho\le K\), \(j+\omega<k_1\) for large \(K\).
+So Lemma~\ref{l:clip} supplies the bound to every actual
+window, including all carry alternatives, before the analytic
+parameters depending on \(\eta_G\) are taken.
+
+Apply II Proposition 22.14 and its proof for each shell,
+with the periodic truncated tracks as in IV Proposition
+Imask. The pointwise proof is uniform in \(a,\xi\) before
+the sum over moduli, so \(\sup_\xi\) can stand inside
+that sum. When \(t>0\), B3G6 Lemma 3.2 first splits
+\(k\bmod q^t\); the two shifted functions of length
+\(\ell-t\) have the same form and are used at the above
+window. The factor \(q^t\) multiplying the shortened
+estimate restores \(L_0\), and the rounding term is small
+by \(q^t/L_0\le L_{0,t}^{-1}\) and \eqref{e:residue}, or its stronger
+analogue in the unreduced case. Summing the dyadic residue
+estimates in the reduced case, before multiplying by
+\(O_q(D/H)\), costs at most \(H\) in their scale factors.
+Together with the fixed bottom term this proves
+\(\sum_{Q\sim D}F_D(Q)\ll L_0Dq^{-c_sK}\) for some \(c_s>0\).
+The proof of II Proposition 22.14, with the left width
+bounded below as above, permits \(c_s\gg s\) in this
+separated setting. Indeed its \(J\) is bounded independently
+of \(s\), \(\gamma\asymp\eta_G\tilde\rho\), and all stated
+exponents in the final bound are at least a fixed multiple
+of \(\gamma\) or of \(\eta_G\tilde\rho\). No such
+quantitative dependence is needed for the selection below.
+
+The separation and the fixed left-width conclusion are substantive.
+In the non-separated range \(k_2-k_1=O(1)\), moving a shell of
+exponent \(\nu\) directly to \(j=k_1-zK\), with \(\nu/K\) fixed
+and much larger than \(z\), gives \(\log_q L_{0,t}=zK+O(1)\).
+In the large-modulus parameter formula, \(J+1\) is about
+\(3\nu/(zK)\), so the left half-width is about \(zK/24\) for
+large \(K\), up to the rounding of the fixed order. One can
+put a constant run through the actual moved window, leaving
+the rightmost portion of length nearly \(zK\) immediately
+before \(k_1\) entirely mixing. All suffixes ending at \(k_1\)
+then have a uniformly positive density and this particular
+moved window has no mixing. For the equal Thue--Morse phases
+and an all-ones window, its zero-carry branch is constant.
+This excludes that direct deduction by trimming \(zK\)
+positions from an anchored suffix. It does not affect the
+separated argument, whose left widths are fixed before the
+anchor moves.
+
+\section{Quantifiers and selection of the physical mask}
+
+For the prime sequence IV Lemma levA invokes II Theorem
+8.5(a). Its Heath--Brown decomposition keeps finite intervals
+in Type I, where the just-proved estimate for \(L\) is used
+after completion and the exact block decomposition. The
+Type II factors then carry bounded Perron twists and use the
+family estimates above. For the switched products,
+II Theorem 8.5(b) selects a prime factor and the complementary
+product, and removes the two inequalities by two Perron
+integrals. That uses the same uniform Type II input, with the
+other phase order. It does not invoke a second Type I
+Vaughan argument. The instance of Vaughan's identity in the
+proof of II Theorem K is a different level-of-distribution
+route. The identities in the primary analytic source
+\cite{hb} and these two actual applications have these
+distinct roles. The window claims are for every relevant
+scale, slope-family piece and carry branch, uniformly in
+the translations, top factors and coefficient twists.
+
+Finally choose the mixing-count budget \(\sigma_1(s)\) after
+all the Type I and II savings. B3G6 Proposition 2.5 gives
+the coefficient cost
+\(\Gamma\ll q^{\lambda(\sigma_1)K}K^C\) with
+\(\lambda(\sigma_1)\to0\). The Type I assembly pays \(\Gamma\)
+and the Type II forms pay \(\Gamma^2\). Since
+\(\log_q L_0\ge \xi_0K/2-O(1)\) in Type I and all the other
+analytic lengths used above are macroscopic, choose
+\(\lambda(\sigma_1)\) small enough to absorb both. IV
+Proposition class then gives the Chen conclusion in Theorem
+\ref{t:anchor}.
+
+An arbitrary positive-density stretch alone does not
+guarantee that a rising-sun position satisfies the sparse
+upper budget. For example, allow an upper interval of fixed
+length and mixing density \(\pi<s\), above a denser
+interval. If its cumulative mass exceeds the permissible
+budget, any admissible \(k_1\) is forced into this upper
+interval or above it. Take the budget so small that any
+permissible \(k_1\) and its short left block cannot reach
+the denser interval. Their terminal mass then misses \eqref{e:local}.
+Such examples are genuine binary words, by defining each
+digit to switch exactly at the prescribed mixing positions.
+
+For the wide interval needed here one instead uses a finite
+hierarchy. Choose \(\Delta_1=\delta/2,\Delta_2=\delta/20\),
+cut the lower part at \(b_*= \lfloor(1-\Delta_1)K\rfloor\),
+and set \(k_2=\lceil(1-\Delta_2)K\rceil\).
+With \(\xi_0=4\varepsilon\), every possible \(k_1\le b_*\)
+has the fixed separation of Theorem \ref{t:anchor}. Split
+\([c_0K,b_*)\) into \(J_0\) fixed slabs of length at most
+\(r_*K/2\). For prescribed total mixing mass at least
+\(u_0K\) on \([c_0K,k_2)\), start with
+\(\mu_1\le u_0/(2J_0)\). Choose the thresholds successively
+so that
+\[
+\mu_{i+1}\le
+\min\bigl(\mu_i/2,\ \sigma_1(\mu_i/4)/(4J_0)\bigr).
+\]
+Take a fixed band threshold smaller than \(u_0/2\) and
+than each \(\sigma_1(\mu_i/4)/4\). If the upper band meets
+it, apply IV Theorem 3.5. Otherwise some lower slab meets
+its threshold, and one takes the right endpoint \(k_1\)
+of the highest such slab. Its mass supplies
+\eqref{e:local} with \(s=\mu_i/4\), and all slabs above it
+plus the band have mass at most \(\sigma_1(s)K\).
+This produces an actual mask satisfying both tests, without
+any dependence on an asymptotic growth rate for \(\sigma_1(s)\).
+
+On the exceptional central strip the number of mixing
+positions is less than \(u_0K\). Once they are located, every
+nonmixing position is forced unless it directly follows an
+internal digit or is the initial boundary. Hence the number
+of words on the central strip is at most
+\(O_q((2q)^{u_0K}\sum_{j\le u_0K}\binom Kj)\), with at most
+\((c_0+\Delta_2)K+O(1)\) unrestricted digits outside.
+Taking \(u_0\) small after a chosen tolerance \(v>0\) gives
+\(O_{q,m_1,m_2,v}(X^{c_0+\Delta_2+v})\) remaining exceptions
+among the locally compatible targets. With \(c_0=4\varepsilon\)
+the base exponent is \(0.00045\) for the IV value of \(\delta\).
+This counts possible failures of the analytic condition.
+It does not claim a representation at the carry-locked targets.
+
+\begin{thebibliography}{9}
+\bibitem{g6} B3G6, \emph{Several runs in the band}, working notes,
+Sections 2--4, 4 December 2026.
+\bibitem{iv} Z. Shen, \emph{Automatic Goldbach IV}, draft v1.3.0,
+in particular Theorem 3.5, Lemmas levA and wloc, and Propositions
+T2, Tmask and Imask.
+\bibitem{ii} Z. Shen, \emph{Automatic Goldbach II}, draft v2.0.2,
+two-track window lemma, parameters for T and large moduli,
+and the proofs of Theorem 8.5(a),(b).
+\bibitem{hb} D. R. Heath--Brown, \emph{Prime numbers in short
+intervals and a generalized Vaughan identity}, Canad. J. Math.
+\textbf{34} (1982), 1365--1377, Sections 2--3.
+\href{https://doi.org/10.4153/cjm-1982-095-9}{Publisher's original}.
+\end{thebibliography}
+\end{document}

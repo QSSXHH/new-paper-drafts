@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\title{Guarded carry paths for two arbitrary end words\\
+and an unrestricted central word}
+\author{Research note v1.67}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An integer witness in a two-sided digit class can be replaced by
+a short set of digit constraints keeping both boundary borrows
+and the needed carry residue. On most witnesses the total
+length of unbroken unstable runs is linear in the number of
+runs, even when many short runs cannot be synchronized.
+The resulting nonnegative selector passes through relative
+short-interval Chen distribution in actual high--low cells.
+With an anchored dense-middle estimate this permits an entirely
+unrestricted central word and two independent arbitrary end
+words, separated by long constant extreme buffers of either sign.
+\end{abstract}
+
+\section{Statements and the actual counting problem}
+
+Fix \(q,m_1,m_2\) and write \(K\) for the \(q\)-digit length
+of the even target \(N\). Put
+\[
+ L=\operatorname{lcm}(m_1,m_2),\quad
+ g_i=(q-1,m_i),\quad G=(q-1,L),\quad W=qG,\qquad
+ d_*=\frac{(m_1,m_2)}{(q-1,m_1,m_2)} .
+\]
+We use the local condition (LC) of IV, in particular that
+\(a,N-a\) are units modulo \(g_1\), \(b,N-b\) are units
+modulo \(g_2\), and \(a+b\equiv N\pmod{(g_1,g_2)}\).
+As in \cite{support}, \(D_N(a,b)\) counts \(0<x<N\) with
+\((x(N-x),q)=1\), \(s_q(x)\equiv a\pmod{m_1}\) and
+\(s_q(N-x)\equiv b\pmod{m_2}\).
+The quantity \(\mathcal N^\times_{a,b}(N)\) counts these
+with \(x\) prime and \(\Omega(N-x)\le2\).
+We call the class supported when \(D_N(a,b)>0\).
+The strict-unit theorem of \cite{support} gives
+\(D_N(a,b)\ge c_0(q,m_1,m_2)N\) in every supported class.
+
+\begin{theorem}\label{t:sparse}
+Fix \(0<\rho<1/4\). There exist small fixed
+\(\alpha,\xi,\mu>0\) and \(C>0\) with the following property.
+Take the \(q\)-digit positions of \(N\) in order
+\[
+ [0,u),\quad [u,s),\quad [s,t),\quad [t,k),\quad [k,K),
+\]
+where \(u\le\alpha K\), \(K-k\le\xi K\), and
+\(\rho K\le s\le t\le(1-\rho)K\), up to bounded rounding.
+The two end words are arbitrary. Each buffer
+\([u,s)\), \([t,k)\) is constant of digit \(0\) or \(q-1\),
+with independent choices of these digits.
+Partition \([s,t)\) into \(r\) pieces, each an extreme run
+or an arbitrary block. The total lengths of arbitrary
+blocks are \(B\). If \(B+r+1\le \mu K\), then for every
+supported class satisfying (LC),
+\[
+ \mathcal N^\times_{a,b}(N)\gg
+    \mathfrak S_W(N)\frac{Nq^{-C(B+r+1)}}{\log^2 N}.             \tag{1}
+\]
+The nonnegative selector used in the proof has integer mass
+\(D_w\gg Nq^{-C(B+r+1)}\) and satisfies
+\[
+ \mathcal N^\times_{a,b}(N)\ge
+   (\Phi_2-o(1))v\e^{-\gamma}\mathfrak S_W(N)
+         \frac{W}{\varphi(W)}\frac{D_w}{\log^2N}.                \tag{2}
+\]
+Here the coefficients and the two true switching sets are those
+of II. In particular the loss in (1) is independent of the
+sizes of the two arbitrary end words.
+\end{theorem}
+
+\begin{corollary}\label{c:all}
+The same \(\alpha,\xi>0\) may be taken independently
+of \(\eta\).
+For every fixed \(\eta>0\), under the end and buffer conditions
+of Theorem~\ref{t:sparse}, with the central word completely
+arbitrary, every supported locally compatible class satisfies
+\[
+             \mathcal N^\times_{a,b}(N)\gg_\eta
+                         \frac{N^{1-\eta}}{\log^2 N}.            \tag{3}
+\]
+If the two buffer digits are different, all locally compatible
+classes are supported.
+\end{corollary}
+
+\section{The length of unbroken unstable runs}
+
+For a particular splitting the borrow satisfies
+\[
+ b_0=0,\quad b_{i+1}=\mathbf 1[x_i+b_i>N_i],
+ \qquad s_q(x)+s_q(N-x)=s_q(N)+(q-1)\sum_i b_{i+1}.
+\]
+A run of zeros has stable state \(1\), and a run of maximal
+digits has stable state \(0\). With unstable entry its
+borrow first changes at the first \(x_i\) different from
+the target digit, or stays unstable for the whole run.
+
+For each central extreme run \(j\) of length \(\ell_j\)
+and digit \(a_j\), define \(J_j(x)\) as the indicator that
+all \(x\)-digits on that run are \(a_j\).
+Write \(V(x)=\sum_j\ell_j J_j(x)\). For \(x\) uniform on the
+full digit cube, the \(J_j\)'s are independent Bernoulli
+variables with probabilities \(q^{-\ell_j}\). This is also
+true conditional on fixing digits outside the central runs.
+In particular, for \(A\ge0\)
+\[
+ \mathbf E q^{V/2}
+   =\prod_j(1-q^{-\ell_j}+q^{-\ell_j/2})
+   \le (1+q^{-1/2})^r,\qquad
+ \mathbf P(V>C_q r+A)\le q^{-A/2},                              \tag{4}
+\]
+with \(C_q=2\log_q(1+q^{-1/2})\).
+Thus there is fixed \(A_0\) such that the number of integers
+in any supported digit class with \(V(x)>C_qr+A_0\)
+is less than \(c_0 N/4\). This uses \(q^K\le qN\)
+and no independence after imposing the two digit conditions.
+
+\begin{lemma}[Compression with boundary states]\label{l:compress}
+For a witness \(x\) in such a class with \(V(x)\le C_qr+A_0\),
+fix its middle entry and exit states. Fix the actual
+first-summand digits in each arbitrary block. Each extreme
+run may be replaced by digit constraints preserving its
+entry and exit states and its borrow count modulo \(d_*\).
+At most \(B+(d_*+C_q)r+A_0\) positions are fixed.
+All other digits are free and affect none of the borrows
+after compression.
+\end{lemma}
+
+If the entering state is stable, no digit needs fixing.
+If the witness with unstable entry changes state after
+\(h\) repeats of the target digit, shorten \(h\) to its
+least nonnegative residue modulo \(d_*\), and fix the
+next digit to any one different from the target digit.
+The number of fixed positions is at most \(d_*\).
+Once changed, the state remains stable, independently of
+all later digits in that run. The count changes by a
+multiple of \(d_*\) and the exit is unchanged.
+If no change occurs, fix the entire run. The sum of
+their lengths is at most \(V(x)\). The constraints on
+each block and run therefore concatenate, with the
+specified boundary states and count residue. This proves
+Lemma~\ref{l:compress}.
+
+\section{Many actual physical cells}
+
+Set \(T=\lceil 5\log_q K\rceil\).
+On each buffer discard witnesses for which the first
+\(T\) input digits are all the buffer digit. This loses
+\(O(q^{K-T})=o(N)\) integers and forces both buffers into
+their stable states within those initial \(T\) digits.
+Fix \(x\bmod Q_0=q^{u+T}\) and the high cell
+\(P=\lfloor x/H\rfloor\), \(H=q^k\).
+In the lower buffer, the later digits are free with
+fixed carry. In the upper buffer, compress its possible
+initial unstable delay in the same way as in
+Lemma~\ref{l:compress}, at the cost of at most \(d_*\)
+additional digits. The retained exit of that buffer
+makes the contribution of all higher digits a function
+of \(P\) and the exit state alone.
+
+Write \(N=H P_N+N_{\rm low}\). When the upper buffer is
+zero, the exit is \(1\), so the valid high cells are full
+cells with \(P<P_N\). When the upper buffer is maximal,
+the exit is \(0\), and the last possible interval
+\(P=P_N\) has length \(N_{\rm low}\ge H-q^t\).
+This is the true last cell. In both cases intersect the
+intervals with \([Z,N-Z]\), where \(Z=N/\log^A N\) and
+\(A\) is a large fixed constant. Discard the at most two
+remaining end fragments of length \(<H/2\).
+Before clipping each admissible interval has length
+\(\ge H-q^t\). If a fragment is discarded, it had lost
+at least \(H/2-q^t\) to the clipping. Thus the total
+additional loss is \(O(Z+q^t)=o(N)\), including when
+\(H\) is comparable to \(N\). Write \(I_P\) for the
+remaining true intervals. Each has length in \([H/2,H]\).
+
+The fixed \(q\)-power residue, together with
+\[
+      x\equiv a\pmod{g_1},\qquad x\equiv N-b\pmod{g_2},
+\]
+forms one class modulo \(M=Q_0G\). Both operands are
+units modulo \(M\) on the chosen classes. For every
+physical high--low cell with at least one retained
+witness choose one such witness and compress its path.
+At least \(c_0 N/2\) distinct original witnesses remain,
+by (4) and the deletions. The capacities of their cells
+satisfy
+\[
+            \sum_{\rm chosen\ cells}\frac{|I_P|}{M}\gg N,       \tag{5}
+\]
+since each contains at most \(|I_P|/M+1\) integers
+in the progression and \(H/M\) grows by a power.
+
+The compressed path fixes an exact carry total \(C_P\)
+on its cell. It can differ from the witness by a multiple
+of \(d_*\). The two congruences
+\[
+  \chi\equiv a\pmod{m_1},\qquad
+  \chi\equiv s_q(N)+(q-1)C_P-b\pmod{m_2}
+\]
+thus determine one compatible \(\chi\bmod L\). Its reduction
+modulo \(G\) equals the unchanged CRT value on the cell.
+All compressed assignments with \(s_q(x)\equiv\chi\pmod L\)
+are in the original two-sided class.
+
+\section{A smooth selector for each compressed path}
+
+Group consecutive forced words in the central and
+upper-buffer prefix whenever separated by at most one
+free position, fixing that extra digit if needed.
+There are \(O(r+1)\) groups and at most \(O(B+r+1)\)
+fixed positions in all. At the two positions before
+each group set the two-digit word to \(\lfloor q^2/2\rfloor\).
+These guard positions are free, disjoint, and safely above
+the fixed bottom residue, because the lower buffer is long.
+They do not change the compressed borrow path. All forced
+words start at position at least \(s\) and end by \(t+d_*\).
+
+Use the two convolutions of \cite[Section 2]{smooth}.
+For each interval corresponding to a forced word at \(j\),
+smooth inside it on the scale \(\lfloor q^j/64\rfloor\),
+with padding for the final common convolution.
+Use the latter over \(\Delta=q^{s-8}\) consecutive shifts.
+It removes every nonzero frequency whose reduced denominator
+divides \(\Delta\). The smoothed product \(w_P\) on this
+cell takes values in \([0,1]\), is supported on its original
+compressed path, and equals one on the guarded assignments.
+Indeed the guards locate the lower part of each word interval
+at relative distance at least \(1/4\) from either endpoint;
+the padding, local smoothing and final shift sum to less
+than \(q^j/4\). The total Fourier \(\ell^1\) norm per cell is
+\(O_q(1)^{r+1}\).
+A cell with no forced words uses the constant mask.
+
+All these masks may be lifted to period \(U=q^{t+d_*+1}\),
+where \(U=o(H)\). Guards fix at most \(O(B+r+1)\) positions
+and leave a macroscopic free block between the fixed low
+residue and the first guard. On that free block digit sums
+are uniform modulo fixed \(L\), up to an exponentially
+small relative error by the product of one-digit Fourier
+coefficients. In each complete \(U\)-period inside \(I_P\)
+this gives
+\[
+  \sum_{\substack{x\in I_P,\ x\equiv c_P\ (M)\\
+                  s_q(x)\equiv\chi\ (L)}} w_P(x)
+       \gg \frac{|I_P|}{M}q^{-C(B+r+1)}
+\]
+with one fixed constant \(C\). To see the normalization,
+first fix \(x\bmod Q_0\); imposing \(\chi\bmod L\)
+also enforces \(\chi\bmod G\) and hence the progression
+modulo \(M\). The factor \(G/L\) is fixed, and
+\(U\ll H\) ensures a positive fraction of complete periods.
+Together with (5) the weighted mass \(D_w\) has the lower
+bound in Theorem~\ref{t:sparse}.
+
+\section{Insertion into the original sieve}
+
+Let \(\widehat w_P(0)\) denote the mean of the carry mask.
+On a cell the constant digit harmonics yield the
+nonnegative scalar \(a_P=(G/L)\widehat w_P(0)\).
+The nonresonant single-track harmonics are treated by
+the established additively twisted estimate of II
+\cite{central}. For the remaining pure nonzero harmonics,
+their reduced denominator divides \(U\), but does not
+divide \(\Delta\). Thus some prime dividing \(q\) contributes
+a power at least \(q^{\kappa_q s-O(1)}\), where
+\(\kappa_q=\min_{p\mid q}\log_q(p^{v_p(q)})>0\).
+After detecting the true residue modulo \(M\), the new
+denominator lies between fixed powers \(N^\vartheta\)
+and \(N^{1-\vartheta}\), for a fixed \(\vartheta>0\) once
+\(\rho\) is fixed and \(\alpha\) small enough.
+Here one may use the bounds by division or multiplication
+by \(M\). More precisely the prime-power component above
+the corresponding component of \(M\) survives unchanged,
+and the upper bound is \(\operatorname{lcm}(U,M)\).
+The signed estimates of \cite[Section 3]{central}, from the
+Type I and Type II estimates of Nath \cite{nath} and II,
+give an error \(O(N^{1-c})\) per phase and cell with
+\(c>0\) depending on these fixed margins. In the switched
+sums the interval is the actual \(N-I_P\) and the phase
+changes sign. All cutoffs and original factorable weights
+remain admissible. The number of cells is
+\(O(M(1+N/H))\); after their Fourier norm this error is
+\[
+                 N^{1-c+\alpha+\xi+O(\mu)+o(1)}.
+\]
+Take \(\alpha,\xi\) sufficiently small once \(\rho\) is
+fixed, and then take \(\mu\) small enough to make it
+\(o(D_w/\log^2 N)\). Use the same margins for the
+integer Fourier errors, whose rational terms vanish in
+complete progression periods of at most \(O(U/Q_0)\) points, and for the exceptional
+square-factor loss \(O(N^{1-1/v})\).
+
+For the ordinary terms apply the relative short-interval
+estimate of \cite{short}, with reference length \(H_{\rm ref}=\min(H,N)\)
+and the same \(M\). Every retained interval is at most
+\(H_{\rm ref}\) and comparable to it. Since \(\alpha+\xi<\delta\) with fixed
+slack, the extra synchronization factor in \(M\) is
+permitted. Multiply each remainder by its own
+nonnegative \(a_P\), rather than bounding those means
+by one. Their total is \(o(D_w/\log^2N)\), because
+\[
+  \sum_{\rm cells}\frac{a_P |I_P|}{M}=D_w+o(D_w),
+  \qquad |I_P|\asymp H ,
+\]
+by the integer Fourier estimate. This relative
+weighting applies even when the selected density is
+power-small. The upper switching model counts use the
+same coefficient as in II, since both operands are
+\(\ge Z\) and \(\log p_3=\log(N/(p_1p_2))+O(\log\log N)\)
+on the true switched interval. Both upper ratios,
+not an equality of clipped and full model integrals,
+suffice in the linear sieve. Therefore the positive
+lower and two subtracted upper masses give (2).
+
+\paragraph{Proof of Corollary~\ref{c:all}.}
+For any prescribed \(\theta>0\), the adjustable anchored theorem of
+\cite{retune} supplies the original Chen lower bound if
+the central word has at least \(\theta K\) mixing
+positions. The arbitrary end words do not enter its
+localized Type I and Type II inputs.
+Otherwise group consecutive nonextreme digits into
+arbitrary blocks and the rest into extreme runs.
+Then \(B+r+1\ll\theta K+1\), by charging each new block
+or run to a nonextreme digit or to an adjacent switch
+between different extrema. Choose \(\theta\) small in
+terms of \(\eta,\mu\) and use (1). The usual singular
+series is bounded below on even targets. Neither
+\(\alpha\) nor \(\xi\) has to shrink with \(\theta\).
+If the buffers have opposite digits, for every admissible
+unit bottom digit the carry unlock position of
+\cite{support} occurs at or before \(t+O(1)\).
+The range of carry counts reaches every fixed residue.
+Evenness allows a strict bottom split by the CRT on
+the primes of \(q\), so (LC) implies support in that
+case. This completes the proof.
+
+\section{Exact local loss for a prescribed output borrow}
+
+Here is a separate integer counting statement for actual
+high--low cells without the buffer hypotheses. Fix a target
+word of length \(l\), an entering state \(u_0\in\{0,1\}\),
+and a prescribed output state \(u_1\in\{0,1\}\).
+Fix \(d,L,M_\perp\ge1\) with \((M_\perp,q)=1\).
+On first-summand words of length \(l\) impose a residue of
+the borrow count modulo \(d\), a digit-sum residue modulo
+\(L\), and a word-value residue modulo \(M_\perp\), besides
+the two boundary states. Let \(t_*\) be the length of
+the trailing target-zero run if \(u_1=0\), and of the
+trailing maximal-digit run if \(u_1=1\).
+
+\begin{theorem}\label{t:terminal}
+The count in any such class is either zero or between
+\(c_{q,d,L,M_\perp}q^{l-t_*}\) and \(q^{l-t_*}\).
+In particular a rare terminal branch loses exactly the
+forced terminal digit positions, up to a fixed factor.
+\end{theorem}
+
+If \(u_1=0\), no carry \(1\) can become \(0\) in the
+trailing zero run. It must enter that run in state zero
+and use first-summand digit zero at every position there.
+For \(u_1=1\), no carry \(0\) can become \(1\) in the
+trailing maximal run. Its digits are then all prescribed
+to be \(q-1\). Strip the forced tail and translate the
+three residues by its exact contributions. The removed
+positions give the upper bound in the theorem. With no
+digits left the assertion holds by inspection.
+
+Complement the digits and borrow states if necessary
+to make the output state zero. This translates all three
+residues and replaces the count by its complement in the
+word length. The shortened target now ends in a positive
+digit. Setting the last first-summand digit to zero imposes
+the output zero whatever the preceding state. Starting
+from the specified entry, the run below its first possible
+unlock has all first-summand digits free and a fixed carry
+sequence. If no unlock occurs, the entire shortened word is
+free and the digit-sum and residue tuning of \cite[Lemma 2]{support}
+applies there.
+
+If the suffix from the first unlock is longer than a fixed
+constant, use the next \(2d\) digits to tune the carry
+residue and share one exiting state, as in
+\cite[Lemma 1]{support}. Then put the fixed-length tuning
+block of \cite[Lemma 2]{support} to its right. Its free digit
+increments realize the subgroup specified by the sum and
+integer-value residues. The required increment belongs
+to that subgroup because a witness exists and the identity
+\(x\equiv s_q(x)\pmod{q-1}\) holds for every choice. All
+outside positions except the last remain independently
+free. If the suffix from the unlock is shorter, copy an
+actual witness on it and tune the free initial run. A
+remaining shortened word of bounded length is again
+covered by reducing the constant. No more than a fixed
+number of positions of the shortened word have been used
+for tuning, so the lower bound is a fixed proportion of
+the full \(q^{l-t_*}\) choices. This argument uses the
+same local tuning as \cite{support} while allowing either
+fixed initial and final state on an interior word. In an
+actual high--low cell the exterior contributions translate
+the residues before applying the result. If \(V\) is the
+middle target word and \(x,y\) its two summand words, the
+block identity is
+\[ s_q(x)+s_q(y)=s_q(V)+(q-1)C+u_1-u_0, \]
+where \(C\) counts the outgoing states. Thus the endpoint
+term is included in translating the digit-sum conditions.
+Further physical clipping must be handled on its actual interval.
+
+\begin{thebibliography}{8}
+\bibitem{support} \emph{Strict-unit carry support and uniform local
+density}, research note v1.61.
+\bibitem{retune} \emph{Dense mixing at arbitrary positions in the
+ two-sided Chen estimate}, research note v1.67.
+\bibitem{smooth} \emph{Smoothed carry masks at sparse central changes},
+research note v1.63.
+\bibitem{central} \emph{Central borrow masks in the two-sided Chen
+sieve}, research note v1.62.
+\bibitem{short} \emph{A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve}, research note v1.66.
+\bibitem{nath} K. Nath, \emph{Primes with a missing digit:
+distribution in arithmetic progressions and an application in sieve
+theory}, J. London Math. Soc. \textbf{109} (2024), e12837.
+\href{https://doi.org/10.1112/jlms.12837}{DOI}.
+\end{thebibliography}
+\end{document}

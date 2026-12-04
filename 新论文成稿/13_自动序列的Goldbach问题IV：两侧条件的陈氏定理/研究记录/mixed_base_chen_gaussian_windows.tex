@@ -1,0 +1,489 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=23mm,right=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Gaussian windows for mixed-base digit sums in Chen's theorem},pdfauthor={Zihao Shen}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Gam}{\gamma_2}
+\title{Gaussian windows for mixed-base digit sums in Chen's theorem}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(b_1,b_2\) be multiplicatively independent integer bases.
+For every sufficiently large even \(N\), we count
+\(N=p+P_2\) with the full digit sums of \(p\) in base \(b_1\) and
+\(P_2\) in base \(b_2\) in two prescribed Gaussian-scale intervals.
+A logarithmic separation of finitely many digit frequencies gives
+the mixed moments in the prime term and both actual Chen switches.
+We use upper and lower sieve bounds for square polynomial weights
+to obtain Gaussian domination of weak limits of the positive
+representation measures.
+\end{abstract}
+
+\section{Statement}
+
+Fix \(b_1,b_2\ge2\) multiplicatively independent, \(B=b_1b_2\),
+and \(0<c<1/2\). Let \(X=N\) be even and put
+\[
+ I=[cX,(1-c)X],\quad
+ K_i=\lfloor\log_{b_i}X\rfloor+1,\quad
+ \sigma_i^2=(b_i^2-1)/12,\qquad m_i=(b_i-1)/2.
+\]
+For the full digit sums, set
+\[
+ Z(x)=\left(
+ \frac{s_{b_1}(x)-K_1m_1}{\sigma_1\sqrt{K_1}},
+ \frac{s_{b_2}(N-x)-K_2m_2}{\sigma_2\sqrt{K_2}}\right).
+\]
+The representations we count have \(p\in I\) prime,
+\(\Omega(N-p)\le2\), \(N-p\) squarefree, and
+\((p(N-p),BN)=1\). All prime factors of \(N-p\) are at least
+\(z=X^{1/v}\), where \(v=21/2\). Write \(R_N(J)\) for their
+number with \(Z(p)\in J\).
+Use the ordinary sieve normalization
+\begin{align*}
+ \mu_B(N)&=B^{-1}\#\{u\bmod B:(u(N-u),B)=1\},\\
+ V_N(z)&=\prod_{\substack{\ell<z,\ \ell\text{ prime}\\\ell\nmid BN}}
+                  \left(1-\frac{1}{\ell-1}\right),\\
+ \mathcal M_N&=\frac{B}{\ph(B)}\mu_B(N)\,V_N(z)
+                          \int_I\frac{dt}{\log t}.
+\end{align*}
+For even \(N\) the factor at 2 is absent, and the unit proportion
+is bounded below by a positive constant depending only on \(B\).
+Thus \(\mathcal M_N\gg_{B,c}X/\log^2 X\).
+
+\begin{theorem}\label{thm:main}
+Let \(\Gam\) be the law of two independent standard Gaussian
+variables. Every weak limit of the measures that give mass
+\(1/\mathcal M_N\) to each vector \(Z(p)\) from the specified
+representations lies between \(\Phi_2\Gam\) and
+\(\mathrm F(v\vartheta_A)\Gam\). Here \(\vartheta_A=.495\),
+\(\mathrm F\) is the upper linear-sieve function, and
+\(\Phi_2>0\) is the original Chen bracket of Part~II
+\cite{partII}. In particular, for any fixed Borel continuity set
+\(J\) of \(\Gam\), including every fixed rectangle, one has
+\begin{equation}\label{eq:main}
+ \bigl(\Phi_2\Gam(J)-o(1)\bigr)\mathcal M_N
+ \ \le R_N(J)\ \le
+ \bigl(\mathrm F(v\vartheta_A)\Gam(J)+o(1)\bigr)\mathcal M_N .
+\end{equation}
+The limit is through all even \(N\).
+\end{theorem}
+
+For instance, in bases \(2\) and \(3\), prescribing that each
+full sum lie within one standard deviation of its own digit
+mean gives \(\gg X/\log^2 X\) representations for every sufficiently
+large even \(N\). Other fixed centers and positive widths give
+the same order of lower bound, with a constant depending on the
+window. Normalizing by the actual total \(R_N(\mathbb R^2)\)
+gives a limiting lower proportion at least
+\(\Phi_2\Gam(J)/\mathrm F(v\vartheta_A)\).
+
+\section{The two switching levels on logarithmic minor arcs}
+
+Let \(L=\log X\), \(\delta_0=.005\), \(Y_0=X^{1/3-\delta_0}\),
+\(D_A=X^{1/2-\delta_0}\) and \(D_B=X^{1/2-2\delta_0}\).
+The two original switching functions are the indicators of
+\begin{align*}
+ \cR&=\{p_1p_2p_3<X:z\le p_1<Y_0\le p_2\le p_3\},\\
+ \cR'&=\{p_1p_2p_3<X:Y_0\le p_1\le p_2\le p_3\},
+\end{align*}
+with primes \(p_j\). In a prime sum the physical digit variable
+is \(x=r\). In either switch the arithmetic variable is the
+true product \(r\), and \(x=N-r\).
+The progression in each arithmetic sum is \(r\equiv N\pmod d\).
+The moduli \(d\) are squarefree with \((d,BN)=1\).
+For the primes, use the original \((D_A,Y_0)\)-factorable
+weights, including the half-sum over a sifting prime.
+For either actual switch the original weights are
+\((D_B,1)\)-factorable.
+
+\begin{lemma}\label{lem:minor}
+For each \(A>0\), a sufficiently large constant \(A_1=A_1(A)\)
+has the following property. If
+\[
+ \theta=a/q+\beta,\quad (a,q)=1,\quad |\beta|<q^{-2},
+ \qquad L^{A_1}\le q(1+X|\beta|)\le X L^{-A_1},
+\]
+then each of the three arithmetic functions
+\(f=\mathbf1_{\rm prime},\mathbf1_{\cR},\mathbf1_{\cR'}\) satisfies
+\begin{equation}\label{eq:minor}
+ \sum_d\lambda_d\sum_{\substack{r\in I\\r\equiv N\ (d)}}
+                  f(r)\e(\theta r)\ll_A XL^{-A}.
+\end{equation}
+The estimate is uniform in \(N\) and the allowed weights.
+\end{lemma}
+
+\begin{proof}
+Use Nath's Lemma 5.5 and Corollaries 6.3 and 6.4(a)
+\cite{nath}, as in \cite[Section~3]{v162}
+and \cite[Section~1]{v169}. We detail why the logarithmic
+cutoff suffices. In the Type I bound the frequency terms are
+positive powers of \(q(1+X|\beta|)/X\) and
+\((q(1+X|\beta|))^{-1}\), times fixed powers of \(L\).
+The Type II bounds have the same property, with the \(1/9\)
+powers inside their square roots.
+For the primes, Vaughan's Type I has \(M\ll X^{1/3}\), and
+the long Type II variable is \(M\ll X^{2/3}\).
+At \(M\le X^{1/2}\), use Corollary 6.3.
+For \(M>X^{1/2}\), take
+\[
+ D_1=\max(Y_*,D\sqrt X/M),\qquad D_2=D/D_1,
+\]
+where \(Y_*=Y_0\) for the primes and \(Y_*=1\) for the switches.
+With \(P\) the shorter variable and \(MP\ll X\), the remaining
+long-leg terms are power-small since
+\[
+ \frac{D_1M}{X}\ll\frac D{\sqrt X}+\frac{Y_*M}{X},\quad
+ \frac{D_1D_2^2P}{X}\ll\frac D{\sqrt X},\quad
+ \frac{D_2M}{X}\ll\frac{M^2}{X^{3/2}} .
+\]
+For \(\cR\) separate \(p_2\) from \(p_1p_3\); for \(\cR'\)
+separate \(p_1\) from \(p_2p_3\). Both long factors are
+\(\ll X^{2/3+\delta_0}\). All of Nath's remaining parameters
+therefore retain fixed power margins. The starting residue on
+the short-leg progression disappears from the geometric bound
+in Nath's Lemma 6.2 and equation (6.4), uniformly in the
+particular reduced residue \(N\bmod d\).
+
+The sorting comparison in each switch can be separated by
+Perron's formula with argument \((v_1+1/2)/u_1\) for the
+comparison \(u_1\le v_1\), where \(u_1,v_1\) are the relevant
+integer primes. The distance of its logarithm from zero is
+\(\gg X^{-1}\). At height \(X^{100}\) and real part \(1/L\),
+the pointwise truncation cost is \(O(X^{-99})\), and the
+integrated coefficient cost is \(O(L)\). The bulk product cutoff
+remains in Nath's inner sum. The comparison inside the
+two-prime factor is part of that factor's coefficient.
+Subtracting the two endpoints of \(I\) keeps the scale
+\(\asymp X\). The dyadic decompositions, prime-power removal
+and prime partial summation cost fixed logarithms or give a
+power-small contribution.
+
+We also require a logarithmic treatment of the divisor bound
+on a signed factorable split. For the Type II inner sums
+\(T_{d_1,d_2}\) after separation, Cauchy--Schwarz gives
+\[
+ \sum_{d_1,d_2}\tau(d_1d_2)^C|T_{d_1,d_2}|
+ \le
+ \left(\sum_{d_1,d_2}|T_{d_1,d_2}|\right)^{1/2}
+ \left(\sum_{d_1,d_2}\tau(d_1d_2)^{2C}|T_{d_1,d_2}|\right)^{1/2}.
+\]
+The first factor uses Nath's unweighted absolute sum.
+For the second, take absolute values inside and group the true
+product \(r<X\). Both factor coefficients are divisor-bounded
+and \(d_1d_2\mid N-r\). Counting these divisors with their
+factorizations bounds the second sum by
+\[
+  L^{O(1)}\sum_{r<X}\tau_h(r)\tau(N-r)^{O(1)}
+  \ll XL^{O(1)}.
+\]
+Here \(h\) is fixed and \(N-r>0\); the last step uses Cauchy--Schwarz
+and the fixed divisor moments. The possible logarithmic new
+loss is absorbed by increasing \(A_1\).
+The Type I divisor weights are already included in Lemma 5.5.
+These estimates give \eqref{eq:minor}.
+\end{proof}
+
+\section{A joint local model for every fixed number of positions}
+
+Let \(t=\log L\). Fix \(m\ge1\), and remove
+\(H_m=\lceil t^{3m+10}\rceil\) positions from each end of each
+word. Consider any assignments of distinct remaining positions
+on the two physical sides, at most \(m\) positions in total.
+Let \(D(x)\) be their joint indicator and \(r_i\) the number
+assigned on side \(i\), so that the product digit model has
+mass \(\mu_D=b_1^{-r_1}b_2^{-r_2}\).
+Write \(U_B(x)=\mathbf1_{(x(N-x),B)=1}\).
+For the three arithmetic functions set
+\[
+ C_f(N)=\frac{B}{\ph(B)}\mu_B(N)A_f(I),
+\]
+where \(A_f(I)=\int_I dt/\log t\) for primes and the ordinary
+count of the actual ordered products in \(I\) for either switch.
+
+\begin{lemma}\label{lem:digits}
+For every \(A>0\), uniformly in these assignments,
+\begin{equation}\label{eq:digit}
+ \sum_d\lambda_d\left(
+ \sum_{\substack{r\in I\\r\equiv N\ (d)}}f(r)U_B(r)D(x)
+ -\frac{\mu_D C_f(N)}{\ph(d)}\right)\ll_{A,m}XL^{-A}.
+\end{equation}
+The assertion holds with \(x=r\) in the prime term and
+\(x=N-r\) in either switch.
+\end{lemma}
+
+\begin{proof}
+A single specified digit \(a\) at position \(j\) in base \(b\)
+is the indicator of \([a/b,(a+1)/b)\) evaluated at
+\(\{x_i/b^{j+1}\}\), where \(x_1=x,x_2=N-x\).
+Convolve the indicator with a centered probability kernel
+supported on \([-w,w]\), \(w=L^{-E}\), taking
+\(\lceil L\rceil\) normalized rectangular factors as in
+\cite{v171}. The resulting coefficient at \(h=0\) is \(1/b\).
+For \(h\ne0\), \(b\mid h\), it is still zero, since the original
+interval has length \(1/b\). Its Fourier one-norm is
+\(O_E(\log L)\), by the sinc bound for the kernel.
+Truncating to \(|h|\le L^{E+4}\) leaves a tail smaller than
+every fixed power of \(L^{-1}\).
+
+Replacing the original digit by the smoothed one affects only
+the two circular endpoints within distance \(w\).
+For the period \(P=b^{j+1}\), the affected integer set in \(I\)
+has cardinality
+\(\ll X(w+1/P+P/X)\), by counting full periods and a remainder.
+The retained positions have
+\(\exp(c_B H_m)\le P\le X\exp(-c_B H_m)\) for some \(c_B>0\).
+The same estimates apply after reflection.
+Taking absolute divisor weights in the affected set and using
+Cauchy--Schwarz and \(\sum_{r\in I}\tau(N-r)^C\ll XL^{O_C(1)}\)
+bounds the replacement error by \(XL^{-E/2+O(1)}\).
+Choose \(E\) large in terms of \(A,m\). The Fourier truncation
+is negligible by the same absolute divisor moment bound.
+
+For the positions within each base, consider the successive
+gaps between chosen indices. Put \(\Delta_r=t^{2+3r}\).
+Among \(r=0,\ldots,m\) there is an interval
+\((\Delta_r,\Delta_{r+1}]\) that contains no gap, since there are
+fewer than \(m\) gaps in the two bases together.
+Join the successive positions at distance at most \(\Delta_r\)
+into one cluster. A cluster has span at most \(m\Delta_r\),
+and successive clusters within each base are separated by more
+than \(\Delta_{r+1}\).
+
+For a choice of harmonics in a cluster,
+put their sum over the common denominator \(b^k\) of the
+highest position. The numerator has size
+\(\exp(O_{m,E}(\Delta_r))\).
+A cluster with any active harmonic has nonzero total frequency:
+clear the denominator of its highest active position and reduce
+modulo \(b\). The resulting numerator is the highest active
+harmonic modulo \(b\), which is nonzero by the coefficient
+vanishing above. Consequently a cluster's zero frequency
+comes only from assigning zero harmonics at all its positions.
+This grouping does not increase the one-norm bound
+\((C_E\log L)^m\).
+
+In each base consider the nonzero term with the smallest active
+cluster denominator. The rest from that base has relative
+size at most \(\exp(-c_B\Delta_{r+1}+O_{m,E}(\Delta_r))\).
+If the two leading terms oppose and have comparable sizes,
+their magnitude ratio is
+\[
+             \frac{|H_1|b_2^{k_2}}{|H_2|b_1^{k_1}},
+ \qquad |H_i|\le\exp(O_{m,E}(\Delta_r)).
+\]
+The prime valuation vectors of the two fixed bases are linearly
+independent. If the ratio were one, the two independent
+valuation coordinates would imply
+\(k_1,k_2=O_{m,E}(\Delta_r)\), whereas \(k_i\ge H_m\).
+Matveev's bound \cite{matveev,bms} applied to the nonzero
+logarithm of the ratio then gives a separation of magnitudes
+relative to the larger of at least
+\(\exp(-O_{m,E}(\Delta_r t))\). The two fixed bases have fixed
+height, the rational factor has logarithmic height
+\(O_{m,E}(\Delta_r)\), and the exponents have size \(O(L)\).
+The separation dominates the other clusters.
+If only one base is active, the signs agree, or the magnitudes
+are not comparable, the leading terms give a constant
+relative lower bound. Thus any nonzero harmonic vector produces
+a physical frequency \(\beta\) in the range
+\begin{equation}\label{eq:separation}
+     X^{-1}\exp(c'_B H_m)\le|\beta|\le\exp(-c'_B H_m)
+\end{equation}
+for sufficiently large \(X\) and some \(c'_B>0\).
+The sign from \(N-x\) is included in \(\beta\);
+its factor depending only on \(N\) has modulus one.
+The hierarchy has \(H_m\gg \Delta_r t\), and its exponent can
+be fixed independently of \(A\).
+
+Expanding \(U_B\) adds only a rational angle \(a/q\) with
+\(q\mid B\). Every nonconstant digit frequency now satisfies
+Lemma~\ref{lem:minor}, since \eqref{eq:separation} lies inside
+every required logarithmic window. Sum using the Fourier
+one-norm above. The all-zero digit vector gives exactly
+\(\mu_D U_B\). The fixed-modulus case of
+\cite[Theorem~1]{v166}, with \(I\) in the bulk, recovers the
+unit progression main term \(C_f(N)/\ph(d)\).
+For the switch the class of the product is \(N-u\) when the
+digit variable is in class \(u\), and \(U_B(N-u)=U_B(u)\).
+This proves \eqref{eq:digit}.
+\end{proof}
+
+\section{Positive representations and Gaussian domination}
+
+\subsection*{One cutoff for all fixed orders}
+Use the single cutoff \(H(X)=\lceil\exp(\sqrt{\log L})\rceil\)
+at each end of each word. It eventually exceeds \(H_m\) for
+every fixed \(m\), and \(H(X)=o(\sqrt L)\).
+Let \(\widetilde Z\) be the vector of sums of retained digits,
+centered by their own number of retained positions times
+\(m_i\), with the same denominator \(\sigma_i\sqrt{K_i}\)
+as before. Then
+\[
+ \sup_{x\in I\cap\mathbb Z}|\widetilde Z(x)-Z(x)|
+                   \ll_{B}H(X)/\sqrt L=o(1).
+\]
+The corresponding independent uniform digit model has fixed
+mixed moments converging to those of \(\Gam\), by the
+ordinary moments of sums of independent bounded variables
+and \(H(X)=o(K_i)\).
+
+Let \(P\) be any fixed real polynomial in two variables.
+Expanding \(P(\widetilde Z)^2\) uses \(L^{O_P(1)}\) fixed-order
+digit assignments, with coefficients whose absolute sum has
+the same type of bound. Repeated digits can be combined
+before applying Lemma~\ref{lem:digits}. Taking \(A\) large
+makes the total signed remainder arbitrarily logarithmically
+small. The three sieve main terms are the ordinary prime
+and ordered-product masses, each multiplied by
+\(\mathbb E[P(\widetilde Z_{\rm iid})^2]\), which tends to
+\(\int P^2\,d\Gam\). The two product masses have their original
+ratios \(I_3,I'_3\) to the prime mass, by the bulk-density
+calculation of \cite[Section~5]{v169} for the actual products.
+
+\subsection*{The polynomial brackets}
+Let \(\nu_N\) give mass \(1/\mathcal M_N\) to the point
+\(\widetilde Z(p)\) of each actual representation counted
+by \(R_N(\mathbb R^2)\).
+For \(P\ne0\), its limiting independent moment
+\(\int P^2\,d\Gam\) is positive.
+Use the original lower Chen inequality of \cite{partII}
+with the nonnegative weight \(P(\widetilde Z)^2\).
+This multiplies every term of the pointwise inequality by the
+same weight at the same physical splitting, including the
+two true switches. The lower bracket uses the lower sieve
+on the prime term, the upper sieve on the half-sum with
+one small factor, and the original two switched upper sieves.
+For a squarefree rough integer \(y<X\), let
+\[
+ w_2(y)=1-\tfrac12\#\{\ell\mid y:z\le\ell<Y_0,\ \ell\text{ prime}\}
+            -\tfrac12\mathbf1_{\cR}(y)-\mathbf1_{\cR'}(y).
+\]
+Then \(w_2(y)\le\mathbf1_{\Omega(y)\le2}\).
+Two small prime factors already make \(w_2(y)\le0\).
+With one small factor, \(zY_0^3>X\) excludes four factors
+and a third factor puts \(y\) in \(\cR\).
+With no small factor, \(Y_0^4>X\) and a third factor puts \(y\)
+in \(\cR'\). On the switched side the original \(p=N-y\)
+is prime in the bulk. It passes the upper sieve on the
+reflected switching set, which can only enlarge the
+subtracted count. Multiplication by \(P(\widetilde Z)^2\)
+keeps these directions.
+The loss on square factors and on primes dividing \(N\) is
+\[
+ O_P\bigl((X/z+\log X)L^{O_P(1)}\bigr)=o(\mathcal M_N).
+\]
+Taking the sieve approximation parameter fixed during the
+limit and then sending it to zero yields
+\begin{equation}\label{eq:lower}
+ \liminf_N\int P^2\,d\nu_N\ge\Phi_2\int P^2\,d\Gam .
+\end{equation}
+On the other hand, these same genuine rough representations
+are a subset of the positive initial sift
+\(S(\mathcal A,z)\). Its linear upper sieve with weight
+\(P(\widetilde Z)^2\) gives
+\begin{equation}\label{eq:upper}
+ \limsup_N\int P^2\,d\nu_N\le\mathrm F(v\vartheta_A)
+                                          \int P^2\,d\Gam.
+\end{equation}
+The use of Iwaniec's linear sieve \cite{iwaniec} in
+\eqref{eq:lower} and \eqref{eq:upper} only involves the
+signed factorable remainder sums for these positive test
+weights. The measure \(\nu_N\) itself counts real representations
+and is nonnegative.
+
+\subsection*{Domination of the limiting measures}
+Put \(C=\mathrm F(v\vartheta_A)\). Taking \(P=1,z_1,z_2\)
+in \eqref{eq:upper} gives tightness and bounded mass.
+Each weak subsequential limit \(\nu\) satisfies
+\[
+ \Phi_2\int P^2\,d\Gam\le\int P^2\,d\nu\le C\int P^2\,d\Gam
+\]
+for every polynomial \(P\). Indeed higher even radial
+moments are bounded by \eqref{eq:upper}, after expanding
+\((z_1^2+z_2^2)^j\) into a positive sum of squares of
+monomials. These bounds give uniform integrability of each
+fixed \(P^2\) along the subsequence.
+
+The same even radial bounds and monotone convergence give
+\(\int\exp(a|z|^2)\,d\nu<\infty\) for \(0<a<1/2\).
+Polynomials are dense in \(L^2(\nu+\Gam)\).
+To see this, if \(g\) is orthogonal to all polynomials,
+the Fourier transform of the finite measure \(g(\nu+\Gam)\)
+on any real line through the origin extends to an entire
+function of the line parameter. Cauchy--Schwarz and the
+exponential moment justify this extension and all
+derivatives. They vanish at zero, so Fourier uniqueness
+gives \(g=0\). Approximate each indicator in the common
+\(L^2\) space by polynomials to obtain
+\(\Phi_2\Gam\le\nu\le C\Gam\) as measures.
+
+Finally the full and trimmed push-forwards have the same
+weak subsequential limits, by the uniform \(o(1)\) displacement
+and the bounded mass, using bounded Lipschitz tests.
+Each limit assigns zero mass to the boundary of a Gaussian
+continuity set. If one of the limiting inequalities
+\eqref{eq:main} failed, a violating subsequence would have
+a weak limit, contradicting the domination just proved.
+This establishes Theorem~\ref{thm:main}.
+
+\paragraph{Scope and precedents.}
+Drmota and Spiegelhofer \cite[Sections 5.1--5.3]{ds}
+use a digital position model and logarithmic separation for
+the two expansions of \(n\) and \(3^K n\) under uniform integer
+sampling. Here the refinement to a polylogarithmic-in-\(\log X\)
+end cutoff retains the three arithmetic terms of the fixed
+target sieve. The two-base prime results of \cite{dmr}
+evaluate both functions on the same prime.
+The moment bounds give fixed Gaussian windows and domination
+of every limit. The identification of one limiting measure,
+exact digit-sum values and shrinking windows require further
+estimates. For comparison, with one binary base on both sides
+and \(N=2^k\), odd \(p\) satisfy
+\(s_2(p)+s_2(N-p)=k+1\), so the analogous two-dimensional
+lower bound for all rectangles fails there.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{partII} Z. Shen, \emph{Goldbach problems for automatic
+sequences II: Chen's theorem}, Part~II, v2.0.2, sieve weights
+and bracket \(\Phi_2\).
+\bibitem{v162} \emph{Sparse central borrows with unrestricted sides},
+research note v162, Section~3.
+\bibitem{v166} \emph{A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve}, research note v166,
+Theorem~1.
+\bibitem{v169} \emph{Prescribed digits at the two Chen switching levels},
+research note v169.
+\bibitem{v171} Z. Shen, \emph{Mixed-base digit blocks in the
+two-sided Chen sieve}, research note v171.
+\bibitem{nath} K. Nath, \emph{Primes with a missing digit:
+distribution in arithmetic progressions and an application in sieve theory},
+J. Lond. Math. Soc. 109 (2024), e12837.
+\bibitem{matveev} E. M. Matveev, \emph{An explicit lower bound for
+a homogeneous rational linear form in logarithms of algebraic
+numbers. II}, Izv. Math. 64 (2000), 1217--1269.
+\bibitem{bms} Y. Bugeaud, M. Mignotte and S. Siksek,
+\emph{Classical and modular approaches to exponential Diophantine
+equations II}, Compos. Math. 142 (2006), 31--62, Theorem~9.4.
+\bibitem{iwaniec} H. Iwaniec, \emph{A new form of the error term in
+the linear sieve}, Acta Arith. 37 (1980), 307--320.
+\bibitem{ds} M. Drmota and L. Spiegelhofer, \emph{The joint
+distribution of binary and ternary digit sums},
+arXiv:2501.00850, 2025.
+\bibitem{dmr} M. Drmota, C. Mauduit and J. Rivat, \emph{Prime
+numbers in two bases}, Duke Math. J. 169 (2020), 1809--1876.
+\end{thebibliography}
+
+\end{document}

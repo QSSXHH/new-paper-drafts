@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\Rtwo}{\mathcal R_2}
+\newcommand{\err}{\mathcal E}
+\newcommand{\Z}{\mathbb Z}
+\title{Perron separation for the two switched sets in NL}
+\author{Independent research note v1.66}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give the power-saving Perron separation required in Lemma 2.5 of
+the B3G7 near-locked theorem. The half-integer ordering cut preserves
+equal prime factors in both original three-prime products. Its total
+error is estimated in the physical product variable before opening
+characters. The small remaining conductors use the Dirichlet GRH
+input of NL, with ordinary partial summation for the Perron phases.
+The large conductors use the character large sieve while keeping the
+character of the low-word modulus fixed.
+\end{abstract}
+
+\section{The switched estimate}
+
+Let \(N\) be a large even integer, \(\delta=1/200\), \(v=21/2\), and
+set \(z=N^{1/v}\), \(Y_0=N^{1/3-\delta}\),
+\(D=N^{1/2-2\delta}\). Use the two original switched sets of Part II
+\cite{ii}
+\begin{align*}
+ \Rtwo&=\{p_1p_2p_3<N:z\le p_1<Y_0\le p_2\le p_3\},\\
+ \Rtwo'&=\{p_1p_2p_3<N:Y_0\le p_1\le p_2\le p_3\}.
+\end{align*}
+The letters \(p_i\) denote primes; each product in either set is
+counted once, also when two prime factors agree. For an interval
+\(J\subset[1,N)\), a character \(\psi\bmod Q\), and \((d,QN)=1\),
+put
+\begin{align*}
+ \err_\psi(d,J)={}&
+ \sum_{\substack{m\in\mathcal R\cap J\\m\equiv N\ (d)}}\psi(m)
+ -\frac{1}{\varphi(d)}
+  \sum_{\substack{m\in\mathcal R\cap J\\(m,d)=1}}\psi(m),
+ \qquad \mathcal R\in\{\Rtwo,\Rtwo'\}.
+\end{align*}
+
+\begin{lemma}\label{lem:main}
+Assume Dirichlet GRH, as used in NL. For every fixed \(C\ge0\) and
+\(\omega>0\), uniformly in \(1\le Q\le N\), \(\psi\bmod Q\), and
+both endpoints of \(J\),
+\[
+ \sum_{\substack{d\le D\\(d,QN)=1}}\tau(d)^C|\err_\psi(d,J)|
+      \ll_{C,\omega} N^{1-2\delta+\omega}.
+\]
+In the application \(Q=g_{12}q^{e+t}\) has fixed prime factors
+smaller than \(z\). The individual-character estimate permits all
+\(Q\le N\).
+\end{lemma}
+
+\section{Exact cuts and their total error}
+
+Write \(a=p_1p_2\) with \(p_1\le p_2\) and \(b=p_3\).
+Both \(p_2(a)\), the larger prime factor of \(a\), and the prescribed
+range of \(p_1,p_2\) are determined on the \(a\)-side. Every original
+product satisfies
+\[
+ a\le N^{2/3},\qquad Y_0\le b\le N/(zY_0).
+\]
+Indeed \(b\ge p_2\ge\sqrt a\). Retain these individual restrictions
+on the two variables and divide them into dyadic boxes
+\(a\sim A\), \(b\sim B\). It suffices to use \(AB\le N\); throughout
+each completed box \(ab\le4N\).
+
+Let \(U_-\) and \(U_+\) be the inclusive integer endpoints of
+\(J\cap[1,N-1]\), taking an empty intersection separately. Replace
+the interval indicator by the difference of the two cuts at
+\(U_++1/2\) and \(U_--1/2\). For the ordering use
+\[
+  1_{p_2(a)\le b}=1_{(b+1/2)/p_2(a)>1}.
+\]
+Both identities hold for integer \(a,b\); the second includes the
+equal-prime case. Let \(c=1/\log N\), \(T=N^{4\delta}\) and
+\[
+ K_T(y)=\frac{1}{2\pi i}\int_{c-iT}^{c+iT}y^s\,\frac{ds}{s}.
+\]
+For \(y\ne1\), the truncated Perron bound is
+\[
+  1_{y>1}=K_T(y)+
+     O\!\left(y^c\min\{1,(T|\log y|)^{-1}\}\right).
+\]
+For \(T|\log y|\ge1\), integration by parts in the tails of the
+inverse Mellin integral gives this bound. For \(T|\log y|<1\),
+symmetrize the integral on \([-T,T]\) and use
+\(\int_0^T c/(c^2+t^2)\,dt\le\pi/2\) and
+\(|\sin(t\log y)|\le t|\log y|\). All the arguments here are between
+two fixed powers of \(N\), so \(K_T(y)=O(1)\) on these arguments.
+The error for the product of the interval and ordering factors
+is therefore at most a constant times the sum of the individual
+errors.
+
+For a product endpoint \(Y+1/2\), one has
+\[
+ |\log((Y+1/2)/m)|\gg |Y+1/2-m|/N
+       \qquad(1\le m\le4N).
+\]
+At most \(\tau_3(m)\) tuples yield a given \(m\) in the completed
+boxes. The sum of the product-cut errors over all tuples is
+\(O(N^{1+o(1)}/T)\) by the harmonic sum over the half-integer
+distances. This bound is uniform in both endpoints, including an
+interval of one integer.
+
+For the ordering error, the region where \(b\) and \(p_2(a)\) are
+not comparable costs \(O(N^{1+o(1)}/T)\). If \(p_2(a)\sim Z\) and
+\(b\asymp Z\), then for each fixed \(p_2(a)\) the sum of error
+kernels over the possible integer \(b\)'s is
+\[
+ \ll 1+(Z/T)\log(2Z).
+\]
+This follows from the same harmonic sum, now with
+\(|\log((b+1/2)/p_2(a))|\gg |b+1/2-p_2(a)|/Z\).
+There are \(O(Z)\) choices of \(p_2(a)\), and \(p_1\le O(N/Z^2)\)
+because \(ab\le4N\). Summing over \(Z\ge Y_0/2\) gives an ordering
+cost \(O(N^{1+o(1)}/T+N^{1+o(1)}/Y_0)\).
+
+In the progression part of the discrepancy the weight at any
+completed product \(m\ne N\) is bounded by
+\(\sum_{d\mid N-m}\tau(d)^C=N^{o(1)}\). Here it matters that the
+physical residue is the same \(N\bmod d\) for every \(d\).
+The completed products with \(m=N\) cost at most \(DN^{o(1)}\).
+In the subtracted part, the total weight at a product is bounded
+by \(\sum_{d\le D}\tau(d)^C/\varphi(d)=N^{o(1)}\).
+Thus the complete cost of the sharp cuts in the weighted
+discrepancy is
+\begin{equation}\label{e:cut}
+ O\!\left(N^{o(1)}(N/T+N/Y_0+D)\right).
+\end{equation}
+We have used no truncation away from small physical products.
+
+\section{Conductor analysis after separation}
+
+There are \(O(\log^2N)\) boxes. The integral absolute mass of the
+two Perron factors in any term is \(O(\log^2N)\). For fixed
+integration variables \(s=c+it_1\), \(u=c+it_2\), the coefficients
+in the separated sums are, up to a bounded outer scalar,
+\[
+ A_a=\alpha_a\psi(a)a^{-s}p_2(a)^{-u},\qquad
+ B_b=1_{\mathbb P}(b)\psi(b)b^{-s}(b+1/2)^u
+\]
+on their respective boxes and original individual ranges.
+Both coefficients are \(O(1)\) in modulus. No relation between the
+remaining variables depends on \(s,u\). Detecting the progression
+and subtracting the centered term leaves the nonprincipal
+characters modulo \(d\), with weights \(1/\varphi(d)\).
+Write \(d=rs'\), where \(r\) is the conductor of such a character.
+The induced character is the primitive character \(\chi^*\bmod r\)
+times the coprimality test modulo \(s'\).
+
+\paragraph{Small conductors.}
+Take \(R_0=N^{2\delta}\). When \(1<r\le R_0\), the product
+\(\chi^*\psi\) is nonprincipal because \((r,Q)=1\). Dirichlet GRH
+therefore bounds its unweighted prime sum up to \(b\le2B\) by
+\(O(\sqrt B(\log N)^{O(1)})\), uniformly since \(rQ\le N^2\).
+The standard bound follows by the explicit formula and applies to
+imprimitive characters by removing the extra prime factors.
+Removing the primes dividing \(s'\) costs \(O(\log N)\).
+The function \(b^{-s}(b+1/2)^u\) has bounded modulus on the
+dyadic interval. Its logarithmic derivative
+\(-s/b+u/(b+1/2)\) gives total variation \(O(1+T)\).
+Ordinary partial summation gives \(O((1+T)\sqrt B
+(\log N)^{O(1)})\) on the prime leg. The other leg costs \(O(A)\).
+Moreover
+\[
+ \sum_{d\le D}\frac1{\varphi(d)}
+       \sum_{\substack{r\mid d\\1<r\le R_0}}\varphi(r)
+ \ll R_0\log(2N)
+\]
+by \(\varphi(rs')\ge\varphi(r)\varphi(s')\).
+Absorbing \(\tau(d)^C\) into \(N^{o(1)}\), the small-conductor
+contribution is bounded by
+\[
+ N^{o(1)}R_0 T\,A\sqrt B
+ \ll N^{5/6+6\delta+o(1)}
+       =o(N^{1-2\delta}),
+\]
+because \(AB\le N\) and \(A\ll N^{2/3}\).
+In particular no stronger hypothesis on highly twisted prime sums
+is needed.
+
+\paragraph{Large conductors.}
+For fixed \(\psi\) absorb it into the coefficients throughout.
+Expand \((ab,s')=1\) by Möbius separately in the two variables;
+write \(a=u_1a'\), \(b=u_2b'\). Summing the permissible \(s'\)
+gives the bound
+\[
+ \sum_{\substack{rs'\le D\\ \lbrack u_1,u_2\rbrack\mid s'}}
+       \frac1{\varphi(rs')}
+   \ll \frac{(\log N)^{O(1)}}{\varphi(r)[u_1,u_2]}.
+\]
+For \(r\asymp R\), Cauchy--Schwarz and the multiplicative large
+sieve for primitive characters \cite{large} then bound the
+character sum with its \(1/\varphi(r)\) weight by
+\begin{equation}\label{e:ls}
+ \ll
+ \frac{\sqrt{A'B'(A'+R^2)(B'+R^2)}}{R},\qquad
+ A'=A/u_1,\quad B'=B/u_2.
+\end{equation}
+The \(1/R\) is the difference between \(1/\varphi(r)\) and
+the large-sieve weight \(r/\varphi(r)\). Nonempty divided boxes
+have \(A',B'\gg1\), so their squared coefficient norms are
+\(O(A')\), \(O(B')\). In particular \eqref{e:ls} is uniform
+in \(Q,\psi,t_1,t_2\).
+Expanding the square root gives
+\(A'B'/R+A'\sqrt{B'}+B'\sqrt{A'}+R\sqrt{A'B'}\).
+These terms can all be summed with weight \(1/[u_1,u_2]\).
+For the weakest decay,
+\[
+ \sum_{u_1,u_2\ge1}\frac1{[u_1,u_2]\sqrt{u_1u_2}}<\infty,
+\]
+since \(u_1=ga,u_2=gb,(a,b)=1\) gives the summand
+\(g^{-2}(ab)^{-3/2}\). It follows that the contribution for each
+box, including dyadic conductors and modulus weights, is
+\[
+ N^{o(1)}
+    \left(\frac{N}{R_0}
+          +\sqrt N(\sqrt A+\sqrt B)+D\sqrt N\right)
+ \ll N^{1-2\delta+o(1)} .
+\]
+The applications \(B\ll N^{0.58}\), \(A\ll N^{2/3}\) are within
+this bound. Combining it with the small-conductor estimate and
+\eqref{e:cut} proves Lemma~\ref{lem:main}.
+
+\section{Insertion in NL}
+
+The \(J\) in Lemma~\ref{lem:main} is the actual high-cell interval
+in the switched variable, with any endpoint trimming. There is
+no minimum length in the analytic estimate. If a bounded
+structured cell weight is \(w(n\bmod Q)\), its multiplicative
+character coefficients on \((\Z/Q\Z)^\times\) have total modulus
+at most \(\|w\|_\infty\varphi(Q)^{1/2}\). All original switched
+products are units there when the prime factors of \(Q\) are
+smaller than \(z\). The reduced residue \(N\bmod d\) and the
+support on \((d,QN)=1\) are unchanged over the cells.
+
+Write \(H=q^{k_2}\), \(Q=g_{12}q^{e+t}\), and
+\(t=\lceil\eta K\rceil\), with the NL budget
+\((K-k_2)+e/2\le(\delta-2\eta)K\).
+There are \(O(q^{K-k_2})\) actual intervals. Thus their switched
+remainder, uniform over varying cell weights of bounded modulus
+and over the divisor-bounded sieve weights, satisfies
+\[
+ \ll N^{1-2\delta+o(1)}\varphi(Q)^{1/2}q^{K-k_2}
+       \ll N^{1-\delta-3\eta/2+o(1)} .
+\]
+The prime-side GRH estimate of B3G7 gives
+\(N^{1-3\eta/2+o(1)}\), so the revised switched estimate has the
+required fixed power reserve. This is the analytic assertion of
+GAP-1. B3V7b \cite{cold} proposed the truncated Perron route.
+The bounds here give the physical tail estimate and the precise
+twist and conductor budgets independently of the proposed repair.
+
+The positive structured model required in GAP-2 is a separate
+input to the assembly. On each complete regular piece its average
+gives a lower bound \(-\epsilon_N\), where \(\epsilon_N\) decays
+by a fixed power. Zeroing the irregular pieces and adding
+\(\epsilon_N\) on the compatible regular ones gives nonnegative
+prime and switched model masses. The errors from these changes and
+the two endpoint trims must still be retained. The local condition
+and the imposed physical \(q\)-unit pair are used to restrict to
+classes reduced on both legs. These steps are discussed in
+\cite{cold}; the switched bound above applies to the bounded
+corrected cell weights as stated.
+
+The accompanying exact replay verifies the ordering and window
+cuts, including repeated prime factors, and checks the parameter
+budgets with rational exponents.
+
+\begin{thebibliography}{9}
+\bibitem{ii} Z. Shen, \emph{Automatic sequences and the Goldbach
+problem II}, project v2.0.2, original Chen weights and switched sets.
+\bibitem{large} E. Bombieri, \emph{On the large sieve},
+Mathematika \textbf{12} (1965), 201--225.
+\bibitem{cold} B3V7b, \emph{Independent reading of the assembly of
+Theorem NL}, report of 4 December 2026, with B3G7's Lemma 2.5.
+\end{thebibliography}
+\end{document}

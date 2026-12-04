@@ -1,0 +1,329 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\title{Strict-unit carry support and uniform local density}
+\author{Independent research note v1.61}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every base, including composite bases, we determine the support
+of the two digit-sum residue classes on integer splittings into
+strict base units with an additional fixed congruence. Each supported
+class has a uniformly positive proportion of the target scale.
+The proof uses bounded digit changes and gives an exact carry
+interval test for each admissible bottom word. Fixed small-prime
+deletions preserve this support under the local unit condition.
+Composite-base unit restrictions can create new locked families.
+\end{abstract}
+
+\section{The exact local criterion}
+
+Let \(q\ge2\), \(N>0\), and let \(K\) be the number of digits of \(N\)
+in base \(q\). We write \(s_q\) for the digit sum. Fix moduli
+\(m_1,m_2,M\ge1\), and consider integers \(0<n<N\) satisfying
+\begin{equation}\label{e:split}
+ (n(N-n),q)=1,\qquad n\equiv r\pmod M,\qquad
+ s_q(n)\equiv a\pmod{m_1},\quad s_q(N-n)\equiv b\pmod{m_2}.
+\end{equation}
+Put
+\[
+\begin{gathered}
+ m=\gcd(m_1,m_2),\quad l=\operatorname{lcm}(m_1,m_2),\quad
+ g_i=\gcd(m_i,q-1),\\
+ g_0=\gcd(g_1,g_2),\quad g_{12}=\operatorname{lcm}(g_1,g_2),\quad
+ m'=m/g_0 .
+\end{gathered}
+\]
+Factor \(M=M_\parallel M_\perp\), where every prime dividing
+\(M_\parallel\) divides \(q\), and \((M_\perp,q)=1\). Fix \(h\ge1\)
+so that \(M_\parallel\mid q^h\). A bottom word \(u\in[0,q^h)\) is
+admissible if
+\[
+ u\equiv r\pmod{M_\parallel},\qquad (u(N-u),q)=1.
+\]
+Run the ordinary addition carries of \(n+(N-n)=N\) in the bottom
+\(h\) digits with \(n\bmod q^h=u\). Write \(c_h\) for their outgoing
+carry and \(B(u)=\sum_{i=1}^{h}c_i\) for their count. Denote the
+digits of \(N\) by \(N_i\). The following set is an explicit interval
+for each such word. If \(c_h=0\), put
+\(j_+=\min\{i\ge h:N_i<q-1\}\), taking \(j_+=K\) if there is none.
+If \(c_h=1\), put \(j_-=\min\{i\ge h:N_i>0\}\). Define
+\begin{equation}\label{e:interval}
+ {\cal I}(u)=B(u)+
+ \begin{cases}
+ [0,\max(K-1-j_+,0)]\cap\Z,&c_h=0,\\
+ [j_--h,K-1-h]\cap\Z,&c_h=1.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}\label{t:density}
+For all \(K\ge K_0(q,m_1,m_2,M)\), the class \eqref{e:split} is
+nonempty if and only if all the following tests pass:
+\begin{equation}\label{e:crt}
+ \begin{gathered}
+ a+b\equiv N\pmod{g_0},\\
+ r\equiv a\pmod{\gcd(M_\perp,g_1)},\qquad
+ r\equiv N-b\pmod{\gcd(M_\perp,g_2)}.
+ \end{gathered}
+\end{equation}
+In addition there must be an admissible \(u\) and a \(C\in{\cal I}(u)\) with
+\begin{equation}\label{e:carryclass}
+ (q-1)C\equiv a+b-s_q(N)\pmod m .
+\end{equation}
+If these tests pass the class has at least
+\(c_{q,m_1,m_2,M}N\) representatives, with a positive constant
+independent of \(N,a,b,r\). No mixing or run restriction on
+the target digits is required.
+\end{theorem}
+
+The integers \(n\) in \eqref{e:split} are not required to be prime.
+The theorem supplies the digital local mass in a fixed arithmetic
+cell. The analytic distribution over growing moduli needed in
+Chen's sieve is a separate input.
+
+\section{Carry intervals and two bounded digit constructions}
+
+Write \(n_i\) and \(y_i\) for the digits of \(n\) and \(N-n\).
+The sum constraint at a position is
+\[
+       n_i+y_i+c_i=N_i+qc_{i+1},\qquad c_0=c_K=0 .
+\]
+Both constant transitions \(0\to0\), \(1\to1\) are possible
+for every digit. Transition \(0\to1\) is forbidden exactly at
+\(N_i=q-1\), and \(1\to0\) exactly at \(N_i=0\). Thus forced
+comparisons are respectively \(c_i\ge c_{i+1}\) and
+\(c_i\le c_{i+1}\). They give a partial order on the nodes of a
+path. Once fixed boundary values and their forced closures are
+removed, the remaining sets of nodes carrying one are the
+upward-closed subsets of that partial order. A reverse linear
+extension gives such a subset of every cardinality. From an
+initial zero the forced zero chain ends at \(j_+\), and from an
+initial one the forced one chain ends at \(j_-\). The final zero
+forces no earlier zero, as \(N_{K-1}>0\). This proves
+\eqref{e:interval}, including the case of a chain reaching the top.
+Digit choices for a given feasible carry vector are independent at
+the individual positions. This uses the same digit equations as
+IV Section 3.10 \cite{iv}, with strict base units applied to the
+bottom word.
+
+\begin{lemma}[Tuning the carry residue]\label{l:tune}
+Fix \(d\ge1\). If a block has \(2d\) positions, enters with
+carry one, and its first target digit is nonzero, then one
+can realize every outgoing-carry count modulo \(d\), all
+with the same final state. The same assertion holds with
+entry zero and first digit different from \(q-1\).
+\end{lemma}
+
+\begin{proof}
+Index the block from zero. If some nonzero digit has index at
+least \(d-1\), keep final state zero. To realize an exact count
+\(v\in[0,d-1]\), carry up to position \(v\) and stop if that
+digit is nonzero. If it is zero, choose the nearest nonzero
+positions \(i<v<j\). Carry up to \(i\), stop there, start again
+at the zero position \(j-(v-i)\), and stop at \(j\). The total
+is \(v\). If no nonzero digit has index at least \(d-1\),
+stop at the first digit and start again at one of the last
+\(d\) zero positions. The counts are \(1,\ldots,d\) with final
+state one. For entry zero, complement every target and summand
+digit and every boundary carry. The addition equation is
+preserved under that complementation, and the count is
+replaced by \(2d\) minus the count.
+\end{proof}
+
+\begin{lemma}[Tuning the digit sum and integer residue]\label{l:free}
+Let \(d_q\) be the multiplicative order of \(q\bmod M_\perp\),
+taking \(d_q=1\) if \(M_\perp=1\). Put
+\[
+ T=\operatorname{lcm}(l,M_\perp)-1,\qquad
+ D=d_q^2(2T+3),\qquad h_*=\gcd(l,M_\perp,q-1).
+\]
+On any block of \(D\) consecutive positions above the fixed
+bottom word, for either given starting state, there is one
+carry path and a choice of free digits on that path whose
+increments attain the whole subgroup
+\[
+ {\cal H}=\{(s,z)\in \Z/l\times\Z/M_\perp:
+                         z\equiv s\pmod{h_*}\}.
+\]
+The increments preserve every carry, including the ending state.
+On a block of at least \(d_qT\) consecutive positions with all
+digits free on a fixed carry path, the same assertion holds.
+\end{lemma}
+
+\begin{proof}
+Split the block of length \(D\) into \(d_q\) pieces of length
+\(d_q(2T+3)\). For the piece indexed by \(v\), inspect only
+positions congruent to \(v\bmod d_q\). There are \(2T+3\) such
+positions. At least \(T+2\) have the same type \(N_i=0\) or
+\(N_i>0\). At the first of that type set the outgoing carry
+to one in the first case and zero in the second. This is
+possible from either entering state. Hold it for the rest of
+the piece. At each of at least \(T\) subsequent inspected
+positions of that type the choices \(n_i=0,1\) are both
+permitted with the same transition. Fill all other digits
+with a permitted choice. This fixes the path and leaves
+independent increments \(0,\ldots,T\) in its generator
+\((1,q^v)\). In a fully free block, select \(T\) positions of
+each residue without resetting any carry.
+
+These increments give all multiples of each generator,
+since its order divides \(T+1\). They lie in \({\cal H}\).
+Their group contains \((1,1)\) and \((0,q-1)\) by subtracting
+the first two generators, where the second difference is
+zero when \(d_q=1\). It also contains \((0,l)\) by multiplying
+\((1,1)\) by \(l\). These generate all \((0,z)\) with
+\(h_*\mid z\), and hence all of \({\cal H}\).
+\end{proof}
+
+\section{Proof of the support and density theorem}
+
+For every integer splitting,
+\[
+       s_q(n)+s_q(N-n)=s_q(N)+(q-1)C ,
+\]
+where \(C\) is the count of carries. Also \(n\equiv s_q(n)
+\pmod{q-1}\). This proves necessity of the tests, using the
+actual bottom word. For sufficiency fix a witnessing
+bottom word \(u\), and set \(j=j_+\) or \(j_-\) according to
+its outgoing carry. Above the word and below \(j\) all forced
+digits of \(N\) are \(q-1\) in the zero case and zero in the
+one case. In both cases every first-summand digit in this
+forced portion is free because the two summand digits sum
+to \(q-1\).
+
+\paragraph{A long remaining tail.}
+If \(K-j\ge 2m'+D+1\), reserve the first \(2m'\) positions
+of the tail for Lemma \ref{l:tune} and the next \(D\) for
+Lemma \ref{l:free}. The tuning lemma applies by the definition
+of \(j\). Choose all remaining first-summand digits arbitrarily
+except choose the last digit zero. The last target digit is
+positive, thus its outgoing carry is zero for either input.
+The first reserved block has a single final state for every
+choice of its carry residue. All other contributions to
+the carry count are consequently fixed once the exterior
+digits and the path of the second reserved block are fixed.
+The first block can now meet the required total carry residue.
+
+\paragraph{A short remaining tail.}
+If \(K-j<2m'+D+1\), fix a valid path on the entire remaining
+tail with \eqref{e:carryclass}, using \eqref{e:interval}, and
+fix one permitted set of its digits. For sufficiently large
+\(K\), the forced portion below \(j\) has at least \(d_qT\)
+free positions. Use this block for Lemma \ref{l:free} and
+choose all its exterior free digits arbitrarily.
+
+In both cases the exact carry count \(C\) now determines a
+class \(s\bmod l\) by the two equations
+\[
+             s\equiv a\pmod{m_1},\qquad
+             s\equiv s_q(N)+(q-1)C-b\pmod{m_2}.
+\]
+They are compatible by the choice of \(C\). Their reductions
+modulo \(g_1,g_2\) are \(a,N-b\), respectively. Since
+\(\gcd(l,q-1)=g_{12}\), \eqref{e:crt} guarantees
+\(s\equiv r\pmod{h_*}\). The increments in Lemma \ref{l:free}
+can therefore realize \(s\bmod l\) and \(r\bmod M_\perp\).
+The baseline and all exterior contributions already satisfy
+the identity between digit sum and integer value modulo
+\(h_*\), so the required increment is in \({\cal H}\).
+These edits do not change the carries or the bottom-word
+requirements. They produce \eqref{e:split}.
+
+Each exterior assignment gives a different integer \(n\).
+In either branch at most
+\(h+2m'+D+d_qT+2\) positions have been removed from the
+arbitrary assignments. For \(K\) greater than this fixed
+constant, their number is at least
+\(q^{K-(h+2m'+D+d_qT+2)}\gg_{q,m_1,m_2,M} N\).
+This proves Theorem \ref{t:density}.
+
+\section{Finite prime exclusions and composite-base locks}
+
+\begin{corollary}\label{c:sieve}
+Assume \(N\) is even and the class \((a,b)\) satisfies IV's
+local condition (LC). Excluding the classes \(n\equiv0,N\)
+modulo any fixed finite set of primes creates no new empty
+class relative to the strict-unit condition. Every class
+that survives the carry test then has positive uniform
+density even after these exclusions.
+\end{corollary}
+
+\begin{proof}
+Primes dividing \(q\) are already excluded. For an extra
+prime dividing \(g_{12}\), the residue of \(n\) given by
+\(n\equiv a\pmod{g_1}\) and \(n\equiv N-b\pmod{g_2}\)
+avoids zero and \(N\) under (LC). For other odd primes
+at least one residue remains, and for two the odd residue
+is allowed. The Chinese remainder theorem chooses a fixed
+class \(r\) modulo their product compatible with
+\eqref{e:crt}. As the modulus is prime to \(q\), the
+bottom words and the interval test are unaffected. Apply
+Theorem \ref{t:density}.
+\end{proof}
+
+For the strict-unit test without extra progressions take \(h=1\).
+For a given bottom digit \(v=N_0\), the permitted outgoing
+states are obtained from the unit splits
+\(u,\,(v-u)\bmod q\). If both states occur, their two intervals
+cover \([0,K-1]\): the next digit is either nonzero or below
+\(q-1\), so at least one interval reaches the opposite
+endpoint up to one. If only carry one occurs, the interval
+has \(K-j_-\) values. If only carry zero occurs it has
+\(\max(K-j_+,1)\) values. The short intervals describe the
+strict-unit locked families. Missing carry residues really
+give missing (LC) classes. For a missing \((q-1)C\bmod m\)
+in \(g_0\Z/m\), choose \(a\) with \(a,N-a\) units modulo
+\(g_1\), and choose \(b\) by the prescribed sum modulo \(m\).
+At primes in \(g_0\) it then satisfies \(b\equiv N-a\); at the
+other primes of \(g_2\) one can avoid zero and \(N\) independently.
+
+For example, in base six with \(m_1=m_2=2\), the bottom digit four
+admits only the strict split \(5+5=10\), and the bottom digit
+two only \(1+1=2\). Hence \(N=6^k+4\) forces total carry count
+\(k\), and \(N=6^{k+1}-4\) forces total count zero.
+These large families are absent from the three families
+obtained with only nonzero terminal digits in IV. This
+obstruction concerns the strict-unit version of the
+problem. A Chen representation with a fixed base prime
+dividing \(N-p\) lies in a different arithmetic channel.
+
+\paragraph{A uniform asymptotic on a long forced prefix.}
+If a given bottom branch forces \(L\) full free digits
+before its unlock point, those digits are uniformly
+distributed on their generator coset up to relative
+\(O(e^{-cL})\) for fixed moduli. For any nontrivial
+character of \({\cal H}\) there is one residue type of
+\(i\bmod d_q\) on which
+\(q^{-1}\sum_{a=0}^{q-1}\chi(a(1,q^i))\) has modulus strictly
+less than one. Multiply the factors and use finite Fourier
+inversion. This statement holds conditional on the exterior
+digits and the exact carries. It quantifies why extra fixed
+coprime progressions do not remove the mass in a forced
+branch, but provides no level of distribution when \(M\)
+grows with \(N\).
+
+\paragraph{Independent checks.}
+The accompanying exact digit DP checks strict-unit and
+nonzero-digit carry intervals, several composite bases and
+fixed congruences, and both base-six families. Its DP records
+both digit sums modulo their moduli and the physical integer
+residue directly, independently of the carry-class formula.
+B3G7's initial density script \cite{g7} tracks carry count
+alone with the nonzero-last-digit condition. The positive
+density proof above is for the additional joint constraints
+and does not use those numerical observations or any prime
+estimates.
+
+\begin{thebibliography}{9}
+\bibitem{iv} Z. Shen, \emph{Automatic Goldbach IV}, draft v1.3.0,
+Section 3.10 and the local condition (LC).
+\bibitem{g7} B3G7, \emph{Unmixed targets}, initial investigation,
+\texttt{class\_density.py} and log of 4 December 2026.
+\end{thebibliography}
+\end{document}

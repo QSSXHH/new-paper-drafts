@@ -1,0 +1,423 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\title{An unconditional resolved digit band in a reflected prime sum}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+Fix a forbidden decimal digit \(f\), write \(X=10^k\) and let \(A\)
+consist of the \(k\)-digit integers prime to ten which omit \(f\).
+For even \(N\in[X/2,X)\) let \(R(N)=\#\{x+y=N:x,y\in A\}\).
+All exceptional sets are measured in this original target set.
+We use \(\alpha=\log_{10}9\),
+\(\gamma=(9\log_{10}8+\log_{10}9)/10\),
+and \(\eta=\log_{10}(81/10)\).
+The sums in this note have one genuine von Mangoldt leg.
+
+Let \(D,H,M\) be powers of ten with \(10\le H\mid M\mid D\),
+\(D\le X/10\), and put \(K=X/M\).
+Write \(N=Dn+\nu\) and \(y=Dj+u\), \(0\le u,\nu<D\).
+The two carry cells are \(J_c\times C_c\), where the high word of
+\(x\) is \(n-j-c\) and \(c=\one_{u>\nu}\) on \(C_c\).
+Here \(J_c,C_c\) include the actual digit rules on both legs
+and the units-digit restrictions. Thus \(R=\sum_c |J_c||C_c|\).
+For \(g_c=\one_{C_c}\) define two projections
+\[
+ \begin{split}
+ (P_Hg_c)(u)&=\frac{H}{D}\!\sum_{\substack{v<D\\v\equiv u\ (H)}}g_c(v),\\
+ (P_{H,M}g_c)(u)&=\frac{H}{M}
+ \!\sum_{\substack{v<D\\v\equiv u\ (H)\\
+                    \lfloor v/M\rfloor=\lfloor u/M\rfloor}}g_c(v).
+ \end{split}
+\]
+They extend the individual summands to all low words.
+Together with the complementary term they give an exact additive
+decomposition on the true reflected fiber.
+Set \(T(P)=\sum_c\sum_{j\in J_c}\sum_{u<D}\Lambda(Dj+u)(Pg_c)(u)\).
+
+\begin{theorem}\label{thm:end}
+Suppose \(K\le X^{1/10}\) and \(HK\le X^{16/25}\).
+There are absolute \(c,c'>0\) such that, outside
+\(O(X^{1-c'})\) even \(N\in[X/2,X)\),
+\[
+ T(P_{H,M})=\frac52R(N)
+       +O\!\left(R(N)\exp\!\left\{
+           -c\frac{(\log X)^{1/4}}{(\log\log X)^{3/4}}\right\}\right).
+\]
+The same target set can be used for all the stated powers of ten.
+In particular the centered term \(T(P_{H,M}-P_H)\) obeys the same
+error bound. The hypothesis permits \(D=X/10\), \(H\asymp X^{.54}\),
+and \(D/M\asymp X^{.10}\), with powers rounded within fixed factors
+to satisfy the inequalities.
+\end{theorem}
+
+In the example the new term resolves an upper band of about
+\(.10\log_{10}X\) digits at the same time as a bottom band of about
+\(.54\log_{10}X\) digits. The complete mixed sum would also need
+\(T(1-P_{H,M})\). The argument below gains on every zero of the
+actual characters. It gives a power error for the left and
+large-conductor parts. For small conductors near the right edge
+the error uses the classical powerful-modulus zero-free region.
+For a single prescribed cell the relevant unconditional pointwise
+input is the smooth-modulus case of \cite[Corollary 1.4]{CGL}
+with the powerful-modulus zero-free region. That input allows
+\(HK\le X^{13/30-\epsilon}\). Theorem~\ref{thm:end} estimates many cells
+weighted by their contributions to the reflected count.
+
+\section{The fixed short intervals}
+
+Let \(I=[t,t+M)\) range over the aligned intervals of length \(M\)
+in \([X/10,X)\). All \(I\) used by the projections are in this
+collection. For \(\chi\bmod H\) write
+\[
+ E_\chi(I)=\sum_{n\in I}\Lambda(n)\chi(n)-\one_{\chi=\chi_0}M.
+\]
+The sharp explicit formula \cite[Theorem 12.12]{MV} applied at
+the two half-integer endpoints represents \(E_\chi(I)\) by
+\[
+ -\sum_{|\tau|\le X^4}
+       \frac{(t+M-\tfrac12)^\rho-(t-\tfrac12)^\rho}{\rho}
+       +O((\log X)^C),\qquad \rho=\beta+i\tau .
+ \tag{1}\label{eq:explicit}
+\]
+The zeros are those of the inducing primitive character, with
+the zeta zeros for the principal character. The endpoint
+difference removes the constant term. Euler factors of an
+imprimitive character contribute at most \(O((\log X)^2)\).
+
+\begin{lemma}\label{lem:grid}
+Let \(E_\chi^{\le s}(I)\) be the part of \eqref{eq:explicit} with
+\(\beta\le s\), \(\frac12\le s<1\), and \(E_r^{\le s}(I)\) its
+inverse character transform on reduced residues \(r\bmod H\).
+For any \(\epsilon>0\),
+\[
+ \sum_I\sum_{r\bmod H}^{*}|E_r^{\le s}(I)|^2
+ \ll_\epsilon X^\epsilon
+   \max_{1/2\le \sigma\le s} X^{2\sigma}(HK)^{a(\sigma)-1},
+ \qquad
+ a(\sigma)=
+ \begin{cases}
+  \min\{1,\tfrac{12}{5}(1-\sigma)\},&\sigma\le5/6,\\
+  2(1-\sigma),&\sigma>5/6 .
+ \end{cases}
+ \tag{2}\label{eq:grid}
+\]
+Under Dirichlet GRH the right-hand side is \(O(X(\log X)^C)\).
+\end{lemma}
+
+\begin{proof}
+An exponential sum \(F(v)=\sum_{\tau}b_\tau \e^{i\tau v}\) with
+\(|\tau|\le 2T\), supported on zero ordinates of a single character,
+satisfies
+\[
+ \sum_i |F(v_i)|^2\ll (K+T)(\log X)^C\sum_\tau |b_\tau|^2
+ \tag{3}\label{eq:sampling}
+\]
+if the \(v_i\) lie in a fixed bounded interval and are
+\(\gg K^{-1}\) apart. Indeed, a smooth compactly supported
+majorant for the bounded interval controls the continuous
+squared norm of \(F\) by Schur's test. Its Fourier transform decays
+quadratically and there are \(O(\log X)\) zero ordinates, with
+multiplicity, in each interval of unit length. The same argument
+for \(F'\) costs \(O(T^2)\).
+Around each sample use a disjoint interval of width
+\(\asymp\min(K^{-1},T^{-1})\) and the one-dimensional Sobolev
+bound for its central value. This proves \eqref{eq:sampling}.
+
+Group zeros by \(T\le 1+|\tau|<2T\) and by real-part bins of
+width \(1/\log X\) with upper endpoint \(\sigma\).
+The shifts \(v_i=\log((t_i-\tfrac12)/X)\) and their translates
+inside the intervals satisfy the same sampling bound.
+Factors \(\e^{\beta v_i}\) or \(\e^{(\beta-1)v_i}\) can be
+expanded in their power series in \(v_i\) and summed by Minkowski.
+All \(v_i\) are bounded, and both real exponents are bounded by one.
+For \(T\le K\) express the difference quotient in
+\eqref{eq:explicit} as the integral of \(x^{\rho-1}\) over
+the interval and use Cauchy--Schwarz for the common integration
+variable. The resulting squared sum over \(I,\chi\) is at most
+\[
+  (K+T)M^2 X^{2\sigma-2}(\log X)^C\,N_H(\sigma-1/\log X,2T).
+\]
+For \(T\ge K\) use the two endpoints and \(|\rho|\gg T\) to
+obtain
+\[
+ (K+T)X^{2\sigma}T^{-2}(\log X)^C\,N_H(\sigma-1/\log X,2T).
+\]
+Parseval divides both bounds by \(\varphi(H)=2H/5\).
+Use \cite[Theorem 2.1]{TZ}, the elementary total zero count, and
+the fixed-modulus consequence of the Grand Density Theorem
+\cite[\S10.4, (10.72)--(10.73)]{IK}. In the notation of that
+theorem take \(k=H,\ Q=1\), so \(D=H_{\rm IK}=HT\) and
+both terms are bounded by \((HT)^{(2+\epsilon)(1-\sigma)}\)
+times a power of the logarithm when \(\sigma\ge5/6\).
+Consequently \(N_H(\sigma,T)\ll_\epsilon(HT)^{a(\sigma)+\epsilon}\).
+For \(T<3\) take the density bound at \(3\). Split the
+real-part bins at \(5/6\) so each uses its own density estimate.
+The bin at \(\beta\le1/2\) uses the total count and \(\sigma=1/2\).
+Since \(a\le1\), each bound is largest, up to \(X^\epsilon\)
+and logarithmic factors, at \(T=K\). The number of bins is
+polylogarithmic. Under GRH all \(\beta=1/2\) and the elementary
+count \(N_H(1/2,T)\ll HT\log(HT)\) suffices.
+\end{proof}
+
+\section{A character sum on the true carry fiber}
+
+Here and below, a high interval \(I\) and a carry value \(c\)
+determine the projection cell of \(y\). Write \(C(I,c)\)
+for the actual full \(y\)'s in that cell, with \(x=N-y\).
+In particular \(\sum_{I,c}|C(I,c)|=R(N)\).
+
+\begin{lemma}\label{lem:character}
+Outside \(O_\epsilon(X^{1-c_\epsilon})\) targets, uniformly in
+primitive conductors \(r=2^{a}5^{b}\mid H\) and characters of that
+conductor,
+\[
+  \frac1{R(N)}\sum_{I,c}
+           \left|\sum_{y\in C(I,c)}\chi(y)\right|
+       \ll_\epsilon X^{\eta-\gamma+\epsilon}r^{-69/1000}.
+ \tag{4}\label{eq:character}
+\]
+\end{lemma}
+
+\begin{proof}
+For fixed starting carry and one interior target digit, the
+average row mass of the two-by-two carry matrix is \(81/10\):
+each of the \(9^2\) input pairs contributes to one target digit.
+All interior target digits are independent under uniform
+even \(N\in[X/2,X)\). Therefore the expected total number
+of permitted digit pairs in any fixed consecutive digit segment,
+with any boundary states, is bounded by a constant times
+\((81/10)^{\text{length}}\). Units and leading positions each
+affect the constant by a bounded factor. Markov and the union
+over \(O(k^2)\) segments give, on one good set, the bound
+\(X^\delta(81/10)^{\text{length}}\) for each segment and every pair
+of boundary states. We also use the carry lower bound
+\(R(N)\gg_\delta X^{\gamma-\delta}\) from \cite{v155}.
+It follows from the interior row sums \(8,9\), with a single
+digit giving \(9\) for each starting carry. A logarithmic
+row-mass increment has conditional mean at least
+\(\gamma\log 10\) by concavity. Bounded martingale deviations control
+the lower tail. Both ending carry states admit a leading choice
+for each possible leading target digit. For each even units
+target at least one pair of permitted units gives the start.
+
+Let \(\ell=\lceil\max(a,b)/2\rceil\), \(P=10^\ell\),
+\(W=r/(r,P)\), and \(J\) the smallest power of ten at least \(W\).
+Then \(W\mid P\), \(P^2\) is a multiple of \(r\), and \(PJ\mid H\).
+The last assertion follows since \(W\mid10^{h_0-\ell}\) for
+\(H=10^{h_0}\). Write
+\[
+ y=b_0+P(z+Jv),\qquad 0\le b_0<P,\quad 0\le z<J .
+\]
+The subgroup \(t\mapsto1+Pt\bmod r\) is additive in
+\(t\bmod W\), since \(r\mid P^2\). Its generator has character
+\(\e^{2\pi i A_0/W}\) for some \(A_0\) prime to \(W\):
+for each \(p\mid W\), the element \(1+PW/p\) generates
+the local subgroup on which primitivity forces nontriviality.
+As \(b_0\) is a unit,
+\[
+ \chi(y)=\chi(b_0)\e^{2\pi i A_0 b_0^{-1}(z+Jv)/W}.
+\]
+Fix the outer word \(v\) and the carries at the two cuts.
+On the real reflected fiber the bottom and middle words
+are a Cartesian product \(\mathcal B\times\mathcal Z\):
+the corresponding word of \(x\) in each block depends on
+only the chosen \(y\) word and the two fixed boundary states.
+The outer word and the carry into it also fix the original
+physical interval and original carry. Thus no extension of the
+actual digit restrictions is needed for this character bound.
+
+Modulo \(W\) there are at most \(P/W\) inverse images of
+each \(A_0 b_0^{-1}\), while each residue contains at most ten
+members of \(\mathcal Z\) because \(J<10W\) if \(W>1\).
+Cauchy--Schwarz in \(b_0\) and Parseval in \(z\bmod W\) therefore
+bound the sum over \(\mathcal B\times\mathcal Z\) by
+\(\sqrt{10P|\mathcal B||\mathcal Z|}\). The trivial conductor
+can be included directly. Use the bounds for these two segment
+counts, and bound the number of outer words using the remaining
+segment estimate. After division by \(R(N)\) the result is
+\[
+ X^{\eta-\gamma+O(\delta)}P^{(1-\eta)/2}J^{-\eta/2}.
+\]
+We have \(J\ge W\ge\max\{r/P,2^{\ell-1}\}\).
+Put \(b_*=\log_{10}2\) and \(v=\log P\). Up to an absolute
+additive constant, the saving in \(\eta\log J/2-(1-\eta)\log P/2\)
+is at least the maximum of
+\(\eta\log r/2-v/2\) and \((\eta b_*-(1-\eta))v/2\).
+Their intersection gives the lower bound
+\(\tfrac{\eta b_*-(1-\eta)}{2(1+b_*)}\log r+O(1)\),
+which is greater than \(\tfrac{69}{1000}\log r+O(1)\).
+Take \(\delta\) sufficiently small in terms of \(\epsilon\).
+\end{proof}
+
+\section{The three zero ranges}
+
+For a residue \(a\bmod H\), set
+\(c_{I,c}(a)=\#\{y\in C(I,c):y\equiv a\ (H)\}\).
+The principal term of the projected sum is exactly
+\((H/\varphi(H))R\). The errors in \eqref{eq:explicit} contribute
+\(O(R(H/M)(\log X)^C)\), since the weights of all projected
+classes sum to \((H/M)R\).
+
+Put \(s=89/100\).
+\paragraph{Zeros with \(\beta\le s\).}
+Each \(c_{I,c}(a)\le(M/H)^\alpha\) by the digits free to vary
+between the fixed ends. Cauchy--Schwarz over \((I,c,a)\) gives
+the normalized squared bound for this part
+\[
+ \frac{2(H/M)^{2-\alpha}}{R(N)}
+       \sum_I\sum_{a\bmod H}^{*}|E_a^{\le s}(I)|^2 .
+\]
+Write \(\kappa=\log_X(HK)\). In \eqref{eq:grid} the expression
+\(2\sigma+(a(\sigma)-1)\kappa\) increases on each side of
+\(5/6\) when \(\kappa\le16/25\). Thus the squared error exponent
+is bounded, up to an arbitrarily small loss, by the maximum of
+\[
+ \frac53-(2-\alpha)-\gamma+(1-\alpha+\tfrac25)\kappa,\qquad
+ 2s-(2-\alpha)-\gamma+(1-\alpha+2(1-s))\kappa .
+ \tag{5}\label{eq:left}
+\]
+Both expressions are less than \(-0.0019\).
+
+\paragraph{Right-hand zeros of smaller conductors.}
+For \(\beta>s\), the single zero coefficient from
+\eqref{eq:explicit}, divided by \(M\), is
+\[
+ \ll X^{\beta-1}\min\{1,K/(1+|\tau|)\}.
+ \tag{6}\label{eq:term}
+\]
+If \(r\le X^{31/100}\), then \(rK\le X^{41/100}\).
+The log-free estimate \cite[Theorem 2.1]{TZ} for the primitive
+characters of conductor \(r\) gives
+\(N_r(\sigma,T)\ll_\epsilon(rT)^{(12/5+\epsilon)(1-\sigma)}\).
+In real-part bins of width \(1/\log X\) and dyadic height
+bins, the bounds after \eqref{eq:term} are largest at height \(K\)
+because the exponent of \(T\) in the density bound is less
+than one. They decrease by \(X^{-c(1-\beta)}\), since
+\((12/5+\epsilon)(41/100)<1\) for small \(\epsilon\).
+The powerful-modulus zero-free region of Iwaniec
+\cite[Corollary 3.1 and its proof]{TZ} yields uniformly in this range
+\[
+ 1-\beta\gg(\log X)^{-3/4}(\log\log X)^{-3/4}.
+\]
+Possible real primitive characters here have conductor dividing
+\(40\), so a fixed smaller constant covers their zeros as well.
+For \(r=1\) the zeta zero-free region suffices, and the density
+bound follows by applying the same estimate to modulus \(2\).
+Inverting the characters costs no further power: each
+\(\sum_{I,c}|\sum_{y\in C(I,c)}\chi(y)|\le R\), and the
+normalization in the projected sum is \(H/(M\varphi(H))\).
+Summing all bins and the \(O(k^2)\) possible conductors gives the
+stretched-exponential error.
+
+\paragraph{Right-hand zeros of larger conductors.}
+For \(r>X^{31/100}\) use the same fixed-modulus consequence
+of \cite[(10.72)--(10.73)]{IK},
+\[
+ N_r(\sigma,T)\ll_\epsilon (rT)^{2(1-\sigma)+\epsilon},
+ \qquad \sigma\ge5/6 .
+\]
+Again height \(K\) dominates in \eqref{eq:term}. Write
+\(\rho_r=\log_X r\), \(\zeta=\log_X K\).
+Combine the factor from the density
+bound with the saving in \eqref{eq:character} for the same
+conductor. Since \(\sigma\ge s\), the resulting exponent,
+before arbitrarily small losses, is at most
+\[
+ \max\{0,(1-s)[2(\rho_r+\zeta)-1]\}
+                -\tfrac{69}{1000}\rho_r+\eta-\gamma .
+\]
+This convex function of \(\rho_r\) is bounded by its values at
+\(0.31\) and \(0.64-\zeta\). At the former the maximum term is zero
+because \(\zeta\le0.10\). At the latter the bound is at most
+\((1-s)(2\cdot0.64-1)-0.069(0.64-0.10)+0.0003<-0.0061\),
+where \(\eta-\gamma<0.0003\).
+Consequently these zeros, summed over conductors and bins,
+contribute a relative \(O(X^{-c})\). This verifies
+Theorem~\ref{thm:end}. The bounds use only the common good set for
+the digit counts and \(R(N)\) in the proof of Lemma~\ref{lem:character}.
+Taking \(M=D\) gives the \(P_H\) term on that set.
+
+\paragraph{Unconditional short divisor labels.}
+For fixed \(B\), allow \(d\le(\log X)^B\), \((d,10)=1\), with
+arbitrary target-dependent coefficients
+\(|\lambda_d(N)|\le(\log X)^B\) on the condition \(d\mid N-y\).
+The same unconditional result holds with main term
+\(\frac52 R\sum_{(d,10N)=1}\lambda_d(N)/\varphi(d)\).
+Indeed, for \((d,N)=1\) the arithmetic progression in each
+projection cell is \(y\equiv a\pmod H,\ y\equiv N\pmod d\).
+The factor of a character modulo \(dH\) on the coprime-to-ten
+part is constant \(\chi_d(N)\) here. If its total conductor is
+\(r=r_{10}r_\perp\) with \(r_\perp\mid d\), then
+\(r_{10}^{-.069}\ll r^{-.069}(\log X)^C\).
+The density inputs apply to every fixed modulus \(dH\) and
+its conductors, and the extra factors \(d\le(\log X)^B\) cost
+only logarithms in the three estimates. The radical of a conductor is at most
+\(10(\log X)^B\); the powerful-modulus zero-free region has the
+same quality, since its denominator includes only the logarithm
+of this radical. Any possible exceptional character has conductor
+dividing \(8\operatorname{rad}(dH)\). By Siegel's bound its real zero
+satisfies \(1-\beta\gg_B(\log X)^{-1/4}\), which suffices here.
+This step may make the constant ineffective. For \((d,N)>1\)
+only powers of primes dividing \(N\) contribute, since the
+projection retains \(d\mid N-y\). Summing their weights over all
+these divisor labels and all possible prime powers costs
+at most a power of \(\log X\). The asserted error absorbs the
+remaining polylogarithmic factors.
+
+\paragraph{A GRH extension with short divisor labels.}
+Include a weight \(\lambda_d(N)\) on \(d\mid N-y\) with
+\((d,10)=1\), \(d\le D_1\le X\), \(|\lambda_d(N)|\le(\log X)^A\).
+One can use the GRH part of Lemma~\ref{lem:grid} for modulus \(dH\):
+the proof is identical and only the polynomial size of the modulus
+enters the logarithms. Average over even \(N\) to keep only
+\(1/d\) of this short-interval residue energy, up to constants.
+Cauchy--Schwarz with the same digit multiplicity and
+\(\sum_{d\le D_1}d^{-1/2}\ll\sqrt{D_1}\) yields a bound for the mean
+of the relative error
+\[
+ (\log X)^C(H/M)^{1-\alpha/2}X^{-(\gamma-\epsilon)/2}
+                   \sqrt{X D_1}+X^{-c}.
+\]
+The main term is \(\frac52 R\sum_{(d,10N)=1}\lambda_d(N)/\varphi(d)\).
+If \((d,N)>1\), only powers of primes dividing \(N\) contribute,
+with total weight \(X^{o(1)}\). This gives the GRH band for
+\(HK\le X^{.91}\) and bounded \(D_1\), or for \(HK\le X^{.67}\)
+and \(D_1\le X^{1/4}\).
+
+\paragraph{A limitation of whole-interval residue energy.}
+For comparison, on each full high interval let a signed test
+weight on units be \(w(u)=\frac1{10}-\one_{\text{top digit of }u=f}\).
+Its sums in each arithmetic progression on that interval
+are \(O(1)\) by counting in the component intervals, so its
+total residue energy is \(O(D)\) for every modulus. If
+\(H\le D/10\), each bottom class has sum zero. Nevertheless
+its contribution to \(T(1-P_H)\) is exactly \(R/10\), because
+the top digit of every allowed \(u\) avoids \(f\).
+This is a test of the residue energy input. The true-prime estimate
+uses the additional short-window sampling and the character
+bound with both cuts inside the actual word.
+
+\begin{thebibliography}{9}
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+ \emph{Multiplicative Number Theory I}, Cambridge University Press, 2007.
+\bibitem{TZ} J. Thorner and A. Zaman, \emph{Refinements to the prime
+ number theorem for arithmetic progressions},
+ \href{https://arxiv.org/abs/2108.10878}{arXiv:2108.10878}.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+ American Mathematical Society, 2004.
+\bibitem{CGL} B. Chen, V. Gupta and Y. C. Li, \emph{Large value
+ estimates for Dirichlet polynomials with characters and zero density
+ of Dirichlet \(L\)-functions}, \href{https://arxiv.org/html/2507.08296v2}{arXiv:2507.08296v2}.
+\bibitem{v155} Z. Shen, \emph{Carry Gram transfer for a long
+ Ramanujan model in base ten}, project manuscript v1.55.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,498 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\title{Prescribed digits at the two Chen switching levels}
+\author{Independent research note v1.69}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed base, a sufficiently small fixed proportion of digits
+can be prescribed at arbitrary positions in the two-sided Chen
+sieve. The two genuine switching sets retain their original levels.
+On the major arcs, summing the whole base-power part of the
+denominator gives a physical congruence in a smoothed kernel.
+Only the coprime part needs a Gauss-sum estimate. Its inverse
+square-root factor absorbs the local Fourier norm of a digit box.
+For sparse mixing targets, disjoint exact carry paths preserve a
+fixed positive proportion of the integer mass. Their combination
+with the dense criterion gives a two-sided Chen lower bound for
+every supported strict-unit class.
+\end{abstract}
+
+\section{Statement and ordinary arithmetic inputs}
+
+Fix the base \(b\ge2\) and take \(X=N\), a large even target
+of length \(K\) in this base. A digit box \(w\) is the indicator
+of the numbers in \([0,b^K)\) with specified digits on a
+set of positions. In the analytic theorem it is supported in
+\([cX,(1-c)X]\), for fixed \(c>0\), and both \(x,N-x\)
+are units modulo \(b\) throughout its support.
+Write \(\mathcal R,\mathcal R'\) for the actual sorted
+three-prime sets of II \cite{II}. Their members have all prime factors
+at least \(z=X^{1/v}\), \(v=21/2\).
+As in II use \(\delta=.005\), \(Y_0=X^{1/3-\delta}\),
+\(D_A=X^{1/2-\delta}\), \(D_B=X^{1/2-2\delta}\),
+and \(I_3,I'_3,\Phi_2\) from its original sieve.
+
+\begin{theorem}\label{thm:boxes}
+Fix \(b,L,c\). For some \(\rho_0>0\), a box \(w\) with at
+most \(\rho_0 K\) specified digits admits the original Chen
+sieve with the extra condition \(s_b(x)\equiv\chi\bmod L\).
+More precisely put \(G=(b-1,L)\), and assume
+\((\chi(N-\chi),G)=1\). If \(D_w\) counts the integers of
+this digit class in \(w\), its two-sided prime--\(P_2\)
+count is at least
+\[
+  (\Phi_2-o(1))v\e^{-\gamma}\mathfrak S_{bG}(N)
+               \frac{bG}{\ph(bG)}\,\frac{D_w}{\log^2 X}.
+                                                                    \tag{1}
+\]
+The rate is uniform over the placement and values of the digits.
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+Fix \(b,m_1,m_2\). For every sufficiently large even \(N\),
+each pair \(a,b'\) satisfying IV's local condition and
+having a strict-unit integer splitting has
+\(\gg_{b,m_1,m_2}N/\log^2N\) representations by
+\(p+P_2\) with its two prescribed digit-sum classes.
+\end{corollary}
+
+We use the signed exponential estimates of Nath
+\cite[Lemma 5.5, Corollaries 6.3 and 6.4(a), Proposition 7.1]{Nath}.
+With the true split of each switch and the original sieve weights,
+\cite[Section 3]{central} applies those estimates to the same
+residue \(N\bmod d\). In particular for
+\(\theta=a/q+\beta\), \(|\beta|<q^{-2}\), with
+\(q(1+X|\beta|)\in[X^\epsilon,X^{1-\epsilon}]\),
+the signed sums have a fixed power saving, uniformly for
+intervals with endpoints of size \(\asymp X\).
+For the primes the type I factor is \(\le X^{1/3}\), the type II
+factors are \(\le X^{2/3}\), and the factorability threshold
+is \(Y_0\). For the genuine switches the longer factor is
+\(O(X^{2/3+\delta})\). On the long-factor dyads choose the
+envelopes \(D_1=\max(Y_*,D\sqrt X/M)\), \(D_2=D/D_1\), where
+\(Y_*=Y_0\) or 1 and \(M\) is the long factor.
+The ratios \(D_1M/X,\ D_1D_2^2P/X,\ D_2M/X\) are bounded by
+\(D/\sqrt X+Y_*M/X,\ O(D/\sqrt X),\ M^2/X^{3/2}\), respectively.
+Here \(P\) is the short factor. This preserves a fixed margin.
+The short-leg case has \(DM/X,D^2/X\) power-small.
+Perron uses half-integer cutoffs for ordering and the interval.
+These estimates use the fixed target residue by the
+progression step in Nath's (6.4), uniformly in the residue.
+The one-track estimates of \cite[Section 3]{central}
+also give a fixed saving with arbitrary additional additive twist.
+
+\section{Fourier norms on movable local words}
+
+For the normalized exponential sum \(E(\theta)\) of a digit box,
+the magnitude is the product over free positions \(j\) of
+\(\left|b^{-1}\sum_{u<b}\e(ub^j\theta)\right|\).
+For a \(k\)-digit box with \(F\) fixed digits, the discrete sum
+of this normalized magnitude on the \(b^k\)-grid is
+\[
+ \exp\!\bigl(O_b((F+1)\log(2+k/(F+1)))\bigr).                    \tag{2}
+\]
+One proof, as in Bourgain \cite[Lemma 1]{Bourgain}, peels each
+consecutive free run off the \(b^k\)-grid, starting at the
+bottom positions. A run of length \(u\) costs \(O_b(1+u)\):
+on a translate of the \(b^u\)-grid the sum of the normalized
+Dirichlet kernel is \(O(\log(2b^u))\).
+Each fixed digit between runs costs at most \(b\) continuations
+of the sampled argument. There are at most \(F+1\) runs, and the
+arithmetic--geometric mean inequality gives (2).
+Completion to the continuous circle adds at most \(O(k)\)
+to the multiplier applied to the discrete \(L^1\) norm.
+In particular, for \(S_w(\theta)=\sum w(x)\e(-x\theta)\),
+\[
+                 \int_0^1|S_w(\theta)|\,d\theta
+\ll (\#w)b^{-K}
+        \exp\!\bigl(O_b((F+1)\log(2+K/(F+1)))\bigr)\,K .
+                                                                    \tag{3}
+\]
+
+We also need two local consequences, in the form of
+Bourgain \cite[Lemmas 3 and 4]{Bourgain}.
+Let a \(k\asymp K\) digit box have fixed-digit proportion
+at most \(\rho\), and \(E_{q,a}\) denote its normalized
+Fourier magnitude at \(a/q\). For \((q,b)=1\), uniformly
+when \(\log^B X\le R\le X^\epsilon\), one has
+\[
+\sum_{\substack{R\le q<2R\\(q,b)=1}}
+   \sum_{(a,q)=1} E_{q,a}
+ \ll R^{O_b(\rho\log(2/\rho))+o(1)} .                            \tag{4}
+\]
+To see this, take a movable window of
+\(m=\lceil2\log_b(2R)\rceil\) consecutive digits, with
+at most \(2\rho m\) fixed positions by averaging.
+Dropping factors outside that window increases the magnitude.
+As the moduli are coprime to \(b\), multiplication by the
+starting power of \(b\) permutes the numerators in each sum.
+The reduced fractions are separated by \(\gg R^{-2}\).
+Sampling a trigonometric polynomial \(P\) of degree \(O(R^2)\)
+there costs \(O(R^2)\|P\|_1\), by integrating its value and
+derivative on disjoint intervals, and the \(L^1\) Bernstein
+inequality. Apply (2) and completion within the window.
+Choose \(\epsilon\) small enough that \(m\) is a small fixed
+fraction of \(k\).
+
+For \(1<q\le(\log X)^B\) and \((a,q)=1=(q,b)\), one has
+\[
+                    E_{q,a}\ll \exp(-c_b\sqrt K)
+                                                                    \tag{5}
+\]
+provided \(\rho\) is sufficiently small in terms of \(B,b\).
+Indeed every interval of \(h=\lceil\log_b q\rceil+2\) orbit
+positions has a visit \(\|b^j a/q\|\ge1/(2b)\), by dilation
+of a starting nonzero distance at least \(1/q\).
+At least half the disjoint \(2h\)-blocks have \(O(\rho h)\)
+fixed positions. Find such a visit in their latter halves
+and backtrack at most \(O(\rho h)+1\) places to a free
+digit. Its distance to an integer is
+\(\gg_b q^{-C_b\rho}\). The corresponding normalized
+geometric factor is at most \(1-c_b q^{-2C_b\rho}\).
+Multiplication over the blocks proves (5), reducing \(\rho\)
+so that \(2C_b\rho B<1/4\).
+
+\section{An arithmetic bound for the coprime part}
+
+Put \(\alpha_0=10^{-4}\) and choose \(Q_0=b^\ell\asymp
+X^{\alpha_0}\). Write \(U=X^\epsilon\), \(H=X/U\), where
+\[
+0<\epsilon\le \min\!\left(10^{-5},
+             \frac{\alpha_0}{10}\min_{p\mid b}
+                         \log_b(p^{v_p(b)})\right).
+\]
+This ensures that the \(b\)-supported part of every
+integer \(\le U\) divides \(Q_0\), also for composite \(b\).
+Let \(J\) be any
+interval of length at most \(H\) inside a fixed bulk range
+\([c'X,(1-c')X]\). For \(f\) the primes or either genuine
+switch, \(D=D_A\) or \(D_B\) as appropriate. With the original
+squarefree support \((d,bGN)=1\), we claim, for any fixed
+\(0<\eta<1/8\),
+\[
+\begin{split}
+\sum_{d\le D}\tau(d)^C
+ \left|\sum_{\substack{n\in J\\ n\equiv N\ (d)\\n\equiv c_1\ (Q_0)}}
+                  f(n)\e(an/R)\right|
+ \ll {}&\frac{H}{\ph(Q_0)}R^{-1/2+\eta}(\log X)^{C_2}\\
+ &+X^{1-c_2}R^{1/2+\eta},
+\end{split}                                                       \tag{6}
+\]
+where \(1\le R\le U\), \((R,b)=(a,R)=1\), and
+\(c_1\bmod Q_0\) is reduced. Here \(c_2>0\) is fixed,
+\(\epsilon\) can be chosen with \(10\epsilon<c_2\), and
+the convention \(R=1\) gives the ordinary total bound.
+
+To prove (6), write \(d=s d'\), \(s=(d,R)\); then
+\((d',bR)=1\). All \(f\)-operands in \(J\) are units
+modulo \(R\), since \(R\ll z\). Expand the progressions
+modulo \(Q_0,d'\), and expand
+\(\e(an/R)\mathbf1[n\equiv N\bmod s]\) on the \(R\)-units.
+Its coefficient at \(\chi_R\) is
+\[
+ \frac1{\ph(R)}
+ \sum_{\substack{u\bmod R\\(u,R)=1\\u\equiv N\ (s)}}
+          \overline{\chi_R(u)}\e(au/R).
+\]
+Detection by the normalized character average modulo \(s\)
+and the Gauss-sum bound give at most \(\sqrt R/\ph(R)\),
+independently of \(s\). The conductor \(r\mid d'\) of the
+third character is now split at \(R_0=X^{1/100}\).
+
+For \(r\le R_0\) the induced copies cost
+\(\ll \tau(r)^C(\log X)^{O_C(1)}/\ph(r)\) on summing
+\(1/\ph(d')\) over the multiples \(d'\).
+The upper bound here is a fixed logarithmic power.
+Replacing the imprimitive restrictions on the original
+operands by their primitive versions has fixed power cost.
+For the switches, a forbidden prime from \(d'\) is at least
+\(z\) and costs \(O(H/z+1)\) per prime of \(d'\).
+Summing the expansion coefficients even in absolute value
+costs \(R_0 \sqrt R\,\tau(R)^{O_C(1)}(\log X)^{O_C(1)}\)
+for this error. This follows from
+\(\sum_{r\le R_0}\ph(r)\sum_{r\mid d'}\tau(d')^C/\ph(d')
+\ll R_0(\log X)^{O_C(1)}\).
+For the primes no large forbidden prime can occur in the
+bulk. The prime powers in the explicit formula are
+handled by the same bound with \(\sqrt X\) in place of
+\(H/z+1\).
+
+For a switch fix its two least primes with product \(p\).
+The largest prime lies in the actual clipped interval
+\(J/p\) in a scale \(x=X/p\ge X^{1/3}\), with lower
+endpoint \(y\asymp x\) and reference length \(H/p\).
+For primes take \(p=1\).
+After grouping all three characters by primitive conductor,
+the coprime factors of the conductor are uniquely determined
+by \(Q_0,R,r\). Its maximum is \(Q_*=Q_0 R R_0\).
+Use the explicit formula at \(T_0=X^{1/20}\), subtracting
+the endpoints before taking absolute values.
+A zero contributes \(O((H/p)y^{\beta-1})\).
+Montgomery density as in \cite[equations (2), (3)]{short}
+gives
+\[
+\sum_{c\le Q_*}\sum_{\chi\bmod c}^*
+ \sum_{\substack{\rho\\|\Im \rho|\le T_0}}y^{\Re\rho-1}
+                  \ll(\log X)^{O(1)} ,
+\]
+including the zeta zeros, since
+\(3\log_X(Q_*^2 T_0)<1/3\) with a fixed margin.
+Zeros below \(1/2\) are handled by the trivial zero count.
+The principal contribution satisfies the same bound, and
+the truncation and prime-power errors save fixed powers
+after summing \(\sqrt R R_0\) times
+\(\sum_p(X/(pT_0)+\sqrt{X/p}+1)\) with logarithmic factors.
+Here \(p\le X^{2/3}\) ranges over the first two prime factors
+and its multiplicity is bounded. The main estimate retains
+\(1/\ph(Q_0)\), the Gauss factor, and the
+\(\tau(R)^{O_C(1)}\) choices from \(s\).
+Since \(\sum_p1/p\ll\log^2 X\), this proves the first term in (6).
+
+For \(r>R_0\) fix \(\chi_{Q_0}\chi_R\) as a coefficient twist
+and take the high-conductor calculation of \cite{short}.
+In the switches it is the split into a prime and the ordered
+product of two primes, with true interval and order
+separated by half-integer Perron. The resulting bound
+after summing the \(d'\)-weights is
+\(O((X/R_0+X/\sqrt z+D_B\sqrt X)(\log X)^C)\).
+When \(d'=r u\), remove the restriction \((mn,u)=1\)
+by the two-divisor M\"obius inversion.
+The harmonic sum over \(u\) retains the reciprocal of
+the least common multiple of those two divisors. This
+makes its product with the square-root savings in the
+two divisor scales summable, as in \cite[Section 3]{short}.
+The corresponding prime calculation uses Vaughan parameters
+\(X^{1/10}\). Its additional first-term cost is
+\(\ll X^{1/5}\sqrt{Q_0R}\,D_A^{3/2}(\log X)^C\),
+by P\'olya--Vinogradov on the combined character.
+Nonprincipalness follows from the primitive \(r\) factor
+coprime to \(Q_0R\). The omitted primes of \(Q_0R\)
+cost \(\tau(R)^{O(1)}\) by inclusion--exclusion.
+Removing imprimitive \(d'\)-conditions on the original
+von Mangoldt sum costs \(O(D_A(\log X)^{O(1)})\) before
+the \(R\)-coefficient loss, since only prime powers
+supported on a prime of \(d'\) are removed.
+The other terms are bounded by
+\((X/R_0+X^{19/20}+D_A\sqrt X)(\log X)^C\).
+The high-conductor coefficient average over \(\chi_{Q_0}\)
+costs one, and over \(\chi_R\) costs at most \(\sqrt R\).
+Thus the second term of (6) follows, for instance with
+\(c_2=1/500\). In particular \(\alpha_0+10\epsilon<c_2\).
+
+\section{Projected arcs and the physical kernel}
+
+For the untwisted digit box, use continuous Fourier inversion
+\(w(n)=\int_{\mathbb R/\mathbb Z}S_w(\theta)\e(n\theta)d\theta\).
+We may restrict the arithmetic sums to
+\([cX/2,(1-c/2)X]\), which contains the box and is preserved
+by reflection in \(N\). Thus the endpoints used on the
+minor arcs are in the bulk. For the extra digit sum use the
+\(L\)-character expansion. Nonperiodic digit harmonics have
+the fixed power saving of \cite{central} with arbitrary
+additive twist. Their sum against (3) is therefore
+\(o((\#w)/\log^A X)\) for any fixed \(A\),
+by reducing \(\rho_0\) if necessary. The remaining terms
+have extra phases \(\e(jx/G)\), \(j\bmod G\).
+
+Use expanded major arcs centred at
+\[
+                  j_0/Q_0+a/R,\qquad
+ j_0\bmod Q_0,\quad R\le U,\quad (R,b)=1,\quad (a,R)=1.
+\]
+They have width \(O(U/X)\), and are disjoint since
+\(Q_0U^3\ll X\). Place the same smooth cutoff \(\psi(H\beta)\)
+on every arc, with \(\psi=1\) on a fixed neighbourhood of
+zero, compact support, and \(\psi(0)=1\).
+They contain the usual minor-arc exclusions, because every
+reduced denominator \(\le U\) has its base part dividing
+\(Q_0\). Off their central portions, Dirichlet at \(H\)
+gives \(q(1+X|\beta|)\) between fixed multiples of
+\(U\) and \(X/U\). Hence the signed estimates and (3)
+save a fixed power there, relative to \(\#w\).
+
+For each \(a/R\) sum \(j_0\) before estimating.
+Let \(k_H(t)=H^{-1}\widehat\psi(t/H)\), with the sign
+chosen consistently in Fourier inversion.
+This produces the exact weight on the arithmetic operand
+in the residue \(c_1\bmod Q_0\)
+\[
+ \e(an/R)\,W_{c_1}(n),\qquad
+ W_{c_1}(t)=Q_0\sum_{x\equiv c_1\ (Q_0)}
+             w(x)\e\bigl((-a/R+j/G)x\bigr)k_H(t-x).              \tag{7}
+\]
+For the reflected switches put \(n=N-m\) here, or use
+the arithmetic phase \(\e(-am/R)\), residue \(N-c_1\bmod Q_0\)
+and weight \(W_{c_1}(N-m)\).
+
+Split the \(x\)-sum into aligned digit cylinders of length
+\(L_0=b^{\lfloor K/2\rfloor}\ll H\), each restricted
+to \(x\equiv c_1\bmod Q_0\). Its normalized exponential
+magnitude at \(-a/R+j/G\) is the same \(E\) in every
+nonempty cylinder, by the free digits between
+\(\ell\) and \(\lfloor K/2\rfloor\) and their common
+constraints. The numerator is multiplied by \(Q_0\)
+on passing to these free digits, which permutes it at
+the coprime denominator. Taylor's inequality applied
+to \(k_H\) and its derivative on each cylinder gives,
+for intervals \(J\) of length \(H\) partitioning the
+arithmetic range,
+\[
+\sum_J\bigl(\sup_J|W_{c_1}|+\operatorname{Var}_J W_{c_1}\bigr)
+        \ll \frac{Q_0}{H}(E+L_0/H)
+                   \sum_{x\equiv c_1\ (Q_0)}w(x).
+                                                                    \tag{8}
+\]
+Indeed the contribution of a cylinder of mass \(M'\) to
+one \(J\) is bounded by \(Q_0 M'(E+L_0/H)/H\)
+times \((1+\operatorname{dist}(J,\text{cylinder})/H)^{-3}\).
+This follows by first evaluating the kernel at its left
+endpoint and then using the uniform derivative to move it
+across the cylinder. The localization factor sums to \(O(1)\).
+Kernels beyond a fixed enlargement of the bulk range cost
+any prescribed power using Schwartz decay. Equation (8)
+applies to the actual reflected intervals as well.
+
+If \(a/R\ne j/G\) in \(\mathbb R/\mathbb Z\), its digital
+denominator is coprime to \(b\) and between \(R/G\) and
+\(RG\). For each fixed \(j\), its reduced fractions are
+still distinct and occupy only boundedly many dyadic
+ranges for each \(R\)-shell. Thus (4),(5) apply, first
+for \(R\le(\log X)^B\) and then above it.
+Use (8) to apply (6) by partial summation. For the
+fixed sieve budget choose \(A>4\), then \(B\) sufficiently
+large and \(\rho_0\) sufficiently small. The first error
+in (6) then sums to \(o((\#w)\log^{-A}X)\).
+The \(L_0/H\)
+term and the second error in (6) save fixed powers:
+the latter loses at most \(Q_0 U^{7/2+\eta}\) relative
+to \(X^{-c_2}\). This proves that all unmatched arcs
+are negligible relative to the box mass.
+
+\section{The surviving mean and the carry partition}
+
+If \(a/R=j/G\), then \(R\mid G\) is fixed and
+\((R,d)=1\) for all sieve divisors. Apply the relative
+short-interval distribution \cite{short} with preferred
+factor \(Q_0 R\), characterizing the remaining
+\(e(an/R)\) by its reduced class average.
+Formula (8) with \(E=1\) permits arbitrary logarithmic
+relative savings. The interval models are continuous
+densities after clipping the largest prime in both
+switches. For each product \(p=\varpi_1\varpi_2\) of the
+two least primes, the prime estimate in \cite[equation (2)]{short}
+at modulus one and partial summation replace the count on the
+actual clipped interval \(J/p\) by its logarithmic integral,
+with error \(O_A((H/p)(\log X)^{-A})\). Summing \(1/p\)
+and increasing \(A\) gives \(O_A(H(\log X)^{-A})\).
+Together with (8) and the ordinary residue normalization
+this makes the density replacement relative to the box mass.
+In the bulk the prime density is
+\((1+o(1))/\log X\), and the two switching densities are
+\((I_3+o(1))/\log X\) and \((I_3'+o(1))/\log X\),
+uniformly in the physical integration variable.
+For the latter assertion the densities have the form
+\[
+ \sum_{\substack{\varpi_1,\varpi_2\ {\rm in\ the\ region}\\
+                 \varpi_1\varpi_2^2\le t}}
+ \frac1{\varpi_1\varpi_2\log(t/(\varpi_1\varpi_2))}.
+\]
+At \(t=X\) these are the original II integrals by prime
+partial summation. For \(t\asymp X\), replacing \(t\)
+by \(X\) in the logarithm costs \(O(1/\log^2 X)\).
+The added strip for \(\varpi_2\), at fixed \(\varpi_1\),
+is contained in an interval of fixed ratio near
+\((X/\varpi_1)^{1/2}\); its reciprocal prime total is
+\(O(1/\log X)\). The remaining first-prime harmonic
+sum over \([z,X]\) is \(O(1)\) by Mertens at these fixed
+power scales. This also gives \(O(1/\log^2 X)\).
+The use of a uniform bulk density admits the possibly
+signed kernel in (7). Its integral is \(Q_0\) times the
+mass in the corresponding residue, since \(\psi(0)=1\),
+and its integrated absolute value is \(O(Q_0)\) times that mass.
+
+The periodic terms of the \(L\)-character expansion have the
+coefficient \(L^{-1}\e(-j\chi/G)\), \(j\bmod G\).
+In the prime model this multiplies the reduced class average
+of \(\e(ju/G)\); in both switched models it multiplies the
+reduced class average of \(\e(j(N-u)/G)\), with \(u\) the
+residue of the three-prime product. Orthogonality over \(j\)
+selects \(u=\chi\) and \(u=N-\chi\), respectively, modulo \(G\).
+Both are units, so in each case the sum is
+\(G/(L\ph(G))\). The resulting ordinary prime mass is
+\[
+ (1+o(1))\, \frac{Q_0}{\ph(Q_0)}
+             \frac{G}{\ph(G)}\, \frac{\#w}{L\log X}
+  =(1+o(1))\,\frac{bG}{\ph(bG)}\,\frac{D_w}{\log X}.
+\]
+The equality uses \(D_w=(1+o(1))\#w/L\) by independence of
+the unfixed digits, or exact finite Fourier orthogonality
+with exponentially small error. The two switching
+masses have their original ratios to this prime mass.
+The signed small-mass errors just proved and the usual
+exceptional square-factor loss \(O(X/z)\) are negligible
+relative to \(D_w/\log^2X\), reducing \(\rho_0\) if needed.
+II's lower and two subtracted upper linear-sieve inequalities
+now give (1).
+
+For Corollary~\ref{cor:all}, apply the dense estimate
+\cite{dense} above a sufficiently small fixed mixing
+threshold. Below it, partition the target into maximal
+extreme runs and blocks of nonextreme digits. If \(B\)
+is the total block length and \(r\) the size of this
+partition, both are \(O(1+\text{number of mixing positions})\).
+In a supported class use the uniform integer lower
+bound of \cite{support}, and retain witnesses in
+\([2cX,(1-2c)X]\) for small fixed \(c\).
+Record each witness's finitely many bottom and top
+digits, the digits in the nonextreme blocks, and every
+exact initial delay and switching digit in an unstable
+extreme run. If the run never switches, record all its
+digits. Stable tails remain free. The expected number
+of repeated digits in any such initial delay on the
+whole digit cube is \(O_b(1)\), by its geometric tail.
+Thus by Markov's inequality the full record has at most
+\(C(B+r+1)\) fixed positions for a subset of true
+witnesses of size \(\gg X\). The cutoff in the top digits
+keeps each resulting box inside the true bulk range.
+Each record determines a disjoint digit box with a fixed
+exact carry path. Within it the two requested congruences
+are equivalent to one first-summand digit sum modulo
+\(L=\operatorname{lcm}(m_1,m_2)\). Its reduction modulo
+\(G=(b-1,L)\) is the original CRT class.
+Apply (1) to each retained box. Their masses are
+disjoint and total \(\gg X\). Uniform relative errors
+permit summation over all of them. This gives the
+claimed lower bound with the original levels.
+
+\begin{thebibliography}{9}
+\bibitem{II} Z. Shen, \emph{Goldbach problems for automatic
+sequences II}, v2.0.2, Section 8 and \texttt{s3:chen}.
+\bibitem{Nath} K. Nath, \emph{Primes with a missing digit:
+distribution in arithmetic progressions and an application in
+sieve theory}, J. London Math. Soc. 109 (2024), e12837.
+\href{https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/jlms.12837}{Published version}.
+\bibitem{Bourgain} J. Bourgain, \emph{Prescribing the binary digits
+of primes, II}, Israel J. Math. 206 (2015), 165--182.
+\href{https://arxiv.org/abs/1307.0398}{Author's manuscript}.
+\bibitem{support} \emph{Strict-unit carry support and uniform
+local density}, research note v1.61.
+\bibitem{central} \emph{Central borrow masks in the two-sided Chen
+sieve}, research note v1.62.
+\bibitem{short} \emph{A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve}, research note v1.66.
+\bibitem{dense} \emph{Dense mixing at arbitrary positions in the
+two-sided Chen estimate}, research note v1.67.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\E}{\mathbb E}
+\title{Mixed prime weights on a decimal carry fiber}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+Let \(X=10^k\), fix a forbidden digit, and let \(A\) consist of the
+\(k\)-digit integers below \(X\) omitting that digit and prime to ten.
+For even \(N\in[X/2,X)\), set
+\[
+ R(N)=\sum_{x+y=N}\one_A(x)\one_A(y),\qquad
+ \alpha=\log_{10}9,\qquad \gamma=(9\log_{10}8+\log_{10}9)/10.
+\]
+We use the actual-fiber two-sided Type I estimate of \cite{v155},
+with \(Q_*=X^{1/4}\exp(-\sqrt{\log X})\) and \([d,e]\le Q_*^2\).
+It has a uniform error \(O(R(N)e^{-c\sqrt{\log X}})\) times the
+coefficient bound, outside a set of size \(O(Xe^{-c\sqrt{\log X}})\).
+Also \(R(N)\gg_\epsilon X^{\gamma-\epsilon}\) except on a power-small
+set. For the divisor weights \(|\lambda_d(N)|\le(\log X)^A\), put
+\[
+ I_N(x)=\sum_{\substack{d\le D_1\\(d,10)=1}}\lambda_d(N)\one_{d\mid x}.
+\]
+Write \(T_\Lambda(N)\) for its mixed convolution with \(\Lambda(y)\)
+on the actual fiber.
+
+\section{Unconditional upper bounds for true primes}
+
+\begin{theorem}\label{thm:sieve}
+Let \(D_1\le X^\delta\) with \(0\le\delta<1/2\) fixed. On the above
+good targets,
+\begin{align*}
+ |T_\Lambda(N)|\le{}&
+ \left(\frac{5}{1/2-\delta}+o(1)\right)R(N)
+   \sum_{\substack{d\le D_1\\(d,10N)=1}}\frac{|\lambda_d(N)|}{\varphi(d)}\\
+ &+O\bigl(R(N)(\log X)^C e^{-c\sqrt{\log X}}+X^{1/2+o(1)}\bigr).
+\end{align*}
+The two-prime convolution on the same good targets satisfies
+\[
+ \sum_{x+y=N}\one_A(x)\one_A(y)\Lambda(x)\Lambda(y)
+       \ll R(N)\mathfrak S_{10}(N),\qquad
+ \mathfrak S_{10}(N)=\prod_{p\nmid10}\left(1+\frac{c_p(N)}{(p-1)^2}\right).
+\]
+\end{theorem}
+\begin{proof}
+If \((d,N)>1\), the condition \(d\mid x\) puts \(y\) in a
+multiple of a prime dividing \(N\). The genuine \(\Lambda\) on this
+part is supported on powers of primes dividing \(N\). Its combined
+absolute weight is \(X^{o(1)}\), since each possible \(y\) has at most
+\(\tau(N-y)\) labels \(d\). The contribution of all proper prime
+powers, even for compatible labels, is \(X^{1/2+o(1)}\).
+
+For \((d,10N)=1\), sieve \(y\) by the primes \(p<z\), \(p\nmid10d\).
+Use upper linear sieve weights \(\rho^{+(d)}_e\), bounded by one,
+of level \(E=Q_*^2/X^\delta\), and choose \(z=E^{1/2}\).
+The weights majorize the sifted indicator and
+\[
+ \sum_e\frac{\rho^{+(d)}_e}{e}
+     \le (e^{\gamma_E}+o(1))V_d(z),\qquad
+ V_d(z)=\prod_{p<z,\ p\nmid10d}(1-1/p),
+\]
+by the upper linear sieve at \(s=2\) \cite{Iwa}; \(\gamma_E\) is
+Euler's constant. The sieve dimension bound is uniform in \(d\)
+because deleting primes can only decrease the relevant Euler product
+ratios. In the joint expansion the two divisors are coprime and
+\(de\le Q_*^2\). Apply the two-sided Type I estimate once with joint
+coefficients \(|\lambda_d(N)|\rho^{+(d)}_e\); this avoids a factor
+\(D_1\) in its remainder. Mertens' formula gives uniformly
+\(V_d(z)=(1+o(1))(5/2)e^{-\gamma_E}(d/\varphi(d))/\log z\).
+The primes \(p\mid d\) with \(p\ge z\) do not affect this asymptotic
+since their reciprocal sum is \(O(\log X/(z\log z))\). Multiply
+by \(\log X\) and use \(\log E=(1/2-\delta+o(1))\log X\).
+
+For the second assertion run a dimension-two upper sieve on
+\(x(N-x)\), using level \(Q_*^2\) and \(z=Q_*^{2/s}\) for any
+sufficiently large fixed \(s\). For squarefree \(m\) in its support
+the condition \(m\mid x(N-x)\) is a disjoint union of true CRT
+conditions \(d\mid x,e\mid N-x\), \(de=m\). For \(p\nmid N\)
+assign the distinct roots to the two legs. For \(p\mid N\) assign
+its single root to one leg. Thus the same Type I estimate applies
+once to the joint coefficients. The dimension-two upper bound \cite{Iwa}
+is \(O(R(N)\prod_{p<z,\ p\nmid10}(1-(1+\one_{p\nmid N})/p))\),
+up to the same stretched-exponential error. Its statement applies
+uniformly since \(1+\one_{p\nmid N}\le2\) and \(p\ge3\).
+The product equals
+\((1+o(1))(5/2)^2 e^{-2\gamma_E}\mathfrak S_{10}(N)/(\log z)^2\).
+For \(p\mid N\), the ratio to \((1-1/p)^2\) is \(p/(p-1)\);
+otherwise the ratio is \(1-1/(p-1)^2\). The tails are uniformly
+small since \(z\) is a fixed positive power of \(X\). Multiply by
+\(\log^2 X\). As above, proper prime powers are negligible on the
+typical targets, and \(\mathfrak S_{10}\) has a uniform positive
+lower bound.
+\end{proof}
+
+\section{A true prime contribution at the original carry targets}
+
+Choose \(D=10^h\), \(H=10^{h_0}\mid D\), \(1\le h_0\le h<k\),
+and put \(Y=X/D\). Write \(N=Dn+\nu\), \(0\le\nu<D\), and
+\(y=Dj+u\), \(0\le u<D\). If \(u\le\nu\) the high word of \(x\)
+is \(n-j\); otherwise it is \(n-j-1\). For each carry case \(c\)
+write \(J_c\) for the genuine high-word set and \(C_c\) for the
+genuine low-word set. Both words obey the prescribed digit rules,
+including the two units conditions. Thus the actual fiber is a
+disjoint union of \(J_c\times C_c\), and
+\(R(N)=\sum_c |J_c||C_c|\). For \(f_c=\one_{C_c}\) put
+\[
+ (P_H f_c)(u)=\frac{H}{D}|\{s\in C_c:s\equiv u\pmod H\}|.
+\]
+Denote by \(T_{\Lambda,H}(N)\) the contribution obtained by
+replacing \(f_c\) by \(P_H f_c\) and summing over the full lower word
+\(0\le u<D\). The projection alone can therefore use words outside
+\(C_c\). It is one term in an exact additive decomposition of the
+true mixed count, with the other term weighted by \(f_c-P_H f_c\).
+The factor \(\Lambda(Dj+u)\), the chosen high-word set \(J_c\),
+the congruence \(d\mid N-Dj-u\), and the target \(N\) are kept in both terms.
+
+\begin{theorem}\label{thm:coarse}
+Under Dirichlet GRH, suppose \(1\le D_1\le X\) and let \(G_\epsilon\)
+consist of the targets with
+\(R(N)\gg_\epsilon X^{\gamma-\epsilon}\). On uniformly averaging
+over the even targets, one has
+\begin{align}\label{eq:coarse}
+ \E_N\one_{G_\epsilon}\frac{1}{R(N)}
+ \left|T_{\Lambda,H}(N)-\frac52R(N)
+       \sum_{\substack{d\le D_1\\(d,10N)=1}}
+                 \frac{\lambda_d(N)}{\varphi(d)}\right|
+ \ll{}&(\log X)^C\left(\frac HD\right)^{1-\alpha/2}
+        X^{-(\gamma-\epsilon)/2}\sqrt{XYD_1}+X^{-c}.
+\end{align}
+If \(D=X/10\), the first term has a fixed power saving for
+\(D_1\le X^{1/4}\) and \(H\le X^{.67}\), or for bounded
+\(D_1\) and \(H\le X^{.91}\), taking \(\epsilon\) sufficiently
+small. In both ranges Markov gives a power-small exceptional set.
+\end{theorem}
+\begin{proof}
+For one high interval \([Dj,D(j+1))\), let
+\(E_{j,dH}(r)\) be the error from \(D/\varphi(dH)\) for the genuine
+prime weight in a reduced residue \(r\bmod dH\). GRH for the
+individual multiplicative characters, followed by Parseval over
+these residues, gives
+\begin{equation}\label{eq:charenergy}
+                  \sum_{r\bmod dH}^{*}|E_{j,dH}(r)|^2\ll X(\log X)^C .
+\end{equation}
+Indeed the twisted sum in this interval differs from the principal
+term by \(O(\sqrt X\log^C X)\) per character; this is the classical
+GRH progression bound in character form. Put
+\[
+ B_{j,d}(b)^2=\sum_{\substack{r\bmod dH\text{ reduced}\\r\equiv b\ (d)}}
+                       |E_{j,dH}(r)|^2.
+\]
+Since \(d\) is odd, on average over the even \(N\) in the true range
+each residue modulo \(d\) occurs with weight \(O(1/d)\). Thus
+\(\E_N B_{j,d}(N)^2\ll X(\log X)^C/d\), with no restriction on the
+particular digit cuts or carry.
+
+Write \(c_a=|\{u\in C_c:u\equiv a\pmod H\}|\).
+Each residue fixes \(h_0\) digits, so \(c_a\le 9^{h-h_0}\)
+and \(\sum_a c_a^2\le(D/H)^\alpha |C_c|\).
+When \((d,10N)=1\) the classes fixed by \(a\) and \(N\bmod d\)
+are reduced modulo \(dH\), and the pole term gives
+\((H/\varphi(dH))|J_c||C_c|\). Since \(H\) is a positive power of
+10, this is \((5/2)|J_c||C_c|/\varphi(d)\).
+For its error, Cauchy--Schwarz in \(a\) gives at each \(j\) the bound
+\((H/D)^{1-\alpha/2}|C_c|^{1/2}B_{j,d}(N)\).
+By Cauchy--Schwarz over \((j,c)\), the sum of the latter two factors
+is at most \(\sqrt{2R(N)}(\sum_{j<Y}B_{j,d}(N)^2)^{1/2}\).
+Divide by \(R(N)\) on \(G_\epsilon\), then average by
+\eqref{eq:charenergy}. Finally \(\sum_{d\le D_1}d^{-1/2}\ll\sqrt{D_1}\).
+Noncoprime \(d,N\) give just the earlier negligible prime-power
+error, since the projection weights belong to \([0,1]\) and the
+congruence is kept. This proves \eqref{eq:coarse}.
+\end{proof}
+
+Unconditionally, when \(Y,H,D_1\le(\log X)^B\) for fixed \(B\), the
+same projected main term holds on \(G_\epsilon\) with relative error
+\(O_{B,M}((\log X)^{-M})\) for arbitrary fixed \(M\).
+Use Siegel--Walfisz for \(dH\) on each high interval. The resulting
+error per reduced class is \(O(X(\log X)^{-M'})\). The sum of the
+class weights for each divisor equals \((H/D)R(N)\), so one can
+absorb \(HYD_1(\log X)^A\) by choosing \(M'\) larger.
+
+There is an exact comparison with the model in \cite{v155}.
+If \(D_1\le Q/10\) and \(D_1Q\le Q_*^2\), the zero-frequency
+main term of \(I_N\) against \(\Lambda_Q\) on the full fiber is
+the main term of \eqref{eq:coarse}. Indeed, for a fixed \(d\) the
+average of \(c_r(N-x)\) on the residue \(x=0\pmod d\) retains
+only the reduced denominators \(r\mid d\). Their cutoff factor
+is \(5/2\). The resulting product in \(p\mid d\) has factors
+\(1-c_p(N)/(p-1)\), hence is zero for \((d,N)>1\) and is
+\(d/\varphi(d)\) otherwise. Including the original factor \(1/d\)
+gives the stated main term. Consequently the outstanding difference,
+up to the proved errors, is exactly
+\[
+ \sum_d\lambda_d(N)\sum_c\sum_{j\in J_c}
+  \sum_{\substack{0\le u<D\\ Dj+u\equiv N\ (d)}}
+   \Lambda(Dj+u)\bigl(f_c(u)-(P_Hf_c)(u)\bigr).
+\]
+The low-word multiplier here has zero sum in every residue modulo
+\(H\) and retains only Fourier characters of \(\mathbb Z/D\mathbb Z\)
+whose reduced denominators do not divide \(H\). This is a centered
+condition on the actual reflected fiber, and the present estimates
+leave it open.
+
+\section{A necessary one-prime input for a global norm approach}
+
+Let \(U=\widehat{\one_A}\) and
+\(V=\widehat{\one_A(\Lambda-\Lambda_Q)}\). For a fixed divisor weight
+with \(d=1\), the squared global coefficient norm is exactly
+\(\int_{\mathbb T}|UV|^2\). If this is \(O(X^{2\gamma+1-\eta})\),
+then it forces a power-saving approximation of the one-prime mass
+\(\sum_{a\in A}\Lambda(a)\) by the exact truncated model mass
+\(\sum_{a\in A}\Lambda_Q(a)\). Indeed put \(M=|V(0)|\).
+The divisor expansion of \(\Lambda_Q\) has coefficients
+\(O((\log X)^C)\), so \(\|\Lambda_Q\|_\infty\ll X^{o(1)}\).
+The derivative bounds are \(\|U'\|_\infty\ll X|A|\) and
+\(\|V'\|_\infty\ll X^{1+\alpha+o(1)}\). On an interval of length
+\(\gg M X^{-1-\alpha-o(1)}\) at zero, the two magnitudes are
+respectively \(\gg |A|\) and \(\gg M\). Consequently
+\[
+ \int|UV|^2\gg X^{\alpha-1-o(1)}M^3,
+ \qquad M\ll X^{\alpha-(4\alpha-2\gamma-2+\eta)/3+o(1)}.
+\]
+The numerical exponent in the saving is positive even at \(\eta=0\),
+since the geometric mean of the row sums 8 and 9 is strictly less
+than their arithmetic mean \(81/10\), so \(\gamma<2\alpha-1\).
+Maynard's Type I estimate \cite[Proposition 7.1 and Section 8]{May}
+gives \(\sum_{a\in A}\Lambda_Q(a)=\frac52|A|+O_B(|A|(\log X)^{-B})\)
+for every fixed \(B\) in the range \(10\le Q\le Q_*\).
+Indeed, after removing \(2,5\) from the moduli on the unit support,
+insert the divisor expansion and apply the progression estimate.
+The zero frequency contributes only the prime-to-ten denominator
+one, with coefficient \(5/2\). The same argument works in a fixed
+allowed leading-digit interval since the Fourier modulus is that of
+the lower word, and the fixed top digit contributes only a phase.
+
+For the original target interval alone, take two fixed leading-digit
+cells \(I,J\) whose pairwise sums lie in \([X/2,X)\) and whose
+leading digits are allowed. For the version with these fixed windows,
+the sum of the mixed errors over the original even targets equals
+\(|A\cap I|\sum_{y\in A\cap J}(\Lambda(y)-\Lambda_Q(y))\).
+Cauchy--Schwarz gives the analogous necessary local mass saving
+under the same proposed target norm. Maynard's decimal prime theorem
+gives the correct order of magnitude without an asymptotic for this
+problem. Burgin's fixed-modulus asymptotic and fixed-irrational decay
+have a sufficiently large base assumption \cite{Bur}. Han--Rahimi--Yang
+\cite{HRY} put the digit restriction on a difference and average
+ordinary prime pairs; their prime factors in that Fourier formula
+are unrestricted. These results do not estimate the centered
+true-prime term above.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{v155} Z. Shen, \emph{Carry Gram transfer for a long
+Ramanujan model in base ten}, project manuscript v1.55.
+\bibitem{Iwa} H. Iwaniec, \emph{Rosser's sieve},
+Acta Arith. 36 (1980), 171--202,
+\href{https://doi.org/10.4064/aa-36-2-171-202}{doi:10.4064/aa-36-2-171-202}.
+\bibitem{May} J. Maynard, \emph{Primes with restricted digits},
+\href{https://arxiv.org/html/1604.01041v2}{arXiv:1604.01041v2}.
+\bibitem{Bur} A. Burgin, \emph{S\'ark\"ozy's theorem for shifted primes
+with restricted digits}, \href{https://arxiv.org/html/2510.13076v2}{arXiv:2510.13076v2}.
+\bibitem{HRY} R. Han, Y. Rahimi and F. Yang,
+\emph{Primes with restricted-digit differences},
+\href{https://arxiv.org/html/2609.05810v1}{arXiv:2609.05810v1}.
+\end{thebibliography}
+\endgroup
+\end{document}

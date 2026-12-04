@@ -1,0 +1,352 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\A}{\mathcal A}
+\title{A sublinear free interval in the two-sided Chen sieve}
+\author{Independent research note v1.68}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The two-sided Chen estimate for sparse mixing targets can use a
+single sublinear interval of extreme digits near the top. A positive
+projection onto the lower residue classes is treated by relative
+short-interval distribution. The other modes are estimated globally.
+The low-period rational phase and the slowly varying upper factors
+produce a rational approximation with logarithmic-loss exponential
+sum bounds. This covers, in particular, all targets with
+\(o(\sqrt K)\) mixing positions even when every constant extreme run
+has length \(o(K)\).
+\end{abstract}
+
+\section{Criterion and construction}
+
+Fix \(q,m_1,m_2\) and write \(K\) for the base-\(q\) length of the
+even target \(N\). Put \(L=\operatorname{lcm}(m_1,m_2)\),
+\(g_i=(m_i,q-1)\), \(G=(L,q-1)\), and \(W=qG\).
+Use IV's local condition (LC) and the strict-unit count \(D_N(a,b)\)
+of \cite{support}. A supported class has \(D_N(a,b)>0\)
+and then \(D_N(a,b)\gg N\). The sieve retains II's parameters
+\(\delta=.005\), \(Y_0=N^{1/3-\delta}\), \(D_A=N^{1/2-\delta}\)
+and \(D_B=N^{1/2-2\delta}\).
+
+\begin{theorem}\label{t:gap}
+Fix \(0<\omega<\delta/20\). Partition the target word into \(r\)
+extreme runs or arbitrary blocks of total length \(B\) for the
+arbitrary blocks. Suppose \(B+r=o(K)\). Assume there is an interval
+of \(g\) equal digits \(0\) or \(q-1\) in
+\([(1-2\omega)K,(1-\omega)K)\), with
+\[
+                 g\ge C_0(B+r+\log(2K)) .                       \tag{1}
+\]
+For sufficiently large \(C_0=C_0(q,m_1,m_2,\omega)\), every
+supported class satisfying (LC) has
+\[
+\mathcal N^\times_{a,b}(N)
+ \gg \mathfrak S_W(N)\,\frac{Nq^{-C_1(B+r+1)}}{\log^2N}.
+                                                                    \tag{2}
+\]
+Here \(\mathcal N^\times\) counts strict-unit representations
+\(N=p+P_2\) with the prescribed two digit classes.
+More precisely the lower bound has coefficient
+\((\Phi_2-o(1))v\e^{-\gamma}\mathfrak S_W(N)W/\varphi(W)\)
+times the integer mass of a positive selector divided by
+\(\log^2 N\). Neither end of the target is constrained.
+\end{theorem}
+
+\begin{corollary}\label{c:small}
+If the total number of mixing positions is \(o(\sqrt K)\),
+then (2) holds in every supported class. In particular it covers
+this density regime with longest extreme run \(o(K)\).
+It also covers alternating binary runs of length \(C\sqrt K+O(1)\)
+for every sufficiently large fixed \(C\).
+\end{corollary}
+
+In proving the theorem we can shorten the chosen run at the outset
+so that \(g\le \kappa_q\omega K/10\), where
+\(\kappa_q=\min_{p\mid q}\log_q(p^{v_p(q)})\).
+For a larger original run this still satisfies (1) for large \(K\)
+since \(B+r=o(K)\). Split the partition at the chosen interval,
+and also at a fixed bounded number of bottom and top positions as
+specified below. This changes the piece count by \(O(1)\).
+
+\paragraph{One path for the whole word.}
+Fix a supported class. Choose \(c>0\) small in terms of the uniform
+lower bound for \(D_N\). There are \(\gg N\) witnesses in
+\([2cN,(1-2c)N]\). On any extreme run of length \(l\) the
+uncut no-transition word occurs for a fraction \(q^{-l}\)
+of all inputs. Thus the sum of lengths of these events has
+expectation \(O(r)\) on the full digit cube. Markov's inequality
+with a sufficiently large constant times \(r+1\) discards fewer
+than half the bulk witnesses. The no-transition word on the
+chosen interval discards \(O(q^{K-g})=o(N)\) more. This leaves
+a true bulk witness. Fix its lowest \(h_0\) digits and its highest
+\(h_1\) digits before compression. Take \(h_0\ge8\) and choose
+\(h_1=O_{c,q}(1)\) large enough that the top cylinder is entirely
+inside \([cN,(1-c)N]\); its length is at most \(q^{1-h_1}N\).
+The exact exterior digits and both boundary states are kept.
+
+Put \(d_*=(m_1,m_2)/(m_1,m_2,q-1)\).
+As in \cite{guard}, on each run with an actual transition, shorten
+the delay to its residue modulo \(d_*\) and fix its next digit
+to force the transition. The exit is preserved. The compressed
+path has the same total number of carries modulo \(d_*\).
+Keep the entire word if the unstable state never changes, and
+keep the witness digits in arbitrary blocks.
+The retained no-transition length is \(O(r+1)\).
+All other input digits are free on this path. In particular
+the chosen interval is free past its first \(d_*+O(1)\) positions.
+If \(C\) is the new exact carry count, the two digit conditions
+now amount to one first-summand class \(\chi\bmod L\), namely
+\[
+ \chi\equiv a\bmod m_1,\qquad
+ \chi\equiv s_q(N)+(q-1)C-b\bmod m_2.
+\]
+The first-summand residue \(\chi\bmod G\) is exactly the
+compatible CRT class from (LC). The low fixed residue preserves
+both strict-unit conditions. The top fixed cylinder and the
+retained exterior carry state guarantee \(0<x<N\) for all
+assignments.
+
+\paragraph{Positive smoothing.}
+Group forced words separated by at most one free position, fixing
+that intermediate position when needed. There are \(O(r+1)\)
+groups. The group containing the bottom position is represented
+by its exact residue indicator, of Fourier norm one. For any
+other group starting at \(j\), let \(I=[A,A+q^j)\) be its
+allowed arc modulo the period of the group. Take
+\(J=q^{j-4}\) and average the inner interval
+\([A+J,A+q^j-J)\) against the uniform kernel on \([-J,J]\).
+Evaluate this continuous periodic function at integers.
+It is \([0,1]\)-valued, supported on the group constraint,
+and equals one away from the \(2J\)-edges.
+On each relevant discrete period this convolution is the exact
+average of \(2J\) consecutive integer translates, since the
+endpoints of the inner interval are integral. Thus the Fourier
+norm of each smoothed factor is \(O_q(1)\).
+Fix the two free guard digits before each such group to the
+two-digit value \(\lfloor q^2/2\rfloor\); these assignments lie
+where each factor equals one. These guard digits are used to
+lower-bound the mass and need not be imposed on the selector.
+There are \(F=O_q(B+r+1)\) fixed positions including the guards.
+All \(K-F\) others are independent. Their digit sums are uniform
+modulo fixed \(L\) up to an exponentially small relative error.
+Consequently the integer mass of the selector
+\[
+                    w(x)\mathbf1_{s_q(x)\equiv\chi\ (L)}
+\]
+is \(D_w\gg N q^{-C_1(B+r+1)}\), where \(w\) is the product
+of all the smoothed factors and the bottom residue indicator.
+
+\section{Separation of the two frequencies}
+
+Choose lower and upper cuts within the free interval just
+constructed, so that the lower factors have joint period
+dividing \(q^{k_*}\), and every upper factor starts at \(j\ge k_*+\Gamma\).
+Here \(\Gamma=g-O_{q,m_1,m_2}(1)\) and
+\(k_*\in[(1-2\omega)K-O(1),(1-\omega)K+O(1)]\).
+Writing \(w=w_{\rm lo}w_{\rm hi}\), let \(w_0\) be the conditional
+mean of \(w_{\rm lo}\) modulo \(q^\ell\),
+\(\ell=\lfloor\omega K\rfloor\). This is a nonnegative function
+with the same fixed bottom support. The complementary
+Fourier modes of \(w_{\rm lo}-w_0\) are the denominators \(R\)
+dividing \(q^{k_*}\) but not \(q^\ell\). With the fixed \(G\)-residue
+detected by additive characters, the reduced denominator
+\(Q\mid Gq^{k_*}\) of any such mode satisfies
+\[
+             Q>q^{\kappa_q\ell},\qquad Q\ll N^{1-\omega}.
+                                                                    \tag{3}
+\]
+Indeed a prime \(p\mid q\) in the excess exponent of \(R\)
+cannot be cancelled by adding a fraction of denominator dividing \(G\).
+
+\paragraph{Upper Fourier tail.}
+For a factor starting at \(j\), the nonzero Fourier coefficient at
+angular distance \(\beta\in(0,1/2]\) from zero is bounded by
+\[
+ O\!\left(\frac1U\min(q^j,\beta^{-1})
+                         \min(1,(J\beta)^{-1})\right),
+\]
+where \(U\) is its period. The sum over
+\(\beta>q^{-j+\Gamma/4}\) is \(O_q(q^{-\Gamma/4})\);
+this follows by summing \(1/(UJ\beta^2)\) on the discrete grid.
+Truncate each upper factor there. The error in the product,
+in Fourier norm and hence pointwise, is
+\(\exp(O_q(r+1))q^{-\Gamma/4}\), and each surviving selected
+frequency combination has
+\[
+                  |\beta|\le q^{-k_*-\Gamma/2}.                 \tag{4}
+\]
+This uses \(\Gamma\gg\log(2K)\). Keep the actual untruncated
+positive high product for its main term.
+
+\paragraph{Real minor phases.}
+For \(\theta=a/Q+\beta\) satisfying (3),(4), apply Dirichlet at
+\(Y=\lfloor X q^{-\Gamma/4}\rfloor\) for any \(X\asymp N\).
+The smallest circular gap among \(Y+1\) multiples of \(\theta\)
+gives \(\theta=a'/Q'+\beta'\), with \(Q'\le Y\) and
+\(|\beta'|\le1/(Q'(Y+1))\).
+If \(a'/Q'\ne a/Q\) and \(Q'\le q^{\Gamma/4}\), rational
+separation would give
+\[
+            1\le QQ'|\beta|+Q/Y
+                \ll q^{-\Gamma/4}+N^{-\omega}q^{\Gamma/4},
+\]
+a contradiction. In the equality case (3) gives the same
+lower bound for \(Q'\). Thus for \(H'=1+X|\beta'|\),
+\[
+             q^{\Gamma/4}\ll Q'H'\ll Xq^{-\Gamma/4}.
+                                                                    \tag{5}
+\]
+The error is strictly less than \(1/(Q')^2\).
+The same argument applies to \(-\theta\).
+
+\section{Sieve at the original levels}
+
+\paragraph{Signed sums.}
+In \cite{Nath}, Lemma 5.5 and Corollaries 6.3 and 6.4(a)
+have only logarithmic losses and use the two parameters
+\(Q'H'/X\) and \(1/(Q'H')\) to fixed positive powers.
+Apply them as in the two-sided signed sieve of \cite{central}.
+For clarity, the prime decomposition of Nath Proposition 7.1
+uses Type I up to \(X^{1/3}\) and Type II legs at most
+\(X^{2/3}\). The original prime modulus level and threshold
+satisfy \(D_A\le X^{1/2-\delta/2}\) and
+\(Y_0\le X^{1/3-\delta/2}\) for \(X\asymp N\).
+Use the same two true product sets for the switches, with the
+short prime leg \(\varpi_2\) or \(\varpi_1\) and the other
+leg the two-prime product. The largest leg is
+\(O(N^{2/3+\delta})\). Half-integer Perron separation of
+the ordering and cutoffs costs logarithms.
+For a long leg \(M\ge\sqrt X\), split the envelopes for the
+factorable weights at \(D_1=\max(Y_*,D\sqrt X/M)\),
+\(D_2=D/D_1\), with \(Y_*=Y_0\) or 1 as appropriate.
+The three ratios needed in Corollary 6.4(a) are bounded by
+\[
+ D_1M/X\le D/\sqrt X+Y_*M/X,\quad
+ D_1D_2^2P/X\ll D/\sqrt X,\quad
+ D_2M/X\le M^2/X^{3/2},
+\]
+where \(P\) is the short leg. All save fixed powers.
+For \(M\le\sqrt X\), \(DM/X\) and \(D^2/X\) save
+fixed powers in Corollary 6.3. Uniformity for the residue \(N\)
+follows from invertibility and the progression step in
+Nath's (6.4), as in \cite{central}.
+
+Divisor powers on the modulus factors cost logarithms at the
+following potentially subpower saving. Use Cauchy--Schwarz
+with measure equal to the absolute inner sum. Its unweighted
+total has the Nath bound. Its divisor-power weighted trivial
+total is
+\[
+ \ll (\log N)^{O(1)}
+       \sum_{n\ll N,\ n\ne N}\tau(n)^{O(1)}
+                      \tau(|N-n|)^{O(1)}
+       +N^{1/2+o(1)}
+ \ll N(\log N)^{O(1)}
+\]
+by divisor moments. Bounds for the signed prime and switched
+sums at (5) are therefore
+\(O(N(\log N)^{C_2}q^{-c_2\Gamma})\) for a fixed
+\(c_2>0\). The physical cutoff may be kept in a fixed
+bulk interval when expanding Fourier modes; the reflected
+interval reverses the phase for the switches.
+The nonperiodic digit-sum harmonics of the indicator are
+handled by the one-track bound with arbitrary additive twist
+of \cite{central}, which has a fixed power saving.
+Together with the Fourier tail and the \(O_q(1)^{r+1}\)
+total mask norm, the nonordinary contributions are
+\(o(D_w/\log^2 N)\) by (1) with sufficiently large \(C_0\).
+
+\paragraph{Positive ordinary term.}
+The ordinary weight is
+\[
+             (G/L)\mathbf1_{x\equiv\chi\ (G)}
+                              w_0(x) w_{\rm hi}(x).
+\]
+The low factors are now one positive weight per residue
+modulo \(q^\ell G\). All breakpoints of the upper masks
+lie on the common grid of length
+\(H_0=q^{j_{\min}-4}\), where \(j_{\min}\) is the
+earliest upper group. The top cylinder is a union of
+these grid cells and is in the actual bulk, as is its
+reflection by \(N\). On a grid cell each upper factor
+is a nonnegative affine function. A product of \(h\)
+such factors, with maximum \(M_0\), has variation
+\(\le2M_0\), since it is log-concave on its positive
+interval. Its integral is at least
+\(\gg H_0 M_0/(h+1)\): move a fraction \(1/(h+1)\)
+from a maximizer toward each point and use affinity.
+Thus on every grid cell,
+\[
+      H_0\bigl(\sup w_{\rm hi}+\operatorname{Var}(w_{\rm hi})\bigr)
+                   \ll (r+1)\int w_{\rm hi}.
+                                                                    \tag{6}
+\]
+Here \(H_0\ge N^{1-3\omega}\) for large \(N\) and
+\(q^\ell G\le N^{2\omega}\), with \(5\omega<\delta\).
+Use the relative short-interval prime and switched
+distribution of \cite{short}, with reference \(H_0\).
+By partial summation (6) bounds the accumulation of
+errors by an arbitrary logarithmic saving times the
+weighted ordinary mass. This is relative even when
+that mass has subpower density. The switched model
+upper integrals are the original \(I_3,I_3'\) times
+the prime model, up to a relative \(o(1)\), as follows
+by clipping the largest prime and applying the low-conductor
+prime estimate inside \cite{short}. Both operands are of bulk
+size. In particular its integrand uses
+\(\log\varpi_3=\log(N/(\varpi_1\varpi_2))+O(1)\).
+
+The ordinary integer mass equals \(D_w+o(D_w)\).
+Indeed the residual in (3),(4) is bounded in ordinary
+integer sums by \(O(Q)\) per frequency, since the
+distance to an integer is \(\gg1/Q\); the Fourier tail
+and one-track integer errors have the earlier savings.
+On a single ordinary residue class modulo \(q^\ell G\),
+partial summation replaces the upper weight sum by its
+integral divided by that modulus. By (6) the relative
+loss is \(O((r+1)q^\ell G/H_0)\), hence power-small.
+Consequently the prime main mass is
+\((1+o(1))W D_w/(\varphi(W)\log N)\).
+Apply the original linear-sieve lower bound and the two
+subtracted upper bounds, which are valid for the pointwise
+positive selector. The ordinary exceptional square-factor
+loss \(O(N^{1-1/v})\), with the fixed sieve parameter \(v\),
+is smaller than \(D_w/\log^2 N\). This proves
+Theorem~\ref{t:gap}.
+
+For Corollary~\ref{c:small}, group the maximal extreme
+runs and consecutive nonextreme digits. If the number of
+mixing positions is \(s\), then \(B+r=O(s+1)\).
+The fixed upper band in the theorem has a constant
+extreme subinterval of length \(\gg_\omega K/(s+1)\).
+This dominates \(B+r+\log K\) when \(s=o(\sqrt K)\).
+In the stretched alternating example a full run of length
+\(C\sqrt K+O(1)\) fits in the band and
+\(r=O(\sqrt K/C)\), so (1) holds for large fixed \(C\).
+For longer sparse words with many shorter runs, (1) is
+the specific comparison still needed by this proof.
+
+\begin{thebibliography}{9}
+\bibitem{Nath} K. Nath, \emph{Primes with a missing digit: distribution
+in arithmetic progressions and an application in sieve theory},
+J. London Math. Soc. 109 (2024), e12837.
+\href{https://arxiv.org/pdf/2108.09212}{Author's manuscript}.
+\bibitem{support} \emph{Strict-unit carry support and uniform local
+density}, research note v1.61.
+\bibitem{central} \emph{Central borrow masks in the two-sided Chen
+sieve}, research note v1.62, Section 3.
+\bibitem{short} \emph{A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve}, research note v1.66.
+\bibitem{guard} \emph{Guarded carry paths for two arbitrary end words
+and an unrestricted central word}, research note v1.67.
+\end{thebibliography}
+\end{document}

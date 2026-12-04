@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\title{Independently missing digits in ternary Goldbach in bases 64 and 100}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{t:main}
+Assume Dirichlet GRH. Let \(b=64\) or \(100\).
+Every sufficiently large odd \(N\) is a sum of three
+primes \(p_i\), with independently prescribed missing
+digits \(f_i\in\{0,\ldots,b-1\}\) in base \(b\).
+Writing \(\alpha=\log_b(b-1)\) and \(\beta=\log_b(b-2)\),
+one has a lower bound \(\gg_b N^{\alpha+\beta}\) for
+the number of such ordered representations weighted by
+\(\prod_i\log p_i\). The primes can all be taken
+at least \(N/b^2\). On the explicit prefix cells below
+there is a uniform weighted asymptotic with the ternary
+singular product and a relative \(O_b(e^{-c_b\sqrt{\log N}})\)
+error.
+\end{theorem}
+
+The proof controls the binary model averaged over the
+actual ternary representation fiber, by retaining the
+third leg and the terminal carry. A second carry transfer
+computes the remaining rational-frequency main term.
+This gives a pointwise ternary application of \cite{binary}. The unconditional
+large-base ternary theorem of Leng--Sawhney \cite{ls}
+uses a ternary model calculation.
+
+\section{Leading prefixes for every odd target}
+
+Let \(k\) be the number of digits of \(N\), and set
+\(Y=b^{k-2}\), \(t=\lfloor N/Y\rfloor\). Thus
+\(b\le t\le b^2-1\).
+Put \(D_i^+=\{1,\ldots,b-1\}\setminus\{f_i\}\).
+We choose nonzero one- or two-digit prefixes \(u_i\)
+omitting \(f_i\), with \(\sum_i u_i=t-1\).
+Indeed \(D_1^++D_2^+\) contains every integer in \([4,2b-4]\):
+each target there has at least three positive digit pairs
+before at most two exclusions. Adding the smallest and
+largest digits of \(D_3^+\) gives overlapping intervals
+covering \([6,3b-6]\).
+Take \(u_i=b a_i+d_i\), \(d_i\in D_i^+\), with
+\(a_2=a_3=0\) and \(a_1\in\{0\}\cup D_1^+\).
+The available \(a_1\)'s have gaps at most two and reach
+at least \(b-2\). The intervals obtained by adding \(b a_1\)
+overlap and cover \([b-1,b^2-2]\). The leading zero of
+a one-digit prefix is omitted from its expansion.
+
+Seek primes \(p_i=u_iY+z_i\), where \(0\le z_i<Y\) has
+all its \(k-2\) digits, including initial zeros, subject to
+the forbidden digit \(f_i\). These low words are appended
+to positive prefixes. Also require \((z_i,b)=1\).
+The remaining sum is \(w=N-\sum_i u_iY\in[Y,2Y)\).
+For \(z=z_3\) fix its highest low-word digit
+\(j\in\{\lfloor b/3\rfloor,\lfloor b/3\rfloor+1\}\setminus\{f_3\}\).
+Write \(C\) for this third-leg cell. Its size is
+\(\asymp_b Y^\alpha\). For every \(z\in C\), the target
+\(m=w-z\) of the two low words is even and lies in
+\([Y/2,7Y/4]\). Their physical sum is \(N-u_3Y-z\).
+
+Let \(R(m)\) count the two allowed low words summing to
+\(m\). The units carry row is nonzero for even \(m\),
+as in \cite{binary}. At the leading low position, with
+digit \(n\) of \(m\bmod Y\) and incoming carry \(i\),
+the required two digits sum to \(n+b\lfloor m/Y\rfloor-i\).
+These sums lie in \([b/2-1,7b/4]\), leaving a pair after
+the two exclusions for either \(i\). Each internal row
+sums to at least \(b-2\). Thus for every even \(m\) in the interval,
+\begin{equation}\label{e:R}
+                       R(m)\gg_b Y^\beta .
+\end{equation}
+
+\section{Uniform bounds for the ternary suffix}
+
+Put \(\ell=\log_bY\), \(\mathcal R=\sum_{z\in C}R(w-z)\),
+and \(Q=Y^{1/4}e^{-\sqrt{\log Y}}\). In particular
+\(\mathcal R\gg_b Y^{\alpha+\beta}\) by \eqref{e:R}.
+Use uniform counting measure on the bare ternary fiber,
+so that the marginal law of \(z\in C\) has mass
+\(R(w-z)/\mathcal R\).
+
+Write \(H_n(\theta)\) for the three-carry transfer at an
+internal target digit \(n\) of \(w\bmod Y\), twisted by
+\(\e^{2\pi i z_a\theta}\) in the third digit \(z_a\).
+The incoming and outgoing carries belong to
+\(\{0,1,2\}\). Set \(B=(b-1)(b-2)\).
+Every row of \(H_n(0)\) has sum \(B\) or \(B+1\), by
+inclusion--exclusion over the three forbidden digits.
+The middle output has at least \(b(b-7)/2\) choices
+for every row: its digit sum lies in \([b-2,2b-1]\),
+where the unrestricted count is at least \(b(b-1)/2\),
+and at most \(3b\) choices are excluded.
+Each row normalized to mass one therefore has at
+least \(2/5\) in the middle column.
+
+All suffix counting vectors have uniformly comparable
+coordinates, with constants depending only on \(b\).
+For the final digit the required carry is one, since
+\(w\in[Y,2Y)\). The allowed fixed third digit \(j\)
+leaves a positive number of pairs of leading low digits
+for every incoming carry, by the same bounds as in
+\eqref{e:R}. This starts the comparison.
+For any positive vector \(v\) with coordinate ratio
+\(M=\max v/\min v\), the normalized row outputs have
+oscillation at most \((3/5)\operatorname{osc}(v)\).
+Multiplying by the row sums gives ratio at most
+\((1+1/B)(1+(3/5)(M-1))\). Iteration preserves a uniform
+bound, independently of every intervening target digit.
+
+We use two consequences of this observation.
+First, at any internal position, conditional on all
+preceding digits in the bare ternary fiber, each allowed
+third digit has probability at least \(c_b/b\). For
+that fixed digit there are at least \(b-2\) choices for
+the other two digits modulo \(b\), with comparable
+positive suffix weights.
+Second, a fixed congruence class of the physical third
+summand \(u_3Y+z\) modulo \(d\le N\) has probability
+\(O_b(d^{-\beta})\) in the same measure. Take
+\(h=\min(\ell-1,\lfloor\log_b d\rfloor)\) and fix the
+third high word above the first \(h\) positions. At
+most one of its low words is in that congruence class.
+For this fixed low word the two other prefixes
+give at most \(C_b(b-1)^h\) choices, multiplied by
+the sum of the three suffix coordinates for the
+specified third high word. Sum over the third high
+word to recover the unrestricted suffix vector.
+In the full count, the third low choices and the
+two binary row masses give at least
+\(c_b(b-1)^h(b-2)^h\) times its minimum coordinate.
+Their ratio is \(O_b((b-2)^{-h})\), as claimed.
+The units and bounded cases \(h=0,1\) change only
+the constant.
+
+\section{Averaging the binary model on the actual fiber}
+
+Let \(F_m(\theta)\) be the unweighted binary fiber
+Fourier sum in its first low argument. We will use
+the normalized sum of \(|F_{w-z}|\) over \(z\in C\),
+with normalization \(\mathcal R\).
+In the dyadic shell \(L\le r<2L\), prime to \(b\),
+choose \(h\) minimal with \(b^h\ge16L^2\).
+The prefix consists of the first \(h\) interior
+digits after the units. Let \(T(\theta)\) be its
+two-carry product in the binary problem.
+For fixed third low prefix, write \(\delta\) for the
+borrow in subtracting it from the target low word.
+If the binary prefix has output carry \(c\), then
+the three words together have carry \(c+\delta\).
+Consequently summing the binary high suffix weight
+over the third high word gives exactly the ternary
+suffix coordinate at \(c+\delta\).
+
+For fixed third units, the subtraction permutation
+gives a law on the \(h\) binary target digits bounded
+by \((b/(b-1))^h\) times uniform, under uniform choice
+of third prefix. Take absolute values in the binary
+prefix product, and bound the high suffix by its
+unweighted mass. The preceding equality and suffix
+comparability bound the summed numerator by the
+maximum suffix coordinate times the sum of prefix
+matrix maxima. In \(\mathcal R\) the prefix row
+masses are at least \((b-2)^h\), and we can use the
+minimum suffix coordinate. The units row mass is
+bounded above and below by positive constants
+depending on \(b\). The resulting ratio is bounded by
+\[
+ C_b b^{h(\gamma_2-\beta+(1-\alpha)/2)}
+                      \prod_{j=0}^{h-1}J_b(b^j ba/r).
+\]
+Here \(\gamma_2=\tfrac12\log_b(L_b/b)\); the
+bound follows from the binary Gram second moment and
+the stated domination, with a square root, as in
+\cite{binary}.
+
+The same Farey rounding and enlarged transfer bound
+as in \cite{binary} bound the normalized shell sum,
+after division by \(L\), by \(O_b(L^{-1/100})\).
+Indeed \(\gamma_2-\beta+(1-\alpha)/2<3/1000\) and
+\(2\log_b(15/2)<98/100\), by the companion integer
+comparisons. There is room for the prefix since
+\(r\le Q^2\) and \(h\le\ell-(4/\log b)\sqrt{\log Y}+O_b(1)\).
+
+Let \(Q_0=\exp(a_b\sqrt{\log Y})\) with small \(a_b>0\).
+For \(1<r\le Q_0\), use the binary two-step contraction
+in disjoint pairs as in \cite{binary}.
+The far first positions are selected deterministically
+from \(a/r\). At the next position one of the two
+guard digits of \(w-z\) is available under subtraction.
+The conditional probability of a guard, under the actual
+ternary fiber law and with the lower digits fixed, is
+therefore bounded below by a positive base-dependent
+constant, by the first suffix consequence above.
+Exponential moments of the success indicators give
+the usual exponential tail by conditional expectation.
+On success the binary Fourier loss is relative to
+\(R(w-z)\). Thus the mean relative loss under the
+ternary marginal law is \(\ll_b e^{-c_b\sqrt{\log Y}}\),
+uniformly in this small-denominator range.
+
+Let \(R_Q(m)\) denote the binary representation weighted
+on the two physical arguments \(u_iY+z_i\) by
+\(\Lambda_Q(n)=\sum_{q\le Q}\mu(q)c_q(n)/\varphi(q)\).
+Expand in divisor pairs. Because the arguments are
+units for the base, both divisors are prime to \(b\).
+A reduced frequency of denominator \(r>1\) receives
+aggregate coefficient
+\(O_\delta(r^{-1+\delta}(\log Y)^C)\), uniformly in
+\(m\), by grouping the least common multiples as in
+\cite{binary}. Physical shifts alter only their phases.
+The small-denominator and shell estimates remove this
+part in the sum over \(z\), even after absolute values
+in the binary error. On the common period, the
+equivalent scalar Ramanujan expansions give constant
+terms \(\mu(r)^2c_r(v)/\varphi(r)^2\) times the unit
+factors for \(r\le Q/\operatorname{rad}(b)\), where
+\(v=N-u_3Y-z\) is the actual even sum.
+By the second suffix consequence and the divisor
+formula for \(c_r\), the weighted mean of the absolute
+tail beyond \(R\) is
+\(\ll_{b,\epsilon}\sum_{r>R}r^{-1-\beta+\epsilon}\).
+Put \(C_b^*=\prod_{p\mid b}p/(p-1)\) and
+\(\mathfrak S_2^{(0)}(v)=\sum_{r\le Q_0,(r,b)=1}
+\mu(r)^2c_r(v)/\varphi(r)^2\).
+We have proved
+\begin{equation}\label{e:model}
+ \sum_{z\in C}
+ \left|R_Q(w-z)-(C_b^*)^2
+        \mathfrak S_2^{(0)}(N-u_3Y-z)R(w-z)\right|
+                         \ll_b \mathcal R e^{-c_b\sqrt{\log Y}} .
+\end{equation}
+
+\section{The third leg and the Euler factors}
+
+The unrestricted Dirichlet-GRH Fourier estimate for
+\(\Lambda-\Lambda_Q\) up to \(b^2Y\) is
+\(O_b(Y^{3/4+o(1)})\), by \cite{mpr,cutoff}.
+The scalar digit \(L^1\) estimate of \cite{binary}
+works with a translated high prefix, with a fixed
+low leading digit, or without either constraint.
+Consequently on every restricted leg the error supremum
+is \(O_b(Y^{\alpha+\log_b(11/4)-1/4+o(1)})\).
+Restricted Fourier sums with prime, model, or unit
+weights have \(L^2\) norm \(O_b(Y^{\alpha/2+o(1)})\).
+We use the integer inequality
+\begin{equation}\label{e:power}
+           \beta+1/4-\alpha-\log_b(11/4)>1/1000 .
+\end{equation}
+
+In the actual ternary sum first replace the two binary
+prime weights by \(\Lambda_Q\). The pointwise error
+costs one restricted supremum and two restricted
+\(L^2\) norms, so it is \(O_b(\mathcal R Y^{-\eta})\)
+for some \(\eta>0\), by \eqref{e:power}.
+Since the actual third weight is bounded by \(\log(b^2Y)\),
+\eqref{e:model} gives
+\[
+ (C_b^*)^2 \sum_{z\in C}\Lambda(u_3Y+z)
+      R(w-z)\mathfrak S_2^{(0)}(N-u_3Y-z)
+               +O_b(\mathcal R e^{-c_b\sqrt{\log Y}})
+\]
+for the resulting sum. In this truncated expression
+replace the third weight by \(\Lambda_Q\).
+For each rational phase of \(\mathfrak S_2^{(0)}\)
+the error again costs the restricted error supremum
+and two unweighted \(L^2\) norms. The sum of the
+absolute rational coefficients is
+\(\ll(\log Y)^C\), so the replacement has power saving
+relative to \(\mathcal R\).
+
+It remains to evaluate the two rational phases in the
+bare weighted sum. Write them as \(a/r\), \(c/q\)
+in reduced form after the base factors are removed;
+\(r\le Q_0\) and \(q\le Q\).
+The nonconstant part on the third low word is
+\(c/q-a/r\). We give the needed bound directly.
+For each fixed allowed first digit in \(H_n(\theta)\),
+the other two digits use the two complementary
+intervals of the binary row, before at most two exclusions.
+As the first digit runs over all \(b\) possibilities
+the interval lengths run through \(r',b-r'\) for
+\(r'=1,\ldots,b\). Cauchy--Schwarz in this list and the
+definition of \(J_b\) give
+\[
+              \|H_n(\theta)\|_\infty\le b(b-2)J_b(\theta).
+\]
+When the envelope is capped at one the same assertion
+follows from the unweighted row bound.
+In a prefix of \(h\) interior positions, normalizing
+by the true bare mass and using suffix comparability
+therefore gives the transform bound
+\(C_b(b/(b-1))^h\prod_{a=0}^{h-1}J_b(b^a\theta)\).
+
+For \(q\sim L\) restricted to \(q>Q_0\), take \(L\ge Q_0/2\).
+For fixed \(a/r\), the argument
+\(b(c/q-a/r)\) runs through a translated Farey shell.
+Round and apply the enlarged transfer as before.
+The shell bound including the model coefficient
+\(1/\varphi(q)\) is
+\(O_{b,\delta}(L^{-1+\delta+2\log_b(15b/(2(b-1)))})\),
+which decays as a power for the two chosen bases.
+For \(q\le Q_0\) and a nonconstant phase, its reduced
+denominator is at most \(Q_0^2\). At a far phase each
+middle carry output allows two consecutive third digits:
+for required sum \(S\in[b-2,2b-1]\), the digits \(z\)
+with \(S-z\in[2,2b-4]\) occupy an interval of at least
+\(b-5\) choices, and the two other digits still have
+a pair even after their exclusions. Removing the
+forbidden third digit leaves consecutive possibilities.
+Thus the middle entry loses a fixed amount in modulus,
+which gives a fixed relative loss against the actual
+unweighted suffix by comparability. Iterating over the
+far phases gives the relative
+\(e^{-c_b\sqrt{\log Y}}\) bound after summing all small
+frequencies, taking \(a_b\) sufficiently small.
+These estimates dispose of the nonconstant phases
+in the third-leg model.
+
+The remaining phases have \(q=r,\ c=a\).
+Restoring physical prefixes produces \(\e^{2\pi i aN/r}\),
+and the base factors already stabilize for \(r\le Q_0\).
+The main term is therefore
+\[
+ \mathcal R (C_b^*)^3\prod_{p\nmid b}
+                   \left(1-\frac{c_p(N)}{(p-1)^3}\right)
+              +O_b(\mathcal R e^{-c_b\sqrt{\log Y}}).
+\]
+Extending the cubic series from \(Q_0\) costs a
+relative \(O(Q_0^{-1+o(1)})\).
+Proper prime powers cost \(O_b(Y^{3/2}\log^C Y)\)
+in these prefix cells, by counting a prime-power leg
+and at most \(Y\) choices of another leg. This is
+smaller than the error above by \(\alpha+\beta>3/2\).
+The Euler product is bounded below by a positive
+constant since \(b\) is even. Finally
+\(\mathcal R\gg_b Y^{\alpha+\beta}\),
+\(Y>N/b^2\) and \(Y\asymp_b N\), proving the theorem.
+\qed
+
+\begin{thebibliography}{9}
+\bibitem{binary} Z. Shen, \emph{Binary Goldbach with
+independently missing digits in bases 64 and 100},
+project note v1.56.
+\bibitem{cutoff} \emph{The Fourier approximation and the
+size of the Ramanujan cutoff}, project audit v1.55.
+\bibitem{mpr} J. Maynard, M. Pandey, and M. Radziwi{\l}{\l},
+\emph{Exponential sums over primes},
+\href{https://arxiv.org/abs/2608.14777}{arXiv:2608.14777}.
+\bibitem{ls} J. Leng and M. Sawhney, \emph{Vinogradov's theorem
+for primes with restricted digits},
+\href{https://arxiv.org/html/2409.06894v3}{arXiv:2409.06894v3}.
+\end{thebibliography}
+\end{document}

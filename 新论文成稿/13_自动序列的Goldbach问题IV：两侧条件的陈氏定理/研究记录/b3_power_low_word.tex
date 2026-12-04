@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Rtwo}{\mathcal R_2}
+\title{A growing power factor for the two Chen switching sequences}
+\author{Research note v1.63}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The two ordered three-prime sequences occurring in the Chen
+sieve admit a relative progression estimate when all moduli
+have a fixed growing power factor. Low conductors in the
+remaining part of the modulus are projected back onto actual
+progressions, keeping the complete character average at the
+fixed factor. High conductors use the multiplicative large
+sieve with the factor held fixed. This allows a small positive
+proportion of unrestricted low digits in the sparse-central
+two-sided digit-sum Chen theorem.
+\end{abstract}
+
+\section{Relative ordinary distribution}
+Use \(X\) for the large scale, fix \(\delta=1/200,\ v=21/2\),
+and set \(z=X^{1/v},\ Y_0=X^{1/3-\delta}\).
+For either of the original regions
+\[
+ \Rtwo=\{p_1p_2p_3<X:z\le p_1<Y_0\le p_2\le p_3\},\qquad
+ \Rtwo'=\{p_1p_2p_3<X:Y_0\le p_1\le p_2\le p_3\},
+\]
+let \(f\) be its indicator. Sorting gives each product
+multiplicity one, including equal factors.
+Fix \(q\ge2\) and \(G\ge1\) coprime to \(q\).
+
+\begin{theorem}\label{thm:power}
+Put \(M=q^\ell G\le X^\alpha\), where \(0<\alpha<1/1000\)
+and \(\ell\ge0\). Fix an interval \(J\subset[1,X]\),
+and write \(A(J)=\sum_{n\in J}f(n)\). Then, for every \(C>0\),
+\[
+ \sum_{\substack{d\le X^{1/2-2\delta}\\(d,M)=1}}
+ \max_{(a,Md)=1}
+ \left|\sum_{\substack{n\in J\\n\equiv a\ (Md)}}f(n)
+          -\frac{A(J)}{\varphi(Md)}\right|
+       \ll_C \frac{X}{\varphi(M)(\log X)^C}.                    \tag{1}
+\]
+The interval may vary with \(X,M\), and is the same for the
+summands of (1). The corresponding estimate for the primes,
+with main term \(\operatorname{Li}(J)/\varphi(Md)\), holds
+through \(d\le X^{1/2-\delta}\). If \(|J|\ge X/(\log X)^B\)
+with fixed \(B\), the right side of either estimate may use
+\(|J|\) in place of \(X\), and the summands may be multiplied
+by \(\tau(d)^C\) for any fixed exponent, by increasing the
+logarithmic savings.
+\end{theorem}
+
+The prime estimate is the power-factor Bombieri--Vinogradov
+theorem of Elliott \cite{ell}, in the form recorded as
+Theorem B in \cite{guo}. More precisely, for \(U=q^\ell\)
+a power of a fixed integer, \(U\le x^{1/3-\varepsilon_0}\)
+and \(D_0\le x^{1/2}/(U(\log x)^{B_0})\), its ordinary
+remainder summed over all \((d_0,U)=1,\ d_0\le D_0\)
+is \(O_C(x/(\varphi(U)\log^C x))\). The maximum is over
+reduced classes and endpoints. Take \(d_0=Gd\).
+For the switching sequences a separate relative convolution
+estimate is needed. The proof uses the conductor split of
+Bombieri--Vinogradov and the classical convolution large sieve
+as in the induction principle of Motohashi \cite{moto};
+the projection at small conductors below keeps the full
+power-factor normalization.
+
+\section{The low-conductor projection}
+Write \(D=X^{1/2-2\delta}\), \(R=X^{1/100}\), and
+\(f_d(n)=f(n)\mathbf 1_{(n,d)=1}\). The factors \(p_i\ge z\)
+are prime to \(M\) for large \(X\), since \(q,G\) are fixed.
+For \(e\mid d\) define
+\[
+ E(f_d;Me,a)=
+   \sum_{\substack{n\in J\\ n\equiv a\ (Me)}} f_d(n)
+              -\frac{\sum_{n\in J}f_d(n)}{\varphi(Me)} .
+\]
+Expand the centered discrepancy modulo \(Md\) in
+\(\chi\bmod M,\ \psi\bmod d\), excluding their joint
+principal term. Split only the conductor \(r\) of \(\psi\).
+Since \(\gcd(n,d)=1\) on \(f_d\), primitive projection uses
+\[
+ \sum_{\psi\bmod r}^{*}\overline{\psi(a)}\psi(n)
+       =\sum_{e\mid r}\mu(r/e)
+                \sum_{\psi\bmod e}\overline{\psi(a)}\psi(n).
+\]
+Sum all \(\chi\bmod M\) before taking absolute values.
+The contribution of \(r\le R\) to the centered discrepancy is
+exactly
+\[
+ E_d^{\rm small}(a)=
+     \sum_{\substack{r\mid d\\r\le R}}\frac1{\varphi(d)}
+        \sum_{e\mid r}\mu(r/e)\varphi(e) E(f_d;Me,a).           \tag{2}
+\]
+The centering for \(r>1\) cancels because
+\(\sum_{e\mid r}\mu(r/e)=0\). For \(r=1\) it deletes the
+joint principal term. No modulus-dependent selection of
+individual characters modulo \(M\) is used here.
+
+Removing the coprimality test on \(f_d\) in (2) costs
+\(O(Xz^{-1}\log^C X/\varphi(M)+R\log^C X)\) on summing \(d\).
+Indeed if \(p\mid d\) divides a counted product, \(p\ge z\).
+For a reduced class modulo \(Me\) it contributes no integers
+when \(p\mid Me\); otherwise it contributes
+\(O(X/(pMe)+1)\). The centered mass costs
+\(O(X/(p\varphi(Me)))\) per such \(p\).
+There are \(O(\log X)\) such \(p\) per \(d\).
+Use
+\[
+ \sum_{\substack{d\le D\\r\mid d}} \frac1{\varphi(d)}
+     \ll \frac{\log X}{\varphi(r)},\qquad
+ \sum_{e\mid r}\varphi(e)=r,\qquad
+ \sum_{r\le R}\frac{\tau(r)}{\varphi(r)}\ll(\log X)^C .
+\]
+The same estimates pay the removal of \(f_d\) from the
+full principal main term. After this replacement, interchange
+the order of \(e\mid r\mid d\). The extra factor
+\(\varphi(e)\) is paid by
+\(\sum_{e\mid r,\ r\le R}1/\varphi(r)\ll\log X/\varphi(e)\).
+The resulting bound for (2), apart from the coprimality error,
+is
+\[
+   O\left((\log X)^2
+      \sum_{\substack{e\le R\\(e,M)=1}}\max_{(a,Me)=1}
+                       |E(f;Me,a)|\right).                    \tag{3}
+\]
+
+Write the switched sequence as \(n=b p_3\), with \(b=p_1p_2\)
+its unique product of two smallest primes. Then \(b\le X^{2/3}\)
+and the interval for \(p_3\) is \(J/b\), clipped by the
+ordering and the specified prime ranges. Every such \(b\) is
+coprime to \(Me\) for \(e\le R<z\).
+For a given \(b\) use the power-factor theorem for the primes
+with scale \(x=X/b\ge X^{1/3}\). Its hypothesis holds for
+\(U=q^\ell\) and \(d_0=Ge\le GR\), since
+\(U GR\le X^{\alpha+1/100}\ll \sqrt{x}/\log^{B_0}x\).
+The main term \(\operatorname{Li}\) is interchangeable
+with the unweighted total in the clipped interval after
+summing \(1/\varphi(Me)\), by the ordinary prime number
+theorem applied at the same scale with arbitrary endpoint
+cuts. Summing \(1/b\ll(\log X)^2\) over the possible
+\(b\) proves that (3) has the saving in (1) for every \(C\).
+
+\section{The high conductors and the actual products}
+For \(r>R\), take absolute values after fixing
+\(\chi\bmod M\). Write \(d=rs\) and lift each primitive
+\(\psi\) to \(d\); the extra factor is the test that
+the product is coprime to \(s\). Factor a product in the
+switch as its first prime \(p_1\) times \(p_2p_3\).
+In dyadic boxes of scales \(A,B\) both lengths are at
+least a fixed multiple of \(z\), and \(AB\ll X\).
+Use the usual product cutoff and ordering as two-variable
+Perron separates, with a half-integer endpoint, as in
+the proofs of the actual two switches in II \cite{ii}.
+The total absolute measure of these integrals is
+\((\log X)^{O(1)}\). The tail error with truncation
+height \(X^4\) is power-small even after summing \(d\le D\);
+the relevant logarithmic arguments have absolute value
+\(\gg X^{-1}\). It suffices to consider separable coefficients
+\(|\alpha_m|\ll\tau(m)^{C_0}\) and \(|\beta_n|\ll\tau(n)^{C_0}\)
+in their respective boxes.
+
+For \((mn,s)=1\) apply Möbius in each factor.
+For each \(u,v'\mid s\) the induced sums are over
+\(m=um'\), \(n=v'n'\). Put \(l=[u,v']\).
+The scalar \(\chi(uv')\psi(uv')\) has modulus at most one.
+For every fixed \(r,u,v'\) the sum of the allowed weights
+\(1/\varphi(rs)\) over \(s\) is
+\[
+ \ll\frac{\log^C X}{\varphi(r)l},
+\]
+by \(\varphi(rs)\ge\varphi(r)\varphi(s)\) and the
+harmonic estimate on multiples of \(l\).
+For a dyadic range \(r\asymp T_0\) use Cauchy--Schwarz
+and the multiplicative large sieve \cite{bombieri}.
+Writing \(A'=A/u,\ B'=B/v'\), the resulting primitive
+character sum with \(1/\varphi(r)\) is bounded, up to
+\((\log X)^C\tau(u)^{C_1}\tau(v')^{C_1}\), by
+\[
+ \frac{\sqrt{A'B'(A'+T_0^2)(B'+T_0^2)}}{T_0}
+ \ll \frac{A'B'}{T_0}+A'\sqrt{B'}+B'\sqrt{A'}
+                                      +T_0\sqrt{A'B'} .       \tag{4}
+\]
+A nonempty box after division has \(A',B'\gg1\).
+The fixed \(\chi\) is absorbed in the coefficients;
+it changes none of their squared norms. Dyadic ranges
+and divisor moments cost logarithms.
+When summing in \(u,v'\) with weight \(1/l\), even the
+weakest decay is summable with its divisor factors:
+\[
+            \sum_{u,v'\ge1}
+       \frac{\tau(u)^{C_1}\tau(v')^{C_1}}{[u,v']\sqrt{uv'}}<\infty.
+\]
+Indeed, write \(u=g a,\ v'=g b\) with \((a,b)=1\)
+and use \(g^{-2}(ab)^{-3/2}\) and divisor moments.
+Thus the high contribution is
+\[
+ O\big((\log X)^C(X/R+X/\sqrt{z}+D\sqrt X)\big)
+\]
+for each \(\chi\). Averaging with \(1/\varphi(M)\) leaves
+the same bound. Each term has a power saving relative to
+\(X/\varphi(M)\), since \(\alpha<1/1000\).
+This completes the unweighted proof.
+
+For weighted remainders use Cauchy--Schwarz and the
+pointwise bound \(O(|J|/\varphi(Md))\) after adding \(1\)
+to the progression count. The term \(1\) is absorbed
+when \(|J|\ge X/(\log X)^B\). The harmonic divisor
+moments are logarithmic. Enlarging the exponent in the
+unweighted estimate also replaces \(X\) there by \(|J|\).
+
+\section{An unrestricted low word of positive proportion}
+Use the local conditions and the integer mass \(D_N(a,b)\)
+of IV and the strict-unit support theorem \cite{support}.
+Here \(q,m_1,m_2\) are fixed, \(K\) is the digit length of
+the even target \(N\), and
+\(G=(q-1,\operatorname{lcm}(m_1,m_2)),\ W=qG\).
+
+\begin{corollary}\label{t:digits}
+Fix \(\epsilon\in(0,1/4)\) and \(B>0\).
+For sufficiently small fixed \(\alpha,\mu>0\), suppose the
+target has an arbitrary low word \([0,u)\) with
+\(q^u\le N^\alpha\), and an arbitrary high word \([k,K)\)
+with \(H=q^k\ge N/(\log N)^B\). In between these
+words allow disjoint arbitrary words \([s_j,t_j)\) with
+\(s_1\ge\epsilon K,\ t_J\le(1-\epsilon)K\), and
+\(\sum_j(t_j-s_j)+J\log\log(3K)\le\mu K\).
+The intervening runs are constant \(0\) or \(q-1\),
+each at least \(T=\lceil A\log_q\log(2N)\rceil\) digits
+long for a suitable fixed \(A\). The case with no such
+central word uses one constant run between the end words.
+Then every compatible pair of actual digit-sum classes has
+\[
+ \mathcal N^\times_{a,b}(N)\ge
+   (\Phi_2-o(1))v e^{-\gamma}\mathfrak S_W(N)
+       \frac{W}{\varphi(W)}\frac{D_N(a,b)}{\log^2N}.             \tag{5}
+\]
+\end{corollary}
+
+Follow the actual borrow partition of \cite{central}.
+Keep \(x\bmod Q_0=q^{u+T}\), the high cell
+\(\lfloor x/H\rfloor\), and the original unit residue modulo
+\(G\). Truncate the unsynchronized run starts and trim
+\([0,N]\) at \(Z=N/(\log N)^{B+4}\) at both ends.
+Each surviving true interval \(I\) is of length at least
+\(H/2\), by the extremal last run calculation. Both it
+and \(N-I\) stay in \([Z,N-Z]\).
+The deleted integer mass is \(o(N)\). The prime residue
+modulo \(M=Q_0G\) is reduced on both legs. Shrink \(\alpha\)
+so that \(M\) fits Theorem \ref{thm:power}.
+
+Use the support-preserving convolution of \cite{smooth}
+on the central masks in each fixed low--high cell. The
+states outside its central windows are already fixed.
+Classify an unstable run start by the position of
+its first switch among the next \(T\) digits. There
+are \(O(T)\) interval alternatives per run, including
+the at most \(q-1\) digit choices at the position of
+the switch. A run that enters in its stable state
+needs no interval test. Arbitrary windows use their
+specified full words. The subselectors are disjoint
+carry paths. Smooth each elementary digit interval
+with width \(q^s/(64K^4)\) rounded down, where its
+length is \(q^s\), and then convolve their aggregate
+with the average of length
+\(\Delta=q^{s_1-T-7}\).
+Its positive terms certify the same central path for
+the actual \(x\), and the end data of that \(x\) are
+those of the cell. For a window, summing edge losses
+over disjoint word or delay alternatives bounds the
+discarded set in the entire digit space by
+\(O(q^K/K^4)\), for each possible entering state.
+Taking the union over the windows therefore costs
+\(o(N)\) globally, before summing over low--high cells.
+
+This gives a central \(\ell^1\) bound
+\(\exp(O_q(\sum_j(t_j-s_j)+J\log\log(3K)))\le N^{C_q(A)\mu}\).
+Its nonzero frequencies have denominators dividing
+\(q^{t_J+T}\) but not dividing \(\Delta\). Thus they are
+bounded between fixed powers \(N^{\epsilon_1}\) and
+\(N^{1-\epsilon_1}\).
+Detecting the true residue modulo \(M\) shifts them by
+fractions with denominator \(M\), changing their
+denominators by factors no larger than \(M\) in either
+direction. If \(\alpha\) is sufficiently small relative
+to \(\epsilon_1\), the original \(q\)-adic zero cancellation
+and a fixed central conductor interval still suffice.
+Use the unmodified prime and switching estimates
+from \cite{central} for those nonconstant terms, and
+the single-track estimates with linear twists for
+nonresonant digit phases. Taking \(\alpha,\mu\) smaller
+than the power savings pays the number
+\(O(M(1+N/H))\) of cells and the central Fourier norm.
+This argument estimates errors before choosing any
+different admissible sieve weights in individual cells.
+
+The remaining constant term on each actual progression
+is its nonnegative model integer fraction from
+\cite[Section 3]{central}. Its ordinary prime and both
+switching remainders are now covered by
+Theorem \ref{thm:power}. Their absolute errors are
+\(O(|I|/(\varphi(M)\log^C N))\), summable over the
+residues and high cells. The original upper ratios for the
+two switched main terms remain valid with \(o(1)\) errors,
+because
+\(\log(p_3)=\log(N/b)+O_B(\log\log N)\) for the products
+in \(N-I\), and \(\log(N/b)\ge(\log N)/3\).
+Drop the ordering cutoff on \(p_3\) within this interval
+after retaining the necessary \(p_1p_2^2<N\).
+The resulting upper integrals are those of II.
+Similarly the prime model increment is
+\((1+o(1))|I|/\log N\).
+Apply the original linear-sieve assembly with these masses.
+
+The integer mass in each cell agrees with its constant
+model, up to the integer Fourier errors of \cite{central}.
+The pure frequencies have either zero complete progression
+sums or their remaining endpoint cost
+\(O(q^{t_J+T})\); the others have the uniform one-track
+Fourier saving. The same choice of sufficiently small
+\(\alpha,\mu\) absorbs these costs over the cells.
+Using \(M/\varphi(M)=W/\varphi(W)\) and the strict-unit
+bound \(D_N\gg N\) for nonempty classes gives (5).
+When \(J=0\) there are no nonconstant central frequencies,
+so the same proof directly uses the ordinary zero-frequency
+interface and the one-track input. The conclusion permits
+\(u\) a fixed positive proportion of \(K\); the length
+assumption on the high word is logarithmic in \(K\).
+
+\section{All central words between long extreme ends}
+
+\begin{corollary}
+Use the constants \(c_0,\Delta_2>0\) of the final
+central-band consequence of \cite{anchor}. Fix
+\(\rho\in(\max(c_0,\Delta_2),1/4)\).
+Suppose the lowest \(\lceil\rho K\rceil\) digits of
+the even target are all zero, and the highest
+\(\lceil\rho K\rceil\) are all \(q-1\).
+For every fixed \(\eta>0\), uniformly over arbitrary
+central words and all pairs satisfying IV's local
+conditions, one has
+\[
+              \mathcal N^\times_{a,b}(N)
+                   \gg_{\eta,q,m_1,m_2,\rho}
+                           \frac{N^{1-\eta}}{\log^2 N}.
+\]
+\end{corollary}
+
+For the proof, let \(m\) count the mixing positions,
+that is, the nonextreme digits and the transitions
+between consecutive different extreme digits.
+All such positions lie in the central band of
+\cite{anchor}, up to a bounded endpoint convention.
+If \(m\ge\theta K\) for a fixed \(\theta>0\), its
+central-band consequence gives the original
+\(\gg N/\log^2 N\) bound. In the alternative case,
+group consecutive nonextreme digits into arbitrary
+blocks, and each maximal string of a single extreme
+digit into a run. The sum of arbitrary-block lengths
+is at most \(m\). The number of pieces is at most
+\(3m+O(1)\), since a new run either follows a
+nonextreme block or starts at an extreme-to-extreme
+transition. The linear-budget path theorem of
+\cite{smooth} then gives the bound with factor
+\(q^{-B-4r}\), where \(B+4r\le13m+O(1)\).
+Choose \(\theta\) small enough for its linear-budget
+hypothesis and \(13\theta<\eta\).
+This covers every central word with the two stipulated ends.
+
+\begin{thebibliography}{9}
+\bibitem{ell} P. D. T. A. Elliott, \emph{Primes in
+progressions to moduli with a large power factor}, Ramanujan J.
+\textbf{13} (2007), 241--251.
+\href{https://doi.org/10.1007/s11139-006-0250-4}{DOI}.
+\bibitem{guo} R. T. Guo, \emph{Primes in arithmetic
+progressions to moduli with a large power factor},
+Adv. Pure Math. \textbf{3} (2013), 25--32, Theorem~B.
+\href{https://content.scirp.org/pdf/apm_2013103011510547.pdf}{Original paper}.
+\bibitem{bombieri} E. Bombieri, \emph{On the large sieve},
+Mathematika \textbf{12} (1965), 201--225.
+\bibitem{moto} Y. Motohashi, \emph{An induction principle
+for the generalization of Bombieri's prime number theorem},
+Proc. Japan Acad. \textbf{52} (1976), 273--275.
+\href{https://doi.org/10.3792/pja/1195518296}{DOI}.
+\bibitem{ii} Z. Shen, \emph{Goldbach problems for automatic
+sequences II}, main text v2.0.2.
+\bibitem{central} \emph{Sparse central borrows with
+unrestricted end words in the Chen sieve}, research note
+v1.62, including the associated estimates for central masks.
+\bibitem{smooth} \emph{Smoothed carry masks at sparse central
+changes}, companion research note v1.63.
+\bibitem{anchor} \emph{Anchored windows for the separated
+multiple-run mask}, research note v1.60, final central-band
+consequence.
+\bibitem{support} \emph{Strict-unit carry support and density},
+research note v1.61.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,348 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\mix}{\operatorname{mix}}
+\newcommand{\LC}{\mathrm{LC}}
+\title{Dense mixing at arbitrary positions in the two-sided Chen estimate}
+\author{Independent research note v1.67}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the anchored proof of the two-sided Chen estimate, the auxiliary
+digit-window exponent can be decreased with the sieve levels held
+fixed. As a consequence any fixed positive proportion of mixing
+digits in the whole target word suffices, with arbitrary end words.
+For every fixed \(\zeta>0\), at most \(O(X^\zeta)\) locally admissible
+even targets up to \(X\) are left by this criterion. We also give a
+conditional integer equidistribution formula within a cell with
+fixed low and high words, an actual interval cut, and a specified
+outgoing carry.
+\end{abstract}
+
+\section{The dense target conclusion}
+Fix the base \(q\ge2\), the digit-sum moduli \(m_1,m_2\), and the
+Chen sieve parameters of II and IV \cite{II,IV}. Thus
+\(\delta=.005\), \(Y_0=N^{1/3-\delta}\),
+\(\vartheta_A=1/2-\delta\) and \(\vartheta_B=1/2-2\delta\).
+Write \(g_i=(m_i,q-1)\), \(m_i'=m_i/g_i\) and
+\(g=\operatorname{lcm}(g_1,g_2)\).
+For the \(K\)-digit target \(N\), position \(1\le j<K\) is mixing
+if \(1\le N_j\le q-2\) or \(\{N_{j-1},N_j\}=\{0,q-1\}\).
+The condition \((\LC)\) means that \(a,N-a\) are units modulo
+\(g_1\), \(b,N-b\) are units modulo \(g_2\), and
+\(N\equiv a+b\pmod{(g_1,g_2)}\).
+
+\begin{theorem}\label{t:dense}
+Fix \(s_0>0\). If a sufficiently large even \(N\) has at least
+\(s_0K\) mixing positions, then for every pair \(a,b\) satisfying
+\((\LC)\) and every \(r\bmod q\) with
+\((r(N-r),q)=1\), one has
+\[
+\begin{split}
+\#\{p<N:\ &p\ {\rm prime},\ \Omega(N-p)\le2,\ p\equiv r\bmod q,\\
+ &s_q(p)\equiv a\bmod m_1,\ s_q(N-p)\equiv b\bmod m_2\}\\
+&\ge (\Phi_2-o(1))
+ \frac{v\e^{-\gamma}\mathfrak S_{qg}(N)}
+ {m_1'm_2'\varphi(q)\varphi(g)}\,\frac{N}{\log^2 N}.
+\end{split}                                                    \tag{1}
+\]
+The \(o(1)\) is uniform in these targets and residue classes,
+with the dependence on \(s_0,q,m_1,m_2\) and the ineffectivity
+of IV. In particular the same conclusion applies if any
+prescribed central strip contains \(s_0K\) mixing positions.
+The low and high words can be arbitrary.
+\end{theorem}
+
+\begin{corollary}\label{c:count}
+For every fixed \(\zeta>0\), there are at most
+\(O_{q,m_1,m_2,\zeta}(X^\zeta)\) even targets up to \(X\)
+outside the resulting bound (1), among the targets with
+eligible classes. The coefficient is uniform with an
+\(o_\zeta(1)\) error.
+\end{corollary}
+
+\section{The adjustable window exponent}
+Let \(0<e\le\delta/100\) be fixed. In the resonant cross-phase
+arguments use \(e\) in place of the auxiliary
+\(\varepsilon=\delta/100\). Retain the sieve parameters above.
+Take
+\[
+ c_0=4e,\qquad \xi_0=8e,\qquad
+ \Delta_1=\delta/2,\qquad \Delta_2=5e .                           \tag{2}
+\]
+Here \(\Delta_1\) is the lower edge parameter for the high-band
+argument. The lower anchored case uses \(\delta-\xi_0\) in the
+Type I transfer IV \texttt{ts:lmm:levA}.
+We detail the checks needed with the smaller exponent.
+
+\paragraph{Level transfer.}
+The proofs of II Theorem 8.5(a),(b) use \(e\) to discard
+scales \(x\le N^{1-3e}\); on such boxes the trivial divisor
+bound costs \(xN^{e}\), with at most \(N^{\vartheta_A+o(1)}\)
+for a product identical to the target. Heath--Brown's
+decomposition and the grouping lemma keep the minimum first
+leg \(N^{\tau_0-3e}\), \(\tau_0=1/3-\delta/2\).
+Raising the smooth-factor threshold to \(N^{\vartheta_{\rm I}}\)
+as in \texttt{ts:lmm:levA} still uses only
+\(\vartheta_{\rm I}<1/2\) and the bound \(1/10\) for the
+unmarked factors. Inside a remaining box use
+\(D_{\rm out}=\min(Ax^{-2e},D)\) and \(D_{\rm in}=D/D_{\rm out}\).
+For the prime level, the inequalities for the nontrivial split
+are
+\[
+ D^2\le x^{1-3e}/q,\qquad D\le A^2x^{-4e},\qquad
+ D_{\rm out}\ge Y_0.
+\]
+For the first, \((1-3e)^2>1-2\delta\). For the second,
+\(2/3-\delta-10e>1/2\). For the third,
+\(\tau_0-5e>1/3-\delta\); also \(D\ge Y_0\) at this level.
+The true switched boxes have \(A\ge Y_0/2\),
+\(D=N^{1/2-2\delta}\), and the factorability threshold one.
+Here \(A\ge x^{1/4+2e}\), and the admissible cutoff
+\(x^{1/2-3e/2}q^{-1/2}\) exceeds \(D\).
+These are the hypotheses of the variable-\(e\) II
+Theorem 8.4. The two Perron twists for the switched products
+preserve the coefficient bounds and cost logarithms.
+The purely one-sided and nonresonant inputs can be used at
+their previous parameter values.
+
+\paragraph{High band.}
+For the band from \((1-\Delta_1)K\) to \((1-\Delta_2)K\),
+IV \texttt{ts:prp:Tup} moves the true Type II anchor to
+\(j_N\) in that band. Since \(\Delta_1<\delta\), the move
+has nonnegative length. Its reference \(B_t/D\), or
+\(B_t/M\) in the factorable case, exceeds
+\(x/q^{j_N+1}\). This is at least \(q^{2eK-O(1)}\),
+strictly greater than \(N^e\) for large \(K\).
+The actual anchor is \(j_N+O(1)\). The left width stays
+at least \(e^2K/3300\) with the same parameter formulas,
+and the right extension is at most \(eK/1500+O(1)\)
+within the available \(5eK\).
+The Type I small-modulus input uses the whole band
+and its upper cutoff \(N^{1-5e+o(1)}\).
+For larger moduli, its reference \(L_t\) lies between
+constant multiples of \(N^{5e}\) and \(N^{\Delta_1}\).
+In \texttt{ts:cor:A1top}, one can take
+\(\delta_1\le\Delta_2/3\) and choose the cluster width below
+both \(e^2/3300\) and \(\delta_1/26\).
+The right extension of the Type I window there is at most
+\(\Delta_2K/576\), again within the upper margin.
+Thus the proof of IV's high-band estimate applies to
+the band in (2).
+
+\paragraph{Separated lower anchor.}
+Put \(k_2=\lfloor(1-5e)K\rfloor\). For
+\(4eK\le k_1\le (1-\delta/2)K\) the inequalities
+\(k_2\ge(1-\delta+8e)K\) and \(k_2-k_1\ge8eK\)
+have fixed margins. The reference factors in the lower
+Type II move of \cite{anchor} are at least
+\(q^{(\xi_0-3e+s/4)K-O(1)}\) when the selected anchor
+mass is \(sK\). The natural reference continues to be
+at least a fixed multiple of \(x^e\). In either case, the
+left width is at least \(e^2K/20000\) and the right
+extension is at most \(eK/1500+O(1)\).
+The top windows in \texttt{ts:prp:Tmask} have length at
+least \(e^2\log_q x/10^4\).
+The proposition itself permits any \(e\in(0,1/10]\).
+For its three ranges the same inequalities apply:
+\(H=q^{k_1}\ge x^{3e}\); in the lower range
+\(k_1\le(1/3-\delta-7e)K\) one has \(A\ge Hx^{3e}\),
+and in the upper range \(H\ge16x^{15e}\).
+For a family used above the mask, its slope scale
+is at most \(N^{1-\delta}\le q^{k_2}x^{-e}\).
+This also absorbs the small outer-factor bound
+\(4N^{1/2+6e}\). Thus the three above-mask estimates
+and the below-mask estimates retain their original inputs.
+
+\paragraph{Type I and the common anchor.}
+In \cite{anchor} take
+\(u_*=\min(c_0,\xi_0)/16\),
+\(R_*=4/u_*\), \(J_*=\lceil3R_*+5\rceil\), and
+\[
+r_*=\min\left(c_0/8,\ e^2/40000,\ u_*/[64(J_*+2)]\right)>0 .
+\]
+These are fixed before the mass \(s\) is chosen.
+With \(H'=q^{k_2}\), the length \(L_0=\lfloor H'/D\rfloor+2\)
+at the true Type I cutoff exceeds \(q^{\xi_0K/2-O(1)}\).
+For \(D\le q^{4u_*K}\), the full-period Fourier estimate
+has the ratio \(H/L_0\le q^{-(\xi_0-4u_*)K}\).
+In a larger ordinary shell the moved length exceeds a
+constant multiple of \(q^{k_2-j}\), with
+\(j=k_1-\lfloor sK/4\rfloor\).
+In the reduced shells modulo \(H\), discarding residues
+less than \(Hq^{-u_*K}\) costs \(O(L_0Dq^{-u_*K})\).
+The remaining moves are of length at most \(u_*K+O(1)\),
+leaving a reference of size at least
+\(q^{(\xi_0/2-u_*)K-O(1)}\).
+Hence both large-shell windows again have left width
+greater than \(r_*K\); in the natural case cut at \(k_1\)
+without removing the left half. In the moved case
+the right extension is at most \(sK/48\) on decreasing the
+Gowers input exponent. The physical window of each type
+contains the selected terminal block of length
+\(\lfloor r_*K/2\rfloor\), apart from at most
+\(sK/4+O(1)\) positions at the right. Truncation and the
+finite carry alternatives subtract at most \(O(1)\)
+from the mixing count. The estimates use only this
+terminal block. Arbitrary exterior words therefore preserve
+the power savings. The exact block decomposition of
+B3G6 \cite{mask} retains both high functions, of modulus one,
+and its coefficient cost is absorbed by choosing the upper
+mask budget after \(s\). The sieve assembly of IV
+\texttt{ts:prp:class} has the same fixed parameters.
+
+\paragraph{Selection and counting.}
+Apply the fixed-threshold hierarchy in \cite{selection} with
+the band edges and radius just checked. A fixed positive
+total mass on
+\([\lceil4eK\rceil,\lfloor(1-5e)K\rfloor)\) yields either
+the high-band case or a terminal block at one lower anchor
+with a sparse mask above it. For Theorem~\ref{t:dense},
+choose \(e\le s_0/40\). Deleting the exterior strips loses
+at most \(9eK+O(1)\) mixing positions, leaving at least
+\(s_0K/2\) in the band. This proves (1).
+For Corollary~\ref{c:count}, a \(K\)-digit word with at most
+\(s_0K\) mixing positions has at most
+\[
+ 2q\sum_{h\le s_0K}\binom{K-1}{h}(2q)^h
+\]
+possible choices. Once the mixing subset is fixed, each
+nonmixing digit is forced by an extreme predecessor,
+except directly after a nonextreme digit or at the first
+boundary. The binomial bound is \(O(q^{\zeta K/2})\)
+on choosing \(s_0\) small enough in terms of \(\zeta,q\).
+Sum over \(K\) with \(q^{K-1}\le X\).
+
+\section{Integer mass with frozen endpoint words}
+Write \(a_*\) for the common residue modulo \(g\)
+given by \(a_*\equiv a\bmod g_1\) and
+\(a_*\equiv N-b\bmod g_2\).
+Fix \(1\le \ell<u\le K\), \(A<q^\ell\) with
+\((A(N-A),q)=1\), and a high prefix \(B\ge0\).
+Let \(\mathcal I\) be the integers \(x\in(0,N)\) with
+\[
+ x\bmod q^\ell=A,\qquad \lfloor x/q^u\rfloor=B
+\]
+in any physical interval. One may impose a given outgoing
+carry at position \(u\) in \(x+(N-x)=N\) and any additional
+progression as well.
+
+\begin{lemma}\label{l:cell}
+Suppose \([\,\ell,u)\) contains at least \(sK\) mixing
+positions, for fixed \(s>0\). For some
+\(\lambda>0\) depending only on \(q,m_1,m_2,s\), uniformly
+in the cell and all the preceding restrictions, one has
+\[
+\begin{split}
+\#\{x\in\mathcal I:\ s_q(x)\equiv a\bmod m_1,\ 
+    s_q(N-x)\equiv b\bmod m_2\}
+={}&\frac{\#\{x\in\mathcal I:x\equiv a_*\bmod g\}}{m_1'm_2'}\\
+&+O(q^{u-\ell-\lambda K}).
+\end{split}                                                       \tag{3}
+\]
+In particular, an exact CRT mass at least
+\(q^{u-\ell-\lambda K/2}\) has the predicted relative
+asymptotic. The estimate is absolute in shorter fragments.
+\end{lemma}
+
+\begin{proof}
+Write \(N=q^uB_N+q^\ell V+A_N\),
+\(x=q^u B+q^\ell t+A\), and \(P=q^{u-\ell}\).
+The entering carry is \(\alpha=\mathbf1[A>A_N]\);
+the free middle word of \(N-x\) is
+\((V-\alpha-t)\bmod P\).
+The outgoing carry is
+\(\beta=\mathbf1[t>V-\alpha]\), which cuts one interval in
+the \(t\)-variable into at most two intervals. For a fixed
+branch, the low and high digits of \(N-x\) are
+\((A_N-A)\bmod q^\ell\) and \(B_N-B-\beta\), respectively.
+They are constant and valid on the actual physical
+interval. This includes \(V-\alpha=-1\) and the final
+clipped cell.
+
+Expand the two digit congruences by characters.
+If \((q-1)\theta_i\) is integral for both frequencies,
+the terms sum exactly to
+\(\mathbf1[x\equiv a_*\bmod g]/(m_1'm_2')\) by
+IV \texttt{ts:lmm:exp}.
+Otherwise the variable portion is the cyclic reflected
+pair at \(c=(V-\alpha)\bmod P\). The possible loss from
+discarding the first position and subtracting \(\alpha\)
+is at most three mixing positions. II Lemma 22.4(b)
+at order two bounds its normalized Fourier supremum
+by \(O(q^{-\lambda_0 K})\) for some fixed \(\lambda_0>0\).
+If only the second frequency is nonperiodic, the
+cyclic substitution \(t\mapsto c-t\) interchanges the
+two frequencies and preserves the Fourier supremum.
+
+For any interval \(J\subset[0,P)\) and any real \(\omega\),
+the sum of the geometric kernels over the \(P\) Fourier
+frequencies is \(O(P\log(2P))\), uniformly in \(\omega\).
+Indeed the closest point to an integer costs at most \(P\),
+and the others form a harmonic tail. Expansion of
+the extra progression is a normalized average of such
+linear twists. Summing the resulting bounds across the
+at most two intervals and absorbing \(\log(2P)\)
+proves (3).
+\end{proof}
+
+Taking \(\ell=1\), \(u=K\), and the whole physical interval
+in (3) gives, under Theorem~\ref{t:dense}, the precise
+strict-unit integer mass
+\[
+\begin{split}
+\#\{0<x<N:\ &x\equiv r\bmod q,\ 
+     s_q(x)\equiv a\bmod m_1,\ s_q(N-x)\equiv b\bmod m_2\}\\
+&=\frac{N}{qg\,m_1'm_2'}+O(N^{1-\lambda}).
+\end{split}
+\]
+Here \((r(N-r),q)=1\), and \(\lambda\) may be reduced.
+There is also a direct uniform positive lower bound from
+\cite{local}. Fix a reduced base residue \(r\) and use
+the fixed modulus \(qg\) with the compatible low digit.
+A mixing position \(j\) with \(j-1\ge1\) contains a
+nonextreme digit or two successive opposite extremes.
+Both unlock indices \(j_+,j_-\) in the v1.61 carry test
+are therefore at most \(j\). A mixing position in a
+fixed interior band leaves a carry interval of length
+\(\gg K\) for that low digit. It meets the required
+class modulo \((m_1,m_2)/(m_1,m_2,q-1)\) because
+\((\LC)\) makes that carry congruence soluble. Thus
+each reduced fixed base residue has a uniform
+strict-unit mass \(\gg N\). For cells with growing
+end words, (3) yields relative equidistribution when
+the free interval contains the mixed strip and enough
+CRT points.
+
+The global unit support matters when the density
+condition is removed. For \(q=2,m_1=m_2=2,N=2^k\)
+and every odd \(x\), the digit sums of \(x\) and \(N-x\)
+add to \(k+1\). This follows by complementing \(x-1\)
+in \(k\) digits. The other parity pairs satisfy \((\LC)\)
+but would have at most the one representation with
+\(p=2\). This example has a sparse central word for
+any fixed positive end lengths.
+
+\begin{thebibliography}{9}
+\bibitem{II} Z. Shen, \emph{Goldbach problems for automatic sequences II},
+v2.0.2, Theorems 8.4 and 8.5, Lemma 22.4 and Proposition 22.14.
+\bibitem{IV} Z. Shen, \emph{Automatic sequences and the Goldbach problem IV:
+Chen's theorem with two-sided conditions}, v1.3.0,
+Sections 3.5--3.8 and identifiers cited in the proof.
+\bibitem{anchor} \emph{Anchored windows for the separated multiple-run mask},
+research note v1.60.
+\bibitem{selection} \emph{Choosing an anchored mixing interval for the
+two-sided Chen estimate}, research note v1.60.
+\bibitem{mask} B3G6, \emph{Several runs in the high band}, Sections 2--4.
+\bibitem{local} \emph{Strict-unit carry support and uniform local density},
+research note v1.61.
+\end{thebibliography}
+\end{document}

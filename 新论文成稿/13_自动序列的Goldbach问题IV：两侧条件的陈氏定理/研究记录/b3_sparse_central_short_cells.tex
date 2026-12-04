@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\title{Sparse central borrows with unrestricted end words in the Chen sieve}
+\author{Research note v1.62}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\section{Claim}
+Let \(q,m_1,m_2\) be fixed. Use \(L=\operatorname{lcm}(m_1,m_2)\),
+\(g_i=(q-1,m_i)\), \(G=(q-1,L)\) and \(W=qG\).
+Let \(K\) be the base-\(q\) digit length of the even target \(N\).
+For \((a,b)\bmod(m_1,m_2)\) use the unit and compatibility
+conditions of IV: \(a,N-a\) are units modulo \(g_1\);
+\(b,N-b\) are units modulo \(g_2\); and
+\(N\equiv a+b\bmod(g_1,g_2)\).
+Write \(D_N(a,b)\) for the number of \(0<x<N\) in the two actual
+digit classes with \((x(N-x),q)=1\), and
+\(\mathcal N^\times_{a,b}(N)\) for the same count with \(x\) prime
+and \(\Omega(N-x)\le2\).
+
+\begin{theorem}\label{thm:main}
+Fix \(B>0\), \(0<\epsilon<1/4\) and a sufficiently large fixed
+\(A\). There are \(\mu>0\), \(0<\xi_*<\epsilon/4\) such that the
+following holds for each fixed \(0<\xi\le\xi_*\) and all sufficiently
+large \(N\). Put \(T=\lceil A\log_q\log(2N)\rceil\).
+The end words \([0,u)\), \([k,K)\) of the target are arbitrary,
+provided
+\[
+                 q^u\le(\log N)^B,\qquad H=q^k\ge N^{1-\xi}.
+\]
+Between them put disjoint ordered arbitrary words \([s_j,t_j)\),
+\(1\le j\le J\) and \(J\ge1\), with
+\[
+ s_1\ge\epsilon K,\quad t_J\le(1-\epsilon)K,\qquad
+       \sum_j(t_j-s_j)+J\log(2K)\le\mu K .
+\]
+Each gap between the words and the two end words is a constant
+run of \(0\) or \(q-1\), of length at least \(T\). The run digits
+may vary, and an empty \([s_j,t_j)\) is allowed. For every locally
+compatible pair of classes,
+\[
+ \mathcal N^\times_{a,b}(N)\ \ge\
+ \bigl(\Phi_2-O(\xi)-o(1)\bigr)\,v e^{-\gamma}
+      \mathfrak S_W(N)\frac{W}{\varphi(W)}
+      \frac{D_N(a,b)}{\log^2 N}.
+ \tag{1}
+\]
+Here \(\Phi_2,v,\mathfrak S_W\) are the parameters of II.
+The bracket is positive, and every nonempty class has
+\(\mathcal N^\times_{a,b}(N)\gg N/\log^2N\).
+\end{theorem}
+
+The sparse central word with long extreme end runs is the
+addition of \cite{sparse}. The point of (1) is to couple that
+middle-frequency estimate to nonperiodic end words. The upper
+word can have a fixed positive proportion of the digits.
+
+\section{End cells and independent central masks}
+Write \(x=PH+y\), \(0\le y<H\), and \(N=H T_N+N_{\rm low}\).
+In subtracting \(x\) from \(N\), set \(b_0=0\) and
+\(b_{i+1}=\mathbf1[x_i+b_i>N_i]\), and let \(C=\sum_i b_{i+1}\).
+At a constant \(0\) or \(q-1\) run the stable values are \(1\) or
+\(0\), respectively. They are attained within \(T\) digits
+whenever the first \(T\) digits of \(x\) in that run do not all
+equal the run digit. Delete the complement of this test even
+when the incoming borrow is already stable. Each failed
+test has measure at most \(2Nq^{-T}\) on \(0\le x<N\),
+since its period is at most \(q^{t_J+T}\) or \(q^{u+T}\),
+both \(\le N\) for large \(N\).
+
+Fix the residue \(l_0=x\bmod Q_0\), \(Q_0=q^{u+T}\),
+and retain only the good initial residues. Add the fixed
+congruences \(x\equiv a\bmod g_1\), \(N-x\equiv b\bmod g_2\);
+together with \(l_0\) this gives one class \(r\bmod Q\),
+\(Q=Q_0G\). Require both legs to be units modulo \(Q\).
+The original local condition gives all the unit conditions
+modulo \(G\), and the two strict units modulo \(q\) are
+decided by \(l_0\). Thus this loses no integer mass counted
+by \(D_N(a,b)\), except for the explicit first-run deletion.
+
+For each \(j\), the \(x\)-digits in \([s_j,t_j+T)\)
+determine the total \(C_j\) of the output borrows in that
+window, with incoming borrow the stable value of the
+preceding run. On permitted digits, the outgoing borrow
+is the stable value of the following run. All the other
+borrows below \(k\) are fixed by these stable values and
+\(l_0\). The borrows above \(k\) are fixed by \(P\) and the
+last run's stable value \(\beta\). On the retained cells
+\[
+                    C=C_{\rm ends}(P,l_0)+\sum_j C_j .
+ \tag{2}
+\]
+Here the retained \(P\) satisfy \(0\le P\le T_N-\beta\).
+For last run \(0\) one has \(N_{\rm low}<q^{t_J}\) and
+\(\beta=1\); all good \(x<N\) lie in the full cells on that
+list. For last run \(q-1\) one has \(N_{\rm low}\ge H-q^{t_J}\)
+and \(\beta=0\); the top cell has length at least \(H-q^{t_J}\).
+Trim \((0,N)\) to \([Z,N-Z]\) with \(Z=N^{1-2\xi}\).
+In either case the resulting intervals \(I_P\) have
+\[
+ |I_P|\ge H/2,\qquad I_P,\ N-I_P\subset[Z,N-Z].
+ \tag{3}
+\]
+The total trimming and synchronization deletions are bounded
+by \(O(Z+(J+1)Nq^{-T})=o(N)\).
+
+For a fixed Fourier variable \(\gamma'\) of the digit
+conditions, the factor \(\exp(2\pi i\gamma'C_j)\) with the
+good test included is constant on the intervals of length
+\(q^{s_j}\) modulo \(q^{t_j+T}\).
+Each such interval has normalized additive Fourier
+\(\ell^1\) norm \(O(\log(2N))\). There are
+\(q^{t_j+T-s_j}\) intervals for this factor. Lift the
+periods to their maximum \(Q_{\rm mid}=q^{t_J+T}\)
+and multiply the factors. Their product \(M_{\gamma'}\)
+has
+\[
+ \|\widehat M_{\gamma'}\|_1
+ \le \prod_j O(\log(2N))q^{t_j+T-s_j}
+ \le N^{c_q(A)\mu}.
+ \tag{4}
+\]
+It is constant on intervals of length \(q^{s_1}\).
+Thus every nonconstant frequency whose reduced denominator
+divides \(q^{s_1}\) vanishes exactly, by summing over
+one such interval. With
+\(\kappa_q=\min_{\ell\mid q,\ \ell\ {\rm prime}}
+        \log_q(\ell^{v_\ell(q)})\),
+the denominators \(R\) of surviving nonconstant frequencies have
+\[
+              q^{\kappa_q s_1}< R\le Q_{\rm mid}.
+ \tag{5}
+\]
+After detecting the residue modulo \(Q\) with additive
+characters, the new denominators are between \(R/Q\) and
+\(RQ\). There is a fixed power separation from both one
+and \(N\), since \(Q=(\log N)^{O(1)}\).
+
+\section{Main terms and a uniform error through the cells}
+In a fixed end cell, write the true digit indicator \(w(x)\)
+with the good tests included. The relation
+\(s_q(x)+s_q(N-x)=s_q(N)+(q-1)C\) gives its expansion in
+the phases
+\[
+e^{2\pi i\bigl((\alpha-\beta')s_q(x)-\alpha a-\beta' b
+       +\beta'(s_q(N)+(q-1)C_{\rm ends})\bigr)}
+       M_{(q-1)\beta'}(x),
+ \qquad \alpha\in m_1^{-1}\mathbb Z/\mathbb Z,\
+        \beta'\in m_2^{-1}\mathbb Z/\mathbb Z .
+ \tag{6}
+\]
+For \((q-1)(\alpha-\beta')\notin\mathbb Z\) use the
+one-track additive-twist estimates of \cite{sparse},
+on primes and both switched sets. They are the original
+Type I/II estimates of II with a linear twist. The first
+difference removes the twist as a scalar in Type II.
+In Type I the small moduli use continuous Fourier completion;
+in the large-modulus proof its per-modulus first-difference
+majorant is independent of the linear twist, before averaging
+over moduli. For activated phases with
+\((q-1)(\alpha-\beta')\in\mathbb Z\), the one-track term is
+constant on the chosen class. For the nonconstant central
+frequencies now use \cite{sparse}, based on Nath's
+Lemma~5.5 and Corollaries~6.3,~6.4(a) \cite{nath}.
+They give a fixed power saving for (5), at the two original
+sieve levels with the same factorability requirements.
+These uniform estimates permit any interval endpoints by the
+Type I interval proof and the Type II product cutoffs.
+In the switched terms \(x=N-m\), the interval for \(m\) is
+\(N-I_P\), and the additive frequency changes sign.
+Reflection of the one-track digit sum uses the identity
+\(s_q(N-m)=K(q-1)-s_q(m+q^K-1-N)\).
+
+The remaining constant multiple of each ordinary prime or
+switched sum is exactly a number \(\mu_{P,r}\in[0,1]\).
+Indeed take independent uniform central words, and a uniform
+value of \(s_q(x)\bmod L\) from the class \(r\bmod G\)
+in (6). This keeps precisely the zero central frequencies
+of the resonant terms and averages an indicator. Formula
+(6) also gives the actual integer mass in the cell as
+\(\mu_{P,r}|I_P|/Q\) up to a power-saving error.
+For the nonresonant terms the integer sum with an arbitrary
+additive twist has a uniform power saving by the small-modulus
+Fourier bound of II. For a pure nonconstant central term on
+the fixed progression, a complete \(QQ_{\rm mid}\) period
+sums to zero, and incomplete periods cost \(O(Q_{\rm mid})\)
+integer points per residue. Multiplying by (4) and summing
+\(O((1+N/H)Q)\) end cells incurs \(o(N)\) for small enough
+\(\mu,\xi\), depending on the fixed power savings. In particular
+\[
+           \sum_{P,r}\mu_{P,r}|I_P|/Q
+                              =D_N(a,b)+o(N).
+ \tag{7}
+\]
+
+For the pure zero-frequency contribution use the ordinary
+short-cell Chen calculation of \cite{short}. Conditions
+(3) give its true interval and the reflected product interval.
+Cai--Lu's Lemma~3 and Remark \cite{cl} give the remainder
+using the actual cell width on both intervals, since
+\(dQ\) is below the short-interval level. With the original
+sieve weights and two switching integrals, the bracket is
+\(\Phi_2-O(\xi)-o(1)\), uniformly in \(P,r\).
+The local main scale is
+\(v e^{-\gamma}\mathfrak S_W(N)|I_P|/
+       (\varphi(Q)\log^2N)\), multiplied by \(\mu_{P,r}\).
+The nonconstant remainders on each cell are
+\(O(N^{1-c+c_q(A)\mu})\) for a fixed \(c>0\), independently
+of the chosen sieve weights. Summing over the cells still
+makes them \(o(N/\log^2N)\) by first fixing sufficiently
+small \(\mu\), then \(\xi\). The good \(w\) is a
+nonnegative subindicator of the original digit class, so
+the cellwise Chen lower bound counts a subset of the desired
+representations. Finally use
+\(Q/\varphi(Q)=W/\varphi(W)\), (7), and the strict-unit
+density bound \(D_N\gg N\) on every supported class
+\cite{support}. In the empty case (1) is trivial.
+
+\begin{thebibliography}{9}
+\bibitem{ii} Z. Shen, \emph{Goldbach problems for automatic
+sequences II}, main text v2.0.2, the factorable sieve and the
+one-track specialization of the level-one proof.
+\bibitem{sparse} \emph{Central borrow masks in the two-sided
+Chen sieve}, companion research note v1.62.
+\bibitem{short} \emph{Synchronized carries and short-cell
+Chen transfer}, research note v1.61, short-cell lemma.
+\bibitem{support} \emph{Strict-unit carry support and density},
+research note v1.61.
+\bibitem{nath} K. Nath, \emph{Primes with a missing digit:
+distribution in arithmetic progressions and an application in
+sieve theory}, J. London Math. Soc. \textbf{109} (2024),
+e12837. \href{https://doi.org/10.1112/jlms.12837}{DOI}.
+\bibitem{cl} Ying Chun Cai and Ming Gao Lu, \emph{Chen's theorem in
+short intervals}, Acta Arith. \textbf{91} (1999), 311--323.
+\href{https://doi.org/10.4064/aa-91-4-311-323}{DOI}.
+\end{thebibliography}
+\end{document}

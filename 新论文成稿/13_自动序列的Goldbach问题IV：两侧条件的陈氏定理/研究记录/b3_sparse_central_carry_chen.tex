@@ -1,0 +1,361 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}[1]{\ee(#1)}
+\title{Chen's sieve through sparse central carry changes}
+\author{Research note for Part IV}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For targets with long initial zero and terminal maximal-digit runs,
+we allow a sparse collection of arbitrary blocks and carry changes in
+between. After a deterministic stabilization, carry classes have a
+short Fourier expansion whose nonconstant terms all have intermediate
+conductor. Signed sieve weights then allow Nath's Type~I and Type~II
+bounds to treat the purely periodic part, including both actual
+switched products. The resulting two-sided Chen bound has the same
+sieve coefficient as the one-sided theorem. In particular it covers
+the family \(q^K-q^s\) with \(s/K\) in a compact subinterval of \((0,1)\).
+\end{abstract}
+
+\section{Statement}
+
+Fix \(q\ge2\), \(m_1,m_2\ge1\), and \(0<\epsilon<1/4\). Put
+\[
+  L=\operatorname{lcm}(m_1,m_2),\quad g_i=(m_i,q-1),\quad
+  G=(L,q-1)=\operatorname{lcm}(g_1,g_2),\quad W=qG .
+\]
+Indices of digits increase from the units position. For even \(N\),
+and specified classes \(a\bmod m_1\), \(b\bmod m_2\), put
+\[
+ D_N(a,b)=
+ \#\left\{0<x<N:
+ \begin{gathered}
+ (x(N-x),q)=1,\\
+ s_q(x)\equiv a\pmod{m_1},\quad s_q(N-x)\equiv b\pmod{m_2}
+ \end{gathered}\right\}.
+\]
+Let \(\mathcal N^\times_{a,b}(N)\) count these \(x\) with \(x\) prime and
+\(\Omega(N-x)\le2\). The local condition of Part~IV \cite{iv} requires
+\(a,N-a\) to be units modulo \(g_1\), \(b,N-b\) to be units modulo \(g_2\),
+and \(a+b\equiv N\pmod{(g_1,g_2)}\). The constants
+\(\Phi_2,v,\mathfrak S_W(N)\) have the normalization of Part~II \cite{ii}.
+
+\begin{theorem}\label{thm:core}
+There is \(c>0\), depending only on \(q,m_1,m_2,\epsilon\), with
+the following property. Let \(N\) be a sufficiently large even target
+with \(K\) digits, zero digits on \([0,s_0)\) and digits \(q-1\) on
+\([s_1,K)\), where \(\epsilon K\le s_0\le s_1\le (1-\epsilon)K\).
+Partition \([s_0,s_1)\) into constant runs with digit \(0\) or \(q-1\)
+and arbitrary digit blocks. Let \(B\) be the total length of the
+arbitrary blocks, and \(r\) the number of partition pieces including
+the top run. Suppose
+\[
+  B+r\log_q K\le cK .
+\]
+Then for every pair of classes satisfying the local condition,
+\(D_N(a,b)\gg_{q,m_1,m_2}N\) and uniformly
+\begin{equation}\label{e:main}
+ \mathcal N^\times_{a,b}(N)\ge
+  (\Phi_2-o(1))v\ee^{-\gamma}\mathfrak S_W(N)
+    \frac{W}{\varphi(W)}\frac{D_N(a,b)}{\log^2N}.
+\end{equation}
+\end{theorem}
+
+The admissible family includes \(N=q^K-q^s\), \(\epsilon K\le s\le
+(1-\epsilon)K\), for which the only change is in the middle range.
+It also includes targets with \(\gg K/\log K\) changes if the implied
+constant is sufficiently small. The sieve inputs used here are the
+proved one-track estimates of Part~II and the signed additive
+estimates of Nath \cite{nath}.
+
+\section{The borrow masks}
+
+Write \(b_i\in\{0,1\}\) for the borrow entering position \(i\) when
+subtracting \(x\) from \(N\), so that
+\(b_0=0\), \(b_{i+1}=1_{x_i+b_i>N_i}\). For \(x<N\), let
+\(C=\sum_{i=0}^{K-1} b_{i+1}\). Then
+\begin{equation}\label{e:carry}
+ s_q(x)+s_q(N-x)=s_q(N)+(q-1)C .
+\end{equation}
+On the bottom zero run the unit condition makes \(b_1=1\), and the
+borrow stays 1. The run contributes exactly \(s_0\). On a zero run
+the stable value is 1, and on a run of digits \(q-1\) it is 0. In
+either case failure to reach the stable value after \(T\) positions
+forces all \(T\) input digits to equal the run digit.
+
+Set \(T=\lceil 4\log_q K\rceil\). Inspect the first \(\min(T,\ell)\)
+digits of \(x\) on every constant run of length \(\ell\), and all digits
+of \(x\) on the arbitrary blocks. For each run with \(\ell>T\), discard
+an input if it remains unstable after its inspected prefix. The number
+discarded in \([0,N)\) is at most \(r q^{K-T}=o(N)\), by counting in
+the whole \(K\)-digit word space. On every retained input the full
+borrow count is determined by the inspected digits and the initial
+contribution \(s_0\). The top run is long and gives a final borrow of 0.
+
+For \(\chi\bmod L\), let \(A_\chi(x)\) indicate the retained assignments
+for which \(\chi\) is the solution of
+\begin{equation}\label{e:crt}
+ \chi\equiv a\pmod{m_1},\qquad
+ \chi\equiv s_q(N)+(q-1)C-b\pmod{m_2}.
+\end{equation}
+An incompatible assignment enters none of these masks. The masks are
+disjoint and determine the correct digit sum class on the prime leg.
+All inspected positions are in \([s_0,s_1+T)\). Thus \(A_\chi\) is
+periodic of period \(U=q^{s_1+T}\) and constant on the intervals
+\([j q^{s_0},(j+1)q^{s_0})\). For its normalized Fourier coefficients
+on \(\Z/U\Z\), it follows that
+\begin{equation}\label{e:fourier}
+ \widehat A_\chi(h)=0\quad\text{if }h\ne0\bmod U
+ \text{ and the reduced denominator of }h/U\text{ divides }q^{s_0}.
+\end{equation}
+Indeed the Fourier sum on each constant interval contains a complete
+sum modulo that denominator. If \(\kappa_q=\min_{p\mid q}
+\log_q(p^{v_p(q)})>0\), every surviving nonconstant frequency has
+reduced denominator at least \(q^{\kappa_q s_0}\) and at most \(U\).
+Adding a rational with denominator dividing fixed \(W\) preserves a
+range of the form
+\begin{equation}\label{e:middle}
+ N^{\epsilon\kappa_q/2}\le Q\le N^{1-\epsilon/2}
+\end{equation}
+for large \(N\), since this changes the reduced denominator by at most
+a factor of \(W\).
+
+On one inspected window \([u,v)\), the indicator of a prescribed word
+is an interval of length \(q^u\) modulo \(q^v\). Its normalized Fourier
+\(\ell^1\) norm is \(O(1+\log(q^v))\), by the geometric sum bound.
+Lifting to period \(U\) preserves this norm. There are at most
+\(q^{B+rT}\) assignments of the inspected words, and Fourier \(\ell^1\)
+is submultiplicative under the pointwise product. Therefore
+\begin{equation}\label{e:cost}
+ \|\widehat A_\chi\|_1\le q^{B+rT}(C_q K)^r\le N^{7c}
+\end{equation}
+for all sufficiently large \(N\). This bound concerns the true masks
+on their common period, including the correlations of the state between
+consecutive windows.
+
+The integer density assertion already follows from the fixed-modulus
+carry criterion \cite[Theorem~1]{local}. Indeed a bottom unit in
+position 0 forces incoming borrow 1 above it. If \(j\) is the first
+nonzero position of \(N\), the possible total counts form
+\([j,K-1]\cap\Z\), and \(j\le s_1\). The interval meets every residue
+modulo \((m_1,m_2)/(m_1,m_2,q-1)\). The local congruence ensures
+solvability of \eqref{e:crt} for one such residue, and the criterion
+gives the uniform density.
+
+\section{Signed estimates for the central frequencies}
+
+Let \(\delta=0.005\), \(Y=N^{1/3-\delta}\),
+\(D_A=N^{1/2-\delta}\) and \(D_B=N^{1/2-2\delta}\) as in Part~II.
+Use its squarefree \((D_A,Y)\)-factorable weights for the primes,
+including the half-sum over a sifting prime, and \((D_B,1)\)-factorable
+weights for the two switched sets. The prime weights have
+\(|\lambda(d)|\le\tau(d)\). All moduli are prime to \(NW\).
+The weighted sums use the same residue \(N\bmod d\), with an arbitrary
+interval cutoff. On the switched sets this is a condition on the
+three-prime product \(y\), and the mask is evaluated at \(N-y\).
+
+\begin{lemma}\label{l:phases}
+There is \(\eta>0\), depending only on the fixed parameters, for
+which both kinds of signed sums have size \(O(N^{1-\eta})\) in either
+of the following cases.
+\begin{itemize}
+\item The weight on the prime operand is \(\e{\omega x}\) with
+\(\omega\) rational and reduced denominator in \eqref{e:middle}.
+\item It is \(\e{\theta s_q(x)+\omega x}\), with
+\(\theta=j/L\), \((q-1)\theta\notin\Z\), and any \(\omega\in\mathbb R\).
+\end{itemize}
+A fixed congruence on \(x\) modulo \(W\) is permitted. For this
+congruence in the first case it suffices that the denominator bounds
+hold with fixed constant factors at both ends.
+\end{lemma}
+
+\begin{proof}
+For the first case we use Nath \cite[Lemma~5.5, Corollaries~6.3 and
+6.4(a), Proposition~7.1]{nath}. His parameter \(qH\) is the reduced
+denominator here, since the additive frequency is exactly rational.
+The fixed congruence is expanded into a finite additive average, so
+the estimates apply with the denominator still in an intermediate
+power range. For the primes, work at scale \(X\) equal to the upper
+endpoint if \(X\ge N^{1-\rho}\), where \(\rho>0\) is small in terms
+of \(\epsilon,\delta\). Smaller endpoints contribute
+\(N^{1-\rho+o(1)}\) by counting divisors of \(N-x\). Subtract endpoint
+bounds for intervals. Prime powers are harmless by the same divisor
+bound and there is uniform partial summation from \(\Lambda\) to the
+primes. In this scale range
+\(D_A\le X^{1/2-\delta/2}\), \(Y\le X^{1/3-\delta/2}\).
+Nath's Vaughan decomposition has its Type~I factor at most
+\(X^{1/3}\), and its Type~II factor sizes at most \(X^{2/3}\).
+The Type~I bound thus has a power saving by Lemma~5.5.
+
+For the Type~II factorization at level \(D\), suppose the product
+variables have sizes \(M\ge P\) with \(MP\ll X\). If
+\(M\le X^{1/2}\), Nath's Corollary~6.3 bounds the absolute sum in
+the modulus, with the usual fixed divisor powers. It saves since
+\(DM/X\) and \(D^2/X\) are small powers. Otherwise put
+\[
+  D_1=\max\{Y_*,D\sqrt X/M\},\qquad D_2=D/D_1,
+\]
+where \(Y_*=Y\) on the prime side and \(Y_*=1\) on the switched
+side. The allowed signed weight splits at these envelopes. Decompose
+the pairs of factors into dyadic ranges and bound their coefficients
+by a divisor power, losing only \(N^{o(1)}\) when applying
+Corollary~6.4(a). Its small parameters are bounded using
+\begin{equation}\label{e:budget}
+ \frac{D_1M}{X}\le \frac{D}{\sqrt X}+\frac{Y_*M}{X},\quad
+ \frac{D_1D_2^2 P}{X}\ll\frac{D}{\sqrt X},\quad
+ \frac{D_2M}{X}\le\frac{M^2}{X^{3/2}} .
+\end{equation}
+The terms \(D^2/X\), \(M/X\), \(Q/X\), and \(1/Q\) in the
+corollary also save. The residue in this use is \(c=N\). Uniformity
+in this residue follows directly from Nath's proof of Lemma~6.2:
+after Cauchy--Schwarz, compatibility of the two congruences on the
+summed variable requires the two short variables to be equal modulo
+\(d_1(d_2,d'_2)\), by invertibility of \(c\). The residual progression
+has step \(d_1[d_2,d'_2]\), and its starting point disappears from
+the geometric sum bound (Nath's (6.4)). Thus no constant there
+depends on the size of \(N\) as a residue.
+
+For the switched bounds, use the two product sets of Part~II.
+With \(z=N^{1/v}\), these are
+\begin{align*}
+ \mathcal R_2&=\{p_1p_2p_3<N:z\le p_1<Y\le p_2\le p_3\},\\
+ \mathcal R'_2&=\{p_1p_2p_3<N:Y\le p_1\le p_2\le p_3\}.
+\end{align*}
+Choose, respectively, the small leg \(p_2\) and \(p_1\) as in
+Part~II. Both resulting factors are at most \(N^{2/3+\delta}\).
+Use its Perron separation of the ordering and interval conditions
+on each dyadic box. This has logarithmic cost and leaves divisor
+bounded coefficients on the two separated legs. The preceding
+Type~II argument holds with \(X\asymp N\) and \(D=D_B\), since now
+\(Y_*=1\) and \(M^2/X^{3/2}\ll N^{-1/6+2\delta}\). The change
+\(x=N-y\) reverses the additive frequency and contributes only a
+constant scalar. This proves the first case for both switches.
+
+For the second case we give the precise additive stability of the
+one-track estimates of Part~II. In its large-modulus Type~I argument
+(``Proposition 22.14'' in the corresponding section, source label
+\texttt{ts:prp:large}), the bound after the first van der Corput
+step is pointwise in the progression step and independent of the
+additive twist. An extra factor \(\e{\omega(Qk+a)}\) on a progression
+only multiplies each first difference by a constant unit scalar.
+The pointwise majorant can therefore be summed even when the twist
+\(\omega Q\) varies with the modulus \(Q\); completion of a shorter
+progression adds another arbitrary linear twist and costs \(O(\log N)\).
+For the small moduli the uniform continuous Fourier estimate for
+\(\e{\theta s_q(x)}\) suffices. One can see it by multiplying the
+one-digit Fourier factors on aligned blocks: two consecutive factors
+cannot both have modulus 1 when \((q-1)\theta\notin\Z\), and compactness
+gives a uniform contraction. Decomposing an interval into aligned
+blocks and detecting the congruence gives the same small-modulus
+argument with the extra twist.
+
+For Type~II and its factorable version, in the two-affine-form
+correlation the extra additive weight is a phase linear in the
+summation variable. Its first van der Corput difference is again a
+constant of modulus 1, so it disappears inside the absolute values.
+The original truncated digit ratios, window lengths and bad sets
+are preserved. This is the same first-difference calculation as in
+\cite[Section~3]{short}; it applies to the two one-track propositions
+of Part~II with the twist inside the correlation maximum. The
+one-track assembly of Part~II now gives the bounds with the original
+sieve weights, since the arithmetic grouping and Perron integrals
+have the same sizes. Keep the unit class modulo \(q\) as in Part~II.
+Detect the extra part modulo \(G\) by a fixed additive average.
+On the switched side
+digit complementation gives
+\(s_q(N-y)=K(q-1)-s_q(y+q^K-1-N)\), and the one-track estimate
+is uniform in this shift. This proves the second case.
+\end{proof}
+
+\section{Insertion into Chen's inequality}
+
+Trim \(x\) to \(I=[Z,N-Z]\), \(Z=N/(\log N)^{20}\), so that the
+exceptional endpoints contribute \(o(N)\) to the integer count.
+For a compatible mask \(A_\chi\), let \(\mathcal L_\chi\) be the
+classes \(l\bmod W\) with \(l\equiv\chi\pmod G\) and
+\((l(N-l),q)=1\). The local condition gives \((l(N-l),G)=1\),
+since modulo \(g_1\) the residue is \(a\) and modulo \(g_2\) it
+is \(N-b\). Thus all these are reduced pairs at modulus \(W\).
+On their union, the exact nonnegative retained selector is
+\[
+  \sum_{\chi\bmod L}\ \sum_{l\in\mathcal L_\chi}
+  A_\chi(x)1_{x\equiv l\ (W)}1_{s_q(x)\equiv\chi\ (L)} .
+\]
+In the expansion of the last factor the resonant harmonics sum
+to \((G/L)1_{x\equiv\chi\ (G)}\). The zero mask frequency then
+has constant coefficient \((G/L)\widehat A_\chi(0)\) on each
+progression. All other harmonics in the prime and switched remainders
+are covered by Lemma~\ref{l:phases}: first case for a nonconstant
+mask frequency times the resonant part, second case for the
+nonresonant digit phase. Summing with \eqref{e:cost} gives an error
+\(O(N^{1-\eta/2})\), by choosing \(c<\eta/20\). This includes
+both switched set masses at \(d=1\). Use Part~II's ChenAP on the
+zero frequency with the reflected interval \(N-I\). Its ordinary
+remainders give arbitrary logarithmic saving throughout.
+
+For the integer count, the same harmonic expansion shows
+\begin{equation}\label{e:integer}
+ D_N(a,b)=(1+o(1))\frac{|I|}{W}\frac GL
+ \sum_{\chi\bmod L}|\mathcal L_\chi|\widehat A_\chi(0).
+\end{equation}
+For a nonconstant purely additive frequency in \eqref{e:middle}
+the absolute interval sum, after detecting the fixed residue, is
+\(O(N^{1-\epsilon/2})\) up to a fixed factor of \(W\). For a
+nonperiodic digit phase the aligned-block Fourier estimate gives
+a power saving, uniformly in the additive frequency. Choose \(c\)
+small enough to retain those savings after \eqref{e:cost}. The
+discarded inputs have cardinality \(o(N)\) and
+\(D_N(a,b)\gg N\), so the identity is relative as stated.
+
+Finally use Chen's inequality with the actual retained nonnegative
+selector on the prime leg. The model masses on the constant terms are
+those of ChenAP, multiplied by their nonnegative coefficients
+\((G/L)\widehat A_\chi(0)\). All use the same multiplicative density
+for sifting primes outside \(2NW\), and the two switched masses have
+the ordinary ratios \(I_3(v)+o(1)\), \(I'_3+o(1)\) to the prime mass.
+They may be summed before applying the inequality. The exceptional
+square factors and small switched primes have a power-small count,
+as in Part~II, and the weighted remainders are negligible relative to
+\(N/\log^2 N\). The normalizing divisor on each progression is
+\(\varphi(W)\) for the prime model and \(W\) in \eqref{e:integer}.
+The resulting coefficient is exactly that in \eqref{e:main}.
+
+For the single-change model \(N=q^K-q^s\) of \cite[Section~3]{g7},
+the delay \(t\) is the number of consecutive maximal digits of \(x\)
+starting at position \(s\), and \(C=s+t\). The mask for a fixed
+delay is a union of \(q-1\) intervals of length \(q^s\) modulo
+\(q^{s+t+1}\). This illustrates the exact low-conductor vanishing.
+The level obtained here is for Chen's signed sieve weights.
+The common-period Fourier argument estimates all retained cells together.
+
+The accompanying exact replay checks the borrow recursions on
+over a million retained splits, the excluded conductors by complete
+residue counts, and the factor budgets on a rational mesh.
+
+\begin{thebibliography}{9}
+\bibitem{nath} K. Nath, \emph{Primes with a missing digit: Distribution
+in arithmetic progressions and an application in sieve theory},
+J. Lond. Math. Soc. (2024), \href{https://doi.org/10.1112/jlms.12837}{doi:10.1112/jlms.12837}.
+\bibitem{ii} Z. Shen, \emph{Automatic sequences and the Goldbach problem
+II: Chen's theorem}, project v2.0.2, factorable Type~II, level theorems,
+ChenAP, and Proposition \((U'_Q)\).
+\bibitem{iv} Z. Shen, \emph{Automatic sequences and the Goldbach problem
+IV: Chen's theorem with two-sided conditions}, project v1.3.0.
+\bibitem{local} \emph{Strict-unit carry support and uniform local density},
+research note v1.61, \texttt{v161\_p13\_local\_carry\_support.tex}.
+\bibitem{short} \emph{Short-block masked Chen transfer}, Part~IV research
+record, \texttt{short\_block\_masked\_chen\_transfer.tex}.
+\bibitem{g7} \emph{B3G7: the unmixed case (R1)}, working note,
+4 December 2026.
+\end{thebibliography}
+\end{document}

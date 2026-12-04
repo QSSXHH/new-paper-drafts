@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\mix}{\operatorname{mix}}
+\newcommand{\ee}{\mathrm e}
+\title{Choosing an anchored mixing interval for the two-sided Chen estimate}
+\author{Zihao Shen}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A fixed-length lower-window criterion can use every positive
+proportion of mixing positions in a long digit band. Divide
+the band into short consecutive intervals. Use a decreasing
+sequence of mass thresholds, each chosen from the upper-mask
+budget for the preceding threshold. The rightmost qualifying
+interval supplies one anchor for all the residue and slope
+windows, and its upper complement meets the sparse-mask budget.
+Combined with the companion separated-anchor estimate, this
+extends the two-sided Chen lower bound of IV to all but
+\(O_\zeta(X^{9\varepsilon+\zeta})\) locally admissible even
+targets up to \(X\), for each \(\zeta>0\) and
+\(\varepsilon=5\cdot10^{-5}\) as in IV.
+\end{abstract}
+
+\section{The choice of anchor}
+
+Fix \(0<a<b<d<1\), a left-window radius \(r>0\) with
+\(r<a\), and a mass floor \(u>0\). Let \(K\) be an integer and
+\(S\) a set of positions in \([0,K)\).
+For \(I\subseteq\mathbb R\), write \(S(I)=\#(S\cap I)\).
+Let \(p(\eta)>0\) be any available upper-mask budget for
+an input mass \(\eta K\), for \(0<\eta\le\eta_0\).
+All intervals below are half-open.
+
+\begin{lemma}[one anchor and its mask]\label{l:anchor}
+There are finitely many fixed masses \(\eta_i>0\) and a
+fixed \(v>0\), depending only on the data above, with
+the following property. If
+\[
+ S([\lceil aK\rceil,\lfloor bK\rfloor))\ge uK,\qquad
+ S([\lfloor bK\rfloor,\lfloor dK\rfloor))\le vK,
+\]
+then for all sufficiently large \(K\) there is a position
+\(k_1\in[\lceil aK\rceil,\lfloor bK\rfloor]\) and a mass
+\(\eta=\eta_i\) for which
+\[
+ S([k_1,\lfloor dK\rfloor))\le p(\eta)K.
+\]
+The terminal interval \([k_1-\lfloor rK/2\rfloor,k_1)\)
+contains at least \(4\eta K\) positions in \(S\).
+For every integer \(\nu\) with \(k_1-\eta K/4\le \nu\le k_1\),
+its left interval \([\nu-rK,\nu)\) contains at least
+\(2\eta K\) positions in \(S\).
+The same statement holds if its two boundaries are
+changed by any bounded number of positions, with
+\(2\eta K-O(1)\) in place of \(2\eta K\).
+\end{lemma}
+
+\begin{proof}
+Take a fixed integer \(J>4(b-a)/r\) and partition
+\([\lceil aK\rceil,\lfloor bK\rfloor)\) into \(J\)
+intervals of lengths differing by at most one.
+Every interval has length \(<rK/3\) for all sufficiently
+large \(K\). Choose
+\[
+ \lambda_1=\min(u/(2J),\eta_0,1/4),\quad
+ \eta_i=\lambda_i/4,\quad
+ \lambda_{i+1}=\min\bigl(\lambda_i/2,\ p(\eta_i)/(4J)\bigr)
+ \quad(1\le i<J).
+\]
+Take \(v=\frac14\min_{1\le i\le J}p(\eta_i)>0\).
+Some interval has at least \(\lambda_i K\) positions
+in \(S\), since otherwise their total is at most
+\(J\lambda_1 K\le uK/2\).
+Take the last such interval and let \(k_1\) be its right
+endpoint. If its index is \(i<J\), the sum of the counts
+in the later intervals is \(<J\lambda_{i+1}K\le
+p(\eta_i)K/4\). For \(i=J\) this sum is zero. Including
+the given upper band proves the mask inequality.
+The selected interval is contained in the terminal
+interval of length \(\lfloor rK/2\rfloor\).
+The interval ending at \(\nu\) starts at or below the
+selected interval's left boundary. Moving its right
+end back from \(k_1\) to \(\nu\) loses at most
+\(\eta_i K/4+1\) positions; this leaves at least \(2\eta_i K\)
+for large \(K\), using \(\lambda_i=4\eta_i\).
+Changing either endpoint by a bounded amount loses only
+that many positions.
+\end{proof}
+
+This selection uses the budgets only at finitely many
+specified masses. In particular it requires no rate
+of decay or monotonicity of \(p\). When a window extends
+above \(k_1\), its relevant left portion can be counted
+before the high end is clipped. If a digit window is
+formed from the selected positions after subtracting
+\(\kappa\in\{0,1,2\}\) modulo its digit modulus, the
+mixing count decreases by at most five. Indeed a
+radix truncation may remove the predecessor of its
+first digit. On subtracting one, the run of initial
+zeros becomes a run of \(q-1\)'s, so only the first
+changed nonzero digit and its successor may lose
+mixing status. Apply this twice for \(\kappa=2\).
+
+\section{Use in IV and the exceptional set}
+
+We use the definitions of IV \cite{IV}. In particular
+\(\mix(N;I)\) counts the positions \(j\in I\) at
+which \(1\le N_j\le q-2\) or
+\(\{N_{j-1},N_j\}=\{0,q-1\}\), where \(K\) is the
+digit length and \(q\) is fixed. The desired conclusion
+is its Theorem~G lower bound for the representations
+\(N=p+P_2\) with the two prescribed digit-sum congruences
+and its local condition (LC).
+Write
+\[
+ \delta=0.005,\quad \varepsilon=\delta/100,\quad
+ \Delta_2=5\varepsilon,\quad
+ a=4\varepsilon,\quad b=1-\delta/2,\quad d=1-\Delta_2 .
+\]
+Floors and ceilings at \(bK\) in the definition of the
+upper band change its count by at most one.
+
+Here is the analytic input used from the companion note
+\cite{anchored}. Its length floor is fixed before the
+density parameter is chosen. With \(k_2=\lfloor dK\rfloor\)
+and \(k_1\in[\lceil aK\rceil,\lfloor bK\rfloor]\),
+there is a fixed \(r\in(0,a)\) and, for sufficiently
+small fixed \(\eta>0\), a budget \(p(\eta)>0\).
+Theorem~G follows if the mask \((k_1,k_2)\) has at most
+\(p(\eta)K\) mixing positions and the terminal interval
+\([k_1-\lfloor rK/2\rfloor,k_1)\) has at least \(\eta K\)
+mixing positions. The shifted anchor in that proof is
+\(j_* = k_1-\lfloor\eta K/4\rfloor\).
+The hypotheses on the exponents of IV are met, for
+example with \(\xi_0=8\varepsilon\) and \(c_0=a\).
+The band separation \(k_2-k_1\ge(45\varepsilon)K-O(1)\)
+is used in the Type I reference lengths.
+In the notation of IV's sieve level lemma, its
+internal choice is \(\Delta_1^{\rm I}=\delta-\xi_0\).
+The upper-band Theorem~3.5 is applied at the
+separate choice \(\Delta_1=\delta/2\).
+
+\begin{theorem}\label{t:wide}
+Fix \(q,m_1,m_2\) and a positive number \(u\).
+For all sufficiently large even \(N\) satisfying
+(LC), IV's conclusion of Theorem~G holds whenever
+\[
+ \mix\bigl(N;[\lceil 4\varepsilon K\rceil,
+              \lfloor(1-5\varepsilon)K\rfloor)\bigr)
+          \ge uK.
+\]
+For every \(\zeta>0\) the number of eligible even
+targets \(N\le X\) outside the resulting lower bound
+is \(O_{q,m_1,m_2,\zeta}(X^{9\varepsilon+\zeta})\).
+All the arithmetic hypotheses and the dependence of
+the lower-bound error in IV and the companion analytic
+estimate are retained.
+\end{theorem}
+
+\begin{proof}
+For the first claim take the mass floor in
+Lemma~\ref{l:anchor} to be \(u/2\), and use the budgets
+and radius of the companion estimate. Reduce \(v\)
+if necessary so that \(v\le u/4\).
+If the upper band has at least \(vK\) mixing
+positions, Theorem~3.5 of IV applies at mass \(v/2\)
+to absorb its possible endpoint rounding. Otherwise
+the lower band has at least \(uK/2\) positions and
+the threshold argument gives \(k_1,\eta\).
+Its mass floor \(2\eta K\) absorbs the bounded loss
+from carries. Its sparse upper mask supplies the
+hypothesis of the companion estimate.
+This proves the claimed lower bound for each target.
+
+For the second claim, let
+\[
+ L=\lfloor(1-5\varepsilon)K\rfloor-\lceil4\varepsilon K\rceil
+   =(1-9\varepsilon)K+O(1).
+\]
+Allow all \(q^{K-L}\) choices of outside digits.
+If the interior word has at most \(s\) mixing positions,
+choose their locations, allowing one extra arbitrary
+first digit. Each selected position has at most \(q\)
+choices. Each nonmixing interior digit is forced
+by its predecessor when that predecessor is \(0\)
+or \(q-1\). There are at most \(s+1\) other nonmixing
+locations, immediately after a middle digit, and
+each has at most two choices. Consequently the
+number of such words is at most
+\[
+ 2q(2q)^s\sum_{j=0}^{s}\binom{L-1}{j}.
+\]
+For \(s\le uK\) and \(u>0\) sufficiently small in terms
+of \(\zeta,q\), the factor after \(q^{K-L}\) is
+\(O(q^{\zeta K/2})\) by the entropy estimate for a
+binomial tail. The finitely many small lengths
+remain absorbable in the implied constant, since
+the theorem threshold is allowed to depend on \(u\).
+Summing over \(K\) with \(q^{K-1}\le X\) proves the
+bound, after decreasing the choice of \(u\) again
+if necessary. The count concerns locally admissible
+targets to which the lower bound was meant to apply.
+\end{proof}
+
+\section{Scope of the argument}
+
+The shift of the low-frequency cutoff in the companion
+estimate relies on the macroscopic separation from the
+upper block. The choice of anchor above enforces that
+separation. It applies when the mixing positions of a
+band are concentrated in one region or split among
+many separated runs. The proof does not require every
+subwindow of the chosen interval to be mixed.
+The original upper band in IV by itself gives the
+counting exponent \(1-(\Delta_1-\Delta_2)+o(1)\)
+under a small fixed mass cutoff. The exception count
+here uses the entire band of length
+\((1-9\varepsilon)K+O(1)\). The open part includes
+targets with very few mixing positions above \(4\varepsilon K\),
+including those that mix only in the lowest digits.
+
+\begin{thebibliography}{9}
+\bibitem{IV} Z. Shen, \emph{Automatic sequences and the
+Goldbach problem IV: Chen's theorem with two-sided conditions},
+project manuscript IV v1.3.0, Theorems 3.5 and G.
+\bibitem{anchored} Research note v1.60, \emph{Anchored
+windows for the separated multiple-run mask}.
+\end{thebibliography}
+
+\end{document}

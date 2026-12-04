@@ -1,0 +1,373 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=23mm,right=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\title{Mixed-base digit blocks in the two-sided Chen sieve}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prescribe digits of \(p\) and \(N-p\) in two different bases
+for each large even \(N\), while retaining both ordered switching
+terms of the Chen sieve. For coprime bases, sparse low-word boxes
+are allowed when the product of their periods is at most
+\(N^{1-\kappa}\). For multiplicatively independent bases, blocks
+in the middle and upper parts of both words can have a product of
+periods exceeding \(N\). A positive smoothing and a lower bound for
+linear forms in logarithms control the joint frequencies in the
+second case. Both results preserve the original sieve coefficient
+relative to the actual mass of integer splittings.
+\end{abstract}
+
+\section{Statement}
+
+Put \(X=N\), \(L=\log X\), and \(I=[cX,(1-c)X]\), with
+\(0<c<1/2\) fixed. The target \(N\) is even. Fix integer bases
+\(b_1,b_2\ge2\) and \(B=b_1b_2\). Read the base-\(b_1\) digits
+of \(x\) and the base-\(b_2\) digits of \(N-x\). We require
+\((x(N-x),B)=1\) throughout. Let \(D_{\rm int}\) denote the number
+of integer \(x\in I\) satisfying this requirement and the
+specified digits. Set \(P_2=\{m\ge2:\Omega(m)\le2\}\).
+
+\begin{theorem}\label{thm:main}
+Fix \(0<\kappa<1/2\). Each of the following two choices of digits gives
+\begin{equation}\label{eq:main}
+ \#\{p\in I:\ p\text{ prime},\ N-p\in P_2,\ p\text{ satisfies the conditions}\}
+ \ \ge\
+ (\Phi_2-o(1))v\e^{-\gamma}\mathfrak S_B(N)
+ \frac{B}{\ph(B)}\frac{D_{\rm int}}{\log^2 X}.
+\end{equation}
+The constants \(v=21/2,\Phi_2,\mathfrak S_B\) use the normalization
+of Part~II \cite{partII}. The error is uniform in the allowed digits
+and positions.
+\begin{enumerate}
+\item Suppose \((b_1,b_2)=1\). In the bottom \(k_i\) digits on side
+\(i\) specify at most \(\rho k_i+O(1)\) digits at arbitrary
+positions, where \(k_i\ge1\) and \(\rho>0\) is sufficiently small.
+The product of the two periods satisfies
+\(M=b_1^{k_1}b_2^{k_2}\le X^{1-\kappa}\). If the least digit is
+specified, it must be compatible with the unit requirement on its side.
+\item Suppose that \(b_1,b_2\) are multiplicatively independent.
+Prescribe a nonempty collection of blocks of consecutive digits
+\([k_{i,j}-\ell_{i,j},k_{i,j})\) on the two sides, with \(1\le\ell_{i,j}\le k_{i,j}\), in increasing order of \(k_{i,j}\) on each side.
+Write \(P_{i,j}=b_i^{k_{i,j}}\) and assume
+\[
+ X^\kappa\le P_{i,j}\le X^{1-\kappa},\qquad
+ V=\max_{i,j}(\ell_{i,j}\log b_i)+\log L\le c_*L/\log L .
+\]
+On each side separately, successive periods must satisfy
+\(\log(P_{i,j+1}/P_{i,j})\ge C_*V\log L\), with \(C_*\) sufficiently
+large and \(c_*\) sufficiently small. When the bases are coprime,
+one may additionally prescribe the low-word boxes in (1) with
+\(M\le X^{\kappa/4}\). These low words lie below the specified blocks.
+\end{enumerate}
+\end{theorem}
+
+The unit requirement on the two lowest words is
+\((u_i(N-u_i),b_i)=1\), where \(u_1=x\bmod b_1\) and
+\(u_2=(N-x)\bmod b_2\). If no low word is specified, the unit
+requirement alone leaves a positive proportion of classes modulo
+\(B\), uniformly for even \(N\).
+
+\begin{corollary}\label{cor:example}
+Take bases \(2\) and \(3\) and \(c=1/4\). On each side \(i\)
+take \(k_i=\lfloor(9/10)\log_{b_i}X\rfloor\) and prescribe any
+\(\lfloor\log_{b_i}\log X\rfloor\) consecutive digits ending at
+position \(k_i-1\), where position \(0\) is the least digit.
+There are \(\gg X/\log^4 X\) representations for every sufficiently
+large even \(N\). Prescribing one digit at each of those scales
+gives \(\gg X/\log^2 X\) representations.
+\end{corollary}
+
+\section{The sieve inputs}
+
+Use \(\delta_0=.005\), \(Y_0=X^{1/3-\delta_0}\), \(z=X^{1/v}\),
+\(D_A=X^{1/2-\delta_0}\) and \(D_B=X^{1/2-2\delta_0}\). The two
+switching functions are the indicators of
+\begin{align*}
+ \mathcal R&=\{p_1p_2p_3<X:z\le p_1<Y_0\le p_2\le p_3\},\\
+ \mathcal R'&=\{p_1p_2p_3<X:Y_0\le p_1\le p_2\le p_3\};
+\end{align*}
+the letters \(p_j\) denote primes. We use the following two inputs.
+
+\paragraph{The signed exponential estimate.}
+For \(f=\mathbf1_{\rm prime},\mathbf1_{\mathcal R},\mathbf1_{\mathcal R'}\)
+and the respective original sieve weights \(\lambda_d\), set
+\[
+\mathcal A_f(\theta)=\sum_d\lambda_d
+       \sum_{\substack{m\in I\\m\equiv N\ (d)}} f(m)\e(\theta m).
+\]
+Here \(\e(t)=\exp(2\pi it)\), and \(d\) is squarefree and coprime to
+\(BN\). The prime weights are \((D_A,Y_0)\)-factorable, including the
+half-sum over a sifting prime, and the two switching weights are
+\((D_B,1)\)-factorable. For each fixed \(\varepsilon>0\) there is
+\(\nu>0\) for which \(\mathcal A_f(\theta)\ll X^{1-\nu}\) whenever
+\begin{equation}\label{eq:intermediate}
+ \theta=a/q+\beta,\quad (a,q)=1,\quad |\beta|<q^{-2},\qquad
+ X^\varepsilon\le q(1+X|\beta|)\le X^{1-\varepsilon}.
+\end{equation}
+This is the ordinary exponential input of \cite[Section~1]{v169}.
+It uses \cite[Lemma~5.5, Corollaries~6.3 and~6.4(a), Proposition~7.1]{nath}.
+The factorability and ordering cutoffs for each true switch are
+checked in \cite[Section~3]{v162}. In the application to the switched
+arithmetic operand \(m\), the digit weight is evaluated at \(N-m\).
+This reverses the linear phase and preserves the progression
+\(m\equiv N\pmod d\). The restriction \((d,B)=1\) can be imposed on
+both factors of a factorable weight.
+
+\paragraph{The relative distribution at a growing power.}
+Let \(Q=B^s\le X^{\alpha_0}\) with \(\alpha_0<.005/2\).
+Theorem~1 of \cite{v166}, with base \(B\), its extra fixed factor \(1\)
+and reference length \(X\), gives
+\begin{equation}\label{eq:bv}
+ \sum_{\substack{d\le D\\(d,Q)=1}}\tau(d)^C
+ \max_{(a,Qd)=1}
+ \left|\sum_{\substack{m\in I\\m\equiv a\ (Qd)}}f(m)
+        -\frac{A_f(I)}{\ph(Q)\ph(d)}\right|
+ \ll_{A,C}\frac{X}{\ph(Q)\log^A X}.
+\end{equation}
+Here \(D=D_A\) or \(D_B\) and \(A_f(I)\) is the ordinary
+logarithmic integral or the count in the actual switching region.
+The relative theorem applies to the bulk interval \(I=N-I\).
+In the two switched cases \(A_f(I)\sim I_3|I|/\log X\) and
+\(I'_3|I|/\log X\), respectively. These are the original constants
+of Part~II. The continuous bulk-density argument in
+\cite[Section~5]{v169} retains the true clipped largest-prime
+interval and both product orderings.
+
+\section{The low-word projection}
+
+Let \(W_0\) be the indicator of the low-word requirements and
+the unit condition, of period \(M\), and write \(\mu_0\) for its
+average over one period. With no low-word requirements take
+\(M=B\) and use just the unit indicator. Fourier coefficients on
+\(\mathbb Z/M\mathbb Z\) are normalized by \(M^{-1}\) and the Fourier
+one-norm is \(\norm{W_0}_A=\sum_h|\widehat W_0(h)|\).
+We will use
+\begin{equation}\label{eq:lowA}
+ \norm{W_0}_A\le \mu_0 X^\eta,\qquad \mu_0\ge X^{-\eta},
+\end{equation}
+where \(\eta\) is sufficiently small in terms of the fixed
+frequency margins and the savings of the sieve inputs.
+
+For coprime bases, CRT gives the product of the two local
+densities, including the separate least-digit unit restrictions.
+Consequently \(\mu_0\asymp_{B}b_1^{-F_1}b_2^{-F_2}\), where \(F_i\)
+is the number of prescribed digits on side \(i\). At a free least
+digit the admissible fraction is at least \(1/b_i\), by CRT on the
+prime factors of \(b_i\) and the parity of \(N\).
+The Fourier one-norm also multiplies on the CRT product.
+Use the single-box estimate of \cite[Lemma~1]{bourgain} in the
+fixed-base form of \cite[Section~2]{v169}. A free run of length \(u\)
+costs \(O_b(1+u)\) by the discrete Dirichlet kernel, while a fixed
+digit costs a bounded factor. The relative one-norm on side \(i\)
+is therefore
+\(\exp(O_{b_i}((F_i+1)\log(2+k_i/(F_i+1))))\).
+The fixed-modulus unit indicators cost bounded factors.
+Choosing \(\rho\) small gives \eqref{eq:lowA}.
+
+Now take \(Q=B^{\lfloor\alpha_0\log_B X\rfloor}\) and \(g=(Q,M)\).
+Let \(W_0^{(Q)}\) be the mean of \(W_0\) on each residue class
+modulo \(g\). This keeps exactly the Fourier frequencies with
+reduced denominator dividing \(Q\), preserves the mean, and is
+supported on the strict units since \(B\mid g\).
+Choose \(\varepsilon_0>0\) so small that
+\[
+ \varepsilon_0<\tfrac12\alpha_0\min_{p\mid B}\log_B(p^{v_p(B)}).
+\]
+Every \(B\)-supported denominator \(q\le X^{\varepsilon_0}\)
+then divides \(Q\). Thus if \(M\le X^{1-\kappa}\), all the other
+low-word frequencies enter \eqref{eq:intermediate} with \(\beta=0\).
+The signed error is \(\ll X^{1-\nu}\norm{W_0}_A\).
+The positive periodic part is handled directly by summing
+\eqref{eq:bv} over its unit classes, of total mass \(Q\mu_0\).
+For a reflected weight use the class \(N-u\) for the switching
+product when the weight is in class \(u\).
+The common term for the residual progression modulo \(d\) is
+\begin{equation}\label{eq:primeMain}
+ \frac{B}{\ph(B)}\frac{\mu_0 A_f(I)}{\ph(d)}
+\end{equation}
+because \(Q/\ph(Q)=B/\ph(B)\). The total relative error here is
+\(O_A(\mu_0 X\log^{-A}X)\), in addition to the power-saving signed
+error. Direct integer summation gives
+\(D_{\rm int}=\mu_0(|I|+O(M+1))\) in case~(1), by completing full
+periods and using nonnegativity for the remainder.
+
+\section{Blocks above the joint-period range}
+
+\subsection*{Positive approximants}
+For a block on either side the exact digit condition is
+\(\{x/P\}\in J\), or \(\{(N-x)/P\}\in J\), where the corresponding
+digit arc \(J\subset\mathbb R/\mathbb Z\) has length
+\(\Delta=b^{-\ell}\). Set \(w=\Delta/(4L^2)\) and \(d_0=\lceil L\rceil\).
+Convolve the uniform probability densities on
+\([-w/d_0,w/d_0]\), using \(d_0\) factors, to obtain \(K\).
+Convolving \(K\) with the indicator of \(J\) shortened or
+lengthened by \(w\) at each endpoint gives
+\[
+ 0\le F^-\le\mathbf1_J\le F^+\le1,\qquad
+ \widehat F^\pm(0)=\Delta\pm2w .
+\]
+These inequalities also hold at the digit endpoints, since
+\(K\) has a density. Each factor has
+\begin{equation}\label{eq:spline}
+ |\widehat F^\pm(h)|\ll
+ \min(\Delta,|h|^{-1})\min(1,Cd_0/(w|h|))^{d_0}\quad (h\ne0).
+\end{equation}
+Indeed each normalized rectangular factor has a sinc coefficient.
+Splitting at \(1/\Delta\) and \(C d_0/w\) gives
+\(\norm{F^\pm}_A\ll1+\log L\).
+With \(T=\lceil e^V L^6\rceil\), the sum over \(|h|>T\) is
+\(\ll\exp(-2L\log L)\).
+
+If \(J_*\) is the number of blocks, the separation assumption gives
+\(J_*\ll1+L/(V\log L)\). Their total Fourier one-norm is \(X^{o(1)}\)
+and their total truncation tail is smaller than every fixed power
+of \(X^{-1}\). The product of their zero coefficients is
+\((1+o(1))\mu_H\), where \(\mu_H=\prod\Delta=X^{-o(1)}\);
+here \(J_*V=O(L/\log L)\). These statements are uniform in the words.
+The truncation cost is negligible even against the absolute
+divisor-weighted count \(\ll X\log^{O(1)}X\) on the original
+progressions.
+
+\subsection*{Separation of the actual phases}
+A nonzero vector of retained harmonics gives
+\begin{equation}\label{eq:beta}
+ \beta=\sum_j h_{1,j}/P_{1,j}-\sum_j h_{2,j}/P_{2,j},
+                       \qquad |h_{i,j}|\le T.
+\end{equation}
+In each base retain the first nonzero term in increasing period.
+All other terms in that base are bounded in total by
+\(2T\exp(-C_*V\log L)\) times its magnitude. If the leading magnitudes
+are comparable and their signs oppose in \eqref{eq:beta}, write their
+ratio as
+\[
+ \frac{|h_1|b_2^{k_2}}{|h_2|b_1^{k_1}}.
+\]
+This ratio cannot be \(1\). Indeed the prime valuation vectors of
+the two bases are linearly independent, since the bases are
+multiplicatively independent. Equality would make their linear
+combination with coefficients \(k_1,-k_2\) have every coordinate
+\(O(\log T)=o(L)\). Inverting two independent coordinates gives
+\(k_1,k_2=o(L)\), contrary to \(P_i\ge X^\kappa\).
+By Matveev's bound \cite{matveev,bms}, the difference of the two
+leading magnitudes is at least the larger magnitude times
+\(\exp(-C_MV\log L)\), up to a fixed factor. The two bases have
+fixed height, the rational number \(|h_1/h_2|\) has logarithmic
+height \(O(V)\), and the exponents are \(O(L)\). A ratio
+\(|h_1/h_2|=1\) uses two logarithms. The other sign and size cases
+give a constant relative lower bound for the leading sum.
+Choose \(C_*>2C_M+10\), then take \(c_*\) small enough. All the
+nonzero vectors therefore have
+\begin{equation}\label{eq:separation}
+             X^{-1+3\kappa/4}\le|\beta|\le X^{-3\kappa/4}.
+\end{equation}
+The argument uses only the within-base spacing.
+
+In the presence of a low word, a joint frequency takes the form
+\(a/q+\beta\) with \(q\mid M\) and \(q\le X^{\kappa/4}\).
+By \eqref{eq:separation}, \(|\beta|<q^{-2}\) and
+\[
+ X^{3\kappa/4}\le q(1+X|\beta|)\ll X^{1-\kappa/2}.
+\]
+This puts every nonzero middle-block vector into
+\eqref{eq:intermediate}. A reflected frequency changes signs,
+with the same bounds. The total signed error is
+\(X^{1-\nu+o(1)}\norm{W_0}_A\), and is power-small
+relative to \(X\mu_0\mu_H\) by \eqref{eq:lowA}.
+The all-zero middle-block vector multiplies the low-word analysis
+by the product of the zero coefficients. In case~(2) with no low
+word, the same argument uses the fixed period \(B\) for the unit
+indicator.
+
+\subsection*{Integer mass and the final sieve}
+Sum the two products of positive approximants over \(I\) with the
+low-word indicator. The zero middle-block vector gives
+\((1+o(1))\mu_H\mu_0|I|\). For a nonzero vector the interval
+geometric sum is \(\ll X^{1-3\kappa/4}\) when \(a/q=0\), and
+\(\ll M\) otherwise because
+\(\norm{a/q+\beta}_{\mathbb R/\mathbb Z}\ge1/(2M)\).
+The total nonconstant contribution is \(o(\mu_0\mu_H X)\) by
+\eqref{eq:lowA} and the one-norm bounds. The inner and outer
+products give \(D_{\rm int}=(1+o(1))\mu_0\mu_H|I|\).
+
+Apply Chen's lower inequality with the nonnegative inner product
+as a weight, or with \(W_0\) alone in case~(1). The pointwise
+inequality and the directions of the two switched upper estimates
+are preserved by multiplication by a nonnegative weight.
+The prime and switch main terms use \eqref{eq:primeMain} with a
+common extra factor \((1+o(1))\mu_H\) in case~(2).
+The square-factor loss \(O(X/z)\) is negligible at the retained
+density. The three main terms consequently retain the bracket
+\(\Phi_2\) of Part~II. Since the inner product lies below the raw
+indicator and has its integer mass up to \(1+o(1)\), this proves
+\eqref{eq:main}. In Corollary~\ref{cor:example},
+\(\mu_H\asymp L^{-2}\) for the specified growing blocks, and
+the strict unit proportion modulo \(6\) is \(1/3\) when \(3\mid N\)
+and \(1/6\) otherwise. This gives both claimed bounds.
+
+\paragraph{Additional joint constraints.}
+The estimates are uniform in the retained words, whose digit
+positions within each base are disjoint by the spacing condition.
+One may therefore sum \eqref{eq:main} over any given collection of
+joint words in the chosen middle blocks. The underlying integer
+sets are disjoint. This allows residue conditions on the sums of
+digits in those blocks, and correlations between the two sides.
+Overlapping or adjacent requests can be merged in one base and
+handled by summing consistent completions, provided the merged
+blocks obey the stated length and spacing bounds with their new \(V\).
+
+\paragraph{Scope.}
+For coprime large periods \(P_1,P_2\), the raw Fourier expansion
+can contain \(1/(P_1P_2)\): choose
+\(h_1P_2-h_2P_1=1\). The single top-digit indicator in each base
+has a nonzero coefficient at the corresponding unit frequency.
+If the product exceeds \(X\), the exact denominator of this mode
+lies outside \eqref{eq:intermediate}. The smoothing and the
+logarithmic separation above treat the stated middle blocks.
+Full digit sums in two independent bases would require
+estimates for their product after reflection at the same target,
+with both true switched inputs at level \(D_B\).
+The two-base estimates of \cite{dmr} evaluate the two digit
+functions on the same prime. The project results for full-word
+mixed-base prime-pair statistics have an exceptional set of targets,
+and its pointwise linear result uses at least three prime variables.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{partII} Z. Shen, \emph{Goldbach problems for automatic
+sequences II: Chen's theorem}, Part~II, v2.0.2, section on the
+sieve weights and the bracket \(\Phi_2\).
+\bibitem{v162} \emph{Sparse central borrows with unrestricted
+sides}, research note v162, Section~3.
+\bibitem{v166} \emph{A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve}, research note v166,
+Theorem~1.
+\bibitem{v169} \emph{Prescribed digits at the two Chen switching
+levels}, research note v169.
+\bibitem{nath} K. Nath, \emph{Primes with a missing digit:
+distribution in arithmetic progressions and an application in
+sieve theory}, J. Lond. Math. Soc. 109 (2024), e12837.
+\bibitem{bourgain} J. Bourgain, \emph{Prescribing the binary digits
+of primes, II}, Israel J. Math. 206 (2015), 165--182.
+\bibitem{matveev} E. M. Matveev, \emph{An explicit lower bound for
+a homogeneous rational linear form in logarithms of algebraic
+numbers. II}, Izv. Math. 64 (2000), 1217--1269.
+\bibitem{bms} Y. Bugeaud, M. Mignotte and S. Siksek,
+\emph{Classical and modular approaches to exponential Diophantine
+equations II}, Compos. Math. 142 (2006), 31--62, Theorem~9.4.
+\bibitem{dmr} M. Drmota, C. Mauduit and J. Rivat,
+\emph{Prime numbers in two bases}, Duke Math. J. 169 (2020),
+1809--1876.
+\end{thebibliography}
+
+\end{document}

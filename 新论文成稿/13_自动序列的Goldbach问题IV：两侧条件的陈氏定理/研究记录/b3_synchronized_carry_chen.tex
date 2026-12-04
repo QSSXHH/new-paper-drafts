@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cg}{\operatorname{gcd}}
+\title{Two-sided Chen bounds from synchronized carry cells}
+\author{Zihao Shen}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose one constant run of zeros or maximal digits leaves
+at most \(O(\log\log N)\) digit positions at the two ends of
+the target \(N\). Inside cells
+given by a short residue and a leading interval, the
+physical carry can be synchronized. The two required digit
+sums then reduce to one prime-leg digit class. Summing the
+cellwise Chen lower bound gives a coefficient proportional
+to the actual integer density of the two-sided class,
+including at targets where some classes have zero density.
+\end{abstract}
+
+\section{Statement}
+
+Fix a base \(q\ge2\) and moduli \(m_1,m_2\ge1\).
+Let \(s_q(x)\) be the sum of the base-\(q\) digits of \(x\).
+Put
+\[
+ L=\operatorname{lcm}(m_1,m_2),\quad
+ g_i=(m_i,q-1),\quad
+ G=(L,q-1)=\operatorname{lcm}(g_1,g_2),\quad W=qG .
+\]
+Use the local condition of IV \cite{iv} for the specified
+classes \(a\bmod m_1\), \(b\bmod m_2\): the four classes
+\(a,N-a\bmod g_1\) and \(b,N-b\bmod g_2\) are units
+and \(N\equiv a+b\bmod(g_1,g_2)\).
+For even \(N\) define the integer class mass
+\[
+ D_N(a,b)=\#\{0<x<N:(x(N-x),q)=1,\ 
+             s_q(x)\equiv a\pmod {m_1},\
+             s_q(N-x)\equiv b\pmod {m_2}\}.
+\]
+Let \(\mathcal N^\times_{a,b}(N)\) count the same
+integers \(x\) with \(x\) prime and \(\Omega(N-x)\le2\).
+Retain \(\Phi_2,v,\mathfrak S_W\) from the sieve in II
+\cite{ii}.
+
+\begin{theorem}\label{t:main}
+Fix \(B>0\). Suppose \(N\) has \(K\) digits and that
+for integers \(1\le u<k\le K\) its digits in \([u,k)\)
+all equal the same \(r\in\{0,q-1\}\), where
+\begin{equation}\label{e:band}
+ q^u\le(\log N)^B,\qquad H=q^k\ge N/(\log N)^B .
+\end{equation}
+Uniformly over these sufficiently large even targets
+and classes satisfying the local condition,
+\begin{equation}\label{e:main}
+ \mathcal N^\times_{a,b}(N)\ \ge\
+ (\Phi_2-o(1))\,v\ee^{-\gamma}\,\mathfrak S_W(N)
+ \frac{W}{\varphi(W)}\frac{D_N(a,b)}{\log^2 N}.
+\end{equation}
+In particular, in this range every nonempty integer
+class with both operands coprime to \(q\) gives a true
+two-sided \(p+P_2\) class.
+\end{theorem}
+
+Here \eqref{e:main} uses the prime-leg one-track sieve
+of II, with its usual ineffective error. The same
+mechanism can be used on any disjoint residue--interval
+cells on which the full carry count is fixed modulo
+\(m_2/(m_2,q-1)\). Condition \eqref{e:band} constructs
+enough such cells with the moduli and lengths required
+by that sieve.
+
+\section{Physical carry cells}
+
+Write \(N=TH+N_{\rm low}\), \(H=q^k\), and subtract
+\(x\) from \(N\) from right to left. At digit \(i\) the
+borrow \(b_i\) entering this position gives
+\(b_{i+1}=\mathbf1[x_i+b_i>N_i]\). For \(x\le N\) the
+total count \(C=\sum_i b_{i+1}\) satisfies
+\begin{equation}\label{e:digits}
+ s_q(x)+s_q(N-x)= s_q(N)+(q-1)C .
+\end{equation}
+On the constant run the stable borrow is
+\(\beta=\mathbf1[r=0]\). Once reached it persists.
+If the entering borrow is \(1-\beta\), it persists
+in that unstable state exactly while the input
+digits of \(x\) equal \(r\). Each input digit
+different from \(r\) changes it to \(\beta\).
+
+Choose an integer \(t\le k-u\), and write \(Q_0=q^{u+t}\).
+The lower residue \(x\bmod Q_0\) determines the borrow
+after the first \(t\) run positions, and all the
+preceding contributions to \(C\). If this borrow is
+\(\beta\), then the remaining \(k-u-t\) run positions
+each give \(\beta\). For a fixed leading word
+\(P=\lfloor x/H\rfloor\), the high subtraction uses
+\(T,P\) and the incoming \(\beta\); it fixes whether
+\(x\le N\), and fixes the high contributions to \(C\).
+Thus the lower residue and the interval
+\([PH,(P+1)H)\) give a constant total \(C\) on their
+intersection, or the entire intersection is outside
+\([0,N]\). The admissible high words are
+\(0\le P\le T-\beta\). In particular this is a
+statement about the original physical inequality
+\(0<x<N\), including the top cell; for \(r=q-1\),
+the stabilized lower residue automatically avoids
+the part of that cell above \(N\).
+
+The exceptional inputs which are still unstable
+after \(t\) positions satisfy \(x_i=r\) for all
+\(u\le i<u+t\). On \([0,N]\) their count is at most
+\begin{equation}\label{e:unstable}
+ \left(\left\lfloor\frac N{Q_0}\right\rfloor+1\right)q^u
+ \ll Nq^{-t}+q^u .
+\end{equation}
+
+For a cell with total \(C\), the two digit
+conditions are, by \eqref{e:digits}, exactly the
+single class \(s_q(x)\equiv \chi\bmod L\), where
+\begin{equation}\label{e:crt}
+ \chi\equiv a\pmod{m_1},\qquad
+ \chi\equiv s_q(N)+(q-1)C-b\pmod{m_2}.
+\end{equation}
+When these equations are incompatible the cell
+has zero mass. Otherwise the implied class
+\(x\equiv \chi\bmod G\) gives both operands
+coprime to \(G\), by the local condition.
+Indeed modulo \(g_1\) this class gives \(a\);
+modulo \(g_2\) it gives \(N-b\).
+The reduced-class condition for \(q\) is checked
+directly on the lower residue. There are no
+other exclusions on the integer cells.
+
+\begin{lemma}[a witness with a short stabilization]\label{l:witness}
+Whenever \(D_N(a,b)>0\), there is a stabilized
+compatible cell after at most \(m_\circ\) positions
+of the run, where
+\[
+ m_\circ=\frac{(m_1,m_2)}{(m_1,m_2,q-1)} .
+\]
+Thus under \eqref{e:band} one has
+\(D_N(a,b)\gg_{q,m_1,m_2}H/q^u\gg N/(\log N)^{2B}\).
+\end{lemma}
+
+\begin{proof}
+Start with the lower \(u\) digits of an integer
+witness. Its two operands are units at each
+prime dividing \(q\). If its incoming borrow at
+digit \(u\) is already \(\beta\), keep the same
+high word as well. The actual middle digits are
+free and the carry count remains the original
+one. A short stabilization is immediate.
+
+In the other case, select any legitimate high
+word for the stable outgoing borrow, for example
+\(P=0\). For a zero run \(T\ge1\), so \(P=0\)
+is allowed in that case too. Hold the incoming
+borrow unstable for \(d=0,\ldots,m_\circ-1\)
+positions, and switch to the stable value at the
+next position. The carry changes by one in
+absolute value when \(d\) increases by one.
+With the same two endpoints these choices
+supply all the residues modulo \(m_\circ\).
+Solvability of \eqref{e:crt} amounts to one
+residue modulo \(m_\circ\), because the quotient
+\((q-1)/(m_1,m_2,q-1)\) is a unit modulo \(m_\circ\).
+Its necessary
+divisibility is exactly the local congruence
+\(a+b\equiv N\bmod(g_1,g_2)\).
+Take that delay and fix the digits used to
+realize it. The run has more than \(m_\circ\)
+positions for large \(N\) under \eqref{e:band}.
+
+To count the resulting integer witnesses,
+complete the free middle digits of the prime
+operand \(x\), for the fixed lower residue and
+high word. For a complete block of \(J\) free
+digits and any residue modulo \(L\), character
+orthogonality gives \(q^J/L+O((\alpha q)^J)\)
+for some \(\alpha<1\) depending on \(q,L\):
+for a nontrivial \(L\)-th root \(\zeta\),
+\(|\sum_{d=0}^{q-1}\zeta^d|<q\).
+The chosen integers satisfy both digit classes
+by \eqref{e:crt} and have the same local units.
+Taking \(J\ge k-u-m_\circ\) proves the lower bound.
+\end{proof}
+
+\section{Transfer to the true sieve}
+
+We detail the prime-leg input. For any interval \(I\)
+on which both operands are at least \(N/(\log N)^A\)
+and \(|I|\ge N/(\log N)^A\), and any reduced pair
+\(l\bmod Q\), with \(Q=q^RG\le(\log N)^A\)
+and \(l\equiv\chi\bmod G\),
+the number of primes \(x\in I\), \(x\equiv l\bmod Q\),
+with \(s_q(x)\equiv\chi\bmod L,\ \Omega(N-x)\le2\)
+is at least
+\begin{equation}\label{e:sieve}
+ (\Phi_2-o(1))\,v\ee^{-\gamma}\mathfrak S_Q(N)
+       \frac{|I|}{(L/G)\varphi(Q)\log^2N}.
+\end{equation}
+Use the digit-sum expansion in II, in which the
+periodic part on the progression is \(G/L\).
+The remaining phases are the nonperiodic digit-sum
+characters. Apply II Proposition
+\textup{(\(U'_Q\))} to these phases, retaining the
+interval and progression in both upper switched
+sums. For the periodic part apply II Lemma
+\textup{ChenAP} at the reflected interval \(N-I\).
+The remainders, including the weight in Chen's
+inequality, have arbitrary logarithmic savings and
+are \(o(|I|/(\varphi(Q)\log^2N))\) uniformly for
+this range. Formula \eqref{e:sieve} uses the same
+bracket, at the same levels, in each cell.
+The sieve uses the actual two switched
+\(\mathcal R_2,\mathcal R_2'\) products of II.
+If a fixed power of the base is used in the
+uniform-part construction, refine the progression
+to the next power of that base and sum its
+finitely many refined classes. The prime factors
+of the modulus and the leading coefficient in
+\eqref{e:sieve} are unchanged by this refinement.
+
+\begin{proof}[Proof of Theorem \ref{t:main}]
+When \(D_N=0\) the claim follows from the definitions.
+Otherwise, set
+\[
+ A_0=2B+12,\qquad
+ t=\left\lceil A_0\log_q\log(2N)\right\rceil,\qquad
+ Z=N/(\log N)^{A_0}.
+\]
+Then \(Q_0=q^{u+t}\) is at most a fixed power of \(\log N\)
+and \(u+t<k\). Use all compatible stabilized residue
+cells \(l\bmod Q_0,[PH,(P+1)H)\).
+Intersect the interval with \([Z,N-Z]\) and keep the
+result \(I_P\). For every admissible \(P\) its length
+is \(H-O(Z+q^u)\). This uses \(P\le T-1\) when
+\(r=0\), and \(N_{\rm low}\ge H-q^u\) when \(r=q-1\).
+The lengths are therefore at least \(H/2\) for
+large \(N\). Removing the endpoints and unstable
+inputs deletes at most \(O(Z+Nq^{-t}+q^u)=o(D_N)\).
+
+For each remaining compatible cell, add the residue
+\(x\equiv\chi\bmod G\) to its lower residue by CRT.
+This gives a reduced pair at modulus \(Q=Q_0G\),
+of the form required in \eqref{e:sieve}.
+Its integer digital mass on the full high interval is
+\(H/(Q_0L)+O((H/Q_0)^{1-\eta})\) for some \(\eta>0\),
+by the complete-word calculation of Lemma \ref{l:witness}.
+Trimming affects the total mass by at most \(O(Z+q^u)\);
+also replacing \(H\) by \(|I_P|\) in the leading terms
+changes their sum by this amount, because the intervals
+are disjoint before the residue classes are counted.
+There are only polylogarithmically many cells, so their
+word-count errors sum to \(o(D_N)\). Consequently
+\[
+ \sum_{\text{kept cells}} \frac{|I_P|}{Q_0L}
+      = (1-o(1))D_N.
+\]
+In \eqref{e:sieve}, \(Q_0L=(L/G)Q\),
+\(\mathfrak S_Q=\mathfrak S_W\), and
+\(Q/\varphi(Q)=W/\varphi(W)\), since the prime factors
+are the same. Sum the lower bounds over the disjoint cells.
+The digital congruences agree exactly with the requested
+two classes on each one. This proves \eqref{e:main}.
+\end{proof}
+
+\section{Allowing a power-sized leading word}
+
+The proof of the one-track estimates in II has power
+savings. Combined with the short-interval mean value
+of Cai--Lu \cite[Lemma 3 and its remark]{cailu}, this
+allows a leading word of positive exponent.
+
+\begin{lemma}\label{l:short}
+For sufficiently small fixed \(\xi>0\), the same
+digit-restricted sieve bound as \eqref{e:sieve} holds
+with \(\Phi_2-O(\xi)-o(1)\) in place of \(\Phi_2-o(1)\)
+when
+\[
+ |I|=Y\ge \tfrac12 N^{1-\xi},\qquad
+ I\subset[N^{1-2\xi},N-N^{1-2\xi}],\qquad
+ Q=q^R G\le(\log N)^A .
+\]
+The local residue hypotheses stay the same.
+\end{lemma}
+
+\begin{proof}
+Apply the Cai--Lu mean value to \(I\) for the primes
+and to \(N-I\) for the switched products. In dyadic ranges
+\([x/2,x]\) decompose into intervals of length at most
+\(x^\theta\), with \(\theta=1-\xi\).
+Since \(N^{1-2\xi}\le x\le 2N\), the total full lengths
+paid for are \(O(Y+\sum_x x^\theta)=O(Y)\).
+For \(\xi<\delta/10\),
+\[
+ N^{1/2-\delta}(\log N)^A
+     \le x^{\theta-1/2}(\log x)^{-C'}
+\]
+for any fixed \(C'\) and all large \(N\).
+This contains the actual moduli \(Qd\) of both sieve
+levels. The CRT residues are reduced, since the pair
+is reduced modulo \(Q\) and the sifting primes avoid
+\(NQ\). Distinct \(d\) give distinct enlarged moduli.
+
+For the prime use the \(a=1\) term of that mean value.
+For either switched sequence write \(m=a p_3\) with
+\(a=p_1p_2\) the two smallest prime factors.
+Its coefficient is the indicator of a unique sorted
+pair in the original ranges. We have \(a\le N^{2/3}\le
+x^{3/4}\) and \(3/4<(5\theta-3)/2\), so the logarithmic
+square norm and length hypotheses hold.
+The product endpoints and \(p_3\ge p_2\) give exactly
+the clipped endpoints allowed in the remark to the lemma.
+They depend on \(a\) and the interval, independently
+of the modulus. The mean remainder is \(O_C(Y(\log
+N)^{-C})\) for any \(C\). To insert divisor-bounded
+weights, use Cauchy--Schwarz and the trivial bound
+\(O(Y\log^C N/\varphi(Qd))\) for each remainder.
+This bound uses the uniqueness of each sorted product
+and bounds its continuous main term by a harmonic sum
+over \(a\). The resulting divisor moments cost only
+logarithms. To replace the main term restricted by
+\((a,d)=1\) by the full one, note that every prime
+factor of \(a\) is at least \(N^{1/v}\). For each \(d\)
+the omitted sum of \(Y/a\) is
+\(O(Y N^{-1/v}\log^2 N)\), by summing over the
+prime factors of \(d\). The other Chen exceptions
+are \(N^{1-1/v+o(1)}=o(Y(\log N)^{-C})\).
+
+For the nonperiodic digit phases, the proof of II's
+theorem on levels with factorable weights, parts (a)
+and (b), gives \(O(N^{1-\eta})\) for these finitely
+many phases with some fixed \(\eta>0\). In part (a),
+the discarded small boxes and prime powers have
+power savings, as do each of its Type I and II bounds.
+Part (b) has power savings in both its small boxes
+and the Type II estimate used at each Perron integrand.
+The prime-leg phase on the switched product \(n\)
+is read at \(N-n\). For a digit-sum character this is
+the conjugate phase at \(n+h_N\), times a constant,
+by the exact \(K\)-digit complement. The Type II
+bound is uniform in this shift. Apply the same
+argument as \((U'_Q)\) in II: use a normalized
+character average for the extra reduced residue
+in Type II, use interval endpoint differences or
+Perron cuts, and retain the interval and enlarged
+progression in Type I. These steps consume only
+polylogarithmic factors or power slack already
+present in the modulus ranges. Choose
+\(\xi<\eta/4\) after decreasing \(\eta\) if necessary.
+The resulting digital error is \(o(Y(\log N)^{-C})\).
+
+The prime Li increment on \(I\) is at least \(Y/\log N\).
+This is the increment used in \(X\) when applying
+Chen's inequality.
+For the switched integrals,
+\(\log(m/a)\ge\log(N/a)-2\xi\log N\ge
+(1-6\xi)\log(N/a)\) for \(m\in N-I\).
+Thus each switched main term, before its local
+arithmetic factor, is at most
+\[
+ \frac{Y}{(1-6\xi)\log N}
+ \left(\log N\sum_{p_1,p_2}
+             \frac{1}{p_1p_2\log(N/(p_1p_2))}\right).
+\]
+The sum retains the specified \(p_1,p_2\) ranges
+and \(p_1p_2^2\le N\). The expression in parentheses
+converges to \(I_3(v)\) or \(I_3'\) of II, by the
+prime number theorem in the two logarithmic
+coordinates. The integration domains are bounded
+away from zero by \(p_1\ge N^{1/v}\) and
+\(p_1p_2\le N^{2/3}\). The extra factor
+\((1-6\xi)^{-1}\) increases the switched deductions
+in Chen's inequality by \(O(\xi)\).
+Apply its four linear-sieve steps at the two original
+levels with these upper ratios for the switched main
+terms. This gives the claimed bracket.
+\end{proof}
+
+\begin{theorem}\label{t:power}
+There is \(\xi_*>0\) depending on \(q,m_1,m_2\) such
+that Theorem \ref{t:main} holds with \(H\ge N^{1-\xi}\)
+instead of the second condition of \eqref{e:band},
+and \(\Phi_2-O(\xi)-o(1)\) in \eqref{e:main}, for
+every fixed \(0<\xi\le\xi_*\).
+The bracket is positive. For every supported
+class the lower bound has order at least \(N/\log^2 N\).
+\end{theorem}
+
+\begin{proof}
+The strict-unit support theorem in \cite{local}
+gives \(D_N(a,b)\gg_{q,m_1,m_2} N\) for a nonempty
+class. Use the same stable residue partition,
+with \(t\asymp\log_q\log N\), and intersect its
+high intervals with \([N^{1-2\xi},N-N^{1-2\xi}]\).
+Each kept interval has length
+\(H-O(N^{1-2\xi}+q^u)\ge H/2\).
+The discarded endpoint mass and unstable mass
+are \(o(D_N)\). There are now at most
+\(O((1+N/H)Q_0)\) cells. If \(\eta'>0\) is
+the elementary complete-word gap from Lemma
+\ref{l:witness}, the sum of their integer count
+errors is
+\[
+ O\bigl((1+N/H)Q_0(H/Q_0)^{1-\eta'}\bigr)
+   =O\bigl(N(H/Q_0)^{-\eta'}\bigr)=o(D_N),
+\]
+using \(H\le qN\).
+Apply Lemma \ref{l:short} on each kept cell.
+Its error is relative to that cell's main
+term. Summation therefore gives the same
+digital-mass factor as in Theorem \ref{t:main}.
+\end{proof}
+
+For example \(q=2\), \(m_1=m_2=2\) and
+\(N=3\cdot2^k+2\) fall within the theorem.
+An odd \(x\equiv1\bmod4\) has an unstable incoming
+borrow at the beginning of the zero run, so either
+carry parity is available after at most two digits.
+All four pairs of Thue--Morse classes therefore occur
+in true Chen representations. For a composite-base
+example take \(q=6\), \(m_1=m_2=2\) and \(N=6^k+4\).
+The two units require \(x_0=5\) and force a borrow
+through the zero run, with total \(C=k\).
+The two pairs allowed by \(a+b\equiv k+1\bmod2\)
+then have the Chen lower bound; the two other pairs
+have zero integer mass under the unit condition.
+
+The decomposition uses the original carry dynamics
+to choose residue--interval cells, whereas the
+one-track sieve and the general structured/uniform
+language for automatic sequences have their existing
+roles \cite{ii,bkm}. Lemma \ref{l:short} uses a short-interval mean value
+for both the actual prime and the switched products,
+along with the one-track power savings. For a
+power-sized low word, the moduli \(Q\) can become
+powers of \(N\). The relative cell estimate here
+uses logarithmically sized \(Q\).
+
+\begin{thebibliography}{9}
+\bibitem{ii} Z. Shen, \emph{Automatic sequences and the
+Goldbach problem II: Chen's theorem}, project v2.0.2,
+Lemma ChenAP and Proposition \((U_Q),(U'_Q)\).
+\bibitem{iv} Z. Shen, \emph{Automatic sequences and the
+Goldbach problem IV: Chen's theorem with two-sided
+conditions}, project v1.3.0, Section 3.
+\bibitem{local} Research note v1.61, \emph{Strict-unit
+carry support and uniform local density}.
+\bibitem{bkm} J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences},
+Discrete Analysis (2023), paper 4.
+\bibitem{cailu} Y. C. Cai and M. G. Lu,
+\emph{Chen's theorem in short intervals},
+Acta Arith. \textbf{91} (1999), 311--323.
+\end{thebibliography}
+\end{document}
