@@ -1,0 +1,479 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Low cofactor heights and lower frequency classes in reflected digit sums}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove a full initial height interval of the Dirichlet zeros of the
+prime cofactor on either leg of a reflected semiprime sum. This holds
+unconditionally for the full sum at the original large dyadic zero
+class. The proof averages the digit Mellin kernel at a local scale in
+logarithmic coordinates. We also give the exact nesting relation for
+lower-frequency difference classes. It identifies the concentration
+that prevents one from summing the existing individual class estimates.
+\end{abstract}
+
+\section{Setting and height projection}
+
+Put \(D=2^h\), \(Y=X/D\), \(L=\log(2X)\), and
+\(t(j)=(-1)^{s_2(j)}\), and write \(\e(z)=\exp(2\pi iz)\).
+Fix \(0<\kappa<1/2\). For each leg let \(a\) run through a set of
+odd integers in \([1,X^\alpha]\), with bounded coefficients \(c(a)\).
+Each \(a>1\) is a product of primes exceeding \(X^\zeta\) for a fixed
+\(\zeta>0\). In particular, each \(x\le 2X\) admits only boundedly many
+allowed divisors. The two sets, two coefficient systems and two
+bounded-variation profiles may differ. The outside coefficients and
+profiles are independent of the target. All profiles have a uniform
+bound on their supremum and total variation and are supported in
+\([\kappa X,2X]\).
+
+For one leg define
+\[
+ \begin{aligned}
+ F_\beta(x)&=v(x)t(\lfloor x/D\rfloor)\e(\beta\lfloor x/D\rfloor),\qquad
+ P(u)=\one_{u\text{ prime}}\log u,\\
+ S_\chi(\beta)&=\sum_{a,u}c(a)P(u)\chi(au)F_\beta(au).
+ \end{aligned}
+\]
+Here \(\chi\) ranges over all characters modulo \(D\).
+An unprojected leg may also take the true rough composite weight
+\(C_z(u)=\one_{P^-(u)>z,\ u\text{ composite}}\log u\), with \(z\ge2\).
+The prime cofactor 2 lies outside the macro support for large \(X\).
+If \(S_1,S_2\) are the two true legs, the coefficient of \(\e(\beta n)\) in
+\begin{equation}\label{eq:pair}
+ \mathcal B(S_1,S_2)(\beta)=\varphi(D)^{-1}
+ \sum_{\chi\bmod D}\chi(-1)S_{1,\chi}(\beta)S_{2,\overline\chi}(\beta).
+\end{equation}
+is their signed sum at \(N=D(n+1)\). Character orthogonality imposes
+\(au+bv\equiv0\pmod D\), and the two odd remainders then sum to \(D\).
+The full Thue--Morse signs on the original two integers differ from this
+quotient sign by the constant \((-1)^{h+1}\).
+
+Take a fixed nonnegative smooth mollifier \(\psi\) supported in
+\([-1,1]\) with integral one. Use \(\psi_w(x)=w^{-1}\psi(x/w)\),
+where \(w=DX^{-\varepsilon}\) for a sufficiently small fixed
+\(\varepsilon>0\). Define
+\[
+ W_\beta(s)=\int_0^\infty(F_\beta*\psi_w)(x)x^{s-1}\,dx,
+ \qquad A_\chi(s)=\sum_a c(a)\chi(a)a^{-s},
+ \qquad K_\beta(s)=X^{-s}W_\beta(s).
+\]
+Let \(\chi^*\) be the primitive character inducing \(\chi\), let
+\(\rho\) run over its nontrivial zeros with multiplicity, and let
+\(\chi_0\) denote the principal character. For \(T=X^\nu\) put
+\begin{equation}\label{eq:projection}
+ S_\chi^{\le T}(\beta)=\one_{\chi=\chi_0}A_\chi(1)W_\beta(1)
+       -\sum_{|\Im\rho|\le T}A_\chi(\rho)W_\beta(\rho).
+\end{equation}
+
+\begin{theorem}\label{thm:height}
+Let \(X^{\theta_-}\le D\le X^{\theta_+}\) with \(\theta_->2/3\), put \(y_-=1-\theta_+\),
+and write \(s_0=1-\log(3)/\log(4)\), \(C=30/13\), and \(K=\theta_++\nu\).
+Suppose \(0<\nu<y_-\), \(4\alpha<\theta_-\), \(\alpha+K<1\), \(CK<2\),
+and
+\begin{equation}\label{eq:requirements}
+ 2\Delta < 2s_0(y_--\nu),\qquad
+ \Delta=\frac{\big((C+\tfrac12)K-2\big)_+^2}{2CK}.
+\end{equation}
+There is a fixed \(c>0\) for which the coefficients of every term
+in \eqref{eq:pair} with \(S^{\le T}\) in one slot and the true leg, or
+its projected or complementary part, in the other have
+\(\ell^2\) norm \(O(X\sqrt Y\,X^{-c})\). One may restrict the same norm
+to \(X\le N=D(n+1)\le 2X\).
+
+For example, this applies to the box
+\([.125,.130]\times[.142,.147]\) for genuine prime outer factors,
+\(\theta_-\ge.725\), \(\theta_+\le253/347\), and \(\nu=21/200\).
+On both prime cofactor legs it removes the poles and all zeros
+of height at most \(X^{21/200}\), including at the highest conductors.
+For two prime legs the complementary product is the product of the
+two higher zero sums,
+up to errors with the same power saving in the target norm.
+\end{theorem}
+
+\begin{lemma}\label{lem:log}
+Uniformly in \(\beta\), \(2\le T\le Y\), and \(\chi\bmod D\),
+\[
+ \sum_{|\Im\rho|\le T}|K_\beta(\rho)|^2
+       \ll L^C(T/Y)^{2s_0}.
+\]
+For any finite set of complex coefficients \(b_\rho\) at those zeros,
+\begin{equation}\label{eq:dual}
+ \int_0^1\left|\sum_\rho b_\rho K_\beta(\rho)\right|^2d\beta
+       \ll \frac{L^C}{Y}\sum_\rho|b_\rho|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the logarithmic coordinate \(z=\log(x/X)\), the kernel at
+\(\sigma+i\gamma\) is the Fourier transform in \(\gamma\) of
+\(f_\sigma(z)=\exp(\sigma z)(F_\beta*\psi_w)(Xe^z)\), with an
+immaterial choice of sign. For \(\sigma\in[-1,2]\), the support lies in
+a fixed compact interval. The derivatives in \(\sigma\) and \(\gamma\)
+up to order one each are transforms of the same type with a fixed
+power of \(z\).
+
+Choose a smooth compactly supported convolution kernel \(\eta\) in
+the \(z\) variable, with transform bounded away from zero on angular
+frequencies of absolute value at most three. Put \(\eta_T(z)=T\eta(Tz)\).
+For every one of these amplitudes its convolution by \(\eta_T\)
+has supremum \(O((T/Y)^{s_0})\). Indeed, after opening \(\psi_w\)
+and translating by its physical displacement, the kernel in the
+original physical variable is supported in an interval of length
+\(O(X/T)\). Its supremum and total variation are \(O(T/X)\), including
+the macro profile. Write \(x=Dj+r\) for fixed real \(0\le r<D\).
+For each mollifier displacement and \(r\), the remaining finite sum
+has \(O(1+Y/T)\) consecutive values of \(j\) and weight of supremum
+and variation \(O(T/X)\). The Gelfond bound on an interval of length
+\(J\) is \(\sum_{j\in I}t(j)\e(\beta j)\ll J^{1-s_0}\), uniformly in
+its position. Indeed, for \(c=\cos(2\pi\beta)\) put \(g(c)=4-c\).
+The identity \(3g(c)-2(1-c)g(2c^2-1)=(c+1/2)^2(8-4c)\) telescopes
+on squaring the product formula on aligned dyadic intervals.
+An arbitrary interval is a union of at most two aligned intervals
+at each dyadic scale, and the resulting series is geometric. Partial summation
+and integration over \(r\) give the claimed convolution bound.
+
+Plancherel now bounds the squared integral of each transform on
+\(|\gamma|\le T+2\) by \(O((T/Y)^{2s_0})\), with the same constants
+when \(T+2\asymp T\). Two applications of the one-dimensional Sobolev
+inequality give the squared supremum on each unit height box with
+\(0\le\sigma\le1\). Summing the box bounds and using the classical
+\(O(L)\) zeros of each inducing character per unit-height interval
+proves the first estimate.
+
+For \eqref{eq:dual}, take a test function of norm one in the
+\(\beta\) circle. Its Fourier coefficients \(g_j\) satisfy
+\(\sum_j|g_j|^2\le1\). Pairing it with \(K_\beta(s)\) replaces the
+factor \(\e(\beta j)\) in \(F_\beta\) by \(g_j\), up to conjugation.
+The logarithmic amplitude, including its derivatives as above, now
+has squared \(L^2\) norm \(O(D/X)=O(Y^{-1})\). Before mollification
+this follows by summing disjoint cells of length \(D\).
+Mollification preserves the estimate by Jensen's inequality and the
+equivalence of \(dx/X\) and logarithmic measure on the macro support.
+Plancherel and the same Sobolev sampling give a summed squared
+evaluation bound \(O(L^C/Y)\) for this test function. Duality proves
+\eqref{eq:dual}.
+\end{proof}
+
+\begin{lemma}\label{lem:weighted}
+Under the assumptions of Theorem~\ref{thm:height},
+\begin{equation}\label{eq:weighted}
+ \sum_{\chi,\rho:\,|\Im\rho|\le T} X^{2\Re\rho}|A_\chi(\rho)|^2
+       \ll X^{2+\Delta+o(1)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Split the outside factors into dyadic intervals \([A,2A)\) with
+\(A=X^a\), \(0\le a\le\alpha\). The cost of recombining the intervals
+is logarithmic by Cauchy--Schwarz. Denote one summand by \(A_{\chi,A}\).
+The fourth power \((A_{\chi,A}(s))^4\) is a Dirichlet polynomial of
+length at most \((2A)^4<D\) and coefficients \(X^{o(1)}\) by the
+fixed divisor bound. Character orthogonality on its eighth moment
+therefore gives only exact diagonals. More precisely, uniformly for
+\(1/2\le\sigma\le1\),
+\begin{equation}\label{eq:moment}
+ \sum_{\substack{\chi,\rho:\,\Re\rho\ge\sigma\\|\Im\rho|\le T}}
+     |A_{\chi,A}(\rho)|^8
+ \ll DT A^{4(1-2\sigma)}X^{o(1)}.
+\end{equation}
+To check the sampling, apply the unit-box Sobolev argument to
+\(A^{4(s-\sigma)}(A_{\chi,A}(s))^4\) on the strip
+\([\sigma,\sigma+1]\). The normalizing factor has modulus at least
+one on the relevant zeros. For each derivative the coefficients are
+multiplied by bounded powers of \(\log(n/A^4)\). Orthogonality over
+\(\chi\), then integration over the height range and over the real
+variable, costs \(O(DT A^{4(1-2\sigma)}X^{o(1)})\). The number of
+zeros per character per height box is \(O(L)\), which is absorbed.
+
+For real parts at most \(1/2+1/L\), the crude family count and
+\(|A_{\chi,A}(s)|\ll A^{1-\Re s}\) give the mass
+\(O(X^{1+\alpha+K+o(1)})\). In each remaining strip of width \(1/L\)
+put \(u=1-\sigma\) at its left edge. By Chen--Gupta--Li's
+Theorem 1.2 \cite{CGL}, the number of zeros counted there is at most
+\(X^{CKu+o(1)}\). The modulus \(D\) is \(T\)-smooth. Their theorem
+ranges over all characters modulo \(D\), and induction adds no zeros
+in this half-plane. Combine the pointwise estimate for \(A_{\chi,A}\)
+and the estimate from H\"older with \eqref{eq:moment}. After dividing
+the weighted mass by \(X^2\), the exponent is at most
+\[
+ (CK-2+2a)u+\min\left(0,\frac{K(1-Cu)}{4}-a\right).
+\]
+For \(0\le u\le1/C\), as a function of \(a\ge0\) it increases before
+\(a=K(1-Cu)/4\) and decreases after that point. Its unrestricted
+maximum is \(((C+\tfrac12)K-2)u-(CK/2)u^2\), which is at most
+\(\Delta\). For \(1/C<u\le1/2\) the maximum is at \(a=0\) and is
+nonpositive since \(CK<2\). This proves \eqref{eq:weighted}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:height}]
+Put \(\lambda=2s_0(y_--\nu)\). By Lemmas~\ref{lem:log} and
+\ref{lem:weighted}, the low projection has squared supremum over
+\(\beta\) in \(\ell^2_\chi\) at most \(X^{2+\Delta-\lambda+o(1)}\),
+and squared integrated norm at most \(X^{2+\Delta+o(1)}/Y\).
+The pole obeys these estimates as well. The interval Gelfond bound
+gives \(W_\beta(1)\ll XY^{-s_0}\) and the individual quotient
+coefficients of \(X^{-1}W_\beta(1)\) are \(O(1/Y)\).
+
+For a full true leg, the map from an odd integer to its lower residue
+and quotient is injective. Parseval in \(\chi,\beta\), and the bounded
+number of its outside factors, therefore give
+\begin{equation}\label{eq:fullenergy}
+ \int_0^1\sum_\chi|S_\chi(\beta)|^2\,d\beta\ll DX L^C.
+\end{equation}
+Cauchy--Schwarz in \(\chi\), then Parseval in \(\beta\), bound the
+squared coefficient norm of a low--full product by
+\(X^2Y X^{\Delta-\lambda+o(1)}\). For a low--low product use the
+integrated low estimate in one slot. The squared coefficient norm is
+then at most \(X^2Y X^{2\Delta-\lambda+o(1)}\). This quantity saves
+a power by \eqref{eq:requirements}, and subtraction gives the
+same conclusion with one complementary slot.
+
+We verify the interpretation of the complementary leg. Replacing
+\(P\) by \(\Lambda\) costs \(O(X^{(1+\alpha)/2}L^C)\) in total
+absolute mass from proper prime powers. The squared supremum of the
+error in the character vector costs at most a factor \(D\), which
+saves a power relative to \(X^2\). Smoothing the physical step changes
+it only on \(O(w+1)\) lower residues near its jumps. On any one such
+residue, the absolute error summed over quotients is \(O(YL^C)\).
+The contribution of smoothing the macro profile costs only \(O(L^C)\)
+on each residue, by summing the variation on disjoint intervals.
+Character Parseval gives a squared supremum bound
+\(O(D L^C((w+1)Y^2+D))\), again power small. These replacement
+errors also satisfy \eqref{eq:fullenergy}: on each integer their
+weights are \(O(L^C)\), with boundedly many contributing outside
+factors.
+
+Apply the smoothed Dirichlet explicit formula \cite[Lemma 16.1]{Helfgott}
+to \(x=au\). The Mellin transform in \(u\) is \(a^{-s}W_\beta(s)\),
+giving the factor \(A_\chi(s)\). Passing to the inducing character
+affects only powers of two, and only for the principal character.
+Shift the contour to \(\Re s=-1/4\). The residue at zero costs at
+most \(X^\alpha L^C\) per character. On the left line, integration
+by parts under the smoothed compact support gives
+\(W_\beta(s)\ll_B X^{-1/4}(1+|\Im s|/(YX^\varepsilon))^{-B}\).
+The Dirichlet logarithmic derivative on that line has its ordinary
+logarithmic bound by the functional equation. Including the factor
+\(A_\chi\), the remaining contour costs
+\(O(X^{-1/4+5\alpha/4}YX^\varepsilon L^C)\) per character.
+The character-squared sums of these errors save powers of \(X\).
+The zero sums converge absolutely after smoothing.
+All these explicit-formula errors, combined into a vector \(E\),
+have squared supremum \(O(X^{2-c_2})\) for a fixed \(c_2>0\).
+The contour, zero at zero and inducing-character errors also have
+squared integrated norm \(O(X^2/Y)\) by their preceding pointwise
+estimates. Pairing \(E\) with a low projection uses either its
+integrated bound and the low supremum, or vice versa. Pairing the
+total explicit-formula error with a true leg uses
+\eqref{eq:fullenergy}. Pairing two error legs uses their analogous
+integrated bound. These operations justify replacing the
+complementary terms by pure higher zero terms in the stated range.
+\end{proof}
+
+\section{What combining translated difference classes measures}
+
+For the same physical quotient sign, fix a target index \(n\).
+Let \(G(n,r)\) be the signed coefficient before the final residue
+condition, at \(j_x+j_y=n\) and \(r_x+r_y\equiv r\pmod D\).
+This definition allows profiles depending on \(N,a,b\). Put
+\(H_m(n)=\sum_{r\bmod D}G(n,r)\e(mr/D)\),
+\(B_{d,j}(n)=D^{-1}\sum_{\ell\bmod d}H_{j+\ell D/d}(n)\),
+and \(M(r)=\sum_n |G(n,r)|^2\), on the original target range.
+For \(d\mid D\) and \(\tau\bmod D/d\), define
+\(\mathcal E_{d,\tau}=\sum_{n,j\bmod D/d}B_{d,j}(n)
+\overline{B_{d,j+\tau}(n)}\). Direct orthogonality yields
+\begin{align}
+ \mathcal E_{d,\tau}&=\frac dD
+       \sum_{r:\,d\mid r} M(r)\e(-\tau r/D),\label{eq:difference}\\
+ \sum_\tau\mathcal E_{d,\tau}&=M(0),\qquad
+ \sum_\tau|\mathcal E_{d,\tau}|^2=\frac dD\sum_{r:\,d\mid r}M(r)^2.\label{eq:sum}
+\end{align}
+In particular, for \(2d\mid D\),
+\begin{equation}\label{eq:nest}
+ \mathcal E_{2d,\tau}=\mathcal E_{d,\tau}+
+                  \mathcal E_{d,\tau+D/(2d)}.
+\end{equation}
+Subtracting the two nested, normalized unshifted energies gives
+exactly the sum of \(M(r)\) on the residue shell \(d\mid r\),
+\(2d\nmid r\). Thus changing dyadic scale repeatedly samples the
+same nonnegative measure. Through each scale the atom \(M(0)\)
+remains in the innermost cell. A bound \(S_d\) at each scale, even
+one uniform in \(\tau\), gives at most
+\(M(0)\le\inf_d S_d D/d\) by these identities alone. This is sharp
+as an implication between scalar bounds, by taking a measure
+concentrated at zero.
+
+For the factorable profiles of Theorem~\ref{thm:height}, the same
+height estimate is uniform for the coefficients at each lower
+residue \(r\). Indeed, invert the character vectors to functions
+on unit residues and extend them by zero to all residues. In the
+coefficient of the lower sum \(r\), the second function is evaluated
+at \(r-z\) when the first is evaluated at \(z\). This is a permutation
+of all lower residues and gives the same Cauchy--Schwarz bound
+as \eqref{eq:pair}. The true coefficients at any \(r\) have norm
+\(O(X\sqrt YL^C)\) by counting the two physical carries. It follows
+that removing the proved height portion changes each difference
+class in \eqref{eq:difference} by \(O(X^2Y X^{-c})\), uniformly.
+
+There is a physical short-displacement formulation of the same
+issue. Freeze profiles at \(N_0=D(n+1)\), and let \(J(n,r)\)
+be the signed sum at the two true factorizations of \(N_0+r\),
+with their actual quotient signs. If \(0\le r<R<D\), the only
+coefficient changes between \(J(n,r)\) and \(G(n,r)\) occur when
+\(x\bmod D\le r\). The two physical sums on this boundary are
+at \(N_0+r\) and \(N_0-D+r\). For a fixed coprime \(a,b\), each
+has \(O(Y(r/(ab)+1))\) terms there, since \(au\) lies in one
+progression of step \(ab\) in each of \(O(Y)\) digit cells.
+For true prime cofactors, after including the log weights and
+summing over the coprime outside pairs only, the error is
+\begin{equation}\label{eq:carry}
+ |G(n,r)-J(n,r)|\ll L^2\bigl(XR/D+Y X^{2\alpha}\bigr),
+\end{equation}
+assuming bounded outside harmonic sums. For \(r=bk\) on a fixed
+pair, the coefficient outside this boundary follows from the true
+line \(au+bv=N_0\) by replacing its second argument \(v\) by
+\(v+k\). This displacement does not average the original target
+class. For any \(d\mid D\) and \(R/d\gg1\), \eqref{eq:difference}
+and positivity give
+\[
+ \frac1{\#\{0\le r<R:d\mid r\}}
+ \sum_{\substack{0\le r<R\\d\mid r}}\sum_n|G(n,r)|^2
+       \ll (D/R)\mathcal E_{d,0}.
+\]
+Consequently a mean-square continuity estimate of the true
+nearby coefficients \(J(n,r)\) at \(r=0\) would transfer the
+available class bound of \cite{v163} to the true reflected
+coefficient. The nesting identities and the carry estimate give
+this criterion. They leave the required continuity estimate open.
+
+\section{Localization to the digit-cell height using Dirichlet GRH}
+
+The previous power-saving theorem uses the smooth-modulus density
+estimate directly. For the same outer-factor box, the Dirichlet
+GRH theorem of Alp\"oge and the independently checked Lean
+formalization \cite{Alp,Rubinstein} allow a different spectral
+reduction. In the following result both prime cofactor legs may
+be localized simultaneously.
+
+\begin{theorem}\label{thm:natural}
+Fix any \(M>0\) in the setting of Theorem~\ref{thm:height}.
+One can choose constants \(B_1,B_2>0\), use physical
+smoothing width \(w=D L^{-B_1}\), and retain only zeros with
+\[
+                         YL^{-B_2}<|\Im\rho|\le YL^{B_2}.
+\]
+On either prime cofactor leg, replacing the true leg by this
+sum of retained zeros changes the coefficients at the true
+targets by \(O_M(X\sqrt Y L^{-M})\) in \(\ell^2\), paired with
+either a prime or a rough-composite full leg. For two prime
+cofactor legs both can be replaced in the same estimate.
+The profiles and outside-factor ranges remain as above.
+\end{theorem}
+
+\begin{proof}
+Write \(H=Y L^{B_1}=X/w\). The log-coordinate proof of
+Lemma~\ref{lem:log} works with this smoothing as well.
+On Dirichlet GRH the nontrivial zeros being used have
+\(\rho=1/2+i\gamma\). For \(U\ge2\), their weighted mass
+on a height interval of size \(U\) inside \([-2U,2U]\) satisfies
+\begin{equation}\label{eq:line-moment}
+ \sum_{\chi,\rho} X|A_\chi(1/2+i\gamma)|^2
+               \ll DX U\log^C(2DXU).
+\end{equation}
+For each fixed height, orthogonality in all characters
+makes the second moment of this polynomial diagonal, since
+the two outside factors are less than \(D\).
+The same holds for its height derivative; the diagonal
+weights are bounded respectively by sums of \(1/a\) and
+\((\log a)^2/a\) times the uniform coefficient bound.
+Use unit-interval Sobolev and the logarithmic zero count in
+each such interval to obtain \eqref{eq:line-moment}.
+This is a second moment on the critical line.
+
+Take \(T_-=Y L^{-B_2}\). Combining
+Lemma~\ref{lem:log} with \eqref{eq:line-moment},
+the low-zero vector has squared supremum
+\(\ll X^2 L^{C-(1+2s_0)B_2}\) and squared integrated norm
+\(\ll (X^2/Y)L^{C-B_2}\). The pole itself has a power saving
+in the supremum because the full digit-word Gelfond bound applies.
+Its integrated norm is \(O(X^2 L^C/Y)\), which suffices in
+products using the other low or error supremum.
+
+For the upper cutoff, work on a dyadic block \(U\le
+|\gamma|\le2U\), with \(U\ge T_+=YL^{B_2}\).
+For any fixed integer \(r\ge1\), the logarithmic amplitude
+\(f(z)=e^{z/2}(F_\beta*\psi_w)(Xe^z)\) and \(zf(z)\)
+have derivatives of order \(r\) bounded in \(L^2(dz)\)
+by \(O_r(H^r)\). Indeed differentiation in \(z\) costs
+at most \(X/w\) per derivative on the fixed macro support,
+by convolution and Young's inequality. If \(\e(\beta j)\)
+is replaced by the Fourier coefficients of a norm-one
+\(\beta\)-test, the derivative bounds are \(O_r(H^rY^{-1/2})\).
+Before smoothing this factor in the undifferentiated input
+norm comes from the disjoint cells, as in the dual proof of
+Lemma~\ref{lem:log}. The derivatives after smoothing follow
+by taking the \(L^1\) norms of the differentiated mollifier.
+
+Plancherel for these derivatives and the unit-box height
+sampling give the two analogues of Lemma~\ref{lem:log} on
+this block, with \((H/U)^{2r}\) in the squared bounds
+and the additional factor \(Y^{-1}\) in the dual bound.
+Here the Sobolev intervals used for sampling stay at
+heights of size \(U\).
+Together with \eqref{eq:line-moment}, the supremum bound
+for the discarded block is
+\[
+                 X^2\frac{U}{Y}(H/U)^{2r}
+                         \log^C(2DXU)
+\]
+in squared norm, and the integrated bound has a further
+\(Y^{-1}\). For example with \(r=2\), both bounds sum
+over the dyadic blocks by the triangle inequality in their
+respective norms. At the first block the scale factor is
+\(L^{4B_1-3B_2}\), and later blocks decrease geometrically
+up to the logarithmic factor. Thus the high tail saves any
+prescribed logarithmic power once \(B_2\) is large.
+
+The smoothing error estimates in the proof of
+Theorem~\ref{thm:height} give squared supremum
+\(O(X^2L^{C-B_1})\) plus power-small terms.
+The other explicit-formula errors remain power small,
+because \(YX^\varepsilon\) there is now replaced by \(H\).
+All true-leg and error vectors have squared integrated norm
+\(O((X^2/Y)L^C)\) by the same estimates.
+Choose \(B_1\) first and \(B_2\) second. Pair each discarded
+term against a true or retained leg by the original character
+orthogonality and \(\beta\)-Parseval. A retained leg has
+integrated norm \(O((X^2/Y)L^C)\) by subtraction.
+This gives the claimed error at the original targets.
+\end{proof}
+
+The remaining paired zero sums both live at the digit-cell
+scale \(Y\), up to powers of \(\log X\). Their mutual
+correlation is required for a full two-prime cofactor
+cancellation theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Alp} L. Alp\"oge, \emph{Remark on the Riemann
+hypothesis and its Dirichlet generalization},
+\href{https://alpo.ge/remark.pdf}{announcement and Lean archive}, 2026.
+\bibitem{Rubinstein} M. Rubinstein, \emph{Independent verification
+of the compact Dirichlet GRH formalization},
+\href{https://mrubinst.github.io/grh-lean-compact-check/}{verification report}, 2026.
+
+\bibitem{CGL} B. Chen, V. Gupta and Y. C. Li,
+\emph{Large value estimates for Dirichlet polynomials with characters
+and zero density of Dirichlet \(L\)-functions},
+\href{https://arxiv.org/html/2507.08296v2}{arXiv:2507.08296v2}.
+\bibitem{Helfgott} H. A. Helfgott, \emph{The ternary Goldbach problem},
+Part IV, \href{https://webusers.imj-prg.fr/~harald.helfgott/anglais/PartIV.pdf}{author's manuscript}.
+\bibitem{v163} Z. Shen, \emph{Frequency packets for reflected cofactor
+pairs}, Part IV research manuscript, 2026.
+\end{thebibliography}
+\end{document}

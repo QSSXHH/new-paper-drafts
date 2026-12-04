@@ -17,17 +17,17 @@
 | 05 | 大进制下带数字条件的陈氏定理 | v1.0.1 | [76](<05_大进制下带数字条件的陈氏定理（原05与原08合并）/chen_digital_conditions_large_bases_v1.0.1_submit.pdf>) | L4，可能 L3 | 两篇原文各经两席核对，合并衔接已二读。 |
 | 06 | Zeckendorf 数字和的陈氏定理 | v0.2.3 | [37](<06_Zeckendorf数字和的陈氏定理/zeckendorf_chen_v0.2.3_submit.pdf>) | L3 | 关键模块独立重推，未发现缺口，把握约八成。v0.2.3 只改表述。 |
 | | ***B2/B3 层：两侧数字条件*** | | | | |
-| 07 | 自动序列的 Goldbach 问题 III：两侧 Thue–Morse 条件 | v1.1 | [134](<07_自动序列的Goldbach问题III：两侧Thue-Morse条件（C2）/goldbach_automatic_III_C2_v1.1_submit.pdf>) | L3 | 主要定理两席核对。冲 L2（每个 N 的固定 r）的路线挂起。 |
+| 07 | 自动序列的 Goldbach 问题 III：两侧 Thue–Morse 条件 | v1.2 | [135](<07_自动序列的Goldbach问题III：两侧Thue-Morse条件（C2）/goldbach_automatic_III_C2_v1.2_submit.pdf>) | L3 | 主要定理两席核对。v1.2 按 Dirichlet GRH 已是定理改写，Theorem L（每个 N 的两侧 p+P_{O(log log N)}）等结论成为无条件。冲 L2（每个 N 的固定 r）的路线挂起。 |
 | 08 | Zeckendorf 数字和两侧条件的 Goldbach 问题 | v0.5.1 | [27](<08_Zeckendorf数字和两侧条件的Goldbach问题/zeckendorf_twosided_goldbach_v0.5.1_submit.pdf>) | L4–L5 | 全文两席核对。 |
 | 13 | 自动序列的 Goldbach 问题 IV：两侧条件的陈氏定理 | v1.3.0 | [96](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.3.0.pdf>) | L2 候选 | 带内单段对任意起点成立（中间段关上），另有锁定族逆命题、任意有限群的前向检验与无界记忆的 (CW)；新内容三席冷读；待专家审。 |
 | | ***系列之外的短文*** | | | | |
 | 09 | 近似 Cantor 素数 | v2.2.1 | [13](<09_近似Cantor素数/approx_cantor_primes_v2.2.1.pdf>) | 约 L5 | 主体已核对，一处只有梗概。 |
 | 10 | Thue–Morse 导数的 Fourier 性质 | v1.1.1 | [6](<10_Thue-Morse导数的Fourier性质（短文）/tm_derivative_fourier_v1.1.1.pdf>) | L5–L6 | 两席核对。 |
-| 11 | 自动条件下的素数：Linnik–Goldbach 与 PS 素数 | v0.2 | [36](<11_自动条件下的素数：Linnik–Goldbach与PS素数（题目待定）/automatic_primes_linnik_ps_v0.2_submit.pdf>) | L5（合并后可能 L4） | 两部分各经两席核对，衔接已二读。 |
+| 11 | 自动条件下的素数：Linnik–Goldbach 与 PS 素数 | v0.3 | [36](<11_自动条件下的素数：Linnik–Goldbach与PS素数（题目待定）/automatic_primes_linnik_ps_v0.3_submit.pdf>) | L5（合并后可能 L4） | 两部分各经两席核对，衔接已二读。v0.3 按 Dirichlet GRH 已是定理改写，Linnik–Goldbach 部分成为无条件。 |
 | | ***新项目*** | | | | |
 | 12 | Ostrowski 数字与陈氏定理 | 核心稿 | [138](<12_Ostrowski进位谱隙与共振/研究记录/核心稿/核心稿_第01至22章_逐偶陈氏与极薄物理片.pdf>)（原稿 [325](<12_Ostrowski进位谱隙与共振/ostrowski_carry_spectral_gap.pdf>)，证明卷 [560](<12_Ostrowski进位谱隙与共振/chen_exact_rosser_proof_v1.01.pdf>)） | L2 候选 | 核心主链已独立重推，现行 §6–7 和外部输入待终读，由 GPT 维护。 |
 
-2026-12-04 经用户批准安装：04 v2.0.1、新篇 13（IV v1.0.1）、06 v0.2.3。旧版备份在 `chen-claude-team/lead/snapshots/p04_v1.9.1_p06_v0.2.2_before_split_install_2026-12-04/`。同日稍后换为 04 v2.0.2（补摘要；04 自己的四部分由 Part I–IV 改称 Part A–D，避免与系列编号混淆）和 13 v1.0.2（引言补一个条件），只改表述。2026-12-04 07:22 GMT 经用户批准装 13 v1.1.0，v1.0.2 备份在 `chen-claude-team/lead/snapshots/p13_v1.0.2_before_v110_install_2026-12-04/`。12:53 GMT 经用户批准装 13 v1.2.0，v1.1.0 备份在 `chen-claude-team/lead/snapshots/p13_v1.1.0_before_v120_install_2026-12-04/`。15:33 GMT 经用户批准装 13 v1.3.0，v1.2.0 备份在 `chen-claude-team/lead/snapshots/p13_v1.2.0_before_v130_install_2026-12-04/`。
+2026-12-04 经用户批准安装：04 v2.0.1、新篇 13（IV v1.0.1）、06 v0.2.3。旧版备份在 `chen-claude-team/lead/snapshots/p04_v1.9.1_p06_v0.2.2_before_split_install_2026-12-04/`。同日稍后换为 04 v2.0.2（补摘要；04 自己的四部分由 Part I–IV 改称 Part A–D，避免与系列编号混淆）和 13 v1.0.2（引言补一个条件），只改表述。2026-12-04 07:22 GMT 经用户批准装 13 v1.1.0，v1.0.2 备份在 `chen-claude-team/lead/snapshots/p13_v1.0.2_before_v110_install_2026-12-04/`。12:53 GMT 经用户批准装 13 v1.2.0，v1.1.0 备份在 `chen-claude-team/lead/snapshots/p13_v1.1.0_before_v120_install_2026-12-04/`。15:33 GMT 经用户批准装 13 v1.3.0，v1.2.0 备份在 `chen-claude-team/lead/snapshots/p13_v1.2.0_before_v130_install_2026-12-04/`。16:10 GMT 经用户批准装 07 v1.2 与 11 v0.3（把用到 Dirichlet GRH 的结论改写为无条件），旧版备份在 `chen-claude-team/lead/snapshots/p07_v1.1_p11_v0.2_before_grh_install_2026-12-04/`。
 
 ## 第 12 篇 · Ostrowski 数字与陈氏定理
 
@@ -164,6 +164,8 @@ Claude 03:49 GMT 回传 U3 的新 Type I 可读取模数尺度以下的窗口。
 **同一素数上的移动数位局部高斯。** 由簇频率比较 \(O(\log L)\) 阶内部矩，真素数的逐点统计有可递推移动协方差的高斯主项，误差 \(O(L^{-d/2-1/10})\)。临界数位模为 \(m\asymp\sqrt L\)。二进交替偏移的真实相关系数趋于 \(-1/3\)。列 L2 工具候选。 [5 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/prime_shifted_digit_local_limit.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/prime_shifted_digit_local_limit.tex) · [带进位协方差复算](../研究接手/二读/v139_local_limit_replay.py) · [独立复核及先例](../研究接手/二读/v129_v139_换席复放.md)
 
 **第 13 篇 V2 数位统计合编。** 25 页，新增大模偶类的一侧完整二进逐值，以及三项以上素数线性方程的逐目标全长统计。 [25 页 V2 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/goldbach_automatic_IV_v2_digit_statistics.pdf) · [V2 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/goldbach_automatic_IV_v2_digit_statistics.tex) · [本轮换席入口](../研究接手/二读/v134_v145_换席复放.md)
+
+**真双余因子的整条差频带。** 在原大二幂目标的平方范数中，真半素数配对的完整平移差频同余类可获幂节省。余因子使用实宽数字胞，物理频域周期保留固定外因子的自然范数。两个余因子都取实际粗糙合数时同一频带仍可消去至小量，剩余差频项的累积待估。 [6 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/primitive_high_crt_cofactor_frequency_packets.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/primitive_high_crt_cofactor_frequency_packets.tex) · [复算](../研究接手/二读/v163_prime_cofactor_frequency_replay.py) · [换席复放](../研究接手/二读/v152_v163_换席复放.md)
 
 **真半素数的条件余因子转移。** 固定分离尺度的真实外素因子，保留原大二幂目标类与数字反射。余因子尺度的逐模估计和真外素因子导子平均，给正对数面积内的标量混项幂节省。原组合模数可达 \(X^2\) 量级，剩同一真实线性关系上的双粗糙合数相关。 [6 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/primitive_high_crt_separated_cofactor_transfer.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/primitive_high_crt_separated_cofactor_transfer.tex) · [复算](../研究接手/二读/v162_prime_separated_cofactor_replay.py) · [换席复放](../研究接手/二读/v151_v162_换席复放.md)
 
