@@ -9,7 +9,7 @@
 | 编号 | 文章 | 版本 | 页数 | 档次 | 现状 |
 |---|---|---|---|---|---|
 | | ***A 层：素数加带数字条件的整数，或几乎所有 N*** | | | | |
-| 01 | 自动序列的 Goldbach 问题 I（根文章） | v0.7.2 | [53](<01_自动序列的Goldbach问题I（起始性文章）/goldbach_automatic_I.pdf>) | 目标 L3 | 全文两席核对（含新 §6）。 |
+| 01 | 自动序列的 Goldbach 问题 I（根文章） | v0.7.3 | [53](<01_自动序列的Goldbach问题I（起始性文章）/goldbach_automatic_I.pdf>) | 目标 L3 | 全文两席核对（含新 §6）。v0.7.3 只把 §6 标题改为 "Proof of Theorem C"。 |
 | 02 | Zeckendorf 数字和的二元 Goldbach 型渐近式 | v1.1.1 | [12](<02_Zeckendorf数字和的二元Goldbach型渐近式/zeckendorf_binary_v1.1.1_submit.pdf>) | L5 | 两席核对，未发现错误。 |
 | 03 | 分形 Goldbach：素数加缺位数字整数 | v3.1.1 | [15](<03_分形Goldbach（十进制缺位数字）/missing_digit_goldbach_v3.1.1.pdf>) | L4–L5 | 两席核对。 |
 | | ***B1 层：每个 N 的 p+P₂，一侧数字条件*** | | | | |
@@ -84,7 +84,11 @@
 
 **互素底三阶段的尖锐高偶矩。** 在互素整数底 \(p<q\) 的低—高—低三段里，第一段先把相位限制在短窗。对两组平移有理格的近交点作差，由 Schlickewei 乘积定理计数，补足频带交叠的节省并恢复锐指数 \(\log p\)。连续整数底足够大时，按词计数有幂次小的双素数异常质量，并给指数多个互异偶目标。列优先 L2 研究候选。 [6 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/coprime_recurrence_moments.pdf#page=2) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/coprime_recurrence_moments.tex) · [独立二读](../研究接手/二读/v121_coprime_moment_audit.md) · [切换与有理格复算](../研究接手/二读/v121_coprime_moment_audit_check.py)
 
-**共享素因子的乘法谱投影。** 三处主乘法分量整体可扣；非主字符精确转为加性卷积。在真实共享素数上，每个约 \(N^{3/5}\) 维的谱陪集在全自然频带有固定幂节省。跨谱块的有符号总和及互素右模中心项仍待，两侧完整数位权的模数门槛仍为 \(2/3\)。 [4 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/shared_prime_mellin_projections.pdf#page=1) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/shared_prime_mellin_projections.tex) · [局部公式与边界](../研究接手/二读/v141_triple_shared_mellin.md) · [分圆与指数复算](../研究接手/二读/v141_triple_shared_mellin.py) · [换席入口](../研究接手/二读/v131_v141_换席复放.md)
+**互素右模的锐短商与全本原分解。** 带原短商截口的单素数均值可整体扣去，任一侧非全本原贡献相对预算有 \(K^{-9/175+\epsilon}\) 节省。剩余两侧均全本原；真模相干模型检验只用本原支持和局部 Fourier 界的限制。 [3 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/primitive_coprime_shift_gram.pdf#page=1) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/primitive_coprime_shift_gram.tex) · [原短商、投影与边界](../研究接手/二读/v144_triple_coprime_primitive.md) · [本原零轴与互反复算](../研究接手/二读/v144_triple_coprime_primitive.py) · [换席入口](../研究接手/二读/v133_v144_换席复放.md)
+
+**物理位移二范扣除全部共享素因子模对。** 两次 Poisson 把真实位移化成中心三因子差。新物理二范中全部共享右模对相对目标节省 \(H^2/N\)，并可在原标量中扣掉真短商与匹配中心。互素右模中心差仍缺 \(H^2\)。 [3 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/physical_shift_gram_shared_pairs.pdf#page=1) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/physical_shift_gram_shared_pairs.tex) · [物理量词和剩余估计](../研究接手/二读/v143_triple_physical_shared.md) · [精确恒等式复算](../研究接手/二读/v143_triple_physical_shared.py) · [换席入口](../研究接手/二读/v132_v143_换席复放.md)
+
+**共享素因子的乘法谱投影。** 三处主乘法分量整体可扣；非主字符精确转为加性卷积。在真实共享素数上，每个约 \(N^{3/5}\) 维的谱陪集在全自然频带有固定幂节省。原单完成的跨块有符号总和与互素中心项属于这条谱方法的剩余量。 [4 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/shared_prime_mellin_projections.pdf#page=1) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/shared_prime_mellin_projections.tex) · [局部公式与边界](../研究接手/二读/v141_triple_shared_mellin.md) · [分圆与指数复算](../研究接手/二读/v141_triple_shared_mellin.py) · [换席入口](../研究接手/二读/v131_v141_换席复放.md)
 
 **共享素因子的秩二变换与两类节省。** 在真实 \(q_1=su,q_2=sv\) 上，共享局部和化成 Kloosterman 核和补项。完整自然非零频段内，补项为 \(O_\epsilon(K^{5/2+\epsilon})\)，一侧交叉可除项为 \(O_\epsilon(K^{11/4+\epsilon})\)。全单位核心仍需实际带符号平均。 [3 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/shared_prime_correlations_three_factor_fold.pdf#page=1) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/shared_prime_correlations_three_factor_fold.tex) · [解析接口和边界](../研究接手/二读/v140_triple_shared_prime.md) · [精确变换复算](../研究接手/二读/v140_triple_shared_prime.py) · [换席复放](../研究接手/二读/v130_v140_换席复放.md)
 
@@ -145,11 +149,23 @@ Claude 03:49 GMT 回传 U3 的新 Type I 可读取模数尺度以下的窗口。
 
 ## 第 13 篇 · 自动序列的 Goldbach 问题 IV：两侧条件的陈氏定理
 
+**版本判断。** 第 13 篇 V1 以现行 v1.1.0 为准。64 页，两侧陈氏定理、中央混合带与有限记忆反射判据已合稿。所用第 04 篇陈氏工具按 v2.0.2 固定。V2 主线为折频乘子和大模目标类里的两真素数精确统计。 [V1 PDF（64 页）](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.1.0.pdf) · [V1 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.1.0.tex) · [V2 核心研究稿](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/folded_digit_multipliers_past_two_thirds.pdf) · [本轮换席复放](../研究接手/二读/v132_v143_换席复放.md)
+
 **中央混合带的逐偶陈氏表示。** 整条带只需有固定比例混合位，允许集中成小簇。不同斜率的取窗用同一子段，在原筛级得到两侧数位 \(p+P_2\)。上下可同时有长死窗。非合格目标数可取 \(O(X^{1-\gamma})\)，任意固定 \(0<\gamma<\delta\)。列 L2 工具候选。 [4 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/central_mixing_band_chen.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/central_mixing_band_chen.tex) · [独立审读](../研究接手/二读/v135_central_adjacent_coldread.md) · [复算](../研究接手/二读/v135_central_check.py) · [换席复放](../研究接手/二读/v125_v135_换席复放.md)
 
 **移动数位相的二次素数傅里叶界。** 逐偏移精确核弱传播和实频 Fourier 输入，在线性素数和保留 \(\exp(-c\rho^2\log X)\) 乘对数代价。典型分隔偏移下重复相同统计亦适用。三个真素数的相容模式模可达 \((\log X)^{1/2-\varepsilon}\)。 [4 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/quadratic_fourier_transfer_moving_digits.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/quadratic_fourier_transfer_moving_digits.tex) · [量词、前沿与复放](../研究接手/二读/v129_v139_换席复放.md)
 
 **同一素数上的移动数位局部高斯。** 由簇频率比较 \(O(\log L)\) 阶内部矩，真素数的逐点统计有可递推移动协方差的高斯主项，误差 \(O(L^{-d/2-1/10})\)。临界数位模为 \(m\asymp\sqrt L\)。二进交替偏移的真实相关系数趋于 \(-1/3\)。列 L2 工具候选。 [5 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/prime_shifted_digit_local_limit.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/prime_shifted_digit_local_limit.tex) · [带进位协方差复算](../研究接手/二读/v139_local_limit_replay.py) · [独立复核及先例](../研究接手/二读/v129_v139_换席复放.md)
+
+**第 13 篇 V2 数位统计合编。** 17 页，含大模折频乘子、分散位置与固定混底全长逐值三项主要定理。 [17 页 V2 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/goldbach_automatic_IV_v2_digit_statistics.pdf) · [V2 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/goldbach_automatic_IV_v2_digit_statistics.tex) · [各章换席入口](../研究接手/二读/v133_v144_换席复放.md)
+
+**幂模目标类的精确分散数位与奇偶模型。** 每个固定底数的 \(D=q^h\le X^\vartheta,\ \vartheta<253/347\) 可同时固定两边一小比例的分散位。两组位置不交时有精确乘法密度。二进制的低字加选定高位有精确联合律。正权奇偶模型说明完整数位权还需素数自身的关联估计。 [5 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/digit_position_masks_in_large_goldbach_classes.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/digit_position_masks_in_large_goldbach_classes.tex) · [独立核读](../研究接手/二读/v144_digit_position_mask_independent_review.md) · [位掩码、低分母与奇偶复算](../研究接手/二读/v144_digit_position_mask_replay.py) · [量词与换席](../研究接手/二读/v133_v144_换席复放.md)
+
+**两个固定底数的全长数位和逐值计数。** 高阶目标矩化为各自同底的移位相关。同步进位的复数矩母函数支付中心化混合项，得到真双素数的完整二进、三进数位和精确计数。每个 \(D\le\exp(B(\log X)^{1/100})\) 的指定目标类有伸缩指数小的比例例外。推论覆盖加性核平凡的固定单轨有限记忆。 [7 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/full_word_mixed_base_local_limit.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/full_word_mixed_base_local_limit.tex) · [独立解析核读](../研究接手/二读/v144_full_word_mixed_base_independent_review.md) · [卷积矩、复合进位与素数复算](../研究接手/二读/v144_full_word_mixed_base_replay.py) · [范围与换席](../研究接手/二读/v133_v144_换席复放.md)
+
+**折频乘子把完整数位权推进到三分之二以上。** 主行对原余类作大筛，商字乘子的 Fourier 一范数只支付折频误差。足够大的固定底数及分段仿射数位表给任意固定 \(\vartheta<253/347\) 的幂节省与两真素数完整数位逐值计数。原模可取 \(X^{18/25}\)。任意固定底数覆盖中央定宽盒；指定低字搭配的逐值定理另在搭配上平均。列优先 L2 工具候选。 [7 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/folded_digit_multipliers_past_two_thirds.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/folded_digit_multipliers_past_two_thirds.tex) · [独立解析核读](../研究接手/二读/v143_folded_digit_multiplier_independent_review.md) · [主行、进位与移格复算](../研究接手/二读/v143_folded_digit_multiplier_replay.py) · [一手对照与换席](../研究接手/二读/v132_v143_换席复放.md)
+
+**混底两边半字逐值与全长联合中心律。** 两个互素底的低字可各取一半，或取 \(\gamma_1+\gamma_2\le1\)、各 \(\gamma_i<253/347\)，给双方同时精确值。包含二进、三进数字和。全长固定偏移通过加权近频匹配和 Matveev 聚簇得到联合中心极限定理。全长逐值仍需扩大数字频率的比较范围。 [5 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/weighted_mixed_base_prime_pairs.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/weighted_mixed_base_prime_pairs.tex) · [独立混底冷读](../研究接手/二读/v143_weighted_mixed_base_independent_review.md) · [混底与真素数复算](../研究接手/二读/v143_weighted_mixed_base_replay.py) · [量词与换席](../研究接手/二读/v132_v143_换席复放.md)
 
 **幂模偶类的真双素数逐值计数。** 指定任一相容偶数类，\(D=q^h\le X^\vartheta\)，任意固定 \(\vartheta<2/3\)。两边精确数位统计有联合高斯与相容格主项，共用 \(O_A((X/D)e^{-A L^\delta})\) 的目标例外集。二进制 \(N\equiv 2^h-2\pmod{2^h}\) 给出 \(-h/L+O(1/L)\) 的主项相关。列优先 L2 工具候选。 [6 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/digit_local_limit_in_power_target_classes.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/digit_local_limit_in_power_target_classes.tex) · [独立冷读](../研究接手/二读/v142_power_target_independent_review.md) · [进位、CRT 与协方差复算](../研究接手/二读/v141_power_target_replay.py) · [量词与换席](../研究接手/二读/v131_v141_换席复放.md)
 

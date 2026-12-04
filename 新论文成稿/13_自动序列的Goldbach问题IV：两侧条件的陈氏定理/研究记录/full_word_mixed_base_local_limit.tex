@@ -1,0 +1,531 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{An exact local law for full digit sums on mixed-base prime pairs}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We obtain the joint local Gaussian law for prescribed full digit
+sums of two prime summands in fixed bases, including bases two and
+three, with independently prescribed translated or reflected words.
+The exceptional proportion is stretched exponentially small, also
+in each prescribed target class of corresponding size. The proof
+passes from a target moment to shift correlations in each base
+separately. Uniform carry contraction estimates the centered
+integer shift correlations, and a narrow circle separates the
+frequencies within each individual base.
+\end{abstract}
+
+\section{Statement}
+
+Fix integers \(q_1,q_2\ge2\). Put \(L=\log X\),
+\(K_i=\lceil\log_{q_i}X\rceil\), \(M_i=q_i^{K_i}\), and
+\[
+ w_i(n)=(a_i+\epsilon_i n)\bmod M_i,\qquad
+ T_i(n)=s_{q_i}(w_i(n)),\qquad \epsilon_i\in\{-1,1\}.
+\]
+Represent the residue \(w_i\) in \([0,M_i)\). The offsets \(a_i\)
+may depend on \(X\) and are fixed across the targets. On side \(i\)
+fix an interval \(I_i\subset[2,X)\) and a reduced progression
+\(b_i\bmod Q_i\) of bounded modulus. Partition each side by the
+integer \(t_i=(a_i+\epsilon_i n-w_i(n))/M_i\) and by reduced
+classes \(c_i\bmod(q_i-1)\). There are at most two wrap intervals
+on each side when \(0\le a_i<M_i\). The omitted primes dividing
+\(q_i-1\) contribute only \(O(1)\) representations to each target.
+Write \(\mathcal C\) for a pair of resulting prime cells, with
+combined progression conditions. Set
+\[
+ \mu_i=K_i(q_i-1)/2,\qquad \Gamma_i=\frac{K_i}{L}\frac{q_i^2-1}{12},
+ \qquad
+ \chi_{\mathcal C}(y_1,y_2)=\prod_{i=1}^2(q_i-1)
+       1_{y_i\equiv a_i+\epsilon_i c_i-t_i\ (q_i-1)}.
+\]
+Let \(g_\Gamma\) be the centered Gaussian density of variance
+\(\Gamma\). Let \(\mathfrak S_{\mathcal C}(N)\) be the usual
+ordinary binary singular product with the progression restrictions
+of \(\mathcal C\), and let \(J_{\mathcal C,\log}(N)\) integrate
+\((\log u\log(N-u))^{-1}\) over the real interval overlap.
+
+\begin{theorem}\label{thm:main}
+Put \(\kappa=1/100\). There are \(c,\eta>0\) such that, outside
+\(O(X\exp(-c L^\kappa\log L))\) even targets \(4\le N\le2X\),
+the number of ordered prime pairs with \(p_1+p_2=N\), in the
+original intervals and classes and with \(T_i(p_i)=y_i\), is
+\[
+ \frac1L\prod_{i=1}^2g_{\Gamma_i}\left(\frac{y_i-\mu_i}{\sqrt L}\right)
+      \sum_{\mathcal C}\chi_{\mathcal C}(y_1,y_2)
+                         \mathfrak S_{\mathcal C}(N)J_{\mathcal C,\log}(N)
+        +O(XL^{-3-\eta}).
+ \tag{1}\label{eq:main}
+\]
+The exceptional set is uniform in all exact values. For each fixed
+\(A,B>0\) and each specified class modulo \(D\le\exp(BL^\kappa)\),
+its intersection with that class has size
+\(O_{A,B}((X/D)\exp(-A L^\kappa))\). The logarithmically weighted
+formula replaces \(J_{\mathcal C,\log}\) by the unweighted overlap
+\(J_{\mathcal C}\) and has error \(O(XL^{-1-\eta})\).
+Any specified subset of at least \(X\exp(-B L^\kappa)\) targets
+has the same exceptional proportion \(O_{A,B}(\exp(-A L^\kappa))\).
+The ordinary prime input uses the public Dirichlet \(7/8\) statement
+\cite{seven}.
+\end{theorem}
+
+For \(q_1=2,q_2=3\), the binary side has no lattice factor, and
+the ternary factor is two on the parity of its wrap cell. If the
+offset on that side is zero and the sign is positive, the parity is
+odd for odd prime arguments. A positive local overlap \(\gg X\) in
+a compatible cell gives a positive asymptotic on a fixed central
+range of prescribed values. We prove the result for the larger
+family of offsets and both signs directly.
+
+For a finite example, take \(X=3^{25}\), with primes
+\(p_1=423644304739\) and \(p_2=508373165803\).
+Their sum is \(932017470542\). The full 40 binary places of
+\(p_1+17\) have digit sum \(18\). The full 25 ternary places of
+\((43-p_2)\bmod 3^{25}\) have digit sum \(21\). The second wrap
+index is \(-1\), and its parity agrees with \eqref{eq:main}.
+
+\section{Passing to one-base correlations}
+
+Write \(m=2\lfloor L^\kappa/2\rfloor\) and \(H=\lfloor\sqrt L\rfloor\).
+For large \(X\), \(m\ge2\). Set \(P=\exp(c_0H/m)\), with a small
+fixed \(c_0>0\). For a prime cell let \(v(n)\) denote its weight
+\(\log n\) on the primes and zero elsewhere, and
+\(S(\alpha)=\sum_n v(n)\e(\alpha n)\).
+Ordinary major arcs with reduced denominator \(r\le P\) have narrow
+radius \(P/(rX)\). The usual Vaughan bound gives
+\(\sup_{\mathrm{minor}}|S|\ll X\exp(-cH/m)\), uniformly on the
+intervals and fixed progressions \cite[Section~2]{binary}.
+On a major arc at \(a/r\) the model is a unit average times
+\(V(\beta)=\int_I\e(\beta t)\,dt\), with absolute coefficient
+\(\le1/\varphi(r)\) and error \(O(PX^{7/8+\varepsilon})\), as in
+\cite[Section~2]{binary}. Both bounds hold for negative arguments.
+
+For \(p=2m/(m-1)\), these estimates imply
+\begin{equation}\label{eq:restriction}
+                         \|S\|_p^p\ll m X^{p-1}.
+\end{equation}
+On the minor arcs use \(\|S\|_2^2\ll XL^C\) and the supremum
+to power \(p-2\), since \(\exp(-cH/m^2)L^C=o(1)\).
+The major arc error contributes at most
+\(O((P^2/X)(PX^{7/8+\varepsilon})^p)\). The model contributes
+\(\ll X^{p-1}\sum_{r\ge1}\varphi(r)^{1-p}\ll mX^{p-1}\).
+Indeed for \(s=p-1>1\) this sum is
+\(\zeta(s)\prod_\ell(1-\ell^{-s}+(\ell-1)^{-s})\), with the
+product uniformly bounded for \(1<s\le3\).
+
+For \(\mathbf h=(h_1,\ldots,h_{m-1})\), \(h_0=0\), and a vector
+of functions \(f_j\) define
+\[
+ C_{f_0,\ldots,f_{m-1}}(\mathbf h)=
+           \sum_n\prod_{j=0}^{m-1} f_j(n+h_j),\qquad C_v=C_{v,\ldots,v}.
+\]
+The shift Fourier transform is the product of \(m\) ordinary
+transforms at \(\boldsymbol\alpha=(\alpha_1,\ldots,\alpha_{m-1})\)
+and \(\alpha_0=-\sum_{j>0}\alpha_j\). Generalized Young applied to
+\(|S|^2\) on \(\T\), followed by \eqref{eq:restriction}, gives
+\begin{equation}\label{eq:c0}
+            \|C_v\|_2\ll (C m)^{(m-1)/2}X^{(m+1)/2}.
+\end{equation}
+For even \(m\) write \(C_f^{\rm alt}\) for the correlation with
+\(f_j=f\) at even \(j\) and \(f_j=\overline f\) at odd \(j\).
+Expansion of the target moment and the substitution
+\(n_j=n_0+h_j\) give the exact identity
+\begin{equation}\label{eq:momentid}
+          \|f*g\|_m^m=\sum_{\mathbf h}
+                         C_f^{\rm alt}(\mathbf h)C_g^{\rm alt}(-\mathbf h).
+\end{equation}
+Thus a target moment only requires each side's ordinary additive
+frequencies in its own base.
+
+\section{The one-base analytic transfer}
+
+On this section's single side write \(q,K,M=q^K,a,\epsilon\) for
+its fixed base data. Let \(T^\circ\) retain the digits at positions
+\(H\le r<K-H\) in the word, and let \(\mu^\circ\) be its uniform
+mean. Set
+\[
+ F_u(n)=\e(u(T^\circ(n)-\mu^\circ)/\sqrt L),\qquad
+ \phi_u=\E_U\e(u(s_q^\circ(U)-\mu^\circ)/\sqrt L),
+ \qquad B_u=(F_u-\phi_u)v,
+\]
+where \(U\) is uniform modulo \(M\), and \(s_q^\circ\) is the
+same interior statistic applied to a word. Put
+\(U_j=U+\epsilon h_j\bmod M\). Define the integer carrier correlation
+\(c^{\rm alt}_u(\mathbf h)\) as the expectation of
+\(\prod_j (\e(u(s_q^\circ(U_j)-\mu^\circ)/\sqrt L)-\phi_u)\),
+conjugating the odd factors.
+
+\begin{lemma}\label{lem:transfer}
+For any fixed \(C_1>0\), uniformly on \(|u|\le C_1\sqrt{m\log L}\),
+\[
+   \|C_{B_u}^{\rm alt}-C_v c^{\rm alt}_u\|_{\ell^2_{\mathbf h}}
+                       \ll X^{(m+1)/2}e^{-m^2\log L}.
+\]
+\end{lemma}
+
+\begin{proof}
+First transfer any product of \(k\) interior digit factors on the
+\(m\) tracks, with \(k\ll m^3\log L\). Pool positions and cluster
+at gaps greater than \(\Delta=\lfloor H/10\rfloor\). In a cluster
+with first digit \(d\) and last digit \(b-1\), take the Fourier
+expansion on each track, all lifted to period \(q^b\). A track
+product involving \(k'\) factors has variation
+\(\ll C^{k'}(k'+1)q^{b-d}\), and the total Fourier one-norm across
+all tracks and clusters is \(\le (CL)^k\). Forbidding a nonzero
+cluster sum with reduced denominator dividing \(q^{\lfloor d-\Delta/2\rfloor}\)
+costs \(\exp(-cH+O(k\log L+\log m))\) in coefficient mass.
+Here is the numerator count. If the sum of the centered numerators
+is a nonzero multiple of \(Q'=q^{b-\lfloor d-\Delta/2\rfloor}\)
+modulo \(q^b\), one track has \(|h|\ge Q'/m\). For a chosen
+track and all the other numerators fixed, the selected track lies
+in one class modulo \(Q'\). The normalized Fourier bound from
+variation reduces its tail sum to
+\(\ll_m C^{k'}(k'+1)q^{b-d}L/Q'\), with the factor depending on
+\(m\) at most linear. Sum over the \(m\) choices of track.
+The exact zero cluster sums are retained.
+
+The highest cluster with a remaining nonzero sum supplies a prime
+valuation of the total reduced denominator greater than all lower
+periods. This uses the gap \(\Delta\), since the largest lower end
+is at most \(d-\Delta+1\). The total frequency is then nonzero
+and has denominator between \(\exp(cH)\) and \(q^{K-H}\).
+If all \(m\) shifted ordinary factors were major, the total
+frequency would be within \(mP/X\) of a rational of denominator
+at most \(P^m\). Equality is impossible by the lower bound.
+Distinctness gives separation at least \(1/(q^{K-H}P^m)>mP/X\)
+with \(c_0\) small. For every such tuple one shifted factor is
+minor. Split into at most \(m\) regions by a minor factor, and
+integrate the squares of all others. After removing any one of
+the forms \(\alpha_1,\ldots,\alpha_{m-1},-\sum\alpha_j\), the
+remaining forms give a unimodular change of torus coordinates.
+The resulting shift coefficient two-norm is
+\[
+       \ll X^{(m+1)/2}\exp(-cH/m+O(m\log L)).
+\]
+For a zero total frequency, translating the \(m-1\) angles gives
+exactly \(C_v(\mathbf h)\e(\sum_j\beta_jh_j)\), the same phase
+as the integer expectation. Deleted coefficients cost at most
+their Fourier mass times the trivial product norm. After summing
+the positions of the \(k\) factors, and centering or rescaling,
+the shift norm of the raw moment error remains
+\(\ll X^{(m+1)/2}\exp(-c'H/m)\), because
+\(k\log L+m\log L=o(H/m)\). This comparison includes every
+shift, with no lower-bound condition on \(C_v(\mathbf h)\).
+
+To pass to phases, expand the alternating centered product as
+a sum of at most \(2^m\) phases of signed sums over subsets of the
+tracks. The even moments of each normalized uniform digit sum
+are \(\le(Cj)^j\) at order \(2j\), by independence of its individual
+digits. By Minkowski the signed sum of at most \(m\) such statistics
+has moment \(\le(Cm^2j)^j\). Taylor expansion through order
+\(2j-1\), with \(j=\lceil C_2m^3\log L\rceil\), has remainder
+bounded in shift norm by
+\[
+ \frac{|2\pi u|^{2j}}{(2j)!}
+ \left[(Cm^2j)^j\|C_v\|_2+X^{(m+1)/2}e^{-c'H/m}\right].
+\]
+This bound holds for the prime phase using the raw even moment
+comparison, and for the integer expectation using its moment alone.
+With \(C_2\) larger than a constant times \(C_1^2\), the first term
+saves \(e^{-cj}\) before the factor \((Cm)^{(m-1)/2}\) from
+\eqref{eq:c0}. The moment discrepancy and its Taylor coefficients
+save \(e^{-cH/m+O(j\log L)}\). Both savings absorb \(2^m\) and
+give the stated norm.
+\end{proof}
+
+\section{The centered integer shift correlation}
+
+Let \(W_j=s_q^\circ(U_j)-\mu^\circ\) for the \(m\) shifts above.
+For all but \(O(X^{m-1}\exp(O(m)-cL^{1/10}))\) vectors
+\(\mathbf h\in[-X,X]^{m-1}\),
+\begin{equation}\label{eq:cov}
+                 |\operatorname{Cov}(W_j,W_k)|\le L^{11/20}
+                       \quad(j\ne k).
+\end{equation}
+For one difference \(h\), digits at different positions in the
+two words have zero cross covariance. To see this, condition on
+the input digits below the higher position; that higher digit,
+whether translated or original, is still uniform. At a given
+position \(r\), changing digit \(v<r\) of the offset can change
+the incoming carry with probability at most \((q-1)q^{v-r}\),
+by comparing the two threshold intervals on the uniform lower
+word. Changing the digit at \(r=v\) costs only a fixed constant.
+Thus the covariance sum has a bounded difference per digit of a
+uniform offset. Its mean is zero, by independence of \(U\) and
+\(U+h\) after averaging over all offsets. The bounded differences
+inequality gives a fraction \(O(\exp(-cL^{1/10}))\) of bad residues
+modulo \(M\asymp X\). For each pair of shifts, fix all but one
+coordinate and take the union over the \(m^2\) choices. This proves
+\eqref{eq:cov}. The argument uses the original full uniform input
+for the retained positions.
+
+We also require a uniform complex logarithm for the integer
+moment generating function. Group the input digits into blocks
+of length \(r=\lceil\log_q(8m)\rceil+1\). At zero parameter the
+transition matrix on the \(m\) carry bits is stochastic. Couple
+two initial carry vectors with the same uniform input block. In
+one coordinate the two possible incoming carries coalesce except
+at at most one input block value, and so the two output laws
+differ in total variation by at most \(m q^{-r}\).
+As an operator on complex row vectors of sum zero, its norm in
+one-norm is at most \(2m q^{-r}<1/4\): subtract a fixed row from
+all rows before taking the triangle inequality.
+
+For complex \(\mathbf z\) with \(\max_j|z_j|\le c/(m r)\), the
+weighted block transition matrix inserts \(\exp(\sum_j z_j W_{j,\rm block})\).
+Its difference from the stochastic matrix has row one-norm at
+most \(Cmr\max_j|z_j|\). Normalize the complex row after each
+transition to sum to one. A fixed small one-norm neighborhood
+of the real probability simplex is invariant: compare to its
+nearest real probability vector, contract the zero-sum difference
+by \(1/4\), and absorb the normalization perturbation by reducing
+\(c\). The total row mass before normalization differs from one
+by at most \(Cmr\max_j|z_j|<1/2\). On a final shorter block the
+same mass bound suffices. With the deterministic zero starting
+carry vector, the logarithm of the full expectation is the sum
+of the analytic logarithms of the block masses. Therefore
+\begin{equation}\label{eq:mgf}
+ G(\mathbf z)=\log\E\exp(\textstyle\sum_j z_jW_j)
+       \quad\text{is analytic on }\max_j|z_j|\le c/(mr),
+       \qquad |G(\mathbf z)|\ll L .
+\end{equation}
+
+Write \(G_S\) for its Taylor terms with support exactly
+\(S\subseteq\{0,\ldots,m-1\}\). Evaluate at
+\(z_j=(-1)^j 2\pi i u/\sqrt L\), with \(|u|\le C_1\sqrt{m\log L}\).
+For large \(X\), \(\max|z_j|\le L^{-1/2+\kappa}\) and the Cauchy
+bound in \eqref{eq:mgf} gives ratio
+\((mr/c)\max_j|z_j|\le L^{-0.46}\). For \(s=|S|\ge3\),
+\[
+  |G_S|\ll L(2L^{-0.46})^s\le L^{-s/10}.
+\]
+For \(s=2\), the quadratic term is at most
+\(L^{11/20}(\max |z_j|)^2\) by \eqref{eq:cov}. The remaining terms
+have total degree at least three and cost \(O(L(L^{-0.46})^3)\).
+Thus \(|G_S|\le L^{-|S|/10}\) for every \(|S|\ge2\) on the good
+shifts, uniformly in the moderate band.
+
+Factor out the product of the individual expectations in the
+expansion of the centered product. They are nonzero on this
+band by \eqref{eq:mgf}, and their moduli are at most one.
+The residual expression is
+\[
+ \sum_{J\subseteq[0,m)} (-1)^{m-|J|}
+           \exp\left(\sum_{S\subseteq J,\,|S|\ge2}G_S\right).
+\]
+An exponential term from a list of supports survives this
+inclusion--exclusion only when its union is all \(m\) coordinates.
+Its sum of support sizes is at least \(m\). Multiply the weight
+of each support by \(L^{|S|/20}\). Their new total weight is at
+most \(\sum_{s\ge2}\binom ms L^{-s/20}=o(1)\). The exponential
+sum of their absolute weights is bounded by two. Undoing the
+multipliers gives the uniform estimate
+\begin{equation}\label{eq:cent}
+                 |c^{\rm alt}_u(\mathbf h)|\le 2L^{-m/20}
+\end{equation}
+on the good shifts. At all shifts the direct bound is \(2^m\).
+
+\section{The mixed-base coefficients and inversion}
+
+Let \(R_0(N)\) be the ordinary weighted coefficient in a pair
+of cells, and let \(R^\circ_{\mathbf u}(N)\) insert both interior
+phases. Its difference from \(\phi_{1,u_1}\phi_{2,u_2} R_0(N)\)
+is the sum of \(B_{1,u_1}*(v_2 F_{2,u_2})\) and
+\(\phi_{1,u_1}v_1*B_{2,u_2}\). Apply \eqref{eq:momentid} with
+one centered side. The absolute other correlation is bounded by
+its ordinary nonnegative correlation. The error in
+Lemma~\ref{lem:transfer} is multiplied by \(\|C_v\|_2\) on the
+other side. On the good shifts use \eqref{eq:cent} and
+\eqref{eq:c0} on both sides. The resulting main bound for the
+\(m\)-th power is
+\[
+               \ll X^{m+1}(C m)^{m-1} L^{-m/20}.
+\]
+The bad shifts cost at most
+\(X^{m+1}\exp(O(m\log L)-cL^{1/10})\) by the trivial bound for
+both correlations. Hence uniformly for \(|u_i|\le C_1\sqrt{m\log L}\),
+\begin{equation}\label{eq:mixed}
+ \|R^\circ_{\mathbf u}-\phi_{1,u_1}\phi_{2,u_2}R_0\|_m
+                        \ll X^{1+1/m} L^{-1/30}.
+\end{equation}
+
+For the full words use the single-base linear prime phase gap of
+\cite[Theorem~1]{twist}. At angles \(\theta_i\) whose distance from
+\((q_i-1)^{-1}\Z/\Z\) is \(|u_i|/\sqrt L\), one obtains a prime
+exponential supremum \(\ll XL^C e^{-c u_i^2}\). With the other
+prime two-norm and Parseval this bounds the weighted target
+coefficient in two-norm by \(X^{3/2}L^C e^{-c u_i^2}\). Its
+pointwise norm is at most \(XL^2\). Interpolation to \(m\)-th
+power gives \(\ll X^{m+1}L^{2m+C} e^{-2c u_i^2}\).
+If at least one \(|u_i|>C_1\sqrt{m\log L}\), choose \(C_1\) large
+and integrate on the digit torus. The resulting \(\ell^m_N\) bound
+is \(\ll X^{1+1/m}L^{-4}\), by Minkowski. On the remaining peak
+neighborhoods of area \(O(m\log L/L)\), integrate
+\eqref{eq:mixed}. The bound for the integrated low-angle error
+is \(\ll X^{1+1/m}L^{-1-1/50}\).
+Markov yields a single exceptional set of size
+\(O(Xe^{-c m\log L})\) on which either integrated error can
+exceed \(XL^{-1-1/1000}\).
+
+We describe the endpoints and the resonances to complete the
+inversion. Write \(E_i(p)\) for the centered sum of the discarded
+first and last \(H\) digits. A bottom word fixes a residue
+modulo \(q_i^H\); a top word describes at most two intervals of
+length \(\asymp Xq_i^{-H}\) before restricting to the prime cell.
+Brun--Titchmarsh bounds their prime log weights by the uniform
+word masses up to a fixed constant after a factor \(X\), removing
+the finitely many base primes if necessary. Consequently the
+\(2j\)-th prime log-weighted moment of \(E_i\) is
+\(\ll X(CjH)^j\). In the original pair of cells set
+\(\mathcal E_i(N)=\sum_{p_1+p_2=N}v_1(p_1)v_2(p_2)|E_i(p_i)|\).
+The ordinary mean square of \cite[Section~2]{binary} gives
+\(R_0(N)\ll X L^{\kappa/4}\) off \(O(Xe^{-c\sqrt L})\) targets.
+Here the ordinary singular product is \(O((\log L)^C)\), by
+splitting its prime divisors at \(L\). Jensen with this ordinary
+upper bound and summing over both primes gives
+\[
+ \sum_{N\ {
+m good}}\mathcal E_i(N)^{2j}
+      \ll (X L^{\kappa/4})^{2j-1} X^2(CjH)^j.
+\]
+With \(j=\lceil L^{2\kappa}\rceil\), Markov gives
+\(\mathcal E_i(N)\ll X L^{1/4+2\kappa}\) off
+\(O(Xe^{-cL^{2\kappa}\log L})\) targets. The same error bound
+covers all subcells. Multiplying by \(|u|/\sqrt L\) and integrating
+over the peak neighborhoods restores the full centered phases
+with error \(O(XL^{-1-\eta})\), since the scaled radius is
+\(O(\sqrt{m\log L})\).
+
+On each wrap cell the resonance at \(j/(q_i-1)\) contributes
+the constant \(\e(j(a_i+\epsilon_i c_i-t_i)/(q_i-1))\), because
+\(s_{q_i}(w_i)\equiv w_i\pmod{q_i-1}\) and
+\(q_i^{K_i}\equiv1\pmod{q_i-1}\). Summing these peaks after
+inversion gives exactly \(\chi_{\mathcal C}\). The two interior
+integer means are independent. Their centered characteristic
+functions are powers of the individual digit factors. Taylor
+expansion of the logarithm gives the Gaussian with variance
+\(\Gamma_i\), with absolute error
+\(O((1+|u_i|)^3L^{-1/2}+(1+|u_i|)^2H/L)\) on the scaled band.
+Integrating this error also costs \(O(XL^{-1-\eta})\) on the good
+targets. The Gaussian tail beyond the band is exponentially small.
+
+The ordinary mean square for each of the finitely many cells
+replaces \(R_0(N)\) by \(\mathfrak S_{\mathcal C}(N)J_{\mathcal C}(N)\)
+with negligible additional error off a smaller exceptional set.
+This proves the weighted formula. Removing pairs with a prime
+below \(XL^{-10}\) costs at most \(O(XL^{-8})\) in weighted mass
+at each target. For the rest, \(\log p_i=L+O(\log L)\), so one
+can remove the log weights and replace \(J_{\mathcal C}/L^2\)
+by \(J_{\mathcal C,\log}\), with smaller error than in
+\eqref{eq:main}. All error estimates preceded the Fourier phase
+for the requested exact values. They therefore give a common
+exceptional set and uniformity in these values. Since
+\(m\asymp L^\kappa\), the claim in each specified target class
+follows by dividing the global exceptional count by \(X/D\).
+
+\section{Fixed finite-memory tables}
+
+\begin{corollary}\label{cor:memory}
+On each side replace the ordinary digit sum by the sum of a fixed
+table \(g_i:\{0,\ldots,q_i-1\}^{R_i+1}\to\Z^{d_i}\) over the
+consecutive windows of the same single translated or reflected
+word. Suppose its additive kernel is trivial in the sense of
+\cite[Equation~(1)]{binary}. Write \(d=d_1+d_2\), set
+\(\kappa_d=1/(100(d+1))\), and put \(\mu_i=\E T_i(U_i)\) and
+\(\Gamma_i=L^{-1}\operatorname{Cov}(T_i(U_i))\) for uniform words.
+The conclusion of Theorem~\ref{thm:main} holds with exponent
+\(\kappa_d\), factor \(L^{-d/2}\), and absolute error
+\(O(XL^{-2-d/2-\eta})\). There is one ordinary local factor and
+one weighted interval overlap for the original prime cells, with
+lattice multiplier one. The matrices \(\Gamma_i\) are uniformly
+positive definite.
+\end{corollary}
+
+\begin{proof}
+Local windows add a bounded number of digit positions to a
+period and a fixed factor to its variation. The raw moment proof
+of Lemma~\ref{lem:transfer} is unchanged in its exponents.
+In the covariance count, windows on the two words have zero
+cross covariance if their positions are disjoint. Conditioning
+on the input below the higher window leaves that window uniform,
+because addition with a fixed incoming carry is a permutation of
+its fresh digits. For overlapping positions there are only
+\(O(R_i+1)\) partners per window. Changing an offset digit directly
+affects a fixed number of windows, and the influence on higher
+windows is bounded by the same geometric carry probability.
+This gives a bounded difference of size \(O_{g_i,q_i}(1)\).
+
+Augment each carry state by its last \(R_i\) output digits. In a
+block of length \(r+R_i\), the coupling first synchronizes all
+carries in the first \(r\) places, outside probability \(m q_i^{-r}\).
+It then synchronizes the remembered digits during the last
+\(R_i\) places. The analytic tube argument for \eqref{eq:mgf}
+applies with this block length. Use the scalar direction of each
+fixed vector angle in the same argument. Partition window starts
+into \(R_i+1\) colors for the end moments. Within a color the
+windows are functions of disjoint uniform digits. This gives the
+same moment bounds by Minkowski, and the corresponding top and
+bottom cells only use \(O(R_i)\) additional digits.
+
+For the variance, a zero variance density in some real direction
+would make that scalar table a constant plus a coboundary on the
+finite digit graph. Indeed solve the Poisson equation for its
+conditional one-step mean minus the stationary mean. Subtracting
+the resulting coboundary leaves martingale differences, whose
+variance density is their stationary second moment. Zero second
+moment makes this residual identically zero on every allowed
+edge, since each edge has positive stationary weight. A real
+direction with this property yields a nontrivial torus frequency
+in the additive kernel, by taking a small nonzero multiple of
+the direction. Triviality therefore gives uniform ellipticity.
+The analytic bound \eqref{eq:mgf} for one track gives Gaussian
+error \(O((1+|\mathbf u|)^3L^{-1/2})\), with covariance error
+\(O((1+|\mathbf u|)^2H/L)\) when restoring the ends.
+
+The only peak in the digit torus is zero by the trivial kernel
+and \cite[Theorem~1]{twist}. The scaled moderate region has
+volume \(O((m\log L)^{d/2})\), where now
+\(m\asymp L^{\kappa_d}\). Its exponent loss is
+\(d\kappa_d/2+o(1)<1/200+o(1)\) in \eqref{eq:mixed}.
+The same inversion and target Markov estimates then apply with
+the stated exponent and dimension. For example the adjacent
+digit product table \(g(x,y)=xy\) has trivial kernel in every
+base: the mixed difference on digits \(0,1\) forces the torus
+frequency to vanish. It therefore gives a scalar instance
+alongside the ordinary digital sums of Theorem~\ref{thm:main}.
+\end{proof}
+
+\paragraph{Related results.}
+Drmota--Mauduit--Rivat give two-base digit phase bounds on a
+single prime \cite{DMR}. Here each target moment is separated
+into one-base shift correlations by \eqref{eq:momentid}. The
+reduction permits fixed prescribed shifts on both summands and
+avoids cross-base approximation of individual arc centers.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{binary} Z. Shen, \emph{Exact local digit statistics on two
+prime summands}, Part IV research note.
+\bibitem{twist} Z. Shen, \emph{Quadratic Fourier transfer for moving
+digit statistics and three primes}, Part IV research note.
+\bibitem{DMR} M. Drmota, C. Mauduit and J. Rivat,
+\emph{Prime numbers in two bases}, Duke Math. J. 169 (2020).
+\href{https://doi.org/10.1215/00127094-2019-0083}{DOI}.
+\bibitem{seven} OpenAI, \emph{Nonvanishing of Dirichlet L-functions
+to the right of seven eighths},
+\href{https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{public Lean statement}.
+\end{thebibliography}
+\end{document}
