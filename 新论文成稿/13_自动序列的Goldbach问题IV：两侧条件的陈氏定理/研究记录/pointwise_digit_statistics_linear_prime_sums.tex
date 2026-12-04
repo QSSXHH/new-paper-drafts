@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\title{Pointwise local digit statistics in linear equations in primes}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In any fixed linear equation with at least three prime variables,
+we simultaneously prescribe the exact digit statistics of all
+variables, in independently chosen fixed bases. The count has a
+product Gaussian factor, with the ordinary singular series and
+real volume on explicitly specified cells. The error is uniform
+in every target and exact value. A high convolution moment for
+one centered digit weight and one ordinary majorant becomes a
+pointwise estimate upon convolution with a third prime. This also
+gives exact local digit statistics in three-term prime progressions.
+\end{abstract}
+
+\section{Statement}
+
+Fix \(k\ge3\), nonzero integer coefficients \(a_1,\ldots,a_k\), and
+integer bases \(q_i\ge2\). Let \(L=\log X\),
+\(K_i=\lceil\log_{q_i}X\rceil\), \(M_i=q_i^{K_i}\), and
+\[
+ w_i(n)=(c_i+\epsilon_i n)\bmod M_i,\qquad \epsilon_i=\pm1,
+ \qquad 0\le w_i(n)<M_i .
+\]
+The offsets \(c_i\) are fixed across the targets and may vary with
+\(X\). Each prime belongs to an interval \(I_i\subset[2,X)\) and
+a reduced class \(b_i\bmod Q_i\) of fixed bounded modulus.
+The statistic \(T_i(n)\) is either the ordinary sum of all
+\(K_i\) digits of \(w_i(n)\), or the sum of a fixed integer
+vector table over all consecutive windows of some fixed length
+in \(w_i(n)\). In the latter case assume the trivial additive
+kernel of \cite[Equation (1)]{twist}: the only angle at which the
+table is a constant plus a base-\(q_i\) additive character and
+a coboundary is zero in its digit torus. Write \(d_i\) for the
+dimension, \(d=\sum_i d_i\), and
+\[
+ \mu_i=\E T_i(U_i),\qquad
+ \Gamma_i=L^{-1}\operatorname{Cov}(T_i(U_i)),
+\]
+where the statistic in these expectations is evaluated on the
+uniform word \(U_i\) in \([0,M_i)\). The matrices are uniformly
+positive definite. Define \(g_\Gamma\) to be the centered
+Gaussian density with covariance \(\Gamma\).
+
+For an ordinary digit sum partition the \(i\)-th prime interval
+by the wrap index \(t_i=(c_i+\epsilon_i n-w_i(n))/M_i\)
+and the reduced residue \(r_i\bmod(q_i-1)\).
+Combine this with the original progression by CRT.
+For a table of trivial kernel use its original interval and
+progression. Let \(\mathcal C\) be a product of the resulting
+cells and set
+\[
+ \chi_{\mathcal C}(\mathbf y)=
+  \prod_{\substack{i:\,\text{ordinary}\\\text{digit sum}}}
+       (q_i-1)\,1_{y_i\equiv c_i+\epsilon_i r_i-t_i\ (q_i-1)}.
+\]
+There are only boundedly many cells. Primes dividing \(q_i-1\)
+that were omitted in the partition cost \(O(X^{k-2})\) tuples.
+Let \(\mathfrak S_{\mathcal C,\mathbf a}(N)\) be the ordinary
+singular series with the cell progression restrictions.
+Let \(J_{\mathcal C,\mathbf a}(N)\) be the real volume defined by
+the integral of \(\prod_i1_{I_i}(u_i)\delta(\sum_i a_i u_i-N)\),
+with the intervals of the cell understood. Equivalently eliminate
+\(u_k\) and multiply the resulting \((k-1)\)-dimensional integral
+in \(u_1,\ldots,u_{k-1}\) by \(1/|a_k|\). Insert \(\prod_i
+(\log u_i)^{-1}\) to define \(J_{\mathcal C,\mathbf a,\log}(N)\).
+
+\begin{theorem}\label{thm:main}
+There is \(\eta>0\) such that for every integer \(N\) the number
+of ordered solutions of
+\(\sum_i a_i p_i=N,\ T_i(p_i)=y_i\) in the given prime sets is
+\begin{equation}\label{eq:main}
+ \begin{split}
+ &L^{-d/2}\prod_i g_{\Gamma_i}
+          \left(\frac{y_i-\mu_i}{\sqrt L}\right)
+    \sum_{\mathcal C}\chi_{\mathcal C}(\mathbf y)
+          \mathfrak S_{\mathcal C,\mathbf a}(N)
+                    J_{\mathcal C,\mathbf a,\log}(N)\\
+ &\hspace{25mm}{}+O(X^{k-1}L^{-k-d/2-\eta}).
+ \end{split}
+\end{equation}
+For logarithmically weighted primes replace \(J_{\log}\) by \(J\)
+and the error by \(O(X^{k-1}L^{-d/2-\eta})\).
+These are absolute errors, uniform in the target, the exact
+integer vectors, the offsets and the intervals. The proof uses
+the one-base high-moment estimates of \cite{mixed}, which use
+the uniform Dirichlet \(7/8\) theorem \cite{seven}.
+\end{theorem}
+
+\begin{corollary}\label{cor:examples}
+For every sufficiently large odd \(N\), the number of
+\(p_1+p_2+p_3=N\) with all \(p_i\in[N/4,N/2]\) and prescribed
+complete digit sums in bases \(2,3,5\), respectively, is
+\(\asymp N^2/(\log N)^{9/2}\). The values may be any within a
+fixed multiple of \(\sqrt{\log N}\) of their respective means,
+with the base \(3\) and base \(5\) values odd.
+
+For the same three bases there are
+\(\asymp X^2/(\log X)^{9/2}\) nonconstant three-term prime
+progressions \(p_1,p_3,p_2\) with the same constraints on the
+three digit sums, and with
+\[
+ I_1=[X/8,3X/8],\qquad I_2=[5X/8,7X/8],\qquad
+ I_3=[3X/8,5X/8].
+\]
+All constants may depend on the fixed central range.
+\end{corollary}
+
+\section{The centered convolution estimate}
+
+Let \(v_i\) be the weight \(\log p\) on one prime cell and zero
+elsewhere. Retain the digits at \(H\le j<K_i-H\),
+\(H=\lfloor\sqrt L\rfloor\), or the windows wholly inside
+these positions. Denote the interior statistic and its uniform
+mean by \(T_i^\circ,\mu_i^\circ\). For \(\mathbf u_i\in\R^{d_i}\) put
+\[
+ F_i^\circ(n)=\e\bigl(\mathbf u_i\cdot
+                    (T_i^\circ(n)-\mu_i^\circ)/\sqrt L\bigr),
+ \quad \phi_i^\circ=\E F_i^\circ(U_i),\quad
+ B_i=(F_i^\circ-\phi_i^\circ)v_i.
+\]
+Here and below a uniform-word expectation uses the indicated
+digit function evaluated directly on that word. For \(a\ne0\)
+write \(D_af(n)=f(n/a)\) if \(a\mid n\), and zero otherwise.
+
+\begin{lemma}\label{lem:pair}
+Take any fixed \(0<\kappa\le1/(100(d+1))\),
+\(m=2\lfloor L^\kappa/2\rfloor\), and
+\(|\mathbf u_i|\le C\sqrt{m\log L}\).
+For a second cell and any complex function \(|w_j|\le v_j\),
+\[
+       \|D_{a_i}B_i*D_{a_j}w_j\|_{\ell^m(\Z)}
+                      \ll X^{1+1/m}L^{-1/30}.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(h_0=0\) use the alternating correlation
+\(C_f^{\rm alt}(\mathbf h)=\sum_n\prod_{r<m}f_r(n+h_r)\),
+where \(f_r=f\) for even \(r\) and \(\overline f\) otherwise.
+Expansion gives
+\[
+ \|f*g\|_m^m
+       =\sum_{\mathbf h}C_f^{\rm alt}(\mathbf h)
+                          C_g^{\rm alt}(-\mathbf h).
+\]
+For \(D_af\) the correlation is zero unless every \(h_r\) is a
+multiple of \(a\); on those shifts it is the original correlation
+at \(\mathbf h/a\). For an undilated cell the estimates in
+\cite[Sections 2--5]{mixed} used in this identity are
+\[
+ \begin{split}
+  \|C_{v_i}\|_2
+       &\ll (C m)^{(m-1)/2}X^{(m+1)/2},\\
+  \|C_{B_i}^{\rm alt}-C_{v_i}c_i^{\rm alt}\|_2
+       &\ll X^{(m+1)/2}\exp(-m^2\log L).
+ \end{split}
+\]
+Here \(c_i^{\rm alt}\) is the centered uniform-word correlation
+on the same shifts, with \(|c_i^{\rm alt}|\le 2L^{-m/20}\)
+except on \(X^{m-1}\exp(O(m)-cL^{1/10})\) shifts
+in the support. The everywhere bound is \(2^m\).
+These inputs also hold for the stated finite-memory vectors
+by \cite[Section 6]{mixed} in the direction of \(\mathbf u_i\).
+Dilation preserves both two-norms and the number of bad shifts.
+The second cell satisfies
+\(|C_{w_j}^{\rm alt}(-\mathbf h)|\le C_{v_j}(-\mathbf h)\).
+Thus the main contribution is at most
+\[
+ O\bigl(X^{m+1}(C m)^{m-1}L^{-m/20}\bigr).
+\]
+Cauchy--Schwarz bounds the transfer error by
+\(O(X^{m+1}\exp(-m^2\log L+O(m\log m)))\).
+For bad shifts use \(|C_{v_\ell}|\le XL^m\), giving
+\(O(X^{m+1}\exp(O(m\log L)-cL^{1/10}))\).
+The \(m\)-th root proves the assertion.
+\end{proof}
+
+For a cell write \(R_{\mathbf u}^\circ(N)\) for its weighted
+coefficient with all the interior phases and \(R_0(N)\) for
+the ordinary weighted coefficient. Telescope the phases,
+replacing each \(v_i F_i^\circ\) by \(\phi_i^\circ v_i\).
+Each error has one centered leg, one other leg to apply
+Lemma~\ref{lem:pair}, and a third leg dominated in modulus
+by \(v\). Since \(\sum_p\log p\ll X\), this third leg has
+\[
+              \|v\|_{m/(m-1)}
+                    \ll X^{1-1/m}L^{1/m}.
+\]
+Dilation preserves this norm, including negative \(a_i\).
+The remaining \(k-3\) legs cost \(O(X^{k-3})\) in one-norm.
+Hölder convolution therefore gives, uniformly in all \(N\),
+\begin{equation}\label{eq:point}
+ \left|R_{\mathbf u}^\circ(N)-R_0(N)\prod_i\phi_i^\circ\right|
+                    \ll X^{k-1}L^{-1/30+o(1)} .
+\end{equation}
+Only the centered leg uses a digit estimate. In particular the
+two legs paired with it may use different bases.
+
+\section{Restoring the full word}
+
+Let \(E_i(p)\) be the difference of the full and interior
+centered statistics. For a uniformly random word, overlapping
+discarded windows have bounded range, so their summed centered
+first absolute moment is \(O(\sqrt H)\). The same estimate
+against primes, scaled by \(X\), is
+\begin{equation}\label{eq:end}
+                    \sum_p v_i(p)|E_i(p)|\ll X\sqrt H .
+\end{equation}
+Indeed the bottom part is constant on progressions modulo
+\(q_i^{H+O(1)}\); a reduced class has prime mass at most
+\(O(X/q_i^{H+O(1)})\) by Brun--Titchmarsh, with the bounded
+primes dividing \(q_i\) harmless. The top part is constant
+on intervals of length \(\asymp Xq_i^{-H-O(1)}\), including
+the pieces of each wrap interval. Dominate each piece by its
+whole bin and use the interval form of the same bound.
+Each bin has mass \(O(Xq_i^{-H-O(1)})\). Sum the absolute
+values against the resulting uniform bounds.
+For vector tables this argument can be applied componentwise.
+
+For fixed nonzero integers \(A,B\) and \(0<|M|\ll X\), the
+weighted number of solutions of \(A p+B p'=M\) in \([2,X)\)
+is \(O(X(\log L)^C)\), uniformly in \(M\). To see this, divide
+out \(\gcd(A,B)\) when possible and parametrize the solutions by
+two integer linear forms in one parameter on an interval of
+length \(O(X)\). For sieve primes not dividing \(2ABM\) the
+forms give two distinct forbidden classes. For those dividing
+\(M\) and not \(2AB\), they give one. The Brun or Selberg upper
+bound sieve at \(z=X^{1/10}\) gives
+\[
+ O\left(XL^{-2}
+    \prod_{\ell\mid M,\ \ell>2}(1+O_{A,B}(1/\ell))+X^{1/2}\right)
+\]
+unweighted, with primes at most \(z\) handled separately.
+The product is \(O((\log L)^C)\). This follows by splitting
+\(\ell\mid M\) at \(L\), using the prime harmonic sum up to
+\(L\) and at most \(O(L/\log L)\) larger factors.
+The bound also holds after restrictions on either prime.
+
+In restoring the \(i\)-th phase, fix \(k-3\) other prime
+variables and keep two to apply this sieve. For each fixed
+tuple at most one \(p_i\) gives \(M=0\), since \(a_i\ne0\).
+For that \(p_i\) the two remaining legs cost \(O(XL^2)\)
+trivially, and \(v_i(p_i)|E_i(p_i)|=O(LH)\).
+For all other \(p_i\) use the above sieve and \eqref{eq:end}.
+Thus the difference in the full and interior coefficients is
+\[
+ O\left(X^{k-1}(\log L)^C
+                  \max_i|\mathbf u_i|\sqrt{H/L}
+          +X^{k-2}L^C(1+\max_i|\mathbf u_i|)\right).
+\]
+This is uniform in \(N\), even with an oppositely signed pair.
+It applies at all \(\max|\mathbf u_i|\le A\sqrt{\log L}\).
+
+Finally on this same angle range the characteristic function
+of each uniform interior statistic is
+\[
+ \phi_i^\circ
+ =\exp(-2\pi^2\mathbf u_i^{\mathsf T}\Gamma_i\mathbf u_i)
+  +O\bigl((1+|\mathbf u_i|)^3 L^{-1/2}
+            +(1+|\mathbf u_i|)^2 H/L\bigr).
+\]
+For ordinary sums use independent uniform digits. For a table
+one can expand the finite-state tilted transition in its
+simple eigenvalue near zero. The unweighted chain for the last
+\(R_i\) digits resets after \(R_i\) steps, and the logarithm of
+that eigenvalue starts with the stationary mean and covariance
+density. The remaining end factor affects cumulants by \(O(1)\).
+Replacing the full covariance by the interior one costs \(O(H)\)
+by bounded dependence. Ellipticity follows as in \cite[Section
+6]{mixed}: a zero variance direction makes the scalar table a
+constant plus a graph coboundary, contradicting the trivial
+kernel.
+
+\section{Fourier inversion and ordinary coefficients}
+
+On each ordinary digit cell the torus peaks are the angles
+\(j/(q_i-1)\), and each peak gives a constant phase because
+\(T_i(p)\equiv c_i+\epsilon_i r_i-t_i\pmod{q_i-1}\).
+For a trivial-kernel table the only peak is zero. Distance of
+the phase table to the additive subspace is bounded below by a
+constant times distance of the angle to its peaks, by finite
+dimensional linearity on the local torus charts.
+Off the union of neighborhoods of radius
+\(A\sqrt{\log L/L}\), at least one full digit transform has
+supremum \(O(XL^{-B}+X^{1/2}L^2)\) for any fixed \(B\) after
+choosing \(A\), by \cite[Theorem 1]{twist}.
+The second term removes prime powers.
+Hölder with two other transforms in two-norm \(O(\sqrt{XL})\)
+and the rest bounded by \(O(X)\) gives the same power of \(L\)
+up to a fixed loss in the entire coefficient. Multiplication
+of the circle argument by a nonzero integer preserves Haar
+measure and these norms.
+
+In a peak neighborhood use angles scaled by \(L^{-1/2}\).
+Their total volume is \(O(L^{-d/2}(\log L)^{d/2})\).
+The bounds in \eqref{eq:point} and Section 3 therefore give
+integrated error \(O(X^{k-1}L^{-d/2-\eta})\) for some
+\(\eta>0\); the ordinary coefficient is \(O(X^{k-1}L^C)\)
+trivially and \(O(X^{k-1})\) by the circle estimate below.
+Gaussian tails at \(A\sqrt{\log L}\) are smaller after
+enlarging \(A\). Fourier inversion of the Gaussian gives
+the factors in \eqref{eq:main}. Summing the ordinary digit
+peaks gives exactly \(\chi_{\mathcal C}(\mathbf y)\).
+
+For completeness on standard major arcs with \(P=L^{A_0}\),
+the ordinary transform for index \(i\) at
+\(\alpha=b/r+\beta\), \(r\le P,\ |\beta|\le P/(rX)\), has
+coefficient
+\[
+ \frac{1}{\varphi([r,Q_i])}
+  \sum_{\substack{z\bmod [r,Q_i]\\(z,[r,Q_i])=1\\
+                   z\equiv b_i\ (Q_i)}}\e(a_i b z/r)
+\]
+times \(V_i(a_i\beta)=\int_{I_i}\e(a_i\beta t)\,dt\).
+Siegel--Walfisz and partial summation give arbitrary
+logarithmic savings in this approximation with fixed \(A_0\).
+The coefficient is \(O_{a_i,Q_i}(\varphi(r)^{-1})\):
+outside the fixed primes dividing \(a_i Q_i\) use the
+Ramanujan sum, and at those fixed primes the coefficient
+vanishes above a bounded power. Consequently the singular
+series is absolutely convergent with \(r\)-summand bounded
+by \(O(\varphi(r)^{1-k})\), and is uniformly bounded.
+The real integral converges absolutely since
+\(|V_i(a_i\beta)|\ll\min(X,|\beta|^{-1})\).
+Extending each arc to the real line costs at most
+\[
+ O\left(X^{k-1}
+     \sum_{r\le P}\varphi(r)^{1-k}(r/P)^{k-1}\right)
+       =O(X^{k-1}P^{-(k-2)+o(1)}).
+\]
+The tail of the series has the same bound.
+On minor arcs apply the ordinary Vaughan estimate to a
+supremum leg, and two-norm to two others. If \(a_i\alpha\)
+is in a narrow major arc of denominator at most
+\(P/C_{\mathbf a}\) and parameter \(P/C_{\mathbf a}\),
+then \(\alpha\) is in a major arc counted above, by lifting
+the rational and reducing its denominator. Thus \(A_0\) can
+be chosen to give any fixed logarithmic saving on the minor
+arcs. This proves the ordinary model used in the weighted
+formula, with coefficient \(\mathfrak S_{\mathcal C,\mathbf a}(N)J\).
+
+For the unweighted formula truncate each prime and real
+variable below \(XL^{-B_0}\), with fixed \(B_0\) large.
+The omitted absolute counting and volume errors are
+\(O(X^{k-1}L^{-B_0})\) by fixing a short variable and
+\(k-2\) others. On the truncated range each prime weight is
+\(L(1+O(\log L/L))\). The weighted formula has size
+\(O(X^{k-1}L^{-d/2})\), which makes the error from dividing
+by \(L^k\) acceptable and allows \(\prod_i(\log u_i)^{-1}\)
+in the real integral. The weighted count of fixed exceptional
+primes in the cell partition is \(O(X^{k-2}L^k)\), negligible
+throughout. This completes Theorem~\ref{thm:main}.
+
+\paragraph{The two applications.}
+The real volumes in Corollary~\ref{cor:examples} are
+\(\gg X^2\), with \(X=N\) for the sum and with \(a=(1,1,-2)\)
+for progressions. In both cases the base \(3\) and base \(5\)
+requirements concern the prime classes modulo \(2\) and \(4\).
+At the prime \(2\), the required oddness and the specified
+class of \(p_3\bmod4\) admit a solution modulo \(4\) by
+varying the odd class of \(p_1\), and the unit coefficient of
+\(p_1\) gives lifts. At each odd prime every coefficient is a
+unit. The local factor is \(1-1/(\ell-1)^2\) if \(\ell\mid N\)
+and \(1+1/(\ell-1)^3\) otherwise, with \(N=0\) for the
+progressions. These factors give a uniform positive lower bound.
+The Gaussian factors are bounded above and below in the
+prescribed central range, proving both assertions.
+
+\paragraph{Relation to preceding work.}
+Exact mixed-base statistics on two prime summands are treated
+in \cite{mixed} with a small exceptional set. The third
+prime here converts its centered high moment to a pointwise
+error. Digit restrictions on three prime summands have also
+been studied for missing digits \cite{missing} and fixed
+digit-sum congruences in prime configurations \cite{menon}.
+The local limit above prescribes full integer values in all
+the slots, and its transfer input does not require the bases
+to have a common power.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{mixed} Z. Shen, \emph{Full-word local digit statistics
+in two fixed bases}, Part IV research note, file
+\texttt{full\_word\_mixed\_base\_local\_limit.pdf}.
+\bibitem{twist} Z. Shen, \emph{Quadratic Fourier transfer for
+moving digit statistics and three primes}, Part IV research note.
+\bibitem{seven} OpenAI, \emph{The Quasi-Riemann Hypothesis:
+A Zero-Free Half-Plane \(\Re s>7/8\)},
+\href{https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026}{preprint and Lean statement}.
+\bibitem{missing} J. Leng and M. Sawhney,
+\emph{Vinogradov's theorem for primes with restricted digits},
+\href{https://arxiv.org/abs/2409.06894}{arXiv:2409.06894}.
+\bibitem{menon} S. Menon, \emph{Gowers uniformity of primes with
+sum-of-digits restrictions},
+\href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}.
+\end{thebibliography}
+\end{document}
