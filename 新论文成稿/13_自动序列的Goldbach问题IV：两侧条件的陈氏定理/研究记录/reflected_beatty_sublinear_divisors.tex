@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={Reflected Beatty sums and the full sublinear divisor range}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Reflected Beatty sums and the full sublinear divisor range}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a Beatty slope average for a product of two
+reflected Thue--Morse words, with the intercept maximized
+inside the slope integral. This controls all sizes of the
+two divisor labels in a signed Vaughan remainder, up to
+least common multiples of any fixed scale below the
+target size. The proof transfers Spiegelhofer's digit
+reduction using a mixed cyclic Gowers estimate.
+\end{abstract}
+
+\section{The signed range}
+Let \(D=2^h\), \(X^{2/3}\le D\le X^{\theta_+}\) for fixed
+\(\theta_+<1\), and \(Y=X/D\). Write \(N=D(n+1)\in[X,2X]\)
+and \(t(j)=(-1)^{s_2(j)}\) for \(j\ge0\).
+For odd \(1\le p<N\) and \(j=\lfloor p/D\rfloor\),
+the product of the full binary signs of \(p,N-p\) is
+\((-1)^{h+1}t(j)t(n-j)\).
+
+\begin{theorem}\label{thm:main}
+Fix \(0<\delta<1\) and a family of complex coefficients
+\(a_N(r,s)\) bounded by \((\log(2X))^C\).
+The coefficients may depend on \(N,r,s\).
+Put
+\[
+ B_n=\sum_{\substack{1\le p<N\\p\ {\rm odd}}}
+ t(\lfloor p/D\rfloor)t(n-\lfloor p/D\rfloor)
+ \sum_{\substack{r\mid p,\ s\mid N-p\\{}[r,s]\le X Y^{-\delta}}}
+                     a_N(r,s).
+\]
+Then \(\|B\|_2\ll X\sqrt Y\,X^{-c}\) for some \(c>0\),
+with the norm on the entire prescribed target class.
+There is no restriction on the relative sizes of \(r,s\).
+\end{theorem}
+
+This applies to the two actual Vaughan remainders
+\(R=\mu_{>U}*\Lambda_{>V}*1\) in \cite{v154}, with
+the true prime version from \cite{v155} as well.
+For the coefficient at \(r\), every selection of internal
+factorizations satisfies
+\(\sum_{ab=r}|\mu(a)|\Lambda(b)\le\log r\).
+The remaining combined labels above the theorem's cutoff
+still require arithmetic cancellation.
+
+\section{Reflected Beatty progressions}
+Extend \(t\) to \(\Z\) by \(t(x)=t(-1-x)\) for negative
+integers. Put \(w_n(x)=t(x)t(n-x)\) on \(\Z\).
+On an aligned dyadic block of length \(P=2^d\),
+the ratio of \(t(x)\) to \(t(x\bmod P)\) is constant.
+For a negative block this follows from
+\(-1-(P b+a)=P(-1-b)+(P-1-a)\).
+Write \(t_j(x)=t(x\bmod 2^j)\) in cyclic contexts.
+
+We use one elementary mixed estimate. On \(G=\Z/2^\rho\Z\)
+set \(f_b(x)=t_\rho(x)t_\rho(b-x)\). For \(d\ge2\),
+\begin{equation}\label{eq:cube}
+ \E_{b\in G}\|f_b\|_{U^d(G)}^{2^d}
+                  =\|t_\rho\|_{U^{d+1}(G)}^{2^{d+1}} .
+\end{equation}
+Indeed, in a fixed \(d\)-cube replace the reflected base by
+\(b-x-\sum h_i\) and reverse the vertices. Averaging over
+\(b,x\) makes the two bases independent and gives the square
+of the fixed-increment cube average. This is exactly the
+additional increment average on the right. In particular
+\eqref{eq:cube} saves a power of \(2^\rho\) by the periodic
+Thue--Morse estimate \cite[Proposition~3.3]{Sp}.
+
+\begin{lemma}[Reflected Beatty estimate]\label{lem:beatty}
+Let \(0<\rho_1\le\rho_2\) and \(C_0>0\) be fixed.
+Let \(L\ge2\) be an integer, \(A=2^\nu\) with
+\(L^{\rho_1}\le A\le L^{\rho_2}\), and let
+\(\mathcal I\) be an interval of integers of cardinality \(Y_0\)
+with \(AL\le C_0 Y_0\).
+Then for some \(c_0>0\),
+\[
+ \frac1{Y_0}\sum_{n\in\mathcal I}
+   \int_A^{2A}\sup_{\beta\in\mathbb R}
+       \left|\sum_{0\le k<L}w_n(\lfloor k\alpha+\beta\rfloor)\right|d\alpha
+                        \ll A L^{1-c_0}.
+ \tag{1}\label{eq:beatty}
+\]
+\end{lemma}
+
+\begin{proof}
+We use the progression of parameters in Spiegelhofer's proof
+of his Proposition~3.2 \cite[Section~5]{Sp}. We record the
+two-trajectory reduction and its terminal estimate.
+Use \(m\ge2\) Farey directions after the first van der Corput
+step, the bit parameters
+\(\lambda,\mu,\sigma,\rho,\gamma\) of that proof, and
+\(M=2^\rho\), \(P=2^{(m+1)\mu}\), so \(PM=2^\lambda\).
+The Farey shifts \(K_i\) and integers \(M_i,\mathfrak p_i\)
+are precisely those of \cite[(5.2), (5.5)]{Sp}.
+They have the following properties, used below:
+\begin{itemize}
+ \item \(K_i\ll 2^{2\mu+3\sigma}\). With \(P_0=1\) and
+ \(P_i=2^{(i+1)\mu}\) for \(i\ge1\),
+ \(\bigl|K_i\alpha/P_{i-1}-(P_i/P_{i-1})M_i\bigr|
+ <2^{-\sigma}\).
+ \item At the final scale,
+ \(\bigl|M_i/2^{(m-i)\mu}-\mathfrak p_i\bigr|<2^{-\sigma}\)
+ for \(i<m\), and \(\mathfrak p_m=M_m\).
+ \item Outside a set of slopes of measure
+ \(O(2^{\lambda-\gamma})\) in \([0,2^\lambda]\),
+ each map \(r_i\mapsto r_i\mathfrak p_i\bmod M\)
+ has multiplicity at most \(2^{3\gamma}\) on \(0\le r_i<M\).
+ This is the continuous assertion of
+ \cite[Lemma~5.1]{Sp}.
+\end{itemize}
+Let \(R_0\) be the first shift range and set
+\(R_i=M\) for the \(m\) later ranges.
+The first van der Corput step uses shifts \(1\le r_0<R_0\).
+On either trajectory \(x_k=\lfloor k\alpha+\beta\rfloor\)
+or \(n-x_k\), at most
+\(O(r_0(LA/2^\lambda+1))\) positions cross an aligned
+\(2^\lambda\)-boundary under \(k\mapsto k+r_0\).
+Indeed either monotone trajectory crosses any fixed boundary
+on at most \(r_0\) such positions. The block identity above
+therefore permits truncating both words to \(t_\lambda\) in
+the first difference. The error is
+\(O(1/R_0+R_0A/2^\lambda+R_0/L)\).
+Repeated Cauchy--Schwarz and van der Corput along \(K_i\)
+now give the average absolute cube of the two truncated
+words at
+\[
+ k\alpha+\beta+\varepsilon_0r_0\alpha+
+                  \sum_{i=1}^{m}\varepsilon_i r_i K_i\alpha ,
+ \qquad \varepsilon\in\{0,1\}^{m+1}.
+\]
+The endpoint cost of the \(i\)-th step is \(O(R_i K_i/L)\).
+These are \cite[(5.1)]{Sp} with both signs retained.
+More explicitly, with
+\[
+ H_{n,L}(\alpha)=\sup_\beta
+               \left|\sum_{k<L}w_n(\lfloor k\alpha+\beta\rfloor)\right|,
+\]
+the bound before stripping digits is
+\[
+ \left(\frac{1}{AL}\int_A^{2A}H_{n,L}(\alpha)\,d\alpha\right)^{2^{m+1}}
+ \ll_m E+
+ \frac{1}{A L R_0 M^m}
+       \sum_{1\le r_0<R_0}\sum_{0\le r_1,\ldots,r_m<M}
+       \int_A^{2A}\sup_\beta |S_{\lambda,n}(\alpha,\beta;\mathbf r)|\,d\alpha .
+\]
+Here \(S_{\lambda,n}\) is the sum over \(k<L\) of the
+product of the two truncated words at every cube vertex
+above, and \(E\) is the sum of the first-step and endpoint
+errors. The repeated squaring uses the normalized
+averages over the preceding shifts and slopes. Taking the
+supremum in the intercept preserves each bound.
+
+For each finite cube family write the reflected argument
+as \(\lfloor B-x\rfloor\), \(B=n+1-\epsilon_*\), with
+\(0<\epsilon_*<1\) sufficiently small.
+This is exactly \(n-\lfloor x\rfloor\) on the finite
+set of real \(x\) in use, including integer \(x\).
+All estimates below are uniform in \(\epsilon_*\).
+At the \(i\)-th digit reduction, after division by \(P_{i-1}\),
+replace \(r_iK_i\alpha/P_{i-1}\) by
+\((P_i/P_{i-1})r_i M_i\) in the forward word and its
+negative in the reflected word. Floors agree unless a
+corner of the corresponding trajectory is within
+\(R_i2^{-\sigma}\) of an integer. The number of exceptions
+divided by \(L\) is
+\(O_m(D_L(\alpha/P_{i-1})+R_i2^{-\sigma})\), where \(D_L\)
+is normalized discrepancy on the circle.
+The discrepancy for the negative trajectory is the same,
+uniformly in the intercept.
+Pairing the two \(\varepsilon_i\) vertices cancels their
+identical low digits on each trajectory. Thus both words
+may be divided by \(P_i/P_{i-1}\).
+After all \(m\) stages the second Farey approximation
+replaces the remaining \(r_i M_i/2^{(m-i)\mu}\) by
+\(r_i\mathfrak p_i\), with the same discrepancy estimate
+at the final scale \(\alpha/P\).
+This is the digit stripping in \cite[(5.3)--(5.5)]{Sp}.
+
+At this final scale write \((k\alpha+\beta)/P=j+z\)
+with integer \(j\) and \(0\le z<1\), and put
+\(z_e=z+e r_0\alpha/P\) for \(e=0,1\).
+Before applying the \(m\) integral shifts, the two floor
+arguments for slice \(e\) are
+\[
+       j+\lfloor z_e\rfloor,\qquad
+       -j+\lfloor B/P-z_e\rfloor .
+\]
+Divide \(z\) into \(T\) equal bins. At most \(O(1)\) bins
+contain a jump in any of these four floor functions.
+For every other bin with representative \(z_*\) the two
+slice functions are \(f_{b_e}\) evaluated at
+\(j+\lfloor z_*+e r_0\alpha/P\rfloor\) plus the common
+integer shifts, where
+\[
+ b_e=\lfloor z_*+e r_0\alpha/P\rfloor+
+     \lfloor B/P-z_*-e r_0\alpha/P\rfloor
+       \in \{b,b-1\},\qquad b=\lfloor n/P\rfloor .
+ \tag{2}\label{eq:heads}
+\]
+The identity \(\lfloor B/P\rfloor=\lfloor n/P\rfloor\)
+holds also when \(n+1\) is a multiple of \(P\).
+As in \cite[(5.6)--(5.7)]{Sp}, discrepancy at \(\alpha/P\)
+bounds the dropped bins, while discrepancy at
+\(\alpha/2^\lambda\) replaces the \(j\bmod M\) count in a
+good bin by \(L/(MT)\), with error \(O(M L D_L(\alpha/2^\lambda))\).
+No intercept remains in the good-bin main terms besides
+the choices in \eqref{eq:heads}, which can be bounded by
+summing over the four possible pairs.
+
+To bound these terms, write
+\[
+ A_{a,b}(d_0,\ldots,d_m)=
+ \E_{j\in G}
+ \prod_{\varepsilon\in\{0,1\}^m}
+    f_a(j+\varepsilon\cdot\mathbf d)
+    f_b(j+d_0+\varepsilon\cdot\mathbf d),\qquad
+ G=\Z/M\Z,\quad\mathbf d=(d_1,\ldots,d_m).
+\]
+Use the multiplicity bound for \(d_i=r_i\mathfrak p_i\).
+After enlarging the slope interval to \([0,2^\lambda]\),
+\(d_0=\lfloor z_*+r_0\alpha/P\rfloor\bmod M\) is
+uniform for each fixed \(r_0\ge1,z_*\);
+its argument runs over exactly \(r_0\) periods.
+We take the nonnegative bound for each fixed head pair,
+so that this averaging is valid even when a bin
+or the two heads vary with \(\alpha,\beta\).
+Writing the square of \(A_{a,b}\) with an extra independent
+base shift and applying the Gowers--Cauchy--Schwarz
+inequality in dimension \(m+2\) gives
+\[
+ \E_{d_0,\ldots,d_m}|A_{a,b}|
+       \le \|f_a\|_{U^{m+2}}^{2^m}
+            \|f_b\|_{U^{m+2}}^{2^m}.
+\]
+For either head in \eqref{eq:heads} the mass on each
+residue modulo \(M\) is \(O(1/M)\) when \(PM\le Y_0\).
+This follows by counting the \(P\) consecutive targets
+for each head value and repeating with period \(PM\).
+Average over \(\mathcal I\), use Cauchy--Schwarz, and apply
+\eqref{eq:cube}. We obtain \(O(M^{-\kappa})\) for some
+\(\kappa>0\) depending on \(m\).
+
+Put \(\mathcal J_n=(AL)^{-1}\int_A^{2A}H_{n,L}(\alpha)\,d\alpha\).
+The resulting budget after normalized target averaging is
+\[
+ \begin{aligned}
+ \E_{n\in\mathcal I}\mathcal J_n^{2^{m+1}}\ll_m{}&
+ R_0^{-1}+R_0A\,2^{-\lambda}+R_0/L
+                  +2^{\rho+2\mu+3\sigma}/L\\
+ &+\frac{2^\lambda}{A}
+ \left(\frac{MT(\log(2L))^2}{L}+\frac{M}{2^\sigma}
+       +\frac1T+2^{-\gamma}
+       +2^{3\gamma m}M^{-\kappa}\right).
+ \end{aligned}
+ \tag{3}\label{eq:budget}
+\]
+Here the mean-discrepancy bound is the continuous part
+of \cite[Lemma~4.4]{Sp}. This is the same type of budget
+as \cite[(5.11)]{Sp}, with the mixed estimate in the
+last term.
+
+Choose fixed \(m\) large enough that \(3\mu<\log_2 L\)
+with a fixed margin, where
+\(\mu=\lfloor\nu/(m+1+1/8)\rfloor\) and
+\(\sigma=\lfloor\mu/4\rfloor\). Let
+\(\rho_0=\nu-(m+1)\mu\asymp\mu/8\), choose
+\(\gamma=\lfloor c_m\rho_0\rfloor\) with \(c_m>0\)
+sufficiently small in terms of \(\kappa,m\),
+and take \(\lambda=\nu+\lfloor\gamma/2\rfloor\),
+\(\rho=\lambda-(m+1)\mu\), \(T=2^\gamma\) and
+\(R_0=\lfloor2^{\gamma/4}\rfloor\).
+These satisfy \cite[(5.12)]{Sp}; all terms in
+\eqref{eq:budget} save a fixed power of \(L\).
+Also \(2^\lambda\le Y_0\) for large \(L\), since
+\(AL\le C_0Y_0\) and \(2^{\gamma/2}\ll L^{1/2}\).
+Thus the head average used above is valid.
+Jensen proves \eqref{eq:beatty}.
+\end{proof}
+
+\section{The actual CRT lattice}
+For fixed \(n,L\), the function
+\[
+ H_{n,L}(\alpha)=\sup_{\beta\in\mathbb R}
+              \left|\sum_{k<L}w_n(\lfloor k\alpha+\beta\rfloor)\right|
+\]
+is at most \(L\). Between consecutive points with
+\(j\alpha\in\Z\), \(1\le j<L\), it is constant.
+Indeed write \(\beta\) as an integer plus a fractional
+part. The possible vectors of floors for a varying
+fractional part depend only on the order of
+\(\{k\alpha\}_{k<L}\) and on the fixed floors
+\(\lfloor k\alpha\rfloor\).
+In \([A,2A]\) there are \(O(AL^2)\) such points,
+including any lattice endpoints at discontinuities.
+Interval counting gives the deterministic bound
+\[
+    \sum_{DA\le q<2DA}H_{n,L}(q/D)
+       \le D\int_A^{2A}H_{n,L}(\alpha)\,d\alpha+O(AL^3).
+ \tag{4}\label{eq:lattice}
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take dyadic \(Q=DA\) with \(A\ge Y^{2/5}\) and
+\(Q\le 2X Y^{-\delta}\). At \(q=2[r,s]\in[Q,2Q)\)
+the admissible odd \(p\)'s are either empty or a single
+progression in the physical target interval. Its actual
+quotient ordinates are
+\(\lfloor k(q/D)+\beta_{N,r,s}\rfloor\) for a consecutive
+prefix of length at most \(L_0=\lceil 3Y/A\rceil\), with
+the intercept from its first point.
+Decompose each prefix into dyadic intervals, at most
+one of each length. Their starts can be absorbed in
+the intercept. Lengths \(L<L_0^{1/2}\) cost
+\(O(L_0^{1/2})\) for each progression. For the other
+lengths \(L\), the slope \(A\) lies in a fixed positive
+polynomial range in \(L\), depending only on \(\delta\),
+and \(AL\ll Y\). Apply \eqref{eq:beatty} on the
+interval of quotient targets, and then \eqref{eq:lattice}.
+The discretization error per length relative to \(DAL\)
+is \(O(L^2/D)\), a power saving since \(D\ge Y^2\)
+and \(L\ll Y/A\). Summing the dyadic lengths gives
+\[
+ \sum_{X\le N\le2X,\ D\mid N}
+   \sum_{Q\le q<2Q}\sup_{\substack{\beta\in\mathbb R\\L\le L_0}}
+     \left|\sum_{k<L}w_n(\lfloor k(q/D)+\beta\rfloor)\right|
+       \ll Y\,Q L_0\,Y^{-c_1}
+\]
+for some \(c_1>0\). In particular this controls the
+selected CRT intercepts, with no distribution hypothesis
+on them.
+
+The number of ordered pairs with \(2[r,s]=q\) is at most
+\(\tau(q)^2\), so \(Q L_0\ll X\) gives
+\(\|B(Q)\|_1\ll X Y X^{-c_2}\) on the whole target class.
+For each target the original sum has absolute size
+\(X^{1+o(1)}\) by counting divisors of the two inputs.
+Combining these bounds gives
+\(\|B(Q)\|_2\ll X\sqrt Y\,X^{-c_3}\).
+\cite[Theorem~1]{v155} handles all lower dyadic \(Q\),
+and summing the blocks proves the theorem.
+\end{proof}
+
+When \(q\) has size \(X\), the physical progression
+can have bounded length. For \(q>2X\) it contains at
+most one physical point. An estimate uniform over the
+intercept cannot give a power saving for those lengths.
+The wider range needs cancellation among coefficients
+from different divisor pairs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Sp} L. Spiegelhofer, \emph{The level of distribution
+of the Thue--Morse sequence}, Compos. Math. 156 (2020),
+2560--2587. \href{https://doi.org/10.1112/S0010437X20007563}{DOI};
+\href{https://arxiv.org/abs/1803.01689v1}{preprint numbering}.
+\bibitem{v154} Z. Shen, \emph{Scalar Type I terms in the large-modulus
+reflected prime sum}, Part IV research note (v154).
+\bibitem{v155} Z. Shen, \emph{The combined divisor range in the
+reflected Vaughan term}, Part IV research note (v155).
+\end{thebibliography}
+\end{document}

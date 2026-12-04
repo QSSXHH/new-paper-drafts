@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={A relative small-factor sieve for the reflected Vaughan tail}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{A relative small-factor sieve for the reflected Vaughan tail}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the signed high-modulus Vaughan tail at targets divisible
+by a large power of two to pairs of arguments free of prime factors
+up to a small power of the target scale. The residual sieve
+error is estimated relative to the two-argument rough density.
+This yields a small adjustable constant at the natural scale for a
+fixed power, and a little-oh estimate when the power tends to zero.
+\end{abstract}
+
+\section{Relative reduction}
+
+Let \(2/3<\theta_-\le\theta_+<253/347\) be fixed and let
+\(D=2^h\in[X^{\theta_-},X^{\theta_+}]\), \(Y=X/D\), and
+\(L=\log(2X)\). Use targets \(N=D(n+1)\in[X,2X]\). For odd
+\(x\in[1,N)\) put \(y=N-x\) and
+\[
+ w_N(x)=t(\lfloor x/D\rfloor)t(n-\lfloor x/D\rfloor),
+ \qquad t(j)=(-1)^{s_2(j)}.
+\]
+Let \(U=V=X^{1/100}\), and let \(C=\mu_{>U}*\Lambda_{>V}\).
+The same results below hold for \(C=\mu_{>U}*P_{>V}\), where
+\(P(x)=\one_{x\ {\rm prime}}\log x\). For \(0<\Delta<1/4\) and
+arbitrary \(0\le T_N\le X^{1-\Delta}\), put
+\[
+ \mathcal H_N(F)=
+ \sum_{\substack{1\le x<N\\x\ {\rm odd}}}w_N(x)F_N(x,y)
+   \sum_{\substack{r\mid x,\ s\mid y\\{}[r,s]>T_N}}C(r)C(s).
+ \tag{1}\label{eq:form}
+\]
+Write \(I_b(x,y)\) for the indicator that neither argument has
+an odd prime factor at most \(b\). All norms on targets below are
+unnormalized.
+
+We use the short-divisibility result of \cite[Theorem~1]{v159}.
+Choose \(0<\eta<\min(\Delta,1/100)\) sufficiently small that the
+short-mask theorem applies with exponent \(\eta\). If
+\[
+ F_N(x,y)=\sum_{\substack{d\mid x,\ e\mid y\\de\le X^\eta,\ (d,e)\ne(1,1)}}
+ b_N(d,e),\qquad |b_N(d,e)|\le X^{o(1)},
+ \tag{2}\label{eq:mask}
+\]
+then \(\|\mathcal H(F)\|_2\ll X\sqrt Y\,X^{-c}\) for some
+\(c>0\). Both choices of \(C\) also satisfy the pointwise bound
+\[
+ \sum_{r\mid x,\ s\mid y}|C(r)C(s)|\le L^2\tau(x)\tau(y).
+ \tag{3}\label{eq:abs}
+\]
+
+\begin{theorem}\label{thm:main}
+There are constants \(\epsilon_0,c_0>0\) depending on \(\eta\).
+Uniformly for
+\[
+ 2(\log L)^{-2}\le \epsilon\le\epsilon_0,\qquad b=X^\epsilon,
+\]
+and every fixed \(B>0\), one has
+\[
+ \|\mathcal H(1-I_b)\|_2
+ \ll X\sqrt Y\,\exp\big(-c_0\epsilon^{-1}\log(1/\epsilon)\big)
+     +O_B(X\sqrt Y\,L^{-B}).
+ \tag{4}\label{eq:result}
+\]
+In particular the part of \eqref{eq:form} where a prime factor
+at most \(X^{\epsilon(X)}\) is detected is \(o(X\sqrt Y)\) for every
+\(\epsilon(X)\to0\) in this range.
+\end{theorem}
+
+\begin{corollary}\label{cor:limit}
+Suppose for some fixed sequence \(\epsilon_i\downarrow0\) that
+\(\|\mathcal H(I_{X^{\epsilon_i}})\|_2=o(X\sqrt Y)\) for each
+sufficiently large \(i\). Then \(\|\mathcal H(1)\|_2=o(X\sqrt Y)\).
+\end{corollary}
+
+Indeed, apply \eqref{eq:result} with \(\epsilon=\epsilon_i\) and
+take the normalized limit superior in \(X\). The bound tends to
+zero with \(\epsilon_i\). A fixed positive \(\epsilon\) in
+\eqref{eq:result} gives an explicit small constant at the
+\(X\sqrt Y\) scale.
+
+\section{Sieve approximation and its weighted error}
+
+For an odd prime \(\ell\), write
+\(E_\ell=\one_{\ell\mid x\ {\rm or}\ \ell\mid y}\).
+Set \(b_0=\exp(L/(\log L)^2)\) and \(b_j^*=b^{2^{-j}}\).
+Use the low primes \(\ell\le b_0\) as one group.
+Partition the other primes \(\ell\le b\) into groups
+\[
+ \mathcal P_j=\{\ell:\ \max(b_0,b_{j+1}^*)<\ell\le b_j^*\},
+\]
+ending when \(b_{j+1}^*\le b_0\). There are
+\(J=O(\log\log L)\) high groups. Each satisfies
+\(\sum_{\ell\in\mathcal P_j}2/\ell\ll1\) by partial summation
+from the Chebyshev bound. The grouping and alternating
+truncations are the combinatorial sieve construction
+\cite[Chapter~6]{Opera}.
+
+For a high group let \(\nu_j=\sum_{\ell\in\mathcal P_j}E_\ell\)
+and let \(U_j=\sum_{a=0}^{2k_j}(-1)^a\binom{\nu_j}{a}\) be the
+even Bonferroni truncation for having no prime hit in that group.
+Choose
+\[
+ K=\left\lfloor\frac{\eta}{100\epsilon}\right\rfloor,\quad
+ k_j=K+j,\quad
+ k_*=\left\lfloor\frac{\eta L}{200\log b_0}\right\rfloor.
+\]
+Let \(Q_0\) be the even truncation of degree \(2k_*\) for the
+low group, \(Q_1=\prod_{j}U_j\), and \(Q=Q_0Q_1\).
+Since \(U_j\ge\one_{\nu_j=0}\), one has \(Q\ge I_b\).
+In each monomial of \(Q\) the product of the selected primes
+has logarithm at most
+\[
+ 2k_*\log b_0+\sum_j 2k_j\log b_j^*
+ \le \eta L/100+4(K+1)\log b.
+\]
+For \(\epsilon_0\le\eta/1000\) this is less than
+\((\eta/4)\log X\) for all sufficiently large \(X\).
+Expanding each \(E_\ell\) into its two single divisibility
+indicators minus their product yields one joint divisor pair
+\((d,e)\) for each term and assignment. The odd primes in \(de\)
+recover the original prime subset and their positions recover
+the assignment. Hence the coefficients of \(1-Q\) are bounded
+by one, and \(de\le X^\eta\). Its constant coefficient is zero.
+By \eqref{eq:mask},
+\(\|\mathcal H(1-Q)\|_2\ll X\sqrt Y\,X^{-c}\).
+
+Write \(I_0=I_{b_0}\) and \(I_1=\prod_j\one_{\nu_j=0}\).
+The error has the exact decomposition
+\[
+ Q-I_b=(Q_0-I_0)Q_1+I_0(Q_1-I_1).
+ \tag{5}\label{eq:error}
+\]
+For the first part, \(0\le Q_0-I_0\le B_0\), with
+\(B_0=\binom{\nu_0}{2k_*+1}\) for the number \(\nu_0\) of low
+prime hits. The square of this binomial can be expanded over
+two prime subsets of size \(2k_*+1\), with union of size at most
+\(4k_*+2\). Each union accounts for at most \(3^a\) assignments
+when its size is \(a\), and occupies at most \(2^a\) residue
+classes modulo its prime product. The modulus is at most
+\(b_0^{4k_*+2}<X\), so the count of each class is \(O(X/d)\)
+for the modulus \(d\). Thus uniformly in \(N\),
+\[
+ \sum_{\substack{1\le x<N\\x\ {\rm odd}}}B_0^2
+ \ll X\sum_{a=2k_*+1}^{4k_*+2}
+       \frac{(6\sum_{\ell\le b_0}1/\ell)^a}{a!}
+ \ll_B XL^{-B}
+ \tag{6}\label{eq:low}
+\]
+for every fixed \(B\). Here \(k_*\asymp_\eta(\log L)^2\) and
+the sum of reciprocals is \(O(\log L)\). Since \(Q_1\le\tau(xy)\),
+\eqref{eq:abs}, Cauchy--Schwarz and the fixed divisor moments
+give error \(O_B(XL^{-B})\) per target. The moment bound used here
+and below is \(\sum_{m\le2X}\tau(m)^v\ll_v XL^{2^v-1}\)
+for fixed positive integers \(v\). It follows from
+\(\tau(m)^v\le\tau_{2^v}(m)\) by counting divisors.
+
+In the second part of \eqref{eq:error}, restrict to squarefree
+\(x,y\). On the support of \(I_0\), a square factor has prime
+base greater than \(b_0\), so at most \(O(X/b_0+\sqrt X)\) pairs
+per target are discarded. The bound \(Q_1\le\tau(xy)\) and
+the same Cauchy--Schwarz estimate make this change cost
+\(O_B(XL^{-B})\) per target.
+
+\section{Relative bound for the high-group error}
+
+The identity for an alternating binomial sum gives \(U_j=1\)
+when \(\nu_j=0\), \(U_j=0\) when \(1\le\nu_j\le 2k_j\), and
+\(U_j=\binom{\nu_j-1}{2k_j}\) when \(\nu_j>2k_j\).
+Thus on the support of \(Q_1-I_1\) every group is either empty
+or has \(\nu_j\ge2k_j+1\), and at least one group has the latter
+property. Call the set of such groups \(\mathcal A\).
+On the squarefree support of \(I_0\), the primes above \(b\)
+give a factor \(O(\exp(C/\epsilon))\) in
+\(\tau(x)\tau(y)\), since there are at most
+\(2L/\log b\) occurrences of such primes. In each high group
+the divisor factor is at most \(4^{\nu_j}\), allowing a prime
+of the group to divide both arguments. As \(U_j\le2^{\nu_j}\),
+\[
+ I_0\tau(x)\tau(y)(Q_1-I_1)
+ \le I_0\exp(C/\epsilon)\prod_{j\in\mathcal A}8^{\nu_j}
+ \tag{7}\label{eq:weighted}
+\]
+on that support.
+
+Let \(\lambda=\eta/100\) and \(a=8^{1/\lambda}\).
+For a group in \(\mathcal A\), choose
+\(s_j=\lceil\lambda\nu_j\rceil\). Then
+\(s_j\ge m_j=\lceil\lambda(2k_j+1)\rceil\) and
+\(a^{s_j}\binom{\nu_j}{s_j}\ge8^{\nu_j}\).
+Every \(\ell\) in \(\mathcal P_j\) has
+\(\log b_j^*\le2\log\ell\), so
+\[
+ \sum_{j\in\mathcal A}s_j\log b_j^*
+ \le 2\lambda\log(xy)+2\log b
+ \le (4\lambda+2\epsilon)L.
+ \tag{8}\label{eq:budget}
+\]
+Use the following nonnegative majorant for the right side of
+\eqref{eq:weighted}, apart from \(\exp(C/\epsilon)\):
+\[
+ M(x,y)=Q_0\!\!
+ \sum_{\emptyset\ne A\subseteq\{j\}}
+ \ \sum_{\substack{(s_j)_{j\in A},\ s_j\ge m_j\\
+                    \sum_{j\in A}s_j\log b_j^*\le(4\lambda+2\epsilon)L}}
+    \prod_{j\in A} a^{s_j}\binom{\nu_j}{s_j}
+    \prod_{j\notin A} U_j.
+ \tag{9}\label{eq:majorant}
+\]
+Indeed, one term uses exactly the actual nonempty groups and
+the choice in \eqref{eq:budget}. The other high factors on
+that term equal one, and \(Q_0\ge I_0\). This selection only
+certifies the inequality. The polynomial \eqref{eq:majorant}
+sums over all eligible choices with no dependence on the
+physical arguments in its coefficients.
+
+For a fixed prime subset in this polynomial, each high group
+has at most two roles, and its degree determines \(s_j\) when
+it is selected. Thus the coefficient of every prime subset
+is bounded by \(2^J a^{(4\lambda+2\epsilon)L/\log b_0}=X^{o(1)}\),
+uniformly in \(\epsilon\) in the stated range. Its prime product
+is at most \(X^{\eta/4}\), by adding \eqref{eq:budget} to the
+upper bound for \(Q\). For each product \(d\) the comparison
+between actual counts on odd \(x\in[1,N)\) and the independent
+local model costs at most \(2^{\omega(d)}\). The model takes
+independent uniform residues of \(x\) modulo each odd prime,
+with \(y\equiv N-x\). Thus the random \(E_\ell\) are independent
+with means \(u_\ell(N)/\ell\), where \(u_\ell(N)=1+\one_{\ell\nmid N}\).
+Summing the absolute CRT errors in \eqref{eq:majorant} gives
+\[
+ \sum_{\substack{1\le x<N\\x\ {\rm odd}}}M(x,N-x)
+ =\frac N2\,\mathbb E_N M+O(X^{\eta/4+o(1)}).
+ \tag{10}\label{eq:crt}
+\]
+
+Let \(V_j=\prod_{\ell\in\mathcal P_j}(1-u_\ell(N)/\ell)\)
+be the model probability of an empty high group. The reciprocal
+sum bound gives \(V_j\gg1\) uniformly. The corresponding low
+product \(V_0^{\rm low}\) satisfies
+\(V_0^{\rm low}\gg L^{-2}\) by Mertens' product estimate.
+The low model expectation of \(Q_0\) is at most
+\((1+O_B(L^{-B}))V_0^{\rm low}\) by the factorial error in
+\eqref{eq:low}. For an absolute constant \(C_1\), each high group
+satisfies
+\[
+ \mathbb E_N U_j\le V_j+\frac{C_1^{2k_j+1}}{(2k_j+1)!},\qquad
+ \mathbb E_N\left(a^s\binom{\nu_j}{s}\right)
+      \le \frac{(aC_1)^s}{s!}.
+\]
+Independence across groups permits dropping the budget
+constraint in the model upper bound. Use
+\(\delta_j=\sum_{s\ge m_j}(aC_1)^s/s!\).
+By taking \(\epsilon_0\) small in terms of \(\eta\), \(K\) is
+large enough in terms of \(aC_1\), and the sum of the \(\delta_j\)
+is \(O_\eta(\exp(-c_\eta K\log K))\). The same bound holds
+for the sum of the first factorial errors. Because the outer
+sum in \eqref{eq:majorant} has at least one selected group,
+the product bound, relative to the product of all the \(V_j\),
+has the extra factor \(O_\eta(\exp(-c_\eta K\log K))\).
+Consequently
+\[
+ \mathbb E_N M\ll_\eta
+   \prod_{3\le\ell\le b}\left(1-\frac{u_\ell(N)}{\ell}\right)
+   \exp\big(-c_\eta\epsilon^{-1}\log(1/\epsilon)\big),
+ \tag{11}\label{eq:model}
+\]
+where the product is over primes.
+
+The product is \(O(\Sigma_b(N)/(\epsilon L)^2)\), with
+\(\Sigma_b(N)=\prod_{3\le\ell\le b,\ \ell\mid N}(1+1/(\ell-2))\).
+Its target factor has \(\|\Sigma_b\|_2\ll\sqrt Y\), uniformly
+in \(b\). To see this, expand \(\Sigma_b(N)^2\) over squarefree
+divisors of \(N/D\le2Y\) with local factors \(O(1/\ell)\), and
+use \(O(Y/d)\) multiples of \(d\le2Y\) in the target quotient
+range. The resulting product has local factors \(1+O(1/\ell^2)\).
+
+Multiplying \eqref{eq:crt}--\eqref{eq:model} by
+\(L^2\exp(C/\epsilon)\) bounds the weighted signed error through
+\eqref{eq:abs} and \eqref{eq:weighted}. The factor \(L^2\)
+cancels the two inverse logarithms in the rough density.
+Both \(\epsilon^{-2}\) and \(\exp(C/\epsilon)\) are absorbed by
+decreasing the constant in the exponential of \eqref{eq:model}.
+The CRT error remains \(O_B(XL^{-B})\) since
+\(1/\epsilon\ll(\log L)^2\). Combining with the earlier errors
+proves \eqref{eq:result}.
+
+\section{Truncations of one actual coefficient}
+
+The high tail admits another simplification when one true
+factor is short. The upper limit here concerns that factor,
+while the original combined modulus may be superlinear.
+
+\begin{proposition}\label{prop:short}
+In \eqref{eq:form} replace one of the two coefficients \(C\) by
+one of the following choices. The masks and cutoffs may depend
+on \(N\); all multipliers have absolute value at most one.
+\begin{enumerate}
+ \item Restrict \(r\le M\) with an arbitrary multiplier on the
+       divisor label \(r\).
+ \item Restrict the internal factor \(V<b\le M\) with a multiplier
+       on \(b\).
+ \item Restrict the internal M\"obius factor \(U<a\le M\) with
+       a multiplier on \(a\).
+ \item Restrict both factors independently to \(a\le M_1\) and
+       \(b\le M_2\), with a product of such multipliers.
+\end{enumerate}
+Put \(M_*=M,UM,VM,M_1M_2\), respectively.
+Assume for fixed \(\delta>0\) that
+\[
+ M_*X^\eta Y\le X^{13/30-\delta},\qquad
+ M_*UVX^\eta\le D X^{-\delta}.
+ \tag{12}\label{eq:lengths}
+\]
+The high tail after the replacement has a power saving for every
+weight in \eqref{eq:mask}, also allowing \((d,e)=(1,1)\).
+For \(I_b\) with \(b\) in Theorem~\ref{thm:main}, the high tail
+after replacement is bounded by the right side of
+\eqref{eq:result}.
+\end{proposition}
+
+\begin{proof}
+When summing over all original labels, the first and fourth
+choices are scalar Type I sequences of length \(M_*\).
+For the second choice put \(B_N(b)=g_N(b)\Lambda_{>V}(b)\)
+on \(b\le M\), zero elsewhere. The convolution identity
+\[
+ \mu_{>U}*B_N*1=B_N-\mu_{\le U}*B_N*1
+\]
+reduces that leg to a scalar sequence of length \(UM\) and a
+term supported on \(x\le M\). The latter has total contribution
+\(M X^{o(1)}\) per target with any tested weight. For the third
+choice write \(A_N(a)=f_N(a)\mu_{>U}(a)\) on \(a\le M\), zero
+elsewhere, and use
+\[
+ A_N*\Lambda_{>V}*1=A_N*\log-A_N*\Lambda_{\le V}*1.
+\]
+This has scalar length \(VM\). For true internal primes, return
+to \(\Lambda_{>V}\) at a power-small cost when using the last
+identity or expanding the unrestricted leg. The total absolute
+divisor weight of discarded proper
+prime powers with base power \(>V\) is \(O(XV^{-1/2}L^C)\)
+as in \cite{v159}. This comparison remains valid under any of
+the cutoffs and short test weights here.
+
+Expand the unrestricted leg as \(R=\Lambda-\Lambda_{\le V}-A\),
+with \(A\) of scalar length \(UV\). In the term with \(\Lambda\),
+partition the tests \(d\mid x,e\mid y\) by \(e=1\) and \(e>1\),
+with \(x\) the restricted leg. If \(e>1\), a true prime on that
+leg must equal \(e\le X^\eta\), so the total is power small,
+including the proper prime powers. For \(e=1\), fold \(d\) into
+the scalar label \(m\) on the restricted leg via \([m,d]\).
+The resulting length \(M_*X^\eta\) is admissible for the
+ordinary prime-times-Type I result of \cite[Theorem~1]{v154}.
+For the term with two scalar sequences, combine labels on both
+legs. Their product is at most \(M_*UVX^\eta\).
+The proof by the pairwise CRT and variation estimate in
+\cite{v159} applies to the resulting joint scalar profiles.
+The truncated term \(\Lambda_{\le V}\) is power small by
+its physical support.
+
+Subtract the part with \([r,s]\le T_N\), keeping the original
+factor restrictions in its coefficients. After replacing the
+labels by \([r,d],[s,e]\) its coefficients depend only on the
+target and new labels. Their bound is subpower by the divisor
+bound, since the absolute factor sum at any original label is
+at most its logarithm. This part is power small by the same
+sublinear-modulus estimate as in \cite{v159}. The argument grants
+the high-tail bound also for the weight one.
+
+The proof of Theorem~\ref{thm:main} uses the prime coefficients
+only through \eqref{eq:abs} and the tested estimate
+\eqref{eq:mask}, both of which hold after replacement. Apply
+that proof and subtract the estimate for \(1-I_b\) from the
+estimate for the weight one.
+\end{proof}
+
+For example \(M=X^\kappa\) in the second or third choice permits
+\(\kappa+1/100+\eta+1-\theta_-<13/30\), with the product bound
+in \eqref{eq:lengths}. The actual original labels can each be
+of order \(X\) when the inner factor is short. If several
+restrictions are removed by inclusion--exclusion, the same
+length bounds are required for the intersection terms.
+
+\section{The very largest combined moduli}
+
+\begin{proposition}\label{prop:top}
+For \(b\)-rough odd arguments and \([r,s]>X^2/b\), the only
+possible labels are \(r=x,\ s=y\) with \((x,y)=1\).
+For squarefree arguments and the true-prime internal factor
+the unweighted coefficient on this part is
+\[
+ \mu(x)\mu(y)
+ \left(\sum_{\substack{\ell\mid x,\ \ell>V\\\ell\ {\rm prime},\ x/\ell>U}}
+       \log\ell\right)
+ \left(\sum_{\substack{\ell\mid y,\ \ell>V\\\ell\ {\rm prime},\ y/\ell>U}}
+       \log\ell\right).
+\]
+\end{proposition}
+
+Indeed set \(c=x/r,\ d=y/s,\ g=(r,s)\). Then
+\([r,s]=xy/(cdg)\), with \(xy\le X^2\) on the physical target
+interval. If any of \(c,d,g\) exceeds one, it exceeds \(b\).
+The coefficient formula follows by extracting \(-\mu(x)\)
+and \(-\mu(y)\) from the respective true-prime divisor sums.
+For fixed \(b=X^\epsilon\), removal of squareful inputs on this
+part costs a power via the count \(O(X/b+\sqrt X)\) and
+fixed divisor moments. The signed squarefree expression still
+requires a correlation estimate along the original reflected
+targets.
+
+\begin{thebibliography}{9}
+\bibitem{v159}
+Z. Shen, \emph{Small prime factors in the high combined-divisor
+tail}, Part IV research note v159.
+\bibitem{v154}
+Z. Shen, \emph{Scalar Type I terms in the large-modulus reflected
+prime sum}, research manuscript, 2026.
+\bibitem{Opera}
+J. Friedlander and H. Iwaniec, \emph{Opera de Cribro},
+AMS Colloquium Publications \textbf{57}, 2010.
+\href{https://doi.org/10.1090/coll/057}{DOI}.
+\end{thebibliography}
+\end{document}

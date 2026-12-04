@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=23mm,vmargin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={The reflected Vaughan sum with balanced divisor labels}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{2em}
+\title{The reflected Vaughan sum with balanced divisor labels}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We save a power on balanced divisor ranges beyond the
+square-root cutoff for the reflected Vaughan sum in a
+fixed dyadic target class. The actual CRT phases give
+two reciprocal arguments of the Thue--Morse convolution
+kernel. A finite low-degree test for concentration of this
+kernel can be completed over either modulus using the
+Weil--Estermann bound.
+\end{abstract}
+
+\section{Statement}
+Let \(D=2^h\ge X^{2/3}\), \(Y=X/D\) and \(D\le X^{\theta_+}\)
+for fixed \(\theta_+<1\). Consider \(N=D(n+1)\in[X,2X]\).
+Write \(t(j)=(-1)^{s_2(j)}\) and \(w_n(j)=t(j)t(n-j)\)
+for \(0\le j\le n\).
+For odd \(p\) the product of the full binary signs of \(p,N-p\)
+is \((-1)^{h+1}w_n(\lfloor p/D\rfloor)\).
+Let \(Q,S\) be dyadic block parameters, order the odd
+combined divisor labels as \(s\le r\), and impose
+\[
+ Q\le q=2[r,s]<2Q,\qquad S\le s<2S .
+\]
+For \(a_N(r,s)\) bounded by a fixed power of \(\log(2X)\)
+write
+\[
+ B_n(Q,S)=\sum_{\substack{1\le p<N\\p\ {\rm odd}}}
+   w_n(\lfloor p/D\rfloor)
+   \sum_{\substack{r\mid p,\ s\mid N-p\\
+                   Q\le 2[r,s]<2Q\\ S\le s<2S,\ s\le r}}
+                    a_N(r,s).
+\]
+The weights may depend on \(N,r,s\). This permits selection
+of internal divisor factorizations of the two Vaughan
+remainders, since \(\sum_{ab=r}|\mu(a)|\Lambda(b)\le\log r\).
+In particular it permits internal true primes. The other
+orientation is obtained by symmetry.
+
+\begin{theorem}\label{thm:main}
+Set \(\lambda=\log_2(1+\sqrt{17})<12/5\).
+For fixed \(\eta>0\), suppose that
+\[
+ D Y^{2/5}\le Q\le X,\qquad
+            \frac{S^{3/2}}{\sqrt Q}\ge Y^{\lambda-2+\eta}.
+ \tag{1}\label{eq:scales}
+\]
+There exists \(b>0\) such that
+\[
+     \|B(Q,S)\|_2\ll
+         X\sqrt Y\,X^{-b}+QY\,X^{-b},
+ \tag{2}\label{eq:thm}
+\]
+where the norm includes every \(N\) in the fixed target class.
+In particular for some fixed \(\xi>0\) one has
+\(\|B(Q,S)\|_2\ll X\sqrt Y\,X^{-\xi}\) up to
+\(Q\le D Y^{1/2+\xi}\) in these divisor ranges.
+The balanced range \(S\asymp \sqrt Q\) satisfies
+\eqref{eq:scales} for some fixed \(\eta>0\).
+\end{theorem}
+
+The constant \(\xi\) here can be small. The class of lcm
+scales is a strict power extension.
+Section~\ref{sec:bridge} combines it with the short-divisor
+estimate from \cite{v156}.
+
+\section{Concentration of the finite convolution kernel}
+Let \(J=2^K\asymp Y\), \(J>2Y+1\), and put
+\[
+ T(x)=\sum_{j<J}t(j)\e(jx),\qquad
+ C_n(\omega)=\sum_{\substack{j+k=n\\0\le j,k<J}}
+                         t(j)t(k)\e(\omega j),\qquad
+ {\cal K}(\omega)=\sum_n|C_n(\omega)|^2 .
+\]
+By Plancherel
+\({\cal K}(\omega)=\int_\T |T(x+\omega)|^2|T(x)|^2\,dx\).
+It has mean \(J^2\), nonnegative Fourier coefficients, and
+\(\|\widehat{\cal K}\|_{\ell^1}={\cal K}(0)\ll J^\lambda\)
+by the finite recurrence in \cite[Lemma~2]{v155}.
+
+\begin{lemma}\label{lem:conc}
+For every sufficiently small fixed \(\varepsilon>0\) there
+are \(a>0\) and a trigonometric polynomial \(F\) with
+\[
+ \begin{gathered}
+ 0\le F\le1,\qquad \deg F\ll J^{3\varepsilon},\qquad
+ \|\widehat F\|_{\ell^1}\ll J^{3\varepsilon},\qquad
+ \|F'\|_\infty\ll J^\varepsilon,\\
+             \int_\T F\ll J^{-a},
+       \qquad
+             \int_\T {\cal K}(1-F)\ll J^{2-a}.
+ \tag{3}\label{eq:conc}
+ \end{gathered}
+\]
+\end{lemma}
+
+\begin{proof}
+The probability density \(|T(x)|^2/J\) is the finite Riesz
+product \(\prod_{j<K}(1-\cos(2\pi 2^j x))\). For the doubling
+map, the backwards transition of this density has operator
+\[
+ ({\cal L} f)(x)=
+ \frac12\sum_{i=0,1}\left(1-\cos(\pi(x+i))\right)
+                     f((x+i)/2).
+\]
+The sum of its two weights is one. Conditioning on a future
+dyadic iterate by \(m\) steps indeed gives \({\cal L}^m\):
+the other Riesz factors depend only on that future state.
+For \(f(x)=\e(x)\), one has
+\({\cal L}f=-(1+f)/2\), and hence
+\[
+ {\cal L}^m f=-1/3+(-1/2)^m(f+1/3).
+\]
+If \(x,y\) are independent under the finite density, the
+conditional mean of \(\cos(2\pi(x-y))\) given their states six
+dyadic steps later is at least \(9/100\). This follows by
+multiplying \({\cal L}^6 f\) and its conjugate and using
+\(|{\cal L}^6f+1/3|\le1/48\).
+Under uniform measure the corresponding mean is zero.
+
+Let \(M=\lfloor\varepsilon K/6\rfloor\) and use the statistic
+\[
+ Z(\omega)=M^{-1}\sum_{j<M}\cos(2\pi 2^{6j}\omega).
+\]
+The density \(J^{-2}{\cal K}\) is that of \(x-y\bmod1\)
+under the two independent finite Riesz products. Reveal
+the sampled states of the pair in reverse order and apply
+the bounded martingale difference inequality. It gives
+\(\Pr_{\cal K}(Z<6/100)\ll e^{-cM}\) under this density
+and \(\Pr_{\rm Leb}(Z>3/100)\ll e^{-cM}\) under Lebesgue.
+Indeed the conditional means have the stated bounds and
+the centered summands have modulus at most two.
+Take a Lipschitz cutoff of \(Z\) equal to zero below
+\(3/100\) and one above \(6/100\). Its Lipschitz constant
+as a function of \(\omega\) is \(O(J^\varepsilon)\).
+Convolution with the Fej\'er kernel of order
+\(\lceil J^{3\varepsilon}\rceil\) preserves the range
+\([0,1]\) and changes the cutoff uniformly by
+\(O(J^{-2\varepsilon}\log J)\). This gives \eqref{eq:conc}.
+\end{proof}
+
+For comparison, \cite{BG} studies the limiting singular
+measure. Lemma~\ref{lem:conc} concerns the finite density of
+the difference of two independent samples. In particular
+\(\int_\T\sqrt{{\cal K}(\omega)}\,d\omega\ll J^{1-a/2}\),
+by splitting with \(F\) and applying Cauchy--Schwarz.
+
+\section{Averaging the actual reciprocal phases}
+Discard \((r,s)>H=Y^\sigma\) for small fixed \(\sigma>0\).
+Such a divisor divides \(p,N-p,N\); counting its multiples
+costs \(O(XH^{-1}X^{o(1)})\) per target.
+Smooth the physical cells at thickness \(D/H\) as in
+\cite[Section~2]{v156}. The change costs the same amount,
+by the divisor bound on the integers in the boundary strips.
+Poisson on the actual CRT class gives the zero mode, with
+norm \(O(DY^{\lambda/2}X^{o(1)})\). Write \(R_0=Q/D\),
+\(r=gu\), and \(s=gv\) for the nonzero terms
+\[
+ E_{u,v,g}(n)=
+ \sum_{0<|\ell|\le R_0 H^2+1}
+  c_\ell(q)(-1)^\ell C_n(D\ell/q)\,
+       \e\left(-\frac{D\ell\bar u(n+1)}{2gv}\right),
+ \tag{4}\label{eq:poisson}
+\]
+on \(g\mid n+1\), with \((u,v)=1\).
+Here \(|c_\ell(q)|\ll w_\ell=\min(R_0^{-1},|\ell|^{-1})\).
+Schwartz decay makes the tail smaller than the smoothing
+error. Formula \eqref{eq:poisson} uses precisely the odd
+CRT residue \(gu(v+D\bar u(n+1)/g)\bmod 2guv\).
+
+Enlarge the \(n\)-sum of \(|E_{u,v,g}(n)|^2\) to all
+convolution indices with \(g\mid n+1\). Write \(m=\ell-\ell'\).
+Expand the condition \(g\mid n+1\) into \(g\) characters
+and set
+\[
+ \delta(u,v)=mD/(2guv),\qquad
+ \beta_\gamma=\bigl((mD/2)\bar u/v-\gamma\bigr)/g .
+\]
+For each of these characters Plancherel gives an integral
+of four translates of \(T\). Cauchy--Schwarz, pairing the
+two factors with shift \(\beta_\gamma\) and the other
+two with shift \(\delta-\beta_\gamma\), bounds it by
+\[
+                  \sqrt{{\cal K}(\beta_\gamma)
+                              {\cal K}(\delta-\beta_\gamma)} .
+ \tag{5}\label{eq:pair}
+\]
+When \(\gamma\) ranges modulo \(g\), the second arguments
+form the same grid of points modulo one as
+\(((mD/2)\bar v/u+\gamma)/g\). This is the ordinary
+reciprocity \(\bar u/v+\bar v/u\equiv1/(uv)\bmod1\).
+
+\begin{lemma}\label{lem:inverse}
+Fix \(g\le H\), \(u\asymp U\), \(v\asymp V\), with
+\(UV\asymp Q/g\), \(U\asymp Q/S\), \(V\asymp S/g\).
+Consider odd coprime pairs in prescribed intervals at
+these scales. For \(0<|m|\le 2R_0H^2+2\):
+\begin{enumerate}
+ \item The sum of \({\cal K}(\beta_\gamma)\) over the pairs,
+ averaged over \(\gamma\bmod g\), is \(O(UVY^2)\).
+ The same holds for \({\cal K}(\delta-\beta_\gamma)\).
+ \item For some fixed \(a_1>0\), if
+ \(|m|\ge R_0Y^{-a_1}\), then the sum of
+ \eqref{eq:pair}, averaged over \(\gamma\), is
+ \(O(UVY^{2-a_1})\).
+\end{enumerate}
+The parameters \(\varepsilon,\sigma,a_1\) can be chosen
+in terms of the fixed margin in \eqref{eq:scales}.
+\end{lemma}
+
+\begin{proof}
+For \(b(x)\) a periodic trigonometric polynomial, the function
+\(g^{-1}\sum_{\gamma\bmod g}b((x+\gamma)/g)\) has
+Fourier coefficients \(\widehat b(g j)\) at integer \(j\).
+Thus averaging in \(\gamma\) before inverse completion
+preserves the mean and permits the same absolute Fourier
+coefficient majorant.
+For an integer interval \(I\) of length \(L_I\),
+the incomplete inverse sum over odd \(u\) obeys, for \(jm\ne0\),
+\[
+ \left|\sum_{\substack{u\in I\\(u,2v)=1}}
+       \e\!\left(\frac{mD\,j\bar u}{2v}\right)\right|
+ \ll (1+L_I/v)\,\tau(v)\log(2v)\,
+                    \sqrt v\,\sqrt{(mj,v)}.
+ \tag{6}\label{eq:weil}
+\]
+Completion of the interval in the odd variable gives this
+from the Weil--Estermann bound \cite[Corollary~11.12]{IK}.
+Indeed \(2\) is a unit modulo \(v\), and the gcd of
+\(mD j/2\) with \(v\) is \((mj,v)\). The estimate includes
+frequencies for which the inverse phase is constant.
+For every \(jm\ne0\),
+\(\sum_{v\asymp V}\sqrt{(mj,v)}\ll V\tau(|mj|)\),
+by summing the divisors of \(|mj|\) up to \(O(V)\).
+
+Use \(b={\cal K}\), or \(b={\cal K}(1-F)\), or
+\(b(x)={\cal K}(x)F(\delta_0-x)\) with a frozen shift
+\(\delta_0\). The three choices have a common type of
+absolute coefficient majorant independent of the frozen
+shift, with total size \(O(Y^{\lambda+3\varepsilon})\).
+For the last choice subdivide the \(u\)-range into
+\(O(Y^{3\varepsilon+2\sigma})\) consecutive intervals
+of comparable length and choose \(\delta_0\) at each
+left end. The shift changes by \(O(Y^{-3\varepsilon})\)
+on the interval, so freezing \(F\) costs
+\(O(Y^{-2\varepsilon})\) times the contribution of
+\({\cal K}\). The other choices need no subdivision.
+The intervals can be taken with integer endpoints.
+
+For all three choices, after averaging \(\gamma\)
+and summing \(v\), the nonconstant Fourier modes are
+bounded by \eqref{eq:weil}, the common majorant, and
+the divisor estimate. Relative to \(UVY^2\) this error is
+\[
+ X^{o(1)}Y^{\lambda-2+3\varepsilon}
+       \left(Y^{3\varepsilon+2\sigma}\frac{\sqrt V}{U}
+                                                  +V^{-1/2}\right).
+ \tag{7}\label{eq:error}
+\]
+In the exchanged orientation replace \(U,V\) by \(V,U\).
+Since \(V\ll U\), the largest of these factors is
+\(O(Y^{3\varepsilon+2\sigma}\sqrt U/V)\).
+Here \(V/\sqrt U\asymp S^{3/2}/(g\sqrt Q)\), so
+\eqref{eq:scales} and \(g\le H\) make the errors powers
+small for sufficiently small \(\varepsilon,\sigma\).
+This proves the first assertion and bounds the defective
+terms involving \({\cal K}(1-F)\) by
+\(O(UVY^{2-a'})\) for some \(a'>0\).
+
+For the mixed term \({\cal K}(\beta_\gamma)
+F(\delta-\beta_\gamma)\), the constant mode on each
+interval is the integral of the frozen polynomial
+\({\cal K}(x)F(\delta_0-x)\). Bound the number of unit
+labels by the interval length and sum these main terms.
+One may shift \(\delta_0\) back to the real function
+\(\delta(u,v)\) at total error \(O(UVY^{2-2\varepsilon})\).
+For each \(v\) change variables from \(u\) to \(\delta\)
+on its full interval of length comparable to \(U\).
+Its image has length comparable to \(|m|/R_0\), with
+comparable density throughout. Hence this main term
+is at most \(O(UVY^2\int F\,(1+R_0/|m|))\).
+If \(|m|\ge R_0Y^{-a_1}\) and \(a_1\) is small enough,
+\eqref{eq:conc} makes this power-small. The exchanged
+orientation proves the same for \({\cal K}(\delta-\beta_\gamma)
+F(\beta_\gamma)\).
+
+Write \(\sqrt{K}=\sqrt{K(1-F)+KF}\) for either copy of
+\({\cal K}\) and use \(\sqrt{x+y}\le\sqrt x+\sqrt y\).
+The parts with at least one defect \(1-F\) are bounded
+by Cauchy--Schwarz and the preceding estimates.
+For the part with both \(F\)'s, group the factors as
+\(\sqrt{{\cal K}(\beta_\gamma)F(\delta-\beta_\gamma)}\)
+and \(\sqrt{{\cal K}(\delta-\beta_\gamma)F(\beta_\gamma)}\)
+and use Cauchy--Schwarz again.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The diagonal \(m=0\) is bounded by
+\(O(UVY^\lambda\sum_\ell w_\ell^2)=O(UVY^\lambda/R_0)\).
+It saves a power relative to \(UVY^2\), since
+\(R_0\ge Y^{2/5}\) and \(\lambda<12/5\).
+For each nonzero \(m\), \(\sum_\ell w_\ell w_{\ell-m}\ll R_0^{-1}\).
+The first part of Lemma~\ref{lem:inverse} and
+Cauchy--Schwarz therefore give a power saving in aggregate
+for \(0<|m|<R_0Y^{-a_1}\).
+For larger \(|m|\) use its second part and
+\((\sum_\ell w_\ell)^2\ll(\log(2X))^2\).
+This bounds the total energy for each \(g\) by
+\(O(UVY^{2-a_2})\) for some \(a_2>0\).
+The proof applies to a containing rectangle
+\(u\asymp U,v\asymp V\), since the bounds for the cross
+terms in \eqref{eq:pair} are nonnegative and the coefficient
+envelope is uniform throughout this rectangle.
+Summing \(UV\asymp Q/g\) over \(g\le H\) gives the same
+power at scale \(QY^2\). Cauchy--Schwarz over
+\(O(QX^{o(1)})\) possible divisor pairs gives
+\(O(QY^{1-a_2/2}X^{o(1)})\) in the target norm.
+Restore the discarded terms. This proves \eqref{eq:thm},
+and reducing the exponent proves the asserted extension.
+\end{proof}
+
+\section{Joining to the short-divisor range}\label{sec:bridge}
+\begin{corollary}\label{cor:bridge}
+Suppose \(5/7\le\theta_-\le\theta_+<253/347\) and
+\(D\ge X^{\theta_-}\). Use the Vaughan cutoffs
+\(U=V=X^{1/100}\) in \cite{v154}. Then for a fixed
+\(\xi>0\), the contribution of all pairs of combined
+divisors with \([r,s]\le D Y^{1/2+\xi}\) in the original
+signed Vaughan remainder has a power-saving target norm.
+\end{corollary}
+\begin{proof}
+By \cite{v155} it suffices to consider
+\(D Y^{1/2-\delta}\le Q\le 2D Y^{1/2+\xi}\) for fixed
+small \(\delta>0\). For \(S\le\sqrt D\,Y^{-\delta/2}\),
+\cite{v156} covers this range: each combined divisor is
+at least \(X^{1/50}\ge Y^{3/50}\), so its other two
+scale inequalities hold for small \(\delta,\xi\).
+For \(S>\sqrt D\,Y^{-\delta/2}\), since \(D\ge Y^{5/2}\),
+\[
+ \frac{S^{3/2}}{\sqrt Q}
+       \gg D^{1/4}Y^{-1/4-3\delta/4-\xi/2}
+       \ge Y^{3/8-3\delta/4-\xi/2}.
+\]
+The constant \(3/8\) exceeds \(\lambda-2\), so
+Theorem~\ref{thm:main} applies for small \(\delta,\xi\).
+There are only logarithmically many dyadic blocks.
+\end{proof}
+
+The wider lcm range and the full joint parity law remain
+open. In particular the gain in Theorem~\ref{thm:main}
+uses the actual vectors \(C_n\). It is compatible with
+the short-block rank lower bound for arbitrary vectors
+in \cite{v156}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BG} M. Baake and U. Grimm, \emph{The singular
+continuous diffraction measure of the Thue--Morse chain},
+\href{https://arxiv.org/abs/0809.0580}{arXiv:0809.0580}.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic
+number theory}, AMS Colloquium Publications 53, 2004.
+\href{https://people.math.ethz.ch/~kowalski/ik-ant-exp-sums.pdf}{Authors' chapter}.
+\bibitem{v154} Z. Shen, \emph{Scalar Type I terms in the large-modulus
+reflected prime sum}, Part IV research note (v154).
+\bibitem{v155} Z. Shen, \emph{The combined divisor range in the
+reflected Vaughan term}, Part IV research note (v155).
+\bibitem{v156} Z. Shen, \emph{The actual CRT residues in an unbalanced
+Vaughan range}, Part IV research note (v156).
+\end{thebibliography}
+\end{document}

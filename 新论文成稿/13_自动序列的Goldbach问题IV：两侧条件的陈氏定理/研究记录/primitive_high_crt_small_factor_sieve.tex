@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\1}{\mathbf 1}
+\title{Small prime factors in the high combined-divisor tail}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the large dyadic zero class, we remove the accumulated high
+combined-divisor contribution on an arbitrary joint short divisibility
+mask. The argument uses the actual Vaughan coefficients and applies
+even when the original least common multiples exceed the target size.
+A bandwise inclusion--exclusion approximation removes all pairs in
+which either input has a prime factor below
+\(\exp(c(\log X)\sqrt{\log\log\log X}/\log\log X)\), with an error
+smaller than any fixed inverse logarithmic power. We give an
+asymptotic count for the surviving rough pairs in each target
+and a uniform moment bound over the target class.
+\end{abstract}
+
+\section{A short divisibility mask on the full tail}
+
+The reflected progression estimate used below adapts the Beatty
+reduction of \cite{sp}. The corresponding distribution problem
+for single rational digit phases in arbitrary fixed bases is
+studied in \cite{toumi}.
+
+Fix \(2/3<\theta_-\le\theta_+<253/347\) and \(0<\Delta<1\).
+Let \(X^{\theta_-}\le D=2^h\le X^{\theta_+}\), put \(Y=X/D\), and
+take \(N=D(n+1)\in[X,2X]\). Set \(L=\log X\).
+For odd \(1\le p<N\), write \(q=N-p\) and
+\[
+ w_N(p)=t(\lfloor p/D\rfloor)t(n-\lfloor p/D\rfloor),
+ \qquad t(j)=(-1)^{s_2(j)} .
+\]
+The omitted sign \((-1)^{h+1}\) is constant on these pairs.
+Choose \(U=X^u,V=X^v\) with \(u,v>0\),
+\(u+v+1-\theta_-<13/30\), and \(2(u+v)<\theta_-\).
+Use the Vaughan decomposition
+\[
+ \Lambda=A+\Lambda_{\le V}+R,\quad
+ A=\mu_{\le U}*\log-\mu_{\le U}*\Lambda_{\le V}*1,\quad
+ R=\rho*1,\quad \rho=\mu_{>U}*\Lambda_{>V}.
+\]
+The scalar length of \(A\) is \(UV\), and
+\(|\rho(r)|\le\sum_{b\mid r}\Lambda(b)=\log r\).
+
+For any threshold \(T_N\in[0,X^{1-\Delta}]\) and weight \(\psi_N(p,q)\)
+write
+\[
+ \C_{>T}(N;\psi)=
+ \sum_{\substack{1\le p<N\\p\ {\rm odd}}} w_N(p)\psi_N(p,q)
+ \sum_{\substack{r\mid p,\ s\mid q\\ [r,s]>T_N}}\rho(r)\rho(s).
+\]
+All target norms below are on the prescribed zero class.
+
+\begin{theorem}\label{thm:mask}
+There exist \(\eta,c>0\) such that, for any fixed \(C\) and weights
+\[
+ H_N(p,q)=\sum_{\substack{de\le X^\eta\\(d,e)\ne(1,1)}}
+ b_N(d,e)\1_{d\mid p}\1_{e\mid q},\qquad |b_N(d,e)|\le L^C,
+\]
+one has \(\|\C_{>T}(\cdot;H)\|_2\ll X\sqrt Y\,X^{-c}\).
+The indices and coefficients may depend on \(N\).
+It suffices here that \(d,e\) be odd, since any even divisor
+gives an empty odd-input condition.
+\end{theorem}
+
+\begin{proof}
+First fix \(d,e\) in the displayed range, allowing target dependence,
+and suppose \(d>1\). Write \(\B_N(F,G)=\sum_{p\ {\rm odd}} w_N(p)F(p)G(q)\)
+with \(1\le p<N\). Use \(f_d(m)=\1_{d\mid m}f(m)\).
+The full masked sum is \(\B_N(R_d,R_e)\).
+Replace \(R_d\) by \(-A_d\). A prime divisible by \(d\) must equal
+\(d\), and all proper prime powers at most \(2X\) total
+\(O(\sqrt X L)\) integers. The support of \(\Lambda_{\le V}\) has
+size at most \(V\). The error per target is therefore
+\(O((1+\sqrt X+V)X^{o(1)})\), using the divisor bound on the
+other factor. The roles exchange when \(e>1\) and \(d=1\).
+Expand \(R_e=\Lambda_e-A_e-(\Lambda_{\le V})_e\).
+The truncated term again costs \(V X^{o(1)}\).
+If \(e>1\), the same prime observation bounds the \(\Lambda_e\) term.
+If \(e=1\), the term is a scalar Type I times \(\Lambda\) with
+anchor length at most \(dUV\). The short divisor \(d\) enters
+by replacing each anchor \(r\) by \([r,d]\) in \(A_d\).
+After grouping, the coefficient and variation bounds still hold
+because each original \(r\) divides the new anchor. The same
+observation applies to \(A_e\). Thus the scalar Type I estimates
+of \cite[Theorem~1]{typei} control the full masked expression:
+the lengths are at most \(UV X^{\eta}\) and their product is at
+most \((UV)^2 X^\eta\).
+
+For the portion \([r,s]\le T_N\), put \(r'=[r,d]\),
+\(s'=[s,e]\); its two new conditions are exactly \(r'\mid p\) and
+\(s'\mid q\). The new labels satisfy
+\([r',s']\le de T_N\le X^{1-\Delta+\eta}\).
+After summing over the original labels, each coefficient is
+\(O(L^2\tau(r')\tau(s'))=X^{o(1)}\) and depends only on
+\(N,r',s'\). The reflected Beatty bound \cite[Theorem~1]{beatty}
+controls this portion in the full target norm. One can first
+apply it for coefficients bounded by 1 and rescale by their uniform
+supremum, losing \(X^{o(1)}\).
+
+For clarity about the uniform exponents, first choose an upper
+allowance \(\eta_1\le\Delta/2\) strictly within both scalar
+length margins. The two estimates just used have fixed savings
+throughout \(de\le X^{\eta_1}\), using the Beatty estimate at the
+fixed cutoff \(X^{1-\Delta/2}\). Then choose \(\eta\le\eta_1\)
+smaller than one quarter of the common saving. Subtract the
+low portion from the full expression and apply the triangle
+inequality over \(O(X^\eta L)\) masks. This absorbs their number
+and the factor \(L^C\).
+\end{proof}
+
+The conclusion concerns the sum over all original \([r,s]>T_N\).
+Its proof uses the untruncated Vaughan identity on each masked
+input and then subtracts a sublinear initial range.
+
+\section{The simultaneous roughness reduction}
+
+Let \(w\ge3\) and let \(\nu(p,q)\) count odd primes at most \(w\)
+which divide \(pq\), counting each prime once.
+For \(\ell\le w\) let \(E_\ell=\1_{\ell\mid p\ {\rm or}\ \ell\mid q}\).
+The truncated inclusion--exclusion expression for \(\nu>0\) is
+\[
+ I_{k-1}(p,q)=\sum_{j=1}^{k-1}(-1)^{j+1}
+   \sum_{|S|=j}\prod_{\ell\in S} E_\ell,\qquad
+ \big|\1_{\nu>0}-I_{k-1}\big|\le\binom{\nu}{k}.
+\]
+Here all prime sets use odd primes up to \(w\).
+The bound follows from the alternating binomial sum, including
+the case \(\nu=0\). Expanding
+\(E_\ell=\1_{\ell\mid p}+\1_{\ell\mid q}-\1_{\ell\mid p,\ell\mid q}\)
+makes \(I_{k-1}\) a joint mask. Its pairs of divisors are
+squarefree in each coordinate, obey \(de\le w^{2(k-1)}\), and
+the coefficient has absolute value one on its support:
+\(\operatorname{rad}(de)\) determines the prime set and
+\((d,e)\) determines every local choice.
+If \(\prod_{3\le\ell\le w,\ \ell\ {\rm prime}}\ell^2\le X^\eta\),
+one can take the full expansion and remove this part with the power
+saving of Theorem~\ref{thm:mask}. This includes \(w=c_0\log X\)
+for a sufficiently small fixed \(c_0>0\) by Chebyshev's bound.
+
+Write \(S_w=\sum_{3\le \ell\le w,\ \ell\ \rm prime}1/\ell\).
+Uniformly in \(N\), for \(w^{2k}\le X^\eta\) and \(k\ge 16eS_w\),
+\begin{align}
+ \sum_{\substack{1\le p<N\\p\ {\rm odd}}}\binom{\nu(p,N-p)}{k}^2
+ &\ll X\sum_{j=k}^{2k}\frac{(8S_w)^j}{j!}\nonumber\\
+ &\ll X\exp\!\left[-k\log\!\left(\frac{k}{8eS_w}\right)\right].
+ \label{eq:binomial}
+\end{align}
+Indeed in the square, two sets of size \(k\) have union \(B\)
+of size \(j\); there are at most \(4^j\) ordered assignments.
+Over \(p\), each union permits at most \(2^j\) classes modulo
+\(\prod_{\ell\in B}\ell\), since \(p\equiv0\) or \(N\bmod\ell\).
+Each residue class contains \(O(X/\prod_{\ell\in B}\ell)\)
+terms at these lengths. Sum the reciprocal products using \(S_w^j/j!\).
+For the last inequality sum the factorial tail and use
+\(k!\ge(k/e)^k\).
+
+The sum of the absolute original divisor weights at a pair is
+\(O((1+L)^2\tau(p)\tau(q))\).
+By two Cauchy--Schwarz inequalities and
+\(\sum_{m\le 2X}\tau(m)^4\ll X(1+L)^{15}\),
+\eqref{eq:binomial} bounds the inclusion--exclusion replacement
+error for every target by
+\[
+ X(1+L)^{19/2}
+ \exp\!\left[-\tfrac k2\log\!\left(\frac{k}{8eS_w}\right)\right]
+\]
+up to an absolute constant. The divisor moment follows, for
+example, from \(\tau(m)^4\le\tau_{16}(m)\) and summing the first
+fifteen factors in the divisor convolution.
+Combining this bound with Theorem~\ref{thm:mask} gives the
+roughness reduction in the full target norm.
+
+Two useful choices are \(w=\exp(L^\beta)\), \(0<\beta<1\) fixed,
+and \(w=\exp(L/(\log L)^2)\), with
+\(k=\lfloor\eta L/(4\log w)\rfloor\). We have
+\(S_w=O(1+\log\log w)\), for instance by comparing the prime
+reciprocal sum with \(\log\zeta(1+1/\log w)\).
+The respective bounds on \(\|\C_{>T}(\cdot;\1_{\nu>0})\|_2\) are
+\[
+ O(X\sqrt Y\exp(-c_\beta L^{1-\beta}\log L)),\qquad
+ O_B(X\sqrt Y\,L^{-B})\quad\text{for every fixed } B>0.
+\]
+
+\paragraph{The remaining support.}
+Put \(u_\ell(N)=1+\1_{\ell\nmid N}\).
+The same inclusion--exclusion, now with unweighted odd inputs,
+gives for the second choice of \(w\) and every fixed \(B>0\)
+\begin{equation}\label{eq:density}
+ \#\{1\le p<N:\ p\ {\rm odd},\ \nu(p,N-p)=0\}
+ =\frac{N}{2}\prod_{3\le\ell\le w}
+             \left(1-\frac{u_\ell(N)}{\ell}\right)+O_B(X L^{-B}).
+\end{equation}
+where the product is over primes. For a prime set of size at
+most \(k-1\) the CRT with the odd class gives the main term
+\((N/2)\prod_{\ell\in S}(u_\ell(N)/\ell)\) and an error of \(O(2^{|S|})\).
+The sum of these errors is \(O(X^{\eta/4+o(1)})\).
+The model product's truncated tail is bounded by the same
+binomial argument for independent events of probabilities
+\(u_\ell(N)/\ell\). The count's own truncation error is bounded
+by \eqref{eq:binomial}.
+
+The product \(\prod_{3\le\ell\le w}(1-2/\ell)\) is
+\(O((\log w)^{-2})\), since \(1-2/\ell\le(1-1/\ell)^2\)
+and the inverse product over all primes at most \(w\)
+majorizes \(\sum_{n\le w}1/n\).
+The factor altering this value is
+\(\Sigma_w(N)=\prod_{\substack{3\le\ell\le w\\\ell\mid N}}
+(1+1/(\ell-2))\).
+For any fixed \(m\ge1\), the mean of \(\Sigma_w(N)^m\)
+over the prescribed targets is bounded uniformly.
+Expand it into squarefree divisors of \(n+1\); each odd prime
+has coefficient \((1+1/(\ell-2))^m-1=O_m(1/\ell)\).
+For each \(d\le 2Y\) there are \(O(Y/d)\) multiples in the
+\(n+1\) interval. The resulting sum is bounded by a convergent
+Euler product \(\prod_{\ell>2}(1+O_m(1/\ell^2))\).
+Thus the count in \eqref{eq:density} has \(\ell^m\) norm
+\(O_m(XY^{1/m}/(\log w)^2)\).
+This controls the number of surviving pairs. Their signed,
+divisor-weighted sum still requires a separate estimate.
+
+\paragraph{True internal primes.}
+One can replace either \(\Lambda_{>V}\) in the definition of
+\(\rho\) by \(1_{\rm prime}\log\) with the same cutoff.
+Even before taking signs or restricting the label pairs,
+the sum over \(m\le2X\) of the absolute discarded divisor
+weight is
+\(O(X(1+L)^C V^{-1/2})\): sum the proper prime powers
+\(b>V\) first and bound the \(\sum_{ac\le2X/b}1\) term
+by \(O((X/b)(1+L))\). The other leg costs \(X^{o(1)}\)
+per input. This absorbs the loss for a bounded roughness weight
+or a joint mask after decreasing \(\eta\).
+
+\section{Separate truncation for each band of primes}
+
+Split the odd primes at most \(w\) into bands
+\(J_j=(w^{2^{-j-1}},w^{2^{-j}}]\), ending once the lower
+endpoint is below 3. In each band the sum of prime reciprocals is
+bounded absolutely by partial summation of Chebyshev's bound.
+For an integer \(k\ge1\), let \(U_j,L_j\) be the even and
+odd truncations of the product \(\prod_{\ell\in J_j}(1-E_\ell)\),
+at degrees \(2k\) and \(2k+1\) respectively.
+If \(I_j\) is the full product, then
+\[
+ 0\le I_j\le U_j,\qquad L_j\le I_j,\qquad
+ U_j-L_j=\sum_{\substack{S\subset J_j\\|S|=2k+1}}\prod_{\ell\in S} E_\ell .
+\]
+The product \(Q=\prod_j U_j\) and the nonnegative error majorant
+\[
+ H=\sum_j (U_j-L_j)\prod_{i\ne j}U_i
+ \quad\text{satisfy}\quad
+ 0\le Q-\1_{\nu=0}\le H .
+\]
+The last inequality follows by telescoping the product and
+bounding each unchanged factor by its upper truncation.
+In \(H\) each prime set occurs at most once, since its degree is
+\(2k+1\) in exactly one band. In particular
+\(H(p,q)\le 2^{\nu(p,q)}\le\tau(p)\tau(q)\).
+
+Expand each \(E_\ell\) into divisibility masks as before.
+For \(Q\) and \(H\) all resulting masks satisfy
+\(de\le w^{8k+2}\), since the radical is bounded by
+\(w^{2k\sum_{j\ge0}2^{-j}+1}=w^{4k+1}\).
+The coefficients have absolute value at most one by uniqueness
+of the prime set and its assignments. The constant term of
+\(Q\) is one, so \(1-Q\) is admissible in Theorem~\ref{thm:mask}.
+
+Take independent uniform residues \(p\bmod\ell\) and put
+\(q\equiv N-p\bmod\ell\) at every prime. Then the \(E_\ell\)
+are independent Bernoulli variables with means \(u_\ell(N)/\ell\).
+The expectation of each expanded mask equals its CRT density.
+In this model the expected error from
+one band is at most \(C^{2k+1}/(2k+1)!\) for an absolute \(C\).
+The expectation of \(U_j\) is at most one plus that error.
+There are \(O(1+\log\log w)\) bands. Consequently, when
+\(k\) grows at least as fast as \(\log L/\sqrt{\log\log L}\)
+up to a fixed factor, the model expectation of \(H\) is
+\(O_B(L^{-B})\) for every fixed \(B>0\).
+Each mask has actual count \(N/2\) times its model probability
+with error \(O(1)\) from the CRT, since either the prescribed
+classes are inconsistent or they form one odd progression.
+The total endpoint error is \(O(X^{\eta/2}(1+L))\)
+if \(w^{8k+2}\le X^{\eta/2}\).
+The unweighted actual total of \(H\) is then \(O_B(XL^{-B})\)
+uniformly in the target.
+
+For the signed high tail, apply Cauchy--Schwarz with weight \(H\).
+Since \(H\le\tau(p)\tau(q)\) and
+\(\sum_{m\le 2X}\tau(m)^6\ll X(1+L)^{63}\), the weighted error
+is at most a fixed power of \(1+L\) times
+\((X\sum_{p\ {\rm odd}}H(p,N-p))^{1/2}\).
+This proves the error \(O_B(X\sqrt Y\,L^{-B})\)
+in the full target norm for
+\[
+ w=\exp\!\left(c_\eta L\frac{\sqrt{\log\log L}}{\log L}\right),
+ \qquad k=\left\lceil\frac{\log L}{\sqrt{\log\log L}}\right\rceil,
+\]
+when \(c_\eta>0\) is sufficiently small.
+For any particular \(B\), one may instead take
+\(k\) a sufficiently large multiple of
+\((\log L)/\log\log L\) and
+\(w=\exp(c_{B,\eta} L(\log\log L)/\log L)\).
+For the surviving support, \(Q\) and \(Q-H\) bound the actual
+rough indicator above and below. Apply the same bounds in the
+model and compare the counts by the CRT. This gives
+\eqref{eq:density} and the ensuing \(\ell^m\) estimate
+for the enlarged \(w\), with the corresponding logarithmic errors.
+
+\begin{thebibliography}{9}
+\bibitem{typei} Z.~Shen, \emph{Scalar Type I terms in the large-modulus
+reflected prime sum}, Part IV research note v154.
+\bibitem{beatty} Z.~Shen, \emph{Reflected Beatty sums and the full
+sublinear divisor range}, Part IV research note v158.
+\bibitem{sp} L.~Spiegelhofer, \emph{The level of distribution of the
+Thue--Morse sequence}, Compos. Math. 156 (2020), 2560--2587.
+\bibitem{toumi} N.~Toumi, \emph{The level of distribution of the
+sum-of-digits function in arithmetic progressions},
+arXiv:2504.02784 (2025).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Reflected Beatty cancellation for diagonal binary digit phases}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+Let \(\e(x)=\exp(2\pi i x)\) and \(s_2\) be the binary digit sum.
+Take \(X^{2/3}\le D=2^h\le X^{\vartheta_+}\) with fixed
+\(\vartheta_+<1\), \(Y=X/D\), and write \(N=D(n+1)\in[X,2X]\).
+Use the same digit phase on both summands,
+\(u_\theta(k)=\e(\theta s_2(k))\), \(k\ge0\).
+
+\begin{theorem}\label{thm:main}
+Fix \(\delta>0\) and \(\epsilon_0>0\). Uniformly over real
+\(\dist(\theta,\Z)\ge\epsilon_0\) and coefficients
+\(|a_N(r,s)|\le(\log(2X))^C\), the sum
+\[
+ B_N(\theta)=
+ \sum_{\substack{1\le p<N\\p\ {\rm odd}}}
+ u_\theta(p)u_\theta(N-p)
+ \sum_{\substack{r\mid p,\ s\mid N-p\\{}[r,s]\le X Y^{-\delta}}}
+                            a_N(r,s)
+\]
+satisfies
+\[
+  \left(\sum_{X\le N\le2X,\ D\mid N}|B_N(\theta)|^2\right)^{1/2}
+                   \ll X\sqrt Y\,X^{-c}
+\]
+for some \(c>0\). In particular for any fixed integer \(k\ge2\),
+the sum of the two binary digit sums modulo \(k\) is equidistributed
+in this portion of the divisor expansion, with the same size of
+error. The coefficients of the truncated expansion may depend on
+the actual target and both divisor labels.
+\end{theorem}
+
+The last assertion means that the expansion with
+\(s_2(p)+s_2(N-p)\equiv a\pmod k\) has the same main term
+\(1/k\) times its unrestricted value for each \(a\), with the
+stated target norm of the error. No positivity of the weights
+is required. The theorem concerns the diagonal frequency of the
+two digit sums.
+
+\section{Uniform cyclic Gowers input}
+
+For \(M=2^L\) its finite Fourier polynomial factors as
+\[
+          U_\theta(x)=\sum_{j<M}u_\theta(j)\e(jx)
+                     =\prod_{\ell<L}(1+\e(\theta+2^\ell x)).
+\]
+Two successive factors, after division by \(4\), have modulus
+\(\big|\cos(\pi(\theta+y))\cos(\pi(\theta+2y))\big|\).
+Equality to one would require \(\theta+y,\theta+2y\in\Z\),
+and hence \(\theta\in\Z\). Compactness modulo one gives a
+uniform strict bound away from the integers. Thus
+\begin{equation}\label{eq:sup}
+                    \sup_x|U_\theta(x)|\ll M^{1-\eta}
+\end{equation}
+for some fixed \(\eta>0\) on the stated range.
+Theorem B and the Fourier bound for \(U^2\) in
+\cite{fan} give a power saving for every fixed-order
+interval Gowers norm of \(u_\theta\), uniformly in \(\theta\).
+
+For clarity the same conclusion holds for the cyclic
+word \(u_{\theta,L}\) on \(G=\Z/M\Z\).
+Lift it to a period-\(M\) word on \(\Z/kM\Z\) for fixed
+\(k>d+1\) when using \(U^d\). The quotient map preserves
+the Gowers norm. Split the lift into its \(k\) disjoint
+length-\(M\) copies, using the triangle inequality.
+For one such supported copy the modular cube vertices
+correspond to exactly the non-wrapping integer cubes in
+that interval. Indeed lift the base and the first neighbors
+inside it. Every vertex is then within \(dM\) of its
+representative, so the difference cannot be a nonzero
+multiple of \(kM\). Its cyclic norm is a fixed normalization
+factor, bounded above and below in terms of \(d,k\),
+times the interval norm. This proves the required cyclic
+power savings.
+
+For \(f_b(x)=u_{\theta,L}(x)u_{\theta,L}(b-x)\) on \(G\),
+the bound replacing the real Thue--Morse identity is
+\begin{equation}\label{eq:cube}
+  \E_b\|f_b\|_{U^d(G)}^{2^d}
+      \le \|u_{\theta,L}\|_{U^{d+1}(G)}^{2^{d+1}} .
+\end{equation}
+For a fixed increment vector \(\mathbf r\), set
+\(C(\mathbf r)=\E_x\prod_{\varepsilon}\mathcal C^{|\varepsilon|}
+u_{\theta,L}(x+\varepsilon\cdot\mathbf r)\), with \(\mathcal C\)
+denoting complex conjugation. The two bases in the product
+average become independent under averaging \(x,b\).
+Reversing the reflected cube yields \(C(\mathbf r)\) or its
+conjugate according to parity of \(d\). The absolute
+product is at most \(|C(\mathbf r)|^2\), whose average
+is exactly the right side of \eqref{eq:cube}.
+
+\section{Adaptation of the reflected progression estimate}
+
+Use the reflected Beatty lemma of \cite{reflection}
+with the word \(u_\theta(j)u_\theta(n-j)\).
+Here are the changes needed to its proof.
+Extend \(u_\theta\) to negative integers by
+\(u_\theta(-1-j)=\overline{u_\theta(j)}\).
+On every aligned dyadic block the ratio to the corresponding
+truncated cyclic word is a unimodular constant.
+In a negative block of width \(2^\lambda\) this uses
+\(s_2(2^\lambda-1-r)=\lambda-s_2(r)\).
+The carry exceptions on the forward and reflected trajectories
+are counted separately as in the real-weight proof.
+The two copies of a trajectory in each van der Corput
+difference carry opposite conjugations. When digit reduction
+replaces a shift by an exact multiple of the next lower
+dyadic block size, the conjugated pairs cancel their
+identical low digits. The Farey parameters, estimates
+for exceptions, and the four possible reflected head
+assignments are unchanged from \cite{reflection}.
+
+At the terminal step the two slices are \(f_{b_0}\) and
+\(f_{b_1}\) with conjugation at the odd cube vertices.
+Squaring the mixed correlation and averaging the increment
+vectors gives the mixed cube in dimension \(m+2\), including
+the initial difference and the new shift between the two
+bases. Gowers--Cauchy--Schwarz bounds the mean of the
+absolute correlation by
+\(\|f_{b_0}\|_{U^{m+2}}^{2^m}\|f_{b_1}\|_{U^{m+2}}^{2^m}\).
+Each head ranges in the same two classes
+\(\lfloor n/P_0\rfloor,\lfloor n/P_0\rfloor-1\),
+where \(P_0\) is the cumulative dyadic block width
+discarded by the digits argument.
+Apply Cauchy--Schwarz to the target average and use
+\eqref{eq:cube} and the cyclic power savings just proved.
+This supplies the terminal power in the same parameter
+budget. In particular the estimate \cite[(1)]{reflection}
+holds for the complex diagonal weights with constants
+uniform on the separated range of \(\theta\).
+
+For odd \(p=Dj+r\) with \(0<r<D\), the low parts of \(p\)
+and \(N-p\) are \(r,D-r\). Their digit sums add to \(h+1\),
+because \(r-1\) loses exactly its final one and \(D-r\)
+is its \(h\)-bit complement. Thus the product phase in
+Theorem~\ref{thm:main} equals the reflected quotient
+weight times the constant \(\e(\theta(h+1))\).
+For actual CRT moduli \(q=2[r,s]\) from
+\(D Y^\nu\) to \(2XY^{-\delta}\), with any fixed
+\(\nu>0\), use the same dyadic-prefix decomposition and
+deterministic lattice estimate \cite[(4)]{reflection}.
+The latter costs \(O(L^2/D)\) relative at slope
+\(A\asymp q/D\) and length \(L\ll Y/A\), which saves
+a power. The number of pairs with a fixed \(q\) is at most
+\(\tau(q)^2\), and the pointwise original weighted sum
+is \(O(X^{1+o(1)})\) by the divisor bound. The entire
+argument of \cite[Section~3]{reflection} on these moduli
+therefore applies.
+
+\section{The smaller moduli}
+
+Choose \(J=2^L\asymp Y\) large enough to include all
+quotient ordinates. Put \(C_{n,\theta}(\omega)=
+\sum_{j+k=n}u_\theta(j)u_\theta(k)\e(\omega j)\),
+cutting both words to \([0,J)\). Parseval and
+\eqref{eq:sup} give
+\[
+ \sum_{n}|C_{n,\theta}(\omega)|^2
+   =\int_{\T}|U_\theta(x+\omega)|^2|U_\theta(x)|^2\,dx
+   \ll Y^{3-2\eta},
+\]
+uniformly in the progression frequency.
+Counting the exact CRT class in each \(D\)-cell by its
+finite Fourier expansion gives a zero coefficient \(D/q\)
+and a total absolute nonzero Fourier envelope \(O(\log(2q))\),
+as in \cite{small}. The phase of each coefficient can
+depend on the actual target. Taking absolute values first
+removes that dependence, and Minkowski yields a target norm
+\(O((D/q+\log(2q))Y^{3/2-\eta})\) for the envelope.
+Multiplying by \(X^{o(1)}\) for the pair weights and summing
+\(q\le D Y^{\eta/2}\) gives \(O(X\sqrt Y\,X^{-c_1})\)
+for some \(c_1>0\), since \(Y\ge X^{1-\vartheta_+}\).
+Joining to the large-modulus estimate with \(\nu=\eta/2\)
+proves Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{fan} A. Fan and J. Konieczny,
+\emph{On uniformity of \(q\)-multiplicative sequences},
+\href{https://arxiv.org/abs/1806.04267}{arXiv:1806.04267}.
+\bibitem{reflection} Z. Shen, \emph{Reflected Beatty sums and
+the full sublinear divisor range}, Part IV research note v158.
+\bibitem{small} Z. Shen, \emph{The combined divisor range in the
+reflected Vaughan term}, Part IV research note v155.
+\end{thebibliography}
+\end{document}
