@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={The combined divisor range in the reflected Vaughan term}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{2em}
+\title{The combined divisor range in the reflected Vaughan term}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For targets divisible by \(D=2^h\), we estimate a part of
+the signed product of the two Vaughan remainders. When
+\(D\ge X^{2/3}\), the least common multiple of the two
+combined divisor anchors can reach any fixed power below
+\(\sqrt{DX}\). The proof averages an exact progression
+count over its moduli using the fourth Thue--Morse moment.
+We also give a removal of near-equal ratios in the
+remaining target square.
+\end{abstract}
+
+\section{The least common multiple of two divisor anchors}
+
+Fix \(2/3\le\theta_-\le\theta_+<1\). Let
+\(X^{\theta_-}\le D=2^h\le X^{\theta_+}\), \(Y=X/D\),
+and \({\cal N}=\{N\in[X,2X]:D\mid N\}\). Set
+\(\e(x)=\exp(2\pi i x)\), \(t(j)=(-1)^{s_2(j)}\),
+and
+\[
+ w_N(p)=t(\lfloor p/D\rfloor)t(\lfloor (N-p)/D\rfloor)
+    \qquad(1\le p<N,\ p\ {\rm odd}).
+\]
+The full binary signs on this odd pair have product
+\((-1)^{h+1}w_N(p)\). Write \(P(b)=(\log b)1_{b\ {\rm prime}}\).
+The actual Vaughan remainder in \cite{v154} is
+\[
+ R(p)=(\mu_{>U}*\Lambda_{>V}*1)(p)=\sum_{r\mid p}A(r),\qquad
+ A(r)=\sum_{\substack{a b=r\\ a>U,\ b>V}}\mu(a)\Lambda(b).
+\]
+The cutoffs used for the reduction in \cite{v154} can still
+be imposed. The estimate below needs only \(U,V\ge1\).
+
+\begin{theorem}\label{thm:main}
+Let \(0<\varepsilon<1/2\) be fixed. For each target \(N\),
+assign any coefficients \(\omega_N(r,s)\) of modulus at
+most one to the pairs with \([r,s]\le D Y^{1/2-\varepsilon}\).
+Then for some \(\eta>0\),
+\[
+ \left(\sum_{N\in{\cal N}}
+  \left|\sum_{\substack{1\le p<N\\p\ {\rm odd}}}w_N(p)
+  \sum_{\substack{r\mid p,\ s\mid N-p\\{}[r,s]\le D Y^{1/2-\varepsilon}}}
+     A(r) A(s)\omega_N(r,s)\right|^2\right)^{1/2}
+  \ll X\sqrt Y\,X^{-\eta}.
+ \tag{1}\label{eq:main}
+\]
+The same assertion holds with \(P\) in place of the internal
+\(\Lambda\) throughout. In particular the new range includes
+all \(D<[r,s]\le D Y^{1/2-\varepsilon}\), with divisor
+selection depending on \(N\). The product \(A(r)A(s)\omega_N(r,s)\)
+may also be replaced by any coefficient of size at most
+\(\log(2r)\log(2s)\) depending on \(N,r,s\).
+\end{theorem}
+
+\section{A bound for the progression counts}
+
+For \(N=D(n+1)\), the two quotient coordinates are
+\(j\) and \(n-j\). Choose \(J=2^K\) with \(2Y+2\le J<4Y+4\),
+and put \(T_J(x)=\sum_{0\le j<J}t(j)\e(jx)\).
+Define
+\[
+ C_n(\alpha)=\sum_{\substack{j+k=n\\0\le j,k<J}}t(j)t(k)\e(\alpha j),
+ \qquad
+ {\cal K}(\alpha)=\sum_{n}|C_n(\alpha)|^2
+   =\int_\T |T_J(x+\alpha)|^2 |T_J(x)|^2\,dx .
+\]
+The sum in \({\cal K}\) includes all convolution indices, so
+it bounds the squared norm over the prescribed target set.
+
+\begin{lemma}\label{lem:kernel}
+The function \({\cal K}\) is nonnegative and satisfies
+\[
+ \int_\T{\cal K}=J^2,\qquad
+ \int_\T|{\cal K}'|\ll J^3,\qquad
+ \sup_\alpha{\cal K}(\alpha)\ll J^\lambda,\qquad
+ \lambda=\log_2(1+\sqrt{17})<12/5.
+ \tag{2}\label{eq:kernel}
+\]
+Its Fourier coefficients are nonnegative with total mass
+\({\cal K}(0)\).
+\end{lemma}
+
+\begin{proof}
+The mean follows by Fubini. Differentiation gives the bound
+\(\|T_J\|_2^2\,2\|T_J'\|_2\|T_J\|_2\) for the variation.
+If \(c_K(u)=\sum_jt(j)t(j+u)\) with zero extension of the
+finite binary block, then the coefficient of \({\cal K}\)
+at \(u\) is \(c_K(u)^2\). The even--odd split gives
+\[
+ c_{K+1}(2u)=2c_K(u),\qquad
+ c_{K+1}(2u+1)=-c_K(u)-c_K(u+1).
+\]
+Thus \(M_K=\sum c_K(u)^2\) and
+\(E_K=\sum c_K(u)c_K(u+1)\) satisfy
+\(M_{K+1}=6M_K+2E_K\) and \(E_{K+1}=-4M_K-4E_K\).
+The eigenvalues \(1\pm\sqrt{17}\) give the last bound.
+For the general even-moment recurrence see \cite{MMR}.
+\end{proof}
+
+For \(q\ge1\) let \(W_D(z)=\sum_{0\le a<D}\e(za)\) and
+choose one representative of each \(\ell\bmod q\) with
+\(|\ell|\le q/2\). Set
+\[
+ F_q(n)=\sum_{\ell\ne0}\frac{|W_D(\ell/q)|}{q}
+                       |C_n(D\ell/q)|.
+\]
+The nonzero coefficients here have total mass \(O(\log(2q))\)
+and each has size \(O(\min(D/q,1/|\ell|))\).
+The following average uses \(D\ge Y^2\), which follows from
+the hypothesis on \(\theta_-\).
+
+\begin{lemma}\label{lem:average}
+If \(Q\ge D\) is an integer, then
+\[
+       \sum_{Q\le q<2Q}\|F_q\|_2^2\ll QY^2\log^2(2Q).
+ \tag{3}\label{eq:average}
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(L_0=Q/D\). Weighted Cauchy--Schwarz over \(\ell\)
+reduces the claim to
+\[
+ \frac{1}{Q}\sum_{1\le\ell\le Q}
+ \min(1/L_0,1/\ell)\sum_{Q\le q<2Q}{\cal K}(D\ell/q)
+       \ll Y^2\log(2Q).
+ \tag{4}\label{eq:inner}
+\]
+The negative \(\ell\) have the same bound. Extending the
+individual \(\ell\)-ranges to \(Q\) is permissible since
+\({\cal K}\ge0\).
+For \(1\le\ell\le L_0 Y^{4/5}\), the integral over
+\(Q\le x\le2Q\) divided by \(Q\) is
+\(O(J^2(1+L_0/\ell))\) upon setting \(\alpha=D\ell/x\).
+The total variation on that interval is
+\(O(J^3(1+\ell/L_0))\) by \eqref{eq:kernel} and periodicity.
+The difference from the discrete mean is therefore
+\(O(Y^{9/5})\), using \(Q\ge Y^2\). Multiplying by
+\(\min(1/L_0,1/\ell)\) and summing these terms gives
+\(O(Y^2\log(2Q))\).
+
+For \(\ell>L_0Y^{4/5}\) expand \({\cal K}\) in its
+Fourier polynomial. For each nonzero \(u\) in its
+support, the second-derivative bound \cite[Theorem~2.2]{GK}
+for \(x\mapsto uD\ell/x\) gives
+\[
+ \frac{1}{Q}\left|\sum_{Q\le q<2Q}\e(uD\ell/q)\right|
+ \ll \sqrt{|u|D\ell/Q^3}+\sqrt{Q/(|u|D\ell)}
+ \ll Y^{-2/5}.
+\]
+Here \(|u|\le J\), \(\ell\le Q\), and \(Q\ge D\ge Y^2\).
+The zero coefficient is \(J^2\), and the other
+coefficients contribute \(O(Y^{\lambda-2/5})\).
+This is \(O(Y^2)\). The remaining harmonic sum proves
+\eqref{eq:inner}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For odd \(r,s\) with \((r,s)\mid N\), the divisibility
+conditions and the oddness of \(p\) give one class
+\(p\equiv a_N\bmod q\), \(q=2[r,s]\). For incompatible
+pairs the sum is zero. Each quotient cell is a full
+\(D\)-block: allowing the endpoints \(p=0,N\) changes
+nothing because they are even. Counting this class in
+the cell gives
+\[
+ \frac Dq+\sum_{\ell\ne0}\frac{W_D(\ell/q)}{q}
+                 \e(\ell(Dj-a_N)/q).
+\]
+Consequently the absolute value of the \(r,s\) progression
+sum at \(N\) is at most \((D/q)|C_n(0)|+F_q(n)\).
+The envelope is independent of the solution \(a_N\).
+It therefore applies even to the target-dependent
+coefficients in \eqref{eq:main}.
+
+For any \(m\le 2X\),
+\(|A(m)|\le \sum_{d\mid m}\Lambda(d)=\log m\).
+The same majorant bounds the sum of absolute weights of
+all internal factorizations of \(m\).
+The number of ordered pairs with \([r,s]=q/2\) is
+at most \(\tau(q)^2\). Use these bounds and Minkowski.
+The zero coefficient costs
+\(O(D Y^{\lambda/2}(\log X)^{O(1)})\) by the
+harmonic divisor estimate. For \(q<D\), the nonzero
+coefficients have norm \(O(Y^{\lambda/2}\log(2q))\)
+for each \(q\), so the total has the same bound.
+For \(q\) in a dyadic block above \(D\), use
+\eqref{eq:average} and Cauchy--Schwarz over \(q\).
+The contribution is \(O(QY X^{o(1)})\).
+Sum these blocks up to \(2D Y^{1/2-\varepsilon}\).
+Since \(Y\ge X^{1-\theta_+}\), both bounds give
+\eqref{eq:main}. Replacing an internal \(\Lambda\) by \(P\)
+preserves the coefficient majorant.
+\end{proof}
+
+\paragraph{The mean over progression residues.}
+For a fixed residue \(b\bmod q\) put
+\[
+ E_{q,b}(n)=\sum_{\ell\ne0}\frac{W_D(\ell/q)}q
+                     \e(-\ell b/q)C_n(D\ell/q).
+\]
+Finite Parseval in \(b\), followed by the proof of
+Lemma~\ref{lem:average} with the squared coefficient bound
+\(\min(1/L_0,1/|\ell|)^2\), gives
+\[
+ \sum_{Q\le q<2Q}\frac1q\sum_{b\bmod q}\|E_{q,b}\|_2^2
+             \ll D Y^2\log(2Q)\qquad(Q\ge D).
+ \tag{5}\label{eq:mean}
+\]
+For \(\ell\le L_0\), the harmonic factor in this proof
+comes from \(1+L_0/\ell\). For \(\ell>L_0\), the squared
+coefficients sum to \(O(1/L_0)\).
+If the same aggregate scale \(D Y^2 X^{o(1)}\) holds for
+the CRT-selected residues \(a_N(r,s)\), summing their
+energies over all pairs \(Q\le 2[r,s]<2Q\) and targets,
+then Cauchy--Schwarz in the divisor pairs replaces the block
+bound \(QY X^{o(1)}\) by \(\sqrt{DQ}\,Y X^{o(1)}\).
+That would permit all \(Q\le X^{1-\delta}\) for every
+fixed \(\delta>0\). Equation~\eqref{eq:mean} proves the
+residue-averaged input. The CRT-selected energy is the
+additional assertion needed for this extension.
+
+\section{Removing near-equal factor ratios in the remaining square}
+
+The true-prime version of the full Vaughan reduction can
+use \(R_P=\mu_{>U}*P_{>V}*1\) in place of \(R\).
+Indeed,
+\[
+ \sum_{\substack{b>V\\ b\ {\rm proper\ prime\ power}}}
+             \frac{\Lambda(b)}b\ll V^{-1/2}(\log(2V))^2 .
+\]
+This follows by dyadic summation from
+\(\sum_{b\le z,\ b\ {\rm proper\ prime\ power}}\Lambda(b)
+ \ll \sqrt z\,(\log(2z))^2\). Thus
+\(\|R-R_P\|_{\ell^1([1,2X])}\ll
+ X V^{-1/2}(\log X)^{O(1)}\). The other factor in the
+target sum is \(O(X^{o(1)})\) by the divisor bound.
+For the fixed powers \(U,V\) of \cite{v154}, this transfer
+has a power-saving target norm.
+
+Write \(R_P=\mu_{>U}*(P_{>V}*1)\). In a term for \(p\),
+label the shorter of these two divisors by \(a\), with a
+fixed tie rule. Then
+\(X^\nu\le a\le\sqrt{2X}\) for fixed \(\nu>0\) if
+\(U,V\ge X^\nu\).
+In the expanded target square let \(a,b,c,d\) be these
+labels on \(p,N-p,p',N-p'\), respectively.
+The restriction \([r,s]>D Y^{1/2-\varepsilon}\) on
+the original combined divisors can remain in each copy
+of the sum. The counting bounds below allow any such
+additional exclusions.
+
+\begin{theorem}\label{thm:second}
+Let \(0<\xi<\nu/4\) and let \(M\mid D\) with
+\(M\ge X^{2\xi}\). After opening the target square, the
+total absolute contribution of any of these classes
+is \(O(X^2Y X^{-\xi+o(1)})\).
+\begin{enumerate}
+ \item Two of \(p,N-p,p',N-p'\) have gcd greater
+ than \(X^{2\xi}\).
+ \item The modular ratio \(c d^{-1}\bmod M\) lies in
+ a set of at most \(X^\xi\) residues chosen after
+ fixing the first pair and its labels.
+ \item In any dyadic boxes \(c\asymp C,d\asymp E\),
+ the ratio \(c/d\) belongs to at most \(X^\xi\) intervals
+ of length at most \((C/E)X^{-2\xi}\), also chosen
+ after fixing the first pair and its labels.
+\end{enumerate}
+In particular the whole locus \(ad\equiv bc\bmod M\)
+is negligible at this scale.
+\end{theorem}
+
+\begin{proof}
+Each input has \(X^{o(1)}\) possible labelled factorizations,
+and each coefficient is \(X^{o(1)}\).
+For a gcd between the two inputs in one copy, the large
+common divisor divides \(N\). For a gcd between copies,
+fix the first input, sum over its large divisors, and
+count the other input in the prescribed progression.
+Either count gives \(O(X^2Y X^{-2\xi+o(1)})\), including
+the progressions' endpoint terms.
+
+For (2) and (3), fix \(N,p\) and the labels of the first copy. In ranges
+\(c\asymp C,d\asymp E\), the two congruences on \(p'\)
+permit \(O(X/(cd/(c,d))+1)\) possibilities.
+One may keep the possible \((c,d)=g\) explicitly with \(g\mid N\).
+Write \(c=g c_1,d=g d_1\). The number of possibilities
+for the ratio under a specified residue condition is
+\[
+ O\left(\frac{CE}{g^2}
+      \left(\frac1M+\frac{g}{\max(C,E)}\right)\right).
+\]
+Indeed fix the variable in the shorter interval and
+count the longer one in a single class modulo \(M\);
+\(g,c_1,d_1\) are odd. For a real interval of the stated
+width the same bound holds with \(1/M\) replaced by
+\(X^{-2\xi}\). Fix the shorter variable and use that the
+permitted interval has relative length \(O(X^{-2\xi})\)
+in the longer variable.
+The progression upper bound is \(O(Xg/(CE))\)
+since \(cd\le2X\). Thus summing over \(g\mid N\)
+for a single residue or a single interval costs
+\[
+           O\bigl(X^{1+o(1)}(X^{-2\xi}+X^{-\nu})\bigr).
+\]
+This holds for every fixed first copy and each dyadic pair
+of ranges. The asserted estimate follows by summing over
+the at most \(X^\xi\) alternatives and over the \(O(XY)\)
+first copies. All estimates keep the original sign by
+bounding only the total mass of the indicated terms.
+\end{proof}
+
+The two estimates leave the wide-anchor contribution
+with distinct factor ratios at the stated scales.
+Standard dispersion for unbalanced convolutions such as
+\cite[Theorems~1.1--1.2]{DFI} averages progression
+discrepancies over a range of moduli. The simultaneous
+signed product here has a fixed dyadic target class.
+The true double-prime progression theorem
+\cite[Theorem~1.1]{Akeno} uses \(d<X^{1/6}\)
+over almost all unrestricted targets with logarithmic error.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Akeno} M. Akeno, \emph{On the level of distribution
+of Goldbach primes and its applications},
+\href{https://arxiv.org/abs/2606.29559v1}{arXiv:2606.29559v1}.
+\bibitem{DFI} E. Fouvry and M. Radziwi{\l}{\l},
+\emph{Level of distribution of unbalanced convolutions},
+\href{https://arxiv.org/abs/1811.08672}{arXiv:1811.08672}.
+\bibitem{GK} S.~W. Graham and G. Kolesnik,
+\emph{Van der Corput's method of exponential sums},
+London Math. Soc. Lecture Note Ser. 126, Cambridge, 1991.
+\bibitem{MMR} C. Mauduit, H.~L. Montgomery, and J. Rivat,
+\emph{Moments of a Thue--Morse generating function},
+J. Anal. Math. 135 (2018), 713--724.
+\href{https://doi.org/10.1007/s11854-018-0050-y}{DOI}.
+\bibitem{v154} Z. Shen, \emph{Scalar Type I terms in the
+large-modulus reflected prime sum}, Part IV research note.
+\end{thebibliography}
+\end{document}

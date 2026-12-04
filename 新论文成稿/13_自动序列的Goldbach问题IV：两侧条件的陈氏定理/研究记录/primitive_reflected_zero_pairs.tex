@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Primitive reflected rows and a zero-pair reduction for binary prime parity}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For prescribed binary target residue zero we localize the remaining
+full digit parity correlation to a signed sum over primitive
+Dirichlet zero pairs. The localization removes a conductor-dependent
+range of heights, both outer real-part ranges, and close pairs of
+zeros near the critical line. An explicit bounded-weight model
+retains an obstruction entirely in the top, even primitive
+characters while satisfying uniform small linear character tests.
+\end{abstract}
+
+\section{Primitive reflected rows}
+
+Fix \(2/3<\vartheta_-<\vartheta_+<253/347\), put \(L=\log X\),
+and take \(D=2^h\) between \(X^{\vartheta_-}\) and
+\(X^{\vartheta_+}\). Let \(Y=X/D\). For odd primes use the
+weight \(w(p)=1_{p\le2X}\log p\), and put
+\(t(k)=(-1)^{s_2(k)}\). Write
+\[
+ Q_\chi(\beta)=\sum_p w(p)\chi(p)t(\lfloor p/D\rfloor)
+                                      \e(\beta\lfloor p/D\rfloor).
+\]
+In the class \(N=Dk\) the complementary odd low words of
+\(p_1,p_2\) sum to \(D\), with binary digit sums adding to
+\(h+1\). Thus the complete signed parity count is
+\((-1)^{h+1}\) times coefficient \(k-1\) of
+\begin{equation}\label{eq:z}
+ Z_0(\beta)=\frac1{\varphi(D)}\sum_{\chi\bmod D}
+    \chi(-1)Q_\chi(\beta)\overline{Q_\chi(-\beta)} .
+\end{equation}
+
+For \(d=2^j\mid D\), \(j\ge3\), denote by \(T_a^{(d)}(\beta)\)
+the same one-prime quotient sum on \(p\equiv a\pmod d\),
+and set \(\Delta_a=T_a^{(d)}-T_{a+d/2}^{(d)}\). The primitive
+part of \eqref{eq:z}, with its denominator \(\varphi(D)\)
+temporarily replaced by \(\varphi(d)\), is exactly
+\begin{equation}\label{eq:primitive}
+ \frac1{\varphi(d)}\sum_{\operatorname{cond}\chi=d}
+       \chi(-1)Q_\chi(\beta)\overline{Q_\chi(-\beta)}
+          =\frac14\sum_{a\ {
+m odd}\bmod d}\Delta_a(\beta)\Delta_{-a}(\beta).
+\end{equation}
+Indeed one subtracts the quotient characters modulo \(d/2\)
+from all the characters modulo \(d\), and the former have
+half the density. The left side equals
+\(\frac12\sum_a T_a^{(d)}(T_{-a}^{(d)}-T_{-a+d/2}^{(d)})\).
+Pairing \(a\) with \(a+d/2\) gives \eqref{eq:primitive}.
+This identity uses reflections of the actual lower rows
+and the original upper word \(\lfloor p/D\rfloor\) throughout.
+
+\section{Which actual zero pairs can be removed}
+
+Choose \(0<\nu<1/48\) and a sufficiently small fixed \(\epsilon>0\).
+Let \(T=Y X^{2\epsilon}\). For a nontrivial zero \(\rho=\sigma+i\gamma\)
+of the primitive character inducing \(\chi\), define
+\[
+ \Gamma(\sigma)=\begin{cases}
+ 2-2\sigma,&\sigma\le1/2,\\
+ \max\{13/15,(4-2\sigma)/3,2\sigma-2/3\},&\sigma>1/2.
+ \end{cases}
+\]
+Call a zero in \(|\gamma|\le T\) retained on the first side if
+\(d(1+|\gamma|)>X^{\Gamma(\sigma)-\nu}\).
+Choose fixed \(s,a\ge0\) with \(s+a<(1-\vartheta_+)/2\).
+Call a pair \((\rho,\rho')\) close and low if
+\begin{equation}\label{eq:close}
+  \sigma+\sigma'\le1+s,
+  \qquad\min(|\gamma-\gamma'|,|\gamma+\gamma'|)\le X^a.
+\end{equation}
+
+Use the following compact Mellin test. Smooth the quotient
+step weight \(t(\lfloor x/D\rfloor)\e(\beta\lfloor x/D\rfloor)\)
+with a fixed nonnegative smooth approximate identity of width
+\(DX^{-\epsilon}\), and multiply by a smooth cutoff which
+agrees with the indicator of \([X^{1-\epsilon},2X]\) off
+strips of the same width. Write \(w_\beta^\circ(x)\) for this
+weight, and \(W_\beta(\rho)=\int_0^\infty
+w_\beta^\circ(x)x^{\rho-1}\,dx\).
+
+\begin{theorem}\label{thm:cut}
+In the target two-norm on \(N\in[X,2X]\), \(N\equiv0\pmod D\),
+the full signed prime count agrees, up to
+\(O(X\sqrt Y X^{-c})\), with \((-1)^{h+1}\) times coefficient
+\(N/D-1\) of
+\[
+ \frac1{\varphi(D)}\sum_{\chi\bmod D}\chi(-1)
+      \sum_{\substack{\rho,\rho'\ {
+m of}\ \chi^*\\
+            |\Im\rho|,|\Im\rho'|\le T\\
+            \rho\ {
+m retained on the first side}\\
+            (\rho,\rho')\ {\rm outside}\ \eqref{eq:close}}}
+        W_\beta(\rho) W_\beta(\overline{\rho'}).
+ \tag{1}\label{eq:core}
+\]
+In particular the retained first-side real parts lie between
+\(1/2-\nu\) and \(5/6+\nu\). The analytic reduction of the
+signed count uses zero density and the fixed Thue--Morse
+kernel bounds of \cite{upper}. The ordinary Goldbach main
+term used in a joint parity asymptotic is a separate input.
+\end{theorem}
+
+\begin{proof}
+We first replace the sharp one-prime sums by the compact
+smooth weights, using \(\Lambda\) in the explicit formula.
+The changed strips, including the discarded initial interval,
+have total log weight \(O(X^{1-\epsilon}L^C)\). An individual
+\(D\)-row has at most \(O(Y)\) changed integers. Hence finite
+character Parseval makes the total squared replacement
+error over \(\chi\bmod D\) at most \(O(X^{2-\epsilon}L^C)\),
+uniformly in \(\beta\). Proper prime powers cost smaller
+square error by their total \(O(X^{1/2}L^C)\) weight.
+The original and smooth vectors both have integrated squared
+norm \(O(\varphi(D)XL^C)\). For the smooth vector, expand it
+in quotient phases \(\e(k\beta)\). A coefficient uses a
+smoothed indicator of the block \([Dk,D(k+1))\), with support
+of length less than \(2D\). Each \(D\)-row contains at most
+two entries there, and the supports have bounded overlap.
+Parseval in \(\beta\) and then in the rows proves the bound.
+For a product in \eqref{eq:z}, the replacement error is
+controlled by its squared supremum for one factor and
+this integrated norm for the other; the resulting error
+two-norm is \(O(X\sqrt Y X^{-c_1})\).
+
+On each primitive character Mellin inversion may be moved
+to \(-1/4\), including its principal and trivial residues
+as in \cite{upper}. The effective height is at most
+\(YX^\epsilon\). The horizontal lines can be taken within one
+unit of \(T\); rapid Mellin decay discharges that last unit,
+and makes the exact cutoff \(T\) harmless. The total squared
+integral and trivial-residue errors are \(o(DX)\) with a
+power to spare, since the vertical error per character is
+\(O(X^{-1/4+O(\epsilon)}Y L^C)\). The principal pole appears
+for one character only. Its digit factor has the linear
+Thue--Morse supremum saving of \cite{upper}. Its integrated
+squared norm is \(O(D^2Y)=O(DX)\), by quotient Parseval
+and the \(O(D)\) real mass in each of \(O(Y)\) smoothed
+blocks. Thus the full zero vector has integrated
+square norm \(O(\varphi(D)XL^C)\), and either original factor
+in \eqref{eq:z} can be replaced by its negative zero sum
+at fixed-power cost in \(X\sqrt Y\).
+
+We bound the zero terms discarded on one side. Uniformly
+in \(\beta\), the normalized kernel
+\(X^{-\sigma-i\gamma}W_\beta(\sigma+i\gamma)\) has square sum
+\(O(L^C)\) over any one character's zeros up to height \(T\).
+One uses the bounded log-coordinate support and the
+two-variable Sobolev estimate on rectangles of height one;
+each such window has \(O(L)\) zeros. Moreover the normalized
+kernel is \(O(X^{-c_2})\) for \(\sigma\ge1/2\) by the
+fixed-angle curvature and short aligned digit blocks of
+\cite{upper}. This last estimate is uniform in the quotient
+angle and height \(|\gamma|\le T\). It disposes of all zeros
+with \(\sigma>1-\delta_0\) by a density bound and a sufficiently
+small fixed \(\delta_0>0\): their total number for each
+conductor is \(O(X^{c_2/2})\), and their normalized weighted
+total in absolute value is \(O(X^{1-c_2/2})\) after restoring
+the factor \(X^\sigma\).
+
+For \(\sigma>1/2\), the zero-density exponent in the form
+\((dT')^{A(\sigma)(1-\sigma)+o(1)}\) can be taken as
+\[
+ A(\sigma)=\min\left(\frac{30}{13},\frac3{2-\sigma},
+                                      \frac3{3\sigma-1}\right).
+\]
+The first bound is the \(T'\)-smooth case of
+\cite[Theorem~1.2]{CGL}; the other two are the Ingham and
+Hal\'asz--Montgomery--Huxley bounds as stated in that paper.
+The modulus \(d\) is a power of two, so the smoothness
+condition holds for \(T'\ge2\). The threshold in the theorem
+is \(\Gamma(\sigma)=2/A(\sigma)\). Divide
+\([1/2,1-\delta_0]\) into intervals of sufficiently small fixed
+width \(\eta\ll\nu\delta_0\). In a bin with left endpoint
+\(\sigma_0\), the cut implies
+\(d(1+|\gamma|)\le X^{\Gamma(\sigma_0)-\nu+2\eta}\).
+Use the density at \(\sigma_0\) (the full zero count for
+\(\sigma_0=1/2\)) and weight each zero by
+\(X^{2(\sigma_0+\eta)}\). This gives \(O(X^{2-c_3})\) for
+the squared weight sum, since \(\Gamma(\sigma_0)A(\sigma_0)=2\).
+At or below the critical line use the ordinary count
+\(O(d(1+T')L)\) and \(\Gamma(\sigma)=2-2\sigma\);
+the same binning gives a fixed power. A height cutoff that
+admits zeros here always permits \(T'\ge2\) by enlarging the
+cutoff by a fixed factor. Bessel and Cauchy--Schwarz per
+character now make the total squared removed zero sum
+\(O(X^{2-c_4})\), after summing the \(O(L)\) power-of-two
+conductors. Multiplication by the other, full vector with
+integrated square norm \(O(\varphi(D)XL^C)\), and division by
+\(\varphi(D)\), show that the first-side removal costs
+\(O(X\sqrt Y X^{-c_5})\). Since \(dT\le X^{1+2\epsilon}\),
+the two stated outer strips cannot occur among the retained
+zeros when \(\epsilon\) is sufficiently small.
+
+For the pair deletion, each zero for any one character has
+at most \(O((1+X^a)L)\) neighbors in the two ordinate windows
+of \eqref{eq:close}. On the indicated real-part region the
+absolute power of \(X\) in a product is at most \(X^{1+s}\).
+Schur's inequality on the pairs of ordinates and the same
+unit-window Bessel estimate bound their total per character
+by \(O(X^{1+s+a}L^C)\). This applies whether or not one
+retains a subset of first-side zeros. Summing and dividing
+by \(\varphi(D)\) preserves the bound. By the inequality on
+\(s+a\), it is a fixed power below \(X\sqrt Y\), uniformly
+in \(\beta\), proving the assertion by Parseval. When both real
+parts are \(1/2\), the same bound with window size taken
+directly as \(Y^{1/2-\epsilon'}\) discards all such close
+ordinate pairs with a uniform power for fixed \(\epsilon'>0\).
+\end{proof}
+
+Theorem~\ref{thm:cut} removes a first-side zero sum against
+the full second-side vector. This uses the known integrated
+norm of the full vector and avoids imposing the same norm
+on a separately truncated zero sum. The close-pair removal
+is a direct quadratic estimate on both zero factors.
+
+\section{A top-primitive reflected obstruction to linear tests}
+
+For this section let \(X=2^L\) and let \(h/L\) approach a
+fixed exponent in \((2/3,1)\). Take \(2\le m\le h-c L\).
+On the odd residues modulo \(D\) choose a sign function \(b\)
+satisfying
+\begin{equation}\label{eq:profile}
+                 b(-a)=b(a),\qquad b(a+D/2)=-b(a).
+\end{equation}
+The two involutions have disjoint four-element orbits,
+since \(h\ge3\). Choose independent unbiased signs on orbit
+representatives and extend by \eqref{eq:profile}. With positive
+probability, simultaneously for every odd residue \(a_0\) modulo
+\(2^m\), every character \(\chi\bmod D\), and all angles
+\(\alpha,\omega\),
+\begin{equation}\label{eq:flat}
+ \left|\sum_{\substack{a\in[0,D)\\a\equiv a_0\ (2^m)}}
+        b(a)\chi(a)\e(\alpha a+\omega s_2(a))\right|
+                  \ll\sqrt{(D/2^m)L}.
+\end{equation}
+For each fixed test the independent orbit contributions have
+bounded coefficients of modulus at most four. Hoeffding's
+inequality on the real and imaginary parts and a union bound
+over polynomially many tests suffice. For the angles take
+a net of spacing \(D^{-3}\); differentiating the finite sum
+extends the bound to the torus. The same argument without
+the residue restriction gives \(O(\sqrt{DL})\).
+
+Write \(\nu_0\) for the odd-integer baseline on \([0,X)\)
+and set \(\nu(a+Dk)=1+\epsilon_0 b(a)t(k)\) on those odd
+integers, \(0<\epsilon_0<1\). Formula \eqref{eq:flat}, summed
+over the \(2^m\) lower residues, gives fixed-power cancellation
+for the discrepancy \(\nu-\nu_0\) multiplied by any bounded
+mask of these lower bits, with full or upper digit phases,
+additive twists, and any character modulo \(D\).
+The ordinary folded discrepancy is also power-small at
+every fixed binary modulus \(2^{h'}\le X^{\theta_1}\),
+\(\theta_1<1\): checking a row leaves a consecutive
+Thue--Morse block above \(\max(h,h')\). The upper twisted
+one-row character sums of the discrepancy are individually
+\(O(Y\sqrt{DL})\), uniformly in the quotient angle.
+
+By \eqref{eq:profile}, \(b\) has multiplicative Fourier support
+entirely on even characters of conductor exactly \(D\).
+After upper twist the rows are
+\(T_a^{\nu}(\beta)=P_Y(\beta)+\epsilon_0 b(a)V_Y(\beta)\), with
+\(P_Y=\sum_{k<Y}t(k)\e(k\beta)\) and \(V_Y=\sum_{k<Y}\e(k\beta)\).
+The primitive projection \eqref{eq:primitive} leaves exactly
+\(\epsilon_0^2\varphi(D)V_Y^2\). Its two-norm is of order
+\(X\sqrt Y\), since \(\|V_Y^2\|_2^2=(2Y^3+Y)/3\).
+In actual coefficients, on a fixed macroscopic range of
+targets in class zero, the full parity correlation ratio
+equals \((-1)^{h+1}\epsilon_0^2+o(1)\) off a power-small
+fraction of quotient targets: the two upper Thue--Morse
+factors have target two-norm \(O(Y^{3/2-c})\).
+The unsigned denominator is asymptotic to the corresponding
+odd-integer count by the same estimate.
+Thus small individual primitive character sums, even
+together with these linear phase and lower-mask bounds,
+allow a large signed contribution at the top primitive
+level. The bounded-weight example tests the analytic
+inputs; its weights are supported on odd integers.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{upper} Z. Shen, \emph{Upper-word prime twists and
+reflected binary parity rows}, Part IV research note.
+\bibitem{CGL} B. Chen, A. Gupta and J. Li, \emph{Large value
+estimates for Dirichlet polynomials with characters and zero
+density of Dirichlet \(L\)-functions},
+\href{https://arxiv.org/abs/2507.08296}{arXiv:2507.08296}.
+\end{thebibliography}
+\end{document}

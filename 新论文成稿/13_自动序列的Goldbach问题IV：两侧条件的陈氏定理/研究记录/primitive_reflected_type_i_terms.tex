@@ -1,0 +1,366 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={Scalar Type I terms in the large-modulus reflected prime sum}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tv}{\operatorname{TV}}
+\setlength{\emergencystretch}{2em}
+\title{Scalar Type I terms in the large-modulus reflected prime sum}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We estimate the scalar Type I terms in the full signed
+two-prime sum at targets divisible by a large power of two.
+The proof combines local cancellation of the reflected digit
+weight with the ordinary prime explicit formula in a small
+residue class. An exact convolution identity leaves a product
+of two specified bilinear terms at the original targets.
+\end{abstract}
+
+\section{The scalar terms}
+
+Write \(D=2^h\), \(Y=X/D\), and \(L=\log(2X)\). Fix
+\(2/3<\theta_-\le\theta_+<253/347\), and suppose that
+\(X^{\theta_-}\le D\le X^{\theta_+}\). Our targets are
+\(N=D(n+1)\in[X,2X]\). Set \(t(j)=(-1)^{s_2(j)}\) and
+\(w_n(j)=t(j)t(n-j)\) for \(0\le j\le n\).
+For odd \(p=Dj+a\), \(0<a<D\), the second summand \(N-p\)
+has upper word \(n-j\) and lower word \(D-a\). Since
+\(t(D-a)=(-1)^ht(a-1)=(-1)^{h+1}t(a)\), its sign with
+the first summand is \((-1)^{h+1}w_n(j)\).
+We absorb this common sign and define
+\[
+ {\cal B}_N(F,G)=\sum_{\substack{1\le p<N\\p\ {\rm odd}}}
+       F(p)G(N-p) w_n(\lfloor p/D\rfloor).
+\]
+This form is symmetric. Write \(P(p)=1_{p\ {\rm prime}}\log p\).
+A scalar Type I sequence with length \(U\) has the form
+\[
+ A_N(p)=\sum_{d\le U,\,d\mid p}\alpha_d\,v_{N,d}(p),
+ \qquad |\alpha_d|\ll\tau(d)^C,\qquad
+ \|v_{N,d}\|_\infty+\tv(v_{N,d})\ll L^C.
+\]
+Here the last bound is on \([1,2X]\), including endpoint
+jumps for the zero extension. The sequence and coefficients
+may depend on \(N\). Constant and logarithmic profiles on
+intervals satisfy the hypothesis. Values at jumps are included
+in the total variation.
+
+\begin{theorem}\label{thm:main}
+Fix \(\delta>0\). There is \(c>0\), uniform in \(D\), such
+that all but \(O(YX^{-c})\) of the targets satisfy both of the
+following bounds uniformly in the given sequences and lengths.
+\begin{enumerate}
+ \item If \(A_1,A_2\) have lengths \(U_1,U_2\) with
+ \(U_1U_2\le D X^{-\delta}\), then
+ \( |{\cal B}_N(A_1,A_2)|\ll X^{1-c}\).
+ \item If \(A\) has length \(U\) with
+ \(UY\le X^{13/30-\delta}\), then
+ \( |{\cal B}_N(P,A)|\ll X^{1-c}\).
+\end{enumerate}
+In each case the \(\ell^2\) norm on the full prescribed class
+is \(O(X\sqrt Y\,X^{-c'})\) for some \(c'>0\).
+The conclusion in (2) also holds for \(\Lambda\) in place of \(P\).
+\end{theorem}
+
+\begin{proof}[Local digit input]
+Use the local target test of \cite[Theorem~1]{Previous}, based on
+\cite[Theorem~A]{Konieczny}, with \(H\asymp Y^{1/4}\) a power
+of two and linear phases. On every good target and for every
+interval \(J\subset[0,n]\) of length at most \(H\), one has
+\[
+ \left|\sum_{j\in J\cap\mathbb Z}w_n(j)\exp(2\pi i \xi j)\right|
+       \ll H^{1-\eta}\qquad (\xi\in\mathbb R).
+ \tag{1}\label{eq:local}
+\]
+The complement of the good targets has size \(O(YH^{-b})\)
+for fixed \(b,\eta>0\). This one good set works for all
+profiles and moduli below.
+\end{proof}
+
+\begin{proof}[Proof of (1)]
+Fix odd \(d_i\le U_i\). The two divisibility conditions
+give a single class modulo \(2\operatorname{lcm}(d_1,d_2)\)
+if \((d_1,d_2)\mid N\), and give no terms otherwise.
+Write \(v(x)=v_{N,d_1}(x)v_{N,d_2}(N-x)\), taking it to
+be zero outside \([1,N)\). On each cell \([Dj,D(j+1))\),
+sum the profile on that class. Its integral divided by
+the modulus has an error bounded by the cell supremum
+plus the cell variation, by summation by parts against
+the count of a single progression. The sum of these
+absolute errors is \(O(YL^{2C})\). The integrals over
+the consecutive cells have supremum and total variation
+\(O(DL^{2C})\), by writing the integrals with a common within-cell
+variable. From \eqref{eq:local}, tiling an interval by
+\(H\)-blocks and applying partial summation bounds the signed
+sum for this pair of divisors by
+\[
+       O\left(\frac{X L^{2C}H^{-\eta}}{\operatorname{lcm}(d_1,d_2)}
+                 +Y L^{2C}\right).
+\]
+Writing \(d_i=g a_i\) with \(g=(d_1,d_2)\) shows that the
+sum of the reciprocals of the lcm, with the two coefficient
+weights, is \(X^{o(1)}\). Indeed the two harmonic divisor
+sums are polylogarithmic, and so is
+\(\sum_{g\le 2X}\tau(g)^{2C}/g\).
+The total error is \(U_1U_2 Y X^{o(1)}\).
+\end{proof}
+
+\begin{lemma}[A signed prime row]\label{lem:row}
+For a good target, let \(m\) be odd with \(mY\le X^{13/30-\delta}\),
+and let \(v\) have the above bounded variation. If \((b,m)=1\), then
+\[
+ \left|\sum_{\substack{p<N\\p\equiv b\ (m),\ p\ {\rm odd}}}
+       \Lambda(p)v(p)w_n(\lfloor p/D\rfloor)\right|
+                  \ll \frac{X^{1-c}}{\varphi(m)} .
+ \tag{2}\label{eq:row}
+\]
+The condition on \(v\) and the conclusion also apply to a
+reflected profile \(v_{N,m}(N-p)\) clipped to \([1,N)\).
+\end{lemma}
+
+\begin{proof}
+We may sum over all \(p\) at the cost of the powers of two,
+whose total weight is \(O(L^{C+1})\). Fix a sufficiently
+small constant \(\varepsilon>0\), set \(B=DX^{-\varepsilon}\),
+and first restrict to \(x\ge X^{1-\varepsilon}\). The discarded
+contribution is \(O((X^{1-\varepsilon}/m+1)L^{C+1})\) by
+counting positions in the progression. Let \(F(x)\) be the
+product of this clipped profile and \(w_n(\lfloor x/D\rfloor)\),
+extended by zero. Its variation is \(O(YL^C)\).
+Convolve it with \(\psi_B(u)=B^{-1}\psi(u/B)\) for a fixed
+nonnegative smooth function \(\psi\) supported on \([-1,1]\)
+with integral one. For every shift \(|u|\le B\) and every
+position of the progression, \(|F(p+u)-F(p)|\) is bounded
+by the variation on the segment from \(p\) to \(p+u\).
+Each point of the variation measure is counted at most
+\(2B/m+2\) times, allowing isolated values at jumps by
+their jump variation. Thus the smoothing costs
+\(O((X^{1-\varepsilon}/m+Y)L^{C+1})\) in the row.
+Both error terms are power-small relative to \(X/\varphi(m)\).
+
+Write \(W(s)=\int_{0}^{\infty} (F*\psi_B)(x)x^{s-1}\,dx\)
+and \(T=Y X^{8\varepsilon}\). The bulk and derivative
+bounds for the convolution give, for any fixed \(a\ge0\),
+\[
+ |W(\sigma+i\gamma)|\ll_a L^{C+1} X^{\sigma+|\sigma|\varepsilon}
+ \min\{1,(Y X^{\varepsilon}/(1+|\gamma|))^a\}
+       \qquad (-1/4\le\sigma\le 2).
+ \tag{3}\label{eq:mellin-basic}
+\]
+For \(\sigma\ge0\), the factor \(X^{|\sigma|\varepsilon}\)
+may be omitted in the bound with \(a=0\). These estimates
+follow by integration by parts with \(x\partial_x\) and by
+integrating \(x^{\sigma-1}\) on the support, which remains
+in \([X^{1-\varepsilon}/2,3X]\) for large \(X\).
+
+On the good targets there is a fixed \(c_0>0\) such that
+\[
+ |W(\sigma+i\gamma)|\ll L^{C+1}X^{\sigma-c_0}
+          \qquad (1/2\le\sigma\le 1,\ |\gamma|\le T).
+ \tag{4}\label{eq:mellin-osc}
+\]
+To see this, write the Mellin integral before convolution
+as an average of integrals with shifted powers, then set
+\(x=Dj+y\) with a common \(0\le y<D\). On a block of
+\(H\) quotient positions in the clipped interval the phase
+\(\gamma\log(Dj+y+u)/(2\pi)\) has second derivative
+\(O(X^{10\varepsilon}/Y)\). Linearize on the block, paying
+\(O(H^2 X^{10\varepsilon}/Y)\) in the phase. The supremum
+and variation of the amplitude on the block are
+\(O(L^C X^{\sigma-1+\varepsilon})\), uniformly in \(y,u,m\).
+Apply \eqref{eq:local} and partial summation, add the
+\(O(Y/H)\) blocks, and integrate over \(y,u\). This gives
+\(O(L^C X^{\sigma+\varepsilon}(H^{-\eta}+Y^{-1/2}X^{10\varepsilon}))\),
+which proves \eqref{eq:mellin-osc} with \(\varepsilon\) small.
+
+Use character orthogonality and the smoothed explicit
+formula \cite[\S16]{Helfgott} on each character. The
+primitive inducing character can replace its induced
+character at a total row error \(O(L^{C+2})\) after division
+by \(\varphi(m)\), since their discrepancy is supported
+on powers of primes dividing \(m\). For a primitive
+character the formula is the residue at one for the
+principal character, minus \(\sum_\rho W(\rho)\) over its
+nontrivial zeros, with any zero at zero contributing
+\(O(W(0))\), and the integral on \(\Re s=-1/4\).
+The functional equation bounds the logarithmic derivative
+on the left line by \(O(\log(2m(2+|t|)))\). The zero at zero
+and the left integral for all \(\varphi(m)\) characters
+therefore cost \(O(m L^{C+3}(1+X^{-1/4+\varepsilon/4}Y X^{\varepsilon}))\)
+before division. On this line there are no other crossed
+trivial zeros. The tails \(|\Im\rho|>T\) cost \(O(X^{-10})\)
+after choosing sufficiently many derivatives in
+\eqref{eq:mellin-basic} and using the ordinary zero count
+\(O(m V\log(2mV))\) up to height \(V\ge2\) for the family.
+The principal pole is covered by \eqref{eq:mellin-osc}.
+Any exceptional real zero remains in the same zero sum.
+
+The family of zeros of the inducing characters in \(\Re s>1/2\),
+counted with repetitions over \(\chi\bmod m\), equals the
+corresponding family of zeros for \(L(s,\chi)\), since the
+additional Euler factors have zeros only on \(\Re s=0\).
+The unrestricted-modulus consequence of \cite[Theorem~1.2]{CGL}
+is, for \(1/2<\sigma<1\),
+\[
+ \sum_{\chi\bmod m} N(\sigma,T,\chi)
+ \ll(mT)^{o(1)}\bigl(m^{(7/3)(1-\sigma)}T^{2(1-\sigma)}
+                  +(mT)^{(30/13)(1-\sigma)}\bigr).
+ \tag{5}\label{eq:cgl}
+\]
+Write \(y=\log_X Y\ge94/347\). The exponent of the base in
+the first term is at most \(91/90-y/3-(7/3)\delta+16\varepsilon\).
+That in the second term is at most
+\(1-(30/13)(\delta-8\varepsilon)\). Both are \(\le1-\rho_0\)
+for a fixed \(\rho_0>0\) after decreasing \(\varepsilon\).
+For zeros with \(\Re\rho\le51/100\), their crude Mellin
+bound and zero count give \(O(X^{51/100}mT L^{C+3})\).
+For \(51/100<\Re\rho\le1-\kappa\), partial summation of
+\eqref{eq:cgl} with \(X^\sigma\) gives
+\(O(X^{1-\rho_0\kappa+o(1)})\).
+For the remaining zeros use \eqref{eq:cgl} at \(1-\kappa\)
+and \eqref{eq:mellin-osc} at each zero to obtain
+\(O(X^{1-c_0+\kappa+o(1)})\). Choose \(0<\kappa<c_0/2\).
+These bounds complete \eqref{eq:row} after division by
+\(\varphi(m)\).
+\end{proof}
+
+\begin{proof}[Proof of (2) and of the full target norms]
+Fix the anchor \(m\) on the second summand. The first
+summand runs over \(p\equiv N\pmod m\). An anchor sharing
+a factor with \(N\) admits only prime powers at primes
+dividing \(m\); their row contribution is \(O(L^{C+2})\).
+For the other anchors apply Lemma~\ref{lem:row} and sum
+using \(\sum_{m\le U}\tau(m)^C/\varphi(m)\ll L^{O_C(1)}\).
+Replacing \(\Lambda\) by \(P\) costs at most
+\(X^{1/2+o(1)}\) in the globally expanded sum, since each
+prime power is paired with a divisor-bounded weight.
+On each exceptional target the unexpanded sums in both
+parts are \(O(X^{1+o(1)})\) by the divisor bound.
+The good and bad target estimates give the claimed norms.
+\end{proof}
+
+\paragraph{Range and exceptional targets.}
+The row proof uses the separate margins
+\(m^{7/3}Y^2\le X^{1-\delta}\) and
+\((mY)^{30/13}\le X^{1-\delta}\), with a possible change
+of \(\delta\). These also suffice for any fixed
+\(2/3<\theta_-\le\theta_+<1\) when imposed directly.
+The exception cannot generally be dropped, even on the
+mixed term with the constant sequence. For \(N=D2^r\),
+one has \(w_{2^r-1}(j)=(-1)^r\) on its entire support.
+The prime number theorem gives
+\({\cal B}_N(P,1)=(-1)^r(N+o(N))\) along these targets.
+
+\section{The remaining bilinear coefficients in the signed target sum}
+
+Let \(U_0,V_0\) be positive powers of \(X\) satisfying
+\(U_0V_0Y\le X^{13/30-\delta}\), taking \(\delta>0\) small
+enough that such choices exist throughout the exponent range.
+Vaughan's identity, obtained from \(\log=\Lambda*1\) and
+\(\mu*1=\delta_1\), gives
+\[
+ \Lambda=A+\Lambda_{\le V_0}+R,
+ \qquad A=\mu_{\le U_0}*\log-\mu_{\le U_0}*\Lambda_{\le V_0}*1,
+ \qquad R=\mu_{>U_0}*\Lambda_{>V_0}*1 .
+\]
+The subscript on an arithmetic function denotes a cutoff of
+its argument. At anchor \(d\) in \(A\) take coefficient
+\(\tau(d)\) and divide the combined logarithmic and constant
+profile by \(\tau(d)\). Since
+\( |(\mu_{\le U_0}*\Lambda_{\le V_0})(d)|\le L\tau(d)\),
+the resulting profile has supremum and variation \(O(L)\).
+The scalar length is at most \(U_0V_0\), and
+\((U_0V_0)^2\le DX^{-\delta}\) after reducing \(\delta\)
+if necessary. Symmetry of the exact target form gives
+\[
+ {\cal B}_N(\Lambda,\Lambda)
+    =2{\cal B}_N(\Lambda,A)-{\cal B}_N(A,A)
+         +{\cal B}_N(\Lambda-A,\Lambda-A).
+\]
+Terms involving \(\Lambda_{\le V_0}\) in the last expression
+cost \(V_0 X^{o(1)}\) per target by the divisor bound.
+Removing proper prime powers from the left costs
+\(X^{1/2+o(1)}\) per target. Consequently the squared norm
+of \({\cal B}_N(P,P)-{\cal B}_N(R,R)\) is
+\(O(X^2Y X^{-c_1})\) for some fixed \(c_1>0\).
+This is an unconditional reduction for the full signed sum.
+A separate estimate is needed for the product of the two
+remaining bilinear coefficients \(R\). In a packet analysis,
+the order here is to perform the convolution reduction before
+introducing the quotient-frequency filters.
+
+\section{The ordinary four-prime estimate for the short-shift criterion}
+
+For comparison with the criterion of \cite{Previous},
+write \(G_{jk}(d)\) for the log-weighted ordinary odd prime
+pairs in quotient cells \(j,k\) with sum divisible
+by \(d\mid D\). Fix a second dyadic divisor \(d_0\ge2\) of
+\(D\), and let \(B_{jk}=\varphi(D)G_{jk}(D)-\varphi(d_0)G_{jk}(d_0)\)
+on the target antidiagonals, with zero extension outside
+the physical cells. Put \(C_u=\sum_{j,k}B_{jk}B_{j+u,k-u}\).
+Since the shift preserves each antidiagonal, the exact
+squared difference summed over all cells is \(2(C_0-C_u)\).
+The scale of each \(C_u\) is at most \(D^4Y^2 L^4\).
+
+Expand a product \(G_{jk}(d)G_{j+u,k-u}(d')\) and fix
+each lower-word sum \(s,s'\), positive multiples of
+\(d,d'\), respectively, in \((0,2D)\). The four arguments
+of the prime weights are
+\[
+ Dj+a,\quad Dk+s-a,\quad D(j+u)+a',\quad D(k-u)+s'-a'.
+ \tag{6}\label{eq:four}
+\]
+Here all four lower words must be odd and in \((0,D)\).
+For an odd prime \(\ell\), on writing \(a=2z+1\),
+\(a'=2z'+1\), the linear part over \(\mathbb F_\ell\)
+maps onto the three-dimensional hyperplane with relation
+\(p_1+p_2=p_3+p_4\) for its homogeneous coordinates.
+The affine image has difference \(s-s'\). Finite additive
+orthogonality gives its local factor as
+\(1+c_\ell(s-s')/(\ell-1)^4\), with \(c_\ell\) the
+Ramanujan sum. The factor at two is \(16\).
+These factors are exactly independent of \(u\), and their
+product is uniformly bounded by absolute convergence.
+The archimedean volume uses \(z,z'\) as its two integer-grid
+coordinates. It changes by \(O(D^2Y |u|)\) under the physical
+cell restrictions for \(|u|<H\), since the shifted upper
+coordinates can lose only boundary strips of width \(|u|\).
+
+Suppose the ordinary Hardy--Littlewood formula for the
+four forms \eqref{eq:four} holds with a uniform absolute
+error \(O(D^2Y^2X^{-\eta_0})\) for all \(s,s'\) and some
+\(\eta_0>0\). This would imply the short-shift bound.
+The lower sum choices
+number \(O(D^2/(dd'))\); after the outside totient factors
+the combined error is \(O(D^4Y^2(X^{-\eta_0}+H/Y))\).
+This specifies a sufficient ordinary prime input. The
+corresponding applications of \cite{TT,Menon} would require
+uniformity in the growing coefficient \(D\) and the
+anisotropic box sizes, beyond their bounded-coefficient
+regime.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CGL} B. Chen, V. Gupta, and Y. C. Li,
+\emph{Large value estimates for Dirichlet polynomials with
+characters and zero density of Dirichlet \(L\)-functions},
+\href{https://arxiv.org/abs/2507.08296v2}{arXiv:2507.08296v2}.
+\bibitem{Helfgott} H. A. Helfgott, \emph{The ternary Goldbach
+problem}, Part IV, \href{https://webusers.imj-prg.fr/~harald.helfgott/anglais/PartIV.pdf}{author's manuscript}.
+\bibitem{Konieczny} J. Konieczny, \emph{Gowers norms for the
+Thue--Morse and Rudin--Shapiro sequences}, Ann. Inst. Fourier
+69 (2019), 1897--1913. \href{https://doi.org/10.5802/aif.3285}{DOI}.
+\bibitem{Menon} S. Menon, \emph{Gowers uniformity of primes
+with sum-of-digits restrictions}, \href{https://arxiv.org/abs/2611.37382v1}{arXiv:2611.37382v1}.
+\bibitem{Previous} Z. Shen, \emph{Target-wise orthogonality in
+the reflected prime covariance}, Part IV research note (v153).
+\bibitem{TT} T. Tao and J. Ter\"av\"ainen, \emph{Quantitative
+bounds for Gowers uniformity of the M\"obius and von Mangoldt
+functions}, \href{https://arxiv.org/abs/2107.02158}{arXiv:2107.02158}.
+\end{thebibliography}
+\end{document}

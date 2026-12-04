@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={The actual CRT residues in an unbalanced Vaughan range}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{2em}
+\title{The actual CRT residues in an unbalanced Vaughan range}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We estimate the actual CRT residues in a large dyadic target
+class. Averaging the inverse of the longer divisor over blocks
+of the shorter modulus controls the reflected Vaughan product
+for some least common multiples almost as large as the
+target. The shorter divisor may range in a power-wide interval
+whose upper endpoint is close to the square root of the dyadic
+target modulus.
+\end{abstract}
+
+\section{The block estimate}
+Fix \(2/3\le\theta_-\le\theta_+<1\). Let
+\(X^{\theta_-}\le D=2^h\le X^{\theta_+}\), \(Y=X/D\), and
+\(N=D(n+1)\in[X,2X]\). Write \(\e(x)=\exp(2\pi i x)\),
+\(t(j)=(-1)^{s_2(j)}\), and
+\(w_n(j)=t(j)t(n-j)\) for \(0\le j\le n\).
+For odd \(p\) in \(1\le p<N\) the product of the two
+full binary signs is \((-1)^{h+1}w_n(\lfloor p/D\rfloor)\).
+
+For \(D Y^{1/3}\le Q\le X\) let \(R_0=Q/D\), and for
+a dyadic \(S\) retain odd divisor labels \(r,s\) with
+\(Q\le q=2[r,s]<2Q\) and \(S\le s<2S,\ s\le r\).
+For any array \(a_N(r,s)\) bounded by \((\log(2X))^C\),
+depending on the target and the labels, put
+\[
+ B_n=\sum_{\substack{1\le p<N\\ p\ {\rm odd}}}
+     w_n(\lfloor p/D\rfloor)
+     \sum_{\substack{r\mid p,\ s\mid N-p\\
+                     Q\le 2[r,s]<2Q,\ S\le s<2S,\ s\le r}}
+                     a_N(r,s).
+\]
+This includes the product of combined divisor coefficients
+of the two Vaughan remainders in \cite{v155}, with any
+selection of internal factorizations depending on \(N,r,s\):
+indeed \(\sum_{ab=r}|\mu(a)|\Lambda(b)\le\log r\).
+The same bound holds when the internal factor is restricted
+to true primes.
+
+\begin{theorem}\label{thm:main}
+For any fixed \(0<\sigma<1/100\), set \(H=Y^\sigma\)
+and \(\lambda=\log_2(1+\sqrt{17})\).
+The norm of \(B_n\) over the prescribed target class satisfies
+\[
+ \begin{aligned}
+ \|B\|_2\ll X^{o(1)}\bigg[
+   &X\sqrt Y\,H^{-1}+D Y^{\lambda/2}\\
+   &+\sqrt{DQ}\,Y\left(1+\frac{YH^2S^2}{Q}\right)^{1/2}
+                \left(1+\frac{R_0H^3}{S}\right)^{1/2}\bigg].
+ \end{aligned}
+ \tag{1}\label{eq:main}
+\]
+For fixed \(\delta>0\), if in addition
+\[
+ Q\le X Y^{-\delta},\qquad
+ R_0^2\le S Y^{1-\delta},\qquad S^2\le D Y^{-\delta},
+ \tag{2}\label{eq:regime}
+\]
+then \(\|B\|_2\ll X\sqrt Y\,X^{-\eta}\) for some \(\eta>0\)
+on choosing \(\sigma\) in terms of \(\delta\). Either
+orientation of the two labels is allowed.
+\end{theorem}
+
+For example, if \(D=X^{0.7+o(1)}\), one may take
+\(Q=D Y^{0.9}\), \(S\asymp Y^{0.88}\), and \(\delta=1/20\),
+so the modulus size is \(X^{0.97+o(1)}\).
+For \(Q\le D Y^{1/2-\varepsilon}\) with fixed
+\(\varepsilon>0\), \cite[Theorem~1]{v155} gives a
+power saving for all divisor sizes.
+The estimate applies to the actual CRT-selected classes
+on the stated band, keeping every target in the norm.
+
+\section{Physical smoothing and the CRT identity}
+Discard first the label pairs with \((s,N)>H\).
+Any contributing \(p\) is divisible by this common
+divisor of \(s,N\). There are \(O(XH^{-1}\tau(N))\)
+such \(p\) for each target. The coefficient and divisor
+bounds give a total cost \(O(X\sqrt Y\, H^{-1}X^{o(1)})\).
+
+Extend the step function
+\[
+ f_n(x)=\sum_{j=0}^{n}w_n(j)1_{[Dj,D(j+1))}(x)
+\]
+by zero. Let \(\phi\) be a fixed nonnegative smooth
+function supported on \([-1,1]\) with integral \(1\),
+and replace \(f_n\) by \(f_n*\phi_B\) with
+\(\phi_B(x)=B^{-1}\phi(x/B)\), \(B=D/H\).
+Only integers within distance \(B\) of the dyadic cell
+boundaries can contribute to the difference, including
+the two outer endpoints. There are \(O(Y(B+1))\) such
+integers. Extending a progression sum to all integers
+introduces outside terms only in the same outer strips.
+The two excluded integers \(0,N\) are even. At the other
+integers the divisor bound applies to \(|p|,|N-p|\),
+which are positive and \(O(X)\). The smoothing also costs
+\(O(X\sqrt Y\,H^{-1}X^{o(1)})\).
+
+Write \(r=g u,s=g v,(u,v)=1\). The CRT class exists if
+\(g\mid n+1\) and is given by
+\[
+ a_N\equiv gu(v+D\bar u\,\nu)\pmod{2guv},
+ \qquad \nu=(n+1)/g,\qquad u\bar u\equiv1\pmod v .
+ \tag{3}\label{eq:crt}
+\]
+The right side is \(0\bmod gu\), is \(N\bmod gv\),
+and is odd as \(D\) is even. The class is independent of
+the choice of inverse since \(D\) is even. In particular
+\[
+ \e(-\ell a_N/q)=(-1)^\ell
+       \e\left(-\frac{D\ell\nu\bar u}{2v}\right),\qquad
+ (s,N)=g(v,\nu).
+ \tag{4}\label{eq:crtphase}
+\]
+Let \(J\) be a power of two with \(J\asymp Y,\ J>2Y+1\), set
+\(T_J(x)=\sum_{j<J}t(j)\e(jx)\), and set
+\[
+ C_n(\omega)=\sum_{\substack{j+k=n\\0\le j,k<J}}t(j)t(k)\e(\omega j),
+ \qquad
+ c_\ell(q)=\frac1q\int_0^D\e(\ell x/q)\,dx\,
+                   \widehat\phi(B\ell/q).
+\]
+Use the plus sign convention in \(\widehat\phi\).
+Poisson summation on \(a_N\bmod q\) gives the exact
+series \(\sum_{\ell\in\mathbb Z}c_\ell(q)\e(-\ell a_N/q)
+C_n(D\ell/q)\) for the smoothed sum.
+Its zero mode contributes \(O(DY^{\lambda/2}X^{o(1)})\)
+in target norm by \cite[Lemma~2]{v155} and the
+\(O(QX^{o(1)})\) available divisor pairs.
+Since \(\widehat\phi\) is Schwartz, we may truncate the
+nonzero modes to \(|\ell|\le L=\lceil R_0 H^2\rceil\).
+The omitted coefficient mass is \(O_A(H^{-A})\) for
+every fixed \(A\). The uniform bound \(|C_n|\ll Y\)
+absorbs this error after summing over the same divisor
+pairs, on taking \(A\) large in terms of \(\sigma\).
+
+\section{Energy on blocks of the actual inverse}
+Fix \(g,v\), so \(s=g v\asymp S\), and write
+\(U_1=Q/(2g v)\). The variable \(u\) is in
+\([U_1,2U_1)\). For \(g\mid n+1\) put \(d=(v,\nu)\).
+On retained targets \(g d\le H\).
+For a consecutive interval \(I\) of length at most \(v\),
+and any vector \(z_\ell\) with \(0<|\ell|\le L\), one has
+\[
+ \sum_{\substack{u\in I\cap\mathbb Z\\(u,2v)=1}}
+ \left|\sum_\ell z_\ell \e\left(-\frac{D\nu\ell\bar u}{2v}\right)\right|^2
+ \ll v(1+L d/v)\sum_\ell|z_\ell|^2 .
+ \tag{5}\label{eq:parseval}
+\]
+The inverse values of these odd \(u\) are distinct
+modulo \(v\). Extend their set to all residues and use
+orthogonality modulo \(v/d\), since \(D/2\) is a unit
+modulo \(v\). Each frequency class contains at most
+\(1+2L d/v\) retained indices. In particular
+\(1+L d/v\ll1+R_0H^3/S\) on the retained labels,
+using \(g d\le H\).
+
+Use blocks of integer length comparable to
+\(B_0=\min(v,U_1/(YH^2))\), with a possible final
+truncated block. They have positive length, since
+\(s\le r\) gives \(s^2\le Qg\), whence
+\(U_1/(YH^2)\gg Y^{1/6}H^{-5/2}\).
+The estimate \eqref{eq:parseval} can be used for a
+truncated block as written.
+Put \(\omega_\ell(u)=D\ell/(2g u v)\) and
+\[
+ d_\ell(u,n)=(-1)^\ell c_\ell(2g u v)C_n(\omega_\ell(u)).
+\]
+On a block with left endpoint \(u_0\), write
+\(d_\ell(u,n)=d_\ell(u_0,n)+\int_{u_0}^u d_\ell'(x,n)\,dx\).
+Minkowski, \eqref{eq:parseval}, and Cauchy--Schwarz in
+the integral bound the summed square on that block by
+\[
+ \ll v(1+R_0H^3/S)
+   \left(\sum_\ell |d_\ell(u_0,n)|^2+
+              B_0\int_I\sum_\ell |d_\ell'(x,n)|^2\,dx\right).
+ \tag{6}\label{eq:block}
+\]
+For an integral cut to \(u\ge x\), extend to all \(u\in I\)
+in the sum of absolute squares before applying
+\eqref{eq:parseval}. Thus the chosen CRT phases remain
+the original ones in the block argument.
+
+For \(i=0,1\) let \({\cal K}_i(\omega)=\sum_n
+|\partial_\omega^i C_n(\omega)|^2\), over all convolution
+indices. By Plancherel,
+\[
+ {\cal K}_i(\omega)=\int_\T|T_J^{(i)}(x+\omega)|^2|T_J(x)|^2\,dx .
+\]
+In particular \({\cal K}_i\ge0\), its mean is \(O(Y^{2+2i})\),
+and its variation on a period is \(O(Y^{3+2i})\).
+The latter follows by differentiating and applying
+Cauchy--Schwarz to \(T_J^{(i+1)}\) and \(T_J^{(i)}\).
+On the full interval \([U_1,2U_1+B_0]\), change variables to
+\(\omega_\ell(x)\). The mean in \(x\) for
+\({\cal K}_i(\omega_\ell(x))\) is
+\(O(Y^{2+2i}(1+R_0/|\ell|))\), and its variation is
+\(O(Y^{3+2i}(1+|\ell|/R_0))\).
+Thus the sum at block left endpoints, multiplied by
+\(B_0\), is
+\[
+      O\big(U_1Y^{2+2i}(1+R_0/|\ell|)\big).
+ \tag{7}\label{eq:riemann}
+\]
+Indeed the Riemann error is at most \(O(B_0)\) times the
+variation plus the endpoint supremum, which is bounded
+by the mean plus the variation on a period. The integral
+estimate is used on the entire interval of length
+comparable to \(U_1\). Use
+\(B_0 Y(1+L/R_0)\ll U_1\). The last partial block can be
+extended by \(O(B_0)\) when applying this estimate.
+
+Writing \(w_\ell=\min(R_0^{-1},|\ell|^{-1})\), differentiation
+of the explicit integral for \(c_\ell\) gives
+\[
+ |c_\ell(2g u v)|\ll w_\ell,\qquad
+ |d_\ell'(u,n)|\ll \frac{w_\ell}{U_1}
+ \left((1+|\omega_\ell|)|C_n(\omega_\ell)|
+                     +|\omega_\ell|\,|C'_n(\omega_\ell)|\right).
+\]
+Here one uses that both the integral
+\(\int_0^1\e(zx)\,dx\) and its derivative with respect
+to \(z\) are \(O(\min(1,|z|^{-1}))\).
+Apply \eqref{eq:riemann} to the endpoint term in
+\eqref{eq:block} after summing \(n\). In the derivative
+term sum over \(n\) and use the integral estimates
+for \({\cal K}_i\); its relative factor is
+\((B_0Y(1+L/R_0)/U_1)^2=O(1)\).
+Finally, the weights satisfy
+\[
+ \sum_{\ell\ne0}w_\ell^2(1+R_0/|\ell|)
+               \ll R_0^{-1}\log(2R_0).
+\]
+The energy summed over \(u,n\) for this \(g,v\) is
+therefore
+\[
+ \ll \frac{U_1Y^2}{R_0}\log(2X)
+           \left(1+\frac{R_0H^3}{S}\right)\frac{v}{B_0}.
+\]
+Now \(v/B_0\ll1+YH^2S^2/Q\), because \(g\ge1\).
+Sum over \(g\le H\) and \(v\asymp S/g\), using
+\(\sum U_1\ll Q\log(2X)\). This proves the block
+energy bound
+\[
+ \ll D Y^2(\log(2X))^2
+           \left(1+\frac{R_0H^3}{S}\right)
+           \left(1+\frac{YH^2S^2}{Q}\right).
+\]
+Cauchy--Schwarz over the \(O(QX^{o(1)})\) divisor pairs
+proves \eqref{eq:main} with the discarded terms restored.
+Using \(D\ge Y^2\), the four terms in the relative square
+of the main bound are at most
+\(Q/X\), \(R_0^2H^3/(Y S)\), \(S^2 H^2/D\), and
+\(R_0 H^5 S/D\). These are power-small under
+\eqref{eq:regime} when \(\sigma\) is small.
+
+\section{Balanced labels}
+At balanced labels \(S^2\asymp Q\) the factor
+\(1+YH^2S^2/Q\) in \eqref{eq:main} is of order \(YH^2\).
+The relevant obstruction can be seen by examining the
+short blocks directly.
+For any fixed \(n,v\) the matrix in \eqref{eq:parseval},
+on an actual block of \(M\) nonempty inverse rows and
+\(K\asymp L\) frequency columns, has every entry of
+modulus one. Its squared operator norm is at least \(K\)
+by testing against the conjugate of a single row.
+Hence when \(L\gg U_1/(YH^2)\), a bound with constant
+of order the short block length and arbitrary vectors
+cannot follow from inverse spacing alone. In the balanced
+regime \(D=Y^{d_0}\) and \(R_0=Y^\rho\), this occurs
+for \(d_0-2<\rho\) at fixed power distance, ignoring
+the auxiliary arbitrarily small powers of \(H\).
+Control of the actual vectors \(d_\ell(u,n)\), or a
+different way of using the two long labels, remains needed.
+
+The averaged, fixed-residue progression estimates in
+\cite{FR} and the almost-all Goldbach progression
+estimate of \cite[Theorem~1.1]{Akeno} have different
+target and modulus quantifiers. Here the completion uses
+the elementary permutation of the actual inverse of
+one divisor modulo the shorter divisor, with the target
+factor \(\nu\) kept throughout.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Akeno} M. Akeno, \emph{On the level of distribution
+of Goldbach primes and its applications},
+\href{https://arxiv.org/abs/2606.29559v1}{arXiv:2606.29559v1}.
+\bibitem{FR} E. Fouvry and M. Radziwi{\l}{\l},
+\emph{Level of distribution of unbalanced convolutions},
+\href{https://arxiv.org/abs/1811.08672}{arXiv:1811.08672}.
+\bibitem{v155} Z. Shen, \emph{The combined divisor range in the
+reflected Vaughan term}, Part IV research note (v155).
+\end{thebibliography}
+\end{document}

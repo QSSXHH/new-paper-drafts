@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{2em}
+\title{Lower frequency packets for upper-word prime parity}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We bound the quadratic energy of the upper Thue--Morse
+prime sum on rectangular packets of lower additive
+frequencies. The packets can have polynomially many entries
+in both a dyadic subgroup direction and a consecutive
+direction. This controls whole diagonal packets and
+translated difference bands in the signed two-prime
+second moment. The estimate persists after the quotient
+filters and the separate high-zero truncations.
+\end{abstract}
+
+\section{The prime estimate on packets}
+
+Fix \(2/3<\vartheta_-<\vartheta_+<253/347\) and take
+\(D=2^h\) with \(X^{\vartheta_-}\le D\le X^{\vartheta_+}\).
+Put \(Y=X/D\), \(L=\log X\), \(\e(u)=\exp(2\pi i u)\),
+and \(t(k)=(-1)^{s_2(k)}\).
+For \(I\subset[2,2X]\) an interval and \(\beta\in\T\), let
+\[
+ H(\alpha,\beta)=\sum_{p\in I}(\log p)t(\lfloor p/D\rfloor)
+                \e(\beta\lfloor p/D\rfloor+\alpha p).
+\]
+Let \(q_v\mid D\), let \(q_h\) be a positive integer and
+let \(Q=q_vq_h\). A rectangular packet is
+\[
+ {\cal A}(m_0)=\{m_0+\ell D/q_v+j\bmod D:
+                   0\le\ell<q_v,\;0\le j<q_h\}.
+\]
+Set
+\[
+ \xi=\tfrac12\log_2(2\cos(\pi/8)),
+ \qquad \tfrac{5}{12}<\xi<\tfrac12 .
+\]
+
+\begin{theorem}[Packet energy]\label{thm:pack}
+Fix \(\delta>0\). If \(QY^{2\xi}\le X^{2/5-\delta}\),
+then uniformly in \(I,\alpha,\beta\) and \({\cal A}(m_0)\),
+\[
+ \sum_{m\in{\cal A}(m_0)}
+           |H(\alpha+m/D,\beta)|^2\ll X^{2-c}
+\]
+for some \(c>0\). In particular the packets have \(Q\) distinct
+entries. The prime estimate is unconditional.
+\end{theorem}
+
+By changing \(\alpha\) we can take \(m_0=0\).
+We give the smoothing, minor, and major estimates explicitly.
+They use the approach to upper digits of \cite{v146}, with
+quadratic bounds over an entire packet.
+
+\paragraph{Smoothing and digital one-norm.}
+Take a power of two \(J\asymp Y\) with \(DJ>2X+2D\).
+On the physical circle of period \(DJ\), extend the step
+function \(a+Dk\mapsto t(k)\e(\beta k)\) periodically,
+and convolve with a nonnegative smooth mollifier of
+unit mass and width \(B=D X^{-\epsilon}\).
+Here and below \(\epsilon>0\) is sufficiently small
+depending on the fixed margins.
+Multiply by a smooth interval cutoff that discards
+\(x<X^{1-\epsilon}\), with transitions of width \(B\).
+
+The cost of these changes is power-small in squared
+norm on the full grid \(\alpha+m/D\), and hence on a
+packet. For smoothing the digit steps, only
+\(O(B+1)\) lower residues near the two ends of a cell
+can change. Their prime log mass is \(O(YL)\) per
+residue. Orthogonality on the full grid gives
+\(O(D(B+1)Y^2L^2)\). For the interval cutoffs and the
+initial range, the changed mass is
+\(O((YX^{-\epsilon}+1)L)\) per residue, giving
+\(O(D^2(YX^{-\epsilon}+1)^2L^2)\).
+The difference between the prime and von Mangoldt
+versions has full-grid squared norm \(O(X^{3/2}L^C)\):
+use the total prime-power mass \(O(\sqrt X L^C)\)
+and the bound \(O(YL)\) for any one row.
+
+The normalized discrete Fourier coefficients of the
+unsmoothed step function at \(b+Jj\) factor into the
+coefficient of the upper word at \(b\) and
+\(D^{-1}\sum_{a<D}\e(-(j+b/J)a/D)\).
+The second factor has bounded sum \(O(L)\) over \(j\).
+The shifted-grid one-norm of the upper word is
+\(O(J^\xi)\). To see this put
+\[
+ (\mathcal L f)(x)=\sin(\pi x/2)f(x/2)
+                 +\cos(\pi x/2)f((x+1)/2)
+ \qquad (0\le x\le1).
+\]
+For a word of length \(2^n\), its shifted-grid normalized
+one-norm is \(\mathcal L^n1\) evaluated at the shift
+in grid units. This follows from the Thue--Morse
+Fourier product by iteration over the preimages of
+doubling. If \(u=\pi x/4-\pi/8\), then
+\[
+ \mathcal L^21(x)
+ =(\cos(\pi/8)+\sin(\pi/8))\cos u
+  +(\cos(\pi/8)-\sin(\pi/8))\cos3u
+ \le 2\cos(\pi/8).
+\]
+Positivity bounds the operator norm by this supremum.
+The one-norm conclusion follows, including odd \(n\).
+Also \((2\cos(\pi/8))^6=20+14\sqrt2>2^5\),
+proving the stated lower bound for \(\xi\).
+
+Sampling the continuous convolution on the integer
+grid gives discrete convolution with weights
+\(\int_{v-1}^{v}\kappa(y)\,dy\), where \(\kappa\)
+is the physical mollifier. Indeed the step function
+is constant on every unit interval. These weights
+have summed \(r\)-th differences \(O_r(B^{-r})\),
+by the derivative bounds on \(\kappa\).
+Summation by parts therefore gives arbitrary-power
+decay of the smoothing multiplier beyond physical
+frequency \(X^{2\epsilon}/D\).
+The smoothed step has Fourier one-norm \(O(Y^\xi L)\)
+and the terms outside this frequency range can be
+discarded at arbitrary power cost, also on a packet.
+
+\paragraph{Minor arcs.}
+Use \(P=X^{2/5-\delta/2}\), with minor arcs complementary
+to the intervals of radius \(2P/(sX)\) about reduced
+\(a/s\), \(s\le P\). The parameter condition has content
+only for \(\delta<2/5\).
+If every lift in the packet avoids these intervals
+enlarged by \(X^{2\epsilon}/D\), each small digital
+shift is minor. The Vaughan bound \cite{Vaughan}
+gives \(O(XL^C(P^{-1/2}+X^{-1/5}))\) for the untwisted
+prime sums there, also for the interval cutoff by
+partial summation. After the one-norm and the
+square root of the packet length, the exponent losses are
+\[
+              \sqrt Q\,Y^\xi(P^{-1/2}+X^{-1/5})
+                   \ll X^{-\delta/4}.
+\]
+This is the required packet estimate on these lifts.
+
+\paragraph{One modulus for the major case.}
+If one lift meets an enlarged interval, all the lifts
+can be written with rational part at modulus
+\(r=\operatorname{lcm}(s,q_v)\) and physical offsets
+\(\ell_0+j/D\). Here
+\(|\ell_0|\ll P/(sX)+(q_h+X^{2\epsilon})/D\).
+The \(q_v\) lifts of any fixed \(j\) have rational
+parts differing by multiples of \(1/q_v\).
+Write \(w(x)\) for the smoothed digit weight and
+interval cutoff multiplied by \(\e(\ell_0 x)\).
+The Mellin cutoff \(T\) can be taken as
+\(X^{O(\epsilon)}(q_hY+P/s)\): the frequencies
+involved on the \(j\) leg are \(\ell_0+j/D\).
+For all these lifts
+\[
+ rT\ll P Q Y X^{O(\epsilon)},\qquad
+ T\ll (QY+P)X^{O(\epsilon)} .
+\]
+Since \(QY^{2\xi}\le X^{2/5-\delta}\), \(Y\le X^{1/3}\)
+and \(1-2\xi<1/6\), these bounds give
+\(rT<X^{6/7-\eta_0}\) with fixed \(\eta_0>0\).
+Indeed \(4/5+1/18<6/7\).
+Moreover \(T\le X^{2/5+1/18+O(\epsilon)}\),
+whereas \(Y^2\ge X^{2(1-\vartheta_+)}\).
+There is a fixed curvature margin between the two.
+
+For a fixed \(j\), Parseval in the \(q_v\) lifts gives
+\(q_v\) times the squared row sum over the residue
+classes modulo \(q_v\). Each such row sums ordinary
+modulus-\(r\) rows against unit additive phases.
+Cauchy--Schwarz on its \(\varphi(r)/\varphi(q_v)\)
+entries followed by character Parseval gives a factor
+\(q_v/\varphi(q_v)\le2\) on the squared character sum.
+Terms with prime powers supported on \(p\mid r\)
+cost at most \(O(L^C)\) each.
+It remains to bound the sum of squared character
+contributions over the \(j\) leg.
+
+\paragraph{Major case over the consecutive direction.}
+For each character, the explicit formula on
+\(\Re z=-1/4\) has as contributions the principal
+pole, the nontrivial zeros up to height \(T\), and
+an error \(O(X^{-1/4+O(\epsilon)}TL^C+L^C)\).
+The horizontal contours can be chosen separately
+for each character within one unit of \(T\), using
+the rapid Mellin decay above the derivative scale
+and the unit-window zero count as in \cite{v148}.
+The chosen cutoff is the same for every \(j\).
+The summed squared contour error saves a power
+relative to \(X^2\) by the displayed \(rT,T\) bounds
+and \(q_h\le X^{2/5}\).
+
+For a fixed character let \(f(x)=\sum_\rho x^{\rho-1}\)
+over the zeros of real part at most \(1-\delta_0\).
+The sign of the zero sum is immaterial in this
+estimate. Write \(x=Dk+y\). Parseval over every
+integer \(j\) gives
+\[
+ \sum_j\left|\int w(x)f(x)\e(jx/D)\,dx\right|^2
+    =D\int_0^D\left|\sum_k w(Dk+y)f(Dk+y)\right|^2dy
+    \ll X\int_{\operatorname{supp}w}|f(x)|^2dx .
+\]
+There are \(O(Y)\) terms in the \(k\) sum.
+The Mellin Gram bound of \cite[Lemma~1]{v148}
+bounds the latter integral by
+\(X^{-1+\epsilon}L^C\sum_\rho X^{2\Re\rho}\).
+Over all characters this last weighted sum is
+power-small relative to \(X^2\). For real parts at
+most \(1/2\), use the ordinary zero count.
+For the others use the unrestricted \(7/3\)
+density exponent in \cite[Theorem~1.2]{CGL},
+since \(rT<X^{6/7-\eta_0}\).
+The factor \(X^\epsilon\) is absorbed in the resulting
+margin by taking \(\epsilon\) small enough.
+
+For a single zero with real part \(\sigma>1-\delta_0\),
+use the same Parseval identity before Cauchy--Schwarz
+in \(k\). For each fixed \(y\) the quotient sum
+\[
+             \sum_k w(Dk+y)(Dk+y)^{\sigma+i\gamma-1}
+\]
+is \(O(X^\sigma D^{-1}X^{-c_0})\), uniformly in \(y\),
+with \(c_0>0\) independent of small
+\(\delta_0,\epsilon\). To see this, expand the mollifier
+and reindex the quotient word for its fixed
+displacement. The nondigital phase is linear plus
+\(\gamma\log(Dk+y)\), with curvature bounded by
+\(O(TX^{2\epsilon}/Y^2)\).
+On small fixed-power aligned quotient blocks, linearize
+this phase and apply the Thue--Morse Fourier bound,
+then sum by parts in the remaining bounded-variation
+phase and amplitude. The available curvature margin
+and the cutoff at \(X^{1-\epsilon}\) leave fixed power
+in the block estimate and in the incomplete blocks.
+Thus this single zero has squared sum over \(j\)
+of \(O(X^{2\sigma-2c_0})\). The same holds for the
+principal residue, with \(\gamma=0,\sigma=1\).
+The number of extreme right zeros over the inducing
+characters is \(O(X^{2\delta_0+o(1)})\) by the density
+bound. Choose \(\delta_0\) small compared to \(c_0\)
+and apply the triangle inequality to their vectors.
+This gives the remaining fixed-power bound.
+The curvature and contour margins can be fixed first,
+then \(\delta_0,\epsilon\) chosen. This finishes
+Theorem~\ref{thm:pack}.
+
+\section{Difference bands in the reflected second moment}
+
+Use the true-prime lower additive amplitudes \(g_m(\beta)\)
+of \cite{v151}. They are \(H(m/D,\beta)\), since
+\(\e(mp/D)=\e(ma(p)/D)\).
+The retained high-conductor set is
+\({\cal M}=\{m:D/d_0\nmid m\}\), with \(d_0\) as in
+\cite{v150}. We may extend its amplitude by zero.
+The normalized signed term has coefficient series
+\((-1)^{h+1}D^{-1}\sum_{m\in{\cal M}}g_m^2\),
+with coefficient \(n\) corresponding to \(N=D(n+1)\).
+
+Theorem~\ref{thm:pack} is stable under the polynomial
+filter \(Q_H\) of \cite{v150} on the quotient cells.
+Indeed move the low projector to \(t(k)\e(\beta k)\).
+Its value is \(O_r(H^{\lambda-1})\) at each node,
+where \(\lambda=\log3/\log4\), by the unit polynomial
+block basis and the Gelfond coefficient bound.
+The trivial squared row sum on the full lower grid
+for this part is \(O(X^2H^{2(\lambda-1)}L^2)\).
+The global squared integral over \(m,\beta\) is at
+most \(O(DX L^C)\), by the contraction on the
+quotient and double Parseval.
+
+\begin{corollary}[Whole difference packets]\label{cor:diff}
+Let \({\cal S}\) be a union of at most \(X^{c'}\)
+rectangular packets of the range in
+Theorem~\ref{thm:pack}, with \(c'>0\) sufficiently small.
+In the squared coefficient norm of the zero-class
+term, every pair with \(m'-m\in{\cal S}\) may be omitted
+at total cost \(O(X^2Y X^{-c''})\).
+This holds for the filtered actual prime term and
+for the separately truncated high-zero term, either on
+the full coefficient sequence or on \(X\le N\le2X\).
+\end{corollary}
+
+For true primes the contribution in question is bounded
+by
+\[
+ D^{-2}\int_{\T}\sum_m |g_m|^2
+                 \sum_{m'\,:\,m'-m\in{\cal S}}|g_{m'}|^2\,d\beta .
+\]
+The inner sum is power-small at scale \(X^2\), by the
+packet theorem; the outer integral costs \(DX L^C\).
+
+For the zero representation use the decomposition
+\(U^{\rm all}-P_0-P_1-P_2\) of \cite{v151}.
+The full filtered zero term has the same local
+packet bound as the actual prime term. Indeed their
+pointwise squared character error is power-small
+at scale \(X^2\), and the entire additive transform
+has squared operator norm \(D/\varphi(D)\).
+The same observation gives the individual packet
+bounds for the three discarded portions, using
+their pointwise squared character bounds.
+Their global integrated squared norms are at most
+\(DX L^C\) apart from \(P_1\), which can lose
+\(X^{3\delta_0+\epsilon+o(1)}\).
+In the four-factor expansion of the band contribution,
+if \(P_1\) occurs, place a pair containing it in the
+pointwise packet bound. Interchanging the two axes
+replaces \({\cal S}\) by \(-{\cal S}\), which is still
+a union of packets. The fixed pointwise saving, with the
+quotient filter included, absorbs the integrated loss for
+sufficiently small \(\delta_0\) and \(\epsilon\).
+For the other pairs use Cauchy--Schwarz in the
+integral and the common \(DX L^C\) bound.
+This proves Corollary~\ref{cor:diff}.
+
+For the specified interval of coefficients, insert the
+Fourier projection with kernel
+\(\sum_{n:\,X\le D(n+1)\le2X}\e(n(\beta-\beta'))\).
+Its one-norm is \(O(L)\), by the geometric series.
+In each band bound, use the packet supremum at \(\beta'\)
+and the global integrated norm at \(\beta\), or the
+reverse. Integrating the absolute kernel costs only
+this logarithm. The argument also covers the four
+profiles in the zero representation.
+
+For example, all consecutive differences in a
+translated range of the specified length, or a
+thickening of the subgroup \((D/q_v)\mathbb Z\),
+can be omitted on every frequency row.
+For the unshifted subgroup with \(q_h=1\), the omitted squared
+term is the nonnegative sum of the individual energies of all
+cosets modulo \(D/q_v\). A translated subgroup pairs distinct
+cosets in general.
+The remainder in the prescribed zero class is
+the signed cross term between those packets.
+It retains the two same-frequency complex squares.
+The present result controls the full diagonal
+packet energy and the stated difference bands.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{v146} Z. Shen, \emph{Upper-word prime twists and
+reflected binary parity rows}, Part IV research note.
+\bibitem{v148} Z. Shen, \emph{Two-sided zero localization
+for binary prime parity in large target classes}, Part IV
+research note.
+\bibitem{v150} Z. Shen, \emph{Polynomial filtering in
+quotient cells and a high-zero reduction}, Part IV research note.
+\bibitem{v151} Z. Shen, \emph{Signed additive frequencies
+in the high reflected prime term}, Part IV research note.
+\bibitem{CGL} B. Chen, A. Gupta and J. Li,
+\emph{Large value estimates for Dirichlet polynomials with
+characters and zero density of Dirichlet \(L\)-functions},
+\href{https://arxiv.org/abs/2507.08296}{arXiv:2507.08296}.
+\bibitem{Vaughan} R. C. Vaughan, \emph{An elementary
+method in prime number theory}, Acta Arith. 37 (1980),
+111--115. \href{https://doi.org/10.4064/aa-37-1-111-115}{DOI}.
+\end{thebibliography}
+\end{document}

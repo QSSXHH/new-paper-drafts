@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cA}{\mathcal A}
+\setlength{\emergencystretch}{2em}
+\title{Upper-word prime twists and reflected binary parity rows}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A prime exponential sum with a full upper binary digit phase
+admits a fixed-power estimate at nonzero parity, even when a
+fixed bounded function of an intervening block is inserted.
+For a prescribed Goldbach class divisible by a sufficiently
+large power of two, a low-word complement identity applies the
+estimate to the full parity of one prime and the entire lower
+parity of the other. At target residue zero, the two full parities
+reduce to a signed balance of high-conductor character sums.
+An explicit bounded-weight example distinguishes this signed
+balance from global linear prime phase bounds.
+\end{abstract}
+
+\section{A global estimate with two upper blocks}
+
+Fix \(2/3<\vartheta_-<\vartheta_+<1\). Let \(B,M\) be powers
+of two, with \(B\ge X^{\vartheta_-}\) and \(D=BM\le X^{\vartheta_+}\).
+Write \(Y=X/D\), \(L=\log X\). For any function \(|\Psi|\le1\) on
+\(\Z/M\Z\) and angles \(\omega,\beta\) put
+\[
+ G(n)=\Psi(\lfloor n/B\rfloor\bmod M)
+     \e\bigl(\omega s_2(\lfloor n/D\rfloor)+\beta\lfloor n/D\rfloor\bigr).
+\]
+
+\begin{theorem}\label{thm:upper}
+There are \(c,C>0\), depending on \(\vartheta_-,\vartheta_+\),
+such that uniformly in \(B,M,\Psi,\omega,\beta,\alpha\) and any
+interval \(I\subset[2,2X]\),
+\[
+ \left|\sum_{p\in I}(\log p)G(p)\e(\alpha p)\right|
+     \ll XL^C\bigl(X^{-c}+\exp(-c\|\omega\|_{\T}^2\log Y)\bigr).
+ \tag{1}\label{eq:global}
+\]
+The analytic inputs are the fixed-modulus zero-density theorem
+of Chen--Gupta--Li \cite[Theorem~1.2]{CGL} and the public uniform
+Dirichlet zero-free half-plane at \(7/8\) \cite{seven}.
+For \(\vartheta_+<5/6\) and angles \(\|\omega\|_{\T}\ge a_0>0\),
+the zero estimates require only the density theorem and the
+usual functional equation.
+\end{theorem}
+
+\begin{proof}
+Put \(P=X^{1/3+\epsilon}\) with \(\epsilon>0\) small, also smaller
+than fixed margins in \(\vartheta_-,\vartheta_+\).
+First work with \(\Lambda\); proper prime powers cost
+\(O(X^{1/2}L^2)\). Take a cyclic physical modulus \(BQ\), where
+\(Q\) is a power of two, \(2X<BQ\le4X+2B\). The step function
+\(G(a+Bk)=G(Bk)\) on this cycle has normalized Fourier transform
+\[
+ \widehat G(b+Qj)=\widehat{G(B\,\cdot)}(b)\,
+             B^{-1}\sum_{a<B}\e(-(j+b/Q)a/B).
+ \tag{2}\label{eq:lift}
+\]
+The shifted Dirichlet kernel has one-norm \(O(L)\), so the
+physical one-norm is \(O(L\sqrt Q)\). Its squared two-norm
+on physical shifts of torus magnitude greater than
+\(X^\epsilon/B\) is \(O(X^{-\epsilon})\). This follows from
+\(|B^{-1}\sum_a\e(-ta/B)|\ll\min(1,\operatorname{dist}(t,B\Z)^{-1})\)
+and Parseval on the quotient word. The ordinary prime sums sampled
+on any translate of the physical grid have squared total norm
+\(BQ\sum_{n\in I}\Lambda(n)^2\ll X^2L^C\), by orthogonality.
+Thus all the large shifts in \eqref{eq:lift} contribute a fixed
+power less than \(X\).
+
+Use ordinary narrow arcs with denominator \(q\le P\) and
+physical radius \(P/(qX)\). If \(\alpha\) lies outside these arcs
+enlarged by \(X^\epsilon/B\), all retained shifts are minor.
+The ordinary Vaughan bound there is
+\(O(XL^C(P^{-1/2}+X^{-1/5}))\), also for intervals by taking
+differences. Multiplying by \(O(L\sqrt Q)\) saves a fixed power
+since \(Q\asymp X/B\) and \(\vartheta_->2/3\).
+
+Otherwise choose a reduced \(a/q\), \(q\le P\), with
+\(\alpha=a/q+\ell\) and \(|\ell|\le X^\epsilon/B+P/(qX)\).
+Discard \(n<X^{1-\epsilon}\) at fixed-power cost. Smooth the
+step boundaries of \(G\) and the interval cutoff on scale
+\(BX^{-\epsilon}\). The changes to the prime sum and the real
+integral are \(O(X^{1-\epsilon}L^C+QL^C)\), from the total number
+and length of the altered boundary strips. Extend the smooth
+weight by zero near zero and multiply by \(\e(\ell x)\); call
+the result \(w(x)\). Its log-coordinate derivatives of order
+\(j\) are \(O_j(U^j)\), where
+\(U=1+X^{1+\epsilon}/B+X|\ell|\). The support is in
+\([X^{1-\epsilon}/2,3X]\) and \(|w|\le1\).
+Put \(T=X^\epsilon U\). Then
+\[
+                   qT\ll X^{2/3+4\epsilon},
+                     \qquad T\ll X^{1/3+4\epsilon}.
+ \tag{3}\label{eq:height}
+\]
+
+We give the square sum over characters needed for this
+nonconstant weight. Write
+\(W(s)=\int_0^\infty w(x)x^{s-1}\,dx\) and
+\(K(\sigma,t)=X^{-\sigma-it}W(\sigma+it)\).
+On \(1/8\le\sigma\le 7/8\), Plancherel in \(t\), followed
+by a fixed Sobolev bound on the rectangles of height one,
+gives
+\[
+ \sum_{j\in\Z}\sup_{\substack{1/8\le\sigma\le7/8\\ j\le t\le j+1}}
+                              |K(\sigma,t)|^2\ll1 .
+ \tag{4}\label{eq:sobolev}
+\]
+Indeed the transform in \(y=\log(x/X)\) is that of
+\(w(Xe^y)e^{\sigma y}\). Its derivatives in \(\sigma,t\)
+up to order one in each variable multiply the integrand
+by at most two powers of \(y\). The integral of
+\((1+y^4)e^{2\sigma y}\) on \(( -\infty,\log 3]\) is bounded
+uniformly. This proves \eqref{eq:sobolev} by the one-dimensional
+Sobolev inequality applied in both coordinates.
+
+After induction to primitive characters, Mellin inversion and
+a contour at \(\Re s=-1/4\) give the principal residue \(W(1)\)
+and the sum of \(-W(\rho)\) over nontrivial zeros
+up to height \(T+1\). For each character choose the horizontal edges within one
+unit of height \(T\), away from zeros by \(\gg L^{-2}\).
+Repeated integration by parts gives arbitrary power decay
+there, since \(T/U=X^\epsilon\). The vertical integral costs
+\(O(X^{-1/4+\epsilon/4}U L^C)\), by the functional equation
+and absolute convergence at \(5/4\). The Mellin transform is
+entire. The possible trivial zero at zero therefore costs
+\(O(|W(0)|)=O(L)\). The finitely many imprimitive Euler
+factors removed before moving the contour cost \(O(L^C)\).
+The upper square
+sum of these errors over \(q\) characters is power-saving in
+\(X^2\) by \eqref{eq:height}. The zeros satisfy
+\(1/8\le\Re\rho\le7/8\). There are \(O(L)\) zeros per unit
+ordinate interval for each character. Cauchy--Schwarz using
+\eqref{eq:sobolev} gives
+\[
+ \sum_{\chi\bmod q}\left|\sum_{\rho_\chi} W(\rho_\chi)\right|^2
+             \ll L^C \sum_{\chi\bmod q}\sum_{\rho_\chi} X^{2\Re\rho_\chi}
+             \ll X^{2-c_1}.
+\]
+For the last inequality, zeros of real part at most \(1/2\)
+cost \(O(XqT L^C)\). For the others use \cite[Theorem~1.2]{CGL}
+and partial summation, since \((7/3)(2/3+4\epsilon)<2\)
+and the real parts are at most \(7/8\).
+Expanding \(\e(an/q)\) over unit characters has coefficient
+two-norm one, by finite Parseval. Thus the additive prime
+sum differs from its principal coefficient times \(W(1)\)
+by \(O(X^{1-c_2})\).
+
+In \(W(1)\) restore the step weight at fixed-power cost.
+Complete \(B\)-blocks have a common physical integral of
+absolute value at most \(B\), and additive phase
+\(\e(\ell Bk)\). Complete runs of \(M\) such blocks then
+factor a bounded Fourier sum of \(\Psi\), of size at most
+\(M\). The remaining digit sum is over the full upper words
+\(j=\lfloor n/D\rfloor\), with linear twist
+\(\e((\beta+\ell D)j)\). Its dyadic product gives
+\(O(Y\exp(-c\|\omega\|_{\T}^2\log Y))\), uniformly for subintervals.
+For each successive two-bit pair, at least one argument
+\(\omega+t,\omega+2t\) has distance \(\gg\|\omega\|_{\T}\)
+from an integer. Arbitrary intervals follow by an aligned
+dyadic decomposition. Incomplete \(D\)-blocks cost \(O(D)\),
+again power-saving. This proves \eqref{eq:global}.
+\end{proof}
+
+\paragraph{Fixed nonzero angles.}
+The strengthening in the last sentence of Theorem~\ref{thm:upper}
+follows by treating very rightward zeros with the digit phase
+inside the Mellin integral. For \(1/2\le\sigma\le1\), \(|t|\le T+1\),
+and \(\|\omega\|_{\T}\ge a_0\), one has
+\begin{equation}\label{eq:pointkernel}
+                        |K(\sigma,t)|\ll X^{-c_4}.
+\end{equation}
+To see this, undo smoothing while keeping the lower cutoff
+\(x\ge X^{1-\epsilon}\). The changed strips have total length
+\(O(X^{1-\epsilon})\) and lie in \(x\ge X^{1-\epsilon}/2\).
+After normalization their cost is
+\(O(X^{-\epsilon}X^{\epsilon(1-\sigma)})\).
+Use \(x=Dk+y\), \(0\le y<D\). For fixed \(y\), the factor
+\(\Psi(\lfloor y/B\rfloor)\) is independent of \(k\).
+The phase in \(k\), apart from the binary digit term, is a
+linear function plus \((t/(2\pi))\log(Dk+y)\). On
+\(Dk+y\ge X^{1-\epsilon}\), its second derivative is
+\(O(TX^{-2(1-\vartheta_+-\epsilon)})=O(X^{-\Delta})\) for some
+fixed \(\Delta>0\) after taking \(\epsilon\) small.
+Linearize on aligned power-of-two blocks of length
+\(R\asymp X^\eta\), with \(2\eta<\Delta/2\) and
+\(\eta<(1-\vartheta_+)/4\). The phase error per term is
+\(O(R^2X^{-\Delta})\). For the linearized part, the two-bit
+digit estimate gives an \(O(R^{1-c})\) bound on every partial
+sum in the block. Use partial summation with the monotone
+weight \((Dk+y)^{\sigma-1}\), and sum its block maxima.
+The normalized total of the weights after integrating in
+\(y\) is \(O(1)\), from \(X^{-\sigma}\int x^{\sigma-1}\,dx\).
+The two incomplete blocks for each \(y\) cost at most
+\(O((DR/X)X^{\epsilon(1-\sigma)})\) after normalization and
+integration.
+This proves \eqref{eq:pointkernel}.
+
+On the same contour at \(-1/4\), use \eqref{eq:sobolev} on
+\([0,1]\) with a factor \(L^C\), since
+the log support now has length \(O(L)\). For zeros with
+\(\Re\rho\le1-\delta_0\) the previous density argument still
+saves a power for any fixed \(\delta_0>0\). For the remaining
+zeros choose \(\delta_0\) so small that their total number over
+all characters is at most \(X^{c_4/2}\) by the density theorem.
+Then \eqref{eq:pointkernel} bounds their aggregate absolute
+contribution by \(O(X^{1-c_4/2})\). This proves the fixed-angle
+linear claim. The application to Goldbach counts below still
+uses the public \(7/8\) input through the ordinary folded model.
+
+\section{Complete parity against an entire lower-block parity}
+
+Now impose the further strict bound \(\vartheta_+<253/347\)
+and fix a prescribed target residue \(r\equiv0\pmod B\) modulo
+\(D\). Take \(X\le N\le2X\) in this class. Write
+\(t(n)=(-1)^{s_2(n)}\), \(Y=X/D\), and
+\(P_*\subset[\lceil\sigma\log_2 X\rceil,
+\lfloor\log_2Y-\sigma\log_2 X\rfloor)\) for a set of selected
+quotient digits, with fixed small \(\sigma>0\).
+Let \(F(k)\) be any 1-bounded observation of those digits and
+\(\langle F\rangle\) its average on independent uniform bits.
+
+\begin{corollary}\label{cor:parity}
+There exist \(\kappa,c>0\) such that if \(|P_*|\le\kappa\log_2 X\),
+then outside \(O(YX^{-c})\) targets in the specified class,
+the weighted count with \(s_2(p_1)\equiv e_1\pmod2\),
+\(s_2(p_2\bmod D)\equiv e_2\pmod2\) and observation weight
+\(F(\lfloor p_2/D\rfloor)\) is
+\[
+     \tfrac14\langle F\rangle(N-1)\mathfrak S(N)+O(X^{1-c}) .
+ \tag{5}\label{eq:partial}
+\]
+The prime weights are \((\log p_1)(\log p_2)\). A common
+exceptional set is allowed for exact patterns on the selected
+positions, after reducing \(\kappa,c\).
+For a prescribed pattern of \(m\) digits this gives
+\(\gg X2^{-m}/L^2\) unweighted prime pairs for each two-parity
+choice, upon choosing \(\kappa\) below the power error.
+\end{corollary}
+
+\begin{proof}
+Let \(a=p_1\bmod D\) and \(b=(r-a)\bmod D\) with representatives
+in \([0,D)\). Write \(r=BR\), \(a=BA+a_0\), \(a_0\) odd.
+Then \(b=B((R-1-A)\bmod M)+(B-a_0)\). For odd \(a_0\),
+the binary complement identity is
+\(s_2(a_0)+s_2(B-a_0)=\log_2B+1\). Thus
+\[
+ t(p_1)t(b)=(-1)^{\log_2B+1}t(\lfloor p_1/D\rfloor)
+                 t(A)t((R-1-A)\bmod M).
+\]
+The last two factors give the bounded \(\Psi\) of
+Theorem~\ref{thm:upper}. This is the first-leg phase for the
+double signed term, with \(\omega=1/2\). The other leg has
+only the sparse upper observation. In the folded comparison
+of \cite[Sections~1 and~3]{marginal}, multiplication by that
+observation pays its normalized Fourier one-norm
+\(\exp(O(\kappa\log(1/\kappa)L))\). The model has physical
+principal denominators \(s,2s\) and one-norm \(O(PL^C)\).
+Hence the double signed count is power-small in the target
+two-norm \(X\sqrt Y\), by \eqref{eq:global}, keeping a small
+fixed-cutoff power and then choosing \(\kappa\) sufficiently
+small. The first single signed term is already estimated in
+\cite{marginal}. The second single signed term has mean zero
+by \cite[Theorem~1]{masks}: the low word is uniform over odd
+residues and the selected upper word is conditionally uniform
+given each lower split. The unsigned term has mean
+\(\langle F\rangle\) times the ordinary main term, by the same
+theorem. Add the four terms of the two parity indicators and
+use Chebyshev. The same sparse entropy pays a union over
+the specified patterns.
+\end{proof}
+
+\section{Exactly what remains at target residue zero}
+
+For \(r=0\) let \(w(n)=1_{[2,2X]}(n)\Lambda'(n)\). On the odd
+rows put
+\[
+ T_a(\beta)=\sum_k w(a+Dk)t(k)\e(k\beta),\qquad
+ Q_\chi(\beta)=\sum_{a\bmod D}\chi(a)T_a(\beta).
+\]
+The carry for \(a,D-a\) is one. The full parity product count
+at \(N=Dk\) is \((-1)^{h+1}\) times the \((k-1)\)-st coefficient
+of the function
+\begin{equation}\label{eq:parity-balance}
+ Z_0(\beta)=\sum_{a\ {
+m odd}}T_a(\beta)T_{-a}(\beta)
+ =\frac1{\varphi(D)}\sum_{\chi\bmod D}
+        \chi(-1)Q_\chi(\beta)\overline{Q_\chi(-\beta)} .
+\end{equation}
+This is an exact character identity. In the inverse character
+formula for \(T_a\), multiplying by the formula for \(T_{-a}\)
+and summing over odd \(a\) pairs \(\chi\) with \(\bar\chi\),
+leaving \(\chi(-1)/\varphi(D)\). Real weights give
+\(Q_{\bar\chi}(\beta)=\overline{Q_\chi(-\beta)}\).
+
+\begin{lemma}\label{lem:lowcond}
+Fix \(\zeta>0\). The inducing conductors
+\(d\le D X^{-2/15-\zeta}\) contribute
+\(O(X\sqrt Y X^{-c_3})\) to \(\|Z_0\|_2\).
+\end{lemma}
+
+\begin{proof}
+Group by primitive conductor \(d\). Each is a power of two.
+Apply the Mellin argument directly to the single character sum
+with weight \(t(\lfloor n/D\rfloor)\e(\beta\lfloor n/D\rfloor)\).
+There is no residual physical additive angle. Smooth each
+boundary on scale \(DX^{-\epsilon}\) and cut off
+\(n<X^{1-\epsilon}\), with \(\epsilon\) small in terms of \(\zeta\).
+This time \(U\ll YX^\epsilon\), \(T\ll YX^{2\epsilon}\), and
+\(dT\ll X^{13/15-\zeta/2}\). Since \(2\le T\), the power
+of two \(d\) is \(T\)-smooth. Use the smooth-modulus exponent
+\(30/13\) of \cite[Theorem~1.2]{CGL} with \eqref{eq:sobolev}.
+The conductor condition is exactly the strict budget
+\((30/13)\log(dT)<2L\). At the fixed angle \(1/2\),
+\eqref{eq:pointkernel} controls the rightward zeros with the
+same small-\(\delta_0\) split as before. The principal term,
+if present, has the upper-digit power saving as well.
+
+For the replacement of the sharp weights, boundary strips
+of width \(DX^{-\epsilon}\) have total prime log weight
+\(O(X^{1-\epsilon}L^C)\), including the cutoff near zero.
+Since \(d\mid D\) and \(d\le D X^{-2/15-\zeta}\), their total
+weight in any one residue modulo \(d\) is
+\(O(X^{1-\epsilon}L^C/d)\). Character Parseval therefore makes
+the sum of the squares of these edge errors at most
+\(O(X^{2-2\epsilon}L^C)\). The inducing primitive character
+agrees on odd arguments. The prime powers and the finitely
+many even prime-power terms cost smaller squared error, by
+their total weight \(O(X^{1/2} L^C)\) and the ordinary row
+bound \(O((X/d+1)L^C)\). Each fixed \(d\) thus gives total
+square error \(O(X^{2-c})\). A sum over \(O(L)\) conductors
+still gives, uniformly in \(\beta\),
+\[A(\beta):=\sum_{\chi\ {\rm low}}|Q_\chi(\beta)|^2\ll X^{2-c'}.\]
+
+For the other norm, put back all characters modulo \(D\).
+Parseval in the row and quotient variables gives
+\(\int A\ll\varphi(D) XL^C\). By Cauchy--Schwarz in characters,
+the low-conductor part of \eqref{eq:parity-balance} is at most
+\(\varphi(D)^{-1}\sqrt{A(\beta)A(-\beta)}\) in absolute value.
+The supremum and integral just proved bound its two-norm by
+\(O(X\sqrt Y X^{-c_3})\), as required.
+\end{proof}
+
+Consequently a remaining sufficient input for the four full
+parity counts in the prescribed class zero is a power-saving
+\(L^2(d\beta)\) bound at scale \(X\sqrt Y\) for the contribution
+of the high-conductor characters to \eqref{eq:parity-balance}.
+The signs \(\chi(-1)\) and the opposite angle \(-\beta\) are
+part of this input. The previous short-shift sufficient condition
+bounds the unsigned energy of all rows. The signed condition
+can hold even when that energy is large, as the example below
+shows. For the bounded interval of relevant \(k\), the condition
+is a sufficient form of the required target coefficient estimate.
+
+\section{A bounded-weight comparison at the same residue}
+
+Take \(X=2^L\) for this section only and assume \(h/L\) tends
+to a fixed value in \((2/3,1)\). Set \(m=\lfloor2L/3\rfloor\)
+and split \([m,h)\) into two consecutive blocks \(I_1,I_2\),
+both of length proportional to \(L\). For odd \(a\) put
+\(b_*(a)=(-1)^{\sum_{i\in I_1}d_i(a)}\). Define a real bounded
+positive weight with support on odd integers in \([0,X)\) by
+\[
+                 \nu(a+Dk)=1+\epsilon_0 b_*(a)t(k),
+                                 \qquad 0<\epsilon_0<1 .
+\]
+The ordinary discrepancy against the odd-integer baseline
+has a power-saving folded norm at every fixed binary modulus
+\(2^{h'}\le X^{\theta_1}\), \(\theta_1<1\). On those rows the
+upper Thue--Morse block above \(\max(h,h')\) survives.
+Both the full digit phase and the upper-only digit phase
+have global cancellation with any bounded weight on the first
+\(m\) bits and with additive twists. For the discrepancy
+times a full phase, the angles on \(I_1,I_2\) are
+\(\omega+1/2,\omega\), one uniformly away from zero. For the
+discrepancy times an upper-only phase the angle on \(I_1\)
+is always \(1/2\). The baseline itself has the usual
+quadratic-angle bound from the unmasked upper block.
+These facts follow directly from the aligned two-bit
+digit-product estimate used above.
+The same fixed-angle bounds allow a small-period character
+or bounded mask of period \(d\le X^{c_0}\), by additive
+expansion with one-norm at most \(\sqrt d\) and \(c_0\) small.
+
+However for the reflected rows \(a,-a\) the bits in \(I_1\)
+are complements, so \(b_*(a)b_*(-a)=(-1)^{|I_1|}\).
+Multiplying the \(\nu\)-row by \(t(k)\) leaves
+\(t(k)+\epsilon_0b_*(a)\). Upon multiplying the two rows
+for a target in class zero, the cross terms vanish on
+summing \(a\); the middle term is
+\((-1)^{|I_1|}\epsilon_0^2\) times the ordinary row count.
+The two Thue--Morse factors have quotient coefficient
+two-norm \(O(Y^{3/2-c})\), before multiplying by \(D/2\),
+by their linear supremum and Parseval. Thus outside a
+power-small fraction of quotient targets in any fixed
+macroscopic subinterval, the full parity correlation ratio
+equals \((-1)^{h+1+|I_1|}\epsilon_0^2+o(1)\) while the total
+ordinary weight is asymptotic to the odd-integer count.
+In particular the linear tests do not force a vanishing
+reflected parity balance, even in the exactly complementary
+low-word class.
+
+For comparison replace \(b_*(a)\) by
+\(1_{a\equiv1\ (4)}b_*(a)\). Its reflected product is now zero
+and its mean on odd residues remains zero, so
+\(\|Z_0\|_2\ll X\sqrt Y X^{-c}\) in this comparison.
+The unsigned row energy on \(|\beta|\le c'/Y\) stays
+\(\gg DY^2\), because the constant term on half the odd
+rows dominates the power-cancelled Thue--Morse term there.
+Its integrated squared energy is therefore \(\gg X^2Y\).
+These explicit weights distinguish the signed condition
+\eqref{eq:parity-balance} from small unsigned folded energy.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CGL} B. Chen, A. Gupta and J. Li, \emph{Large value
+estimates for Dirichlet polynomials, and the density of zeros
+of Dirichlet's \(L\)-functions},
+\href{https://arxiv.org/abs/2507.08296}{arXiv:2507.08296}.
+\bibitem{marginal} Z. Shen, \emph{A full binary digit sum in a
+prescribed large Goldbach class}, Part IV research note.
+\bibitem{masks} Z. Shen, \emph{Prescribed digit positions on two
+prime summands in large target classes}, Part IV research note.
+\bibitem{seven} OpenAI, \emph{Nonvanishing of Dirichlet
+L-functions to the right of seven eighths},
+\href{https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{public Lean statement}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\setlength{\emergencystretch}{2em}
+\title{A quotient-cell spectral transfer for the reflected prime parity problem}
+\author{Zihao Shen\\ {\small University of Oxford}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer a two-variable logarithmic zero spectrum to the
+target second moment for two prime summands in a prescribed
+large dyadic zero class. The transfer permits unconditional
+deletion of zero pairs in sparse patterns of ordinate windows.
+For critical-line pairs, it doubles the admissible exponent
+in the near-ordinate cutoff. The remaining zero class would
+follow under GRH from a cell-averaged spectral bound. The
+earlier pointwise rectangular zero discrepancy implies that
+bound with any fixed saving in the conductor. A centered
+version has a direct interpretation as a variance of ordinary
+prime counts in pairs of cells.
+\end{abstract}
+
+\section{Physical averaging on quotient cells}
+
+Use the parameters and the Mellin reduction of \cite{v148}.
+Thus \(2/3<\vartheta_-<\vartheta_+<253/347\),
+\(X^{\vartheta_-}\le D=2^h\le X^{\vartheta_+}\), \(Y=X/D\),
+\(L=\log X\), and \(T=YX^{2\epsilon}\).
+Set \(t(j)=(-1)^{s_2(j)}\) and
+\(\e(u)=\exp(2\pi i u)\). Let \(V(x)\in[0,1]\) be the
+physical cutoff of \cite{v148}, and \(m_j(x)\) the smoothed
+indicator of \([Dj,D(j+1))\). In particular
+\(\sum_jm_j\le1\), \(\int m_j(x)dx\le D\), and at most
+\(O(Y)\) of the cut-off blocks are nonempty.
+Take a real interval \(\mathcal J\) of length \(O(L)\)
+covering the log-coordinate support. For definiteness take
+\(\mathcal J=[-\epsilon L-\log 2,\log 3]\). Put
+\[
+ p_j(u)=e^{u/2}V(Xe^u)m_j(Xe^u),\qquad
+ A_{jk}(K)=\int_{\mathcal J^2}K(u,v)p_j(u)p_k(v)\,du\,dv ,
+\]
+and define the projected norm
+\[
+ \HH_X(K)=Y\left(\sum_{j,k}|A_{jk}(K)|^2\right)^{1/2}.
+\]
+The term norm will refer to this seminorm on kernels.
+
+For \(d\mid D\), choose any submultiset \(\mathcal P_\chi\) of the
+ordered pairs of retained zeros for each primitive \(\chi\)
+modulo \(d\), fixed independently of the Fourier angle.
+Write \(\rho=\sigma+i\gamma\), \(\rho'=\sigma'+i\gamma'\).
+Define
+\begin{align*}
+ K_d(u,v)=\sum_{\chi\ {\rm prim}\bmod d}\!\chi(-1)
+ \sum_{(\rho,\rho')\in\mathcal P_\chi}
+ &X^{\sigma+\sigma'-1}
+ e^{(\sigma-1/2)u+(\sigma'-1/2)v}\\[-2mm]
+ &{}\cdot e^{i[\gamma(L+u)-\gamma'(L+v)]}.
+\end{align*}
+There is exactly one character modulo \(D\) induced by each such
+\(\chi\). On writing \(x=Xe^u\) in the Mellin transform, the
+selected contribution to the weighted prime parity count is
+\[
+ C(n)=\frac{(-1)^{h+1}X}{\varphi(D)}
+       \sum_{j+k=n}t(j)t(k)A_{jk}\Bigl(\sum_{d\mid D}K_d\Bigr)
+ \quad\text{at }N=D(n+1).
+\]
+The one in \(n+1\) is the carry from the two odd residue rows.
+This identity applies directly to the zero remainder in the
+true-prime formula of \cite{v148}.
+
+\begin{theorem}[Quotient-cell transfer]\label{thm:transfer}
+The selected contribution satisfies
+\[
+ \|C\|_{\ell^2(n)}
+ \ll \frac{X}{D\sqrt Y}\HH_X\Bigl(\sum_{d\mid D}K_d\Bigr),
+ \qquad \HH_X(K)\le \|K\|_{L^2(\mathcal J^2)}.
+\]
+In particular a bound \(\HH_X(\sum_d K_d)\ll X^{1-\eta}\)
+gives \(O(X\sqrt Y\,X^{-\eta})\) in the target two-norm.
+\end{theorem}
+
+\begin{proof}
+Write \(m_j^*(u)=m_j(Xe^u)\).
+Since \(e^u du=dx/X\),
+\(\int_{\mathcal J}e^u V(Xe^u)^2m_j^*(u)du\le 1/Y\).
+Consequently
+\[
+ |A_{jk}(K)|^2\le \frac{1}{Y^2}
+       \int_{\mathcal J^2}|K(u,v)|^2m_j^*(u)m_k^*(v)\,du\,dv .
+\]
+Summing \(j,k\) proves the second assertion. On an antidiagonal
+there are \(O(Y)\) entries. Cauchy--Schwarz there, followed by
+summing the antidiagonals, gives the first assertion.
+\end{proof}
+
+\section{Unconditional deletion of sparse groups of pairs}
+
+Let \(I_i=[i,i+1)\), \(i\in\mathbb Z\). Let \(m_d(i,j)\) be the
+total number of selected pairs for \(d\) with
+\((\gamma,\gamma')\in I_i\times I_j\), counted with multiplicity
+and without signs.
+
+\begin{lemma}[Spectral window bound]\label{lem:sparse}
+If \(\sigma+\sigma'\le1+s\) on the selected pairs, then
+\[
+ \|K_d\|_{L^2(\mathcal J^2)}
+       \ll X^{s+\epsilon}L^C
+                  \left(\sum_{i,j}m_d(i,j)^2\right)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use duality with \(F\in L^2(\mathcal J^2)\) of norm one. The
+normalized test at a pair is given by the four-parameter transform
+\[
+ \int_{\mathcal J^2}F(u,v)e^{(a-1/2)u+(b-1/2)v}
+                       e^{i[\xi(L+u)-\zeta(L+v)]}\,du\,dv .
+\]
+On \([0,1]^2\times I_i\times I_j\) the tensor Sobolev bound for
+the squared supremum uses at most one derivative in each
+parameter. After summing over the height rectangles, Plancherel
+in \(\xi,\zeta\) bounds the sum of those squared suprema by
+\(O(X^{2\epsilon}L^C)\). Each derivative introduces a factor
+bounded by \(O(L)\) on the log support. The real exponentials
+are bounded by \(O(X^\epsilon)\).
+Apply Cauchy--Schwarz to the rectangle contributions, with
+\(X^{\sigma+\sigma'-1}\le X^s\).
+\end{proof}
+
+\begin{corollary}\label{cor:bands}
+Suppose the selected pairs for every conductor lie in at most
+\(B\) unit ordinate rectangles and obey
+\(\sigma+\sigma'\le1+s\). Their norm relative to \(X\sqrt Y\)
+is \(O(X^{s+\epsilon}L^C\sqrt B/Y)\).
+In particular, for fixed \(a,s\ge0\) and \(a+2s<1-\vartheta_+\),
+one can remove all pairs with \(\sigma+\sigma'\le1+s\) and any
+of
+\[
+ |\gamma-\gamma'|\le X^a,\qquad
+ |\gamma+\gamma'|\le X^a,\qquad
+ \min(|\gamma|,|\gamma'|)\le X^a ,
+\]
+at fixed-power cost after choosing \(\epsilon\) small enough.
+\end{corollary}
+
+\begin{proof}
+The ordinary zero count is \(O(L)\) in each unit window of
+each character, so \(m_d(i,j)\ll dL^2\). Summing the bound of
+Lemma~\ref{lem:sparse} over the power-of-two conductors costs
+\(O(D)\) times the remaining factors. Theorem~\ref{thm:transfer}
+gives the displayed relative norm.
+The proposed bands meet \(O(T(1+X^a))\) rectangles. Their
+relative norm is thus
+\(O(X^{s+2\epsilon}L^C\sqrt{(1+X^a)/Y})\).
+For \(\sigma=\sigma'=1/2\) one may use a width
+\(Y^{1-\eta}\) for any fixed \(0<\eta<1\).
+Deleting complete unit rectangles meeting the bands preserves
+these estimates.
+\end{proof}
+
+There is a separate deletion using the common primitive character.
+For instance, discard products whose first zero has
+\(\sigma\ge 7/9\) and whose second has \(\sigma'\le13/25\),
+or the transpose. To see this, split the first range into
+fixed small bins \([b,b+\delta]\). There are
+\(M\ll X^{(30/13)(1-b)(1+2\epsilon)+o(1)}\) first zeros
+over primitive characters of any fixed \(d\), by the
+smooth-modulus density bound of \cite{CGL}. Restrict the
+second factor to their at most \(M\) characters. The first
+factor has squared supremum \(O(X^{2b+2\delta}ML^C)\).
+The integrated square of the second factor is at most
+\(O(X^{26/25+\epsilon}MTL^C/Y)\), by \cite[Lemma~1]{v148}
+and the per-character zero count. Their product divided by
+\(\varphi(D)\) has a power saving relative to \(X\sqrt Y\):
+\[
+ b+\frac{30}{13}(1-b)+\frac{13}{25}+\frac16 <2
+       \qquad (b\ge7/9).
+\]
+The bin margin absorbs sufficiently small \(\delta,\epsilon\).
+This removes the entire ordinate range in the stated
+mixed-abscissa regions. The argument applies to rectangular
+selections of the two zero sets. After their deletion,
+Lemma~\ref{lem:sparse} applies to any further selected pairs.
+
+\section{A weaker conditional closing estimate}
+
+Assume Dirichlet GRH. Restrict each \(d\) to its retained
+height set from \cite{v148}. Remove the unit rectangles
+meeting the three bands in Corollary~\ref{cor:bands}, with
+width \(Y^{1-\eta_0}\) for a fixed small \(\eta_0>0\).
+Let \(K_d^{\rm far}\) be the signed spectrum for the
+remaining pairs. The following is a sufficient input:
+\begin{equation}\label{eq:projection}
+ \HH_X\Bigl(\sum_{d\mid D}K_d^{\rm far}\Bigr)\ll X^{1-\eta_1}
+                \quad\text{for some fixed }\eta_1>0 .
+\end{equation}
+The two single-parity terms and ordinary count in
+\cite{marginal}, the deletion theorem, and
+Theorem~\ref{thm:transfer} then yield the four joint parity
+counts
+\[
+       \tfrac14(N-1)\mathfrak S(N)+O(X^{1-c})
+\]
+outside \(O(YX^{-c})\) targets in this prescribed zero class.
+Here the same or a smaller \(c>0\) can be used for both errors.
+
+For a digit-free stronger sufficient input, define
+\(\Delta_{d;ij}\) to be the supremum over subintervals
+\(I\subset I_i\), \(J\subset I_j\) of the absolute signed
+mass in \(I\times J\). Only retained far rectangles are
+used, and the signed mass counts pairs of the same
+primitive character with sign \(\chi(-1)\).
+In the critical-line case there is the stronger form of
+Lemma~\ref{lem:sparse}
+\[
+ \|K_d^{\rm far}\|_2\ll L^C
+                     \left(\sum_{i,j}\Delta_{d;ij}^2\right)^{1/2}.
+\]
+Indeed two-dimensional Stieltjes summation in each rectangle
+uses its signed discrepancy and the suprema of the test
+transform and its first partial and mixed derivatives.
+Another tensor Sobolev estimate and Plancherel sum these
+suprema in squares. The real factors on the critical line
+are one, so the derivative factors cost only powers of \(L\).
+Consequently any fixed bound
+\(\Delta_{d;ij}\ll d^\xi L^{C_0}\) with \(0<\xi<1\) suffices:
+there are \(O(T^2)\) rectangles and
+\(D^\xi T/X=D^{\xi-1}X^{2\epsilon}\) is a power saving.
+An aggregate bound on the squared discrepancies can be
+used in place of a uniform bound.
+
+The implication is strict on signed same-character
+configurations with the usual ordinates-per-window bounds
+and conjugacy symmetry. For one \(d=D\ge32\), choose
+two well-separated high positive ordinates \(\gamma_1,\gamma_2\)
+and let \(f=\delta_{\gamma_1}+\delta_{-\gamma_1}
+-\delta_{\gamma_2}-\delta_{-\gamma_2}\). Choose a common
+symmetric baseline with mass at least one at these four points.
+Give half the even primitive characters the baseline plus \(f\)
+and half the baseline minus \(f\). Give all odd characters
+the baseline. These choices can be constant on conjugate
+pairs. The signed pair measure is then \((d/8)f\otimes f\).
+Its far part has a unit rectangular discrepancy \(d/8\)
+and has \(L^2(\mathcal J^2)\) norm \(O(dL)\), which
+satisfies \eqref{eq:projection} in the prescribed range.
+The example concerns abstract zero configurations.
+
+The projection also removes fluctuations within one quotient
+cell. For example take an interior region of complete cells
+with \(V=1\). The kernel
+\(X e^{(u+v)/2}\e(Y(e^u+e^v))\) there has size \(X\),
+while its smoothed cell integrals vanish since
+\(\int m_j(x)\e(x/D)dx=0\). This identity holds on
+every cell whose entire smoothed support is interior.
+For the integer version, the primitive reflected residue
+matrix is the difference of the modulo-\(D\) and
+modulo-\(D/2\) reflected congruence matrices with their
+orthogonality factors. Its sum over a full cell is zero.
+
+\section{Centered cell variance for ordinary primes}
+
+Let \(\mathcal I\) be the antidiagonals \(j+k=n\) with
+\(X\le D(n+1)\le 2X\) and \(j,k\ge0\). For a matrix \(M\)
+let \(\operatorname{dev}M\) subtract its arithmetic mean on
+each such antidiagonal and vanish outside \(\mathcal I\).
+This is an orthogonal projection in matrix squared norm.
+Both cells of any pair in \(\mathcal I\) end by \(2X\).
+For \(d\mid D\), write \(G_{jk}(d)\) for the sum of
+\((\log p)(\log q)\) over odd primes in the two cells
+\([Dj,D(j+1))\), \([Dk,D(k+1))\) with \(p+q\equiv0\bmod d\).
+Set
+\[
+ B_{jk}=\varphi(D)G_{jk}(D)-\varphi(d_0)G_{jk}(d_0),
+\]
+where \(d_0\) is the largest power of two at most
+\(DX^{-2/15-2\nu}\). There is no digit weight in \(B\).
+
+\begin{theorem}[Centered arithmetic criterion]\label{thm:centered}
+If \(\|\operatorname{dev} B\|_{\mathrm{HS}}\ll D X^{1-\eta}\)
+for fixed \(\eta>0\), the true joint parity term has a power
+saving in the target two-norm. This implication uses no GRH.
+Under GRH we may instead take \(d_0\) to be the largest power
+of two at most \(DX^{-2\nu}\). With that threshold the arithmetic
+criterion, for some fixed \(\eta>0\), is equivalent to
+\[
+ Y\left\|\operatorname{dev}
+    \Bigl(A\bigl(\sum_d K_d^{\rm far}\bigr)\Bigr)\right\|_{\mathrm{HS}}
+        \ll X^{1-\eta'}
+        \quad\text{for some fixed }\eta'>0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(P_{\chi,j}=\sum_{p\in[Dj,D(j+1)),\,p\le2X}
+(\log p)\chi(p)\). Orthogonality on odd residues gives
+\(\sum_{\chi\bmod d}\chi(-1)P_{\chi,j}\overline{P_{\chi,k}}
+=\varphi(d)G_{jk}(d)\) on \(\mathcal I\).
+Subtracting the analogous sum at \(d/2\) leaves precisely
+the primitive characters at \(d\). Telescoping over
+\(d_0<d\le D\) gives \(B\). The low conductors have no retained
+zeros in \cite{v148}: \(\min\Gamma=13/15\) and
+\(d(1+T)\le 2X^{13/15-2\nu+2\epsilon}\) there. The error in
+that reduction remains valid for a conductor subset.
+Thus the high-conductor true-prime contribution is
+\(\varphi(D)^{-1}(-1)^{h+1}\sum_{j+k=n}t(j)t(k)B_{jk}\)
+up to a power-small target error.
+
+The mean of \(B\) on any antidiagonal is \(O(D^2L^2)\):
+there are \(O(D/d+1)\) permitted \(q\)'s per fixed \(p\),
+so \(\varphi(d)G_{jk}(d)\ll D^2L^2\) for \(d\le D\).
+The contribution of those means is bounded using
+\[
+ \left(\sum_n\left|\sum_{j+k=n}t(j)t(k)\right|^2\right)^{1/2}
+ \ll Y^{1/2+\log 3/\log 4}.
+\]
+Here restrict \(j,k\) to an initial interval of length
+\(O(Y)\) containing \(\mathcal I\) and apply Parseval and
+Gelfond's bound. After division by \(\varphi(D)\) the
+mean contribution is power-small at scale \(X\sqrt Y\).
+For the centered part use Cauchy--Schwarz on each
+antidiagonal as in Theorem~\ref{thm:transfer}.
+
+For the equivalence under GRH, compare \(P\) in matrix
+square norm to the cell vectors of the retained zero sum,
+using only the high conductors. The smoothed interval
+replacement changes \(O(X^{1-\epsilon})\) terms up to log
+weights. Each cell contains \(O(1)\) entries in any
+residue row. Character Parseval on these cells gives
+squared error \(O(DX^{1-\epsilon}L^C)\).
+The explicit formula errors in \cite{v148} are also
+power-small relative to \(DX\). There is no principal pole
+in these high conductors. The zeros removed by the
+height--abscissa cut have squared integrated error
+\(O(X^{2-c}/Y)=O(DX^{1-c})\), by \cite[Lemma~1]{v148};
+the extreme right strip is empty under GRH.
+Both complete vectors have squared matrix norm
+\(O(DXL^C)\), so their signed covariance matrices differ
+by \(O(DX^{1-c'})\) in matrix norm by Cauchy--Schwarz.
+The remaining near pairs are power-small in \(\HH_X\)
+by Lemma~\ref{lem:sparse}. In the retained-pair formula
+the matrix normalization is \(A=B/X\) up to these errors.
+Applying \(\operatorname{dev}\), then multiplying by
+\(Y\), proves the equivalence since \(Y/X=1/D\).
+\end{proof}
+
+Centering removes all components depending only on
+\(j+k\). In particular, a term proportional to a singular
+series evaluated at the target does not need to satisfy
+a power bound in uncentered matrix norm.
+The uncentered bound \eqref{eq:projection} therefore implies
+the centered spectral condition by contraction. The equivalence
+in Theorem~\ref{thm:centered} concerns only the centered condition.
+
+\paragraph{Existing form factors.}
+Liu's fixed-prime-conductor form factor \cite{Liu}
+averages the same-character zero pairs without the parity
+sign and evaluates one logarithmic location. Its result
+is unconditional for \(|\alpha|<1\) and conditional on
+GRH and the twin prime hypothesis for \(|\alpha|<2\).
+Chandee--Lee--Liu--Radziwi{\l}{\l} \cite[Theorem~2]{CLLR}
+use an unsigned same-character sum and a smooth average over
+conductors. Kandhil--Languasco--Moree \cite[Eq.~(7)]{KLM}
+instead use the squared norm of a character sum followed
+by an ordinate-difference weight. Even allowing all
+their residue arguments recovers only the unweighted trace
+from a diagonal character matrix. In fact for a balanced
+primitive family the positive diagonal matrices \(I+\eta S\) and
+\(I-\eta S\), \(S_{\chi\chi}=\chi(-1)\), \(0<\eta<1\), have the same
+quadratic forms on every vector \((\chi(a))_\chi\) and
+opposite parity-signed traces. None of these quoted
+estimates supplies \eqref{eq:projection}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{v148} Z. Shen, \emph{Two-sided zero localization for
+binary prime parity in large target classes}, Part IV
+research note.
+\bibitem{marginal} Z. Shen, \emph{A full binary digit sum in a
+prescribed large Goldbach class}, Part IV research note.
+\bibitem{CGL} B. Chen, A. Gupta and J. Li, \emph{Large value
+estimates for Dirichlet polynomials with characters and zero
+density of Dirichlet \(L\)-functions},
+\href{https://arxiv.org/abs/2507.08296}{arXiv:2507.08296}.
+\bibitem{Liu} T. Z. Liu, \emph{Pair correlation of \(L\)-zeros and
+Hooley's conjecture}, \href{https://hexagonmath.org/2611.00509v1}
+{hexagon:2611.00509v1}, 2026.
+\bibitem{CLLR} V. Chandee, Y. Lee, S.-C. Liu and M. Radziwi{\l}{\l},
+\emph{Simple zeros of primitive Dirichlet \(L\)-functions and the
+asymptotic large sieve}, Q. J. Math. 65 (2014), 63--87.
+\bibitem{KLM} N. Kandhil, A. Languasco and P. Moree,
+\emph{Pair correlation of zeros of Dirichlet \(L\)-functions},
+Math. Ann. 394 (2026), article 43.
+\href{https://doi.org/10.1007/s00208-026-03383-y}{DOI}.
+\end{thebibliography}
+\end{document}

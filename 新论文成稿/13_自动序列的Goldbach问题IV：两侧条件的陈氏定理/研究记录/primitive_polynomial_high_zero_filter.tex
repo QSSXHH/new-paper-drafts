@@ -1,0 +1,404 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\setlength{\emergencystretch}{2em}
+\title{Polynomial filtering in quotient cells and a high-zero reduction}
+\author{Zihao Shen\\ {\small University of Oxford}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the full parity correlation of two primes in a large
+dyadic zero class, we remove the blockwise polynomial
+components of the quotient-cell covariance at fixed-power
+cost. After filtering, both factors can omit every zero
+of height at most \(Y^{1-\eta}\), where \(Y=X/D\) and
+\(\eta>0\) is fixed, at all abscissae. A bounded-weight
+obstruction has power-saving progression discrepancy
+for every modulus in a natural range, and its reflected
+covariance survives polynomial filtering and centering.
+\end{abstract}
+
+\section{Blockwise polynomial components}
+
+Let \(D=2^h\), \(Y=X/D\), \(L=\log X\),
+\(t(j)=(-1)^{s_2(j)}\), \(\e(u)=\exp(2\pi i u)\), and
+\(\lambda=\log 3/\log 4\).
+For a matrix \(M=(M_{jk})\) supported on \(0\le j,k\le CY\)
+for fixed \(C\), define
+\[
+ \mathcal T(M)_n=\sum_{j+k=n}t(j)t(k)M_{jk}.
+\]
+We may use all \(n\) in upper bounds.
+Split the indices into aligned blocks of length \(H\), a
+power of two with \(H\le Y\), padding with zeros when necessary.
+On each block let \(P=P_{H,r}\) be orthogonal projection
+onto the restrictions of polynomials of degree \(<r\),
+where \(r\) is fixed and \(H\ge 2r\). Write \(Q=I-P\).
+
+\begin{lemma}[Low polynomial components]\label{lem:poly}
+With the matrix Hilbert--Schmidt norm,
+\[
+ \|\mathcal T(PM)\|_2+\|\mathcal T(MP)\|_2
+    \ll_r \sqrt Y\,H^{\lambda-1}\|M\|_{\rm HS}.
+\]
+The same bound holds for \(\mathcal T(M-QMQ)\).
+\end{lemma}
+
+\begin{proof}
+For a unit vector polynomial on an \(H\)-block, the sum
+of its endpoint moduli and its total discrete variation
+is \(O_r(H^{-1/2})\). Indeed rescale the block to \([0,1]\).
+For fixed degree, the discrete squared average is
+uniformly equivalent to the continuous \(L^2\) norm
+for \(H\ge2r\), by convergence of the finite matrix of
+moments and positive definiteness. The supremum and
+the variation on \([0,1]\) are controlled by that norm.
+Abel summation and the Thue--Morse Fourier bound
+on intervals of length at most \(H\) give
+\(\|\widehat{t\psi}\|_\infty\ll_r H^{\lambda-1/2}\)
+for every such unit block vector \(\psi\).
+For this interval bound one can use aligned dyadic
+intervals and then sum a geometric series.
+
+Expand \(PM\) as the sum of the rank-one matrices
+\(\psi\otimes M_\psi\) over an orthonormal basis of those
+spaces. Since \(\mathcal T(\psi\otimes M_\psi)\) is the
+convolution of \(t\psi\) and \(tM_\psi\),
+Parseval bounds its norm by
+\(O_r(H^{\lambda-1/2}\|M_\psi\|_2)\).
+Cauchy--Schwarz in the \(O_r(Y/H)\) basis vectors proves
+the first inequality. Transposing proves the other.
+Finally \(M-QMQ=PM+QMP\) and \(\|QM\|_{\rm HS}\le\|M\|_{\rm HS}\).
+\end{proof}
+
+For odd primes let \(P_{\chi,j}\) be the logarithmically
+weighted character sum in the complete physical cell
+\([Dj,D(j+1))\), cut at \(2X\). To avoid conflict with the
+polynomial projection, write \(F=(P_{\chi,j})\) for this
+matrix. Fix \(0<\nu<1/48\), and let \(d_0\) be the largest
+power of two at most \(DX^{-2/15-2\nu}\). Restrict \(F\) to
+characters modulo \(D\) with conductor \(>d_0\), and let
+\(S_{\chi\chi}=\chi(-1)\). The actual high-conductor
+covariance is \(B=F^{\mathsf T}S\overline F\).
+Orthogonality and telescoping give
+\[
+ B_{jk}=\varphi(D)G_{jk}(D)-\varphi(d_0)G_{jk}(d_0),
+\]
+where \(G_{jk}(d)\) counts pairs of true odd primes from
+the two cells, with product log weight and sum zero
+modulo \(d\). In particular \(|B_{jk}|\ll D^2L^2\).
+The coefficient for \(N=D(n+1)\) is
+\((-1)^{h+1}\mathcal T(B)_n/\varphi(D)\), up to the
+power-small low-conductor term of \cite{v148}. The carry
+is one since the two odd residue words are \(a,D-a\).
+
+Fix \(2/3<\vartheta_-<\vartheta_+<253/347\) and assume
+\(X^{\vartheta_-}\le D\le X^{\vartheta_+}\).
+For \(H\asymp X^\alpha\) with fixed small \(\alpha>0\),
+Lemma~\ref{lem:poly} removes \(B-QBQ\) at power cost.
+One can also subtract the antidiagonal means of \(QBQ\)
+on the target range \(X\le N\le2X\). The absolute row
+sum of each polynomial projection block is \(O_r(1)\)
+by the unit basis bound used above. Thus \(QBQ\) still
+has entries \(O_r(D^2L^2)\). The means multiply the
+Thue--Morse self-convolution, whose squared norm is
+\(O(Y^{1+2\lambda})\). This gives a power-small target
+error exactly as for the original means in \cite{v149}.
+In particular it suffices to bound the ordinary prime
+matrix \(\operatorname{dev}(QBQ)\) by
+\(O(DX^{1-c})\) in Hilbert--Schmidt norm. One may
+alternatively center first and use \(Q(\operatorname{dev}B)Q\),
+since Lemma~\ref{lem:poly} applies to the centered matrix.
+This last norm is a contraction of the centered norm.
+
+\section{Removing low heights at all real parts}
+
+Use the Mellin cutoff \(T=YX^{2\epsilon}\) of \cite{v148}.
+Recall that its retained zeros of conductor \(d\) obey
+\[
+ d(1+|\gamma|)>X^{\Gamma(\sigma)-\nu},\qquad
+ \Gamma(\sigma)=
+ \begin{cases}
+  2-2\sigma,&\sigma\le1/2,\\
+  \max\{13/15,(4-2\sigma)/3,\,2\sigma-2/3\},&\sigma>1/2 .
+ \end{cases}
+\]
+No conductor \(d\le d_0\) has retained zeros, for \(\epsilon\)
+sufficiently small.
+
+\begin{theorem}[Filtered high-zero reduction]\label{thm:high}
+For any fixed \(0<\eta<1\), take \(H=2^{\lfloor\alpha\log_2 X\rfloor}\)
+with sufficiently small fixed \(\alpha>0\) and take a suitably
+large fixed integer \(r\). Restrict the rows to complete \(H\)
+blocks in the interior of the physical cutoff.
+The true joint parity term, in the target two-norm, agrees
+up to \(O(X\sqrt Y X^{-c})\) with
+\[
+ \frac{(-1)^{h+1}}{\varphi(D)}
+   \mathcal T\bigl((R^{>}\!Q)^{\mathsf T}S
+                                 \overline{R^{>}\!Q}\bigr).
+\]
+Here \(R^{>}_{\chi,j}\) is the cell Mellin sum over the same
+retained zeros as above, further restricted on both sides to
+\(|\gamma|>Y^{1-\eta}\). The cell projection \(Q\) precedes
+multiplication by \(t(j)\). The sparse-window and mixed-abscissa
+deletions of \cite{v149} are still available on this filtered form.
+\end{theorem}
+
+\begin{proof}
+Discard the \(O(YX^{-\epsilon}+H)\) quotient indices in the
+initial cutoff or in blocks meeting either physical endpoint.
+For the actual \(B\) this has a power-small cost: the
+removed matrix has \(O(Y(YX^{-\epsilon}+H))\) entries,
+each \(O(D^2L^2)\), and the target map costs at most
+\(O(\sqrt Y/\varphi(D))\). The kept blocks are consecutive
+and their entire mollified supports lie in \(V=1\).
+
+The proof of \cite{v148} applies on the kept indices.
+In the explicit formula use the sum of only the retained
+cell mollifiers \(m_j\). It still has bounded overlap,
+and it changes the corresponding sharp cell weights only
+in the usual strips of width \(DX^{-\epsilon}\).
+The Gelfond argument at the extreme right keeps the same
+fixed curvature scale on the consecutive physical blocks.
+Denote the resulting cell vector over retained zeros by \(R\).
+Its full squared norm is
+\begin{equation}\label{eq:fullr}
+ \|R\|_{\rm HS}^2\ll DX\,X^{3\delta_0+\epsilon+o(1)} .
+\end{equation}
+Indeed the complete zero vector has integrated quotient
+norm \(O(DXL^C)\). The removed middle strip has power
+saving from the integrated Gram bound. The extreme right
+strip above \(1-\delta_0\) has \(O(X^{3\delta_0+o(1)})\)
+zeros and costs at most \(X^{2+3\delta_0+\epsilon+o(1)}/Y\).
+These coefficient norms equal the Fourier integrated norms
+because multiplication by \(t(j)\) preserves Parseval.
+
+Insert \(Q\) on both sides of the resulting covariance.
+Lemma~\ref{lem:poly} and \eqref{eq:fullr} control the cost
+when \(3\delta_0+\epsilon\ll \alpha(1-\lambda)\).
+It remains to estimate the low-height cells after \(Q\).
+
+Put \(G=Y^{1-\eta}\). For each inducing character let
+\(S_\chi\) contain its retained zeros of height at most \(G\),
+and put \(f_\chi(x)=\sum_{\rho\in S_\chi}x^{\rho-1}\).
+The cells are \(u_{\chi,j}=\int m_j(x)f_\chi(x)\,dx\), up to
+their common sign. The discrete Poincaré inequality on
+each block gives
+\begin{equation}\label{eq:diff}
+ \sum_j|(Qu_\chi)_j|^2\ll_r H^{2r}
+          \sum_{j,\,j+r\ {\rm in\ the\ same\ block}}
+                                          |\Delta^r u_{\chi,j}|^2 .
+\end{equation}
+For completeness, subtract the Newton polynomial
+matching the forward differences of orders
+\(0,\ldots,r-1\) at the left endpoint. The remainder at
+distance \(n\ge r\) is the sum of \(\Delta^r u_i\) with
+kernel \(\binom{n-1-i}{r-1}\), \(0\le i\le n-r\).
+This kernel has summed norm \(O_r(H^r)\).
+Young's inequality and optimality of the orthogonal
+projection give \eqref{eq:diff}.
+
+Translation of the mollifiers gives the exact formula
+\[
+ \Delta^r u_{\chi,j}
+ =\int m_j(x)\int_{[0,D]^r}
+           f_\chi^{(r)}(x+w_1+\cdots+w_r)\,d\mathbf w\,dx.
+\]
+Cauchy--Schwarz and \(\sum m_j\le1\) give
+\[
+ \sum_j |\Delta^r u_{\chi,j}|^2
+      \le D^{2r+1}\int |f_\chi^{(r)}(x)|^2\,dx ,
+\]
+where the integral covers the slightly enlarged physical
+support. Write \(x=Xu\) there.
+The normalized Gram kernel from the factors
+\(x^{\rho-r-1}\) is
+\[
+ O_r\!\left(\frac{X^{(2r+1)\epsilon}L}
+                 {1+|\gamma-\gamma'|}\right).
+\]
+There are \(O(L)\) zeros of one character per unit window,
+so Schur gives \(O_r(X^{(2r+1)\epsilon}L^C)\). The derivative
+coefficient is \(O_r((1+G)^r)\) and the change of variables
+has factor \(X^{-2r-1}X^{\sigma+\sigma'}\).
+Together with \eqref{eq:diff}, this proves
+\[
+ \sum_\chi\|Qu_\chi\|_2^2
+ \ll_r \left(\frac{H(1+G)}{Y}\right)^{2r}
+     \frac{X^{(2r+1)\epsilon}L^C}{Y}
+       \sum_\chi\sum_{\rho\in S_\chi}X^{2\Re\rho}.
+\]
+Even the ordinary zero count bounds the last sum by
+\(O(X^3L^C)\). Since \(G/Y=Y^{-\eta}\le X^{-\kappa}\)
+for \(\kappa=\eta(1-\vartheta_+)>0\), choose
+\(\alpha<\kappa/2\) and then \(r\) so large that
+\(2r(\kappa-\alpha)>1\). After taking \(\delta_0,\epsilon\)
+small, the low-height projected squared norm is power-small
+relative to \(DX=X^2/Y\).
+
+A product with one such factor has matrix norm at most the
+product of its coefficient norm and that of the full filtered
+factor. Equation \eqref{eq:fullr} and the available margin
+give a power saving. The same applies to the product of two
+low-height factors. Finally the sparse-window estimates in
+\cite{v149} are bounds in the cell matrix norm before applying
+the target map. Multiplication by \(Q\) on the left and right
+is a contraction, so they remain valid.
+For the mixed-abscissa deletion, restrict the second set
+to the characters occurring in the first. Apply the
+integrated Gram bound to both factors. The first set's
+squared norm is its former supremum bound divided by \(Y\),
+up to \(X^\epsilon L^C\). Antidiagonal Cauchy--Schwarz then
+costs back \(\sqrt Y\) and gives the same power margin.
+Both projections are contractions of those cell norms.
+\end{proof}
+
+For the quantitative case \(G=YX^{-\kappa}\) and
+\(0<\kappa<2/15\), the piecewise density exponent in
+\cite{v148,CGL} bounds the zero weight sum by
+\(X^{2+6/65-(9/13)\kappa+o(1)}\).
+In fact the excess is the maximum of
+\((1-\sigma)((1-\kappa)A(\sigma)-2)\), for
+\(A(\sigma)=\min\{30/13,3/(2-\sigma),3/(3\sigma-1)\}\).
+The first rising branch of \(A\) gives a maximum at
+\(\sigma=7/10\), the constant branch decreases from that
+value, and the last branch is convex in \(1-\sigma\)
+with endpoints no larger. Thus even \(r=1\) suffices
+when \(\kappa>6/175\).
+
+\section{Progression tests and an explicit obstruction}
+
+For this section let \(D,Y\) be powers of two, \(X=DY\),
+and \(D=X^{\vartheta+o(1)}\) for fixed \(2/3<\vartheta<1\).
+Fix \(0<\delta<1\), a reflection sign \(\varepsilon=\pm1\),
+and a function \(b\) on odd residues modulo \(D\) satisfying
+\[
+ b(-a)=\varepsilon b(a),\qquad b(a+D/2)=-b(a).
+\]
+Assign independent signs on the four-element orbits, then
+extend using these rules. Define
+\(\omega(a+Dj)=1+\delta b(a)t(j)\) for odd \(a\) and
+\(0\le j<Y\), with zero weight on even integers and outside
+\([0,X)\). Write \(\omega_0\) for the odd integer baseline.
+This uses the primitive sign construction of \cite{v147}.
+The following simultaneous progression range is wider.
+
+\begin{proposition}\label{prop:model}
+For any fixed \(0<\mu<1\) and \(0\le\tau<1-\lambda\),
+one can choose \(b\) so that for all intervals \(I\subset[0,X)\)
+with \(M=|I|/D\ge Y^\mu\), and all residue classes modulo
+\(q_0\le D M^\tau\),
+\[
+ \left|\sum_{\substack{n\in I\\ n\equiv a_0\bmod q_0}}
+             (\omega(n)-\omega_0(n))\right|
+ \ll_{\tau} \frac{|I|}{q_0}
+         M^{-(1-\lambda-\tau)/3}\sqrt{\log X} .
+\]
+The full reflected parity still has bias of sign
+\((-1)^{h+1}\varepsilon\) and magnitude
+\(\delta^2+O(Y^{-(1-\lambda)/2})\) off \(O(Y^\lambda)\)
+targets in the zero class in a fixed interior macroscopic
+range. The associated centered
+ordinary cell matrix has Hilbert--Schmidt norm
+\(\asymp_\delta D^2Y\), even after the polynomial filtering
+for fixed \(r\) and growing powers of two \(H\mid Y\).
+\end{proposition}
+
+\begin{proof}
+Write \(q_0=2^s q\) with \(q\) odd. If \(s\le h\), there are
+at most \(J=D/2^s\) possible lower residues \(a\).
+For each of them the upper quotient is in one \(q\)-class.
+Its signed sum on the induced interval has absolute value
+\(O(\min(M/q+1,M^\lambda))\), by counting and additive
+Fourier expansion of the class. The coefficient in one
+independent orbit is a sum of at most four such terms.
+For \(q\le M\), Hoeffding's inequality thus gives a
+simultaneous discrepancy \(O(\sqrt{J\log X}\,M/q)\)
+after a union bound over the polynomially many intervals,
+moduli and classes. Put \(u=(1-\lambda-\tau)/3\).
+If \(J\ge M^{2u}\) this is the asserted bound.
+If \(J<M^{2u}\), use deterministic summation instead.
+Since \(q\le JM^\tau\), the relative error is at most
+\(O(q M^{\lambda-1})=O(M^{-u})\).
+For \(q>M\), each lower residue contributes at most
+\(O(1)\) points and altogether at most \(O(|I|/q_0)\)
+are touched. Hoeffding gives \(O(\sqrt{(|I|/q_0)\log X})\),
+which suffices by \(|I|/q_0\ge M^{1-\tau}\).
+If \(s>h\), the lower residue is fixed and the modulus
+in the upper quotient is \(q_0/D\le M^\tau\).
+The deterministic Gelfond bound gives the conclusion.
+
+For every proper dyadic \(d_0\mid D\) with \(d_0\ge2\),
+the term containing \(b\) sums to zero in each residue
+class modulo \(d_0\). In the top reflected class its
+quadratic term is instead constant in the odd residues.
+Hence on the support the signed covariance matrix is
+\[
+ B_{jk}=\varepsilon\delta^2\varphi(D)^2 t(j)t(k).
+\]
+The polynomial projection kills \(t\) on each aligned
+block once \(\log_2 H\ge r\):
+\(\sum_{j<H}t(j)z^j=\prod_{i<\log_2H}(1-z^{2^i})\)
+has a zero of multiplicity \(\log_2H\) at one.
+The signed matrix thus survives filtering exactly.
+On antidiagonals with \(\asymp Y\) supported entries,
+its centered squared norm is still of order \(D^4Y^2\),
+since the squared Thue--Morse self-convolution is
+\(O(Y^{1+2\lambda})\). The ordinary target count is
+\(\varphi(D)(v_n+\varepsilon\delta^2 S_n)\), where
+\(v_n\asymp Y\) is the number of ordered quotient pairs
+and \(S_n\) is their Thue--Morse self-convolution.
+The signed target count is
+\((-1)^{h+1}\varphi(D)(S_n+\varepsilon\delta^2v_n)\).
+Use Chebyshev at threshold \(Y^{(1+\lambda)/2}\) for
+\(|S_n|\) to obtain the claimed bias.
+\end{proof}
+
+The model also obeys the usual unconstrained large-sieve
+inequalities for coefficient sequences and has exact total
+quotient Fourier squared energy
+\(\delta^2\varphi(D)^2Y\) for its discrepancy.
+This obstruction concerns bounded weights. The baseline has
+only the local restriction at two.
+
+\paragraph{Comparison with prime results.}
+Akeno's theorem \cite{Akeno} gives a level of distribution
+\(1/6\) for Goldbach primes for almost all unrestricted
+even targets. This is a two-prime theorem with different
+target quantifiers. Leung's large-modulus moment
+asymptotics \cite{Leung} assume a uniform prime-tuple
+hypothesis. Neither yields the filtered covariance estimate
+for the prescribed target class. Proposition~\ref{prop:model}
+isolates the difference between single progression tests
+and the signed covariance in that class.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{v147} Z. Shen, \emph{Primitive reflected rows and a
+zero-pair reduction for binary prime parity}, Part IV research note.
+\bibitem{v148} Z. Shen, \emph{Two-sided zero localization for
+binary prime parity in large target classes}, Part IV research note.
+\bibitem{v149} Z. Shen, \emph{A quotient-cell spectral transfer for
+the reflected prime parity problem}, Part IV research note.
+\bibitem{CGL} B. Chen, A. Gupta and J. Li,
+\emph{Large value estimates for Dirichlet polynomials with
+characters and zero density of Dirichlet \(L\)-functions},
+\href{https://arxiv.org/abs/2507.08296}{arXiv:2507.08296}.
+\bibitem{Akeno} M. Akeno, \emph{On the level of distribution
+of Goldbach primes and its applications},
+\href{https://arxiv.org/abs/2606.29559}{arXiv:2606.29559}.
+\bibitem{Leung} S.-K. Leung, \emph{Moments of primes in
+progressions to a large modulus}, Forum Math. 38 (2026), 555--574,
+\href{https://arxiv.org/abs/2402.07941}{arXiv:2402.07941}.
+\end{thebibliography}
+\end{document}

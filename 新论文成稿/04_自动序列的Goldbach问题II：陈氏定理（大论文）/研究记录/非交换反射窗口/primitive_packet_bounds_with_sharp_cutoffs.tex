@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ee}{\mathrm e}
+\title{Primitive Fourier packets with an exact short-quotient deletion}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a physical displacement problem with a right modulus that is
+a product of two distinct primes, we bound primitive Fourier
+packets of arbitrary center and unit step. Completing on the
+original modulus retains both CRT projections. The deleted
+short-quotient window is handled by an integer dyadic
+decomposition in one product factor. As an application an
+entire conductor band in the true coprime Gram has power saving
+at the original displacement scale.
+\end{abstract}
+
+\section{The packet estimate}
+
+Let \(N=\sqrt K\), \(1\le H\le N^{1/50}\),
+\(q=su\asymp N^2\) with distinct primes \(s,u\asymp N\),
+and \(L=pC\asymp N^3/H\) a power of the fixed prime \(p\),
+with \((p,q)=1\).
+Keep \(a_d=Ld\), \(0<|d|\ll H\), and the integer weight
+\[
+ g_{q,d}(b,z,k)=\eta(b/N)\widehat T(Nz/(pq))\widehat A(Nk/q)
+             1_{p\nmid z}1_{|bzk-a_d|>qJ}.
+\]
+Here \(\eta\) is bounded and supported on a fixed interval
+where \(b\asymp N\), the other two weights are Schwartz, and
+\(J\ge0\) is the original short-quotient threshold.
+The uncut version removes the last indicator. Set
+\(\ee_q(x)=\exp(2\pi i x/q)\), and write bars for inverses.
+On the units of \(q\), define the centered count
+\[
+ F_{q,d}(r)=\sum_{bzk\equiv r\ (q)}g_{q,d}(b,z,k)
+      -\frac1{\varphi(q)}\sum_{(bzk,q)=1}g_{q,d}(b,z,k).
+\]
+Let \(F^*_{q,d}\) be its component with each of the two
+CRT conditional averages zero, extended by zero to nonunits.
+We use the additive Fourier normalization
+\(\widehat F^*(m)=q^{-1}\sum_{r\bmod q}F^*(r)\ee_q(-mr)\).
+The preceding primitive reduction \cite{primitive} gives
+\(\|F^*_{q,d}\|_\infty\ll_\varepsilon N^{1+\varepsilon}\).
+
+\begin{theorem}\label{thm:packets}
+Let \(\mathcal I\) be any subset of a packet
+\(m=m_0+hn\), with \((h,q)=1\), where \(n\) is in an
+integer interval of length \(1\le U\le q\).
+For any coefficients \(|\omega_m|\le1\),
+\[
+ \left|\sum_{\substack{m\in\mathcal I\\(m,q)=1}}
+        \omega_m\widehat F^*_{q,d}(m\bar L)\ee_q(md)\right|
+ \ll_\varepsilon N^\varepsilon\sqrt{NU(1+NU/q)} .
+\]
+The estimate is uniform in the true displacement and the
+short-quotient deletion.
+\end{theorem}
+
+\begin{proof}
+Put \(x=n+m_0\bar h\bmod q\), use its lift to a translated
+integer interval, and write \(B=zk\) as an integer.
+The exact two conditional subtractions in \cite{primitive}
+give the kernel at \(A=xb\)
+\[
+ \mathcal K(AB)=
+ \left(\ee_s(-h\overline{Lu}\,AB)+\frac1{s-1}\right)
+ \left(\ee_u(-h\overline{Ls}\,AB)+\frac1{u-1}\right).
+\]
+The factor \(q^{-1}\) remains outside, and the phase
+\(\omega_m\ee_q(md)\) is a bounded multiplier of \(x\).
+Each modular input is a unit. On either prime group the
+constant character of this kernel has coefficient zero.
+Each nonconstant character gives a Gauss sum of modulus
+the square root of that prime. The matrix
+\((\mathcal K(AB))_{A,B}\) therefore sends a product character
+to its inverse and has nonzero singular values \(\sqrt q\).
+Consequently for two unit arrays
+\begin{equation}\label{eq:bilin}
+ q^{-1}\left|\sum_{A,B\bmod q}\alpha(A)\beta(B)
+                                  \mathcal K(AB)\right|
+                 \le q^{-1/2}\|\alpha\|_2\|\beta\|_2 .
+\end{equation}
+Both CRT subtractions are included in this exact operator.
+
+For an interval \(I\) of \(b\)'s, let \(\alpha_I\) be the
+folded product of its weighted \(b\)'s and the packet's
+weighted \(x\)'s. Its squared norm is bounded by the unweighted
+four-variable count of \(x b\equiv x'b'\pmod q\) on units.
+Theorem 2 of Cochrane and Shi \cite{CS} applies to arbitrary
+translated intervals. Its principal term is at most
+\(O(U^2|I|^2/q)\), and its error is
+\(O_\varepsilon(N^\varepsilon U|I|)\).
+The stated theorem there permits lengths below \(q\), so
+split the \(x\) interval into two pieces if \(U=q\).
+Thus
+\begin{equation}\label{eq:left}
+        \|\alpha_I\|_2^2\ll_\varepsilon
+                      N^\varepsilon U|I|(1+U|I|/q).
+\end{equation}
+This application permits any bounded packet weight, since
+we used absolute values before counting collisions.
+
+Let \(\beta_{\rm abs}\) be the positive folded product of the
+two actual \(z,k\) legs with their absolute weights and all
+unit conditions. On scales \(Y_1,Y_2\) every integer product
+has divisor-bounded multiplicity and each residue contains
+\(O(1+Y_1Y_2/q)\) integers of that size.
+The total absolute mass is bounded by \(O(Y_1Y_2)\) times
+the shell weight. Taking the product of the maximum residue
+mass and the total mass bounds the squared two-norm.
+The Schwartz decay absorbs all tail powers, yielding
+\(\|\beta_{\rm abs}\|_2\ll_\varepsilon N^{1+\varepsilon}\).
+
+For the excluded window \(|bB-a_d|\le qJ\), fix the integer
+\(B\ne0\). Its slice on the \(b\) line is an integer interval,
+possibly empty. Decompose it into canonical dyadic intervals
+in the \(O(N)\)-sized support of \(b\).
+At each scale, at most two intervals represent a given \(B\)
+and the intervals at that scale are pairwise disjoint in \(b\).
+For a scale interval \(I\) let \(\beta_I\) fold the signed
+weights of all integer products whose slice selects \(I\).
+At each residue the sum of the absolute weights over \(I\)
+is bounded by twice the corresponding \(\beta_{\rm abs}\).
+In particular
+\(\sum_I\|\beta_I\|_2^2\le4\|\beta_{\rm abs}\|_2^2\).
+On the other side \(\sum_I|I|=O(N)\), and
+\eqref{eq:left} gives
+\(\sum_I\|\alpha_I\|_2^2\ll_\varepsilon
+N^\varepsilon NU(1+NU/q)\).
+Sum \eqref{eq:bilin} by Cauchy--Schwarz on each scale and
+then over \(O(\log N)\) scales. The complete uncut part is
+the single \(b\) support interval. Subtract the deleted part.
+The exact cutoff and all signs have been retained.
+\end{proof}
+
+\section{The whole deep band in the displacement Gram}
+
+For an integer representative \(0<|m|\le W\le q/2\), let
+\(M=L/p^{v_p(m)}\). Write \(\mathcal R_{q,d}(W,Z)\)
+for the actual primitive physical sum over \(M\le Z\).
+If \(M_*\) is the largest allowed \(p\) power at most
+\(\min(Z,L)\), this band is a single arithmetic packet in the
+sense of Theorem~\ref{thm:packets}, with arithmetic step
+\(L/M_*\), which is a unit at \(q\). Its parameter
+\(U\ll WM_*/L\) whenever there is a nonzero frequency.
+Thus with \(V=NWZ/L\),
+\[
+ |\mathcal R_{q,d}(W,Z)|\ll_\varepsilon
+                     N^\varepsilon\sqrt{V(1+V/q)} .
+\]
+For this centered packet the elementary divisor count on
+\(A=nb\) in a real interval of length \(O(NU)\) also gives
+the needed left bound. It suffices to use
+\(\|\alpha_I\|_2^2\ll_\varepsilon
+N^\varepsilon |I|U(1+NU/q)\) on each dyadic interval.
+Hence the centered application can be proved independently
+of the translated-interval theorem.
+
+When \(V\ll q\), put the band on one side of the true
+coprime Gram and use the old \(O_\varepsilon(N^{1+\varepsilon})\)
+pointwise bound on the other side. Right weights of size
+\(O_\varepsilon(N^\varepsilon)\), \(O(N^4)\) actual right
+pairs, and \(O(H)\) displacement mass give a relative bound
+\(O_\varepsilon(N^\varepsilon H^2\sqrt V/N)\)
+against the budget \(N^6/H\). The complementary side after
+removing the band also obeys the old pointwise bound in the
+ranges below.
+
+\begin{corollary}\label{cor:bands}
+In the full physical frequency range, an entire conductor
+band \(M\le N^{19/10-\rho}\) contributes at most
+\(O_\varepsilon(N^{-\rho/2+\varepsilon})\) relative to
+\(N^6/H\). In the low physical range \(|m|\le q/(10H)\)
+the same relative estimate holds for
+\(M\le N^{48/25-\rho}\).
+In particular \(M\le N^{189/100}\) is removable in the whole
+band with saving \(K^{-1/400+\varepsilon}\), and one can also
+remove \(M\le N^{19/10}\) within the low physical band with
+saving \(K^{-1/200+\varepsilon}\).
+\end{corollary}
+
+The estimates leave the larger conductors and the correlations
+between different surviving packets over the actual coprime
+right moduli. The displacement window and the quotient cut
+stay as in the original problem.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{primitive} \emph{Primitive coprime shift Gram}.
+Part II research note, with sharp quotient cuts.
+\bibitem{CS} T. Cochrane and S. Shi, \emph{The congruence
+\(x_1x_2\equiv x_3x_4\pmod m\) and mean values of
+character sums}, J. Number Theory 130 (2010), 767--785.
+\href{https://doi.org/10.1016/j.jnt.2009.08.006}{DOI}.
+\end{thebibliography}
+\end{document}

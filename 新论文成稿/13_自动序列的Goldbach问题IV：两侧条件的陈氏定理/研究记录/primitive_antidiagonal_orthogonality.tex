@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{2em}
+\title{Target-wise orthogonality in the reflected prime covariance}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For almost all quotient targets, the reflected Thue--Morse
+weight has a power-saving correlation with every polynomial
+phase of fixed degree on every local interval. This gives
+an unconditional deletion of slanted quotient-frequency
+strips from the actual signed prime covariance, including
+their interactions between distinct lower-frequency packets.
+We also give a short-shift sufficient estimate on ordinary
+prime cell covariances.
+\end{abstract}
+
+\section{Uniform cancellation on target antidiagonals}
+
+Let \(t(a)=(-1)^{s_2(a)}\),
+\(\e(x)=\exp(2\pi i x)\), and let \(H\) be a power of two.
+Put \(w_n(j)=t(j)t(n-j)\) for \(0\le j\le n\).
+
+\begin{theorem}[Local target test]\label{thm:local}
+For each fixed \(d\ge2\), there exist \(\eta,b>0\)
+and a set of \(O_d(H^{1-b})\) exceptional residues
+\(n\bmod H\) such that on all other residues,
+\[
+ \sup_{\substack{I\subset[0,n],\ |I|\le H\\
+                 P\in\mathbb R[x],\ \deg P<d}}
+            \left|\sum_{j\in I\cap\mathbb Z}w_n(j)\e(P(j))\right|
+               \ll_d H^{1-\eta}.
+\]
+In the supremum \(I\) is any interval of length at most
+\(H\). The coefficients of \(P\) may depend on \(n\) and \(I\).
+\end{theorem}
+
+\begin{proof}
+Work on \(\mathbb Z/M\mathbb Z\), with \(M\) a fixed multiple
+of \(H\) greater than \(2(d+2)H\), and extend \(t\) on
+\([0,H)\) by zero to \(f\) there.
+All nonzero Gowers cubes of order \(d+1\) lift to integer
+cubes in \([0,H)\). Indeed the difference from the base
+to each adjacent vertex has a lift of modulus \(<H\).
+Their sums have magnitude at most \((d+1)H\), too small
+to wrap back to the support with a nonzero multiple of \(M\).
+Konieczny's interval estimate \cite[Theorem~A]{Kon}
+therefore gives \(\|f\|_{U^{d+1}}\ll_d H^{-\kappa}\)
+on this padded group, for some \(\kappa>0\).
+
+For each \(s\) in the group put \(f_s(x)=f(x)f(s-x)\).
+The exact moment identity is
+\begin{equation}\label{eq:gowers}
+ \mathbb E_s\|f_s\|_{U^d}^{2^d}
+                     =\|f\|_{U^{d+1}}^{2^{d+1}}.
+\end{equation}
+For fixed increments \(h_1,\ldots,h_d\), reverse the
+cube of the reflected factor by replacing its base by
+\(s-x-\sum_i h_i\). Averaging over \(s,x\) makes the
+two bases independent. Since \(f\) is real, the resulting
+square of the fixed-increment cube average is exactly
+the extra increment mean on the right of \eqref{eq:gowers}.
+Markov's inequality shows that outside \(O(H^{1-b})\)
+values of \(s\), the padded \(U^d\) norm of \(f_s\)
+is power-small.
+
+On supported padded cubes, a real polynomial phase
+of degree \(<d\) cancels. Thus multiplication by
+\(\e(P(x))\) preserves this norm for the supported
+function. An interval cutoff costs at most \(O_d(\log H)\)
+by its finite Fourier one-norm and the triangle inequality
+for \(U^d\). The linear average is bounded by the
+\(U^d\) norm. We obtain the asserted power saving for
+the padded reflected weight, uniformly in all interval
+cutoffs and phases.
+
+For \(j=b_0H+u\), \(0\le u<H\), write \(a=n\bmod H\).
+The upper words give a constant sign on each of
+\(u\le a\) and \(u>a\). The lower word product is
+\(f_a(u)\) and \(f_{a+H}(u)\) on those two intervals,
+respectively. Exclude \(a\) if either of these two
+padded targets fails the norm criterion. An interval
+of length \(H\) meets at most two aligned \(H\)-blocks,
+which completes the proof.
+\end{proof}
+
+\section{Slanted quotient-frequency strips}
+
+Fix \(D=2^h\), \(Y=X/D\) and the strict exponent range
+of \cite{v152}. Take \(H\asymp Y^\alpha\), a power of
+two, for any fixed \(0<\alpha<1\).
+For a cell matrix \(M\) supported on \(0\le j,k\le CY\),
+with fixed \(C\), put
+\(\mathcal T(M)_n=\sum_{j+k=n}w_n(j)M_{jk}\).
+Take an even real \(\Phi\in C_c^\infty([-1,1])\)
+which equals one on \([-1/2,1/2]\), and put
+\(K_H(u)=H^{-1}\check\Phi(u/H)\).
+Define a filtered matrix by
+\[
+ (\mathcal P_\omega M)_{jk}
+     = \sum_{u\in\mathbb Z}
+           K_H(u)\e(\omega u)M_{j-u,k+u}.
+\]
+It is permissible to take \(\omega=\omega(n)\)
+separately for each \(n=j+k\).
+When \(\omega\) is constant, its two-dimensional
+Fourier multiplier is
+\[
+             \sum_{\ell\in\mathbb Z}
+                    \Phi\bigl(H(\alpha_1-\alpha_2-\omega+\ell)\bigr).
+\]
+Thus it has an exact frequency strip in the quotient
+axes, with full transmission on the inner half.
+
+\begin{lemma}[Vector-valued strip removal]\label{lem:strip}
+Suppose a family \(M^{(i)}\) satisfies, at every cell,
+\[
+       \sum_i |M^{(i)}_{jk}|^2\le A^2 .
+\]
+Then
+\[
+ \left(\sum_i\|\mathcal T(\mathcal P_\omega M^{(i)})\|_2^2
+       \right)^{1/2}
+                      \ll A Y^{3/2}H^{-c_1}
+\]
+for some fixed \(c_1>0\). The target norm can be restricted
+to any subset of \(0\le n\le 2CY\).
+\end{lemma}
+
+\begin{proof}
+The weight tested against \(M^{(i)}_{j,n-j}\) after
+moving the filter to the digit sequence is a sum of
+\(K_H(u)\e(\omega u)w_n(j+u)\).
+Restrict \(w_n\) here to the original target interval
+of \(j\). This merely inserts an interval cutoff.
+On each interval \(vH\le u<(v+1)H\), the end values
+and total variation of \(K_H\) are together
+\(O_R(H^{-1}(1+|v|)^{-R})\). This follows from
+the Schwartz bounds and the mean value theorem.
+Abel summation and Theorem~\ref{thm:local} for linear
+phase give a total \(O(H^{-\eta})\) on a good target,
+uniformly in \(j,\omega\).
+On every target the trivial bound is \(O(1)\).
+Use the triangle inequality in \(\ell^2(i)\) and
+the pointwise matrix hypothesis.
+The exceptional residues occupy \(O(YH^{-b})\)
+targets and there are \(O(Y)\) entries per target.
+Squaring these estimates and summing over the targets
+gives the result.
+\end{proof}
+
+Apply this to the ordinary signed prime cell matrix
+and its lower-frequency parts. Write \(F_m(j)\)
+for the true-prime additive cell sum from \cite{v151}.
+For any disjoint partition \({\cal C}\) of the
+retained lower modes, set
+\[
+ B_C(j,k)=\tfrac12\sum_{m\in C}F_m(j)F_m(k),\qquad
+                 B=\sum_{C\in{\cal C}}B_C .
+\]
+In each cell, lower Parseval gives
+\(\sum_m|F_m(j)|^2\ll D^2L^2\).
+Cauchy--Schwarz and the disjoint partition therefore
+give both
+\[
+   |B_{jk}|\ll D^2L^2,\qquad
+        \sum_C |B_C(j,k)|^2\ll D^4L^4.
+\]
+These are true-prime bounds and apply to every partition,
+including packets with widely separated lower frequencies.
+They also hold after the polynomial filter in
+\cite{v150}, by its bounded row sums on quotient
+indices. The sign from the lower word and the
+\(\varphi(D)\) normalization are the same for
+each \(B_C\), and \(N=D(n+1)\).
+
+\begin{corollary}[Cross-packet terms with a slanted factor]
+Normalize by \(\varphi(D)\) and put
+\(V_C=\mathcal T(B_C)/\varphi(D)\),
+\(V_C^{\rm strip}=\mathcal T(\mathcal P_\omega B_C)/\varphi(D)\).
+Then on the prescribed target interval,
+\[
+ \left|\sum_{C\ne C'}\langle V_C^{\rm strip},V_{C'}\rangle\right|
+                           \ll X^2Y X^{-c_2}.
+\]
+The same holds with the strip in the other factor
+or in both factors. Thus the equality with the
+cross-packet part after the deletions of \cite{v152}
+can also remove these slanted factors within the
+cross-packet sum.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:strip} to the family \(B_C\)
+and separately to \(B\).
+The unfiltered squared norms of the summed vector
+and of the family are \(O(X^2Y L^C)\) by the same
+pointwise matrix bounds. The cross-packet sum is
+the scalar product of the two sums minus the
+sum of the diagonal scalar products. Bound each by
+Cauchy--Schwarz. This formula keeps the signed
+bilinear term until the strip norm estimate is used.
+\end{proof}
+
+For the separately truncated high-zero matrices of
+\cite{v150}, the same argument works on the good
+targets of Theorem~\ref{thm:local}. Use the good-target
+bound \(\sqrt Y H^{-\eta}\|M\|_{\rm HS}\) in the
+proof of Lemma~\ref{lem:strip}. The family of matrices
+has summed squared matrix norms at most the square
+of the global zero coefficient energy, by
+\(\sum_C (\sum_{m\in C}\|F_m\|_2^2)^2
+\le(\sum_m\|F_m\|_2^2)^2\).
+The extreme-right integrated loss in \cite{v150}
+is absorbed by choosing its \(\delta_0,\epsilon\)
+after the fixed block scale and digit saving.
+The true-prime proof above includes all targets.
+
+\section{Local rank and a short-shift criterion}
+
+There is a version with frequencies chosen independently
+in each target block. On a complete \(H\)-block
+of the \(n\)-th antidiagonal, choose at most \(R\)
+vectors \(\psi_\ell(u)\e(P_\ell(u))\) of unit
+\(\ell^2\) norm. The amplitudes are polynomials of
+fixed bounded degree, and the real phases have
+fixed degree \(<d\).
+Assume the nonzero Gram eigenvalues of this chosen
+basis are bounded below by a fixed positive constant.
+Let \(\Pi\) project onto the resulting spans on
+each complete block and act as the identity on the
+at most two clipped end blocks on each antidiagonal.
+
+The variation and endpoint sizes of a unit polynomial
+block amplitude are \(O(H^{-1/2})\).
+By Abel summation and Theorem~\ref{thm:local},
+the squared norm of the projected weight on
+a good target is \(O(RY H^{-2\eta}+H)\).
+Thus for \(R\le H^\eta\) the target norm of
+\(\mathcal T(\Pi M)/D\) is power-small at scale
+\(X\sqrt Y\) whenever \(|M_{jk}|\ll D^2L^C\).
+The clipped ends contribute the factor \(\sqrt{H/Y}\).
+The exceptional targets are charged as in
+Lemma~\ref{lem:strip}.
+This covers any selection of \(R\) of the local
+orthogonal Fourier modes. It also covers modulated
+fixed-degree polynomials at linear frequencies separated
+by \(C_r\log H/H\), via summation by parts and the
+Gram row sums as in \cite{v150,v151}.
+
+For ordinary block averages the criterion has a
+direct nearby-cell form. Write \(J\) for the
+physical quotient cells and \(\mathcal I\) for
+the target antidiagonals. For a power saving in the
+signed target two-norm it suffices to bound
+\[
+ {\cal V}_H(B)=\frac1{2H}\sum_{|u|<H}
+  \sum_{\substack{j+k\in\mathcal I\\
+                  j,\,k,\,j+u,\,k-u\in J}}
+      |B_{j+u,k-u}-B_{jk}|^2
+                    \ll (DX)^2 X^{-c_3}.
+\]
+Indeed the exact variance in a complete block
+is \(1/(2H)\) times the sum of the pairwise
+squared differences in that block.
+The sum of these local variances is at most
+\({\cal V}_H(B)\).
+Use the rank-one block projection estimate
+for the means and antidiagonal Cauchy--Schwarz
+for the residual.
+This criterion compares ordinary true-prime cell
+covariances between nearby positions at the same
+target. Its sufficiency uses the signed identity.
+
+The polynomial test also applies directly to a
+single high Mellin pair on a target antidiagonal.
+For \(x=Dj+y\), \(x'=D(n-j)+y'\) in the kept physical
+range, its phase has the form
+\(\gamma\log x-\gamma'\log x'\).
+For \(H\asymp Y^{1-\zeta}\), \(\zeta>0\) fixed, take
+the Taylor degree \(d-1\) with \(d\zeta>2\).
+The error on a block is
+\(O_d(T(H/Y)^d X^{d\epsilon})\), power-small for
+\(|\gamma|,|\gamma'|\le T=YX^{2\epsilon}\).
+The product amplitude has total variation bounded
+by a constant times its supremum on each such block,
+since both physical arguments have relative
+variation \(O(HX^\epsilon/Y)\).
+After expanding the physical mollifiers and using
+Theorem~\ref{thm:local}, the antidiagonal sum for
+that pair is
+\(O(D^2Y X^{\sigma+\sigma'-2+O(\epsilon)}H^{-c_4})\)
+uniformly on the good targets.
+Applying this estimate to a whole zero family
+still requires control of the summed amplitudes.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Kon} J. Konieczny, \emph{Gowers norms for the
+Thue--Morse and Rudin--Shapiro sequences}, Ann. Inst.
+Fourier 69 (2019), 1897--1913.
+\href{https://doi.org/10.5802/aif.3285}{DOI}.
+\bibitem{v150} Z. Shen, \emph{Polynomial filtering in
+quotient cells and a high-zero reduction}, Part IV research note.
+\bibitem{v151} Z. Shen, \emph{Signed additive frequencies
+in the high reflected prime term}, Part IV research note.
+\bibitem{v152} Z. Shen, \emph{Lower frequency packets
+for upper-word prime parity}, Part IV research note.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\title{Two-sided zero localization for binary prime parity in large target classes}
+\author{Zihao Shen\\ {\small University of Oxford}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the full parity correlation of two prime summands in a fixed
+large binary target class, we remove the zero height--abscissa
+region on both sides of the remaining quadratic form. The new
+estimate is an integrated Mellin bound at the scale of the quotient
+word, using only zero counts in unit ordinate windows. At target
+residue zero we also give a conditional asymptotic based on an
+explicit parity-signed rectangular discrepancy for primitive zeros.
+\end{abstract}
+
+\section{A Mellin estimate at the quotient scale}
+
+Fix \(2/3<\vartheta_-<\vartheta_+<253/347\). Let
+\(X^{\vartheta_-}\le D=2^h\le X^{\vartheta_+}\), \(Y=X/D\),
+\(L=\log X\), and \(t(k)=(-1)^{s_2(k)}\).
+Write \(\e(u)=\exp(2\pi i u)\).
+Write \(Q_\chi(\beta)=\sum_{p\le2X}(\log p)\chi(p)
+t(\lfloor p/D\rfloor)\e(\beta\lfloor p/D\rfloor)\), for
+characters modulo \(D\). Let \(0<\epsilon\ll1\) be fixed,
+\(T=YX^{2\epsilon}\), and \(V(x)\) be a fixed-shape smooth
+cutoff to \([X^{1-\epsilon},2X]\), changing only in boundary
+strips of width \(DX^{-\epsilon}\). Take \(0\le V\le1\).
+Writing \(m_k\) for the indicator of \([Dk,D(k+1))\)
+convolved with a nonnegative unit-mass mollifier at that
+width, put
+\[
+ W_\beta(z)=\int_0^\infty V(x)\sum_k
+            t(k)\e(\beta k)m_k(x) x^{z-1}\,dx.
+\]
+Thus \(\sum_k m_k(x)\le1\) and \(\int m_k\le D\).
+On each character of conductor \(d\mid D\), let
+\(U_\chi(\beta)=-\sum_{\rho,\,|\Im\rho|\le T} W_\beta(\rho)\),
+over zeros of the primitive inducing character. The sharp-row
+replacement and Mellin explicit formula from
+\cite[Sections~1--2]{zero} give
+\begin{equation}\label{eq:full}
+ \sup_\beta\sum_\chi|Q_\chi-U_\chi|^2\ll X^{2-c_0},
+ \qquad
+ \int_{\T}\sum_\chi(|Q_\chi|^2+|U_\chi|^2)\,d\beta\ll DXL^C.
+\end{equation}
+The prime powers and altered endpoint strips are controlled by
+finite character Parseval. For the explicit formula on the
+primitive inducing character, repeated integration by parts
+gives arbitrary-power decay beyond the height \(YX^\epsilon\).
+The contour on \(\Re z=-1/4\) costs
+\(O(X^{-1/4+O(\epsilon)}YL^C)\) per character using the
+functional equation and absolute convergence on \(\Re z=5/4\).
+The possible trivial term at zero costs \(O(L)\).
+One can choose the horizontal heights separately for each
+character within one unit of \(T\), avoiding all nearby
+ordinates by \(\gg L^{-1}\). The rapid decay absorbs the
+horizontal contours and the change back to the exact cutoff.
+The remaining contour and trivial terms have total squared
+norm \(O(D(X^{-1/2+O(\epsilon)}Y^2+1)L^C)\), uniformly in
+\(\beta\).
+The integrated norm of each smoothed prime row follows by
+quotient Parseval, since the support of one \(m_k\) meets at
+most two entries of each residue row. The principal pole is
+controlled by the upper-word digit bound of \cite{upper};
+its integrated square is \(O(D^2Y)=O(DX)\) by quotient Parseval.
+All the error statements below concern these true prime sums.
+
+\begin{lemma}[Integrated zero-sum bound]\label{lem:gram}
+For any submultiset \(S_\chi\) of the zeros with \(|\Im\rho|\le T\),
+fixed independently of \(\beta\), put
+\(P_\chi(\beta)=\sum_{\rho\in S_\chi}W_\beta(\rho)\) and
+\(B_S=\sum_\chi\sum_{\rho\in S_\chi}X^{2\Re\rho}\). Then
+\begin{equation}\label{eq:gram}
+ \sup_\beta\sum_\chi|P_\chi(\beta)|^2\ll L^C B_S,
+ \qquad
+ \int_{\T}\sum_\chi|P_\chi(\beta)|^2\,d\beta
+                            \ll \frac{X^\epsilon L^C}{Y}B_S .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In log coordinates \(u=\log(x/X)\), \(X^{-z}W_\beta(z)\)
+is the Fourier--Laplace transform of a function bounded by
+one and supported in \([-\epsilon L-O(1),\log3]\).
+On \([0,1]\times[j,j+1]\), the tensor Sobolev inequality
+bounds its squared supremum by the integrals of the squares
+of the transform and its first derivatives in each variable,
+including their mixed derivative. Summing the rectangles
+and using Plancherel in the ordinate gives \(O(L^C)\).
+The derivatives insert at most \(u^2\).
+There are \(O(L)\) zeros per rectangle for each character.
+Cauchy--Schwarz thus gives the first bound.
+For the integrated bound let
+\(f_\chi(x)=\sum_{\rho\in S_\chi}x^{\rho-1}\).
+Parseval in \(\beta\), followed by weighted Cauchy--Schwarz
+on each block, gives
+\[
+ \int|P_\chi(\beta)|^2\,d\beta
+  =\sum_k\left|\int V(x)m_k(x)f_\chi(x)\,dx\right|^2
+  \le D\int |V(x)f_\chi(x)|^2\,dx .
+\]
+In the last integral one may discard \(V\) within its support.
+Writing \(x=Xu\), the normalized Gram entry for two zeros
+\(\rho=\sigma+i\gamma\), \(\rho'=\sigma'+i\gamma'\) is
+\[
+ \left|\int_{X^{-\epsilon}/2}^{3}
+        u^{\sigma+\sigma'-2+i(\gamma-\gamma')}\,du\right|
+       \ll\frac{X^\epsilon L}{1+|\gamma-\gamma'|}.
+\]
+For separated ordinates this is immediate by integrating the
+power. For adjacent ordinates take the absolute integral.
+The unit-window zero count makes its Schur norm
+\(O(X^\epsilon L^C)\). Hence the squared integral of
+\(f_\chi\) costs at most
+\(X^{-1+\epsilon}L^C\sum_{\rho\in S_\chi}X^{2\Re\rho}\).
+Multiplying by \(D\) gives the factor \(1/Y\).
+\end{proof}
+
+\section{Removing both sides of the height--abscissa curve}
+
+For \(0\le\sigma\le1\) set
+\[
+ \Gamma(\sigma)=\begin{cases}
+   2-2\sigma,&\sigma\le1/2,\\
+   \max\{13/15,(4-2\sigma)/3,2\sigma-2/3\},&\sigma>1/2.
+ \end{cases}
+\]
+Fix \(0<\nu<1/48\). For each conductor retain the zero
+set
+\begin{equation}\label{eq:retain}
+ \C_d=\{\rho:\ |\gamma|\le T,
+             \ d(1+|\gamma|)>X^{\Gamma(\sigma)-\nu}\} .
+\end{equation}
+Denote by \(R_\chi(\beta)\) the negative sum of \(W_\beta(\rho)\)
+over those zeros of the primitive character inducing \(\chi\).
+
+For any prescribed even \(r\bmod D\), let \(b_r(a)\) be the
+representative of \(r-a\bmod D\), and let
+\(c(a)=(a+b_r(a)-r)/D\) on odd rows. Define the unitary
+character-to-row map
+\((\mathcal F q)_a=\varphi(D)^{-1/2}\sum_\chi
+\overline{\chi(a)}q_\chi\). For a vector \(q\) set
+\[
+ \mathcal B_r(q;\beta)=\frac1{\varphi(D)}\sum_{a\ {\rm odd}}
+   t(a)t(b_r(a))\e(c(a)\beta)
+                  (\mathcal F q)_a(\mathcal F q)_{b_r(a)} .
+\]
+The complete parity count for \(N=r+Dk\) is coefficient \(k\)
+of \(\mathcal B_r(Q;\beta)\), by multiplying the row sums.
+The underlying bilinear map is a unit-norm permutation with
+a diagonal unit-modulus multiplier.
+
+\begin{theorem}\label{thm:cut}
+On every prescribed even target class modulo \(D\), the weighted
+complete parity count agrees with the coefficients of
+\(\mathcal B_r(R;\beta)\), with two-norm error
+\(O(X\sqrt Y X^{-c})\). In both factors the zero set is
+\eqref{eq:retain}. In residue zero this reduces to
+\[
+ \frac{(-1)^{h+1}\e(\beta)}{\varphi(D)}
+     \sum_{\chi\bmod D}\chi(-1)R_\chi(\beta)
+                                      \overline{R_\chi(-\beta)}.
+\]
+In that diagonal expression one may still delete the close
+zero pairs of \cite[Theorem~1]{zero}.
+\end{theorem}
+
+\begin{proof}
+Let \(P=U-R\). Split its zeros into real parts at most
+\(1-\delta_0\) and those more to the right. Denote the two
+vectors by \(P_0,P_1\). First choose \(\delta_0\) small as
+below, and then choose \(\epsilon\) sufficiently small in
+terms of \(\nu,\delta_0\). The binning and zero density
+argument of \cite[Theorem~1]{zero} gives
+\(B_{P_0}\ll X^{2-c_1}\). This uses \(\Gamma(\sigma)\)
+as the reciprocal density budget on \([0,1-\delta_0]\).
+By Lemma~\ref{lem:gram}, the squared supremum of this
+vector is \(O(X^{2-c_1/2})\) and its integrated square
+norm is \(O(X^{2-c_1/2}/Y)\).
+
+For the extreme right-hand strip, a fixed kernel power
+saving holds independently of sufficiently small \(\epsilon\).
+Here is the way to keep that saving independent of the
+smoothing width. In \(W_\beta(\rho)\) expand the mollifier
+by Fubini, then write the original step variable as \(Dk+y\),
+\(0\le y<D\), with the mollifier displacement bounded by
+\(DX^{-\epsilon}\). On the support of \(V\), the logarithmic
+phase \(\gamma\log(Dk+y+u)\) has curvature at most
+\(O(TX^{-2(1-\vartheta_+-\epsilon)})\), a fixed negative
+power. Linearize on fixed small power-of-two blocks, for
+example of length \(\asymp X^{1/20}\). The residual phase
+has bounded variation on each such block and is removed
+along with the power amplitude by summation by parts.
+The fixed-angle Thue--Morse bound then gives
+\(|W_\beta(\rho)|\ll X^{\sigma-c_2}\), with \(c_2>0\)
+independent of small \(\epsilon\). The cutoff has bounded
+variation in the same argument. The incomplete-block cost
+after normalization is at most
+\(O((DX^{1/20}/X)X^{\epsilon(1-\sigma)})\).
+
+The number of extreme right-hand zeros summed over all
+inducing conductors is \(O(X^{3\delta_0+o(1)})\), by the
+density theorem and \(dT\le X^{1+2\epsilon}\). Consequently
+\[\sup_\beta\sum_\chi |P_{1,\chi}(\beta)|^2
+       \ll X^{2-2c_2+6\delta_0+o(1)},\qquad
+  \int\sum_\chi|P_{1,\chi}|^2
+       \ll X^{2+3\delta_0+\epsilon+o(1)}/Y.
+\]
+The second inequality is Lemma~\ref{lem:gram}. Take
+\(\delta_0<c_2/10\), and then \(\epsilon\ll c_1\).
+Now a product containing \(P_i\) and the original complete
+vector is bounded by its squared supremum times the
+integrated bound of \eqref{eq:full}. For \(P_i P_i\) use
+the two corresponding bounds above. In a mixed product
+\(P_0 P_1\), place \(P_1\) in the supremum and \(P_0\) in
+the integral. In all cases Cauchy--Schwarz across the unit
+row permutation and Parseval give a two-norm of
+\(O(X^2/(D\sqrt Y)\, X^{-c})=O(X\sqrt Y X^{-c})\).
+First replace \(Q\) by \(U\) using \eqref{eq:full}, then
+expand \(U=R+P\) in the two factors. The claimed residual
+follows. The close-pair estimate in residue zero is pointwise
+and uses only Schur's bound for the number of zeros in a
+short ordinate window. It remains valid for two retained
+subsets. In residue zero the carry is one and
+\(t(a)t(-a)=(-1)^{h+1}\). Character orthogonality pairs each
+\(\chi\) with \(\overline\chi\), and the retained zero set for
+\(\overline\chi\) is the conjugate of that for \(\chi\).
+Together these facts give the stated character formula.
+\end{proof}
+
+\section{An explicit conditional closure in residue zero}
+
+The following hypothesis is on the zero sets without a
+digit test or a Goldbach target. Let \(N_\chi(I)\) count
+the ordinates of zeros of a primitive character in the real
+interval \(I\). In addition to Dirichlet GRH, assume for the
+power-of-two conductors \(D X^{-2\nu}<d\le D\) the following
+uniform bound. Put
+\[
+ \mathcal H_d=\{u\in[-T,T]:d(1+|u|)>X^{1-\nu}\}.
+\]
+For subintervals \(I\subset [i,i+1]\cap\mathcal H_d\) and
+\(J\subset [j,j+1]\cap\mathcal H_d\) with integer \(i,j\)
+and \(|i-j|,|i+j|>3\), require
+\begin{equation}\label{eq:rect}
+ \left|\sum_{\chi\ {\rm primitive}\bmod d}
+           \chi(-1)N_\chi(I)N_\chi(J)\right|
+                          \ll d^{3/4} L^{C_0}
+\end{equation}
+This condition includes subintervals with either endpoint
+deleted when an ordinate falls on the boundary.
+
+\begin{corollary}[Conditional]\label{cor:conditional}
+Under these hypotheses the four pairs of complete binary
+parities each have weighted count
+\(\tfrac14 (N-1)\mathfrak S(N)+O(X^{1-c})\) in the fixed
+class \(N\equiv0\pmod D\), \(X\le N\le2X\), off
+\(O(YX^{-c})\) targets.
+\end{corollary}
+
+\begin{proof}
+Under GRH all the retained zeros are at real part \(1/2\),
+and \(\Gamma(1/2)=1\). For \(\epsilon\) small enough,
+\eqref{eq:retain} is empty for \(d\le D X^{-2\nu}\).
+For the other conductors the allowed ordinates are an
+interval on each side of zero, with a lower cutoff depending
+on \(d\). In the unit-window partition it suffices to take
+subintervals at the cutoffs. Pairs in the boundedly many
+neighboring windows for each ordinate already have negligible
+norm by the close-pair estimate in Theorem~\ref{thm:cut}.
+
+Let \(u_\beta(t)=X^{-1/2}W_\beta(1/2+it)\). On each
+unit window put
+\(G_i(\beta)=\sup_{[i,i+1]}|u_\beta|+
+\int_{[i,i+1]}|u_\beta'|\), and use the same quantity for
+\(u_\beta(-t)\). The log-coordinate Sobolev estimate gives
+\(\sum_iG_i^2\ll L^C\) for either choice, with the derivative
+of the factor \(X^{it}\) costing at most a power of \(L\).
+In each separated rectangle, two-dimensional Stieltjes
+summation using \eqref{eq:rect} bounds the signed zero-pair
+sum with these kernels by \(d^{3/4}L^C G_iG_j\).
+Summing the windows by Cauchy--Schwarz costs \(O(TL^C)\).
+After restoring the factor \(X\), summing geometric
+conductors and dividing by \(\varphi(D)\), the pointwise
+bound in \(\beta\) is \(O(XTD^{-1/4}L^C)\).
+This is power-small at scale \(X\sqrt Y\), because
+\(TD^{-1/4}/\sqrt Y\ll X^{(2-3\vartheta_-)/4+2\epsilon}\).
+Parseval gives the needed target error. The two single
+parity terms and the ordinary term have the prescribed-class
+asymptotics of \cite{marginal}. Expanding the two parity
+indicators and applying Chebyshev proves the claim.
+\end{proof}
+
+On a fixed range with lower endpoint \(\vartheta_-\), the
+exponent \(3/4\) in \eqref{eq:rect} can be replaced by any
+\(0<\xi<3/2-1/(2\vartheta_-)\) after decreasing \(\epsilon\).
+The quotient-scale exponent is then
+\(1/2-(3/2-\xi)\vartheta_-+2\epsilon\).
+
+The pair-correlation conjecture considered by
+Kandhil--Languasco--Moree \cite{KLM} uses a nonnegative
+combination over two character indices and an ordinate
+difference weight. The conditional input \eqref{eq:rect}
+instead compares even and odd primitive characters within
+the same-character pair sum, tested on short rectangles.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{zero} Z. Shen, \emph{Primitive reflected rows and
+a zero-pair reduction for binary prime parity}, Part IV
+research note.
+\bibitem{upper} Z. Shen, \emph{Upper-word prime twists and
+reflected binary parity rows}, Part IV research note.
+\bibitem{marginal} Z. Shen, \emph{A full binary digit sum in a
+prescribed large Goldbach class}, Part IV research note.
+\bibitem{KLM} N. Kandhil, A. Languasco and P. Moree,
+\emph{Pair correlation of zeros of Dirichlet \(L\)-functions:
+a possible path towards the conjectures of Chowla,
+Elliott--Halberstam and Montgomery}, Math. Ann. 394 (2026),
+article 43. \href{https://doi.org/10.1007/s00208-026-03383-y}{DOI}.
+\end{thebibliography}
+\end{document}

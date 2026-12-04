@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{2em}
+\title{Signed additive frequencies in the high reflected prime term}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a prescribed large dyadic zero class, the signed
+high-conductor parity term is exactly a sum of complex
+squares at the same lower additive frequency. One can
+unconditionally delete any sufficiently sparse set of
+these frequencies, including low-denominator rational
+neighborhoods, even after the quotient polynomial and
+high-zero reductions. The remaining statistic is a
+two-dimensional covariance eigenvalue gap on the quotient
+circle. A bounded-weight obstruction retains its bias
+and its centered covariance after sieving out the small
+prime factors up to a constant times \(\log X\).
+\end{abstract}
+
+\section{The signed additive representation}
+
+Assume \(D=2^h\), \(Y=X/D\) and fixed
+\(2/3<\vartheta_-<\vartheta_+<253/347\) with
+\(X^{\vartheta_-}\le D\le X^{\vartheta_+}\).
+Put \(L=\log X\), \(t(j)=(-1)^{s_2(j)}\),
+\(\lambda=\log3/\log4\), and \(\e(u)=\exp(2\pi i u)\).
+Let \(d_0\) be the largest power of two at most
+\(DX^{-2/15-2\nu}\), with fixed \(0<\nu<1/48\) as in
+\cite{v150}. For a prime \(p\) write \(p=a(p)+Dj(p)\)
+with \(0\le a(p)<D\). For \(m\bmod D\) put
+\[
+ F_m(j)=\sum_{\substack{p\le2X\\j(p)=j\\p\ {\rm odd}}}
+              (\log p)\e(ma(p)/D),\qquad
+ g_m(\beta)=\sum_j t(j)F_m(j)\e(\beta j).
+\]
+A cutoff to consecutive complete cells can be imposed
+in these definitions. Write
+\(\mathcal M=\{m\bmod D:D/d_0\nmid m\}\).
+
+By additive orthogonality, the true signed covariance
+matrix \(B\) of \cite{v149} satisfies
+\begin{equation}\label{eq:add}
+ B_{jk}=\frac12\sum_{m\in\mathcal M}F_m(j)F_m(k).
+\end{equation}
+Indeed the \(D\)-level term is \(\varphi(D)/D\) times
+the full sum of products, and the \(d_0\)-level term
+is \(\varphi(d_0)/d_0\) times the sum over the deleted
+frequency subgroup. Both ratios equal \(1/2\).
+Thus the true high-conductor term on \(N=D(n+1)\)
+is the coefficient \(n\) of
+\[
+            \frac{(-1)^{h+1}}{D}\sum_{m\in\mathcal M}g_m(\beta)^2.
+\]
+Both factors in \eqref{eq:add} use the same complex phase.
+The sign outside the sum accounts for the low-word
+product, and the carry is the one in \(n+1\).
+
+The same formula for any family of cell coefficients
+in the conjugacy-invariant high character space follows
+from the matrix
+\[
+ U_{m,\chi}=\varphi(D)^{-1}
+             \sum_{a\ {\rm odd}\bmod D}\e(ma/D)\overline{\chi(a)}.
+\]
+Its rows have squared norm one and
+\(U^*U=(D/\varphi(D))I\). Its high columns vanish
+when \(D/d_0\mid m\), by orthogonality in each class
+modulo \(d_0\). In the full character space,
+\(\sum_m U_{m,\chi}U_{m,\psi}\) is zero unless
+\(\psi=\bar\chi\), and equals
+\((D/\varphi(D))\chi(-1)\) in that case.
+The identity \eqref{eq:add} preserves the signed
+same-character pairing in the zero representation.
+
+\section{Deleting sparse lower additive frequencies}
+
+\begin{theorem}\label{thm:sparse}
+There is \(c>0\) such that any set \(\mathcal A\) of
+at most \(X^c\) lower additive modes can be omitted
+from \eqref{eq:add} at target two-norm cost
+\(O(X\sqrt Y X^{-c})\), after reducing \(c\).
+This holds for true primes and also for the separately
+truncated high-zero form of \cite[Theorem~2]{v150}, with
+the same polynomial filter on both legs and constants
+allowed to depend on its fixed parameters.
+\end{theorem}
+
+\begin{proof}
+For true primes, \cite[Theorem~1]{v146} at angle \(1/2\)
+gives \(\sup_{m,\beta}|g_m(\beta)|\ll X^{1-c_0}\) for
+some \(c_0>0\). Here \(\e(ma(p)/D)=\e(mp/D)\), and the
+interval form of that theorem permits the kept cell window.
+This use is in its zero-density range \(\vartheta_+<5/6\).
+Double Parseval gives
+\[
+ \sum_m\int_{\T}|g_m(\beta)|^2d\beta\ll DX L^2,
+\]
+since a quotient cell has at most one integer per row.
+For any two families \(a_m,b_m\), Cauchy--Schwarz over
+selected frequencies gives
+\begin{equation}\label{eq:packet}
+ \frac1D\left\|\sum_{m\in\mathcal A}a_m b_m\right\|_2
+ \le \frac{\sqrt{|\mathcal A|}}{D}\,
+       \sup_{m,\beta}|a_m(\beta)|
+         \left(\sum_m\int_{\T}|b_m(\beta)|^2d\beta\right)^{1/2}.
+\end{equation}
+It is permissible to interchange the roles of \(a,b\).
+This proves the assertion for the ordinary cell model.
+
+The polynomial filter of \cite{v150} does not increase the
+squared integral. For \(H\asymp X^\alpha\) and fixed
+degree, the low projection on a single mode contributes
+\(O_r(XH^{\lambda-1}L)\) to its supremum.
+Indeed its cell values are \(O(DL)\), the coefficient
+of a unit polynomial block vector is \(O(DL\sqrt H)\),
+and its digit Fourier supremum is \(O_r(H^{\lambda-1/2})\).
+There are \(O_r(Y/H)\) block vectors. The filtered
+actual prime \(g_m\) therefore has a power-saving supremum.
+
+We check the truncations on the zero side. Use the full
+filtered zero sum \(U^{\rm all}\) of \cite{v148,v150}.
+The omitted principal pole is absent in the high character
+space. The sharp-to-smooth and contour errors have
+squared character supremum \(O(X^{2-c_1})\) even after
+the polynomial filter. In these errors the proof uses
+the supremum of the quotient test sequence. This stays
+bounded, because the finite-rank block projection has
+uniform bounded row sums. The same errors have squared
+integral with a power saving relative to \(DX\).
+The norm identities for the additive map show that
+\(U^{\rm all}\) has a power-saving single-mode supremum
+and total integral \(O(DXL^C)\).
+
+Write \(P_0\) for the discarded density portion up to
+\(1-\delta_0\), \(P_1\) for the discarded extreme right
+portion, and \(P_2\) for the low-height part of the
+remaining zeros. For \(P_0\), the argument for the
+normalized Mellin kernel in \cite[Lemma~1]{v148}
+applies with the same bounded quotient test after
+projection. The squared single-mode supremum is
+power-small at scale \(X^2\), and the squared integral
+is power-small at scale \(DX\).
+
+For \(P_1\) there is still a fixed per-zero pointwise
+kernel saving \(X^{\sigma-c_2}\) after filtering.
+Before filtering this is the short-block Mellin estimate
+of \cite{v148}. Its low polynomial projection contributes
+at most \(O_r(X^{\sigma+O(\epsilon)}H^{\lambda-1})\),
+using the same block-vector bound and the raw cell bound
+\(O(DX^{\sigma-1+O(\epsilon)})\).
+The constant \(c_2\) is independent of small enough
+\(\delta_0,\epsilon\).
+The number of extreme right zeros is \(O(X^{3\delta_0+o(1)})\),
+so their total gives a power-saving supremum by
+Cauchy--Schwarz in the character realization and the
+unit row norm of the additive map. The total squared
+integral can lose \(X^{3\delta_0+\epsilon+o(1)}\) relative
+to \(DX\), by the integrated Gram estimate.
+
+For \(P_2\), the projected cell squared norm is
+power-small at scale \(DX\) by \cite{v150}.
+Multiplying its cell norm by \(O(\sqrt Y)\) bounds
+the supremum of any one additive mode, which is
+therefore power-small at scale \(X\).
+Expand the square of
+\(U^{\rm all}-P_0-P_1-P_2\) in \eqref{eq:packet}.
+Whenever \(P_1\) occurs, use its fixed-power supremum
+as the pointwise input. In its self-product that saving
+absorbs the integral loss by choosing \(\delta_0\)
+small. All other products have an integral budget of
+at most \(DX L^C\). Taking \(|\mathcal A|\le X^c\)
+with small fixed \(c\) completes the proof.
+\end{proof}
+
+In particular the deleted set may include every \(m\)
+within \(X^\kappa/D\) of a reduced rational of denominator
+at most \(X^\rho\), measured in \(m/D\).
+The cardinality is \(O(X^{2\rho}(1+X^\kappa))\).
+Here \(\rho,\kappa>0\) can be any fixed values sufficiently
+small for Theorem~\ref{thm:sparse}.
+
+There is also an elementary quotient-frequency projection.
+The span of \(\e(\omega j)\) for reduced rational
+\(\omega\) of denominator at most \(P\) can be dropped
+on either matrix axis of the actual form, when
+\(P^2\log(2P)\ll Y\) and \(P Y^{\lambda-1}\) is power-small.
+The Gram matrix of the normalized exponentials differs
+from the identity by \(O(P^2\log(2P)/Y)\) in row norm,
+by spacing. Gelfond's bound gives
+an \(\ell^2\) norm \(O(PY^{\lambda-1/2})\) for the
+projected digit vectors. Equivalently, expand the
+projection in the rational basis and use Cauchy--Schwarz
+and Parseval as in \cite[Lemma~1]{v150}.
+The bound for the target map is then
+\(O(PY^{\lambda-1/2}\|B\|_{\rm HS})\) before its
+\(\varphi(D)\) normalization. In particular, an ordinary
+finite Ramanujan model in these quotient directions
+does not have to be controlled as part of the signed
+high-frequency covariance.
+
+\section{The remaining two-dimensional statistic}
+
+Let \(z_m(\beta)\) denote the kept complex amplitudes,
+and let \(v_m=(\Re z_m,\Im z_m)\).
+The remaining complex square sum satisfies
+\[
+ \left|\sum_m z_m^2\right|
+   =\lambda_{\max}\!\left(\sum_m v_m v_m^{\mathsf T}\right)
+       -\lambda_{\min}\!\left(\sum_m v_m v_m^{\mathsf T}\right).
+\]
+This is the exact two-dimensional covariance eigenvalue
+gap, whereas the unsigned energy is its trace.
+The sum of squares is a polynomial in \(\e(\beta)\)
+of degree \(O(Y)\). The full coefficient squared norm is
+its exact discrete squared mean on any equal grid with
+more points than that degree. Thus a sufficient missing
+estimate is a power saving in the mean squared eigenvalue
+gap on that grid, at scale \(D^2X^2Y\).
+
+There is a second exact form when the retained set is
+closed under addition by \(D/q\), \(q\mid d_0\), \(q\ge4\).
+Write \(z_{m,a}\) for the contribution of the lower
+residue \(a\bmod q\) to a mode on the true-prime side.
+For one representative \(m\) of a complete packet,
+\[
+ \sum_{\ell\bmod q} z_{m+\ell D/q}^2
+      =q\sum_{a\bmod q}z_{m,a}z_{m,-a}.
+\]
+The filters act in the quotient and commute with this
+residue decomposition. Only two opposite odd residue
+classes are paired. The identity follows directly from
+orthogonality and still has no absolute values on
+the right. One can delete a union of sparse packets
+by Theorem~\ref{thm:sparse}.
+
+\section{An obstruction respecting small prime exclusions}
+
+Here \(D,Y\) are powers of two with
+\(X=DY\), \(D=X^{\vartheta+o(1)}\), \(\vartheta\) fixed
+as above. Fix \(0<\delta<1\), \(\varepsilon=\pm1\), and
+\(d_0\mid D\), \(2\le d_0\le DX^{-\kappa_0}\) with fixed
+\(\kappa_0>0\). Let \(W\) be odd and squarefree with
+\(W\le X^\omega\) for a small positive \(\omega\) to be
+fixed below. On \(0\le a+Dj<2X\), \(a\) odd, use the model
+\[
+ \xi(a+Dj)=1_{(a+Dj,W)=1}(1+\delta b(a)t(j)).
+\]
+Set the model to zero on even integers, and write
+\(\xi_0\) for its bounded sieve baseline. Use independent
+signs on reflection orbits, with
+\(b(-a)=\varepsilon b(a)\), \(b(a+D/2)=-b(a)\).
+Taking a small constant in the primorial allows \(W\)
+to include every odd prime up to a constant times \(\log X\).
+
+\begin{theorem}\label{thm:model}
+For fixed \(0<\mu<1\), \(0\le\tau<1-\lambda\), choose
+\(\omega>0\) sufficiently small in terms of
+\(\mu,\tau,\kappa_0\), with \(\omega<\kappa_0\).
+Then the signs can be chosen to have the following
+simultaneous properties.
+
+\begin{enumerate}
+\item On all intervals \(I\subset[0,2X)\) with
+\(M=|I|/D\ge Y^\mu\) and every residue class modulo
+\(q_0\le D M^\tau\), the discrepancy from \(\xi_0\) is
+\(O((|I|/q_0)X^{-c})\) for some \(c>0\).
+\item Joint digit parity in the zero class has signed
+bias \((-1)^{h+1}\varepsilon\delta^2+o(1)\)
+off a power-small proportion of targets.
+The corresponding centered matrix survives the
+polynomial filter on both axes:
+\(\|Q(\operatorname{dev}B)Q\|_{\rm HS}
+\gg D^2Y L^{-C}\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the progression estimate, use the proof in
+\cite[Section~3]{v150}. For each lower word, the
+additional upper function is periodic modulo \(W\), with
+additive Fourier one-norm at most \(\sqrt W\) by Parseval.
+This only changes the deterministic Gelfond term
+in that proof from \(M^\lambda\) to \(\sqrt W M^\lambda\).
+The occupancy estimates and the independent-orbit
+concentration are unchanged. If \(W\le M^\zeta\), choose
+\(\omega\) so small that
+\(u=(1-\lambda-\tau-\zeta/2)/3>0\).
+The split at \(D/2^s=M^{2u}\), with
+\(s=v_2(q_0)\), then gives the relative error
+\(O(M^{-u}\sqrt L)\). The very large odd part and the
+case \(2^s>D\) are handled as in \cite{v150}.
+This gives the claimed uniform power.
+
+On an antidiagonal \(j+k=n\) with \(N=D(n+1)\) write
+\[
+ w_W(N)=\prod_{p\mid W}
+               \left(1-\frac2p+\frac{1_{p\mid N}}p\right).
+\]
+For the exact reflection \(a,-a\), the number of
+admissible odd \(a\)'s is
+\(\varphi(D)w_W(N)+O(W)\) by counting complete periods.
+The linear signed term in the expansion of the two model
+weights is \(O(\sqrt{DL})\), uniformly over cell pairs,
+by the same independent-orbit concentration.
+The quadratic signed term has \(b(a)b(-a)=\varepsilon\).
+Thus the \(D\)-term of the covariance has main part
+\(\varphi(D)^2 w_W(N)(1+\varepsilon\delta^2t(j)t(k))\).
+
+At \(d_0\), the unsigned baseline count multiplied by
+\(\varphi(d_0)\) equals
+\(\tfrac14D^2(\varphi(W)/W)^2+O(Dd_0 W+DW)\).
+To see this, fix the first residue and count the second
+over its \(D/d_0\) possibilities, which run through
+complete \(W\)-periods except for \(O(W)\) terms.
+The linear signs cost \(O(D^{3/2}\sqrt L)\) after this
+normalization. For the quadratic signs, the diagonal
+in the independent-orbit variables has \(O(D)\) terms.
+The remaining coefficient matrix has squared sum
+\(O(D^2/d_0)\), since each orbit contains four residues
+and there are \(O(D^2/d_0)\) admissible pairs.
+The off-diagonal Rademacher sum has \(L^p\) norm at
+most \(O(p D/\sqrt{d_0})\). Indeed randomly split the
+orbits into two groups, keep the oriented cross terms
+and multiply the expectation by four. Then apply
+Khintchine and Minkowski in the two independent groups.
+Taking \(p\asymp L\) gives a simultaneous bound
+\(O(D\sqrt{d_0}L)\) after the \(\varphi(d_0)\)
+normalization. The diagonal costs \(O(Dd_0)\).
+All errors are power-small relative to \(D^2\).
+
+Consequently on the relevant antidiagonals,
+\[
+ B_{jk}=A(n)+
+   \varepsilon\delta^2\varphi(D)^2 w_W(N)t(j)t(k)
+                                      +O(D^2 X^{-c}),
+\]
+with \(A(n)\) constant along each antidiagonal.
+Each factor of \(w_W\) has nonnegative additive Fourier
+coefficients with one-norm \(1-1/p\); their product
+has one-norm at most one. Each resulting term of
+\(w_W(N)t(j)t(k)\) is a tensor of two modulated digit
+vectors. Its projection in either factor on an
+\(H\)-block has relative norm \(O_r(H^{\lambda-1})\).
+Apply this on complete block pairs; the blocks meeting the
+two target-range boundaries have \(O(YH)\) entries.
+The antidiagonal averages of the digit term have
+Hilbert--Schmidt norm \(O(Y^\lambda)\) before its
+\(\varphi(D)^2\) factor, by Gelfond and Parseval.
+On the other hand \(w_W(N)\gg L^{-C}\) for all \(N\),
+so its leading centered norm is \(\gg Y L^{-C}\)
+before that factor. This proves the filtered norm claim.
+
+For the actual model count at \(D\), the two expressions
+are proportional to
+\(w_W(N)(v_n+\varepsilon\delta^2 S_n)\) and
+\((-1)^{h+1} w_W(N)(S_n+\varepsilon\delta^2 v_n)\),
+where \(v_n=n+1\) and
+\(S_n=\sum_{j+k=n}t(j)t(k)\) over the model support.
+The errors already obtained for the top cell are
+power-small relative to the main scale.
+The squared norm of \(S_n\) is \(O(Y^{1+2\lambda})\).
+Since \(v_n\asymp Y\) on the target range, Chebyshev
+gives the claimed bias.
+\end{proof}
+
+The model also has a power-saving upper digit supremum.
+Expand its \(W\)-periodic mask at a cost of at most \(\sqrt W\).
+After one \(t(j)\) twist, factor the sum in the two words.
+Gelfond's bound controls the baseline term by \(O(DY^\lambda)\).
+For the term with \(b\), independent-orbit concentration
+on a fine angle grid gives
+\(\sup_\alpha|\sum_a b(a)\e(\alpha a)|\ll\sqrt{DL}\)
+and a total of \(O(Y\sqrt{DL})\).
+The combined bound retains a fixed power for small \(\omega\).
+With the model's elementary double Parseval bound,
+\eqref{eq:packet} shows that omitting a sufficiently
+sparse set of lower modes still leaves the bias.
+
+The model result applies to bounded weights with the
+specified local exclusions. The unsigned fixed-prime-conductor form
+factor of \cite{Liu} concerns a different sign and a
+single logarithmic location. The large-modulus mixed-moment
+results of \cite{Leung} assume a uniform prime-tuple
+hypothesis. The remaining estimate tests a signed two-axis
+quantity at fixed dyadic modulus.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{v146} Z. Shen, \emph{Upper-word prime twists and
+reflected binary parity rows}, Part IV research note.
+\bibitem{v148} Z. Shen, \emph{Two-sided zero localization for
+binary prime parity in large target classes}, Part IV research note.
+\bibitem{v149} Z. Shen, \emph{A quotient-cell spectral transfer for
+the reflected prime parity problem}, Part IV research note.
+\bibitem{v150} Z. Shen, \emph{Polynomial filtering in quotient
+cells and a high-zero reduction}, Part IV research note.
+\bibitem{Liu} T. Z. Liu, \emph{Pair correlation of \(L\)-zeros and
+Hooley's conjecture}, \href{https://hexagonmath.org/2611.00509v1}
+{hexagon:2611.00509v1}, 2026.
+\bibitem{Leung} S.-K. Leung, \emph{Pseudorandomness of primes at
+large scales}, Q. J. Math. 76 (2025), 251--263,
+\href{https://arxiv.org/abs/2407.05380}{arXiv:2407.05380}.
+\end{thebibliography}
+\end{document}
