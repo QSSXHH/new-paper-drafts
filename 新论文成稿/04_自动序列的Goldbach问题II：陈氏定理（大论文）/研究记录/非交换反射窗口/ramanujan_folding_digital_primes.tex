@@ -1,0 +1,549 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PiR}{\Pi_{D,r}}
+\title{Ramanujan arc folding for digital prime pairs\\in prescribed target classes}
+\author{Article 04 research record}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a sparse family of even targets in one class modulo a growing
+integer, we transfer a linear Fourier saving on a digital
+prime weight to a quantitative exceptional-set estimate for
+representations by two primes. The squarefree denominator
+structure controls how many arcs remain active after folding.
+An amplitude estimate on each common-divisor class recovers the
+full modulus factor in the relative target moment on the digital
+cross term. The transfer permits a locally admissible residue
+condition on the other prime at a growing modulus, including
+an odd low binary word of a fixed positive logarithmic depth.
+An approximation in the mean square over
+the frequency fibers permits every prescribed target class up
+to any fixed power below the ambient scale under Dirichlet GRH.
+A second estimate on the quotient minor arcs gives target
+powers below \(1/4\) using only the zero-free half-plane
+\(\Re s>7/8\). A quadratic
+periodic model exhibits the obstruction for global Fourier norms alone.
+\end{abstract}
+
+\section{Transfer theorem}
+
+For \(\alpha\in\T=\mathbb R/\mathbb Z\) write
+\(\ee(\alpha)=\exp(2\pi i\alpha)\).
+Fix an even integer \(t\ge2\), and let \(\nu\) be a probability
+measure on the even integers in \([X,2X]\) with support in the
+class \(r\bmod D\). We use an integer modulus \(D\ge2\) and
+the relative moment bound
+\begin{equation}\label{eq:moment}
+ \int_\T |\widehat\nu(\alpha)|^t\,d\alpha
+      \ll D X^{-1+\xi},\qquad
+ \widehat\nu(\alpha)=\sum_N\nu(N)\ee(N\alpha).
+\end{equation}
+The constant in this bound is required to be uniform over the
+target classes being considered. The modulus \(D\) is a
+condition on the target and need not restrict either prime.
+Let \(A\) be a fixed bounded nonnegative weight and let
+\(a_0>0\). The digital input is
+\begin{equation}\label{eq:digit}
+ F(\alpha)=\sum_{n\le 2X}\Lambda(n)(A(n)-a_0)\ee(n\alpha),
+ \qquad
+ \|F\|_\infty\ll X^{1-\sigma}
+\end{equation}
+for some fixed \(\sigma>0\).
+For instance, a fixed admissible residue of the sum of digits
+has this property by Martin, Mauduit and Rivat
+\cite{MMR}. This includes either Thue--Morse class, with
+\(a_0=1/2\).
+
+\begin{theorem}\label{thm:main}
+Suppose all Dirichlet \(L\)-functions are zero-free in
+\(\Re s>B\), apart from the pole of the principal function,
+where \(1/2\le B<1\). Fix \(\theta,\xi\ge0\) and
+\(\tau>0\), with \(\theta+2\tau<1\).
+Let
+\[
+ \omega_+=2(1-B)-\theta-2\tau,\qquad
+ \omega_-=\min\bigl(2\tau,\ 4/3-2B-\theta/3\bigr).
+\]
+When \(3\theta+2\tau<1\) and \(\theta+\tau<2/5\), one
+may replace \(\omega_-\) by \(\max(\tau,\omega_-)\).
+Put \(\omega=\min(\omega_+,\omega_-)\). Assume
+\begin{equation}\label{eq:range}
+                      \xi<\omega,\qquad \xi<\sigma .
+\end{equation}
+If \(\operatorname{rad}D\) is uniformly bounded, the
+second inequality can be relaxed to \(\xi<2\sigma\).
+Assume \eqref{eq:moment} with \(D\le X^\theta\) and
+\eqref{eq:digit}. There are \(\kappa,\eta>0\) with the
+following uniform conclusion.
+For all \(m\mid D\), \(m\le X^\kappa\) and
+\(b\bmod m\) with \((b(r-b),m)=1\), outside one set of
+\(\nu\)-mass \(O(X^{-\eta})\) the weighted count is
+\[
+ \sum_{\substack{p+p'=N\\p'\equiv b\bmod m}}
+      A(p)\log p\log p'
+   =\frac{a_0(N-1)\mathfrak S_{(m)}(N)}{\varphi(m)}
+     +O\!\left(\frac{X^{1-\eta}}{m}\right).
+\]
+The restriction in the sum is void for \(m=1\).
+The local factors are
+\[
+ \mathfrak S_{(m)}(N)=
+   \prod_{p\mid m}\frac p{p-1}
+   \prod_{p\nmid m}\left(1+\frac{c_p(N)}{(p-1)^2}\right).
+\]
+Their product is bounded below by a positive absolute
+constant on the even integers. When \(m\) is a power of
+two the product is the ordinary binary Goldbach
+singular series.
+\end{theorem}
+
+Under Dirichlet GRH, put \(\tau=(1-\theta)/6\).
+For any fixed \(\theta<1\), this gives
+\(\omega\ge(1-\theta)/3\).
+With the half-plane \(B=7/8\), the alternate minor-arc
+estimate gives any fixed \(\theta<1/4\) for sufficiently
+small \(\tau,\xi>0\). One can use the named formal
+zero-free theorem in \cite{OAI}, or the stronger
+Dirichlet result of \cite{Alpoge}, as the respective
+zero-free input. When \(m=2^\ell>1\), its odd class fixes
+the last \(\ell\) binary digits of the second prime.
+
+\section{Folding and the prime model}
+
+For an integrable \(H\), use
+\[
+ (\PiR H)(\alpha)=\frac1D\sum_{j=0}^{D-1}
+           \ee(-rj/D)H(\alpha+j/D).
+\]
+This projection keeps precisely the Fourier indices
+congruent to \(r\bmod D\).
+Its \(L^1\) and \(L^2\) norms are at most those of \(H\).
+If the support of \(H\) meets every fiber of
+\(\alpha\mapsto D\alpha\bmod1\) in at most \(J\) points,
+Cauchy--Schwarz in this finite sum gives
+\begin{equation}\label{eq:fold}
+                 \|\PiR H\|_2\le \sqrt{J/D}\,\|H\|_2 .
+\end{equation}
+Choose phases to evaluate the mean absolute Fourier error.
+Every polynomial with coefficient magnitudes bounded by \(\nu(N)\)
+has \(t\)-norm at most \(\|\widehat\nu\|_t\), by expanding the
+even moment into equal sums. Its Fourier pairing with \(H\) is
+unchanged by projecting \(H\). Interpolation of \(L^1\) and
+\(L^2\), followed by Hölder, gives
+\begin{equation}\label{eq:error}
+ \sum_N\nu(N)|\widehat H(N)|
+ \ll \|H\|_1^{1-2/t}\|\PiR H\|_2^{2/t}
+          (DX^{-1+\xi})^{1/t},
+\end{equation}
+where \(\widehat H(N)=\int_\T H(\alpha)\ee(-N\alpha)\,d\alpha\).
+
+For the errors it will also be useful to write
+\[
+ \mathcal A_D E(\alpha)=
+       \left(\frac1D\sum_{j=0}^{D-1}|E(\alpha+j/D)|^2\right)^{1/2}.
+\]
+The Cauchy--Schwarz inequality on each fiber gives
+\begin{equation}\label{eq:fiber-error}
+ \|\PiR(EG)\|_2\le \|\mathcal A_D E\|_\infty\,\|G\|_2 ,
+\end{equation}
+because \(\int_\T(\mathcal A_D G)^2=\|G\|_2^2\).
+
+Let \(P=X^\tau\), \(Y=X/D\),
+\(V(\lambda)=\sum_{1\le n\le2X}\ee(n\lambda)\), and
+\(S(\alpha)=\sum_{1\le n\le2X}\Lambda(n)\ee(n\alpha)\).
+On the quotient circle of \(\beta=D\alpha\bmod1\) take
+arcs \(|\beta-a/q|\le P/(qY)\) for reduced \(a/q\),
+\(q\le P\). Their widths times the product of any
+two denominators are at most \(2P^2/Y=o(1)\), so
+different arcs are disjoint.
+Above one of these arcs let
+\(\alpha=(a+jq)/(Dq)+\lambda\) with
+\(|\lambda|\le P/(qX)\). If \(c/d=(a+jq)/(Dq)\) is
+the reduced rational, define
+\[
+        S^*(\alpha)=\frac{\mu(d)}{\varphi(d)}V(\lambda).
+\]
+Off the quotient arcs let \(S^*=0\). Equivalently each
+reduced \(c/d\) with \(d/(d,D)=q\le P\) has a physical
+arc of half-width \(P/(qX)\). These arcs are disjoint
+on the physical circle, since any lifts over the same
+projected arc have centers separated by multiples of \(1/D\).
+
+\begin{lemma}\label{lem:prime}
+Set \(\omega=\min(\tau,\,2(1-B)-\theta-2\tau)\).
+For every fixed \(\eps>0\), under the stated zero-free input,
+\[
+ \|\mathcal A_D(S-S^*)\|_\infty
+       \ll_\eps X^{1-\omega/2+\eps}/\sqrt D,\qquad
+ \|S\|_2+\|S^*\|_2\ll_\eps X^{1/2+\eps}.
+\]
+The first bound on the quotient minor arcs holds
+with \(\omega=\omega_-\). Its
+\(X^{1-\tau/2+\eps}/\sqrt D\) option is unconditional.
+The squarefree physical arcs with \((d,D)=s\) meet each
+\(D\)-fiber in at most \(\varphi(s)\) points.
+\end{lemma}
+
+\begin{proof}
+\noindent\textit{The character estimate on a fiber.}
+For a fixed rational approximation \(a/q\) to \(\beta\)
+and physical offset \(\lambda\), put \(L=Dq\).
+Let \(e_c\) be the error after subtracting
+\(V(\lambda)/\varphi(L)\) in the sum
+\(\sum_{n\le2X,\ n\equiv c(L)}\Lambda(n)\ee(n\lambda)\)
+for units \(c\bmod L\). The character prime number
+theorem from the truncated explicit formula bounds each
+un-twisted character error by \(O_\eps(X^{B+\eps})\),
+uniformly on initial intervals and for polynomially
+bounded moduli. Removing missing Euler factors gives
+the same bound for imprimitive characters.
+Zeros on the line \(\Re s=B\) are included in the error.
+Partial summation and character orthogonality therefore give
+\[
+   \sum_{c\bmod L,\ (c,L)=1}|e_c|^2
+           \ll_\eps X^{2B+\eps}(1+X|\lambda|)^2.
+\]
+At the \(j\)-th lift the principal contribution is
+\(c_L(a+jq)V(\lambda)/\varphi(L)\).
+It equals \(\mu(d_j)V(\lambda)/\varphi(d_j)\) for the
+reduced physical denominator \(d_j=L/(a+jq,D)\).
+Prime powers with a prime dividing \(L\) cost
+only a power of \(\log X\).
+For the remainder, orthogonality in \(j\bmod D\) gives
+\[
+ \frac{1}{D}\sum_{j=0}^{D-1}
+       \left|\sum_c e_c\ee((a+jq)c/L)\right|^2
+   =\sum_{h\bmod D}
+       \left|\sum_{c\equiv h\bmod D} e_c\ee(ac/L)\right|^2
+   \le q\sum_c |e_c|^2 .
+\]
+The bound for the remainder is therefore
+\(O_\eps(X^{B+\eps}\sqrt q(1+X|\lambda|))\).
+On the quotient major arcs the principal part is
+exactly \(S^*\), and \(q\le P,\ X|\lambda|\le P/q\)
+give \(O_\eps(X^{B+\tau+\eps})\).
+The hypothesis \(D\le X^\theta\) gives \(\omega_+\).
+
+\smallskip\noindent\textit{Character estimate on the quotient minor arcs.}
+Take a Dirichlet approximation to \(\beta\) with
+\(q\le U=\lfloor Y^{2/3}\rfloor\) and physical offset
+\(|\lambda|\le 1/(DqU)\).
+The remainder bound just proved is
+\[
+ \ll_\eps X^{B+\eps}\left(\sqrt U+Y/U\right)
+ \ll_\eps X^{B+\eps}Y^{1/3}.
+\]
+For the principal part, if \(q\) is not squarefree or
+\((q,D)>1\), all amplitudes are zero. In the other case
+write \(d_j=sq\) on the squarefree principal terms, with
+\(s\mid \operatorname{rad}D\).
+For each \(s\) there are at most \(\varphi(s)\) such lifts,
+by reduction of the physical numerator modulo \(q\).
+The principal square mean is consequently bounded by
+\[
+ \frac{|V(\lambda)|^2}{D\varphi(q)^2}
+        \sum_{s\mid\operatorname{rad}D}\frac1{\varphi(s)} .
+\]
+Outside the quotient major arcs, either \(q>P\) or
+\(X|\lambda|>P/q\). The trivial bound for \(V\) in the
+first case and \(|V(\lambda)|\ll1/|\lambda|\) in the
+second give a principal square root at most
+\(O_\eps(X^{1+\eps}/(\sqrt D P))\).
+Finally
+\[
+ \frac{X^B Y^{1/3}}{X/\sqrt D}
+    =X^{B-1/2}Y^{-1/6}
+    \le X^{B-2/3+\theta/6}.
+\]
+These are the two exponents in \(\omega_-\).
+
+\smallskip\noindent\textit{Unconditional estimate on the quotient minor arcs.}
+Approximate \(\beta\) by a reduced \(a/q\) with
+\(q\le U=\lfloor\sqrt{Y}\rfloor\) and error at most \(1/(qU)\).
+Write \(\lambda=(\beta-a/q)/D\) using compatible lifts.
+Set \(g_j=(a+jq,D)\) and \(d_j=Dq/g_j\).
+Since \((a,q)=1\), \(d_j\) is the reduced denominator
+at the \(j\)-th lift.
+For \(w_j=d_j(1+X|\lambda|)\),
+\[
+ \frac{P}{g_j}\le w_j\le DU+X/U\ll\sqrt{XD},
+   \qquad |\lambda|\le 1/d_j .
+\]
+The lower bound holds because either \(q>P\) or the
+quotient offset is greater than \(P/(qY)\).
+Apply Salmensuu's Lemma 4.7 with its physical progression
+modulus equal to one \cite{Salmensuu}. At each lift it gives
+\[
+ |S((a+jq)/(Dq)+\lambda)|
+     \ll_\eps X^\eps\bigl(\sqrt{Xw_j}+X^{4/5}+X/\sqrt{w_j}+d_j\bigr).
+\]
+The term with \(w_j^{-1/2}\) has fiber square mean at most
+\(X^2P^{-1}D^{-1}\sum_j g_j\).
+The exact identity \((a+jq,D)=\sum_{s\mid D,\ s\mid a+jq}\varphi(s)\)
+shows that the mean of \(g_j\) is at most \(\tau_0(D)\),
+the number of divisors of \(D\).
+Indeed the congruence is unsolvable if \((q,s)>1\)
+and otherwise holds for exactly \(D/s\) lifts.
+The other terms fit the bound \(X^{1+\eps}/\sqrt{DP}\)
+by \(3\theta+2\tau<1\) and \(\theta+\tau<2/5\).
+This proves the unconditional estimate.
+
+\smallskip\noindent\textit{Model norms and fiber counts.}
+Parseval gives the \(S\) bound. The squares of the
+\(S^*\) amplitudes sum to at most
+\(\sum_{d\le DP}\mu(d)^2/\varphi(d)\ll_\eps X^\eps\),
+and \(\int_\T|V|^2=O(X)\). At a fixed projected
+center of denominator \(q\), the possible physical
+squarefree denominators are \(d=sq\) with \(s=(d,D)\).
+For fixed \(s\) the projected numerator fixes the
+physical numerator modulo \(q\), since the multiplier
+\(D/s\) is a unit modulo \(q\).
+The Chinese remainder theorem gives \(\varphi(s)\)
+reduced lifts, and each arc meets the fiber in at most
+one point.
+\end{proof}
+
+\section{The cross term and the prescribed low word}
+
+For the prime with the residue condition, write
+\[
+ S_b(\alpha)=\frac1m\sum_{j=0}^{m-1}\ee(-bj/m)S(\alpha+j/m).
+\]
+Use the same average for \(S_b^*\), and for all pieces of
+the model. For \(m=1\), these are \(S\) and \(S^*\).
+Put \(E=S-S^*\), \(E_b=S_b-S_b^*\).
+Shifts by \(j/m\) permute the \(D\)-fiber,
+so \(\mathcal A_D E_b\le\mathcal A_D E\) pointwise.
+The \(L^2\) bounds survive the averages by the triangle inequality.
+Also \(\|F\|_2\ll X^{1/2+\eps}\) by boundedness of \(A\).
+Consequently, any product of one error with \(S,S^*,S_b,S_b^*\)
+or \(F\) has \(L^1\ll_\eps X^{1+\eps}\), and its folded
+\(L^2\) norm is \(O_\eps(X^{3/2-\omega/2+\eps}/\sqrt D)\)
+by \eqref{eq:fiber-error}. The same applies to
+\(SS_b-S^*S_b^*=ES_b+S^*E_b\).
+The mean absolute Fourier error from these terms is, by
+\eqref{eq:error},
+\begin{equation}\label{eq:replace}
+             O_\eps\bigl(X^{1-(\omega-\xi)/t+\eps}\bigr).
+\end{equation}
+
+Choose \(v\) with \(\xi<v<\sigma\).
+For bounded \(\operatorname{rad}D\), it suffices to choose
+\(\xi/2<v<\sigma\).
+Cut the model at \(R=X^v\). The part \(S^*_{\le R}\) has
+\(L^1\ll R\log X\), by summing the \(L^1\) norm of \(V\)
+times \(1/\varphi(q)\) over the numerators and over \(q\).
+This bound also holds after the residue average.
+All Fourier coefficients of \(F S^*_{b,\le R}\) are therefore
+\(O(X^{1-\sigma}R\log X)\).
+
+For the high part, split the model by \(s=(d,D)\).
+On a \(D\)-fiber, the piece with that \(s\) has at
+most \(\varphi(s)\) active points before the residue
+average. Its largest amplitude times
+\(\sqrt{\varphi(s)}\) is \(O_\eps(XR^{-1/2+\eps})\),
+since \(s\mid d\) and \(d>R\).
+Thus its fiber square root is \(O_\eps(XR^{-1/2+\eps}/\sqrt D)\).
+Shifts by \(j/m\) permute the fiber, so the residue
+average preserves this bound. Sum over the
+\(\tau_0(D)\ll_\eps X^\eps\) relevant divisors and
+apply \eqref{eq:fiber-error} to obtain
+\[
+ \|\PiR(F S^*_{b,>R})\|_2
+       \ll_\eps X^{3/2+\eps} R^{-1/2}/\sqrt D .
+\]
+For bounded \(\operatorname{rad}D\), the same proof
+with bounded \(\varphi(s)\) gives \(R^{-1}\) instead.
+The \(L^1\) bound for the product is \(O_\eps(X^{1+\eps})\).
+Hence the high part contributes to the mean absolute Fourier
+error by \(O_\eps(X^{1-(v-\xi)/t+\eps})\), or
+\(O_\eps(X^{1-(2v-\xi)/t+\eps})\) for bounded
+\(\operatorname{rad}D\).
+
+\section{The principal term}
+
+Each active physical center is uniquely a sum of a
+reduced rational \(c/q\), \(q\le P\) and \((q,D)=1\),
+and fractions \(x_p/p\) for \(p\mid D\), with
+\(x_p\bmod p\). Its quotient center is \(Dc/q\bmod1\),
+and its physical half-width is \(P/(qX)\).
+The \(S^*\) amplitude is \(\mu(q)/\varphi(q)\) times
+the product of local factors
+\[
+ g_p(x)=
+ \begin{cases}1&x=0\bmod p,\\-1/(p-1)&x\ne0\bmod p.\end{cases}
+\]
+In the residue average, all shifts \(j/m\) leave the
+quotient arc and the offset \(\lambda\) fixed. At an
+active center, only the shifts \(\sum_{p\mid m}y_p/p\)
+can keep the shifted center squarefree. For \(p\mid m\),
+the local sum is
+\[
+ \sum_{y\bmod p}\ee(-by/p)g_p(x+y)
+            =\ee(bx/p)\frac p{p-1}.
+\]
+Here we use \(p\nmid b\), and the identity follows by summing
+the constant part of \(g_p\) over a nontrivial character.
+When we multiply by \(S^*\) and extract coefficient \(N\),
+the sum over \(x_p\) at \(p\mid m\) gives a further
+\(\sum_x g_p(x)\ee(-(N-b)x/p)=p/(p-1)\)
+because \(p\nmid N-b\).
+The \(1/m\) in the residue average then gives
+\(\varphi(m)^{-1}\prod_{p\mid m}p/(p-1)\).
+For \(p\mid D,\ p\nmid m\), the corresponding local sum is
+\(\sum_x g_p(x)^2\ee(-Nx/p)=1+c_p(N)/(p-1)^2\).
+Their product, denoted \(L_{D,m}(N)\), is
+\(O_\eps(X^\eps/m)\) by the elementary divisor bound.
+
+Sum the remaining reduced \(c\bmod q\) to get
+\(\mu(q)^2c_q(N)/\varphi(q)^2\).
+Extend the \(V^2\) integral to the whole circle.
+The tail at quotient denominator \(q\) is \(O(Xq/P)\).
+Uniformly for \(X\le N\le2X\) the needed bounds are
+\[
+ \sum_{q\le P}\frac{q\,\mu(q)^2|c_q(N)|}{\varphi(q)^2}
+     \ll_\eps X^\eps,\qquad
+ \sum_{q>P}\frac{\mu(q)^2|c_q(N)|}{\varphi(q)^2}
+     \ll_\eps P^{-1}X^\eps .
+\]
+Indeed \(|c_q(N)|\le(q,N)\) for squarefree \(q\), and
+\((q,N)\le\sum_{d\mid(q,N)}d\). Use \(\varphi(q)\gg_\eps
+q^{1-\eps}\) and sum first over multiples of each \(d\mid N\).
+For \(d\le P/2\) the outer tail is \(O_\eps(P^{-1+2\eps})\)
+per divisor, and for \(d>P/2\) the same bound follows from
+\(\sum_{k\ge1}d(dk)^{-2+2\eps}\).
+The complete integral is \(N-1\). The Euler product over
+the completed \(q\)-sum supplies the factors at \(p\nmid D\)
+and \(L_{D,m}(N)\) supplies the others. It follows that
+\[
+ \widehat{S^*S_b^*}(N)
+      =\frac{(N-1)\mathfrak S_{(m)}(N)}{\varphi(m)}
+           +O_\eps(X^{1+\eps}/(mP)).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The weighted von Mangoldt convolution is the coefficient
+of \(a_0 SS_b+F S_b\). Use the three bounds for \(F S_b\)
+and \eqref{eq:replace} for the principal part. The ordinary
+Euler product gives, for even \(N\),
+\(\mathfrak S_{(m)}(N)\ge2\prod_{p>2}(1-(p-1)^{-2})>0\).
+Deleting higher prime powers costs \(O(X^{1/2}\log^3 X)\)
+pointwise. Before the loss \(1/m\) in the main term, all
+mean error exponents are positive, with a common lower bound
+any fixed number strictly below
+\[
+ \min\bigl((\omega-\xi)/t,\ (\lambda v-\xi)/t,\ \sigma-v,\ \tau,\ 1/2\bigr),
+\]
+where \(\lambda=1\) in general and \(\lambda=2\)
+for bounded \(\operatorname{rad}D\).
+Choose \(\kappa,\eta>0\) so that \(2\kappa+2\eta\) is smaller
+than this bound. Apply Markov's inequality at \(X^{1-\eta}/m\).
+There are \(O_\eps(X^{\kappa+\eps})\) allowed pairs \((m,b)\),
+since \(m\mid D\).
+Taking the union proves the simultaneous claim.
+The estimates are uniform in the target class \(r\bmod D\).
+\end{proof}
+
+\section{The scope of the fold}
+
+The exact fold \eqref{eq:fold} is an arithmetic input for
+\(S^*\). An abstract product with global Fourier norm savings
+need not give the same improvement. For example, take
+\(D=2^h\), \(4\mid D\), \(D\mid X\), with \(D\asymp X^\theta\)
+for a fixed \(0<\theta<1\). On \([1,X]\) use the \(D\)-periodic
+values \(f(n)=\ee((n^2+n)/D)\) and
+\(g(n)=\overline{f(r-n)}\).
+For \(X\le N\le3X/2\) with \(N\equiv r\bmod D\),
+the convolution is at least \(X/2-1\).
+In the complete discrete transform, squared Gauss sums
+are \(O(D)\) by summing over the difference of the two
+variables. Their normalized coefficients are \(O(D^{-1/2})\).
+The sum of the absolute translated interval kernels is
+\(O(X+D\log D)=O(X)\), so both global Fourier suprema
+are \(O(X/\sqrt D)\), with \(L^2\) norms \(\sqrt X\).
+Replacing \(f\) by its real part and \(g\) by
+\((1+\Re f(r-\cdot))/2\) gives a bounded nonnegative
+second weight and the same obstruction. The first real
+part has zero mean on a full period by the shift \(D/2\),
+and its square has mean \(1/2+O(D^{-1/2})\).
+
+\begin{corollary}\label{cor:recurrences}
+Use Dirichlet GRH and the recurrence layer construction of
+\cite{layers}. For each fixed \(0<\gamma<1\) one can choose
+the construction parameters and a modulus \(D\asymp X^\gamma\)
+that is a power of two so that every even \(r\bmod D\)
+has the following property. All but a power-saving fraction of
+its targets admit two prime summands, with the prescribed
+full Thue--Morse class on the first prime and any prescribed
+odd low binary word of length at most
+\(\kappa\log_2 X\) on the second, simultaneously for all
+these words. One may take \(0<\kappa<\gamma\).
+\end{corollary}
+
+\begin{proof}
+Choose \(\gamma<\theta<1\). The conditional moment
+in \cite{layers}, on its balanced fibers at the finest
+modulus, attains \eqref{eq:moment} for a fixed even \(t\)
+and arbitrarily small fixed \(\xi>0\) by increasing the
+fixed bases in that construction. Split the targets into
+the bounded number of dyadic windows meeting the layer.
+Discard pieces with relative mass below \(X^{-\delta}\).
+Even-moment domination bounds the moment on each remaining
+piece at the cost \(X^{t\delta}\) after renormalization.
+A sufficiently small fixed \(\delta>0\) preserves the strict
+inequalities in Theorem~\ref{thm:main}.
+For these dyadic target moduli every stated low word
+has modulus dividing \(D\) when \(\kappa<\gamma\).
+The main term is positive. The uniform bounds on
+the dyadic windows give the asserted fraction in every class.
+\end{proof}
+
+Two unrestricted-depth digital conditions would additionally
+require a bound for the product of their digital discrepancies.
+Green's Ramanujan approximation \cite{Green} is a related
+prime model with low Dirichlet zeros built in.
+Salmensuu \cite{Salmensuu} works with both summands
+in progressions. We use his exponential sum estimate on
+each lift of a quotient arc, with the target modulus in the
+fiber orthogonality. Cumberbatch \cite{Cumberbatch} treats
+digitally restricted targets and unrestricted summands.
+Here the relative moment applies to an individual target
+class, and the digital weight is part of the prime convolution.
+
+\begin{thebibliography}{9}
+\bibitem{MMR} B. Martin, C. Mauduit and J. Rivat,
+\href{https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/en/publishing-house/journals-and-series/acta-arithmetica/all/165/1/83070/theoreme-des-nombres-premiers-pour-les-fonctions-digitales}{Th\'eor\`eme des nombres premiers pour les fonctions digitales},
+\emph{Acta Arith.} 165 (2014), 11--45.
+\bibitem{Salmensuu} J. Salmensuu,
+\href{https://arxiv.org/abs/2106.00778}{The Goldbach conjecture with
+summands in arithmetic progressions},
+\emph{Q. J. Math.} 73 (2022), 1375--1401.
+\bibitem{Cumberbatch} J. Cumberbatch,
+\href{https://arxiv.org/abs/2402.07921}{Digitally restricted sets
+and the Goldbach conjecture: an exceptional set result},
+arXiv:2402.07921.
+\bibitem{Green} B. Green,
+\href{https://arxiv.org/abs/2206.08001}{On S\'ark\"ozy's theorem for shifted primes},
+\emph{J. Amer. Math. Soc.} 37 (2024), 1121--1201.
+\bibitem{OAI}
+\href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{Dirichlet \(L\)-function nonvanishing,
+\texttt{LFunction\_ne\_zero\_of\_seven\_eighths\_lt\_re}}, formal theorem.
+\bibitem{Alpoge} L. Alp\"oge,
+Dirichlet GRH formal development.
+\href{https://math.mit.edu/~drew/grh/}{Independent proof replay and theorem statement}.
+\bibitem{layers} Article 04 research record,
+\emph{Prescribed residue layers and their sharp Fourier moments},
+3 December 2026, \texttt{prescribed\_residue\_layers.tex}.
+\end{thebibliography}
+\end{document}

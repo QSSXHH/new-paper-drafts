@@ -1,0 +1,846 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Supplementary reading guide to Chen's theorem (10 pages)},
+  pdfsubject={Selected proofs from the 325-page technical manuscript v0.48r1}
+}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{10-page reading guide to Chen's theorem}
+\author{}
+\date{\small
+  \href{../ostrowski_carry_spectral_gap.pdf}{\underline{Full manuscript v0.48r1 (325 pages)}}\quad
+  \href{../chen_exact_rosser_proof_v1.01.pdf}{\underline{Chen proof continuation v1.01 (560 pages)}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any fixed modulus and any prescribed pair of Zeckendorf digit
+sums modulo that modulus, every sufficiently large even integer
+is a sum of a prime and a number with at most two prime factors
+in the prescribed classes. The same conclusion holds for
+Lebesgue-almost every Ostrowski parameter and for two explicit
+families of cap windows. The proof uses a positive classical
+Chen budget, power savings on the actual upper Rosser support,
+and two independent phase changes from complementary Fibonacci
+borrowing. We give the sieve argument and the two new steps,
+with numbered references to the 325-page proof collection for
+the bilinear and digit-transfer inputs.
+\end{abstract}
+
+\section{The digit restrictions}
+
+Write \(s_\alpha(n)\) for the Ostrowski digit sum for
+\(\alpha=[0;a_1,a_2,\ldots]\). Thus the denominators \(q_j\) of
+the convergents give \(n=\sum b_jq_j\), with \(0\le b_0<a_1\),
+\(0\le b_j\le a_{j+1}\) for \(j\ge1\), and \(b_j=a_{j+1}\)
+implying \(b_{j-1}=0\). Set \(s_\alpha(n)=\sum b_j\).
+For \(\alpha=(\sqrt5-1)/2\) the first digit is zero and the
+remaining expansion is the Zeckendorf expansion by nonconsecutive
+Fibonacci numbers beginning with \(1,2,3,\ldots\).
+
+Let \(P_2\) mean an integer greater than one with at most two
+prime factors, counted with multiplicity. Given even \(N\), put
+\[
+ z=N^{.082},\qquad V_N(z)=
+ \prod_{\substack{\ell<z\ {\rm prime}\\\ell\nmid N}}
+                   \left(1-\frac1{\ell-1}\right),\qquad
+ \mathcal L_N=\frac{N V_N(z)}{\log N}.
+\]
+
+\begin{theorem}\label{thm:short-chen}
+Fix \(m_0\ge2\). For each sufficiently large even \(N\) and
+each ordered pair of classes \(a,b\bmod m_0\), the number of
+representations \(N=p+P_2\) with
+\[
+              s_\alpha(p)\equiv a,\qquad
+              s_\alpha(P_2)\equiv b\pmod {m_0}
+\]
+is at least \((.005210+o(1))m_0^{-2}\mathcal L_N\) in the
+Zeckendorf system. The error is uniform over the classes.
+The same assertion holds for Lebesgue-almost every \(\alpha\)
+on one full-measure set for all fixed \(m_0\), and for all
+continued fractions whose caps are a concatenation of
+\((2,2,3,3,2,2)\) and \((2,2,3,3,3,2)\).
+It also holds if \(\log q_k=O_\alpha(k)\), \(\log a_k=o(k)\),
+and the disjoint all-one window count in
+Section~\ref{sec:zeckendorf-all-order-borrowing} satisfies
+\(J_s(k)\gg_{\alpha,s} k\) at every fixed order \(s\ge2\).
+\end{theorem}
+
+The result gives a threshold depending on \(\alpha,m_0\), with
+no numerical threshold asserted. At \(N=121392=F_{26}-1\)
+the digit pairs \((0,1),(1,0)\) modulo five are missing.
+At \(N=9\,227\,464=F_{35}-1\) the pairs
+\((1,3),(2,2),(3,1)\) modulo six are missing even among integer
+splittings. The finite check reproduces both examples.
+
+The accompanying proof collection \cite{proof-collection} contains
+the full-circle to integer transfer, the full-square bilinear
+estimate, and the nested cofactor argument. The pointers below
+name the precise results used. Sections~\ref{sec:chen-true-rosser-redistribution}
+and~\ref{sec:zeckendorf-all-order-borrowing} include the final
+upper-support proof and the Zeckendorf borrowing step.
+
+\section{The analytic inputs}
+
+For \((\theta_1,\theta_2)\in (m_0^{-1}\Z/\Z)^2\) let
+\[
+ g_N(n)=\e\bigl(\theta_1s_\alpha(n)+\theta_2s_\alpha(N-n)\bigr),
+                 \qquad \e(t)=e^{2\pi i t}.
+\]
+The input for a fixed nonzero pair is \(\log a_k=o(k)\),
+uniform reflected circle \(U^s\) power savings for every fixed
+\(s\ge2\), and the arbitrary-residue Type I estimate
+(\href[page=60]{../ostrowski_carry_spectral_gap.pdf}{5.44}) at every fixed level below one.
+For Zeckendorf, Theorem~\ref{thm:zeckendorf-all-order-reflection}
+gives the circle bounds, because every such window is all ones.
+The same theorem applies when the all-one windows have positive
+lower density and \(\log q_k=O(k)\). The structural reflection
+and Type I results in the proof collection give the other
+families in Theorem~\ref{thm:short-chen}.
+The relevant references are Theorem~\href[page=68]{../ostrowski_carry_spectral_gap.pdf}{34},
+Corollary~\href[page=69]{../ostrowski_carry_spectral_gap.pdf}{35}, and
+Corollary~\href[page=66]{../ostrowski_carry_spectral_gap.pdf}{33}.
+
+For the lower sieve, Corollary~\href[page=116]{../ostrowski_carry_spectral_gap.pdf}{61}
+gives the absolute progression average of \(g_N(p)\) through
+the fixed level \(.333\) in unit classes. When passing to
+dyadic prime ranges, primes below \(N^{.99995}\) cost
+\(N^{.99995+o(1)}\) by the divisor bound on \(N-p\).
+On the retained ranges the modulus exponent is below \(.33302\).
+With Vaughan exponent \(u=.3334\) and \(\eta=.999\), one has
+\(.33302<\eta u\) and \(2u+.333<.99995^2\).
+
+For the switched sieve we use the full-square unit-class
+estimate of Theorem~\href[page=113]{../ostrowski_carry_spectral_gap.pdf}{60}.
+It allows the independent intervals, coefficients and phases at
+each modulus used below, with \(k_d=1\). The two legs are a
+prime and a product of two primes. If their product exponents
+are \(t\) and \(1-t\), a constant \(\eta<1\) permits every
+strict modulus level below \(\eta\min(t,1-t)\).
+
+For the original upper sieve the moduli are \(k=qd\), where
+\(z\le q<N^{.332}\) is prime, \((q,N)=1\), and \(d\) is
+supported by the true cubic tests at level \(N^{.499}/q\).
+Theorem~\ref{thm:chen-true-rosser-prime-phase} gives a
+power-saving absolute progression average for that actual family.
+Its main geometric input is Theorem~\href[page=192]{../ostrowski_carry_spectral_gap.pdf}{90},
+which works also with outer cofactor one and with composite
+inner factors. The strict \(.499\) support is below
+\(.9998\cdot .4992=.49910016\), the full-square level used
+at the long-factor step.
+
+\section{The positive sieve budget}
+
+Put \(y=N^{.332}\), \(A=.3329\), \(D=.499\), and \(p_0=m_0^{-2}\).
+Let \(P(z)\) be the product of the primes in \(V_N(z)\).
+Write \(L_z\) for the lower linear sieve polynomial at level
+\(N^A\), and \(\lambda_{q,z}^+\) for the true upper Rosser
+coefficients at level \(N^D/q\) on \(P(z)\). Set
+\[
+ U(v)=\sum_{\substack{z\le q<y,\ q\ {\rm prime}\\(q,N)=1}}
+           {\bf1}_{q\mid v}\sum_{d\mid v}\lambda_{q,z}^+(d).
+\]
+Let \(C_N(n)\) be the indicator of the stipulated digit pair
+on \(n,N-n\). For \(v=N-p>1\) with \((v,N)=1\), apart from
+rough \(v\) with a repeated factor, the pointwise \(P_2\)
+indicator is bounded below by
+\[
+ L_z(v)-\tfrac12 U(v)-\tfrac12{\bf1}_{\mathcal T_1}(v)
+                                  -{\bf1}_{\mathcal T_2}(v).
+\]
+Here \(\mathcal T_1=\{v=rst:z\le r<y\le s<t,\ r,s,t\ {\rm prime}\}\)
+and \(\mathcal T_2=\{v=rst:y\le r<s<t,\ r,s,t\ {\rm prime}\}\).
+For a nonrough \(v\), \(L_z(v)\le0\). For a rough \(v\) with
+at least two factors in \([z,y)\), half of \(U(v)\) already
+pays one. With at most one such factor there are at most three
+factors, since \(.082+3\cdot.332>1\) and \(4\cdot.332>1\).
+The indicated subtractions pay the two three-factor regions.
+Rough integers with a repeated factor cost \(O(N^{1-.082})\).
+The primes dividing \(N\) and the case \(v=1\) give negligible
+errors by the divisor bound.
+
+Multiply the inequality by \(C_N(p)\) and sum over primes.
+Expand \(C_N\) in its \(m_0^2\) Fourier phases. The zero phase
+has coefficient \(p_0\). The estimates of the preceding
+section give \(O(N^{1-c})\) for the sum of all nonzero phases
+on each original sieve polynomial. Only one prime at least
+\(z\) occurs in each modulus of \(U\), so its coefficients
+have the bounds required by the true-support theorem.
+For the zero phase ordinary Bombieri--Vinogradov at the
+strict levels gives the main terms. In units of
+\(p_0\mathcal L_N\), the lower term is
+\(f(A/.082)\) and the original upper deduction is at most
+\[
+              \frac12\int_{.082}^{.332}
+                  F\bigl((D-u)/.082\bigr)\frac{\mathrm du}{u}.
+\]
+Here \(f,F\) are the lower and upper linear sieve functions
+in their standard normalization \cite{linear-sieve}.
+
+For \(v\in\mathcal T_1\cup\mathcal T_2\), sieve \(N-v\)
+from above and retain \(C_N(N-v)\) as a nonnegative weight.
+Partition the largest prime exponent \(t\) into 12000 equal
+cells of \([.332,1-.082-.332]\). The level on a cell
+\([t_-,t_+]\) is
+\[
+             B(t)=\min(.498,.998\min(t_-,1-t_+)).
+\]
+Use sifting threshold \(N^{B(t)/3}\). The nonzero phase is
+handled with fixed \(\eta=.999\) by splitting off the largest
+prime factor in the full-square estimate. A polylogarithmic mesh in the three
+logarithmic factor coordinates separates the interior boxes.
+Fixing two factors of product \(r_0\) bounds the third
+on a boundary face by an interval of length
+\(O(N(\log N)^{1-J}/r_0+1)\) for mesh \((\log N)^{-J}\).
+After summing the two factors the resulting exceptional
+mass is \(O(N(\log N)^{-J+O(1)}+N^{1-.082+o(1)})\).
+Divisor moments absorb the sieve multiplicities.
+Products below \(N/(\log N)^H\) can first be discarded for
+fixed large \(H\), so the exponents relative to \(v\) and
+to \(N\) differ by \(O_H(\log\log N/\log N)\).
+
+In the zero phase use convolution Bombieri--Vinogradov \cite{motohashi} for
+the three primes at level \(N^{B(t)}\). The coprime mass
+can be replaced by the full mass with power loss: any prime
+factor of \(v\) dividing a sieve modulus has size at least
+\(N^{.082}\). The parameter-three upper sieve gives multiplier
+\(2/B(t)\) in singular-series units. Let \(Q_1(t)\), \(Q_2(t)\)
+be the integrals of \(1/[u(1-t-u)]\) over the intervals
+\[
+ [\max(.082,1-2t),\min(.332,1-.332-t)],\qquad
+ [\max(.332,1-2t),(1-t)/2],
+\]
+with empty intervals contributing zero. Prime Mertens and
+the prime number theorem yield the ordered composition
+measure \(\mathrm du\,\mathrm dt/[ut(1-t-u)]\). Thus the
+total switched deduction in the same units is at most
+\[
+    e^{\gamma_{\rm E}}.082\int_{.332}^{1-.082-.332}
+                           \frac{Q_1(t)+2Q_2(t)}{t B(t)}\mathrm dt .
+\]
+
+Rational enclosures for these three contributions, divided by
+\(2e^{\gamma_{\rm E}}\), are
+\[
+\begin{array}{lr}
+\text{lower term, lower bound} & .275467746623\\
+\text{original half-deduction, upper bound} & .216991521349\\
+\text{first switched deduction, upper bound} & .057003682097\\
+\text{second switched deduction, upper bound} & .000009033389 .
+\end{array}
+\]
+For the enclosed integral on a cell use the extreme interval
+ends and bound \(t\) below by \(t_-\). Integration in \(u\) is
+elementary after this enlargement. The certificate bounds its
+logarithms by finite series with rational remainders and uses
+monotone delay numerators for \(f,F\).
+The proof collection's conservative budget, which includes
+two nonnegative allowances for a weaker upper-weight treatment,
+is at least \(.005210087751\). The full support estimate used
+here allows those allowances to be dropped. Since
+\(\mathcal L_N\gg N/(\log N)^2\), all power errors are
+\(o(\mathcal L_N)\). This proves Theorem~\ref{thm:short-chen}.
+The lower coefficient is only about one half of one percent
+of the lower sieve term, so a change of sieve levels requires
+checking the budget again.
+
+\section{The true Rosser support and an adaptive Vaughan cutoff}
+\label{sec:chen-true-rosser-redistribution}
+
+We use the phase hypotheses of
+Theorem~\href[page=192]{../ostrowski_carry_spectral_gap.pdf}{90} and the
+strict full-level arbitrary-residue Type~I bound
+(\href[page=60]{../ostrowski_carry_spectral_gap.pdf}{5.44}). All results on \(g_N\) below
+are for one fixed nontrivial phase pair.
+
+\begin{proposition}[A variable second cutoff]
+\label{prop:chen-adaptive-vaughan-window}
+Assume for the fixed nonzero phase pair that \(\log a_j=o(j)\),
+that every fixed reflected circle \(U^s\) norm has a uniform
+power saving for \(s\ge2\), and that (\href[page=60]{../ostrowski_carry_spectral_gap.pdf}{5.44})
+holds at every strict level below one.
+
+Let \(k\le N^K\) be right moduli with \((k,N)=1\).
+Let \(0<\chi_0<1\) and choose fixed exponents satisfying
+\begin{equation}\label{eq:chen-adaptive-vaughan-margins}
+\begin{gathered}
+ 0<u<A<B_*<\nu<v<(1+\chi_0)/2,\qquad K<\nu<1/2,\qquad
+ u+v+K<1,\\
+ 3B_*<\chi_0,\qquad 2B_*-A+K<1,\qquad B_*-A<v .
+\end{gathered}
+\end{equation}
+For some fixed \(0<\delta<u\), suppose that for every
+\(a\in[u-\delta,A]\cup[B_*,\nu]\) and every such \(k\)
+there are coprime factors \(k=oe\) satisfying
+\begin{equation}\label{eq:chen-adaptive-fixed-divisor}
+ \log_N e\ge\delta,\qquad
+ \log_N o+\delta\le a\le
+             \chi_0-2\log_N k+\log_N o-\delta .
+\end{equation}
+For any fixed \(C_0\), the estimate
+\begin{equation}\label{eq:chen-adaptive-prime-absolute}
+ \sum_k \tau(k)^{C_0}
+  \left|\sum_{\substack{p\in I_k,\ p\ \mathrm{prime}\\
+                    p\equiv N\bmod k}}
+       g_N(p)\mathrm e(\xi_k p)\right|\ll N^{1-c}
+\end{equation}
+holds for some \(c>0\), uniformly in \(N\), the right
+subfamily, and the intervals \(I_k\subseteq[1,N-1]\)
+and twists \(\xi_k\), which can be chosen independently
+for each \(k\).
+\end{proposition}
+
+\begin{proof}
+Use the argument of
+Theorem~\href[page=198]{../ostrowski_carry_spectral_gap.pdf}{92}, with the
+following cutoff choices and uniformity details.
+For \(n<N^{(1+\chi_0)/2}\) we use the divisor bound on \(N-n\).
+After inserting \(\Lambda(n)\) we take \(U=N^u,V=N^v\)
+in (\href[page=200]{../ostrowski_carry_spectral_gap.pdf}{5.160}).
+Its two Type~I terms have periods \(d_0k\) with \(d_0\le UV\).
+Indeed \(d_0\mid n\) and \(n\equiv N\bmod k\) force
+\((d_0,k)=1\) whenever the term is nonempty.
+Each period occurs with divisor-bounded multiplicity, and
+the Type~I hypothesis is uniform in its residue, interval
+and twist. Concretely, take the Type~I interval \([1,N]\)
+of length \(N\), and complete each shorter interval by
+finite Fourier on a cyclic group of size comparable to
+\(N\). Its Fourier coefficients have total absolute
+sum \(O(\log N)\). This applies separately to every period
+and cutoff. The coefficients with logarithms cost
+\(O((\log N)^{O(1)})\) by partial summation.
+The term \(\Lambda_{\le V}(n)\) is empty
+on the retained product range.
+
+The last term of Vaughan's identity has \(n=rm\),
+\(r>V,m>U\), and its actual coefficients are those of
+(\href[page=200]{../ostrowski_carry_spectral_gap.pdf}{5.160}).
+For \(m>N^\nu\) both legs exceed \(N^\nu\).
+The unit full-square theorem
+\href[page=113]{../ostrowski_carry_spectral_gap.pdf}{60}
+applies after dyadic subdivision, taking
+\(\eta<1\) with \(\eta\nu>K\).
+For \(m\le N^\nu\), the short scale
+\(a=\log_N M\) satisfies \(u-o(1)\le a\le\nu\).
+Write \(b=\log_N R\) for the other scale.
+Every dyadic box meeting the retained product range
+has \(a+b\ge\chi_0\) for sufficiently large \(N\).
+For each eligible \(a,k\) select one divisor from
+\eqref{eq:chen-adaptive-fixed-divisor}, for instance the
+least eligible \(o\). Subdivide \(o,e\) dyadically.
+The dyadic exponents have an \(O(1/\log N)\) discrepancy,
+so (\href[page=192]{../ostrowski_carry_spectral_gap.pdf}{5.154}) holds with margin
+\(\delta/2\) for sufficiently large \(N\).
+The selection preserves the independent right coefficients,
+intervals and twists allowed by the nested estimate.
+
+For \(A<a<B_*\) choose a small fixed \(\omega>0\) and
+apply Vaughan's identity to \(r\) with both parameters
+equal to \(N^{w(a)}\), where
+\begin{equation}\label{eq:chen-adaptive-second-cutoff}
+                  w(a)=B_*-a+\omega .
+\end{equation}
+The inequalities in \eqref{eq:chen-adaptive-vaughan-margins}
+allow \(B_*-A+\omega<v\) and \(2B_*-A+K+2\omega<1\).
+The small von Mangoldt term is therefore empty.
+In the two Type~I terms \(r=d_1t\) with \(d_1\le N^{2w(a)}\).
+The full period \(md_1k\) has exponent at most
+\[
+                 2B_*-a+K+2\omega+o(1)
+                     \le 2B_*-A+K+2\omega+o(1)<1 .
+\]
+The earlier cutoff \(r>V\) and its dyadic support are
+interval tests on \(n\) at fixed \(m,d_1,k\).
+The joint periods again have divisor-bounded multiplicity.
+
+In the last term write \(r=st\) and multiply \(m\) by the
+shorter of the two dyadic factors \(s,t\). Resolve ties
+by a fixed choice. Both \(s,t>N^{w(a)}\). The two regrouped
+legs have exponents at least
+\(a+w(a)+o(1)=B_*+\omega+o(1)\) and
+\((\chi_0-a)/2+o(1)\), respectively.
+The shorter leg thus exceeds \(N^{B_*}\) with a fixed
+power margin. For a new short dyadic scale at most \(\nu\)
+use \eqref{eq:chen-adaptive-fixed-divisor} again.
+For a new short dyadic scale above \(\nu\)
+use the unit full-square estimate.
+The original interval on \(r=st\) has the exact
+finite Fourier separation from the proof of
+Theorem~\href[page=198]{../ostrowski_carry_spectral_gap.pdf}{92}.
+Its coefficients are separate in \(s,t\), and the interval
+on \(n\) remains a common product test for each \(k\).
+Each regrouped coefficient is bounded, after taking out
+logarithms, by a fixed divisor power.
+The original \(m,r\) boxes, new \(s,t\) boxes,
+regrouped boxes and chosen \(o,e\) boxes have a total
+of \((\log N)^{O(1)}\) combinations. All strict exponent
+margins are fixed. This proof therefore allows the single
+value of \(w(a)\) assigned to each \(m\) box.
+
+Prime powers in \(n\) cost \(N^{1/2+o(1)}\)
+when summed against the right weights, again by
+the divisor bound on \(N-n\).
+Partial summation removes the remaining factor
+\(\log p\). The absolute sum follows by allowing an
+arbitrary phase multiplier on each right coefficient.
+\end{proof}
+
+\begin{lemma}[Subset sums of a true upper Rosser word]
+\label{lem:chen-rosser-tail-gaps}
+Write \(D\) for the upper sieve exponent. Let \(Q\) be the
+exponent of the distinguished right prime, and let
+\(t_1\ge\cdots\ge t_s>0\) be the exponents of the remaining
+right primes. Put \(\kappa=Q+\sum_i t_i\).
+Assume the true upper cubic tests
+\begin{equation}\label{eq:chen-real-rosser-cubic}
+          Q+\sum_{j<i}t_j+3t_i<D\qquad(i\ \mathrm{odd}).
+\end{equation}
+Let \(\kappa'\) denote the total retained exponent after
+deleting an arbitrary subset of the primes, which may include
+the distinguished prime. If \(\kappa<D\), the largest gap
+between consecutive subset sums of the retained small-prime
+exponents is at most \(D-\kappa'\). The subset sums include
+zero and the total retained small-prime exponent.
+\end{lemma}
+
+\begin{proof}
+In a nonempty original word, the last odd test implies
+\(\kappa<D\), since the possible final even exponent is
+at most its predecessor. Write \(h=D-\kappa\) and
+\(T_i=\sum_{j>i}t_j\).
+At odd \(i\), \eqref{eq:chen-real-rosser-cubic}
+is equivalent to \(T_i>2t_i-h\), and hence \(t_i-T_i<h\).
+At even \(i\), the previous test gives
+\(t_i+T_i>2t_{i-1}-h\ge2t_i-h\).
+The same inequality \(t_i-T_i<h\) follows.
+After deleting primes, the tail sum of any retained atom
+decreases by at most \(\kappa-\kappa'\). Thus every
+remaining weight is at most the sum of smaller remaining
+weights plus \(h'=D-\kappa'\), with tails taken in the
+original order. The assertion follows by adding weights
+from smallest to largest. If the previous subset sums
+thickened to the right by \(h'\) cover the interval from
+zero to their total plus \(h'\), their union with their
+translate by the next weight covers the enlarged interval,
+because the two intervals overlap. Start with the
+singleton zero. Thus the gap bound is inherited by
+every retained word.
+\end{proof}
+
+\begin{theorem}[Full support of the true upper weight]
+\label{thm:chen-true-rosser-prime-phase}
+Assume for the fixed nonzero phase pair that \(\log a_j=o(j)\),
+that every fixed reflected circle \(U^s\) norm has a uniform
+power saving for \(s\ge2\), and that (\href[page=60]{../ostrowski_carry_spectral_gap.pdf}{5.44})
+holds at every strict level below one.
+
+Take \(D=.499\), \(z=N^{.082}\) and \(y=N^{.332}\),
+as in Proposition~\href[page=153]{../ostrowski_carry_spectral_gap.pdf}{71}.
+Let \(\mathcal K_N\) be any subfamily of the true upper
+Rosser support
+\[
+ \{\, k=qd : z\le q<y,\ q\ \mathrm{prime},\
+      (q,N)=1,\ d\mid P(z),\ \lambda^+_{q,z}(d)\ne0\,\}.
+\]
+For every fixed \(C_0\ge0\), uniformly in \(N\), the family,
+the independent intervals \(I_k\subseteq[1,N-1]\), twists
+\(\xi_k\), and integers \(1\le C_k\le N^{C_0}\), one has
+\begin{equation}\label{eq:chen-true-rosser-sum}
+ \sum_{k\in\mathcal K_N}\tau(k)^{C_0}
+   \bigl( |S_k|+|D_k| \bigr) \ll N^{1-c},
+\end{equation}
+with some \(c>0\). Here \(S_k\) is the prime sum
+in \eqref{eq:chen-adaptive-prime-absolute} with
+the additional condition \((p,C_k)=1\).
+The response \(D_k\) has the same prime, interval,
+phase, and coprimality conditions apart from replacing the
+progression indicator by
+\[
+ \prod_{\ell\mid k}
+ \left( {\bf1}_{p\equiv N\bmod\ell}
+              -\frac{{\bf1}_{(p,\ell)=1}}{\ell-1}\right).
+\]
+The raw estimate holds also on right families formed by
+arbitrarily deleting factors of the admissible words.
+\end{theorem}
+
+\begin{proof}
+Each \(k\) is squarefree, has a unique distinguished prime
+in \([z,y)\), and has exponent at most \(D\).
+For a survivor \(k'\) write \(\kappa=\log_N k'\) and
+let \(Q\) be the exponent of the distinguished prime if
+retained, and zero otherwise. Then \(Q\le .332\).
+Let \(\beta=\kappa-Q\) and let \(\mathcal S\) be the
+subset sums of the remaining small exponents.
+By Lemma~\ref{lem:chen-rosser-tail-gaps}, this set
+includes zero and \(\beta\) and has consecutive gaps
+at most \(h=.499-\kappa\).
+This statement also holds on the original word.
+
+If \(\kappa\le .333\), use the unit prime estimate from
+Corollary~\href[page=116]{../ostrowski_carry_spectral_gap.pdf}{61}.
+Discard \(p<N^{.99995}\) by the divisor bound and
+subdivide the remaining \(p\)-intervals dyadically.
+The modulus exponent on these scales is eventually
+less than \(.3332<1/3\).
+This handles empty projections and small cofactors.
+
+If \(\kappa>.333\), then \(\beta>.001\).
+In Proposition~\ref{prop:chen-adaptive-vaughan-window}
+take
+\begin{equation}\label{eq:chen-true-rosser-parameters}
+ \begin{gathered}
+ K=.499,\quad \chi_0=.9999,\quad \delta=.0001,\quad
+ u=.001,\quad v=.4995,\quad \nu=.4992,\\
+ A=.1687,\quad B_*=.3322,\qquad \omega=.0002 .
+ \end{gathered}
+\end{equation}
+The first Type~I exponent is \(.9995\).
+One can take \(\eta=.9998\) for the full-square estimate,
+since \(\eta\nu=.49910016>.499\).
+The second Type~I exponent is at most \(.9951+o(1)\),
+and \(3B_*=.9966<\chi_0\).
+
+For \(a\in[u-\delta,A]\), take \(o\) from a subset of
+the small primes. The allowed intervals in \(a\) are
+\[
+ [\gamma+\delta,\gamma+\chi_0-2\kappa-\delta],
+                       \qquad \gamma\in\mathcal S .
+\]
+Their common width exceeds \(h\) by at least \(.0017\).
+They therefore cover continuously from \(\delta\) to
+\(\chi_0-\kappa-Q-\delta\ge .1688\).
+The inner exponent \(\kappa-\gamma\) exceeds \(\delta\),
+since \(\gamma\le a-\delta\) and \(\kappa>.333\).
+
+For \(a\in[B_*,\nu]\) choose the inner factor \(e\)
+from a subset of the small primes, so its exponent
+must lie in
+\[
+ [L,U_a]=
+ [\,\max(\delta,\kappa-a+\delta),\ \chi_0-\kappa-a-\delta\,].
+\]
+Here \(L\le\beta\) because \(\beta>.001\) and
+\(a\ge Q+\delta\). Also
+\[
+  U_a-L-h
+    \ge \chi_0-D-\nu-2\delta=.0015 .
+\]
+If \(U_a\ge\beta\), take the exponent \(\beta\).
+Otherwise a consecutive-gap bound of \(h\) guarantees
+a subset sum in \([L,U_a]\).
+This gives exactly \eqref{eq:chen-adaptive-fixed-divisor}
+with \(o=k'/e\).
+All conditions are uniform in the length of the word.
+For each \(k'\) and \(a\), one divisor is used.
+Counting the subsequent dyadic subdivisions therefore
+requires only powers of \(\log N\).
+
+Proposition~\ref{prop:chen-adaptive-vaughan-window}
+proves the raw estimate without additional unit masks.
+For \((p,C_k)=1\), expand by divisors of \(C_k\) and
+express each divisibility test by an additive average.
+Its cost is at most \(\tau(C_k)=N^{o(1)}\) uniformly,
+since the raw estimate permits independent twists.
+This also proves the bound for the surviving moduli.
+
+For the full primitive claim, expand the product
+of local terms and group by the removed squarefree
+factor \(c\). At fixed \(c\), the survivor \(k'\) uniquely
+determines the original modulus \(ck'\), and the added
+condition is \((p,cC_{ck'})=1\), with a fixed enlarged
+exponent bound for the test integer.
+The modulus family is one of the surviving families
+already treated. The weights satisfy
+\(\tau(ck')^{C_0}\le \tau(c)^{C_0}\tau(k')^{C_0}\).
+The loss from the removed factors is at most
+\[
+ \sum_{\substack{c\le N^D\\c\ \mathrm{squarefree}}}
+       \frac{\tau(c)^{C_0}}{\varphi(c)}
+ \le \prod_{\ell\le N^D,\ \ell\ \mathrm{prime}}
+              \left(1+\frac{2^{C_0}}{\ell-1}\right)
+ \ll_{C_0}(\log N)^{O_{C_0}(1)} .
+\]
+The power saving absorbs this loss.
+\end{proof}
+
+\section{All fixed orders for Zeckendorf reflection}
+\label{sec:zeckendorf-all-order-borrowing}
+
+The interior pairings in the proof of
+Theorem~\href[page=63]{../ostrowski_carry_spectral_gap.pdf}{32}
+give the two coordinate axes in an all-one window.
+For a zero branch we use a pair of complementary
+high words whose lowest occupied index moves on only
+one side. This supplies the missing two axes for every
+fixed cube order.
+
+Use \(P=\lceil\log_2(4(s+2))\rceil\) and the offsets from
+Section~\href[page=62]{../ostrowski_carry_spectral_gap.pdf}{5.20} with \(A=1\)
+and the test-band length \(L=2\). Thus
+\[
+\begin{gathered}
+ T=2P+18,\qquad Z=28+8P,\\
+ g_t=t+2P,\quad b_t=t+3+2P,\quad
+ h_t=t+7+4P,\quad u_t=t+8+6P .
+\end{gathered}
+\]
+The entire structural window has length
+\(B_s=89+24P\). Its caps will all equal one. To keep the
+notation distinct from the band length \(L\), denote a high
+index in the construction by \(\ell\).
+
+\begin{lemma}[Complementary borrowing on the zero branch]
+\label{lem:zeckendorf-zero-axis}
+At either structural zero-branch depth \(t\), suppose
+\[
+ U=C_0\alpha+Y_U\pmod1,\qquad
+ |C_0|\le q_t,\quad C_0\in\mathbb Z,\qquad
+ |Y_U|\le 2e_{t+Z-1}.
+\]
+For each product of incoming true depth-\(t\) cylinders and
+each allowed outgoing terminal tuple, there are paired
+refinements with phase differences
+\(\pm(0,1)\) and \(\pm(1,0)\).
+The signs may depend on \(s\). Each pair works pointwise
+up to null sets with all common remaining coordinate tails.
+\end{lemma}
+
+\begin{proof}
+Let \(d=q_{h_t}\), \(\ell=u_t+4\), and \(D=\ell+4\).
+Take two complementary pairs, with the first entries used
+on the forward side,
+\begin{equation}\label{eq:zeckendorf-complementary-words}
+\begin{aligned}
+ X^+&=q_\ell,          &H^+&=q_{\ell+1}+q_{\ell+3},\\
+ X^-&=q_\ell+q_{\ell+2},&H^-&=q_{\ell-1}+q_{\ell+2}.
+\end{aligned}
+\end{equation}
+The all-one recurrence gives \(X^\pm+H^\pm=q_D\).
+These are four legal binary words with high support
+in \([\ell-1,D-1]\).
+The two \(X\)-words have the same minimum index.
+The minimum indices of the \(H\)-words differ by two,
+with the \(+\) word having the larger minimum.
+The same complementary pairing is available with
+\(X^\pm,H^\pm\) exchanged.
+
+Write \(b_i^{\rm in}<q_t\) for the incoming
+word of each of the \(s+1\) independent coordinates.
+In both refinements add the singleton \(d\) in each of
+the \(s\) increment coordinates. Add
+\(q_{g_t}+X^\pm-sd\) in the base coordinate.
+These additions concatenate legally with the incoming
+words. Indeed \(sd<q_{u_t-1}\), so \(X^\pm-sd>0\).
+The real representative of
+\((X^\pm-sd)\alpha\) differs from an integer by at
+most \((s+2)e_{h_t}<e_{b_t}\). The true zero cylinder
+of depth \(b_t\) contains that representative, so
+the low word of \(X^\pm-sd\) below \(b_t\) is zero.
+The common extra \(q_{g_t}\) and the incoming base word
+fit below it with a guard place. The same argument works
+after exchanging \(X,H\). The singleton increment
+\(q_{h_t}\) lies above the incoming word and its guard.
+
+For a selector \(\varepsilon\), use \(\varepsilon_0=1\)
+and put \(j=|\{\ell'>0:\varepsilon_{\ell'}=1\}|\).
+Set
+\[
+ B=q_{g_t}+\sum_i\varepsilon_i b_i^{\rm in},
+ \qquad B'=B-C_0,\qquad Y_j=(s-j)d .
+\]
+Both \(B,B'\) are positive and smaller than
+\(q_{g_t+2}=q_{b_t-1}<d\).
+This follows from \(q_{g_t}\ge 2^Pq_t\) and
+\(q_{g_t+2}-q_{g_t}=q_{g_t+1}\).
+The two forward and reflected integer labels at this
+vertex are
+\begin{equation}\label{eq:zeckendorf-zero-vertex}
+                  X^\pm-Y_j+B,\qquad H^\pm+Y_j-B'.
+\end{equation}
+They belong to \([0,q_D)\). We give the exact
+representations that show this and evaluate their
+digit counts.
+
+If a high word \(V\) has lowest index \(m\), and
+\(a<m\) has the same parity as \(m\), the all-one
+recurrence gives, for \(0<R<q_a\),
+\begin{equation}\label{eq:zeckendorf-one-borrow}
+ V-R=(V-q_m)
+       +\sum_{\substack{a<i<m\\i\equiv a+1\ (2)}}q_i
+       +(q_a-R).
+\end{equation}
+The sum telescopes to \(q_m-q_a\).
+This is a legal concatenation. The bottom word
+ends below \(a\), the inserted digits occupy
+\(a+1,a+3,\ldots,m-1\), and the high word \(V-q_m\)
+has its next possible digit at \(m+2\).
+Its digit count is
+\[
+               z_\alpha(V)-1+(m-a)/2+z_\alpha(q_a-R).
+\]
+For each of the forward and reflected pairs use
+\(a\in\{u_t,u_t+1\}\) of the common parity of the
+two minima on that side. This gives
+\(a<\ell-1\) and \(q_a>sd\).
+
+For \(j<s\), the forward label in
+\eqref{eq:zeckendorf-zero-vertex} uses
+\eqref{eq:zeckendorf-one-borrow} with \(R=Y_j-B\).
+The reflected label concatenates its shared lower word
+\(Y_j-B'\), which is positive and smaller than
+\(q_{\ell-2}\), with \(H^\pm\).
+For \(j=s\) the forward label concatenates \(B\)
+with \(X^\pm\) and the reflected label uses
+\eqref{eq:zeckendorf-one-borrow} with \(R=B'\).
+The inserted digits and lower words are below each
+high minimum. Thus all these representations end
+below \(D\).
+
+Let \(d_X\) and \(d_H\) be the differences of the
+minimum indices between the \(+\) and \(-\) words
+on each side. Let \(\Delta z_X,\Delta z_H\) be the
+corresponding high digit-count differences.
+For \(j<s\) the digit-count difference vector is
+\((\Delta z_X+d_X/2,\Delta z_H)\).
+For \(j=s\) it is
+\((\Delta z_X,\Delta z_H+d_H/2)\).
+The lower-word terms cancel between the paired
+refinements at each vertex. The binomial identity
+for the signed cube sum therefore gives
+\begin{equation}\label{eq:zeckendorf-zero-axis-vector}
+                 (-1)^s(-d_X/2,d_H/2).
+\end{equation}
+The choice \eqref{eq:zeckendorf-complementary-words}
+gives \((-1)^s(0,1)\); exchanging the sides gives
+\((-1)^s(-1,0)\).
+
+It remains to match the real tails. Put
+\(w=D+1\), \(\nu=w+T\), \(p=w+2P+2\).
+In every independent coordinate use the same singleton
+at \(p\) and the same prescribed terminal bit at \(\nu-1\)
+in both refinements. The preceding words end below
+\(D\), so all joins are legal under this prescription.
+If \(y_i\) denotes the remaining coordinate tail after
+depth \(w\), then
+\[
+ y_i=E_p+\tau_i E_{\nu-1}+t_i,\qquad
+                |y_i-E_p|\le 2e_{\nu-1}<e_p/64 .
+\]
+This covers the full tail interval for the bit \(\tau_i\).
+The orientation of \(E_p\) is \((-1)^w\).
+Here \(p=t+Z-9\), so \(|Y_U|<e_p/8\).
+Write \(Y_\varepsilon=\sum_i\varepsilon_i y_i\).
+Then \(Y_\varepsilon\) is of the orientation of \(E_p\)
+and has magnitude between \(63e_p/64\) and
+\(2(s+2)e_p\), with
+\(2(s+2)e_p<e_D/4\).
+Thus its oriented value is in the true zero
+interval \(\mathcal J_w(0)\).
+For the reflected label the residual is
+\(-E_D+Y_U-Y_\varepsilon\).
+The oriented value of \(-E_D\) is \(e_D\), and
+subtracting \(Y_\varepsilon-Y_U\) moves it strictly
+inside \(\mathcal J_w(0)\).
+Each vertex consequently has the stated true low word.
+By the true concatenation identity, its higher digit
+contribution agrees in the paired refinements.
+This fails only at a null set of finer cylinder endpoints,
+since each vertex varies with the base coordinate.
+The two translated child products have equal volume
+and the same physical terminal tuple.
+\end{proof}
+
+\begin{theorem}[Every fixed Zeckendorf order]
+\label{thm:zeckendorf-all-order-reflection}
+Let \(\alpha\) be irrational, with arbitrary caps outside the windows. Let \(J_s(k)\) be the maximum number of disjoint
+all-one cap windows of length \(B_s\) in \([2,k)\).
+For each fixed order \(s\ge2\), all real phase pairs,
+and all \(k\ge2\),
+\begin{equation}\label{eq:zeckendorf-all-order-gowers}
+ \sup_{U\in\mathbb T}
+    \|F_{k,U}\|_{U^s(\mathbb T)}^{2^s}
+ \le \exp\bigl(-4\cdot 2^{-(s+1)B_s}
+                         \Lambda^2J_s(k)\bigr).
+\end{equation}
+In particular for the golden rotation there exist
+\(c_s,C_s>0\) such that the left side is at most
+\(C_s\exp(-c_s k\Lambda^2)\).
+\end{theorem}
+
+\begin{proof}
+The target branch selection in the proof of
+Theorem~\href[page=63]{../ostrowski_carry_spectral_gap.pdf}{32}
+applies with the stated offsets. At either zero branch
+it gives the hypothesis of Lemma~\ref{lem:zeckendorf-zero-axis}.
+The zero witness ends by depth \(t+Z+T\),
+within the same structural window.
+On the interior branch there is a cap equal to one
+of each physical parity in the two-place test band.
+The forward and reflected interior pairings of that
+proof therefore each give a phase change on their own
+axis, of absolute coefficient one.
+In every branch one can realize a phase distance
+\(\Lambda\), including for the equal and opposite
+phase pairs \((\theta,\theta)\) and
+\((\theta,-\theta)\). In particular their reductions
+at \(\theta=1/2\) also have a nonzero phase distance.
+
+Now use the normalized maximum argument of
+Theorem~\href[page=63]{../ostrowski_carry_spectral_gap.pdf}{32}.
+Each actual outgoing terminal group has at most
+\(2^{(s+1)B_s}\) children of equal volume and
+contains the chosen pair.
+The combined absolute contribution of the pair
+loses at least \(4\Lambda^2\) times the volume of
+one child against the common normalized maximum.
+Monotonicity bridges any unused depths.
+Iteration gives \eqref{eq:zeckendorf-all-order-gowers}.
+For the golden rotation every complete window is
+all-one, so \(J_s(k)=\lfloor(k-2)/B_s\rfloor\).
+The first mandatory zero digit is below all witness
+windows. The remaining Fibonacci digits are exactly
+classical Zeckendorf digits.
+\end{proof}
+
+\section{Scope of the digit modulus}
+
+For a purely periodic fraction put \(g=\gcd(a_1,\ldots,a_h)\)
+over a whole period. The fixed-target theorem for all prescribed
+pairs is valid when \((m_0,g)=1\), by
+Proposition~\href[page=214]{../ostrowski_carry_spectral_gap.pdf}{104}.
+If \(d=(m_0,g)\ge3\), the recurrence for the convergent
+numerators and denominators gives
+\(s_\alpha(n)\equiv n+\lfloor(n+1)\alpha\rfloor\bmod d\).
+The two floors for \(n,N-n\) sum to either
+\(\lfloor(N+2)\alpha\rfloor\) or one less. Hence for every
+even \(N\) at least \(d-2\) class sums modulo \(d\) are absent.
+The cited proposition also gives infinitely many even targets
+with missing classes when \(d=2\).
+
+\begin{thebibliography}{9}
+\bibitem{proof-collection}
+\emph{Reflected Fourier sums and resonances in Ostrowski numeration},
+technical proof collection, version 0.48r1.
+\href{../ostrowski_carry_spectral_gap.pdf}{PDF with numbered proofs}.
+\bibitem{linear-sieve}
+H.~G.~Diamond and H.~Halberstam,
+\emph{A Higher-Dimensional Sieve Method}, Cambridge University Press,
+2008.
+\bibitem{motohashi}
+Y.~Motohashi, An induction principle for the generalization
+of Bombieri's prime number theorem, \emph{Proc. Japan Acad.}
+\textbf{52} (1976), 273--275.
+\end{thebibliography}
+\end{document}

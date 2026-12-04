@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cost}{\mathcal C}
+\title{A partition formula for grid intersections and high Fourier moments of recurrence words}
+\author{Research note for Article 04}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the worst-case exponential measure of an intersection
+of finitely many shifted, exponentially thin rational grids whose
+denominators have bounded prime support. Each partition of the grids
+has a cost obtained by charging its finest tolerance and crediting
+its common denominator in each block. The least cost is the sharp
+exponent, attained at a common shift. A flag of coordinate forms in
+each exceptional subspace gives a reduction to partitions. A covering
+argument recovers the entire cost after truncating the tolerance
+scales. For regular languages evaluated in a sum of integer
+exponential modes, this yields an exact optimization for the limiting
+high even-moment exponent with arbitrary shared prime factors.
+Examples distinguish switches between \(2\) and \(6\) from switches
+between \(2\) and \(12\). One family with shared prime factors has a
+weighted binary Goldbach application with separate digital conditions.
+\end{abstract}
+
+\section{Intersections of rational grids}
+
+Fix a finite set of primes \(S\), a positive integer \(J\), and
+\(C_0>0\). Let \(k\) be a positive integer and let \(d_1,\ldots,d_J\)
+be positive integers supported on \(S\). Put
+\[
+ \gamma_{pi}=k^{-1}\nu_p(d_i)\log p,\qquad
+ u_i=\sum_{p\in S}\gamma_{pi},\qquad u_i\le v_i .
+\]
+Assume the \(\gamma_{pi}\) and \(v_i\) belong to a fixed bounded range.
+For a nonempty set of indices \(I\), define the cost
+\begin{equation}\label{eq:cost}
+ \cost(I)=\min_{\pi\ {\rm partition\ of}\ I}\sum_{C\in\pi}(V_C-G_C),
+ \qquad
+ V_C=\max_{i\in C}v_i,\qquad
+ G_C=\sum_{p\in S}\min_{i\in C}\gamma_{pi}.
+\end{equation}
+Thus \(G_C=k^{-1}\log\gcd_{i\in C}d_i\). Set \(\cost(\varnothing)=0\).
+Deleting requirements can only decrease the cost, by restricting
+an optimal partition. Adding a requirement increases the cost
+by at most its individual cost \(v_i-u_i\), by making it a singleton.
+
+\begin{theorem}[Sharp uniform intersection exponent]\label{thm:grid}
+For arbitrary real shifts \(a_i\), let
+\[
+ E=\{x\in\T:\ \operatorname{dist}(x,a_i+d_i^{-1}\mathbb Z)
+                  \le C_0 \E^{-v_i k}\text{ for each }i\}.
+\]
+For every \(\eps>0\), uniformly over the shifts and bounded
+exponents, one has
+\[
+                         |E|\ll_\eps \E^{-k(\cost([J])-\eps)}.
+\]
+If the shifts have a common value modulo all the grids,
+then \(|E|\ge c\,\E^{-k\cost([J])}\) for a fixed \(c>0\).
+The threshold in the upper bound need not be effective.
+\end{theorem}
+
+\subsection{Distance exclusion}
+
+\begin{lemma}\label{lem:distance}
+Use any nonempty set \(I\) of the requirements, with
+\(M=\max_{i\in I}v_i\). For each fixed \(\delta>0\) and sufficiently
+large \(k\), the intersection cannot contain a pair with a real
+difference \(h\) of size \(|h|=\E^{-zk}\) satisfying
+\begin{equation}\label{eq:forbid}
+ z\ge\delta,\qquad z\le\min_{i\in I}v_i-\delta,\qquad
+ z\ge M-\cost(I)+\delta .
+\end{equation}
+The threshold is uniform in the shifts and bounded exponents.
+\end{lemma}
+
+\begin{proof}
+Subtract centers for the two points in each shifted grid.
+This gives rational numbers \(r_i\in d_i^{-1}\mathbb Z\) with
+\(|r_i-h|\le 2C_0\E^{-v_i k}\). In particular they are nonzero
+and \(r_i/h=1+O(\E^{-\delta k})\).
+We work first in \(\mathbb Q^I\), and then in successively
+smaller fixed rational linear subspaces containing the vector
+\(r=(r_i)_{i\in I}\). Any fixed subspace which does not contain
+\(\mathbf 1=(1,\ldots,1)\) is excluded for large \(k\).
+Indeed it gives a fixed relation \(\sum_i b_i r_i=0\)
+with \(\sum_i b_i\ne0\), which contradicts \(r_i/h=1+o(1)\).
+
+Let \(W\) be one of these fixed subspaces containing
+\(\mathbf 1\) and let \(d=\dim W\). Order the coordinate
+functionals on \(W\) by decreasing \(v_i\), and greedily
+keep a functional when it increases the span. Denote the
+chosen indices by \(j_1,\ldots,j_d\). Each coordinate
+functional is nonzero and has an expansion in this basis.
+Group the indices according to the last nonzero term
+of the expansion. In class \(C_l\) the maximum of \(v_i\)
+is \(v_{j_l}\). To see this, note that \(j_l\) is itself
+in that class, and when an earlier index was considered
+it was either kept earlier or lay in the earlier span.
+A choice of one functional from each class is a basis,
+by triangularity.
+
+At the real place take the independent forms
+\[
+             r_{j_1},\quad r_{j_l}-r_{j_1}\quad(2\le l\le d).
+\]
+Their product in absolute value is
+\(\ll \E^{k(-z-\sum_{l>1}v_{j_l})}\).
+At each finite prime \(p\in S\), take one coordinate in each
+class minimizing \(\gamma_{pi}\) in that class. These forms are
+independent, and their \(p\)-adic product is at most
+\(\E^{k\sum_l\min_{i\in C_l}\gamma_{pi}}\).
+As \(v_{j_1}=M\), the product over all the places is
+\[
+ \ll \E^{k(M-z-\sum_l(V_{C_l}-G_{C_l}))}
+ \le \E^{-\delta k}.
+\]
+For \(d\ge2\), take the chosen real coordinate basis of \(W\)
+as rational coordinates and multiply their vector by
+\(\operatorname{lcm}_{i\in I} d_i\). It is now integral with
+height \(\ll \E^{Ck}\). The product of the forms is unchanged,
+since the multiplier is supported on \(S\). Dividing by the
+greatest common divisor of the integral vector cannot
+increase the product over the selected places. The \(p\)-adic
+Subspace Theorem in product form therefore puts the primitive
+vector in finitely many proper rational subspaces
+\cite[Theorem~4.1]{schlickewei}\cite[Theorem~1.1]{evertse}.
+The choice of order and of forms at each prime comes from
+a finite list on \(W\). The subspaces are consequently a
+fixed finite list independent of \(k\) and of the exponents.
+Keep only those containing \(\mathbf 1\), and repeat.
+
+At dimension one all \(r_i\) are equal. Their nonzero
+common value has magnitude at least \(\E^{-G_I k}\).
+The one-block partition gives \(\cost(I)\le M-G_I\), so
+\(z\ge G_I+\delta\). This contradicts \(r_i/h=1+o(1)\).
+The finite descent has exhausted the possibilities.
+\end{proof}
+
+\subsection{Recovering the whole cost}
+
+For \(s\ge0\), discard the intervals \([u_i,v_i]\) with
+\(u_i\ge s\) and truncate each remaining end to \(\min(v_i,s)\).
+Let \(c(s)\) be the cost of the resulting data. It is continuous,
+nondecreasing, piecewise linear, and constant after \(\max_i v_i\).
+Continuity across the activation of a new interval follows
+by adding it as a singleton of vanishing cost.
+The one-block partition gives \(0\le c(s)\le s\), and
+\(c'(s)=0\) off the covered frequency intervals.
+Define
+\[
+               D(t)=\max_{s\ge t}\{c(s)-c(t)-(s-t)\}.
+\]
+Then \(D\) is nonnegative, piecewise linear, zero at \(0\),
+and eventually zero. On \(D>0\) the future maximum of
+\(c(s)-s\) is locally constant, so \(D'=1-c'\) there.
+On \(D=0\) one has \(c'\le1\) wherever \(c'\) exists.
+Consequently the union \(U\) of \(\{D>0\}\) with the
+covered intervals has length at least \(\int_0^\infty c'(s)\,ds
+=\cost([J])\). In detail, integrating \(D'\) gives
+\(\int_{\{D>0\}}c'=|\{D>0\}|\), and on the complement the
+remaining slope is supported on the covered intervals
+with \(c'\le1\).
+
+At a point \(z>0\) in a covered interior, a single grid
+rules out a difference on that scale with a positive
+margin. Its tolerance is smaller than the difference,
+which is smaller than its grid step.
+At an uncovered \(z>0\) with \(D(z)>0\), choose \(s>z\)
+with \(c(s)-c(z)>s-z\). Among the requirements truncated
+at \(s\), take those with original end \(v_i>z\) and call
+their index set \(I\). The other requirements are a
+subset of those at cutoff \(z\). By concatenating
+partitions, their cost plus \(\cost(I)\), computed with
+the truncation, is at least \(c(s)\). Thus
+\[
+                         \cost(I)\ge c(s)-c(z)>s-z .
+\]
+All retained ends are strictly larger than \(z\), with
+maximum \(M\le s\), so Lemma~\ref{lem:distance} applies
+with a positive margin. The truncation has only relaxed
+the tolerances.
+
+Apart from finitely many endpoints, these tests hold
+on neighborhoods of points of \(U\). Choose finitely
+many disjoint closed intervals of such exponents
+\([\alpha_l,\beta_l]\) of total length at least
+\(\cost([J])-\eps/2\), subdividing so each has a fixed
+test and a strictly positive margin. Use fixed truncation
+cutoffs on the closed subintervals. All the inequalities
+persist in a neighborhood of the given exponent data,
+and the cost is continuous in those data, with the
+minima in \eqref{eq:cost} taken over a finite list.
+The compact family of data in a fixed bounded range
+gives uniform bounds on the number of tests and their
+margins. Zero-length intervals need not enter any test.
+For cutoffs \(s\) in uncovered tests, an index with
+\(u_i=s\) had zero truncated length and can remain
+omitted under perturbation.
+
+Represent the intersection in \([0,1]\) and order the
+forbidden intervals from left to right. In each interval
+of the preceding covering, take a maximal set separated
+by \(\E^{-\beta_l k}\). Its points must in fact be
+separated by at least \(\E^{-\alpha_l k}\).
+With \(\beta_0=0\), each preceding interval has length
+\(O(\E^{-\beta_{l-1} k})\), so each step uses
+\(O(\E^{(\alpha_l-\beta_{l-1})k})\) new intervals of
+length \(O(\E^{-\beta_l k})\). The final total length
+is \(O(\E^{-k\sum_l(\beta_l-\alpha_l)})\).
+Using the uniform neighborhoods proves the upper
+bound in Theorem~\ref{thm:grid}.
+
+For the lower bound translate the common shift to zero
+and fix an optimal partition. For each class \(C\)
+take the grid of common centers with denominator
+\(g_C=\gcd_{i\in C}d_i\). Place a triangular bump of
+height one and half-width \(\rho\E^{-V_C k}\) at each
+such center, with \(0<\rho\le\min(C_0,1/4)\).
+The periodic sum \(f_C\) has disjoint bumps and is
+at most one. Its Fourier coefficients are nonnegative
+by the autocorrelation representation of the triangle.
+Its mean is \(\rho g_C \E^{-V_C k}\).
+The product of the \(f_C\) is supported in \(E\).
+The constant coefficient of that product is at least
+the product of the means, which is
+\(\rho^{|\pi|}\E^{-k\cost([J])}\). This proves
+Theorem~\ref{thm:grid}.
+
+\section{Exact high-order exponents for regular words}
+
+Fix distinct integer bases \(b_1,\ldots,b_R\ge2\), fixed nonzero
+integer coefficients \(c_1,\ldots,c_R\), and weights
+\(w_i=\sum_{j=1}^R c_j b_j^i\). Let a fixed regular language
+on a finite alphabet of integer digits be read from the
+lowest positions to the highest. Write \(N_k\) for the
+number of accepted words of length \(k\), and \(\mu_k\)
+for the uniform word measure pushed forward by
+\(d\mapsto \sum_{i<k}d_i w_i\).
+Write \(\widehat\mu_k(\alpha)=\sum_n\mu_k(n)\E^{2\pi\mathrm i n\alpha}\).
+
+Trim a deterministic automaton to its accepting paths
+and take \(H\) a common multiple of the periods of the
+cyclic strongly connected components. Fix a length
+residue \(\ell\bmod H\) in which the largest eligible
+component Perron root \(\lambda_\ell\) exceeds one.
+A component is eligible if some accepted path of that
+residue visits it, and maximal if in addition it has
+root \(\lambda_\ell\).
+Let \(A(C)\) be the bases for which two returns of the
+same length to the same state of \(C\) have different
+values in that base. For an inactive base, the value is
+fixed by the endpoints and length of a path in \(C\).
+To see this, append the same return connection to
+both paths and apply the definition.
+
+Use each ordered maximal-component list that occurs
+in an accepted path of the given residue. For such a
+list \(C_1,\ldots,C_m\), choose any times
+\(0=\tau_0\le\tau_1\le\cdots\le\tau_m=1\).
+Form a grid datum for every \((j,b)\) with \(b\in A(C_j)\),
+taking
+\begin{equation}\label{eq:data}
+     \gamma_{p,(j,b)}=\tau_{j-1}\nu_p(b)\log p,\qquad
+     v_{(j,b)}=\tau_j\log b.
+\end{equation}
+Let \(\eta_\ell\) be the minimum cost over the lists
+and over their time simplexes. For a fixed list and
+partition, this minimization is a linear program.
+The term \(V_C\) is represented by a variable at least
+each end, and each term of \(G_C\) by a variable at
+most each relevant prime exponent.
+
+\begin{theorem}[High even-moment exponent]\label{thm:word}
+For every \(\eps>0\) and all sufficiently large fixed
+even \(t\), in the residue \(\ell\bmod H\),
+\[
+      \int_\T|\widehat\mu_k(\alpha)|^t\,d\alpha
+           \ll_{\eps,t} \E^{-k(\eta_\ell-\eps)} .
+\]
+For each fixed even \(t\ge2\), the same integral is
+\(\gg_t (1+k)^{-A t}\E^{-k\eta_\ell}\) for a fixed \(A\).
+Thus the iterated high-order exponent is exactly
+\(\eta_\ell\). If the maximum representation multiplicity
+of any value is \(\exp(o(k))\), the conclusion also holds
+for the uniform measure on distinct values.
+\end{theorem}
+
+\paragraph{Lower bound.}
+Take a list and time vector attaining the minimum.
+Fix an accepted path of the residue visiting the list
+and a state in each component on that path. Insert
+returns of lengths \(H n_j=(\tau_j-\tau_{j-1})k+O(1)\),
+with the resulting accepted word of length \(k\); zero times need
+no insertion. The inserted word family has relative
+mass \(\gg (1+k)^{-A}\) by the periodic Perron estimates
+\(\lambda_\ell^k\ll N_k\ll (1+k)^A\lambda_\ell^k\).
+For one block with first index \(a\) and last index
+\(b'-1\), the variation from a fixed inserted word in
+an active base \(b\) is an integer multiple of \(b^a\)
+and has size \(O(b^{b'})\), including its coefficient.
+All inactive contributions in that block and the
+exterior digits are fixed. Therefore the restriction
+\(\operatorname{dist}(\alpha,b^{-a}\mathbb Z)
+ \le \rho b^{-b'}\) for every such block and base
+gives all words nearly the same phase, with a fixed
+small \(\rho\). Theorem~\ref{thm:grid} at common shift
+zero gives measure \(\gg \E^{-k\eta_\ell}\).
+Replacing the ideal times by the actual indices changes
+the normalized cost by \(O(1/k)\). Even moments are
+monotone for nonnegative submeasures by their equal-sum
+expansion. This proves the lower bound.
+
+\paragraph{Block contraction.}
+For the upper bound, fix a description by ordered
+components, cross edges, endpoints and residence times.
+On any aligned block of a fixed sufficiently large
+length \(L\) inside a maximal component, isolate each
+active mode in turn. An active base has two equal-length
+return words differing in that mode. Move the witness
+to the entry state, and pad all witnesses to a common
+length \(K\). Replace one return in a string of \(R\)
+consecutive returns by the alternative. Complete the
+block using a common terminal path to its exit state,
+with \(L\) large and divisible by the relevant periods.
+The resulting value differences at block start \(i\)
+are
+\[
+                   \sum_{j=1}^R D_j b_j^i (b_j^K)^l,
+                  \qquad 0\le l<R.
+\]
+The coefficient \(D_j\) is nonzero for the chosen active
+mode. The Vandermonde adjugate gives an integer
+combination equal to a fixed nonzero multiple of \(b_j^i\).
+Take a common multiple \(\Delta>0\) over the finitely
+many witnesses. The triangle inequality with a pair
+of phases gives a deficit \(\gg\|\Delta b_j^i\alpha\|^2\)
+in the normalized twisted block count. The number of
+words in a block is uniformly bounded, so the constant
+can be chosen for all the active modes. Taking the
+largest deficit and reducing its coefficient by \(R\)
+gives the product bound
+\[
+                \prod_{b\in A(C)}
+                    \bigl(1-c\|\Delta b^i\alpha\|^2\bigr)
+\]
+for some \(c>0\). These entrywise bounds multiply along
+the description. In the integral we may replace
+\(\Delta\alpha\) by \(\alpha\) by Haar invariance.
+
+\paragraph{Hit patterns.}
+For any fixed small \(\theta>0\), descriptions spending
+more than \(\theta k\) positions outside maximal
+components have total normalized mass exponentially
+small, by the fixed Perron gap. For the others, take
+\(\delta_0>0\) small enough that two successive aligned
+indices with \(\|b^i\alpha\|\le\delta_0\) force compatible
+nearest integers, with ratio \(b^L\).
+If more than \(\theta k\) block-mode pairs fail this
+hit test, the moment integrand for that description is
+\(\ll \exp(-c'\theta t k)\) after normalization by its
+population. The other hit patterns have count
+\(\exp(O(\theta|\log\theta|k))\).
+For a given pattern and a given component and base, the
+first and last hit indices \(i_0,i_1\) give a union of
+\(\exp(O(\theta k+1))\) shifted grids with denominator
+\(b^{i_0}\) and tolerance \(O(b^{-i_1})\).
+In fact, for hits separated by a gap \(g\), the nearest
+integers obey \(m'=b^g m+e\) with \(O(b^g)\) choices
+of \(e\), and \(e=0\) on consecutive aligned hits.
+The total length of the gaps with misses is
+\(O(\theta k+1)\). Fixing the errors gives a fixed
+shift of \(b^{-i_0}\mathbb Z\).
+There are only finitely many component-base pairs.
+
+Compress the time outside the maximal components to
+obtain a time vector on their ordered list. The hit
+grid data differ from \eqref{eq:data} by
+\(O(\theta+1/k)\); the same bound applies to the
+lengths of omitted bands with no hits.
+Continuity of the minimum over partitions, and the
+bound on the cost of an omitted band, give cost at
+least \(\eta_\ell-O(\theta+1/k)\).
+Apply Theorem~\ref{thm:grid} to each choice of shifts,
+retaining every active mode in each component.
+Choose \(\theta\) small relative to \(\eps\) and
+then \(t\) large to absorb the miss terms and the
+discarded descriptions. Minkowski's inequality
+averages over the descriptions with their population
+weights. This proves the upper bound.
+With subexponential multiplicity, normalization
+from word counts to distinct values costs
+\(\exp(o(k))\) for each fixed even moment.
+The inserted family still has relative mass
+\(\exp(-o(k))\) on distinct values, with the same
+phase control. This proves the final assertion of
+Theorem~\ref{thm:word}.
+
+\section{Shared-prime loss and a prime application}
+
+Consider three successive components retaining precisely
+\(p,q,p\) respectively, with \(q>p\). Write
+\(r=\log_p q\) and let the internal times be \(x,y\).
+In \(\log p\) units the intervals are
+\([0,x],[rx,ry],[y,1]\). Put
+\[
+ g(x,y)=\sum_{\varpi\mid p}\log_p\varpi\,
+                   \min\{x\nu_\varpi(q),y\nu_\varpi(p)\}.
+\]
+Taking the minimum over the five partitions gives
+\begin{equation}\label{eq:three}
+ \min\{1+(r-1)(y-x),\ M,\ M+x-g(x,y)\},
+                      \qquad M=\max(1,ry).
+\end{equation}
+The partitions merging the first band with the second
+or the third cost at least the singleton partition.
+Only the merge of the last two bands can give a
+saving below one. Set
+\[
+       \kappa=\max_{0\le s\le1}\{g(s,1)-s\}.
+\]
+It is nonnegative and at most one. Because
+\(g(x,y)=y g(x/y,1)\) for \(y>0\), the minimum of
+\eqref{eq:three} over \(x,y\) is \(1-\kappa/r\), attained
+with \(y=1/r\) and \(x=sy\) for a maximizer \(s\).
+In particular a loss occurs precisely when
+\(\prod_{\varpi\mid p}\varpi^{\nu_\varpi(q)}>p\).
+Indeed \(g(s,1)\) is bounded by the normalized logarithm
+of this part of \(q\) times \(s\), with equality near zero.
+For \(p=2,q=6\) one has \(g(s,1)=s\).
+For \(p=2,q=12\) it is \(\min(2s,1)\), giving
+\(\kappa=1/2\) and a strict loss. Multiplicative
+independence alone therefore permits a loss.
+
+These profiles occur in a regular language with weights
+\(w_i=2(p^i+q^i)\). Use the two-digit return words
+\((q,0),(0,1)\) for a \(p\) stage and
+\((p,0),(0,1)\) for a \(q\) stage. Distinct two-digit
+markers with first digit larger than \(q\) enforce
+the order of the three stages, and a final digit \(1\)
+bounds the target values above and below by fixed
+multiples of \(q^k\). The three branching components
+have equal Perron root \(2^{1/2}\), and the two markers
+and final digit give the fixed length residue.
+The possible shorter lists, if used, occur in the
+closure of the three-stage time simplex. The exact
+exponent is \((1-\kappa/r)\log p\) by
+Theorem~\ref{thm:word}.
+
+\begin{corollary}\label{cor:goldbach}
+For all sufficiently large fixed \(a\), take
+\(p=2^a,q=6p\) in this language. For either binary
+digit-sum class modulo two and any ternary digit-sum
+class modulo three, the relative word mass of even
+targets with no expression as a sum of primes in
+those respective classes is \(O(q^{-\xi k})\) for
+some \(\xi>0\). There are exponentially many
+distinct successful even target values.
+\end{corollary}
+
+\begin{proof}
+Now \(g(s,1)=\min((1+1/a)s,1)\) and
+\(\kappa=1/(a+1)\). The normalized moment exponent
+relative to \(q^k\) is \((1-\kappa/r)/r\to1\).
+This is the small-loss input to the positive
+word-weight version of the sparse target transfer
+\cite[Corollary~3]{coprime}, based on \cite{sparse}.
+For clarity, the transfer is applied on the bounded
+number of dyadic windows containing the target range.
+Positive submeasures there have unnormalized even
+moments bounded by the full word measure. Windows
+of sufficiently small exponential weight can be
+discarded and the remaining normalization absorbed
+in the exponent loss. The integer compatibility
+mass has its usual lower bound away from exponentially
+small relative word mass by the same transfer.
+Finally the all-equal term in the moment gives
+\(\mu_k(n)^t\le\int|\widehat{\mu}_k|^t\).
+The good word mass tending to one must therefore
+occupy exponentially many distinct values.
+\end{proof}
+
+\paragraph{Special cases and relation to prior work.}
+For pairwise coprime bases the cost is at least the
+logarithm of the smallest maximal retained base.
+To see this, select the largest active base in each
+time part. A partition block in one base spans the
+corresponding disjoint time intervals, and a mixed
+block has gcd exponent zero, with end at least
+\(\log B\) times the total length of its time intervals.
+An eligible component using the smallest such
+largest base alone attains the bound \cite{allcoprime}.
+More generally, let \(B\) be the smallest, over maximal components,
+of their largest active base, using one for an empty set.
+Among the largest active bases, suppose that for each ordered
+pair of distinct bases \(b,b'\), the part of \(b\) supported
+on the primes of \(b'\) is at most \(B\).
+In a mixed partition block, take its earliest time part.
+The gcd exponent is at most its starting time times \(\log B\),
+by retaining the constraints from this base and a different base
+in that block. The end exponent is at least its latest time
+times \(\log B\). Each block therefore pays at least the total
+duration of its disjoint time parts times \(\log B\), and
+\(\eta_\ell=\log B\). In particular there is no loss for any
+finite order of two bases \(p<q\) if the part of \(q\) supported
+on the primes of \(p\) is at most \(p\). The three-stage example
+is a converse for the class of all such orders.
+
+When all the bases are powers of one integer,
+\(G_C\) is the earliest start, and the least
+partition cost is the measure of the union of the
+bands, by merging the overlapping intervals.
+Varj\'u uses place-dependent dual bases for the product
+form of the Subspace Theorem in a modular return problem
+\cite[Section~2]{varju}. The partition here comes from the
+flag of strongest real constraints on each exceptional
+subspace, and the common-shift lower bound realizes its cost. The finite arithmetic
+overlap cost persists for multiplicatively independent
+bases. This is a different quantity from the
+dimension of invariant-set slices or of projections
+of non-homogeneous self-similar measures
+\cite{GMR,shmerkinusuki}. The present estimates
+concern fixed finite collections of thin requirements
+whose start and end scales can vary with \(k\).
+
+\begin{thebibliography}{9}
+\bibitem{schlickewei} H. P. Schlickewei,
+\href{https://doi.org/10.4064/aa-31-4-389-398}
+{On products of special linear forms with algebraic coefficients},
+\emph{Acta Arith.} 31 (1976), 389--398.
+\bibitem{evertse} J.-H. Evertse,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}
+{The \(p\)-adic Subspace Theorem}, lecture notes, 2011.
+\bibitem{varju} P. P. Varj\'u,
+\href{https://doi.org/10.1007/978-3-031-05331-3_16}
+{On the multiplicative group generated by two primes in \(\mathbb Z/Q\mathbb Z\)},
+\emph{Analysis at Large}, Springer, 2022, 373--388.
+\bibitem{GMR} D. Glasscock, J. Moreira, and F. K. Richter,
+\href{https://doi.org/10.1112/jlms.12902}
+{Additive and geometric transversality of fractal sets in the integers},
+\emph{J. Lond. Math. Soc.} 109 (2024), e12902.
+\bibitem{shmerkinusuki} P. Shmerkin and S. Usuki,
+\href{https://arxiv.org/abs/2611.00962}
+{Markov-driven self-similar measures and non-homogeneous slicing},
+preprint (2026).
+\bibitem{allcoprime} Article 04 research record,
+\emph{High Fourier moments for arbitrarily switched coprime recurrence bases},
+3 December 2026, \texttt{coprime\_switching\_high\_moments.tex}.
+\bibitem{coprime} Article 04 research record,
+\emph{Sharp Fourier moments for three stages in coprime bases},
+3 December 2026, \texttt{coprime\_recurrence\_moments.tex}.
+\bibitem{sparse} Article 04 research record,
+\emph{Digit-restricted binary Goldbach on sparse target sets},
+3 December 2026, \texttt{sparse\_digit\_goldbach.tex}.
+\end{thebibliography}
+\end{document}

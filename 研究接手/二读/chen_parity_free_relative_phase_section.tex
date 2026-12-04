@@ -1,0 +1,590 @@
+\section{Relative phase transfer for cap words with uniform local gcd}
+\label{sec:chen-parity-free-relative-phase}
+
+Let \(\alpha=[0;c_0,c_1,\ldots]\) with \(1\le c_i\le A\).
+Suppose that there are fixed \(J_*,B_*,g\), with \(g\ge1\),
+such that
+\begin{equation}
+        \gcd(c_j,\ldots,c_{j+B_*-1})=g
+                         \qquad(j\ge J_*).
+ \label{eq:chen-uniform-local-cap-gcd}
+\end{equation}
+A fixed periodic cap word has this property with \(B_*\)
+its period length and \(g\) its cap gcd. The same holds
+with an arbitrary fixed finite prefix before that period.
+Write \(x_n=\{(n+1)\alpha/g\}\) and let \(d_g(t)\) be distance
+in the supremum norm to \(g^{-1}\mathbb Z^2\).
+This includes the one peak \(g=1\).
+
+\subsection{True tail charts and all-order contraction}
+
+\begin{lemma}
+\label{lem:chen-parity-free-tail}
+The two-word map of Lemma~\ref{lem:chen-arbitrary-word-exact-map}
+holds for every cap word \(c_i\ge1\).
+Its affine correspondence also gives the true suffix digits
+on the circle almost everywhere, in each pair of locked-word
+charts with fixed floor sheets and carry.
+Under \eqref{eq:chen-uniform-local-cap-gcd}, the reflected
+Haar phase at \(\alpha\) and at each reduced parameter
+\(\gamma_j=[0;1,c_j,c_{j+1},\ldots]\) satisfies, at every
+fixed \(s\ge2\),
+\begin{equation}
+ \sup_U\|F_{h,U}\|_{U^s(\mathbb T)}^{2^s}
+             \ll_{A,B_*,J_*,s} e^{-c_s h d_g(t)^2},
+ \label{eq:chen-parity-free-gowers}
+\end{equation}
+with constants uniform in \(j,h,U,t\).
+\end{lemma}
+
+\begin{proof}
+The signed error identities \(c_i e_i=e_{i-1}-e_{i+1}\)
+show that the finite sum \(\sum_i d_i(q_i\alpha-p_i)\)
+lies strictly between \(-\alpha\) and \(1-\alpha\).
+For the upper endpoint use \(d_0\le c_0-1\), followed
+by all even places, and for the lower endpoint use the
+odd places. Thus the numerator label is
+\(F_\alpha(n)=\lfloor(n+1)\alpha\rfloor\)
+also when \(c_0=1\) and \(q_0=q_1=1\).
+
+Fix a cut \(j\ge1\), put \(\beta=[0;c_j,c_{j+1},\ldots]\)
+and \(\gamma=\gamma_j=(1+\beta)^{-1}\).
+For a word of depth \(j\), let \(V,P,C\) be its denominator
+label, numerator label and digit sum.
+The suffix coordinates \((x,h)\) in the \(\beta\) basis
+have a lowest digit that is allowed to reach \(c_j\)
+precisely when the preceding low digit is zero.
+Adding the initial forced zero of \(\gamma\) identifies
+this relaxed suffix with an ordinary \(\gamma\)-word of
+value \(m=x+h\) and numerator label \(F_\gamma(m)=x\):
+\[
+ (q_{i+1}^{\gamma},p_{i+1}^{\gamma})
+                         =(q_i^\beta+p_i^\beta,q_i^\beta).
+\]
+Consequently, up to the locked digit count \(C\), the
+change of labels is the exact affine map
+\[
+ \binom{n}{F_\alpha(n)}
+  =\binom V P+
+    \begin{pmatrix}q_{j-1}&q_j-q_{j-1}\\
+                    p_{j-1}&p_j-p_{j-1}\end{pmatrix}
+                   \binom m {F_\gamma(m)} .
+\]
+The determinant has modulus one.
+If \(c_0=1\) and \(j=1\), the displayed matrix is the
+identity and the sole locked digit is zero.
+
+Put \(\kappa_j=e_{j-1}\) and \(\lambda_j=\kappa_j/\gamma\).
+The signed errors satisfy
+\begin{equation}
+ E^\alpha_{j+i}=(-1)^{j+1}\lambda_j E^\gamma_{i+1}
+                              \qquad(i\ge-1).
+ \label{eq:chen-parity-free-tail-errors}
+\end{equation}
+Indeed the two expressions equal
+\((-1)^j\kappa_j(\beta q_i^\beta-p_i^\beta)\).
+In the \(\gamma\) word, the maximal first active digit
+occupies \(0<\{(m+1)\gamma\}<1-\gamma\).
+To check the endpoints, the depth-two word \(c_j q_1^\gamma\)
+has terminal digit positive, and its true angle in \(m\gamma\)
+is
+\[
+ c_j(\gamma-1)+(-e^\gamma_2,e^\gamma_1-e^\gamma_2)
+               =(-\gamma,e^\gamma_1-\gamma).
+\]
+Here \(e^\gamma_1=1-\gamma\) and
+\(\gamma=c_j e^\gamma_1+e^\gamma_2\).
+Thus a positive terminal digit of the locked word imposes
+\(\{(m+1)\gamma\}>1-\gamma\), including the case \(c_j=1\)
+when only zero is allowed at that active position.
+
+The finite refinements on the two sides have the same
+terminal positivity and the same digit lists.
+Equation~\eqref{eq:chen-parity-free-tail-errors} maps the
+error sum and both true residual endpoints of each such
+refinement. It therefore identifies the corresponding
+real cylinders, including their reversal when applicable.
+This proves the circle statement by finite refinement
+away from their endpoints. On a fixed reflected floor-sum
+branch the two label vectors add to a fixed vector.
+Applying the same unimodular inverse to both legs gives
+one reflected tail target and one affine coordinate on
+the interval, exactly as in the two-word lemma.
+
+For the uniform estimate, apply B\'ezout's identity to each
+block of length \(B_*\) in \eqref{eq:chen-uniform-local-cap-gcd}.
+There are finitely many such words over \(1,\ldots,A\).
+Hence, in each block, there is an index \(i\) with
+\(\max_\ell\|c_i t_\ell\|\gg_{A,B_*}d_g(t)\).
+For the separation distance \(D_s\) in
+Theorem~\ref{thm:cap-marker-density-reflection},
+divide the late part into fixed intervals of length
+\(5(D_s+B_*)\). In each use four marker blocks of
+length \(B_*\) starting at offsets \(r(D_s+B_*)\),
+\(1\le r\le4\). They satisfy the prescribed gaps.
+Each interval has pairing volume bounded below by a
+constant depending only on \(A,B_*,s\).
+Apply the cap-marker bound and iterate.
+The fixed beginning of \(\alpha\), the possible beginning
+before \(J_*\) in any tail, and the single forced zero
+of \(\gamma_j\) remove only \(O(J_*+1)\) positions.
+This proves \eqref{eq:chen-parity-free-gowers}.
+\end{proof}
+
+The borrowing bridge in the cap-marker proof uses
+\(c_iq_i=q_{i+1}-q_{i-1}\), so one saturated place is
+separated from the next by a zero. Its smallest cap
+may be one. More explicitly the two complementary pairs
+at a near-zero target use
+\[
+\begin{array}{ll}
+ X^+=q_\ell,& H^+=c_{\ell+3}q_{\ell+3}+c_{\ell+1}q_{\ell+1},\\
+ X^-=q_\ell+q_{\ell+2},&
+ H^-=(c_{\ell+3}-1)q_{\ell+3}+c_{\ell+2}q_{\ell+2}
+                         +(c_\ell-1)q_\ell+q_{\ell-1}.
+\end{array}
+\]
+Both sums are \(q_{\ell+4}\) by the continuant recurrence.
+The first-leg minima equal \(\ell\), while the reflected
+minima are \(\ell+1\) and \(\ell-1\).
+Every saturated digit has its predecessor zero even if
+\(c_\ell=1\) or \(c_{\ell+3}=1\) deletes one term.
+In the signed cube difference the constant high-word
+and common remainder counts cancel. The only extra
+bridge term is \(c_\ell\) on the last reflected vertex.
+Exchanging the two sides gives the other axis.
+The interior active words have difference one until the
+carry, with difference \(1-c_i\) at the carried vertex.
+These tests give the same coefficient \(c_i\) with cap one.
+For the golden rotation the proof also follows from
+Theorem~\ref{thm:zeckendorf-all-order-reflection};
+every late window is an all-one window and \(\gamma_j=\alpha\).
+
+Unimodularity gives a linear form modulo \(g\)
+that takes value one on both convergent columns
+at positions \(J_*\) and \(J_*+1\).
+All later values are one by \(g\mid c_i\) and the
+continuant recurrence.
+For the correction formula see
+\eqref{eq:resonant-residue-identity}.
+Its finite earlier term is constant on a locked-word
+piece at depth \(j\ge J_*\).
+In the reduced parameter the two initial
+denominators are both one and every later cap is
+divisible by \(g\).
+Hence \(z_{\gamma_j}(m)\equiv m\pmod g\).
+This gives the exact \(g\)-colour on each fixed
+physical residue and chart, including the single
+colour when \(g=1\).
+
+\begin{corollary}[Localized Haar estimate]
+\label{cor:chen-parity-free-local-haar}
+Take a union of a bounded number of arcs of total measure
+\(\rho\le1/8\). Split by the two words at depth \(j\) with
+\(q_j\asymp_\alpha\rho^{-1}\), by the floor sheets for
+the two arguments, and by the carry.
+One may require \(j\ge J_*\) by changing the fixed
+comparison constants.
+For a piece \(I\) and a digit cutoff \(b\ge j\), put
+\(f_I(x)={\bf1}_I(x)\e(t\cdot Z_{b,N}(x))\), where the two
+circle digit sums \(Z_{b,N}\) are truncated below \(b\).
+For every fixed \(s\ge2\),
+\begin{equation}
+ \|f_I\|_{U^s(\mathbb T)}^{2^s}
+ \ll \rho^{s+1}(\log(3q_b))^{C_s}
+       \exp\left(-c_s d_g(t)^2\log(2+q_b/q_j)\right).
+ \label{eq:chen-parity-free-local-haar}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Each leg's low-word intervals have lengths comparable
+with \(q_j^{-1}\), so this partition has bounded size.
+Lift the supported cube vertices into the same representative
+of \(I\). On each two-face the alternating sum is an
+integer of modulus at most \(2|I|<1\), hence zero.
+These lifts are affine throughout the cube.
+By Lemma~\ref{lem:chen-parity-free-tail}, the change of
+angular scale is \(\lambda_j/g\asymp\rho\), and takes
+the phase to a constant times an interval-restricted
+reflected \(\gamma_j\)-phase of cutoff \(b-j+1\).
+Its denominator is comparable to \(q_b/q_j\).
+Indeed the original denominators are
+\(q_j q_i^\beta+q_{j-1}p_i^\beta\) at position \(j+i\),
+whereas the new denominators are \(q_i^\beta+p_i^\beta\)
+at position \(i+1\).
+The absolute change of the \(s+1\) independent variables
+is \(O(\rho^{s+1})\).
+Represent the resulting real supported cubes on a circle
+of fixed integer circumference greater than \(2(s+1)\).
+Haar pushforward leaves the \(U^s\) norm of the phase
+of period one unchanged.
+Multiplication by the interval cutoff is handled with a
+Fej\'er polynomial of height a fixed power of \(q_b\).
+Its absolute Fourier sum is logarithmic.
+Characters preserve the norm and a bounded error \(u\)
+satisfies \(\|u\|_{U^s}^{2^s}\le\|u\|_1\).
+Choosing that height sufficiently large and applying
+\eqref{eq:chen-parity-free-gowers} gives the result.
+\end{proof}
+
+\subsection{Actual Type I and Type II coefficients}
+
+\begin{theorem}
+\label{thm:chen-parity-free-relative-phase}
+Under \eqref{eq:chen-uniform-local-cap-gcd}, the relative
+Type I assertions of
+Theorems~\ref{thm:chen-relative-type-one-arc} and
+\ref{thm:chen-relative-high-type-one}, the relative
+unit full-square assertion of
+Theorem~\ref{thm:chen-conditioned-unit-square}, and the
+relative nested assertion of
+Theorem~\ref{thm:chen-conditioned-nested-high} hold with
+their stated numerical ranges and coefficient dependence.
+Their decay is measured by the same \(d_g(t)^2\).
+In particular, for the original four true sieve terms,
+on a retained angular piece
+\(|I|\ge N^{-10^{-10}} k^{-B_0}\) with the original
+cutoff \(P_0=\rho^{-2}k^{C_0}\), the Fourier contribution
+away from peak squares of radius
+\(c_\chi k^{-1/4}/\log(3k)\) is
+\(O_D(|I|{\cal L}_{N,g}k^{-D})\) for every fixed \(D\).
+Here \(c_\chi>0\) is any fixed constant.
+The statement concerns the actual cutoff weights and
+permits the original independent physical intervals and
+the fixed admissible class \(b\bmod g\).
+\end{theorem}
+
+\begin{proof}
+We verify the inputs to the four dispersion proofs.
+Their analytic cutoff heights and inequalities are
+unchanged. Bounded caps give
+\(q_{i+2}\ge2q_i\),
+\(e_i>2e_{i+2}\), a bounded ratio of consecutive
+denominators, and \(e_{i-1}\asymp q_i^{-1}\).
+For the usual \(\alpha\) error coordinates and
+\(\theta=\alpha/g\), the geometry uses
+\[
+ \|a\theta\|\gg_{\alpha,g}|a|^{-1},\qquad
+  (Lq_i)^{-1}\ll_A |h_1E_i+h_2E_{i-1}|
+                \ll_A L/q_i
+\]
+for nonzero error vectors of height \(L\).
+The second uses the bounded complete quotient and
+its badly approximable constant.
+These estimates hold uniformly at all relevant depths
+after the first two places.
+
+The determinant in the true-word detector is exactly one.
+Its height-independent angle bound follows from
+\(q_i e_{i-1}+q_{i-1}e_i=1\) and \(e_i<e_{i-1}\).
+A true low word can have two possible terminal states;
+its residual interval has exactly the endpoints used
+in Lemma~\ref{lem:shared-two-guards}.
+The lower integer guard uses the fibre lengths \(q_i\)
+and \(q_{i-1}\).
+The upper guard uses
+\(\sum_{\ell\ge b}c_\ell e_\ell=e_{b-1}+e_b\).
+These identities include cap one.
+For both guards, placing a denominator at a prescribed
+height changes the height by at most a factor \(A+1\).
+If \(d_g(t)^2\log X\) exceeds a sufficiently large
+multiple of \(\log\log(3X)\), a window enlargement
+\(X^\zeta\) with \(\zeta\) proportional to \(d_g(t)^2\)
+contains all the requisite guard places. Below this range
+the original positive angular bound supplies the
+conclusion with a logarithmic factor.
+For the paired high mask the first low label is below
+\(q_{a-1}\), and the nonnegative second displacement is
+smaller than \(q_a-q_{a-1}\).
+The exact bound
+\[
+              q_a-q_{a-1}
+              =(c_{a-1}-1)q_{a-1}+q_{a-2}\ge q_{a-2}
+\]
+is valid even when the first coefficient vanishes.
+The first and second words therefore have the required
+genuine zero windows. The last zero mask remains a union
+of \(q_a\) equal-width true columns for \(V<q_a\).
+Their translates by \(V\alpha\) have comparable minimum
+spacing and maximum gap \(q_a^{-1}\); lifting to
+\(x=\{(n+1)\alpha/g\}\) changes only fixed constants.
+The addition of \(\mathcal B\) retains \(\asymp\rho q_a\)
+full columns and \(O(1)\) end pieces.
+All these levels tend to infinity within the proofs,
+so \(q_0=q_1=1\) introduces no exceptional window.
+
+For relative Type I the only progression slope of the
+ordinary angle is \(d\theta\).
+The product-label grouping and its short-divisor bound
+require precisely the displayed bad approximation.
+The angular weight stays at each vertex when the
+long progression is padded and when the two guards
+remove the assigned window phases.
+The normalized moving angle has mass \(\rho\beta_i\)
+for a zero detector of Haar mass \(\beta_i\).
+The localized autocorrelation identity at the final
+direction now uses
+\eqref{eq:chen-parity-free-local-haar}, with the same
+epoch widths and \(\zeta\) proportional to \(d_g(t)^2\).
+The single-difference proof uses its \(s=2\) version.
+The loss in the last column sampling is absorbed by
+reducing the proportionality constant in \(\zeta\).
+
+In the unit square the opened short pair is \(m,m+dr\)
+and the inner coordinate moves by \(d\).
+The first two ordinary angular slopes are \(dm\theta\) and
+\(d(m+dr)\theta\).
+With a first detector the entire slope is
+\[
+ dm\bigl(\mathbf h\cdot(E_i,E_{i-1})
+                      +(\ell_1+\ell_2)\theta\bigr)
+                     +d^2r\ell_2\theta .
+\]
+In the nested square write \(e_1,e_2\) for the two
+inner moduli, \(g_0=(e_1,e_2)\), \(o'=o g_0\),
+and \(f_i=e_i/g_0\).
+A compatible pair has \(m'=m+o'u'\), and the true
+joined step is \(v=o'f_1f_2\).
+The nested slope is
+\[
+ vm\bigl(\mathbf h\cdot(E_i,E_{i-1})
+                       +(\ell_1+\ell_2)\theta\bigr)
+                       +(o')^2 f_1 f_2 u'\ell_2\theta .
+\]
+In both tests a nonzero \(\ell_1+\ell_2\) is a real
+perturbation of a bad-approximable ordinary frequency.
+A vanishing first coefficient with \(\mathbf h=0\)
+leaves exactly the quadratic opposing-angle term.
+For the two-detector tests the coefficients are
+\(g(\mathbf h+\mathbf h')\cdot(q_i,q_{i-1})+\ell_1+\ell_2\)
+and \(g\mathbf h'\cdot(q_i,q_{i-1})+\ell_2\).
+The original \(L^2\ll q_i\) argument rules out a false
+zero in those coefficients by the displayed
+error and ordinary-frequency estimates.
+These identities use positive integer caps and the
+respective denominator and error recurrences.
+The two next masks use the same original physical
+steps after fixing a second move.
+The geometric kernels therefore retain their static
+powers and their independence from the progression start.
+The first short difference in the nested argument
+uses the same two-angle discrepancy at \(H_0\), so
+its relative carry cost still uses \(\rho^2 K\).
+
+On the retained rows the successive conditional laws
+have Haar masses \(\rho^2\beta_i\).
+The final normalized squared base integral has the
+factor \(\rho^{-2}\), the number of last columns the
+factor \(\rho^{-1}\), and the preceding direction
+densities one factor \(\rho^{-1}\) each.
+Equation~\eqref{eq:chen-parity-free-local-haar}
+cancels exactly those factors, at order one more
+than the number of directions.
+For example, with \(k_0\) later windows the nested
+normalization is \(\rho^{-(k_0+3)}\) at order \(k_0+2\).
+The last separated-sampling loss in the cube bound
+is \(((Q+q_a)/q_a)^{1/3}\).
+Its numerator is the actual terminal cutoff \(Q\)
+and its denominator the lower augmented endpoint \(q_a\).
+Thus \((Q+q_a)/q_a\ll_A X^\zeta\), up to the fixed
+rounding factors. Since \(Q/q_j\gg X^\eta\) for a
+fixed \(\eta>0\) in each argument, the contraction
+provides \(\exp(-c\eta d_g(t)^2\log X)\) before the
+fixed roots. Choose the coefficient of \(d_g(t)^2\)
+in \(\zeta\) small enough to absorb \(X^\zeta\).
+This supplies the phase gain at the original depths,
+uniformly for all suffix starting indices.
+The positive divisor moments, clipping, and original
+unit and nested leading coefficients have the same
+bounds because their progressions involve only
+\(\theta\) and the unchanged physical variables.
+This proves the four asserted relative estimates.
+
+For the arithmetic application let \(N\) be even and
+\((b(N-b),g)=1\).
+A prime dividing \(g\) cannot occur in a relevant
+sieve modulus on the chosen physical class.
+In a prime term join \(n\equiv N\bmod k_{\rm sieve}\)
+to \(n\equiv b\bmod g\). Here \(k_{\rm sieve}=d\) or \(qd\),
+with \(q\) the distinguished prime.
+In each genuine switch use the original variable \(v=rst=N-n\).
+The upper-sieve term tests \(v\equiv N\bmod d\) and
+the imposed class becomes \(v\equiv N-b\bmod g\).
+The angular interval is translated and reflected.
+These unit conditions hold on the physical product
+before any angular rescaling.
+When opening nested prime pairs with \(k_{\rm sieve}=oe_i\),
+both target residues reduce to \(N\) modulo \(o(e_1,e_2)\)
+and to \(b\) modulo \(g\). Their agreement modulo
+\(go(e_1,e_2)\) is what makes \(m'-m\) a multiple of
+that same modulus in the CRT step.
+The fixed factor \(g\) can be put into the common outer
+factor without changing which variables the long
+coefficient depends on.
+When \(g=1\) this condition contributes a single class.
+These facts preserve the true Rosser support, signs,
+and coefficient dependence in every branch.
+The original cutoff \(P_0\) and all unit and nested
+scale margins remain valid. In particular the unit
+short length is at least \(N^{.33199}\), and for
+the nested branches one may take \(\varepsilon=.00009\).
+The bounds \(10^{-10}<.33199(1-.9998)/600000\) and
+\(10^{-10}<.00009/600000\) absorb logarithmic trimming
+of the arcs. The long Type I bound uses its stated
+\(2\cdot10^{-10}\) exponent.
+Thus the application of
+Theorem~\ref{thm:chen-fixed-power-exact-sieve}
+to the far integral works with these relative phase
+bounds. Indeed its far suppression is
+\(\exp(-c\sqrt{k}/(\log(3k))^2)\).
+Prime-power deletion and the fixed-power physical
+exceptions do not affect the angular relative scale.
+The physical \(N/P_0\) truncation error when converting
+the sieve to actual representations is the same as
+in that theorem and is paid separately from this
+Fourier statement.
+\end{proof}
+
+\subsection{Prefix density and permitted cuts}
+
+\begin{lemma}\label{lem:chen-prefix-density-tail}
+Suppose \(1\le c_i\le A\), with \(A\ge2\), and suppose
+that \(g\mid c_i\) past a fixed index \(J_*\).
+For every prime \(p\le A\) assume
+\[
+ \delta_p=\liminf_{b\to\infty}b^{-1}
+       \#\{J_*\le i<b:p\nmid c_i/g\}>0 .
+\]
+Put \(\delta=(16A)^{-1}\min_{p\le A}\delta_p\).
+Uniformly for every large \(b\), \(0\le j\le\delta b\)
+and \(t\in\mathbb T^2\), the reflected Haar phase
+using positions \(j,\ldots,b-1\) in the true reduced
+parameter \(\gamma_j\) has its \(U^s\) power bounded by
+\[
+ C_s\exp(-c_s b\,d_g(t)^2),\qquad s\ge2.
+\]
+The same holds for the original phase at \(j=0\).
+The integer cube estimate for the reduced parameter on an
+interval of length \(H\) uses the same bound whenever
+its witness cutoff corresponds to an original depth
+\(b\) with \(j\le\delta b\). Its additional
+normalized error is \(O_s(H^{-1/2})\).
+\end{lemma}
+
+\begin{proof}
+For a large \(b\) take all values of \(c_i/g\) occurring
+at least \(2\delta b\) times among \(J_*\le i<b\).
+For each prime \(p\le A\), at least \(8A\delta b\)
+indices satisfy \(p\nmid c_i/g\).
+The omitted values account for fewer than \(2A\delta b\)
+indices in total. Thus the retained set has gcd one.
+A B\'ezout combination with coefficients bounded in terms
+of \(A\) supplies a retained value \(a\) with
+\(\max_{\ell=1,2}\|ga t_\ell\|\gg_{A,g}d_g(t)\).
+The corresponding cap still occurs at least \(\delta b\)
+times after \(j\).
+Ignore the fixed leading places of the reduced expansion
+and split into complete blocks of fixed length
+\(\lceil24D_s/\delta\rceil\), with \(D_s\) as in
+Theorem~\ref{thm:cap-marker-density-reflection}.
+Discarding the incomplete block and the blocks with
+fewer than \(6D_s\) occurrences leaves \(\gg_{A,\delta,s}b\)
+blocks. Each such block contains four separated interior
+occurrences after trimming both ends and choosing greedily.
+Their child-volume factors have a fixed positive lower
+bound because the caps are bounded.
+The cap-marker theorem now gives the stated contraction.
+Its integer argument uses the same selected blocks up to
+the witness cutoff, a convergent \(\asymp\sqrt H\)
+in the reduced system, and discards the original boundary
+boxes with relative cost \(O_s(H^{-1/2})\).
+\end{proof}
+
+\begin{corollary}\label{cor:chen-prefix-density-relative-phase}
+Under the hypotheses of Lemma~\ref{lem:chen-prefix-density-tail},
+the original four signed sieve terms have the far-frequency
+bound of Theorem~\ref{thm:chen-parity-free-relative-phase}
+on retained pieces of arcs of total length
+\(\rho\ge N^{-s_*}\), where one can take
+\[
+ s_*=\min\left(10^{-10},
+      \frac{\delta (6\cdot10^{-10})\log 2}{8\log(A+1)}
+              \right).
+\]
+All the original \(g\)-admissible residue classes, progression
+intervals and switch cutoffs are retained. For \(g=1\) no
+eventual divisibility condition is needed.
+\end{corollary}
+
+\begin{proof}
+In the actual application the small Type~I range uses
+\(\nu=2/5\) and \(R=\lfloor N^{1/10}\rfloor\) as the
+first shift height, hence \(q_b\gg N^{1/10}\).
+For long Type~I, \(q_b\asymp T^{.001}\) and
+\(T\gg N^{.0002}\). The unit Type~II terminal denominator
+is \(\asymp T^{2\cdot10^{-9}}\) with
+\(T\gg N^{.33199}\). The nested Type~II denominator is
+\(\asymp N^{9\cdot10^{-10}}\).
+Thus all four Haar cutoffs have \(q_b\ge N^{6\cdot10^{-10}}\)
+for sufficiently large \(N\).
+For a retained piece the locking depth is at most
+\(2(s_*\log N+O(\log\log(3N)))/\log 2+O(1)\).
+Since \(q_b\le(A+1)^b\), the displayed choice ensures
+\(j\le\delta b\).
+Lemma~\ref{lem:chen-prefix-density-tail} therefore supplies
+the same phase contraction in the terminal Haar bound.
+The preceding progression tests and guards depend on
+positive bounded caps only. In particular no other
+window invokes the phase-marker estimate.
+\end{proof}
+
+\subsection{An obstruction to using only prefix density}
+
+Fix a prescribed power \(s_0>0\).
+Choose \(0<s'<s_0\) in the fixed-power range of the
+pure linear arc comparison.
+Take a bounded cap sequence consisting of successive
+blocks \(1^{L_i}2^{C L_i}\), where \(C>4/s'\) is a fixed
+positive integer and
+\(L_i/\sum_{h<i}(1+C)L_h\longrightarrow\infty\).
+The cap one has lower density at least \(1/(1+C)\)
+in prefixes. In particular the global cap-density test
+has gcd one.
+Let \(j_i\) start the \(i\)-th all-two block, and let
+\(k_i\) be its endpoint. Choose an even \(N_i<q_{k_i}\)
+with \(N_i\asymp q_{k_i}\).
+The two depth-\(j_i\) true partitions and the carry
+split the circle into \(O(q_{j_i})\) pieces.
+Some piece has length \(\asymp q_{j_i}^{-1}\).
+Taking an interior subarc \(I_i\) of comparable length
+gives \(\rho_i\ge N_i^{-s'}\) for all large \(i\):
+\(q_{j_i}\le 3^{j_i}\),
+\(q_{k_i}\ge2^{C L_i}\), and \(j_i\sim L_i\).
+
+On \(I_i\), all nonzero digits after the two locked
+words come from the even block.
+The exact reduced \(\gamma_{j_i}\)-words have denominator
+weights \(q^\gamma_{h+1}\equiv1\pmod2\) on every
+such active position, by the leading forced zero and
+the even-cap recurrence.
+Their reduced labels add to a fixed \(M_i\).
+Consequently the original phase at \(t=(1/2,1/2)\) is
+pointwise
+\[
+             (-1)^{\,C_{I_i,1}+C_{I_i,2}+M_i}.
+\]
+Even the bare conditional integer transform therefore
+has absolute size \(\asymp \rho_iN_i\).
+The pure linear arc comparison makes the original
+signed Chen transform at this phase equal up to sign
+to its zero-mode angular mass
+\(\gg\rho_i{\cal L}_{N_i,1}\).
+This uses only bounded type for the pure linear
+angles and the original zero-mode sieve mass.
+Thus the harmonic is a genuine extra relative peak
+on fixed-power arcs even though the global prefix
+cap-density condition with gcd one holds. The example
+depends on \(s_0\) through its lower density. It rules out
+a uniform choice of the fixed-power threshold from
+positivity of prefix density alone.

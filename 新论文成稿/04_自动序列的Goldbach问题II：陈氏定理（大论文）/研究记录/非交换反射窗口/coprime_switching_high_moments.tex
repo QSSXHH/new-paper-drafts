@@ -1,0 +1,566 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\title{High Fourier moments for arbitrarily switched coprime recurrence bases}
+\author{Research note for Article 04}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the sharp high Fourier moment exponent of the
+word-count measure for regular languages evaluated by sums
+of powers of pairwise coprime integers. Each maximal-growth
+component may retain several recurrence modes. The exponent
+is the smallest, over these components, of the logarithm of
+its largest retained base, and is independent of the order
+of the components. To bound the Fourier hit sets, we
+difference two points in several shifted rational grids
+at once. The \(p\)-adic Subspace Theorem reduces a putative
+near coincidence to fixed rational relations. Coprimality
+separates these relations by base, and within each base
+the consecutive errors decrease on different scales.
+This excludes a large set of distances. A covering argument
+then recovers the ambient slow-base rate for arbitrary finite
+switching. An example gives a weighted binary prime
+representation theorem using three nearby coprime bases.
+\end{abstract}
+
+\section{Statement}
+
+Fix pairwise coprime integers \(\beta_1,\ldots,\beta_R\ge2\)
+and nonzero integers \(c_1,\ldots,c_R\). Let
+\[
+                         w_i=\sum_{j=1}^R c_j\beta_j^i .
+\]
+Use a fixed regular language in a finite alphabet of integer
+digits, read from low positions to high. The value of a word
+\(d_0\ldots d_{k-1}\) is \(\sum_{i<k} d_i w_i\).
+Write \(N_k\) for the number of accepted words of length \(k\).
+For \(N_k>0\), let \(\mu_k\) be their uniform probability
+pushed forward under the value map, counting representations.
+Our notation is
+\(\widehat{\mu}_k(\alpha)=\sum_n\mu_k(n)\e(n\alpha)\), with
+\(\e(y)=\exp(2\pi\mathrm i y)\).
+
+We use the component description and the return criterion in
+\cite{spectral,mixed}. Trim a deterministic finite automaton
+to its accepting paths and fix a common multiple \(H\) of
+the cyclic component periods. In a length residue \(\ell\bmod H\),
+a component is eligible if some accepted path of length in
+that residue visits it. Assume the largest eligible adjacency
+Perron root \(\lambda_\ell\) exceeds one. The eligible components
+with that root will be called maximal.
+Let \(A(C)\) consist of the bases for which some two same-length
+returns to the same state of \(C\) have different base values
+in that base. Equivalently, the edge digit in \(C\) fails the
+scalar return potential test for that base. When a base is
+absent from \(A(C)\), fixing both endpoints and the internal path
+length fixes its contribution in that mode.
+Set
+\[
+             B_\ell=\min_{C\ {\rm maximal}}\max A(C),
+\]
+where the maximum of an empty set is one.
+
+\begin{theorem}[Sharp exponent without a restriction on the order of the bases]\label{thm:main}
+For every \(\eps>0\) and all sufficiently large fixed even \(t\),
+as \(k\equiv\ell\bmod H\) tends to infinity,
+\[
+         \int_\T|\widehat\mu_k(\alpha)|^t\,d\alpha
+                           \ll_{\eps,t} B_\ell^{-(1-\eps)k}.
+\]
+For every fixed even \(t\ge2\) the same integral is
+\(\gg_t B_\ell^{-k}(1+k)^{-A t}\) for a fixed \(A\).
+Consequently the limiting high-order exponent is \(\log B_\ell\).
+It is also the exponent for uniform measure on distinct values
+if the maximal representation multiplicity per value is
+\(\exp(o(k))\).
+\end{theorem}
+
+Here the limiting high-order statement means that the two iterated
+limits obtained by taking the lower and upper \(k\)-limits of
+\(-k^{-1}\log\int|\widehat\mu_k|^t\) and then taking \(t\to\infty\)
+through even integers coincide.
+
+\section{Simultaneous shifted grids}
+
+Fix a reference base \(B>1\). Consider a bounded number of
+requirements on a real variable \(x\in[0,1]\).
+One requirement is
+\begin{equation}\label{eq:req}
+ {\rm dist}(x,u_i+\beta_{r(i)}^{-m_i}\mathbb Z)
+                      \le C_0 B^{-v_i k},
+ \qquad u_i\in\mathbb R,\quad m_i\in\mathbb Z_{\ge0}.
+\end{equation}
+Associate to it the frequency interval
+\([u_i',v_i]\), where \(u_i'=m_i\log_B\beta_{r(i)}/k\).
+The shifts \(u_i\) play no role in these interval endpoints.
+Within each base assume the intervals have disjoint interiors,
+enumerated in increasing order. End exponents can be real,
+since one can relax any of the tolerances in \eqref{eq:req}.
+
+\begin{lemma}[Distance exclusion from several coprime grids]\label{lem:exclusion}
+Fix a positive margin \(\delta\) and bounded intervals as above,
+all of length at least \(\delta\). Let \(M=\max_i v_i\).
+For all sufficiently large \(k\), two points satisfying
+\eqref{eq:req} cannot have a difference \(h\) with
+\(|h|=B^{-zk}\) and
+\begin{equation}\label{eq:forbid}
+ z\ge\delta,\qquad z\le\min_i v_i-\delta,\qquad
+ z\ge M-\sum_i(v_i-u_i')+\delta .
+\end{equation}
+The threshold is uniform in the exponents in a bounded range
+and in the shifts, for fixed \(\delta,C_0\) and bound on
+the number of intervals. It need not be effective.
+\end{lemma}
+
+\begin{proof}
+Subtract the rational centers for the two points.
+The shifts cancel, giving a rational \(a_i/\beta_{r(i)}^{m_i}\)
+within \(2C_0 B^{-v_i k}\) of \(h\).
+All these rationals are nonzero by \eqref{eq:forbid}.
+In the list for each base, if consecutive approximants are
+equal, merge the corresponding intervals. The earlier
+denominator still applies and the later tolerance can be used.
+The allowed length sum only increases, the largest end stays
+the same, and each merged interval still has length at least
+\(\delta\). Thus the hypotheses hold after every merger.
+The remaining consecutive approximants within each base differ.
+If only one requirement remains, \eqref{eq:forbid} puts the
+difference strictly between its tolerance and grid spacing,
+which is impossible for large \(k\).
+
+Use the remaining denominators \(d_i=\beta_{r(i)}^{m_i}\)
+and let \(D\) be their least common multiple.
+Form the integer coordinates
+\[
+                           X_i=D a_i/d_i .
+\]
+Use the prime-adic Subspace Theorem of Schlickewei
+\cite[Theorem 4.1]{schlickewei}, in its product form
+for primitive integer vectors as stated in
+\cite[Theorem 1.1]{evertse}.
+At every finite prime dividing the chosen bases take the
+coordinate forms. At the real place take one coordinate
+\(X_{i_*}\) with \(v_{i_*}=M\), and the differences
+\(X_i-X_{i_*}\) for all the other coordinates.
+These are independent linear forms at their respective places.
+
+The product of the finite absolute values of the coordinates
+is at most \(\prod_i d_i/D^J\), where \(J\) is their number.
+At the real place the first form has size \(O(D|h|)\)
+and the remaining forms have sizes \(O(D B^{-v_i k})\).
+Multiplication gives
+\[
+                        O\bigl(B^{(M-\sum_i(v_i-u_i')-z)k}\bigr)
+                                          \ll B^{-\delta k}.
+\]
+After dividing the coordinates by their greatest common
+divisor, the product over the selected places cannot increase,
+by the product formula for a rational integer.
+The height of the primitive vector is at most \(B^{C_1 k}\)
+for some fixed \(C_1\). Therefore the Subspace Theorem puts
+the vector in one of finitely many proper rational subspaces.
+There are finitely many choices of the form system, since the
+number of coordinates is bounded and the anchor is one of them.
+
+We now exclude each fixed nonzero rational relation supplied
+by such a subspace. Multiply its coefficients by a fixed
+denominator to make them integers, and divide the relation
+by \(D\). It is then a sum by bases of rationals with
+pairwise coprime denominators between the base groups.
+Since the whole sum is zero, each grouped sum is an integer.
+Each is \(O(|h|)\) and hence is zero for large \(k\).
+Inside one base group, the sum of the coefficients must
+vanish as well. Otherwise the leading term, a nonzero
+integer multiple of \(h\), exceeds the errors by the
+margin in \eqref{eq:forbid}.
+
+Write the remaining relation in that group by summation
+by parts in the consecutive rational differences.
+If two adjacent centers \(z_i,z_{i+1}\) have their
+increasing denominators \(d_i,d_{i+1}\) in that base,
+then their nonzero difference has magnitude at least
+\(d_{i+1}^{-1}=B^{-u_{i+1}'k}\).
+Every later consecutive difference is
+\(O(B^{-v_{i+1}k})\), since the later intervals start
+after this interval ends. Therefore the first nonzero
+term of the summation-by-parts relation dominates all
+later terms. This uses \(v_{i+1}-u_{i+1}'\ge\delta\)
+and the fixed relation coefficients.
+All those coefficients must vanish, contradicting
+a nonzero rational relation. This proves the lemma.
+\end{proof}
+
+\section{Covering from the distribution of frequency intervals}
+
+Let \([0,1]\) be partitioned into finitely many consecutive
+time intervals, each assigned a scale \(\lambda\ge1\)
+from a fixed finite list. The intervals assigned the same
+base have the same scale, and their dilates by that scale
+are the frequency intervals. With \(m(u)\) their
+multiplicity, put
+\[
+ A_*=\int_0^\infty m(u)\,du,\qquad
+ D(t)=\max_{s\ge t}\int_t^s (m(u)-1)\,du .
+\]
+The maximum includes \(s=t\), so \(D(t)\ge0\).
+Both the support of \(m\) and the nonzero set of \(D\)
+lie in a fixed bounded interval. Define \(U\) by taking
+all covered frequencies \(m(t)\ge1\) and also the
+uncovered frequencies for which \(D(t)>0\).
+
+\begin{lemma}[Length and finite-scale exclusion]\label{lem:cover}
+One has \(|U|\ge1\).
+For every fixed \(\eps>0\), one can choose a finite union
+of closed subintervals of \(U\), of total length at least
+\(1-\eps\), with this property. Intersect the shifted
+grid neighborhoods corresponding to the frequency intervals
+as in \eqref{eq:req}. For all sufficiently large \(k\),
+no real difference between two points of the intersection
+has its normalized logarithmic size in the chosen union.
+The conclusion is stable if immediately adjacent time
+parts in the same base stay in their order and the
+actual endpoints of all frequency intervals are sufficiently
+close to the ideal ones. These margins, the number of
+intervals and the threshold can be chosen uniformly
+over all partitions into a fixed bounded number of
+parts from the scale list.
+\end{lemma}
+
+\begin{proof}
+The function \(D\) is piecewise linear and continuous.
+On the open set \(D>0\) its derivative is \(1-m\)
+apart from breakpoints. When \(m\ge2\), one has \(D>0\)
+in the interior of the corresponding intervals.
+Integrating the derivative, using that \(D\) eventually
+vanishes, gives
+\[
+             |U|=\int_0^\infty m(u)\,du-D(0).
+\]
+For each scale \(\lambda\), let \(T_\lambda\) be its
+assigned time set. Thus
+\(A_*=\sum_\lambda\lambda|T_\lambda|
+      =1+\sum_\lambda(\lambda-1)|T_\lambda|\).
+For \(s\in[0,1]\), the prefix multiplicity satisfies
+\[
+ \int_0^s m(u)\,du
+     =\sum_\lambda \lambda |T_\lambda\cap[0,s/\lambda]|
+     \le s+\sum_\lambda(\lambda-1)|T_\lambda|.
+\]
+For \(s\ge1\), the same upper bound follows from its
+bound \(A_*\). Therefore \(D(0)\le A_*-1\).
+
+To get a uniform finite-scale version, first fix an
+ideal time partition. Ignore the endpoints of all
+frequency intervals and the point zero.
+For an exponent in the interior of a covered interval,
+a difference between two grid points is either zero or
+at least one grid spacing. This rules out the given
+exponent with any fixed positive margin from the endpoints,
+since the tolerance is exponentially smaller than that
+difference. In an uncovered open interval with \(D(t)>0\),
+there is \(s>t\) for which
+\[
+                         \int_t^s m(u)\,du > s-t .
+\]
+Retain all future frequency intervals cut off at \(s\)
+and discard the empty ones. If the last end of the
+retained intervals is \(M\le s\), this gives the
+strict inequality \(M-\sum_i(v_i-u_i')<t\).
+All retained intervals start strictly after \(t\) and
+have positive length. Thus \eqref{eq:forbid} holds
+with a positive margin in a neighborhood of this exponent.
+Truncating a band only relaxes its tolerance, so
+Lemma~\ref{lem:exclusion} applies.
+
+The covered interiors and the successful uncovered pieces
+therefore have open neighborhoods with those strict
+margin conditions, except at finitely many endpoints.
+Choose finitely many separated closed subintervals from
+these neighborhoods with total length at least \(1-\eps\).
+They can be subdivided so one test and, where used, one
+fixed cutoff \(s\) suffice on each piece.
+All the strict inequalities persist on a neighborhood
+of the time partition. For the family of all partitions
+with a fixed scale sequence, allow zero lengths. Its time
+simplex is compact. A finite subcover gives the required
+uniform choice of margins and bounds. The number of
+possible scale sequences is finite. This also accounts for
+small perturbations of the interval endpoints. A
+zero-length part has no coverage requirement and
+never enters a selected test.
+\end{proof}
+
+Suppose \(E\subset[0,1]\) has forbidden difference exponents
+on \(J\) separated closed intervals
+\([\alpha_j,\beta_j]\), ordered from left to right.
+At the \(j\)-th step, in each previous covering interval,
+take a maximal subset of points separated by
+\(B^{-\beta_j k}\). The forbidden distances make
+the selected points more than \(B^{-\alpha_j k}\)
+apart. If the previous length was \(O(B^{-\beta_{j-1}k})\),
+there are \(O(B^{(\alpha_j-\beta_{j-1})k})\)
+such points and balls of radius \(B^{-\beta_j k}\)
+around them cover the part of \(E\).
+Starting with \(\beta_0=0\), this proves
+\begin{equation}\label{eq:multiscale-cover}
+                |E|\ll_J B^{-k\sum_{j=1}^J(\beta_j-\alpha_j)} .
+\end{equation}
+In particular the intersection in Lemma~\ref{lem:cover}
+has measure \(O_\eps(B^{-(1-\eps)k})\).
+
+\section{From grid constraints to the word moments}
+
+Here we prove Theorem~\ref{thm:main}. The case \(B_\ell=1\)
+has a trivial upper bound, so first take \(B=B_\ell>1\).
+Fix a length residue and assign to every maximal
+component its largest retained base, which is at least \(B\).
+
+Use path descriptions by ordered components, entry and
+exit states, crossing edges and residence times. The
+periodic Perron estimates as in \cite{mixed,coprime} give
+\[
+            \lambda_\ell^k\ll N_k\ll (1+k)^A\lambda_\ell^k .
+\]
+For fixed small \(\theta>0\), paths spending at least
+\(\theta k\) internal positions outside maximal components
+account for \(O(N_k\exp(-c_\theta k))\) words.
+This follows from the fixed strict gap in Perron roots.
+It is also valid if no smaller cyclic component is visited,
+when such paths are absent at large \(k\).
+
+Choose a common block length \(L\) divisible by \(H\),
+and mark each aligned length-\(L\) block wholly inside a
+maximal component in a retained description. A fixed
+multiple of \(\beta^i\) for the component's assigned base
+\(\beta\) can be extracted as an integer combination of
+equal-length word differences starting at the block index
+\(i\). We recall the argument.
+An equal-length return witness for this base can be
+transported to every state in the component. Pad the pairs
+to a common large length \(K\) divisible by the periods.
+Use \(R\) copies of a baseline return and replace one
+copy at a time, with a common terminal connection inside
+the marked block. The differences have the shape
+\[
+ \sum_{j=1}^R D_j \beta_j^i(\beta_j^K)^l,\qquad 0\le l<R ,
+\]
+where \(D_j\) in the assigned mode is nonzero. The
+integer Vandermonde adjugate isolates that mode.
+One can take a common positive integer multiple
+\(\Delta\) over all finitely many witnesses.
+As in \cite{mixed}, grouping one pair of terms in the
+triangle inequality shows that the modulus of the
+twisted block entry is at most its ordinary count
+times
+\[
+                     f(\Delta \beta^i\alpha),\qquad
+         f(z)=1-c_2\|z\|^2,\quad 0<c_2\le1.
+\]
+Indeed the distance to the nearest integer of \(\Delta\beta^i\alpha\)
+is controlled by a fixed constant times the maximum for
+the finitely many differences. The block count has a
+fixed uniform upper bound, so the deficit is uniform.
+Multiply the entrywise majorants. The Fourier sum of the
+description is then bounded by its population times the
+product of the indicated factors, with the ordinary
+bound at unmarked positions. In the integral take
+\(\Delta=1\) by invariance of Haar measure.
+
+Choose a small fixed \(\delta_0>0\) so that two consecutive
+aligned frequencies in one residence part have uniquely
+consistent nearest integers whenever
+\(\|\beta^i\alpha\|\le\delta_0\).
+Call such positions hits. If more than \(\theta k\)
+marked positions are misses, the \(t\)-th power of the
+product is at most \(\exp(-c_2 t\delta_0^2\theta k)\).
+Take \(t\) sufficiently large to handle this contribution.
+There are at most \(\exp(o_\theta(1)k)\) remaining
+patterns of misses.
+
+For one such pattern and one base in a residence part,
+let \(i_0,i_1\) be its first and last hit index.
+The corresponding hit set is contained in a union of
+\(B^{O(\theta k+1)}\) shifted grids of spacing
+\(\beta^{-i_0}\) thickened by \(O(\beta^{-i_1})\).
+When two hits are separated by \(g\) steps, the
+nearest integers obey \(z'=\beta^g z+e\), where the
+integer \(e\) has at most \(O(\beta^g)\) options.
+For normal adjacent blocks it is zero. For gaps with
+misses the total skipped index length is \(O(\theta k+1)\),
+since the block length is fixed. Fixing all such errors
+makes the last center a fixed shift of the first grid.
+This proves the claimed covering, also after multiplying
+over the bounded number of parts.
+
+Compress the times outside maximal components and
+rescale to a partition of \([0,1]\). Assign the scale
+\(\lambda=\log_B\beta\) to each part.
+The actual frequency endpoints from the hits differ
+from the ideal ones by \(O(\theta+1/k)\): the only
+losses are nonmaximal times, crossing edges, alignment
+rounding and misses. Parts with no hits have ideal
+length \(O(\theta+1/k)\) and can be omitted.
+Intervals in one base remain nonoverlapping because
+the indices increase within that base.
+Thus Lemmas~\ref{lem:exclusion} and \ref{lem:cover}, followed
+by \eqref{eq:multiscale-cover}, bound the mass in each
+choice of the grid shifts by \(O_\eps(B^{-(1-\eps/2)k})\)
+when \(\theta\) is sufficiently small.
+The costs of the shifts and miss patterns are absorbed
+by \(\eps/2\). Minkowski's inequality sums the description
+estimates with their population weights. Increase the
+fixed \(t\) if needed to absorb the small discarded
+fraction of descriptions. This proves the stated upper bound.
+
+For the lower bound, take an eligible maximal component
+whose largest retained base is \(B_\ell\). In a fixed
+accepted path of the residue, mark a state in this
+component. Insert a return of the appropriate length
+there. It is a multiple of \(H\), and periodic
+Perron--Frobenius gives a proportion \(\gg(1+k)^{-A}\)
+of the total words. All modes larger than \(B_\ell\)
+are constant across the inserted returns of a fixed
+length. The fixed exterior digits also contribute a
+common value for that length. Therefore the inserted
+family has all values in an interval of length at most
+\(O(B_\ell^k)\). If \(B_\ell=1\) it is a single value.
+After a common phase is removed, the Fourier sum of
+that submeasure has modulus at least a fixed fraction
+of its mass on an arc of length \(\gg B_\ell^{-k}\).
+Even moments are monotone for nonnegative submeasures
+by equal-sum expansion. This gives the lower bound.
+
+If maximum multiplicity is \(\exp(o(k))\), unnormalized
+even moments on the distinct values are dominated by
+those for word counts. Normalizing by the number of
+distinct values costs at most \(\exp(o(k))\) for fixed \(t\).
+Also the narrow family for the lower bound still has
+relative mass \(\exp(-o(k))\) on the distinct values.
+Hence the limiting exponent for distinct values is the same.
+This finishes the proof.
+
+\paragraph{A case where disjoint pair replacements fall short.}
+Take \(p=2,q=3,r=\log_2 3\), and alternate the two bases
+on five time parts with internal endpoints
+\((9,12,14,17)/28\). On the \(\log_2\) axis, multiplying
+all scales by 28 gives the bands
+\[
+ [0,9],\quad [9r,12r],\quad [12,14],\quad
+ [14r,17r],\quad [17,28].
+\]
+The only overlaps between distinct bases are the last band
+with either high band. Here \(19/12<r<8/5\), as follows
+from \(2^{19}<3^{12}\) and \(3^5<2^8\).
+The two-grid distance test would replace either
+overlapping pair by the interval \([17-3r,28]\)
+on this scale. These two replacements share the
+last band and cannot be used as disjoint pairs.
+The choice of either pair fills \([12,28]\) together with
+the remaining bands, but leaves the gap \((9,12)\).
+The resulting union has length \(25/28\)
+on the original scale. The simultaneous distance test
+in Lemma~\ref{lem:exclusion} uses all the selected future
+bands and Lemma~\ref{lem:cover} still gives exponent one.
+
+\section{Three bases and prime representations}
+
+Let \(D\ge3\) be odd and use three pairwise coprime bases
+\(D,D+1,D+2\), with the positive weights
+\(w_i=2\sum_j \beta_j^i\).
+To form a branching block retaining just \(\beta_j\),
+let \(u,v\) be the other two bases and take the two
+three-digit words
+\[
+                            (uv,0,1),\qquad(0,u+v,0).
+\]
+Their difference polynomial is \((z-u)(z-v)\), which
+vanishes in exactly the other two modes. Choose any
+fixed ordered list of such branching stages, using
+distinct three-digit markers with large initial digits
+between stages and a final high digit \(1\).
+This is a regular language. The branching components
+all have Perron root \(2^{1/3}\), and the stages can
+switch bases any fixed number of times.
+If the list includes \(D\), its high-moment exponent
+is \(\log D\), even when the other two bases recur
+several times. All its values are even and comparable
+to \((D+2)^k\). This example is counted with multiplicities.
+
+For all sufficiently large fixed \(D\), choose any
+binary digit-sum class modulo two on one prime and
+a ternary digit-sum class modulo three on the other.
+The word measure of targets with no such representation
+is \(O(D^{-\eta k})\) for some \(\eta>0\), and there
+are at least \(D^{\eta' k}\) distinct successful even
+targets, with a fixed \(\eta'>0\).
+Indeed \(\log D/\log(D+2)\to1\), and the moment
+above supplies the small-loss hypothesis of the
+weighted digit transfer explained in
+\cite[Corollary 3]{coprime}, based on \cite{sparse}.
+The target range uses only a bounded number of dyadic
+windows. Omit exponentially small-mass pieces and
+apply even-moment domination of positive submeasures
+on the rest. The usual integer compatibility mass
+has the needed lower bound off a small relative mass,
+as in \cite{sparse}. Finally the all-equal term in
+the even moment gives
+\(\mu_k(v)^t\le\int|\widehat\mu_k|^t\) at each value,
+so a successful mass tending to one gives the claimed
+number of distinct values.
+
+\paragraph{Relation to earlier results.}
+The two-grid argument of \cite{coprime} uses a
+two-dimensional approximation estimate in one short
+interval. Here simultaneous grid differences use the
+Subspace Theorem in variable dimension bounded by
+the automaton, and the excluded distances supply an
+arbitrary finite covering. Glasscock, Moreira and
+Richter \cite{GMR} prove additive and geometric
+transversality of multiplicatively independent
+invariant sets in the integers. The present setting
+is for finite recurrence layers whose active bands and
+their durations can change with the layer.
+In the common-base setting \cite{mixed} the ordered
+stages can lower the sharp exponent below the smallest
+base rate. The relation step here uses coprime prime
+supports and gives no such claim for general bases
+sharing prime factors.
+
+\begin{thebibliography}{9}
+\bibitem{schlickewei} H. P. Schlickewei,
+\href{https://doi.org/10.4064/aa-31-4-389-398}
+{On products of special linear forms with algebraic coefficients},
+\emph{Acta Arith.} 31 (1976), 389--398.
+\bibitem{evertse} J.-H. Evertse,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}
+{The \(p\)-adic Subspace Theorem},
+lecture notes, 2011.
+\bibitem{GMR} D. Glasscock, J. Moreira, and F. K. Richter,
+\href{https://doi.org/10.1112/jlms.12902}{Additive and geometric
+transversality of fractal sets in the integers},
+\emph{J. Lond. Math. Soc.} 109 (2024), e12902.
+\bibitem{spectral} Article 04 research record,
+\emph{A finite spectral criterion for high moments of recurrence words},
+3 December 2026, \texttt{recurrence\_spectral\_criterion.tex}.
+\bibitem{mixed} Article 04 research record,
+\emph{Sharp high Fourier moments for mixed recurrence scales},
+3 December 2026, \texttt{mixed\_recurrence\_scale\_moments.tex}.
+\bibitem{coprime} Article 04 research record,
+\emph{Sharp Fourier moments for three stages in coprime bases},
+3 December 2026, \texttt{coprime\_recurrence\_moments.tex}.
+\bibitem{sparse} Article 04 research record,
+\emph{Digit-restricted binary Goldbach on sparse target sets},
+3 December 2026, \texttt{sparse\_digit\_goldbach.tex}.
+\end{thebibliography}
+\end{document}

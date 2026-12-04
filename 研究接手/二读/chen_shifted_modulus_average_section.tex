@@ -1,0 +1,277 @@
+\section{Reciprocal dispersion for the digit modulus}
+\label{sec:chen-shifted-modulus-average}
+
+Keep the hypotheses, notation, and true weights of
+Theorem~\ref{thm:chen-shifted-windows}. In particular
+\(\tau=k^\beta\) for fixed \(1/2<\beta<1\), the total
+arc length satisfies \(\rho\ge e^{-C\tau}\), and its
+colour is \(\varepsilon\bmod g\) on the chosen
+arithmetic class. The following conclusion averages
+only the digit modulus. The target \(N\) is fixed.
+
+\begin{theorem}[Averages beyond the individual modulus range]
+\label{thm:chen-shifted-modulus-average}
+Fix \(0<\epsilon<(1-\beta)/2\), \(T>0\), and
+\(\psi\in C_c^\infty(\mathbb R^2)\). There are
+\(\delta,\kappa,\sigma>0\) depending on \(\beta,\epsilon\)
+such that the following holds. Take
+\[
+ k^{\beta/2+\epsilon}\le w\le T\sqrt{k},\qquad
+ \sqrt{k/\tau}\le L\le k^\delta\sqrt{k/\tau},\qquad
+ L^{1-\sigma/4}\le H_1\le L.
+\]
+For all but \(O(H_1 k^{-\kappa})\) multiples \(\ell\) of
+\(g\) in \([L,L+H_1]\), simultaneously for every
+\(v\equiv\varepsilon\bmod g\), one has
+\begin{align}
+ &\sum_{S_N(n)\equiv v\ (\ell)}
+ Q_b(n){\bf1}_E(x_n)\psi_{y,w}(S_N(n))
+ \notag\\
+ &\quad=\frac{g^2}{\ell^2}\rho M_b(Q)
+             \int_{\mathbb R^2}\psi_{y,w}(x)G_E(x)\,dx
+        +O_{\psi,T}\!\left(
+           \frac{\rho{\cal L}_{N,g}w^2}{k\ell^2}
+           k^{-\kappa}\right).
+ \label{eq:chen-shifted-modulus-average}
+\end{align}
+The same assertion with no window has main term
+\(g^2\rho M_b(Q)/\ell^2\) and error
+\(O(\rho{\cal L}_{N,g}\ell^{-2}k^{-\kappa})\).
+The bounds are uniform in the positions of the arcs
+and in \(y\). The exceptional moduli may depend on
+the data, including \(y,w,\psi\), and can be taken
+common to any fixed finite list of the weights and tests.
+\end{theorem}
+
+\begin{lemma}[A reciprocal exponential sum]
+\label{lem:chen-shifted-reciprocal}
+Fix \(0<\sigma\le 1/8\), a positive integer \(g\), and
+\(B\ge2\). If \(L^{1-\sigma/4}\le H_1\le L\) and
+\(L^{1+\sigma}<|m|\le L^B\), then
+\[
+ \frac{1}{H_1}
+ \left|\sum_{\substack{L\le\ell\le L+H_1\\g\mid\ell}}
+                 \e(m/\ell)\right|
+       \ll_{\sigma,g,B} L^{-c_*},
+ \qquad
+ c_*=2^{-\lceil B\rceil}
+           \min\left(\frac{\sigma}{8},\frac{1}{32\lceil B\rceil}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(\ell=g r\) and \(f(x)=m/(gx)\).
+Take \(s=\lfloor\log_L|m|-1-\sigma\rfloor\), so
+\(0\le s\le\lceil B\rceil\) and
+\(L^{1+\sigma}\le |m|L^{-s}<L^{2+\sigma}\).
+Use \(s\) van der Corput differencings with positive
+shifts \(h_i\le L^{a_*}\), where
+\(a_*=\min(\sigma/8,1/(32\lceil B\rceil))\).
+For any such shifts the second derivative of the
+resulting phase is an integral of \(f^{(s+2)}\), with
+constant sign, over a product of intervals of lengths
+\(h_i\). Its modulus is therefore comparable to
+\[
+           |m|L^{-s-3}\prod_i h_i=:\lambda
+\]
+on the remaining interval. In particular
+\(L^{-2+\sigma}\le\lambda\le L^{-1+\sigma+1/32}\).
+The second derivative estimate gives a sum
+\(O(H_1\lambda^{1/2}+\lambda^{-1/2})\), uniformly on
+each subinterval of the original interval of length
+\(O_g(H_1)\). One elementary proof splits according
+to whether the monotone first derivative is within
+\(\sqrt{\lambda}\) of an integer. The number of
+resulting runs is \(O(H_1\lambda+1)\).
+On the near runs count points using the derivative
+lower bound, and on each other run use the first
+derivative estimate \(O(\lambda^{-1/2})\). The latter
+estimate follows by summation by parts in the
+monotone consecutive phase increments, whose
+distance from the integers is at least
+\(\sqrt{\lambda}\), after omitting the ends of a run.
+This proves the stated second derivative bound.
+Its normalized error here is \(O(L^{-\sigma/4})\).
+Each differencing step takes a square root of the sum
+of the previous normalized bound and \(O(L^{-a_*})\).
+All shift windows fit in the original interval, as
+\(sL^{a_*}=o(H_1)\). After \(s\) steps this proves the
+lemma, including \(s=0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chen-shifted-modulus-average}]
+For a fixed weight and test put
+\[
+ a_z=\sum_{\substack{n\\S_N(n)=z}}
+       Q_b(n){\bf1}_E(x_n)\psi_{y,w}(z),\qquad
+ {\cal M}_w=\rho{\cal L}_{N,g}w^2/k,\qquad
+ A(t)=\sum_z a_z\e(t\cdot z).
+\]
+The positive sieve majorants in the proof of
+Theorem~\ref{thm:chen-shifted-windows} give
+\(O(\rho{\cal L}_{N,g}h_0^2/k)\) mass in any square
+of side \(h_0=C_8\sqrt{\tau\log(3k)}\), uniformly
+in its position. Increase \(C_8\) to cover the top
+displacement cutoff there. The support of the test
+lies in a square of side \(O_\psi(w)\).
+Tile that square by squares of side \(h_0\).
+A strip of half width \(u\) intersects at most
+\(O_\psi((1+w/h_0)(1+u/h_0))\) of the tiles.
+Indeed their disjoint interiors lie in the
+\(O(h_0)\)-enlargement of the strip and the square,
+whose intersection has the asserted area bound.
+Consequently, uniformly in all unit vectors \(b_1\)
+and real \(c\),
+\begin{equation}\label{eq:chen-shifted-modulus-strip}
+ \sum_z |a_z|\ll_\psi {\cal M}_w,\qquad
+ \sum_{|b_1\cdot z-c|\le u}|a_z|
+     \ll_\psi {\cal M}_w(h_0+u)/w .
+\end{equation}
+
+Let \(d_g(t)\) be distance in the supremum norm to
+\(g^{-1}\mathbb Z^2\), and take \(R=C_0\sqrt{\tau/k}\)
+with a sufficiently large fixed \(C_0\).
+The full angular phase estimate in the proof of
+Theorem~\ref{thm:chen-shifted-windows} gives
+\(\ll \rho{\cal L}_{N,g}k^{-D}\) on
+\(d_g(t)\ge R/2\), before the window is applied,
+for any fixed \(D\). With the window inserted,
+convolve with \(w^2\widehat\psi(wu)\e(-u\cdot y)\).
+On \(|u|_\infty\le R/2\) use the last phase bound
+when \(d_g(t)\ge R\). On the complement use the
+positive mass bound \(O(\rho{\cal L}_{N,g})\)
+and rapid decay of the smooth transform.
+Since \(wR\gg k^{\beta-1/2+\epsilon}\), this proves
+\begin{equation}\label{eq:chen-shifted-modulus-far}
+       |A(t)|\ll_{\psi,D}{\cal M}_w k^{-D}
+                   \qquad(d_g(t)\ge R).
+\end{equation}
+All the bounds are for the original signed and upper
+weights. Positive majorants were used for the
+unsigned strip counts and the discarded Fourier tail.
+
+For the no-window statement put
+\({\cal M}_w=\rho{\cal L}_{N,g}\) and \(w=\sqrt k\)
+in the estimates \eqref{eq:chen-shifted-modulus-strip}
+and \eqref{eq:chen-shifted-modulus-far}.
+Here the strip bound can be seen by the following
+one-dimensional test. For any unit \(b_1\) the base
+integer law has
+\[
+  {\mathbb P}(|b_1\cdot S_N-c|\le h_0)\ll h_0/\sqrt k.
+\]
+Integrate the base peak envelope along \(t b_1\)
+against a squared sinc test of bandwidth \(O(1/h_0)\)
+that majorizes a constant multiple of this interval.
+Its Fourier transform has height \(O(h_0)\), and
+integration of \(e^{-c k |t|^2}\) gives the bound,
+uniformly in \(b_1,c\).
+On the arc, separate the high word by
+\eqref{eq:shifted-high-word-law}; the low bridge has
+size \(O(\log k)\). In the unrestricted reference
+law the reinserted low block differs from its mean
+by at most \(h_0\) outside an \(O(k^{-D})\) event,
+by the block concentration bound. Hence the
+reference strip bound on the arc is
+\(O(\rho h_0/\sqrt k)\).
+Transfer the same squared sinc test for \(Y\) via
+\eqref{eq:shifted-window-near-transfer}, where one
+may choose window scale a fixed multiple of \(h_0\).
+For the expectation of the sinc test use the just
+proved reference strip bound on consecutive
+translated intervals of length \(h_0\), with the
+quadratically decaying test values. The exceptional
+top displacements have negligible relative mass
+in both laws. The positive majorant now gives the
+desired bound for the \(h_0\)-strip of \(S_N\).
+Covering a wider strip by these intervals proves
+\eqref{eq:chen-shifted-modulus-strip} without a window.
+The far bound no longer needs a convolution.
+
+Write \(\mathcal I=\{\ell\in[L,L+H_1]:g\mid\ell\}\).
+On the base peak square of side \(1/g\), the nonzero
+harmonics needed at any such \(\ell\) either lie
+outside radius \(R\) or have
+\(0<|h|_\infty\le 2 LR\).
+For each fixed such \(h\), open the square of
+\(A(h/\ell)\) after averaging in \(\ell\):
+\[
+ \frac1{\#\mathcal I}\sum_{\ell\in\mathcal I}|A(h/\ell)|^2
+ =\sum_{z,z'}a_z\overline{a_{z'}}
+       \frac1{\#\mathcal I}\sum_{\ell\in\mathcal I}
+                    \e\bigl(h\cdot(z-z')/\ell\bigr).
+\]
+When \(|h\cdot(z-z')|\le L^{1+\sigma}\),
+\eqref{eq:chen-shifted-modulus-strip}, for the direction
+\(h/|h|\), bounds the absolute pair contribution by
+\(O({\cal M}_w^2(h_0+L^{1+\sigma})/w)\).
+Otherwise apply Lemma~\ref{lem:chen-shifted-reciprocal}.
+All digit pairs lie in \([0,O_\alpha(k)]^2\), so the
+upper condition \(|h\cdot(z-z')|\le L^B\) holds with
+\(B=\lceil 8/(1-\beta)\rceil\), uniformly over the
+indicated range of \(L\) and \(h\). Apply the mass
+bound in \eqref{eq:chen-shifted-modulus-strip} to the
+remaining pairs. This proves
+\begin{equation}\label{eq:chen-shifted-modulus-energy}
+ \frac1{\#\mathcal I}\sum_{\ell\in\mathcal I}
+       \left(\sum_{0<|h|_\infty\le 2LR}|A(h/\ell)|\right)^2
+ \ll {\cal M}_w^2(1+LR)^4
+       \left(\frac{h_0+L^{1+\sigma}}w+L^{-c_*}\right).
+\end{equation}
+The signs in \(a_z\) were retained until opening
+the nonnegative square and averaging its reciprocal
+kernel. No separation or multiplicity assertion
+about the fractions \(h/\ell\) is needed.
+
+Take
+\[
+ \sigma=(2\beta-1)/8,\quad
+ d=\min\{\epsilon/2,(2\beta-1)/8,c_*(1-\beta)/2\},
+ \qquad \delta=d/16 .
+\]
+For \(L\le k^\delta\sqrt{k/\tau}\), the three terms
+in parentheses in \eqref{eq:chen-shifted-modulus-energy}
+are \(O(k^{-d})\).
+For the middle term use
+\((1+\sigma)(1-\beta)/2
+ \le\beta/2-7(2\beta-1)/16\).
+The factor \((1+LR)^4\) costs \(O(k^{4\delta})\).
+Markov's inequality shows that the sum of the near
+harmonics is \(O({\cal M}_w k^{-d/4})\) for all but
+\(O(H_1 k^{-d/4})\) moduli.
+The far harmonics sum to
+\(O({\cal M}_w k^{-d/4})\) by
+\eqref{eq:chen-shifted-modulus-far}.
+The selected colour has exactly \(g^2\) agreeing
+peak copies when \(g\mid\ell\) and
+\(v\equiv\varepsilon\bmod g\). Thus modular
+Fourier inversion gives the main term
+\(g^2 A(0)/\ell^2\), with error
+\(O({\cal M}_w\ell^{-2}k^{-d/4})\), uniformly in
+every such \(v\). Apply the no-residue conclusion
+of Theorem~\ref{thm:chen-shifted-windows} to \(A(0)\),
+or the linear angular mass comparison when there
+is no window. In the windowed case its displacement
+loss \(O(\sqrt{\tau\log(3k)}/w)\) is a fixed power
+saving by the lower bound on \(w\). Taking
+\(\kappa>0\) smaller if needed proves both claims.
+\end{proof}
+
+For a square centered at \(|y-m_E|\le T\sqrt k\),
+take fixed interior and exterior smooth cutoffs and
+a common good modulus. The actual rough \(p+P_2\)
+count in each compatible class is comparable to
+\(\rho{\cal L}_{N,g}w^2/(k\ell^2)\), by the signed
+and upper sieve comparisons. The discarded sieve
+mass \(O(N/P+N^{1-c_0})\) is negligible here, choosing
+the fixed scale constant in \(\log P\asymp\tau\)
+larger than the exponent in \(\rho\ge e^{-C\tau}\).
+Since \(w/\ell\to\infty\), each class contains at
+most \(O((w/\ell)^2)\) pairs of digits in the square.
+Consequently one may choose a good
+\(\ell\asymp k^\delta\sqrt{k/\tau}\) and obtain
+\(\gg k^{1-\beta+2\delta}\) distinct exact digit
+pairs there, each occurring in
+\(\gg \rho{\cal L}_{N,g}/k\) actual representations.
+This applies in particular to the translated centre
+\((j,j)+\mu_M\) of Proposition~\ref{prop:pell-native-colour-shift}.

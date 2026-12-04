@@ -1,0 +1,553 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\id}{\mathrm I}
+\newcommand{\eps}{\varepsilon}
+\title{A finite spectral criterion for high moments of recurrence words}
+\author{Research note for Article 04}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For exponentially populated layers of a regular language, evaluated
+by integer recurrence weights, we characterize near-ambient-scale
+high Fourier moments. Within a length residue, each
+strongly connected component of maximal path growth must have two
+equal-length return words whose difference survives projection
+onto the roots of maximal modulus. A finite potential test
+decides this condition. If it fails, a polynomial fraction of
+the layer lies within a subdominant interval. If it holds,
+shifting a word difference through finitely many return positions
+provides comparable integer frequencies even for oscillatory or
+multiple dominant roots. A near-integer covering estimate
+then gives the moments. We apply the criterion to sparse
+even recurrence targets with two independent prime digit
+conditions. In one example the available estimate changes
+with the parity of the word length.
+\end{abstract}
+
+\section{The spectral test}
+
+Let \(w_n>0\) be integers, and suppose that for some
+\(1<\rho<\beta\) and all sufficiently large \(n\),
+\begin{equation}\label{eq:spectral}
+ w_n=L(n)+O(\rho^n),\qquad
+ L(n)=\sum_{\zeta\in Z}\zeta^n P_\zeta(n).
+\end{equation}
+Here \(Z\) is a finite nonempty set of distinct complex numbers
+of modulus \(\beta\), and \(P_\zeta\) are nonzero polynomials.
+Write \(D=\max_\zeta\deg P_\zeta\) and
+\(Y_k=\beta^k(1+k)^D\).
+These hypotheses apply to the exponential-polynomial expansion
+of any eventually constant-coefficient integer recurrence
+with actual maximal root modulus greater than one.
+The error can absorb all roots of smaller modulus by choosing
+\(\rho\) strictly larger than their moduli and one.
+Removing zero terms uses the modes that actually occur in the
+weight sequence.
+
+Let \(\mathcal L\) be a fixed regular language in a finite
+alphabet of nonnegative digits. Read low positions first and
+assume that
+\[
+ d_0\ldots d_{k-1}\longmapsto \sum_{i<k}d_iw_i
+\]
+is injective on the accepted words of each length \(k\).
+Write \(T_k\) for its image, \(M_k=|T_k|\), and
+\(W_k(\alpha)=\sum_{v\in T_k}\e(v\alpha)\), where
+\(\e(x)=\exp(2\pi\mathrm i x)\).
+
+Take \(h\) to be a common multiple of the orders of all
+root-of-unity ratios between elements of \(Z\) (take \(h=1\)
+when there is no nontrivial ratio). Refine any deterministic
+automaton for \(\mathcal L\) by recording the current position
+modulo \(h\), and trim states outside accepting paths.
+A state \(p\) has phase \(r(p)\). Each transition increases
+the phase by one. For a path \(P\) with digits
+\(d_0,\ldots,d_{u-1}\) starting at \(p\), its dominant value is
+the function
+\[
+ F_P(n)=\sum_{j<u}d_jL(n+j),\qquad n\equiv r(p)\pmod h .
+\]
+Place one condition on each cyclic strongly connected
+component \(C\):
+\begin{quote}
+Some state in \(C\) has two return paths of equal positive
+length whose dominant value functions differ.
+\end{quote}
+Call such a component active. The equality test is on the
+state's position class. A function can vanish on one class and
+be nonzero on another.
+
+For each cyclic component \(C\), let \(\lambda_C\) be the
+Perron root of its adjacency matrix, counting differently
+labelled edges separately. Take \(H\) to be the least common
+multiple of \(h\) and the cyclic component periods.
+A component is eligible for a length residue \(\ell\bmod H\)
+if an accepting path of length \(\ell\bmod H\) visits it.
+This is a finite reachability test after recording the length
+modulo \(H\). Let \(\lambda_\ell\) be the largest eligible
+Perron root (zero if the set is empty).
+
+\begin{theorem}[Criterion on each exponential length residue]\label{thm:classification}
+Fix \(\ell\bmod H\) with \(\lambda_\ell>1\). The following are equivalent.
+\begin{enumerate}
+ \item For every \(\xi>0\) there is a fixed even integer \(t\ge2\)
+ such that, as \(k\to\infty\) through \(\ell\bmod H\),
+ \begin{equation}\label{eq:high}
+ \int_\T |W_k(\alpha)|^t\,d\alpha
+                   \ll M_k^tY_k^{-1+\xi}.
+ \end{equation}
+ \item Every eligible component with
+ \(\lambda_C=\lambda_\ell\) is active.
+\end{enumerate}
+If an eligible component of maximal Perron root is inactive,
+there is a subfamily of at least \(M_k(1+k)^{-A}\) values
+in a translated interval of length \(O(\rho^k)\), for
+some fixed \(A\) and all large \(k\equiv\ell\bmod H\).
+Consequently, for every fixed even \(t\ge2\),
+\begin{equation}\label{eq:low}
+  \int_\T |W_k/M_k|^t \gg_t (1+k)^{-At}\rho^{-k}.
+\end{equation}
+\end{theorem}
+
+\subsection*{The finite potential test}
+Let \(\mathcal V_r\) be the space of restrictions to
+\(r+h\mathbb Z\) of sums \(\sum_{\zeta\in Z}\zeta^n Q_\zeta(n)\),
+where the polynomials have degree at most \(D\).
+Using all integral \(n\) defines the shift \(S\) from
+\(\mathcal V_{r+1}\) to \(\mathcal V_r\) by
+\((Sf)(n)=f(n+1)\). It is invertible between these spaces.
+Powers of \(S\) are composed with their indicated phases.
+For an edge \(e:p\to q\), put \(g_e=F_e\in\mathcal V_{r(p)}\).
+
+\begin{lemma}[Potentials and short return witnesses]\label{lem:potential}
+For a cyclic component \(C\) of size \(s\), inactivity is
+equivalent to the existence of \(u_p\in\mathcal V_{r(p)}\)
+at its states with
+\begin{equation}\label{eq:potential}
+                       g_e=u_p-Su_q
+                 \qquad(e:p\to q\text{ in }C).
+\end{equation}
+If this test fails, two paths witnessing activity have
+length at most \(2s\).
+\end{lemma}
+
+\begin{proof}
+Path concatenation has the rule
+\(F_{PQ}=F_P+S^{|P|}F_Q\). Thus \eqref{eq:potential}
+implies \(F_P=u_p-S^{|P|}u_q\) for every path \(P:p\to q\).
+For a return path of length \(j>0\), \(h\mid j\) and
+\(\id-S^j\) is invertible on the phase space. Indeed its
+shift eigenvalues before subtraction from one all have
+modulus \(\beta^j>1\). Choose a return path \(A_p\) of
+length at most \(s\) at every state, and set
+\[
+ u_p=(\id-S^{|A_p|})^{-1}F_{A_p}.
+\]
+Comparing \(AB\) and \(BA\), two equal-length paths at the
+same state, shows that if their dominant values agree,
+\((\id-S^{|A|})^{-1}F_A=(\id-S^{|B|})^{-1}F_B\).
+This uses the commutation of powers of the shift.
+
+For any edge \(e:p\to q\), take a shortest path \(Q:q\to p\)
+inside \(C\). Then \(eQ\) and \(Qe\) are return paths of
+the same length \(j\le s\), at \(p,q\) respectively.
+If their normalized values agree with \(u_p,u_q\)
+respectively, then
+\[
+ g_e+S\bigl((\id-S^j)u_q-S^{j-1}g_e\bigr)
+                   =(\id-S^j)u_p .
+\]
+Invert \(\id-S^j\) to obtain \eqref{eq:potential}.
+If an edge fails the test, one of the two normalized
+values disagrees with the chosen short return at that state.
+Using the two orders of concatenation of those returns yields
+a witness of length at most \(2s\).
+\end{proof}
+
+To run the test, group the terms on a phase progression by
+the common values \(\nu=\zeta^h\), which gives distinct
+exponential bases in the progression index. All coefficient
+comparisons and inverses in Lemma~\ref{lem:potential} are
+finite linear algebra. For a specified integer recurrence
+the coefficients, roots and Perron roots are algebraic, so the
+tests can use exact algebraic arithmetic. To choose \(h\)
+one may test the orders in each algebraic field of ratios.
+A root of unity of order \(j\) has degree \(\varphi(j)\),
+and \(\varphi(j)\ge\sqrt{j/2}\) follows prime power by prime
+power. Thus a degree bound gives a finite search for the orders.
+
+\section{Proof of the moment criterion}
+
+\subsection*{Perron growth and the obstruction}
+A path through the automaton is specified by its ordered
+list of strongly connected components, its entry and exit
+states, crossing edges, and the time spent in each component.
+We call this its path description. There are \(O((1+k)^A)\)
+descriptions for a fixed automaton, for an exponent \(A\)
+which can be enlarged below. For a cyclic component, the
+number of internal paths between prescribed endpoints in
+\(m\) steps is \(O(\lambda_C^m)\), by the positive Perron
+eigenvector. A component with no cycle contributes no
+internal steps. Thus \(M_k\ll (1+k)^A\lambda_\ell^k\).
+
+Conversely fix a complete witness path of length \(k_0\)
+in residue \(\ell\) that visits a state \(p\) of an eligible
+component of maximal Perron root. Insert a length-\((k-k_0)\)
+return path at that state. Periodic Perron--Frobenius gives
+\(\gg\lambda_\ell^k\) choices for all large \(k\) in the
+residue, since \(H\) is a multiple of the period.
+All words are distinct and injectivity gives that many values.
+This proves a lower bound for \(M_k\), and also gives the
+subfamily required for \eqref{eq:low} when the chosen
+component is inactive. In that case all inserted returns have
+the same dominant value by Lemma~\ref{lem:potential}.
+Their actual values differ by \(O(\rho^k)\) by
+\eqref{eq:spectral}. The contribution from the fixed
+exterior digits is identical for any two choices at
+the same \(k\). A finite initial segment where
+\eqref{eq:spectral} is unavailable contributes only a
+bounded amount to the difference.
+
+For \(|\alpha|\le c\rho^{-k}\), translate the narrow
+subfamily by an integer so that its Fourier sum has all
+phases in a fixed short arc. The even moment of a subset
+is at most the even moment of the whole target set.
+This follows by counting the solutions of the associated
+equal-sum equation on the two halves of the variables.
+The lower bound \eqref{eq:low} follows after absorbing
+fixed constants into \(A\) where needed. For any
+\(0<\xi<1-\log\rho/\log\beta\), it contradicts
+\eqref{eq:high} for every fixed even \(t\).
+
+\subsection*{Extraction of comparable integer frequencies}
+Now assume that every eligible component of Perron root
+\(\lambda_\ell\) is active. For any fixed \(\theta>0\), the
+descriptions spending at least \(\theta k\) internal steps
+in smaller Perron components have altogether at most
+\(O(M_k\exp(-c_\theta k))\) words. Indeed the product of
+the path counts improves on \(\lambda_\ell^k\) by
+\((\lambda_{\rm low}/\lambda_\ell)^{\theta k}\), where
+\(\lambda_{\rm low}<\lambda_\ell\) bounds the smaller cyclic
+roots. The polynomial number of descriptions is absorbed
+into the exponential saving, using the lower bound for \(M_k\).
+If there are no smaller cyclic components, no such descriptions occur.
+
+For each active component \(C\) of maximal Perron root,
+choose a pair of equal-length returns at one state with
+nonzero dominant difference. Write its degree on that phase
+progression as \(d_C\), \(0\le d_C\le D\).
+Attach the same paths from another state to this state
+and back, to give a pair at the other state. Their
+difference is a shift of the first, with the same
+degree on the new phase class. Choose a common return length
+\(K\), sufficiently large and divisible by \(H\).
+At each state \(p\), append to its two returns a single
+common path that makes both lengths exactly \(K\).
+This is possible by periodic Perron--Frobenius, since
+the old length is divisible by the period of the component.
+Denote the two returns by \(u_p,v_p\).
+
+Let \(J_0=|Z|\), and choose a much larger block length
+\(B_0\) divisible by \(H\). For an admissible block entry
+\(p\) and exit \(q\) wholly within \(C\), take the baseline
+\(u_p^{J_0}z\), where \(z\) connects \(p\) to \(q\) in
+time \(B_0-J_0 K\). The endpoints of any length-\(B_0\)
+internal path are compatible with this length, so a large
+enough \(B_0\) provides \(z\).
+Compare the baseline to the words replacing just the
+\(j\)-th return, for \(0\le j<J_0\).
+
+At a position \(i=hm+r(p)\), the dominant difference
+\(f_p=F_{v_p}-F_{u_p}\) has the expression
+\[
+ f_p(i)=\sum_\nu \nu^m Q_{p,\nu}(m),
+\]
+where \(\nu=\zeta^h\) after grouping equal values.
+The \(Q_{p,\nu}\) have maximal degree \(d_C\).
+For fixed \(j\), the normalized value of \(f_p(i+jK)\)
+is
+\[
+ \frac{f_p(i+jK)}{\beta^{hm}(1+m)^{d_C}}
+       = \sum_\nu b_{p,\nu}
+            \Bigl(\frac{\nu}{\beta^h}\Bigr)^m
+             \bigl(\nu^{K/h}\bigr)^j + O((1+m)^{-1}),
+\]
+where \(b_{p,\nu}\) are the degree-\(d_C\) coefficients.
+The nodes \(\nu^{K/h}\) are distinct because different
+groups have no root-of-unity ratios. The finite
+Vandermonde matrix gives a positive uniform lower bound on
+the maximum modulus over \(j\), since the coefficient
+vector has fixed nonzero norm. Replacing \(f_p\) by each
+actual local difference incurs only \(O(\rho^i)\).
+Hence for every sufficiently large position \(i\) of
+the indicated phase, one of the integer differences has
+absolute value \(d_{i,p}\asymp\beta^i(1+i)^{d_C}\).
+The choice can be made from the integer differences
+independently of the Fourier variable \(\alpha\).
+A bound from above of the same order holds for all these
+differences.
+
+In a block transition entry, the modulus of the twisted
+path count is at most the untwisted count multiplied by
+\[
+ 1-c\|d_{i,p}\alpha\|^2 .
+\]
+To see this, group the two paths giving the chosen difference.
+They produce a deficit
+\(2-|1+\e(d_{i,p}\alpha)|\gg\|d_{i,p}\alpha\|^2\).
+The total count of paths in a block is bounded in
+terms of \(B_0\) and the automaton. This allows one
+fixed \(c>0\) for all its entries, phases and positions.
+
+\subsection*{An integer covering estimate with finitely many scale changes}
+Align \(B_0\)-blocks from the low end, omitting a fixed
+initial segment of complete blocks so that all local
+estimates apply. For one retained path description, mark
+each block wholly inside a maximal Perron component.
+Let \(\mathcal S\) be the marked set and \(J\) the total
+number of complete blocks. There are at most
+\(\theta J+O(1)\) unmarked blocks, including component
+boundaries. Put \(s_j=\beta^{i_j}(1+i_j)^{d_C}\)
+on blocks in such a component, where \(i_j\) is the
+position at the start of block \(j\). Put
+\(s_j=\beta^{i_j}\) on other blocks. The degree used
+in these scales changes at only \(O(1)\) block boundaries
+in each description. At a marked block the preceding
+transition bound uses a menu of at most \(m_0\) positive
+integers comparable to \(s_j\), where \(m_0\) is the
+number of automaton states. Removing entries that never
+occur in the description leaves its twisted and untwisted
+counts unchanged. It follows by multiplying nonnegative
+matrix bounds that the twisted word sum is dominated by
+its number of words times
+\[
+ \prod_{j\in\mathcal S}
+      \max_\nu\bigl(1-c\|d_{j,\nu}\alpha\|^2\bigr).
+\]
+
+Here is the required estimate for this product. Call a block
+a hit if some menu phase is within \(\delta\) of an integer.
+With one frequency fixed at each prescribed hit, the initial
+nearest integer at index \(j\) has \(O((1+k)^D B^j)\)
+choices, for a sufficiently large fixed \(B\).
+At successive prescribed hits \(j,j+u\), if the first
+nearest integer is \(a\), then the next lies within
+\(\delta(1+R)\) of \(Ra\), with
+\(R=d_{j+u,\nu'}/d_{j,\nu}\).
+When the gap crosses no change of degree, \(R\le B^u\).
+Thus for sufficiently small fixed \(\delta\) there is at
+most one choice if \(u=1\), and at most
+\((2B)^{u-1}\) if \(u\ge2\).
+When it crosses a degree change,
+\(R\le B^u(1+k)^D\), which adds at most a
+polynomial factor to this same bound.
+Only \(O(1)\) disjoint successive hit gaps can cross
+such changes. At the last hit \(i\) the final intervals
+have length \(O(1/s_i)\), at most
+\(O((1+k)^D B^{J-1-i}/s_{J-1})\).
+Since \(i_{J-1}\ge k-O(1)\), \(s_{J-1}^{-1}
+\ll (1+k)^D/Y_k\).
+It follows that the measure of prescribed hits at
+\(G\subseteq\mathcal S\), including the frequency choices,
+is at most
+\[
+ O\!\left(\frac{(1+k)^{A'}D_0^{J-|G|}m_0^{|G|}}{Y_k}\right)
+\]
+for fixed \(A',D_0\). This also holds for \(G=\varnothing\)
+by taking \(D_0\) large enough. The nearest-integer
+counting is the Erd\H{o}s--Kahane argument as used, for
+example, in \cite[Section 4.4]{BB}, with a polynomial
+factor for the finitely many changes here.
+
+Each unhit marked block contributes at most
+\(\exp(-ct\delta^2)\) in the integrand of the \(t\)-th
+moment. Sum the prescribed-hit bound over the possible
+unhit marked sets, and bound the menu factor by
+\(m_0^{|\mathcal S|}\). The resulting \(t\)-th moment
+of the product is at most
+\begin{equation}\label{eq:budget}
+ O\!\left(
+ \frac{(1+k)^{A'}D_0^{J-|\mathcal S|}
+        m_0^{|\mathcal S|}
+      (1+D_0\e^{-ct\delta^2})^{|\mathcal S|}}{Y_k}
+ \right).
+\end{equation}
+Choose \(B_0\) large enough for the menu factor to
+cost at most \(\beta^{\xi k/5}\). Then choose
+\(\theta\) small enough for the unmarked-block factor
+to cost at most that much, and choose a fixed even \(t\)
+large enough for the last factor to satisfy the
+same bound. The polynomial factor is also absorbed.
+Minkowski's inequality sums the word counts, so
+the retained descriptions give \eqref{eq:high}.
+The rejected words contribute at most their mass to
+the \(L^t\) norm, and increasing \(t\) if necessary
+absorbs this exponentially small fraction. This
+completes Theorem~\ref{thm:classification}.
+
+\paragraph{Subexponential representation multiplicity.}
+The same proof first gives a criterion for words counted
+with multiplicity. Replace \(M_k\) by the number of
+accepted words and \(W_k\) by their weighted Fourier sum.
+The narrow subfamily is then counted with its positive
+multiplicities, and comparison of even moments still follows
+term by term. For an unweighted value set it suffices that
+the maximum number of accepted representations of one
+integer be \(\exp(o(k))\). On the positive side, its
+unnormalized even moment is at most the word moment, and
+changing the normalization costs at most \(\exp(o(k))\)
+for fixed \(t\). Use \(\xi/2\) for the word bound to
+absorb this cost. On the negative side, the narrow word
+family yields \(\exp(-o(k))M_k\) distinct values in the
+same interval, still incompatible with \eqref{eq:high}
+for \(\xi<1-\log\rho/\log\beta\). Under this extension,
+the fraction of concentrated values is subexponential
+instead of polynomial.
+
+\section{Examples and binary prime applications}
+
+\paragraph{An actual change with the length residue.}
+Take \(w_i=2[(4+(-1)^i)3^i+2^i]\). Let
+\(U=(9,0)\) and \(V=(0,5)\). Use
+\(\mathcal L=(U\mid V)^*\ \cup\ 1(U\mid V)^*\), where
+the extra \(1\) is the least significant digit.
+The same two loops lie in even or odd positions depending
+on the prefix. Their difference at position \(i\) is
+\[
+   9w_i-5w_{i+1}
+     =\begin{cases}
+         -2^{i+1} & (i\text{ even}),\\
+         -96\cdot 3^i-2^{i+1} & (i\text{ odd}).
+       \end{cases}
+\]
+Each layer is injective, since the absolute differences
+of consecutive loop choices grow by at least four.
+At even lengths the main modes \(3,-3\) cancel on
+the even phase progression, and the layer has width
+\(O(2^k)\). At odd lengths the dominant difference is
+nonzero and the only eligible branching component is
+active. Both lengths have exponential populations.
+Every value is even and nonempty words with at least one
+block have value comparable to \(3^k\). This illustrates
+why the test records phases and length residues.
+
+\paragraph{A repeated dominant root.}
+For \(w_i=2(i+1)3^i\), use the two blocks \((3,0)\)
+and \((0,1)\), repeated with a final digit \(1\)
+at the high end. Their difference at position \(i\)
+is \(-2\cdot3^{i+1}\). This has a nonzero
+dominant term of degree zero even though the separate
+weights have degree one. Distinct block choices give
+different values by the base-nine separation.
+This family satisfies \eqref{eq:high} at scale
+\(Y_k=(1+k)3^k\).
+
+\paragraph{Two oscillatory modes with genuine phase cancellation.}
+Put \(z=3+4\mathrm i\) and
+\[
+ w_i=2\bigl(6\cdot10^i+(2z)^i+(2\overline z)^i\bigr).
+\]
+These positive even integers satisfy \(w_i\asymp10^i\).
+Use the blocks \((10,0)\) and \((0,1)\) and a final
+high digit \(1\). The real root \(10\) cancels from their
+difference. The latter is
+\(2^{i+4}\operatorname{Re}((1-2\mathrm i)z^i)\),
+with the last factor an odd integer. Thus different blocks
+have different two-adic valuations, which gives injectivity
+by taking the smallest differing position. The phases
+\((z/5)^{2j}\) are dense on the unit circle, since
+\(z/5\in\mathbb Q(\mathrm i)\) is not a root of unity.
+So even at the permitted starting positions \(i=2j\),
+a single difference need not be comparable to \(10^i\)
+from below. The finite offset argument in the proof,
+which sees both conjugates, gives the uniform frequencies
+and \eqref{eq:high}. There are \(2^m\) original even
+targets at lengths \(2m+1\).
+
+\begin{corollary}[Sparse binary Goldbach on the active residues]\label{cor:binary}
+On each residue satisfying condition (2) of Theorem~\ref{thm:classification},
+use the even target set given by \(\{2C_k+2v:v\in T_k\}\)
+for a sufficiently large \(C_k\asymp Y_k\).
+Alternatively use the original layer if it consists of
+even integers in \([cY_k,CY_k]\) with fixed \(c,C>0\).
+With two fixed automatic prime digit restrictions, or fixed
+Zeckendorf digit-sum restrictions, let \(D(N)\) be the
+double-unit integer compatibility mass from \cite{sparse}.
+There are \(\delta,\eta>0\) such that apart from
+\(O(M_kY_k^{-\eta})\) targets, every target with
+\(D(N)\ge Y_k^{1-\delta}\) has at least
+\(\gg_\eps D(N)Y_k^{-\eps}/\log^2 Y_k\)
+ordered prime pairs satisfying the two restrictions, for
+each fixed \(\eps>0\) and sufficiently large \(k\).
+\end{corollary}
+
+The bounded digit set and \eqref{eq:spectral} give
+\(\max T_k=O(Y_k)\) by geometric summation. The affine
+embedding puts the layer in one physical dyadic window
+without changing its normalized even moments.
+For a comparable original layer apply the same argument on
+a bounded number of dyadic subintervals. For fixed small
+\(\xi>0\), use a full-layer moment with exponent \(\xi/3\)
+at some even \(t\). Discard pieces of size
+\(\le M_kY_k^{-\xi/(3t)}\). On the others the monotonicity
+of unnormalized even moments and the lower bound on mass
+lose at most \(Y_k^{\xi/3}\) in the normalized moment.
+The prime estimate thus follows from \cite[Theorem 3]{sparse}.
+In the three examples one can take any two prescribed
+classes for the binary digit sum modulo two and ternary
+digit sum modulo three on the two prime summands.
+The compatibility condition holds outside a relative
+power-saving set by the two separate integer Fourier
+savings and the constant profiles on the double units
+modulo six, as in \cite[Section 5]{sparse}.
+The first example gives this conclusion on odd lengths.
+
+\paragraph{Relation to prior work.}
+Grabner \cite[Theorems 2 and 3]{Grabner} uses the normalized
+return value at each vertex to characterize finiteness of a
+real Pisot digit image for a sofic shift. In the scalar case
+the return obstruction in Lemma~\ref{lem:potential} has the
+same algebra after reversal and normalization. The
+criterion above concerns growing finite integer layers,
+uses the full maximal-modulus spectrum, accounts for reducible
+language graphs in each length residue, and yields a
+quantitative high-moment bound or a concentration obstruction.
+Cumberbatch \cite{Cumberbatch} obtains relative Goldbach
+exceptional sets for fixed allowed digits in an integer
+base. The examples here use recurrence place values
+and retain separate digital conditions on the prime summands.
+The bounded-type nonperiodic Ostrowski result in
+\cite{recurrence} uses a different local word separation
+input and does not require \eqref{eq:spectral}.
+
+\begin{thebibliography}{9}
+\bibitem{BB} S. Baker and A. Banaji,
+\href{https://doi.org/10.1007/s00208-025-03091-z}{Polynomial Fourier
+decay for fractal measures and their pushforwards},
+\emph{Math. Ann.} 392 (2025), 209--261.
+\bibitem{Cumberbatch} J. Cumberbatch,
+\href{https://doi.org/10.1017/S0004972724001096}{Digitally restricted sets
+and the Goldbach conjecture: an exceptional set result},
+\emph{Bull. Aust. Math. Soc.} 111 (2025), 469--477.
+\bibitem{Grabner} P. J. Grabner,
+\href{https://doi.org/10.1016/j.indag.2022.05.001}
+{Purity results for some arithmetically defined measures},
+\emph{Indag. Math.} 33 (2022), 1033--1048.
+\bibitem{sparse} Article 04 research record,
+\emph{Digit-restricted binary Goldbach on sparse target sets},
+3 December 2026, \texttt{sparse\_digit\_goldbach.tex}.
+\bibitem{recurrence} Article 04 research record,
+\emph{High Fourier moments for languages with recurrence weights},
+3 December 2026, \texttt{recurrence\_target\_moments.tex}.
+\end{thebibliography}
+\end{document}

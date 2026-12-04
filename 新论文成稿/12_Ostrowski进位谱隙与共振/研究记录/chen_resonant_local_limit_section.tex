@@ -1,0 +1,581 @@
+\section{Local limits on resonant digit lattices}
+\label{sec:chen-resonant-local-limit}
+
+Fix a bounded-type parameter \(\alpha\) and a fixed integer
+\(g\ge2\). Assume the cap-density condition of
+Remark~\ref{rem:uniform-phase-cap} for this \(g\), and suppose
+that \(g\mid c_j\) for all sufficiently large \(j\).
+Write \(d_j(n)\) for the digits, and keep
+\(S_N(n)=(z_\alpha(n),z_\alpha(N-n))\) and
+\(k=\min\{j:q_j>N\}\).
+The Gaussian density \(G_N\) uses the mean \(\mu_N\) and the
+covariance \(\Sigma_N\) of \(S_N\) under the full integer law.
+
+\subsection{The exact residue law}
+
+Write \(v_j=(q_j,p_j)\), and choose \(J\) so that
+\(g\mid c_j\) for \(j>J\).
+Let \((h_q,h_p)\bmod g\) take value one on both
+\(v_J,v_{J+1}\). It exists uniquely by their unimodularity.
+By the recurrence it takes value one on every \(v_j\) for
+\(j\ge J\). With the true circle digits define the fixed
+step function
+\[
+ \psi(x)=\sum_{j<J}(1-h_q q_j-h_p p_j)d_j(x)\pmod g .
+\]
+The exact identity is
+\begin{equation}\label{eq:resonant-residue-identity}
+ z_\alpha(n)\equiv h_q n+h_p\lfloor(n+1)\alpha\rfloor
+                           +\psi(n\alpha)\pmod g .
+\end{equation}
+Indeed
+\(\sum_j d_j(n) E_j=n\alpha-\sum_j d_j(n)p_j\)
+lies in \((-\alpha,1-\alpha)\).
+The lower bound follows by summing the maximal odd-index
+terms, using \(c_j e_j=e_{j-1}-e_{j+1}\).
+The even-index upper bound is
+\((c_0-1)e_0+e_1=1-\alpha\).
+Both extrema are strict for a finite word.
+Thus \(\sum d_j(n)p_j=\lfloor(n+1)\alpha\rfloor\).
+Taking \(h_q,h_p\) against the digit sum proves the identity.
+
+For a residue \(b\bmod g\), put
+\[
+\begin{split}
+ R_b(x)&=h_q b+h_p\lfloor gx\rfloor+
+                              \psi(gx-\alpha)\pmod g,\\
+ y_N&=\{(N+2)\alpha/g\}.
+\end{split}
+\]
+Use \(x\in[0,1)\) in the floor and extend periodically.
+For \(\varepsilon=(\varepsilon_1,\varepsilon_2)\in(\mathbb Z/g)^2\)
+define
+\begin{equation}\label{eq:resonant-carrier-arcs}
+ E_{N,b,\varepsilon}=
+ \bigl\{x\in\mathbb T:(R_b(x),R_{N-b}(y_N-x))=\varepsilon\bigr\},
+ \qquad
+ \rho_{N,b}(\varepsilon)=|E_{N,b,\varepsilon}|.
+\end{equation}
+The sets are unions of a bounded number of arcs. On \(n\equiv b\bmod g\)
+their indicators at \(x_n=\{(n+1)\alpha/g\}\) give exactly the
+events \(S_N(n)\equiv\varepsilon\bmod g\).
+The true low-digit endpoints have negative integer orbit labels,
+whereas the nonnegative arguments \(n,N-n\) give nonnegative
+labels. The floor boundaries also cannot be sampled since
+\((n+1)\alpha\) and \((N-n+1)\alpha\) are irrational.
+Consequently no sampled point is an endpoint of these arcs.
+In particular \(\rho_{N,b}(\varepsilon)=0\) implies that
+this digit residue is absent on the entire arithmetic class.
+
+\subsection{Statement for the actual representations}
+
+For each even \(N\) call \(b\bmod g\) admissible if
+\((b(N-b),g)=1\). Put \(z=N^{.082}\) and let
+\[
+ V_{N,g}(z)=
+ \prod_{\substack{\ell<z,\ \ell\ {\rm prime}\\ \ell\nmid Ng}}
+             \left(1-\frac{1}{\ell-1}\right),\qquad
+ {\cal L}_{N,g}=\frac{N V_{N,g}(z)}{\varphi(g)\log N}.
+\]
+Write \(R_{z,b}(N;v)\) and \(R_{z,b}(N;v,m)\) for the
+counts of actual rough \(p+P_2\) representations from
+Theorem~\ref{thm:chen-critical-digit-classes}, imposing
+\(p\equiv b\bmod g\) and the indicated exact or modular
+digit vector.
+
+\begin{theorem}[The resonant lattice in the Chen sieve]
+\label{thm:chen-resonant-lattice}
+Fix \(0<\eta<1/7\), and put \(\delta_k=\exp(-k^\eta)\).
+There is \(\kappa>0\) with the following properties for
+all sufficiently large even \(N\) and every admissible \(b\).
+For exact \(v\) put \(\varepsilon=v\bmod g\) and
+\(\rho=\rho_{N,b}(\varepsilon)\). Then
+\[
+\begin{split}
+ R_{z,b}(N;v)
+  &\ge (.02385+o(1)){\cal L}_{N,g}g^2\rho G_N(v)
+               -O({\cal L}_{N,g}(\rho+\delta_k)k^{-1-\kappa}),\\
+ R_{z,b}(N;v)
+  &\ll {\cal L}_{N,g}\bigl(\rho G_N(v)
+                                  +(\rho+\delta_k)k^{-1-\kappa}\bigr).
+\end{split}
+\]
+For \(\ell\le T\sqrt k\) divisible by \(g\), the same
+formulas hold for \(R_{z,b}(N;v,\ell)\). Use the
+periodized density
+\[
+                      \sum_{w\in\mathbb Z^2}G_N(v+\ell w)
+\]
+and replace \(k^{-1-\kappa}\) by \(\ell^{-2}k^{-\kappa}\).
+Constants are uniform in the target and the classes
+for fixed \(\alpha,g,\eta,T\).
+
+If \(\rho\ge\delta_k\), these are relative lower and upper
+bounds of order \(\rho{\cal L}_{N,g}/k\) throughout every
+fixed central window \(|v-\mu_N|\le T\sqrt k\), and of
+order \(\rho{\cal L}_{N,g}/\ell^2\) on the indicated
+residue classes. For any \(2\le m\le T\sqrt k\), one can
+sum over the compatible \(\varepsilon\) using
+\(\ell=[m,g]\). In particular every pair of residue classes
+has positive lower bound of order \({\cal L}_{N,g}/m^2\)
+when \((m,g)=1\).
+\end{theorem}
+
+\subsection{The integer comparison on one peak}
+
+The proof of Lemma~\ref{lem:reflection-covariance}, using
+the finite cap choice in Remark~\ref{rem:uniform-phase-cap},
+gives, for the normalized integer Fourier function \(\Phi_N\),
+\begin{equation}\label{eq:resonant-integer-envelope}
+ |\Phi_N(t)|\ll_\alpha
+                   \exp(-c k\max_i\|g t_i\|^2).
+\end{equation}
+Here \(t\) is in cycles. The same derivation works for any
+fixed phase pair, with the cap phase distance bounded
+below by a constant times \(\max_i\|g t_i\|\).
+In the complete integer boxes of that proof the normalized
+contraction has this squared phase distance, and the
+discarded boundary is \(O(N^{-1/2})\).
+The linear twist cancels in the integer cubes.
+Thus the envelope has a constant independent of \(t,N\).
+In a square about zero of side \(1/g\), it is bounded by
+\(O_\alpha(e^{-c k |t|^2})\).
+Taking \(t=R u/\sqrt k\) for unit \(u\) in the cosine
+argument of Lemma~\ref{lem:reflection-covariance} proves
+\(\Sigma_N\ge c k\,\mathrm{Id}\).
+The upper covariance bound and the block estimates apply
+unchanged since the digit mixing used only bounded caps.
+
+Let \(\widehat G_N\) use the same Fourier sign as \(\Phi_N\).
+On the square
+\({\cal B}_g=[-1/(2g),1/(2g))^2\) the resulting comparison is
+\begin{equation}\label{eq:resonant-origin-Gaussian}
+ \int_{{\cal B}_g}|\Phi_N(t)-\widehat G_N(t)|\,dt
+                      \ll k^{-5/4}(\log(3k))^3 .
+\end{equation}
+To see the domain restriction, use the block proof of
+Theorem~\ref{thm:fixed-target-joint-local-limit} on
+\(|t|\le K_0\sqrt{\log(3k)/k}\).
+On the rest of \({\cal B}_g\) use \eqref{eq:resonant-integer-envelope}
+and the Gaussian bound, choosing \(K_0\) sufficiently large.
+On a grid of spacing \(1/\ell\) with \(\ell\le T\sqrt k\),
+the corresponding absolute sum on \({\cal B}_g\) is
+\(O_T(k^{-1/4}(\log(3k))^3)\), by the same central-grid
+estimate. The Gaussian tails outside this square cost
+exponentially little, on the grid or in the integral.
+
+We shall also use the large moments of the deleted-end
+digits \(S_N^\circ\), with their integer mean
+\(\mu_N^\circ\). For \(2\le r=o(k)\) the proof of
+Lemma~\ref{lem:reflection-middle-subgaussian} gives
+\[
+ {\mathbb E}_{\rm int}
+   \left|\frac{u\cdot(S_N^\circ-\mu_N^\circ)}{\sqrt k}\right|^r
+                        \le (C_\alpha\sqrt r)^r
+                  \qquad(|u|=1)
+\]
+as long as the deleted segments have length \(o(\sqrt k)\).
+Indeed the same complete-word Chernoff bound
+\(\exp(-c\min(s^2/k,s))\) integrates to moments bounded
+by \((C\sqrt{kr})^r+(Cr)^r\) before division by
+\(k^{r/2}\). The two marginal laws and the conditioning
+cost for the integer interval are unchanged.
+
+\begin{lemma}[Arcs and the central digit function]
+\label{lem:resonant-arc-decoupling}
+Let \(E\) be a union of a bounded number of arcs,
+\(\rho=|E|\), and let \(\mathbb E_b\) be the uniform
+integer average on \(0\le n\le N,\ n\equiv b\bmod g\).
+For \(\tau=k^\eta\) and any fixed \(A>0\), uniformly in
+the arcs and in \(t\), one has
+\[
+ \mathbb E_b\left[{\bf1}_{E}(x_n)\mathrm e(t\cdot S_N(n))\right]
+ =\rho\Phi_N(t)+O\bigl(\rho(\tau+1)|t|+e^{-A\tau}\bigr)
+\]
+on \([-1/2,1/2]^2\).
+\end{lemma}
+
+\begin{proof}
+Take a depth \(a=\lceil C\tau\rceil\) with \(C\) large.
+The joint high words of \(n,N-n\) give at most
+\(O(N/q_a+1)\) contiguous integer fibers, each of length
+\(O(q_a)\), as in Proposition~\ref{prop:reflection-beta-mixing}.
+On a fiber of length \(H\), the points \(x_n\) with
+\(n\equiv b\bmod g\) form a segment of rotation by \(\alpha\).
+The number in \(E\) is
+\(\rho H/g+O(1+a)\).
+This uses the \(O(1+\log H)\) arc discrepancy from
+Lemma~\ref{lem:reflection-short-arc} at fixed depth, and
+the \(O(1)\) rounding in the number of progression points.
+The high digit phase is constant on a fiber. Hence its
+weighted average equals \(\rho\) times its full integer
+average, up to \(O((1+a)/q_a+(1+a)/N)\).
+The same estimate with phase one bounds the total arc mass.
+Restoring the digits below \(a\) costs \(O(a|t|)\)
+times the relevant mass in each law. Choose \(C\)
+so that the discrepancy, also when multiplied by \(a\),
+is \(O(e^{-A\tau})\).
+\end{proof}
+
+\subsection{Four true weights in an arithmetic class}
+
+Fix \(\nu\) with
+\[
+                  2\eta<\nu<\tfrac12-\tfrac32\eta .
+\]
+Let \(\Delta=\lfloor k^\nu\rfloor\) and take
+\(P=\exp(c_1\Delta)\) with \(c_1>0\) sufficiently small.
+Use the true weights \(S_N^{\rm Ch},V_N^{\rm Ch},U_N^+\)
+from Section~\ref{sec:chen-weighted-local-limit}, with this
+cutoff \(N/P\) in the switches, and multiply each by
+\({\bf1}_{n\equiv b\bmod g}\).
+Use \(Q_b\) for any of the three resulting weights and
+\(M_b(Q)=\sum_n Q_b(n)\).
+
+On this progression both summands are units at every
+prime dividing \(g\). The weights can therefore omit
+these primes from their sifting products without changing
+any value on the progression.
+At zero phase adjoin the fixed modulus \(g\) to each
+modulus of the original prime and convolution estimates.
+More explicitly, a condition \(p\equiv N\bmod d\)
+and \(p\equiv b\bmod g\) has a single unit class modulo \(gd\)
+since \((d,g)=1\). In the term with the distinguished
+prime \(q\) the same statement uses \(gqd\), since \(q\ge z\).
+In the two switches the class is
+\(rst\equiv N\bmod d,\ rst\equiv N-b\bmod g\).
+Each main term has its original divisor of density
+times \(1/\varphi(g)\).
+The fixed factor \(g\) in the moduli fits both the
+ordinary and the convolution Bombieri--Vinogradov estimates,
+since the original levels have strict power margins.
+The primes in the convolution are at least \(z\), so its
+mass is coprime to \(g\).
+
+The zero-phase proof of
+Corollary~\ref{cor:chen-full-rosser-digital-chen} therefore
+has the scale \({\cal L}_{N,g}\).
+The ratio in the switched integrals is
+\[
+               \frac{V_{N,g}(N^{B/3})}{V_{N,g}(z)}
+                             \longrightarrow \frac{3\gamma}{B}.
+\]
+Indeed the finitely many primes dividing \(g\) are below
+both thresholds for large \(N\), and the remaining
+uniformity is the same Mertens estimate.
+
+Using the logarithmic mesh there and changing the
+short-product cutoff to \(N/P\) changes the masses
+by \(o({\cal L}_{N,g})\), by the divisor second moment
+as in the nonresonant proof.
+In particular,
+\begin{equation}\label{eq:resonant-sieve-mass}
+\begin{split}
+ M_b(S_N^{\rm Ch})&\ge (.02385+o(1)){\cal L}_{N,g},\\
+ 0\le M_b(V_N^{\rm Ch}),\,M_b(U_N^+)&\ll {\cal L}_{N,g}.
+\end{split}
+\end{equation}
+On any digit event the original pointwise inequality
+gives a lower bound for the actual count by the signed
+sieve sum less \(O(N/P+N^{1-c_0})\).
+For the upper bound use the upper sieve and add the
+\(O(\log N)\) possible primes dividing \(N\).
+These errors are negligible even at the scales
+\({\cal L}_{N,g}\delta_k/k\) in this section.
+
+\paragraph{Small linear frequencies.}
+The estimates of Propositions~\ref{prop:chen-linear-rosser}
+and \ref{prop:chen-linear-switches} apply with slope
+\((A_0\alpha+j)/g\), \(0<|A_0|\le NP^{-12}\), and fixed \(g\).
+In fact
+\(\|h(A_0\alpha+j)/g\|\gg_{\alpha,g}(|A_0|\,|h|)^{-1}\),
+since multiplication by \(g\) gives \(hA_0\alpha\) modulo one.
+This is the only irrationality bound used in those proofs.
+Completing \(n\equiv b\bmod g\) additively thus gives
+\begin{equation}\label{eq:resonant-linear-sieve}
+ \sum_n Q_b(n)\mathrm e(A_0\alpha n/g)
+                    \ll N(\log N)^C P^{-c}.
+\end{equation}
+When \(A_0=0\) the exact value is \(M_b(Q)\).
+
+\paragraph{Full digit frequencies.}
+For \(\Lambda_g(t)=\max_i\|g t_i\|\) we shall use
+\begin{equation}\label{eq:resonant-sieve-far}
+ \left|\sum_n Q_b(n)\mathrm e(t\cdot S_N(n))\right|
+                   \ll N(\log N)^C e^{-c k\Lambda_g(t)^2}.
+\end{equation}
+For the original weights this is
+\eqref{eq:phase-uniform-rosser} with the same additive completion.
+For the two switches use exact finite Fourier completion
+of the cell and ordering inequalities, as follows.
+Write \(m=rs\) with \(r<s\), so \(s=s(m)\) is uniquely
+determined. The test \(t_{\max}>s(m)\) concerns the two
+factor coordinates. A cell endpoint \(a/b_1\) is rational
+and the comparison with
+\(\log t_{\max}/\log(mt_{\max})\) is a comparison of the
+positive integers \(t_{\max}^{b_1-a}\) and \(m^a\).
+There are only finitely many fixed powers here.
+For unequal integers in such a comparison the absolute
+difference of their logarithms is at least \(c N^{-C_0}\).
+Replace \(\log m,\log s(m),\log t_{\max}\) by the respective
+integer coordinates \(\lfloor L_0\log(\cdot)\rfloor\),
+with \(L_0=\lceil N^{C_0+2}\rceil\).
+The corresponding linear forms now differ from their
+exact scaled values by a fixed constant. In particular
+all nonzero comparisons have the correct sign past that
+constant, and all equalities lie inside the rounding range.
+Each open or closed test on the actual sample is therefore
+the indicator of an integer interval in a cyclic group of
+size \(O(L_0\log N)\), with endpoints chosen to handle
+equality. Its Fourier coefficient sum is \(O(\log N)\).
+Expansion separates the \(m\)- and \(t_{\max}\)-coefficients,
+also for the coordinate \(s(m)\).
+
+The product cutoff \(N/P\le mt_{\max}<N\) stays in the
+interval input of the full-square estimate. In a nonempty
+dyadic box the upper sieve modulus has the same strict
+power interior below both factors as before. Apply the
+full-square case of Proposition~\ref{prop:uniform-three-phase}
+to each separated coefficient product with the same
+additive completion modulo \(g\).
+Summing the dyadic boxes and the finitely many cells
+only costs logarithms. The powers of \(N\) discarded
+in the prime argument are absorbed by reducing \(c\).
+This proves \eqref{eq:resonant-sieve-far}.
+
+\subsection{Digit moments with the residue arcs}
+
+Let \(\tau=k^\eta\), and use the same depth \(\Delta\)
+and \(P\) as above.
+Fix one of the arcs-unions \(E=E_{N,b,\varepsilon}\)
+and allow also \(E=\mathbb T\).
+Let \(F\) test at most \(C_2\tau\) digits at positions in
+\([\Delta,k-\Delta)\), including coordinates of either leg.
+The strengthened middle-digit comparison is
+\begin{equation}\label{eq:resonant-middle-comparison}
+ \sum_n Q_b(n)\,{\bf1}_E(x_n)F(n)
+  =M_b(Q)\mathbb E_b[{\bf1}_E(x_n)F(n)]
+                      +O(N e^{-c\sqrt\Delta}).
+\end{equation}
+To see this use Fej\'er smoothing of degree
+\(H_0=\lfloor\exp(\sqrt\Delta)\rfloor\)
+for each digit detector as in
+Lemma~\ref{lem:reflection-middle-moments}, and for the
+union of arcs on the \(x_n\)-circle. The digit detectors
+have frequencies which are integer multiples of
+\(\alpha/g\) since \(g\) is fixed.
+The total integer frequency in these coordinates has
+magnitude at most \(C_{\alpha,g}(\tau+1)H_0 q_{k-\Delta}\),
+less than \(NP^{-12}\) on reducing \(c_1\).
+Constants from the target translations are unit phases.
+At zero frequency the two masses match exactly.
+At a nonzero frequency the reference mean on the
+progression is \(O_{\alpha,g}(|A_0|/N)\), by geometric
+summation on the \(\alpha\)-orbit.
+The weighted sum is bounded by
+\eqref{eq:resonant-linear-sieve}. The product of smoothing
+polynomials has coefficient sum
+\(\exp(O(\tau\sqrt\Delta))=\exp(o(\Delta))\).
+
+For the boundary of a single digit test or a single
+arc-union, the smoothed boundary majorant has constant
+coefficient \(O(H_0^{-1/2})\). Nonconstant modes at a
+single digit position do not alias to zero since
+\(H_0<q_j\) and adjacent denominators are coprime.
+For the one-dimensional arc smoothing the same statement
+is automatic. Pay the total boundary of the product
+using the positive measures \(V_b^{\rm Ch}\) and
+\(U_b^+\), exactly as in \eqref{eq:chen-weighted-middle}.
+Here \(\tau=o(\sqrt\Delta/\log k)\), so the sum of all
+boundary errors has the asserted size.
+In particular the positive weighted mass of the
+event \(E\) is \(O({\cal L}_{N,g}(\rho+\delta_k))\);
+indeed \(\mathbb E_b{\bf1}_E=\rho+O(\log N/N)\)
+and the error in \eqref{eq:resonant-middle-comparison}
+is \(o({\cal L}_{N,g}\delta_k)\).
+
+\subsection{Fourier inversion at all the peaks}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chen-resonant-lattice}]
+Let \(\widehat Q_{b,\varepsilon}(t)=
+\sum_n Q_b(n){\bf1}_E(x_n)\mathrm e(t\cdot S_N(n))\).
+Use \(Q=S_N^{\rm Ch}\) or \(U_N^+\), and write
+\(\rho=\rho_{N,b}(\varepsilon)\). Character orthogonality
+on \((\mathbb Z/g)^2\) expresses this transform as a
+finite linear combination of the transforms of \(Q_b\)
+at shifts \(t+h/g\). In particular
+\eqref{eq:resonant-sieve-far} holds for this transform
+as well, since \(\Lambda_g(t+h/g)=\Lambda_g(t)\).
+
+Fix a sufficiently large constant \(K\).
+For \(|t|\le K\sqrt{\tau/k}\),
+\begin{equation}\label{eq:resonant-near-comparison}
+ \widehat Q_{b,\varepsilon}(t)
+   =M_b(Q)\rho\Phi_N(t)
+     +O\!\left({\cal L}_{N,g}
+               ((\rho+\delta_k)\Delta |t|+e^{-3\tau})\right).
+\end{equation}
+Here are the moment and truncation details.
+First use the trimmed vector \(S_N^\circ\) whose two
+end segments have length \(\Delta\).
+Expand the moments through an even degree
+\(r\asymp_K\tau\) of its centered, normalized projections.
+The coefficient-sum cost is at most
+\((C k)^r=\exp(o(\sqrt\Delta))\), so
+\eqref{eq:resonant-middle-comparison} matches these
+moments, with the arc included, to those on the
+integer progression times \(M_b(Q)\).
+The error is \(O({\cal L}_{N,g}e^{-c'\sqrt\Delta})\).
+For Taylor's absolute remainder the unsigned \(r\)-th
+moments are bounded by \((C\sqrt r)^r\) after the same
+normalization. This follows by applying
+\eqref{eq:resonant-middle-comparison} to the positive
+majorant with \(E=\mathbb T\), and the integer moment
+bound above. The reference progression also obeys it
+since conditioning on one class modulo \(g\) costs
+a fixed factor. With rescaled phase at most \(C_K\sqrt\tau\),
+take the constant in \(r\asymp_K\tau\) so large that the
+Taylor remainders are \(O(e^{-4\tau})\).
+The polynomial comparison error is smaller, even after
+the sum of the Taylor coefficients.
+
+Restore the omitted ends using the positive arc masses.
+Their cost is \(O({\cal L}_{N,g}(\rho+\delta_k)\Delta |t|)\).
+The integer arc average of the full digits is compared
+to \(\rho\Phi_N(t)\) by
+Lemma~\ref{lem:resonant-arc-decoupling} with \(A\ge4\).
+Since \(\tau=o(\Delta)\), these estimates prove
+\eqref{eq:resonant-near-comparison}.
+
+In the square \({\cal B}_g\) about zero the restriction
+\(|t|>K\sqrt{\tau/k}\) costs \(O({\cal L}_{N,g}e^{-3\tau})\)
+pointwise for both sides, by the two envelopes and the
+lower bound \({\cal L}_{N,g}\gg_g N/k^2\).
+On the remaining region the first error of
+\eqref{eq:resonant-near-comparison} integrates to at most
+\[
+           O\!\left({\cal L}_{N,g}(\rho+\delta_k)
+                        \Delta(\tau/k)^{3/2}\right).
+\]
+On a grid of spacing \(1/\ell\) with \(\ell\le T\sqrt k\)
+there are \(O_T(\tau)\) points in this region.
+Before the factor \(\ell^{-2}\) their summed error is
+\(O_T({\cal L}_{N,g}(\rho+\delta_k)\Delta\tau^{3/2}/\sqrt k)\).
+The other errors are exponentially smaller than the
+stated scales. By the chosen \(\nu\),
+\(\Delta\tau^{3/2}/\sqrt k=O(k^{-\kappa_0})\)
+for a fixed \(\kappa_0>0\).
+Replacing \(\Phi_N\) by the Gaussian transform costs
+only the errors of \eqref{eq:resonant-origin-Gaussian}
+and its grid version, multiplied by \(M_b(Q)\rho\).
+
+If \(v\equiv\varepsilon\bmod g\), the other \(g^2-1\)
+peak integrals are identical, since
+\(\widehat Q_{b,\varepsilon}(t+h/g)=
+\mathrm e(h\cdot\varepsilon/g)\widehat Q_{b,\varepsilon}(t)\).
+The phase from Fourier inversion cancels that factor.
+The same identity applies to the other parts of the
+\(\ell\)-grid when \(g\mid\ell\). Thus the exact or modular
+sieve coefficient is \(g^2 M_b(Q)\rho\) times the
+stated Gaussian density or wrapped density, with
+error \(O({\cal L}_{N,g}(\rho+\delta_k)k^{-1-\kappa})\)
+or \(O_T({\cal L}_{N,g}(\rho+\delta_k)\ell^{-2}k^{-\kappa})\),
+respectively, for a fixed small \(\kappa>0\).
+The full Gaussian grid is obtained by Poisson summation;
+the omitted Gaussian tails beyond the first square have
+exponentially small cost.
+
+Apply this to the signed and the upper weights, and
+use \eqref{eq:resonant-sieve-mass} and the pointwise sieve
+inequalities. The covariance bounds make the central
+Gaussian density bounded below by \(c_T/k\), and the
+wrapped density by \(c_T/\ell^2\), as in the
+nonresonant proof. This proves the relative assertions
+when \(\rho\ge\delta_k\).
+For other moduli, use the simultaneous classes modulo \(m\)
+and \(g\) in each coordinate. A compatible pair gives
+one class modulo \([m,g]\). When \(m,g\) are coprime
+every \(\varepsilon\) is compatible, and at least one
+has \(\rho\ge g^{-2}\) since the arc masses sum to one.
+This proves the last assertion.
+\end{proof}
+
+The arithmetic restriction can also be summed out.
+The number of admissible classes satisfies
+\[
+ \frac{\#\{b\bmod g:(b(N-b),g)=1\}}{\varphi(g)}
+         =\prod_{\substack{p\mid g,\ p\ {\rm prime}\\p\nmid N}}
+                          \left(1-\frac1{p-1}\right).
+\]
+For a prime power in \(g\) this follows by removing one
+or two residues modulo its prime, and the factors multiply
+by CRT. Thus the total sieve scale is \({\cal L}_N\),
+and in the unrestricted formulas one uses the average
+of \(\rho_{N,b}(\varepsilon)\) over the admissible \(b\)'s.
+The possible primes dividing \(g\) contribute \(O_g(1)\).
+
+\subsection{Constant caps and exact thin branches}
+
+If every cap is divisible by \(g\), then
+\((h_q,h_p)=(1,1)\) and \(\psi=0\). Put
+\(u_N=\{(N+2)\alpha\}\) and
+\(C_N=N+\lfloor(N+2)\alpha\rfloor\bmod g\).
+Then the arc masses in \eqref{eq:resonant-carrier-arcs}
+have the explicit form
+\begin{equation}\label{eq:resonant-constant-caps}
+ \rho_{N,b}(\varepsilon)=
+ \begin{cases}
+ u_N/g,&\varepsilon_1+\varepsilon_2=C_N\bmod g,\\
+ (1-u_N)/g,&\varepsilon_1+\varepsilon_2=C_N-1\bmod g,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Indeed the fractional part of \((n+1)\alpha\) decides the
+carry in the sum of the two floors in
+\eqref{eq:resonant-residue-identity}, with the split at \(u_N\).
+Under Haar measure for \(x_n\), the integer
+\(\lfloor g x_n\rfloor\) is uniform and independent of
+\(\{g x_n\}\). This gives the factor \(1/g\)
+on each of the two diagonal residue sets.
+The earlier exact half-phase obstruction of the Pell case
+now determines a local distribution on its two diagonals.
+The small positive masses in Theorem~\ref{thm:chen-resonant-lattice}
+occur on arbitrarily large scales. For example, among the
+even targets in \([q_{k-1},q_k)\), the rotation of
+\(u_N\) by \(2\alpha\) has \(O_\alpha(\log q_k)\)
+unnormalized arc discrepancy. Thus
+\(g e^{-k^\eta}\le u_N\le 2g e^{-k^\eta}\) occurs on these
+scales and gives masses of order \(e^{-k^\eta}\) in the first
+diagonal of \eqref{eq:resonant-constant-caps}.
+
+There are targets where a diagonal of positive Haar mass
+has only boundedly many integer candidates. For \(j\ge1\)
+and \(1\le r\le c_j\), take \(N=rq_j-2\).
+On the thin carry branch of width \(r e_j\), the
+integer candidates are exactly
+\[
+\begin{split}
+ n&=lq_j-1,\quad 1\le l<r,\\
+ S_N(n)&\equiv
+      (l-1+\iota_j,\ r-l-1+\iota_j)\pmod g,
+ \qquad
+ \iota_j=\begin{cases}0,&E_j>0,\\-1,&E_j<0.\end{cases}
+\end{split}
+\]
+To prove the claim put \(n+1=lq_j+s\) with \(0\le s<q_j\).
+For \(s>0\), best approximation keeps \(\{s\alpha\}\)
+at least \(e_{j-1}\) from either end of its unit interval.
+Since \(e_{j-1}=c_j e_j+e_{j+1}>r e_j\), adding \(lE_j\)
+cannot wrap it around the endpoint in the direction of that sign.
+Its distance from the other endpoint also excludes the thin branch.
+For \(s=0\), precisely \(1\le l<r\) occur, and the two
+floors give the colors displayed above.
+
+For the Pell parameter take \(g=2\).
+The targets \(q_j-2\) with odd \(j\) are even, and their
+thin diagonal is empty. At \(N=2q_j-2\) the sole
+integer candidate in the thin diagonal is \(q_j-1\).
+When \(j\equiv5\bmod8\), the Pell recurrence gives
+\(q_j\equiv1\bmod3\); the candidate is the odd composite
+\(q_j-1\), and neither same-parity class has a \(p+P_2\)
+representation on the thin diagonal.

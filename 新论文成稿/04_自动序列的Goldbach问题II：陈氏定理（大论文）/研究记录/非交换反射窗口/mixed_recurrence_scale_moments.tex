@@ -1,0 +1,588 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\title{Sharp high Fourier moments for mixed recurrence scales}
+\author{Research note for Article 04}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the large-order Fourier moment exponent for
+finite regular-language layers evaluated by a sum of place
+values that are powers of a common integer base at different
+rates. Each maximal-growth component selects the rates it
+retains. On an accepting path these rates give logarithmic
+frequency intervals whose union determines the best high
+moment bound. The sharp exponent is a finite piecewise-linear
+optimization over paths and their time fractions. A lower bound
+uses the matching integer divisibility of equal-sum counts.
+Two rates can give a mixed layer with exponent strictly below
+the slower rate. For close rates the moment bound is still
+strong enough for two prescribed prime digit conditions,
+although the full-scale moment criterion fails.
+\end{abstract}
+
+\section{A sharp criterion at all common-base scales}
+
+Fix an integer \(b\ge2\), a nonempty finite set
+\(\mathcal D\subset\mathbb Z_{>0}\), and nonzero integer
+coefficients \(c_d\). Use the integer weights
+\begin{equation}\label{eq:weights}
+                       w_i=\sum_{d\in\mathcal D}c_d b^{di}.
+\end{equation}
+Let \(\mathcal L\) be a regular language with a finite alphabet
+of nonnegative integer digits, read from low to high.
+Each accepted length-\(k\) word has value
+\(\sum_{i<k}d_iw_i\). Write \(T_k\) for the set of values,
+\(M_k=|T_k|\), and
+\[
+ F_k(\alpha)=M_k^{-1}\sum_{n\in T_k}\e(n\alpha),
+ \qquad \e(x)=\exp(2\pi\mathrm i x).
+\]
+We allow subexponential representation multiplicity.
+That is, for each \(k\) the maximum number of accepted
+words taking the same value is \(\exp(o(k))\).
+Injective evaluation is a special case.
+
+Trim a deterministic finite automaton for \(\mathcal L\) to
+the states on accepting paths. Let \(H\) be a common multiple
+of the periods of its cyclic strongly connected components.
+For a fixed length residue \(\ell\bmod H\), call a component
+eligible if a complete accepted path of length \(\ell\bmod H\)
+visits it. Let \(\lambda_\ell\) be the largest adjacency
+Perron root of the eligible cyclic components and suppose
+\(\lambda_\ell>1\). A component is called maximal in this
+residue when it is eligible and its Perron root equals
+\(\lambda_\ell\).
+
+For a component \(C\) and a rate \(d\in\mathcal D\), ask
+whether there are equal-length return words \(U,V\) at a
+state of \(C\) with differing \(b^d\)-value. The \(b^d\)-value
+of a word \(U\) is \(B_d(U)=\sum_{i<|U|}U_i b^{di}\).
+Write \(A(C)\) for the set of rates with this property.
+This is the scalar finite potential test of \cite{spectral}
+applied separately to each \(d\). For convenience, its
+equivalent form is
+\begin{equation}\label{eq:pot}
+ d\notin A(C)\ \Longleftrightarrow\
+ \text{there are }u_p\text{ with }d_e=u_p-b^d u_q
+ \text{ on all edges }e:p\to q\text{ of }C ,
+\end{equation}
+where \(d_e\) is the edge digit.
+Indeed \(B_d(UV)=B_d(U)+b^{d|U|}B_d(V)\).
+Comparing \(UV\) and \(VU\) shows that
+\(B_d(U)/(1-b^{d|U|})\) has a common value \(u_p\) among
+all returns at \(p\) if there is no witness.
+For an edge, compare the returns consisting of the edge
+and a path back, in the two orders, to obtain
+\eqref{eq:pot}. Conversely the potential telescopes along
+every path with fixed endpoints. This also gives a finite
+test using a shortest return at each state.
+
+Let \(\mathfrak C_\ell\) be the finite collection of ordered
+lists \((C_1,\ldots,C_r)\) of maximal components encountered
+by an accepted path of length in residue \(\ell\).
+A path visits any component just once in the component
+graph. For \(0=s_0\le s_1\le\cdots\le s_r=1\), form
+the finite union of intervals
+\[
+ \mathcal U(C,s)=
+ \bigcup_{\substack{1\le j\le r\\d\in A(C_j)}}
+                          [d s_{j-1},d s_j].
+\]
+Define
+\begin{equation}\label{eq:psi}
+ \Psi_\ell=\min_{C\in\mathfrak C_\ell}\ \min_s
+                              |\mathcal U(C,s)|,
+\end{equation}
+where bars denote one-dimensional Lebesgue measure.
+Only nonempty lists are used. Every list is recognized
+by finite reachability with the length residue recorded.
+The minimum is computable by rational linear programming
+on finitely many polytopes. Order the linear endpoints of
+the intervals, including ties, and on each resulting
+polytope the union length is linear. The functions are
+continuous across all such orderings. In particular
+\(\Psi_\ell\) and an optimal list and fractions can be
+computed by finite operations on the graph and the rates.
+
+\begin{theorem}[Sharp exponent of sufficiently high moments]\label{thm:sharp}
+For every \(\eps>0\) and sufficiently large fixed even \(t\),
+\begin{equation}\label{eq:upper}
+           \int_{\T}|F_k(\alpha)|^t\,d\alpha
+                     \ll_{\eps,t} b^{-k(\Psi_\ell-\eps)}
+               \qquad (k\equiv\ell\!\!\pmod H).
+\end{equation}
+For every fixed even \(t\ge2\),
+\begin{equation}\label{eq:lower}
+           \int_{\T}|F_k(\alpha)|^t\,d\alpha
+                     \ge b^{-k\Psi_\ell-o(k)}
+               \qquad (k\equiv\ell\!\!\pmod H).
+\end{equation}
+The error in the exponent in \eqref{eq:lower} can be
+taken \(O_t(\log(2+k))\) when representation multiplicity
+is polynomially bounded.
+\end{theorem}
+
+In particular the two iterated limits, using respectively
+the lower and upper \(k\)-limit of
+\(-k^{-1}\log_b\int|F_k|^t\) and then taking \(t\) through
+even integers to infinity, both equal \(\Psi_\ell\).
+The formula uses the union of all retained rate intervals.
+Keeping just the largest retained rate of each component
+can lose information even before combining different
+components.
+
+\section{Upper bound}
+
+\subsection*{Path counts and negligible time in smaller components}
+Let \(N_k\) be the number of accepted words. Describe a path
+by its sequence of components, crossing edges, entry and exit
+states and times spent in the components. There are
+\(O((1+k)^a)\) descriptions. For a prescribed cyclic component
+of Perron root \(\lambda_C\), the number of internal paths
+between fixed endpoints with length \(m\) is
+\(O(\lambda_C^m)\), uniformly in \(m\). It follows that
+\(N_k\ll (1+k)^a\lambda_\ell^k\).
+An accepting path in residue \(\ell\) which visits a maximal
+component supplies the matching lower bound
+\(N_k\gg\lambda_\ell^k\). Insert at a state of that component
+a return of the needed length, a multiple of \(H\), and
+use periodic Perron--Frobenius. In particular all sufficiently
+large \(k\) in the residue have words.
+For fixed \(\theta>0\), paths spending at least \(\theta k\)
+steps in components of smaller Perron root number at most
+\(O(N_k\e^{-c_\theta k})\) for a constant \(c_\theta>0\).
+On each such description the product of its component
+path counts gains an exponential factor against
+\(\lambda_\ell^k\). The polynomial number of descriptions
+is absorbed by this saving. If there are no smaller cyclic
+components, only a bounded number of steps can lie
+outside maximal components.
+
+\subsection*{Separating the rates inside a marked block}
+Fix a maximal component \(C\). An equal-length return witness
+for \(d\in A(C)\) can be moved to any state \(p\) by adding
+fixed paths from \(p\) and back. This multiplies its
+difference in the \(b^d\) evaluation by a nonzero power of
+\(b^d\). For all such \(C,p,d\), choose pairs \(U,V\) of
+one common length \(K\). Starting with any witnesses,
+append common returns to pad them to a large common
+multiple of the component periods, which is possible by
+periodic Perron--Frobenius.
+Take a block length \(L\) divisible by \(H\) and large
+enough that a block of length \(L\) from \(p\) to \(q\)
+in \(C\) can be constructed as follows. Repeat \(U\)
+exactly \(|\mathcal D|\) times and append a connecting
+word of length \(L-K|\mathcal D|\) ending at \(q\).
+For every admissible entry and exit, the connecting length
+has the same permitted period class and is large enough.
+
+For a block beginning at position \(i\), compare this
+baseline to the words that replace just one copy of \(U\)
+by \(V\). The integer differences for \(0\le j<|\mathcal D|\)
+are
+\[
+ D_j(i)=\sum_{e\in\mathcal D}
+        \bigl[c_e(B_e(V)-B_e(U))\bigr] b^{ei}
+                                            (b^{eK})^j.
+\]
+The nodes \(b^{eK}\) are distinct integers.
+The adjugate of the integer Vandermonde matrix
+expresses a fixed nonzero integer multiple of \(b^{di}\)
+as an integer combination of these differences.
+Take a common nonzero positive multiple \(\Delta\) for
+all maximal components, states and their active rates.
+The triangle inequality for distance to the nearest
+integer gives
+\[
+ \|\Delta b^{di}\alpha\|\ll\max_j\|D_j(i)\alpha\|.
+\]
+The constants depend only on the fixed witnesses and the
+automaton. For two paths with difference \(D_j(i)\),
+their contribution grouped in the triangle inequality
+improves the modulus bound by
+\(2-|1+\e(D_j(i)\alpha)|\gg\|D_j(i)\alpha\|^2\).
+There are only a bounded number of paths in a block.
+This gives, for the block's twisted count relative to its
+ordinary count, a bound
+\[
+                    1-c_0\max_{d\in A(C)}
+                              \|\Delta b^{di}\alpha\|^2 .
+\]
+Different rates can use different pairs of paths, since
+each gives a bound for the same block entry.
+For \(f(x)=1-c\|x\|^2\) and \(c>0\) sufficiently small,
+the last expression is at most
+\(\prod_{d\in A(C)} f(\Delta b^{di}\alpha)\).
+Indeed the product is at least
+\(1-c\sum_{d\in A(C)}\|\Delta b^{di}\alpha\|^2\).
+If there are no active rates the empty product is one.
+
+For a retained description, mark the aligned length-\(L\)
+blocks fully inside maximal components. They account for
+all but at most \(\theta k+O(L)\) positions.
+Using ordinary bounds elsewhere and multiplying the block
+transition matrices entry by entry in modulus gives the
+twisted sum for this description bounded by its word
+count times the indicated product over marked blocks and
+their active rates. Entries not used by the description can
+be omitted. Factors with the same exponent \(di\) can be
+kept once to obtain an upper bound.
+
+\subsection*{A covering estimate for a union of frequency intervals}
+Let \(E\) be the set of exponents \(di\) kept in this
+product. It is a union of a bounded number of finite
+arithmetic progressions of step at most \(D_{\max}L\),
+where \(D_{\max}=\max\mathcal D\). Each maximal component
+and active rate gives one progression. Let \(U_E\) be
+the union of the real intervals from the first to the last
+point of its progressions. In each connected component
+of \(U_E\) the gaps between consecutive points of \(E\)
+are bounded by \(L_0=D_{\max}L\).
+Indeed a point between the consecutive positions is in a
+progression interval. A pair of consecutive terms in that
+progression brackets the gap.
+
+The map \(\alpha\mapsto\Delta\alpha\) preserves Haar
+measure. Thus we may use \(\Delta=1\) in the integral.
+Choose a fixed \(\delta>0\) with
+\(2\delta(1+b^{L_0})<1\), and call \(e\) a hit if
+\(\|b^e\alpha\|\le\delta\).
+Fix the set of missed exponents \(B\subseteq E\),
+with \(q=|B|\), and first bound the measure of all the
+required hits, ignoring the misses. Order the hits in
+the intervals of \(U_E\). Whenever consecutive hits
+are consecutive points of \(E\) in the same connected
+component, the first nearest integer determines the next:
+if the gap is \(g\), the next nearest integer is within
+\(\delta(1+b^g)\) of \(b^g\) times the first.
+The other gaps allow \(O(b^g)\) choices instead.
+There are \(O(1)+q\) such gaps, since misses cut a
+bounded number of initial runs into at most that
+many runs. The first nearest integer has \(O(b^{e_1})\)
+choices and the last fixes an interval of length
+\(O(b^{-e_{\rm last}})\).
+The sum of the gaps with a unique next integer is at
+least \(|U_E|-2L_0q\).
+In each component, all gaps sum to its length, and
+each missed point removes at most two of its gaps.
+Consequently the required-hit set has measure at most
+\begin{equation}\label{eq:cover}
+                   O(b^{-|U_E|}D_0^q)
+\end{equation}
+for a fixed \(D_0\). The same bound is valid when
+no hit is required, by increasing \(D_0\).
+Each actual miss contributes at most
+\(\exp(-ct\delta^2)\) in the \(t\)-th moment integrand.
+Summing \eqref{eq:cover} gives
+\begin{equation}\label{eq:momentband}
+ \int_{\T}\prod_{e\in E}f(b^e\alpha)^t\,d\alpha
+       \ll b^{-|U_E|}\bigl(1+D_0\exp(-ct\delta^2)\bigr)^{|E|}.
+\end{equation}
+This is a nearest-integer covering argument of
+Erd\H{o}s--Kahane type (compare \cite[Section 4.4]{BB}),
+retaining the lengths of the gaps outside the progression
+intervals.
+
+The sequence of maximal components in a retained description
+is an eligible list. Its time intervals differ by
+\(O(\theta k+L)\) at all endpoints from a partition
+of \([0,k]\) with the same order of maximal components.
+For example, remove nonmaximal times and crossing edges
+and dilate the remaining time to length \(k\).
+Inside a component, the first and last aligned-block
+positions differ by \(O(L)\) from its two endpoints.
+If there is no marked block, the component's time is
+\(O(L)\). The resulting union-length error is
+\(O(\theta k+L)\), since the number of intervals and rates
+is bounded. By \eqref{eq:psi},
+\[
+                         |U_E|\ge k\Psi_\ell-O(\theta k+L).
+\]
+Choose \(\theta\) sufficiently small and then \(t\)
+sufficiently large in \eqref{eq:momentband}, using
+\(|E|=O(k+1)\).
+Minkowski's inequality applied to the twisted word sums
+over all retained descriptions charges just the sum of
+their word counts. Increase \(t\) further if necessary
+so that the exponentially small word mass of the
+discarded descriptions gives the same bound. We obtain
+\eqref{eq:upper} for the Fourier sum counting words,
+normalized by \(N_k\), with exponent \(\eps/2\).
+For fixed even \(t\), counting equal sums shows that the
+unnormalized \(t\)-th moment of the distinct values is at
+most the word moment. Changing the normalization to
+\(M_k\) costs \(N_k^t/M_k^t=\exp(o(k))\), which is
+absorbed by \(\eps/2\).
+
+\section{Sharpness from divisibility of sumsets}
+
+Fix an optimizing list and time fractions from
+\eqref{eq:psi}. Take a fixed accepting path in residue
+\(\ell\) visiting this list, and mark a single vertex in
+each listed component. At each vertex insert a return
+of length a multiple of \(H\), with lengths
+\(k(s_j-s_{j-1})+O(1)\) summing to the required additional
+length. A part of length zero can be left empty.
+For positive fractions the lengths of inserted paths
+tend to infinity, and periodic Perron--Frobenius
+gives \(\gg\lambda_\ell^k\) resulting words.
+There are \(\gg \lambda_\ell^k\exp(-o(k))\) distinct
+values by the representation multiplicity assumption.
+Their fraction of \(T_k\) is \(\exp(-o(k))\).
+Both subexponential losses here may be taken polynomial
+when multiplicity is polynomial.
+
+All positions outside the inserted parts are fixed
+for that length. For one inserted part from position
+\(a\) up to but excluding \(z\), the \(d\)-mode
+contribution is constant for \(d\notin A(C)\) by
+\eqref{eq:pot}. Otherwise it lies on the lattice
+\(b^{da}\mathbb Z\) and in an interval of length
+\(O(b^{dz})\).
+Fix \(s_*=t/2\). In the sum of \(s_*\) resulting values
+these bounds hold with constants depending on \(s_*\).
+The logarithmic intervals \([da,dz]\) differ by \(O(1)\)
+in their endpoints from the minimizing scaled intervals.
+Group the overlapping intervals into their connected
+components \([u,v]\), with integer endpoints. For one
+such group, all its contributions to the sum lie in a
+single lattice of step \(b^u\) and in an interval of
+length \(O_{s_*}(b^v)\).
+Here it is essential that the place values in every
+mode are integral powers of the same base.
+Thus the number of possible sums of \(s_*\) of these values
+is at most
+\[
+                        O_{s_*}(b^{k\Psi_\ell}).
+\]
+Constants from inactive modes and the fixed exterior just
+translate the set of sums.
+By Cauchy--Schwarz on the sum counts, the \(2s_*\)-th
+moment of the Fourier sum of the subfamily is at least
+the \(2s_*\)-th power of its size divided by its number
+of distinct sums. By even-moment monotonicity this is a
+lower bound for the full-layer moment. Normalize by \(M_k\)
+to obtain \eqref{eq:lower} and Theorem~\ref{thm:sharp}.
+
+
+\paragraph{A conditional iterated sumset estimate.}
+Fix any eligible list and its fractions, and use its
+inserted-return family \(T_k(C,s)\) as in Section 3.
+The proof in Section 2 applies to the prescribed
+blocks of these words, with exponent
+\(|\mathcal U(C,s)|-\eps\), omitting the bounded
+number of exterior positions. Together with the
+divisibility argument and Cauchy--Schwarz, it gives
+\[
+ b^{k(|\mathcal U(C,s)|-\eps)}
+   \ll_\eps |t_0 T_k(C,s)|
+   \ll_{t_0} b^{k|\mathcal U(C,s)|}
+\]
+for a sufficiently large fixed number \(t_0\) of
+summands and every \(\eps>0\).
+Thus the sumset calculation also identifies an
+iterated sumset exponent for a specified path and
+its time allocation. The moment of the whole layer
+takes the minimum over such allocations.
+
+\section{A mixed-scale family and a prime application}
+
+Fix \(1\le A<B\), let \(w_i=2(b^{Ai}+b^{Bi})\), and
+use pairs of low-mode words and high-mode words
+\[
+ \mathcal U=\{(b^B,0),(0,1)\},\qquad
+ \mathcal V=\{(b^{A+1},0),(0,b)\}.
+\]
+The differences of the paired words at position \(i\) are
+respectively
+\[
+             2(b^B-b^A)b^{Ai},\qquad
+            -2(b^B-b^A)b^{Bi+1}.
+\]
+Choose two distinct marker words \(M_1,M_2\), each of
+length two with a first digit larger than all the preceding
+digits and second digit zero. Use the regular language
+\[
+                       \mathcal U^*\,M_1\,\mathcal V^*\,M_2\,\mathcal U^*\,1 ,
+\]
+with a fixed high digit \(1\).
+The markers are recognized unambiguously at the block
+boundaries. Each of the three branching stages has
+Perron root \(\sqrt{2}\). The within-stage active rate
+sets are \(\{A\},\{B\},\{A\}\), respectively.
+For any fixed marker positions the evaluation is
+injective. Within the low blocks the exponents \(Ai\)
+are distinct and even, and within the high blocks the
+exponents \(Bi+1\) are distinct and odd, as each block
+begins at an even index. After dividing a nonzero word
+difference by the common integer \(2(b^B-b^A)\), the
+largest differing digit in base \(b\) dominates all
+smaller ones. The unrestricted multiplicity per layer
+is therefore at most the polynomial number of marker
+positions. For \(k=2m+5\), there are \(2^m\) choices for
+any prescribed positions and all values are even and
+comparable to \(b^{Bk}\).
+
+Let \(r=B/A>1\), and let \(x,y\) be the two switching
+fractions in \eqref{eq:psi}. After dividing the
+frequency intervals by \(A\), their union is
+\[
+                         [0,x]\ \cup\ [rx,ry]\ \cup\ [y,1].
+\]
+If \(rx>1\), its measure is
+\(1+(r-1)(y-x)\ge1\).
+For \(rx\le1\), the last two intervals intersect and
+their combined measure is
+\(\max(1,ry)-\min(rx,y)\).
+The first interval contributes \(x\).
+For fixed \(y\) the minimum occurs at \(x=y/r\),
+which is admissible for every \(y\in[0,1]\).
+The resulting function
+\(\max(1,ry)-(1-1/r)y\) decreases up to \(y=1/r\)
+and increases after it. Thus the sharp exponent is
+\begin{equation}\label{eq:explicit}
+                    \Psi=A\left(1-\frac{r-1}{r^2}\right).
+\end{equation}
+In particular \(A=1,B=2\) gives \(\Psi=3/4\), below
+either of the rates in the individual stages.
+
+
+\paragraph{Several alternating stages.}
+Take \(m\) high-rate stages alternating with \(m+1\)
+low-rate stages, using markers to separate all stages.
+The same word calculation gives polynomial multiplicity
+and the same Perron root in every stage. Let \(T\) be
+the union of the high-rate time intervals in \([0,1]\).
+For these families the union in \eqref{eq:psi}, after
+dividing by \(A\), has the same measure as
+\[
+                      ([0,1]\setminus T)\cup rT .
+\]
+The set \(T\) ranges over unions of at most \(m\)
+intervals. For \(x\in(1/r,1]\), put \(a_n=\mathbf 1_T(xr^{-n})\),
+\(n\ge0\). Up to endpoints the displayed union has
+measure equal to the integral over \(x\) of
+\[
+      r a_0 + \sum_{n\ge0} r^{-n}
+                         \bigl(1-a_n(1-a_{n+1})\bigr).
+\]
+A point \(xr^{-n}\) is covered either by the low-rate
+region or by the point one step later on the geometric
+progression in \(T\). The extra point \(rx>1\) contributes
+the first term. There are at most \(m\) transitions
+\(a_n=1,a_{n+1}=0\). If \(a_0=0\), their earliest
+indices are \(1,3,\ldots,2m-1\), giving maximum saving
+\(S_m=r^{-1}(1-r^{-2m})/(1-r^{-2})\) from the baseline
+sum. If \(a_0=1\), the saving is at most \(rS_m\)
+with additional cost \(r\). Since
+\((r-1)S_m\le r/(r+1)<r\), this second case
+has no advantage. The optimal transitions are obtained
+by \(T=\bigcup_{j=1}^m[r^{-2j},r^{1-2j}]\).
+Hence
+\[
+                   \Psi_m=A\,\frac{r+r^{-2m}}{r+1}.
+\]
+For \(A=1,B=2\), the chains with one, two and three
+high-rate stages give \(3/4,11/16,43/64\),
+respectively. Increasing the number of alternating
+stages brings the exponent down to \(AB/(A+B)\).
+
+\begin{corollary}[Digit-restricted prime pairs despite full-scale failure]\label{cor:primes}
+Fix \(b\ge2\). In the preceding example put \(A=R\) and
+\(B=R+1\), with \(R\) sufficiently large.
+One can prescribe any residue of the binary digit sum
+modulo two on the first prime and any residue of the
+ternary digit sum modulo three on the second.
+Apart from \(O(M_k b^{-\eta k})\) values in \(T_k\)
+for some \(\eta>0\), there are ordered pairs of
+primes with the two prescribed digit conditions and
+sum equal to that target. For this family the condition
+of near-full-scale moments for every positive exponent loss
+fails at the scale \(b^{Bk}\).
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:explicit}, \(\Psi/B\to1\) as \(R\to\infty\).
+For any fixed small loss exponent in the
+sparse-target binary prime estimate of \cite[Theorem 3]{sparse},
+choose \(R\) sufficiently large, then \(\eps>0\)
+sufficiently small in \eqref{eq:upper}. This supplies
+the required moment at that exponent loss.
+Use a bounded number of dyadic subintervals of the
+comparable physical target range. The even moment of any
+subfamily before normalization is at most that of the
+whole family. By taking a smaller exponent in advance,
+one can discard pieces of relative exponentially small
+mass and preserve the needed bound after normalizing
+the others, as in \cite{spectral}.
+The compatibility mass of the two digital restrictions
+is of order the physical scale outside a relative
+power-saving set. Indeed the constant profiles on the
+double units modulo six have positive product for each
+even target, and the two nontrivial integer digit spectra
+have the separate power savings in
+\cite[Section 5]{sparse}. This uses the same
+small-loss moment input.
+The prime estimate yields the conclusion.
+Finally, for each finite \(R\) one has \(\Psi<B\).
+The lower bound \eqref{eq:lower} contradicts the
+near-full-scale condition at every fixed loss exponent
+less than \(1-\Psi/B\).
+\end{proof}
+
+\paragraph{Scope.}
+The scalar return criterion has a real Pisot antecedent
+in Grabner's analysis of sofic digit images \cite{Grabner}.
+Our earlier criterion \cite{spectral} decides whether the
+ambient moment exponent is available for integer recurrence
+weights. The present common-base setting additionally gives
+matching lower and upper exponents across several modes.
+The lower bound uses integer lattice nesting within each
+frequency interval. Glasscock, Moreira and Richter
+\cite[Theorem D]{GMR} study the dimension of iterated sumsets
+of infinite base-invariant integer sets. Here finite
+accepted layers retain changing digit scales set by the
+lengths spent in each component, and the frequency
+intervals quantify their effect.
+Cumberbatch \cite{Cumberbatch} establishes a relative
+Goldbach exceptional-set result for fixed digit sets
+in an integer base. Corollary~\ref{cor:primes} concerns
+mixed recurrence place values and imposes separate
+digit conditions on the prime summands.
+
+\begin{thebibliography}{9}
+\bibitem{BB} S. Baker and A. Banaji,
+\href{https://doi.org/10.1007/s00208-025-03091-z}{Polynomial Fourier
+decay for fractal measures and their pushforwards},
+\emph{Math. Ann.} 392 (2025), 209--261.
+\bibitem{Grabner} P. J. Grabner,
+\href{https://doi.org/10.1016/j.indag.2022.05.001}
+{Purity results for some arithmetically defined measures},
+\emph{Indag. Math.} 33 (2022), 1033--1048.
+\bibitem{GMR} D. Glasscock, J. Moreira, and F. K. Richter,
+\href{https://doi.org/10.1112/jlms.12902}{Additive and geometric
+transversality of fractal sets in the integers},
+\emph{J. Lond. Math. Soc.} 109 (2024), e12902.
+\bibitem{Cumberbatch} J. Cumberbatch,
+\href{https://doi.org/10.1017/S0004972724001096}{Digitally restricted sets
+and the Goldbach conjecture: an exceptional set result},
+\emph{Bull. Aust. Math. Soc.} 111 (2025), 469--477.
+\bibitem{spectral} Article 04 research record,
+\emph{A finite spectral criterion for high moments of recurrence words},
+3 December 2026, \texttt{recurrence\_spectral\_criterion.tex}.
+\bibitem{sparse} Article 04 research record,
+\emph{Digit-restricted binary Goldbach on sparse target sets},
+3 December 2026, \texttt{sparse\_digit\_goldbach.tex}.
+\end{thebibliography}
+\end{document}

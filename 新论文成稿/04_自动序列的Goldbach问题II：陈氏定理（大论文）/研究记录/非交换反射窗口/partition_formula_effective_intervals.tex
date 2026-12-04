@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\title{Effective scale intervals for shifted rational grids}
+\author{Research note for Article 04}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+Fix \(J\), a finite prime set \(S\), \(A\ge1\) and \(C_1>0\).
+For each positive integer \(k\), let \(d_i\) be \(S\)-smooth positive
+integers and put \(\gamma_{pi}=k^{-1}\nu_p(d_i)\log p\) and
+\(u_i=\sum_{p\in S}\gamma_{pi}\). Let \(u_i\le v_i\le A\).
+For \(I\subseteq\{1,\ldots,J\}\), set
+\[
+ \C(I)=\min_{\pi\text{ a partition of }I}
+       \sum_{C\in\pi}\left(\max_{i\in C}v_i-
+                              \sum_{p\in S}\min_{i\in C}\gamma_{pi}\right).
+\]
+An empty set has cost zero. The same formula applies when some
+ends \(v_i\) are truncated. For arbitrary real shifts \(a_i\), write
+\[
+ E=\{x\in\mathbb R/\mathbb Z:\ 
+        \operatorname{dist}(x,a_i+d_i^{-1}\mathbb Z)\le C_1e^{-kv_i}
+        \ \text{for }1\le i\le J\}.
+\]
+
+\begin{theorem}\label{thm:interval}
+For each \(\eps>0\), one can compute \(k_0,M,\omega>1,C\)
+from \(S,J,A,C_1,\eps\), such that there are at most \(M\)
+real \(K_\ell\ge1\) for which
+\[
+               |E|\le C e^{-k(\C(\{1,\ldots,J\})-\eps)}
+\]
+for every integer \(k\ge k_0\) outside
+\(\bigcup_{\ell=1}^M[K_\ell,\omega K_\ell]\).
+The intervals are common to all \(d_i,v_i,a_i\) under the stated bounds.
+Their locations are unspecified. Consequently an effectively sized
+list of lengths at least \(k_0\), with successive ratios greater
+than \(\omega\), contains a length with the uniform estimate.
+The exceptional lengths above \(k_0\) have harmonic sum
+at most \(M(1+\log\omega)\).
+\end{theorem}
+
+\begin{lemma}\label{lem:exclude}
+Let \(0<\delta\le1\). There is an exceptional family of scale intervals,
+of the same type as in Theorem~\ref{thm:interval}, outside which the
+following assertion holds for every subset of the requirements.
+If \(I\ne\varnothing\) and \(M_I=\max_{i\in I}v_i\), the intersection
+for \(I\) has no pair of real representatives whose difference \(h\)
+satisfies \(|h|=e^{-zk}\) and
+\[
+ z\ge\delta,\qquad z\le\min_{i\in I}v_i-\delta,\qquad
+ z\ge M_I-\C(I)+\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+Subtract the nearest lifted grid points to the two representatives.
+This gives \(r_i\in d_i^{-1}\mathbb Z\) and
+\(r_i=h(1+O(C_1e^{-\delta k}))\).
+We descend through rational subspaces \(W\subseteq\mathbb Q^I\).
+A subspace not containing \(\mathbf 1\) is excluded once
+\(2C_1e^{-\delta k}\sum_i |a'_i|<|\sum_i a'_i|\), by any fixed
+rational equation \(\sum_i a'_i r_i=0\) with \(\sum_i a'_i\ne0\).
+At dimension one the surviving subspace is the diagonal. Its
+common coordinate is nonzero and is at least
+\(\exp(-k\sum_p\min_{i\in I}\gamma_{pi})\) in absolute value.
+The bound on \(z\) and the one-block partition exclude this for
+\(e^{\delta k}>1+2C_1\).
+
+For a subspace \(W\) of dimension \(d\ge2\) containing \(\mathbf 1\),
+greedily keep independent coordinate forms on \(W\) in decreasing
+order of \(v_i\). Write \(j_1,\ldots,j_d\) for the selected indices
+and use those coordinates to identify \(W\) with \(\mathbb Q^d\).
+Assign each coordinate to the class of its last nonzero basis
+coefficient. Choosing one form from each class gives a basis.
+The maximal endpoint in class \(\ell\) is \(v_{j_\ell}\).
+Use \(r_{j_1}\) and \(r_{j_\ell}-r_{j_1}\) at infinity, and at a
+finite place \(p\in S\) choose the smallest \(\gamma_{pi}\) in each
+class. The absolute values at these selected places satisfy
+\[
+               |L_{iv}(r)|_v\le C_v e^{k\beta_{iv}},
+ \qquad \sum_{i,v}\beta_{iv}\le M_I-z-\C(I)\le-\delta .
+\]
+Take \(C_p=1\) at finite places and \(C_\infty=1+4C_1\).
+Outside the selected places take standard coordinates, of
+absolute value at most one at \(r\). The product bound follows
+because the classes form a partition and \(v_{j_1}=M_I\).
+
+Round each \(\beta_{iv}\) up to a multiple of
+\(\delta/(4J(|S|+1))\). Denote the rounded array by \(\tilde\beta\).
+It ranges over a fixed finite set, since all the original
+exponents lie in \([-A,A]\), and
+\(\sum_{i,v}\tilde\beta_{iv}\le-3\delta/4\).
+Set \(B=4(|S|+1)(A+1)\), \(Q=e^{Bk}\) and
+\[
+ c_{iv}=\frac{\tilde\beta_{iv}-d^{-1}\sum_j\tilde\beta_{jv}}{B},
+ \qquad
+ \sigma=\frac{\delta}{4JB}.
+\]
+These weights sum to zero at each place, and
+\(\sum_v\max_i c_{iv}\le1\).
+Outside the selected places put \(c_{iv}=0\).
+The twisted height of Evertse--Ferretti then satisfies
+\[
+ H_{\mathcal L,c,Q}(r)
+       =\prod_v\max_i\left(|L_{iv}(r)|_vQ^{-c_{iv}}\right)
+       \le (1+4C_1)e^{-3\delta k/(4d)} .
+\]
+For a fixed form system define
+\(\Delta_{\mathcal L}=\prod_v|\det(L_{1v},\ldots,L_{dv})|_v>0\).
+Choose \(k\) large enough that
+\[
+ (1+4C_1)e^{-\delta k/(2J)}\le\Delta_{\mathcal L}^{1/d},
+ \qquad
+ e^{Bk}>\max\{H_{\mathcal L}^{1/R},d^{1/\sigma}\},
+\]
+where \(R\) exceeds the number of distinct forms and
+\(H_{\mathcal L}\) is the product over places of the maximum
+absolute \(d\)-minor from their finite union.
+These are effective constants in the chosen rational coordinates.
+Then \(H_{\mathcal L,c,Q}(r)\le\Delta_{\mathcal L}^{1/d}Q^{-\sigma}\).
+
+Theorem 2.3 of Evertse--Ferretti \cite{EF} places every such \(r\)
+in its distinguished proper rational subspace \(T\), except
+when \(Q\) lies in at most effectively boundedly many intervals
+\([Q_\ell,Q_\ell^{\omega_0}]\) (after the stated lower bound
+for \(Q\)). The exponent \(\omega_0\) is effectively bounded
+in \(d,R,\sigma\). Proposition 17.5 of \cite{EF} bounds the
+Euclidean projective height of \(T\) by an explicit power of
+the maximal height of the forms in the same coordinates.
+Thus all possible \(T\)'s can be included by enumerating
+primitive integral Pl\"ucker coordinates of bounded Euclidean
+norm and retaining the decomposable ones. There are finitely
+many forms and rounded arrays on \(W\). Recursing over their
+possible proper subspaces gives a finite, effectively enumerable
+tree of depth at most \(J\). At each node, all bounds are taken
+in its selected rational basis before passing to the next node.
+In particular no bound on the height of a child space is assumed
+in the ambient coordinates without applying its known rational
+coordinate map.
+
+Take the largest effective length cutoff of these tests and
+sum their effective interval counts. Under \(\log Q=Bk\),
+each excluded \(Q\)-interval becomes an interval
+\([K_\ell,\omega_0 K_\ell]\). Enlarge the ratios to their
+maximum. Outside their union every case descends to the
+rank-one case or is excluded earlier.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+Let \(c(s)\) be the cost after dropping each \(u_i\ge s\)
+and replacing each other end by \(\min(v_i,s)\).
+This is continuous and nondecreasing, since adding a newly
+active requirement costs at most its length. It is piecewise
+affine with slopes between zero and \(J\), and constant
+above \(A\). Its derivative vanishes away from the union of
+the frequency bands \([u_i,v_i]\). The one-block partition
+gives \(c(s)\le s\). Write
+\[
+         D(t)=\max_{s\ge t}\{c(s)-s-c(t)+t\}.
+\]
+It is continuous, is zero at both \(0\) and all sufficiently
+large \(t\), and satisfies \(D'=1-c'\) on \(D>0\).
+On \(D=0\) one has \(c'\le1\) wherever \(c'\) exists.
+Consequently the union of the frequency bands and \(D>0\)
+has length at least \(\int_0^\infty c'(s)\,ds=\C(\{1,\ldots,J\})\).
+
+Remove the \(2\delta\)-neighborhoods of the original band
+endpoints and zero. In a remaining covered interval every \(z\)
+is separated from both endpoints of some band by \(2\delta\),
+so the elementary spacing and tolerance of that grid exclude
+a difference of size \(e^{-zk}\), at an effective cutoff.
+On each open gap in the original bands, \(c\) is constant.
+The part with \(0<D<2J\delta\) has length at most \(2J\delta\)
+because \(D'=1\) on \(D>0\) there. On the remainder with
+\(D(z)\ge2J\delta\), choose one point \(s\) maximizing \(c(s)-s\)
+on and to the right of the gap's right endpoint. The same \(s\)
+works on this part of the gap, since \(c(z)-z\) decreases across
+the gap. The slope bound for \(c\) gives \(s-z\ge2\delta\).
+Retain all indices with \(u_i<s\) and \(v_i>z\), truncating
+their ends at \(s\). Each retained end is at least \(z+2\delta\).
+The omitted ones among the cutoff-\(s\) indices have cost
+at most \(c(z)\). Concatenating partitions gives the
+retained cost at least \(c(s)-c(z)\ge s-z+2J\delta\).
+Lemma~\ref{lem:exclude} therefore excludes these differences.
+
+The cuts just described give \(O(J)\) intervals of forbidden
+exponents, with total lost length at most \(30(J+1)^2\delta\).
+With \(\delta=\min\{1,\eps/(40(J+1)^2)\}\) the surviving
+length is at least the total cost minus \(\eps\).
+Order the surviving intervals \([\alpha_l,\beta_l]\).
+Inside each previous interval of length \(O(e^{-\beta_{l-1}k})\),
+take a maximal \(e^{-\beta_l k}\)-separated set of points.
+Forbidden differences make them \(e^{-\alpha_l k}\)-separated.
+Thus the next cover has at most \(O(e^{(\alpha_l-\beta_{l-1})k})\)
+times as many intervals, of length \(O(e^{-\beta_l k})\).
+Starting with \(\beta_0=0\), the total remaining length is at most
+an effective \(O_J(1)\) times \(e^{-k\sum_l(\beta_l-\alpha_l)}\).
+The effective constants of the exclusion lemma are uniform
+in the data, so the same intervals in \(k\) suffice.
+\end{proof}
+
+\paragraph{A varying-prime counterexample.}
+A uniform bound on the number of primes in the denominator support
+does not replace a fixed prime set.
+For fixed \(J\ge3\), Maynard's bounded prime-cluster theorem
+\cite[Theorem 1.1]{maynard} gives arbitrarily large \(X\)
+and distinct primes \(p_1,\ldots,p_J\) in \([X,X+D_J]\).
+Use \(d_i=p_i\), zero shifts and common radius \(X^{-a}\),
+where \(1<a<2\). The centers with the same numerator
+\(1\le n\ll X^{2-a}\) are within \(O(n X^{-2})\)
+of each other. For a sufficiently small fixed constant in
+this bound on \(n\), they give disjoint overlap arcs of length
+\(\gg X^{-a}\), hence measure \(\gg X^{-2(a-1)}\).
+A pair of the prime grids already has measure
+\(O(X^{-a}(1+X^{2-a}))\), by its center-difference spacing
+\((p_1p_2)^{-1}\) and overlap width \(O(X^{-a})\).
+Thus the total measure is of order \(X^{-2(a-1)}\).
+The partition formula for these pairwise coprime moduli
+would give exponent \(\min(J(a-1),a)>2(a-1)\) if applied
+with an \(X\)-dependent prime set.
+
+\begin{thebibliography}{9}
+\bibitem{EF} J.-H. Evertse and R. Ferretti,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf}
+{A further improvement of the Quantitative Subspace Theorem},
+\emph{Ann. of Math.} \textbf{177} (2013), 513--590.
+\bibitem{maynard} J. Maynard,
+\href{https://annals.math.princeton.edu/2015/181-1/p07}
+{Small gaps between primes}, \emph{Ann. of Math.} \textbf{181}
+(2015), 383--413.
+\end{thebibliography}
+\end{document}

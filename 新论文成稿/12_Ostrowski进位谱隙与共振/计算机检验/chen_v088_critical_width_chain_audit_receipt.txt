@@ -1,0 +1,47 @@
+Independent critical width-chain audit
+
+Reviewed chen_v088_critical_width_chain_section.tex.
+Reviewed SHA256 1C986949A20E01E42404831E37CC418AB531562836DCAE5D916AE89E3E92B270.
+
+Replay from E:/code/chen
+python -I '研究接手/二读/check_chen_v088_critical_width_chain_audit.py'
+Script SHA256 8B733E09A57C2A9850DA321EAF3620E8ED95AFF001EB2B1CB3C876A5CC328E27.
+
+1024 exact two-route bridge comparisons
+960 exact Gram determinants and 291 exact island translations
+1458 exact Schur square and phase completions
+3 direct Gaussian integrations distinguish the phase sign
+PASS
+
+The bridge changes S_+ by a_i and V by i-j. The difference is
+centered inside each selected route and has variance of order D^2.
+For averaged left/right bridge offsets x=(i-j)/L, the two form vectors
+are (a_j/D+(L/D)x,x). Their determinant is exactly
+(a_j/D)(x_right-x_left), bounded below under j >= nu D.
+This gives positive definite normalized covariance and tau^2 of order L^3.
+
+After shifting the frequency by (n/a,n/a), the square completion uses
+eta=xi+(n/a)Sigma^{-1}gamma. The linear residual phase is
+(n/a)(C+mu_V+gamma^T Sigma^{-1}(z-mu)-z_1-z_2).
+The fundamental (t,u) coordinates have Jacobian of absolute value one.
+For the integration checks the correct Gaussian coefficient agreed within
+2e-13. Reversing only the Schur phase disagreed by more than 1e-5.
+
+The subarc refinement deletes two fragments with relative mass O(D^-10).
+The complete subarc Fourier bound may therefore incur this additive
+error. Its integral is o(A^-2). For an endpoint prefix or a refined
+subarc, use its own midpoint cap first. Recentring to the original
+midpoint costs O(log D/sqrt L) in A-scaled frequency uniformly over the
+islands meeting |t| <= c/L. Recentring next from the original midpoint
+to n/a costs O_n(1) at each fixed island.
+
+The proof uses the fixed linear caps, j >= nu D, the typical-target
+event, a critical ratio in a positive compact interval, and the original
+integer endpoint and fixed polynomial subarc conditions. A critical
+full integer window has j=D-Theta(D^(2/3)); the current relative
+true-sieve transfer calls for a much earlier cutoff. The checked
+statement gives Haar and unweighted integer laws.
+
+Background reference verified against the authors' preface and the
+publisher: Dolgopyat and Sarig, Local Limit Theorems for Inhomogeneous
+Markov Chains, Lecture Notes in Mathematics 2331, Springer, 2023.

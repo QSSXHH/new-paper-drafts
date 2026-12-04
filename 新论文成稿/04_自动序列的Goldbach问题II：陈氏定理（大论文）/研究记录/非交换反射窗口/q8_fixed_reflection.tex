@@ -1,0 +1,314 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.23in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\ordexp}{exp}
+\newcommand{\Q}{Q_8}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\orb}[2]{[#1]_{#2}}
+\title{Quaternion digit products at a fixed reflection}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the ternary digit labels \(1,i,j\) in the quaternion group, we give a
+power-saving Gowers bound for two reflected digit products, uniformly in
+the reflection parameter. The bound applies whenever at least one
+representation is nontrivial on the center. It persists under arbitrary
+odd-order group decorations of both digit alphabets. The proof pairs two
+paths with identical outgoing carries and borrows in each digit
+window. A five-digit certificate matches the two possible reflected
+borrow layers, while exactly one vertex crosses a left carry.
+\end{abstract}
+
+\section{The uniform bound}
+Write \(d_{K-1}\cdots d_0\) for the \(K\)-digit padded ternary word of
+\(0\le x<3^K\). Let \(\orb{x}{M}\) denote the least nonnegative
+residue modulo \(M\). In the quaternion group, take the labels
+\(q_0=1,q_1=i,q_2=j\). Thus
+\[
+ Q_K(x)=q_{d_{K-1}}\cdots q_{d_0}.
+\]
+For \(t=1,2\), choose a finite odd-order group \(H_t\) and arbitrary
+\(h_{t,0},h_{t,1},h_{t,2}\in H_t\). Form the word product \(H_{t,K}(x)\)
+in the same digit order. Let \(\rho_t,\sigma_t\) be unitary
+representations of \(\Q,H_t\), respectively. Assume
+\(\rho_t(-1)=\eta_t I\) with \(\eta_t\in\{1,-1\}\). For any vectors
+\(u_t,v_t\) of norm at most one put
+\begin{align*}
+ \varphi_{t,K}(x) &=
+ \left\langle \bigl(\rho_t(Q_K(x))\otimes\sigma_t(H_{t,K}(x))\bigr)u_t,
+ v_t\right\rangle,\\
+ \Psi_C(x)&=\varphi_{1,K}(x)\varphi_{2,K}(\orb{C-x}{3^K}).
+\end{align*}
+Unitary representations of the odd groups and their three labels need
+have no special relation to the quaternion labels.
+
+\begin{theorem}[Fixed-reflection contraction]\label{thm:root}
+Suppose \(\eta_t=-1\) for at least one \(t\).
+For \(s\ge1\), take \(r_0,\ell\) to be the least nonnegative integers
+satisfying \(3^{r_0}\ge2s+3\) and \(3^\ell>s\), and set
+\(W=r_0+\ell+5\). If
+\(E=\operatorname{lcm}(\ordexp H_1,\ordexp H_2)\) is the least
+common multiple of the group exponents, then on \(G=\Z/3^K\Z\)
+\begin{gather*}
+ \|\Psi_C\|_{U^s(G)}^{2^s}\le (1-\kappa_{s,E})^{\lfloor K/W\rfloor},\\
+ \kappa_{s,E}=2\bigl(1-\cos(\pi/(2E))\bigr)3^{-(s+1)W},
+\end{gather*}
+uniformly in \(K,C\) and the boundary vectors.
+\end{theorem}
+
+Each irreducible representation of \(\Q\) has a scalar central
+character. Precomposing with an automorphism of \(\Q\) is allowed,
+so this includes a reflected pair of the label sets \((1,i,j)\)
+and \((1,j,i)\), or \((1,i,ij)\). Taking \(\rho_2\) trivial
+and \(H_2=\Z/5\Z\) includes the companion
+\(\exp(2\pi i\,s_3(x)/5)\), where \(s_3\) is the ternary digit sum.
+
+\section{A certificate for two adjacent borrow layers}
+\begin{lemma}[Five ternary digits]\label{lem:finite}
+Put \(R=3^5\). For every \(z\in\Z\) there are
+\(0\le a<a'<R-1\), and signs \(\epsilon,\tau\), such that
+for \(j=0,1\) one has
+\begin{align}
+ Q_5(a'+j)Q_5(a+j)^{-1}&=(-1)^j\epsilon,\label{eq:left}\\
+ \left\lfloor (z+j-a')/R\right\rfloor&=
+ \left\lfloor (z+j-a)/R\right\rfloor,\label{eq:carry}\\
+ Q_5(\orb{z+j-a'}R) Q_5(\orb{z+j-a}R)^{-1}&=\tau .\label{eq:right}
+\end{align}
+\end{lemma}
+\begin{proof}
+It suffices to check \(0\le z<R\), since adding \(R\) shifts
+both floors equally. Write a quaternion as \((-1)^c i^u j^v\)
+with bits \(c,u,v\). Its product with \((-1)^{c'}i^{u'}j^{v'}\)
+has bits
+\[
+ (c+c'+uu'+vv'+vu',\ u+u',\ v+v')\pmod2 .
+\]
+Compute the \(R\) word values by this recurrence. Two values
+have a central ratio precisely when their last two bits agree,
+and its sign is their first-bit difference. The table lists
+seven pairs satisfying \eqref{eq:left}. Against the two
+tests \eqref{eq:carry} and \eqref{eq:right}, the last
+column counts the residues covered for the first time
+at that row.
+\[
+ \begin{array}{r@{\quad}r@{\quad}r}
+ a&a'&\text{new residues}\\ \hline
+ 71&107&105\\
+ 80&116& 73\\
+ 125&161&33\\
+ 20&40&16\\
+ 7&11&8\\
+ 8&80&7\\
+ 1&47&1
+ \end{array}
+\]
+The counts sum to \(243\). The accompanying
+\texttt{q8\_window\_certificate.py} reproduces the coverage
+using only integer arithmetic. It also exhausts all
+\(1092\) pairs satisfying \eqref{eq:left} at width five.
+\end{proof}
+
+\section{Paired cube paths}
+We prove Theorem~\ref{thm:root}. Reflection \(x\mapsto C-x\)
+preserves the \(U^s\) norm, so assume \(\eta_1=-1\).
+The \(2^s\) cube vertices are indexed by
+\(\omega\in\{0,1\}^s\), with input \(x+\omega\cdot h\).
+Use the \(K\) digits of \(x,h_1,\ldots,h_s\) as independent
+uniform digits, and process the digits from the bottom.
+At a cut, each left addition has an incoming carry
+\(\kappa_\omega\in\{0,\ldots,s\}\).
+The subtraction of its reduced word from \(C\) has a
+borrow \(\beta_\omega\in\{0,1\}\). The tensor product of
+representations at the vertices uses conjugate representations
+at odd vertices.
+
+\paragraph{The first \(r_0\) digits.}
+Let \(C_0\) be the value of this first part of the target,
+and take all \(h\)-digits in it to be zero. If \(C_0\ge s+1\),
+take \(x_0=0\). All left carries then exit at zero, and the
+reflected borrows exit at zero as well because
+\(C_0-\kappa_\omega-\beta_\omega\ge0\).
+If \(C_0\le s\), take \(x_0=C_0+1\).
+All left carries exit at zero since \(x_0+\kappa_\omega
+\le 2s+1<3^{r_0}\), and all right borrows exit at one
+since \(C_0-x_0-\kappa_\omega-\beta_\omega\in[-s-2,-1]\).
+In both cases the entering states of the remaining part
+are a zero left carry and a common right borrow \(\beta\).
+
+\paragraph{The next \(\ell+5\) digits.}
+Put \(B=3^\ell\), and write the remaining target
+value as \(BC_H+C_L\), \(0\le C_L<B\), \(0\le C_H<R\).
+For the two paths use \(x=Ba+B-s\) and \(x'=Ba'+B-s\),
+and in both take \(h_j=1\) within these \(\ell+5\) digits.
+Here \(a,a'\) will come from Lemma~\ref{lem:finite}.
+Set \(u_\omega=B-s+|\omega|\).
+The left low word is \(\orb{u_\omega}B\) on both paths.
+The high words are \(a,a'\) except at the all-one
+vertex, where they are \(a+1,a'+1\). All left output
+carries are zero. Define
+\[
+ k_\omega=\left\lfloor (C_L-\beta-u_\omega)/B\right\rfloor .
+\]
+Since the \(u_\omega\) vary over an interval of length \(s<B\),
+the \(k_\omega\) lie in an adjacent pair \(k_*,k_*+1\).
+Take \(z=C_H+k_*\) in Lemma~\ref{lem:finite}.
+The right low words are identical within each pair, and
+the two right high words at vertex \(\omega\) are
+\[
+ [C_H+k_\omega-a]_R,\qquad [C_H+k_\omega-a']_R .
+\]
+Their outgoing borrows agree at that vertex by \eqref{eq:carry},
+even when the outgoing borrow depends on \(\omega\).
+In fact these outgoing borrows are constant across the cube.
+If a floor in \eqref{eq:carry} jumped between \(j=0\) and
+\(j=1\), the other floor would jump at the same place,
+forcing \(a\equiv a'\pmod R\), which is impossible.
+The target and all unprocessed digits can therefore be
+kept identical on the two paths.
+
+\paragraph{An element supported on one vertex.}
+Repeat the construction with all free \(h_j=0\) and the
+same two choices of \(x\). The resulting constant cubes
+have the same outgoing state as the first two paths.
+The ratio of their quaternion labels is \(\epsilon\)
+on the left and \(\tau\) on the right at every vertex.
+Divide the first pair's group ratio by the constant pair's
+group ratio. This is an element of the group generated
+by ratios of labels of paths with identical endpoints.
+Its quaternion projection is \(-1\) at the all-one
+vertex on the left, and \(1\) elsewhere. In the presence
+of odd decorations, taking the \(E\)-th power kills all
+odd-order coordinates and preserves that projection.
+
+\paragraph{Local operator bound.}
+The left quaternion ratio is the same sign at
+\(2^s-1\) vertices and the opposite sign at the all-one
+vertex. The right ratio is the same sign at every vertex
+by \eqref{eq:right}. These central signs commute with all
+earlier and later word products. The product of the
+scalars from \(\rho_1,\rho_2\) over the cube is \(-1\),
+also with conjugation at the odd vertices.
+For the odd decorations, the relative tensor unitary
+\(D\) has order dividing \(E\): its factors are representation
+matrices of single group elements in the respective \(H_t\),
+or their complex conjugates.
+If \(A,A'\) are the two path unitaries on the cube tensor
+space, \(A'A^{-1}=-D\). Thus
+\[
+ \|A+A'\|=\|I-D\|\le2\cos(\pi/(2E)).
+\]
+For \(E=1\), the two path unitaries cancel exactly.
+For arbitrary odd \(E\), the spectral estimate follows
+because the \(E\)-th roots of unity nearest to \(-1\)
+are at angular distance \(\pi/E\).
+
+\paragraph{Accumulation.}
+For incoming state \(\omega\mapsto(\kappa_\omega,\beta_\omega)\),
+a block of \(W\) digits has \(3^{(s+1)W}\) equally weighted
+paths. The two distinct paths selected above have the
+same outgoing state. All other paths carry operators
+of norm at most one. Hence the sum over outgoing states
+of the norms of the averaged operator blocks is at most
+\(1-\kappa_{s,E}\), for every incoming state.
+For clarity, propagate an array of tensor vectors indexed
+by the carry--borrow state, multiplying each tensor by
+the path unitary as digits are read. The norm of the array
+is the sum of the norms of its entries. The stated
+operator-block bound contracts this sum on every complete
+\(W\)-digit block. The remaining digits are nonexpanding.
+Start with a unit tensor at the zero state, and pair the sum
+of the final tensors with the boundary tensor of norm at
+most one. The final carries are discarded in the cyclic
+group. This is the defining cube average for
+\(\|\Psi_C\|_{U^s(G)}^{2^s}\), and the iterated bound proves the theorem.
+
+\section{Lifting a pair of abelianized labels}
+Write \(\overline Q_K\) for \(Q_K\bmod\{1,-1\}\).
+\begin{corollary}[Uniform splitting inside each central coset]\label{cor:lift}
+Put \(M=3^K\). Fix any integer \(0\le C<M\), any
+interval \(I\subseteq[0,C]\), and any arithmetic progression
+\(\mathcal P\) in \(\Z\). For \(\gamma_1,\gamma_2\in\Q\),
+\begin{align*}
+ &\#\{x\in I\cap\mathcal P :
+ Q_K(x)=\gamma_1,\ Q_K(C-x)=\gamma_2\}\\
+ &\qquad=\tfrac14\#\{x\in I\cap\mathcal P :
+ \overline Q_K(x)=\bar\gamma_1,\
+ \overline Q_K(C-x)=\bar\gamma_2\}+O(M^{1-\delta})
+\end{align*}
+for an absolute \(\delta>0\), uniformly in the target,
+interval, progression and labels.
+\end{corollary}
+\begin{proof}
+Split each indicator of a group label into the half
+sum and half difference of the indicators at
+\(\gamma\) and \(-\gamma\). The half sum is half the
+indicator of the corresponding central coset. The
+half difference is a coefficient in the central-odd
+part of the regular representation: apply the
+orthogonal projector \((I-\rho(-1))/2\) to the
+coefficient vectors of the label indicator. The
+half sum is likewise a coefficient in the central-even
+part. Each of the three terms with a half difference
+has \(U^2\) norm \(O(M^{-\delta_0})\) by Theorem~\ref{thm:root}.
+On the cyclic group every Fourier coefficient is at most
+the \(U^2\) norm. The Fourier \(\ell^1\) norm of an
+interval restricted to an arithmetic progression is
+\(O(1+\log M)\): its coefficients are geometric sums,
+and the frequencies of a progression of step \(m\)
+range uniformly, with repetition, over the mesh of
+denominator \(M/\gcd(m,M)\). The progression within
+\(I\) has length at most this denominator. The usual
+geometric-sum bound on that mesh gives the claimed
+logarithm. Hence each error is
+\(O(M^{1-\delta_0}(1+\log M))\). Take
+\(0<\delta<\delta_0\).
+\end{proof}
+
+\section{Comparison and the Chen interface}
+Byszewski, Konieczny and M\"ullner give high-order Gowers
+uniformity for the uniform part of a single automatic
+sequence and, in their group-extension proof, use
+a stationary carry process \cite{bkm}. The present
+bound concerns a joint function whose transfer product
+is driven by a freely prescribed target word. Both possible
+reflected borrow layers are matched by the same pair.
+It treats faithful quaternion components although
+\(\gamma_s(\Q)=1\) for \(s\ge3\), where the proof from
+iterated commutators of the window group in U1
+loses these components. Corollary~\ref{cor:lift}
+specifies the abelian quotient that remains when one
+counts exact group outputs.
+
+Menon's results for primes under ordinary base-\(q\)
+digit-sum conditions for moduli coprime to \(q-1\) apply to
+finite-complexity systems \cite[Theorem~1.4]{menon}. The affine forms \(x,C-x\)
+at a fixed target are affinely dependent. To apply
+Theorem~\ref{thm:root} in Paper 04, one must place the paired
+kept factors in its four-form Type I/II comparison, carry
+the boundary factors through the two sieve switches, and
+check the local hypotheses for the surviving central-even
+components. The present theorem supplies the Gowers bound
+for the indicated group-product components.
+
+\begin{thebibliography}{9}
+\bibitem{bkm}
+J. Byszewski, J. Konieczny, and C. M\"ullner,
+\emph{Gowers norms for automatic sequences},
+Discrete Analysis 2023:4, 62 pp.,
+\href{https://doi.org/10.19086/da.75201}{doi:10.19086/da.75201}.
+
+\bibitem{menon}
+S. Menon, \emph{Gowers uniformity of primes with sum-of-digits
+restrictions}, \href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}, 2026.
+\end{thebibliography}
+\end{document}

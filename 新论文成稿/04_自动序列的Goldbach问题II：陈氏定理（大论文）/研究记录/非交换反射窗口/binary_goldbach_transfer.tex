@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eh}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\mathfrak S}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\LC}{\Lambda_0}
+\DeclareMathOperator{\lcm}{lcm}
+\title{Binary Goldbach with two independent digit conditions}
+\author{Research note for Article 04}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix two automatic sequences in independently chosen integer bases.
+If the integer joint mass in the two digit conditions, with a fixed
+local coprimality restriction, is at least \(X^{1-\delta}\), then
+both summands can be primes outside a set of \(O(X^{1-\eta})\)
+even targets in \([X,2X]\). Here \(\delta,\eta>0\) depend on the
+sequences. The same transfer admits fixed Zeckendorf digit-sum
+congruences on either or both sides. The arithmetic input is a
+localized Montgomery--Vaughan argument for two prime windows in
+specified reduced classes of a common modulus with fixed radical.
+A dyadic maximal estimate treats the minor arcs simultaneously
+for all window endpoints, and the exceptional real character on
+the major arcs is kept in a positive finite residue model.
+\end{abstract}
+
+\section{Two prime windows}
+
+Write \(\eh(t)=\exp(2\pi it)\) and
+\(\LC(n)=\one_{n\text{ prime}}\log n\). For even \(N\) put
+\[
+ \sg^{(Q)}(N)=\prod_{p\nmid Q}
+          \left(1+\frac{c_p(N)}{(p-1)^2}\right),
+ \qquad c_p(N)=
+ \begin{cases}p-1,&p\mid N,\\-1,&p\nmid N.\end{cases}
+\]
+This product is uniformly bounded below by a positive constant.
+
+\begin{theorem}[Prime windows with simultaneous endpoints]\label{thm:AP}
+Fix a squarefree \(W\) divisible by \(2\). There is an absolute
+\(\rho>0\) such that the following holds for \(P=X^\rho\).
+Outside a set of \(O_W(XP^{-1/8})\) even \(N\in[X,2X]\), the
+following lower bound holds simultaneously for
+\(Q\le P^{1/128}\) with \(\rad Q\mid W\), all reduced \(a_1,a_2\bmod Q\)
+with \(N\equiv a_1+a_2\bmod Q\), and intervals
+\(I_1,I_2\subseteq[\sqrt X,2X]\). If
+\(\ell=|I_1\cap(N-I_2)|\ge XP^{-1/64}\), then for each fixed
+\(\eps>0\) and sufficiently large \(X\),
+\[
+ \sum_{\substack{p_1+p_2=N,\ p_i\in I_i\\p_i\equiv a_i\bmod Q}}
+       \log p_1\log p_2
+ \gg_{\eps,W} P^{-\eps}\frac{Q}{\varphi(Q)^2}
+                      \sg^{(Q)}(N)\ell .                     \tag{1}\label{eq:cl}
+\]
+The exceptional set can be chosen independently of the intervals
+and of \(\eps\).
+\end{theorem}
+
+\subsection{A maximal minor-arc estimate}
+
+For \(I\subseteq[1,2X]\) and a reduced \(a\bmod Q\), define the
+periodic polynomial
+\[
+ S_{a,I}(\alpha)=
+ \sum_{\substack{n\in I\\n\equiv a\bmod Q}}
+       \LC(n)\eh\bigl(\alpha(n-a)/Q\bigr).
+\]
+Put \(w=P/X\). The major arcs in \(\T\) have centres \(u/q\)
+with \(q\le P\) and \((u,q)=1\), each of half-width \(w\).
+They are disjoint for \(\rho<1/3\). Denote their complement by
+\(\mathfrak m\). The coefficient with index
+\(M=(N-a_1-a_2)/Q\) represents the weighted count.
+
+On \(\mathfrak m\), finite additive detection of \(n\equiv a\bmod Q\)
+reduces the bound for \(S_{a,I}\) to that for ordinary prime sums at
+\((\alpha+h)/Q\) for \(0\le h<Q\). Dirichlet approximation of such a
+frequency at height \(\lceil QX/P\rceil\) gives a reduced denominator
+\(s\) with \(P<s\le 2QX/P\) and error at most \(s^{-2}\).
+Indeed \(s\le P\) would put \(\alpha\) within \(w\) of a rational of
+denominator at most \(P\). Vaughan's estimate
+\cite[Theorem 3.1]{Vaughan}, applied to the two endpoints, gives
+\[
+ \sup_{\alpha\in\mathfrak m}|S_{a,I}(\alpha)|
+ \ll (XP^{-1/2}+X^{4/5}+X\sqrt{Q/P})(\log X)^C
+ \ll XP^{-1/3}=:A .                                          \tag{2}\label{eq:A}
+\]
+The change from \(\Lambda\) to \(\LC\) costs \(O(\sqrt X\log^2 X)\).
+The bounds are uniform in the interval.
+
+For the endpoint maximum, use all dyadic subintervals \(D\) in
+an integer interval of power-of-two length between \(2X\) and \(4X+2\),
+setting the weights to zero outside \([1,2X]\).
+Each integer interval is a union of \(O(\log X)\) dyadic intervals in
+this family. At a scale with \(2^j\) intervals, each dyadic polynomial
+is bounded both by \(O(A)\) and by \(O(X2^{-j}\log X)\). Hence
+\[
+ \sum_D |S_{a,D}(\alpha)|^2\ll XA(\log X)^2
+ \quad(\alpha\in\mathfrak m),\qquad
+ \int_\T\sum_D|S_{a,D}(\alpha)|^2\,d\alpha\ll X(\log X)^3 .
+\]
+The first inequality uses
+\(\min(2^j A^2,2^{-j}X^2\log^2 X)\le AX\log X\) on each scale.
+The second follows by orthogonality for the distinct integers
+\((n-a)/Q\) in each polynomial. Cauchy--Schwarz on a dyadic
+decomposition of each pair of intervals, then Bessel on each
+dyadic pair, gives
+\[
+ \sum_M\max_{I_1,I_2}
+ \left|\int_{\mathfrak m} S_{a_1,I_1}(\alpha)
+ S_{a_2,I_2}(\alpha)\eh(-M\alpha)\,d\alpha\right|^2
+ \ll X^2A(\log X)^C .                                         \tag{3}\label{eq:minor}
+\]
+The maximum is over all endpoints, including endpoints that
+depend on \(M\). For this residue pair the bound \(XP^{-1/16}\)
+therefore fails for \(O(XP^{-5/24+o(1)})\) targets. The union over
+all relevant moduli and classes has size \(O_W(XP^{-1/8})\):
+there are \(O_W((1+\log P)^{\omega(W)})\) moduli and at most
+\(P^{1/64}\) pairs for each modulus.
+
+\subsection{Character completion in the quotient coordinate}
+
+For a primitive character \(\xi\) of conductor \(d\mid Qq\), set
+\begin{align*}
+ C_i(q,u,\xi)&=\frac{\varphi(Q)}{\varphi(Qq)}
+       \sum_{\substack{k\bmod q\\(a_i+Qk,Qq)=1}}
+         \overline{\xi}(a_i+Qk)\eh(uk/q),\\
+ B_q(\xi_1,\xi_2)&=\sum_{u\bmod q}^{*}
+     C_1(q,u,\xi_1)C_2(q,u,\xi_2)\eh(-Mu/q).
+\end{align*}
+Set either \(C_i=0\) if its conductor does not divide \(Qq\).
+The conductor-one character is \(1\) on all integers. The
+restriction on \(k\) has \(\varphi(Qq)/\varphi(Q)\) elements, so
+\(|C_i|\le1\). For \(\alpha=u/q+\eta\), character expansion on
+\((\mathbb Z/Qq\mathbb Z)^\times\) gives
+\[
+ S_{a_i,I_i}(u/q+\eta)=\frac1{\varphi(Q)}
+ \sum_{d\mid Qq}\ \sum_{\xi\bmod d}^{*}
+       C_i(q,u,\xi)\sum_{n\in I_i}\LC(n)\xi(n)
+                      \eh\bigl(\eta(n-a_i)/Q\bigr)
+             +O(P(\log X)^2).                                 \tag{4}\label{eq:expand}
+\]
+Replacing an induced character by its primitive character changes
+terms only at primes dividing \(Qq\). Their total prime weight is
+\(O(\log(Qq))\) for each character. The outer factor and the
+number \(\varphi(Qq)\) of characters cost at most \(q\).
+Primes in the original progression that divide \(Qq\) have the
+same total weight bound. The resulting error in the product
+integrated over the major arcs is \(O(P^4(\log X)^C)\).
+
+We use the uniform absolute bound
+\[
+ \sum_{q\ge1}|B_q(\xi_1,\xi_2)|
+                 \ll \sg^{(Q)}(N).                            \tag{5}\label{eq:series}
+\]
+Here are the local calculations. The Chinese remainder theorem
+splits the reduced \(u\)-sum into independent reduced local
+frequencies, using \(u(q/p^j)^{-1}\bmod p^j\) at \(p^j\Vert q\).
+Write \(f=v_p(Q)\) and \(\kappa_i=v_p(d_i)\).
+If \(f>0\), the local \(k\)-sum is normalized by \(p^{-j}\)
+and all \(k\bmod p^j\) are permitted. A term with \(j>0\)
+requires \(\kappa_1=\kappa_2=f+j\). A smaller conductor makes
+the corresponding function periodic modulo \(p^{j-1}\) and kills
+the primitive additive frequencies. For conductor \(p^{f+j}\),
+summing over the last digit of \(k\) shows that the imprimitive
+additive frequencies vanish. Thus the sum over \(u\) completes
+to the average over \(k\) of the two character values at
+\(a_1+Qk\) and \(a_2+Q(M-k)\). Its absolute value is at most one.
+At \(j=0\) the term is permitted if \(\kappa_i\le f\) for both
+characters, and is the product of the values at the fixed
+residues, with their conjugations.
+
+If \(p\nmid Q\) and both characters are principal locally, the
+factors at \(j=0,1\) are \(1,c_p(N)/(p-1)^2\), and higher terms
+vanish. If at least one character is nonprincipal locally, the
+only possible \(j\) is the largest conductor exponent at \(p\).
+A smaller positive conductor kills the primitive frequencies,
+as does the principal local factor for \(j>1\). At a potentially
+nonzero \(j\), at least one character with that conductor makes
+the imprimitive additive frequencies vanish. Completing the
+\(u\)-sum then gives
+\[
+ \frac{p^j}{\varphi(p^j)^2}
+ \sum_{\substack{k\bmod p^j\\
+       (a_1+Qk)(a_2+Q(M-k))\ \mathrm{unit}}}
+     \overline{\xi_1}(a_1+Qk)\overline{\xi_2}(a_2+Q(M-k))
+\]
+with the local characters understood. Its absolute value is
+bounded by \(1+c_p(N)/(p-1)^2\), from counting the two units with
+given sum \(N\). Local primes in the first case \(p\mid Q\)
+contribute an absolute factor at most one. The quotient of the
+absolute Euler product from the free primes and the usual
+singular factor is at most
+\(\prod_{p\ge3}(1+(p-1)^{-2})/(1-(p-1)^{-2})<\infty\).
+This proves \eqref{eq:series}.
+
+When the series is nonzero the forced part is
+\(D=\lcm(d_1/(d_1,Q),d_2/(d_2,Q))\), and \(q/D\) is supported on
+the free squarefree part. Rankin's inequality with exponent \(1/2\)
+and the same local calculation give, for \(D\le P^{1/2}\),
+\[
+ \sum_{q>P}|B_q(\xi_1,\xi_2)|
+ \ll \sg^{(Q)}(N)P^{-1/4}X^{o(1)}.                            \tag{6}\label{eq:tail}
+\]
+Indeed, the Rankin factors for \(p\nmid N\) differ from one by
+\(O(p^{-3/2})\), and at \(p\mid N\) the product of
+\(1+O(p^{-1/2})\) is \(X^{o(1)}\), uniformly for \(N\le2X\).
+\par
+
+\subsection{The major-arc lower bound}
+
+For a target under consideration, shrink the two intervals to
+\(J=I_1\cap(N-I_2)\) and \(N-J\). Both now have length \(\ell\),
+and this leaves the representations unchanged. The corresponding
+intervals are again denoted by \(I_i\). This restriction is
+permitted in \eqref{eq:minor} for every target.
+
+Use Gallagher's prime number theorem with level \(R=P^2\) and
+ambient length \(2X\), in the form of \cite[Lemma 10.7]{GT}.
+All conductors in \eqref{eq:expand} are at most \(QP\le R\).
+Use \(1\) as the principal model and, if the level has an exceptional
+real character \(\chi\) with zero \(\beta\), use \(-n^{\beta-1}\)
+as the model for that character. Use zero for the other
+primitive characters. Write \(b_\xi(n)\) for \(\LC(n)\xi(n)\)
+minus its model. Let \(\mu=1\) without an exceptional character and
+\(\mu=\min(1,(1-\beta)\log X)\) otherwise. Gallagher's improved
+factor \((1-\beta)\log R\) in the exceptional case is \(O(\mu)\)
+by the definition of an exceptional zero at level \(R\).
+
+For the \(L^2\) norm \(E_{i,\xi}\) of
+\(\sum_{n\in I_i} b_\xi(n)\eh(\eta(n-a_i)/Q)\) on \([-w,w]\),
+we have
+\[
+ \sum_{d\le R}\ \sum_{\xi\bmod d}^* E_{i,\xi}
+          \ll (Q\ell)^{1/2}\mu\exp(-c/\rho).                  \tag{7}\label{eq:Gall}
+\]
+To see the localization, change frequency to \(\eta/Q\) and
+take a real short-sum length \(h=Q/(2w)\). The Fourier transform of
+\(\one_{(0,h]}\) has modulus at least \(2h/\pi\) at those
+frequencies. Plancherel bounds \(E_{i,\xi}^2\) by \(O(Q/h^2)\)
+times the integral of
+\(\big|\sum_{n\in I_i\cap(t,t+h]}b_\xi(n)\big|^2\) in \(t\).
+This integral is supported on a set of length at most \(\ell+h\).
+The intersection is itself an interval of length at most \(h\),
+and \(h\gg X/R\). The denominator in the short-interval statement
+of Gallagher's theorem is therefore \(O(h)\) for all these
+intersections. Summing the resulting bounds for the norms gives
+\eqref{eq:Gall}, since \(h=o(\ell)\).
+The models themselves have \(L^2([-w,w])\) norm \(O((Q\ell)^{1/2})\)
+by orthogonality on a full interval of frequency length \(Q\).
+
+Expand the product of \eqref{eq:expand}, completing the \(u\)-sum
+before estimating the errors. By \eqref{eq:series} and
+Cauchy--Schwarz in \(\eta\), the terms with at least one
+\(b_\xi\) have total absolute value
+\[
+ \ll \frac{Q\ell}{\varphi(Q)^2}\sg^{(Q)}(N)
+                   \mu\exp(-c/\rho).                         \tag{8}\label{eq:AE}
+\]
+The two-error terms use \eqref{eq:Gall} twice and \(\mu\le1\).
+
+For model terms let \(\gamma_i\) take values \(1,\beta\) and put
+\(V_i(\eta)=\sum_{n\in I_i}n^{\gamma_i-1}\eh(\eta(n-a_i)/Q)\).
+The sign of the exceptional model is kept outside \(V_i\).
+Over \([-Q/2,Q/2]\) the integral of
+\(V_1(\eta)V_2(\eta)\eh(-M\eta)\) is exactly
+\[
+ Q\sum_{\substack{x+y=N\\x\in I_1,\ y\in I_2}}
+                      x^{\gamma_1-1}y^{\gamma_2-1}.
+\]
+Abel summation gives \(|V_i(\eta)|\ll Q/|\eta|\) on
+\(w\le|\eta|\le Q/2\). So extending these integrals costs at most
+\(O(Q^2 X/P)\) before multiplication by the character coefficients.
+This argument keeps the physical window lengths and introduces
+no approximation of the individual endpoints.
+
+Without an exceptional zero, extend the principal \(q\)-sum
+by \eqref{eq:tail}; it gives the main term
+\((Q/\varphi(Q)^2)\sg^{(Q)}(N)(\ell+O(1))\).
+Now suppose an exceptional character occurs. Write its conductor
+as \(r\), and put \(s=r/(r,Q)\).
+If \(s\le P^{1/2}\), extend the model series using
+\eqref{eq:tail}. For this extension the principal series and the
+three exceptional terms combine into the expression
+\[
+ \frac{Q\sg^{(Q)}(N)}{\varphi(Q)^2}
+ \sum_{\substack{x+y=N\\x\in I_1,\ y\in I_2}}
+ \mathbb E\big[(1-\chi(v)x^{\beta-1})(1-\chi(z)y^{\beta-1})\big],
+                                                                    \tag{9}\label{eq:positive}
+\]
+where the average is uniform over pairs of units \(v,z\) modulo
+\(\lcm(Q,r)\) with \(v\equiv a_1,\ z\equiv a_2\bmod Q\) and
+\(v+z\equiv N\) modulo \(\lcm(Q,r)\).
+For the identity, locally put
+\(j_0=\max(0,v_p(r)-v_p(Q))\) at \(p\mid Q\), and
+\(j_0=\max(1,v_p(r))\) at \(p\nmid Q\).
+The sum of primitive additive frequencies for \(j\le j_0\)
+is the sum of all additive frequencies modulo \(p^{j_0}\):
+lower-level coefficients agree with the lifted coefficients
+because the unit test and the characters have uniform lifts.
+A coefficient is zero if the character varies in the missing
+lifts. Orthogonality on the completed \(k\)-sum now averages the
+two local characters at compatible units. The factor multiplying
+the average is \(1\) at \(p\mid Q\) and
+\(1+c_p(N)/(p-1)^2\) at \(p\nmid Q\). At primes outside
+\(Qr\) the two local characters are trivial. Taking products
+proves the claimed identity, including terms with exactly one
+exceptional character.
+
+For all sufficiently large \(X\) the exceptional conductor has
+a prime divisor \(p\ge5\) outside \(W\). Otherwise primitivity and
+reality give only finitely many conductors
+(the odd prime exponents are one and the exponent at \(2\) is
+at most three). A fixed finite list of characters cannot have
+a zero in the shrinking exceptional region for arbitrarily
+large \(R\). At such a prime \(p\), the unit being tested in the
+first leg ranges over the \(p-1\) units with at most one value
+removed by the second leg. For each choice at all other primes,
+at least a \(1/3\) fraction have \(\chi(v)=-1\), since the local
+character is quadratic and each sign occurs equally often on
+the units. Both factors in \eqref{eq:positive} are nonnegative
+and the second is at least \(1-y^{\beta-1}\gg\mu\), uniformly for
+\(y\ge\sqrt X\). Thus \eqref{eq:positive} is
+\(\gg \mu \ell (Q/\varphi(Q)^2)\sg^{(Q)}(N)\) with an absolute
+constant.
+
+If \(s>P^{1/2}\), let \(r_*=\prod_{p\mid r,\ p\nmid 6W}p\).
+Then \(r_*\gg_W P^{1/2}\), because only a bounded factor of
+a primitive real conductor is supported on \(6W\).
+Exclude \((r_*,N)>\sqrt{r_*}\). Counting multiples of divisors of
+\(r_*\) gives \(O_W(XP^{-1/4+o(1)})\) such targets.
+At \(p\mid r_*,\ p\nmid N\) the normalized local factors with one
+or two exceptional characters both have modulus \(1/(p-2)\).
+In the mixed case the nontrivial character sum over the units
+loses one term. In the double case
+\(\big|\sum_{v\bmod p}\chi_p(v)\chi_p(N-v)\big|=1\), by the
+quadratic Jacobi sum identity. For instance, completing a square
+reduces the latter to \(\sum_u\chi_p(u^2-a)=-1\) for \(a\ne0\),
+which follows by counting \((u-v)(u+v)=a\).
+The remaining \(p\)-factors are bounded as in \eqref{eq:series}.
+Consequently the sum of the absolute exceptional coefficients
+over \(q\le P\) is
+\[
+ \ll \sg^{(Q)}(N)\prod_{p\mid r_*,\ p\nmid N}(p-2)^{-1}
+ \ll \sg^{(Q)}(N)P^{-1/4+o(1)}.
+\]
+The last step uses \((r_*,N)\le\sqrt{r_*}\) and
+\(\prod_{p\mid r_*}(1-2/p)^{-1}=X^{o(1)}\).
+Even in the truncated series all these factors are present,
+because a nonzero term must have each of these primes in \(q\).
+The exceptional terms can now be absorbed against the principal
+main term, using the unextended \(O(Q\ell)\) bounds for their
+model integrals.
+
+By Siegel's theorem \cite{Davenport}, \(\mu\gg_{\eps} P^{-\eps}\)
+for any fixed \(\eps>0\), since \(r\le P^2\).
+In making all comparisons we can use the stronger of this lower
+bound and \(\mu\gg P^{-1/64}\). The errors from the series tail
+and from the archimedean extension are of relative power-saving
+size before the factor \(\mu\). The error
+\(O(P^4(\log X)^C)\) and the minor-arc allowance \(XP^{-1/16}\)
+are both \(o(\mu \ell Q/\varphi(Q)^2)\), since
+\(\ell\ge XP^{-1/64}\), \(Q\le P^{1/128}\), and \(\rho\) is small.
+We first choose \(\rho>0\) small enough to absorb
+\eqref{eq:AE} using the absolute lower constants, then take \(X\)
+large in terms of \(W,\eps\).
+The minor-arc exceptions and the large-conductor exclusions are
+independent of the endpoints and of \(\eps\).
+This proves Theorem~\ref{thm:AP}.
+
+\section{From integers to primes in digit cells}
+
+For fixed indicators \(A_1,A_2:\mathbb N\to\{0,1\}\) and
+squarefree \(W\) set
+\[
+ D(N)=\sum_{\substack{x+y=N,\ x,y\ge1\\(xy,W)=1}} A_1(x)A_2(y).
+\]
+In the next statement the bases, all selected outputs and all
+Zeckendorf congruence moduli are fixed as \(X\) grows.
+
+\begin{theorem}[Independent digit systems]\label{thm:digits}
+For each \(i=1,2\) let \(A_i\) select a value of an automatic
+sequence in an integer base, or let \(A_i\) select a congruence
+class of the Zeckendorf digit sum modulo a fixed positive
+integer. There exist squarefree \(W\) and \(\delta,\eta>0\)
+depending only on these data such that, outside \(O(X^{1-\eta})\)
+even \(N\in[X,2X]\), the following holds. If
+\(D(N)\ge X^{1-\delta}\), then for every fixed \(\eps>0\) and
+sufficiently large \(X\),
+\[
+ \sum_{p_1+p_2=N} A_1(p_1)A_2(p_2)
+       \gg_{\eps,A_1,A_2}\frac{D(N)X^{-\eps}}{\log^2 X}.        \tag{10}\label{eq:digit}
+\]
+Each integer base may be chosen separately.
+\end{theorem}
+
+\subsection{Exact restriction to the good cells}
+
+For an automatic indicator use the two-block decomposition in
+Article 01, Proposition \texttt{tb:prp:dec}, based on the
+transducer decomposition and prime estimates in \cite{BKM,Mullner}.
+We recall the parameters because the exceptional part must
+be removed before transferring prime lower bounds.
+Use a powered base \(k\), as in that proposition, and read with
+leading zeroes to the least length \(L\) with \(k^L>2X\).
+Take leading and trailing lengths
+\(\lambda_1=\lambda_2=\lfloor\tau\log_k X\rfloor\).
+The leading block specifies \(O(X^\tau)\) intervals. Prefixes
+that do not reach a final component have an exponentially
+small fraction in \(\lambda_1\). In a final component, trailing
+residues that fail to contain a synchronizing word have an
+exponentially small fraction in \(\lambda_2\).
+The good cells therefore omit \(O(X^{1-b\tau})\) integers
+in \([\sqrt X,2X]\) coprime to the base, for some \(b>0\)
+and sufficiently small \(\tau\). The rounding cost is at most
+\(O(X^{2\tau})\), by counting each residue intersected with
+each leading interval. The surviving classes use modulus
+\(Q_i=k^{\lambda_2}d_i'\) with \(d_i'\) fixed (the least common
+multiple of the fixed coset periods).
+
+On these cells the decomposition is an equality into the coset
+mean \(\Phi_i\in[0,1]\) and the matrix coefficients of the
+nondegenerate representations, denoted by \(U_i\).
+Off the good cells the restricted indicator, \(\Phi_i\) and
+\(U_i\) are all set to zero. The one-component prime and integer estimates are those
+labelled M(3) and M(2) in Article 01, used in the proof of
+Proposition \texttt{A:prp:nondeg}. For an individual
+nondegenerate matrix coefficient the prime-only logarithmic
+sum on an initial interval has a fixed power saving,
+uniformly in the additive frequency and the positive integer
+shift \(R\). Differences of initial sums give arbitrary
+endpoints. For the integer sum, split an interval into
+\(O(k)\) aligned blocks of each length \(k^j\). On each block
+split the argument modulo \(k\) and apply M(2) with the
+constant shift enlarged by the block's starting point.
+The resulting bound per block is \(O(k^{j(1-\sigma_0)})\)
+for some \(\sigma_0>0\), uniformly in \(R\) and the frequency.
+Prime powers can be removed at cost \(O(\sqrt X\log^2 X)\).
+
+In the canonical-word insertion of \texttt{tb:prp:dec}, the
+positive shift \(R\) need not be \(O(X)\) as the leading depth
+grows. The required estimates are uniform in every \(R\ge1\).
+Detecting any one congruence in additive characters preserves
+that uniform bound by averaging translated frequencies.
+The increase from the block lengths is only the number
+\(O(k^{\lambda_1+\lambda_2})\) of terms.
+
+For a Zeckendorf congruence the good cells are all the allowed
+unit classes. Its profile is the reciprocal of the modulus
+of the digit-sum congruence. The remaining finitely many
+nontrivial digit phases have both power savings by
+\cite[Sections 6--7]{DMS}, with the extra additive twist
+as recorded in \cite[Section 6]{signed}. Here the Type I
+argument with progression modulus one already supplies the
+unweighted bound. No sieve product estimate is required for
+either digit system.
+
+Take \(W\) to contain \(2\), the base primes and the primes of
+the fixed coset periods, and refine both partitions to
+\(Q=\lcm(W,Q_1,Q_2)\), taking \(Q_i=1\) on a Zeckendorf side.
+Restrict to reduced classes and to \([\sqrt X,2X]\).
+For large \(X\), \(Q\le X^{3\tau}\) and each partition has
+at most \(X^{4\tau}\) cells, with \(\rad Q=W\).
+Let \(A_i^g\) be the indicator restricted to the good unit cells.
+Then \(A_i^g=\Phi_i+U_i\), and \(A_i^g,\Phi_i\in[0,1]\).
+Dropping the bad unit cells and the short end loses
+\(O(X^{1-b\tau}+\sqrt X)\) from \(D(N)\) for every \(N\).
+After summing the individual estimates, for sufficiently small
+\(\tau\) and some \(\sigma>0\) independent of \(X\),
+\[
+ \|\widehat U_i\|_\infty+\|\widehat{\LC U_i}\|_\infty
+                  \ll X^{1-\sigma},                         \tag{11}\label{eq:spectral}
+\]
+where \(\widehat f(\alpha)=\sum_n f(n)\eh(n\alpha)\).
+The \(O(X^{4\tau})\) count is harmless by taking \(\tau\)
+small relative to the individual savings.
+
+\subsection{The convolution and its lower bound}
+
+For two bounded integer sequences \(f,g\) supported in \([1,2X]\)
+we have \(\sum_N|(f*g)(N)|^2\le
+\|\widehat f\|_\infty^2\sum_n|g(n)|^2\).
+Use
+\(A_1^g\otimes A_2^g-\Phi_1\otimes\Phi_2
+=U_1\otimes A_2^g+\Phi_1\otimes U_2\) first in the integers
+and then with a factor \(\LC\) on each leg.
+By \eqref{eq:spectral}, outside \(O(X^{1-\sigma/2})\)
+targets both convolution errors are \(O(X^{1-\sigma/2})\).
+For the prime errors the bounded leg has squared norm
+\(O(X\log^2 X)\), which is absorbed in the exceptional count.
+
+Use \(0<\tau<\rho/1024\), small enough for the bounds above.
+Choose
+\[
+ 0<\delta<\min\{b\tau/4,\rho/512,\sigma/16\}.
+\]
+Then \(Q\le P^{1/128}\). For a pair of compatible unit cells
+with intersection length \(\ell\) in the reflection,
+the integer count is \(\ell/Q+O(1)\).
+There are at most \(X^{8\tau}\) pairs. Those with
+\(\ell<XP^{-1/64}\) therefore account for integer mass at most
+\[
+ O\bigl(X^{8\tau}(XP^{-1/64}+1)\bigr)=o(X^{1-\delta}),
+\]
+even before using the class restriction.
+The \(O(1)\) rounding error in all other pairs is also negligible.
+Thus if \(D(N)\ge X^{1-\delta}\), the sum of
+\(\Phi_1\Phi_2\,\ell/Q\) over the long compatible pairs is
+at least \(D(N)/2\) for all sufficiently large \(X\).
+
+Theorem~\ref{thm:AP} applies to every such pair on the
+same targets. Multiplying by the nonnegative profiles and summing
+gives a lower bound of order \(D(N)X^{-\eps'}\) for the
+structured \(\LC\)-convolution, for each fixed \(\eps'>0\).
+We used the uniform positive lower bound for \(\sg^{(Q)}(N)\)
+and \(Q/\varphi(Q)^2\ge1/Q\).
+Take \(\eps'\le\min(\eps,\sigma/16)\) so that the digit
+error \(O(X^{1-\sigma/2})\) is absorbed. The count with both
+actual indicators is at least the count with the good indicators
+by nonnegativity. Dividing by \(\log^2(2X)\) gives
+\eqref{eq:digit}. One may take
+\(\eta=\min(\rho/8,\sigma/2)\).
+
+\begin{corollary}[Examples with positive compatibility mass]
+Fix either a binary Thue--Morse sign together with a prescribed
+ternary digit sum modulo three, or a binary Thue--Morse sign
+together with a prescribed Zeckendorf digit sum modulo \(m\ge2\).
+For every \(\eps>0\), all even \(N\in[X,2X]\) outside
+\(O(X^{1-\eta})\) targets have \(\gg_{\eps,m}
+N^{1-\eps}/\log^2 N\) ordered prime pairs with the two conditions
+(in the ternary case the constant needs no \(m\)).
+\end{corollary}
+\begin{proof}
+For the Zeckendorf example \(W=2\), with profiles \(1/m\) and
+\(1/2\) on the odd integers. The means here are the constant
+terms of the finite digit-phase expansions, with the nontrivial
+phases having the stated integer Fourier savings.
+The integer convolution calculation gives
+\(D(N)=N/(4m)+O(X^{1-c})\) outside a power-sparse set,
+for some \(c>0\).
+
+For the binary--ternary example \(W=6\), and the product of
+the two constant terms is \(1/6\) on the double units.
+For either base \(b=2,3\) and \(j\not\equiv0\bmod b\), the digit
+factors are \(F(t)=\sum_{d<b}\eh(d(t+j/b))\).
+One has \(\sup_t |F(t)F(bt)|<b^2\): equality in the first factor
+would give \(bt\equiv0\), where equality in the second is
+impossible. Digit factorization in aligned blocks and the
+geometric bound over block lengths give an integer Fourier
+power saving for every nontrivial character. Restricting to
+units modulo \(6\) uses a finite additive expansion.
+Parseval therefore gives \(D(N)\) equal to \(1/6\) of the double
+unit count up to \(O(X^{1-c})\) outside a power-sparse set.
+For even \(N\) there is at least one reduced pair modulo \(6\)
+with sum \(N\), so this integer main term is \(\gg X\).
+Apply Theorem~\ref{thm:digits} in each case.
+\end{proof}
+
+\section{Scope of the transfer}
+
+The unconditional gain is from the integer compatibility count to
+two true primes, with thin physical intersections and a power-saving
+exceptional set. Article 01's Theorem B gives a structured
+asymptotic with density-zero exceptions. Here the gain in the
+exception count and the weaker mass threshold come with a lower
+bound. The earlier four signed Chen convolutions \cite{signed}
+keep their different, genuine-sieve conclusions.
+Salmensuu \cite{Salmensuu} treats the dependence on large
+progression moduli of ordinary Goldbach. The window bound here
+is used with a fixed prime support and a simultaneous endpoint
+quantifier. Cumberbatch \cite{Cumberbatch} quantifies exceptions among
+digit-restricted targets with unrestricted prime summands.
+Menon's Theorem 1.4 \cite{Menon} treats finite-complexity digital
+prime systems with pairwise independent linear parts. For the
+fixed-target forms \(x\) and \(N-x\) the two linear parts span
+the same line. Theorem~\ref{thm:digits} allows a power-sparse
+exceptional set of even targets.
+
+\begin{thebibliography}{99}
+\bibitem{MV} H.~L. Montgomery and R.~C. Vaughan,
+The exceptional set in Goldbach's problem,
+\emph{Acta Arith.} 27 (1975), 353--370.
+\bibitem{Vaughan} R.~C. Vaughan,
+\emph{The Hardy--Littlewood Method}, 2nd ed.,
+Cambridge University Press, 1997.
+\bibitem{GT} L. Grimmelt and J. Ter\"av\"ainen,
+\href{https://arxiv.org/abs/2207.08805}{The exceptional set in
+Goldbach's problem with almost twin primes}, arXiv:2207.08805.
+\bibitem{Davenport} H. Davenport,
+\emph{Multiplicative Number Theory}, 3rd ed.,
+Springer, 2000.
+\bibitem{BKM} J. Byszewski, J. Konieczny and C. M\"ullner,
+\href{https://arxiv.org/abs/2002.09509}{Gowers norms for automatic
+sequences}, arXiv:2002.09509.
+\bibitem{Mullner} C. M\"ullner,
+Automatic sequences fulfill the Sarnak conjecture,
+\emph{Duke Math. J.} 166 (2017), 3219--3290.
+\bibitem{DMS} M. Drmota, C. M\"ullner and L. Spiegelhofer,
+\href{https://arxiv.org/abs/2109.04068}{Primes as sums of Fibonacci
+numbers}, arXiv:2109.04068.
+\bibitem{signed} Article 04 research record,
+\emph{Averaging the signed Chen sieve with two digit conditions},
+3 December 2026, \texttt{averaged\_signed\_chen\_transfer.tex}.
+\bibitem{Salmensuu} J. Salmensuu,
+\href{https://arxiv.org/abs/2106.00778}{The Goldbach conjecture with
+summands in arithmetic progressions}, \emph{Q. J. Math.} 73
+(2022), 1375--1401.
+\bibitem{Cumberbatch} J. Cumberbatch,
+\href{https://arxiv.org/abs/2402.07921}{Digitally restricted sets
+and the Goldbach conjecture: an exceptional set result},
+arXiv:2402.07921.
+\bibitem{Menon} S. Menon,
+\href{https://arxiv.org/abs/2611.37382}{Gowers uniformity of primes
+with sum-of-digits restrictions}, arXiv:2611.37382.
+\end{thebibliography}
+\end{document}

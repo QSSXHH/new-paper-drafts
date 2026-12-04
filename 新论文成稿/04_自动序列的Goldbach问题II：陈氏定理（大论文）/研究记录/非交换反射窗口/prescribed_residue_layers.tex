@@ -1,0 +1,479 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathrm e}
+\newcommand{\C}{\mathcal C}
+\title{Prescribed residue classes in switched recurrence layers}
+\author{Research note for Article 04}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We realize every class modulo a growing prime power in a finite
+layer of switched integer recurrence words. A prefix that varies
+in the smallest base after its initial digit fills the residue classes
+with equal fibers. Each conditioned
+Fourier moment has an exact exponent obtained by adding the
+unconditioned prefix rate to the absolute-position suffix rate
+and subtracting the logarithmic size of the prescribed modulus.
+An arithmetic-progression form of the sparse digital Goldbach
+transfer uses the relative moment on the quotient scale.
+For a family with a shared-prime loss, this gives a power-saving
+exceptional fraction in every prescribed even class up to a
+fixed power of the ambient scale. In the same layers, at a
+modulus as large as any fixed power strictly below the ambient
+scale, almost every even class has an exponentially populated
+fiber and a power-saving exceptional fraction.
+\end{abstract}
+
+\section{Relative moments in arithmetic progressions}
+
+The notation and analytic inputs in this section are those of
+\cite{transfer}. In particular \(\rho>0\) is its fixed major-arc
+parameter, \(P=X^\rho\), and \(\sigma>0\) is a Fourier saving
+available for both the integer and prime digital discrepancies.
+Take \(\sigma\) small enough also for the integer compatibility
+calculation when that is used. The digital conditions are those
+covered by \cite[Theorem~3]{transfer}. The fixed squarefree
+integer \(W\) contains \(2\). The integer compatibility count is
+\[
+   D(N)=\sum_{\substack{x+y=N\\x,y\ge1,\ (xy,W)=1}} A_1(x)A_2(y),
+\]
+where \(A_i\) is the prescribed digital indicator on leg \(i\).
+
+\begin{theorem}[Relative sparse target transfer]\label{thm:transfer}
+Let \(\mathcal T\) be a nonempty set of even integers in \([X,2X]\),
+contained in one class modulo \(M\), with \(\operatorname{rad} M\mid 6W\).
+Suppose \(M\le X^\theta\) and the normalized measure \(\nu\) of
+\(\mathcal T\) satisfies, for a fixed even \(t\ge2\),
+\begin{equation}\label{eq:moment}
+      \int_\T|\widehat\nu(\alpha)|^t\,d\alpha
+                    \ll M X^{-1+\xi}.
+\end{equation}
+Assume
+\begin{equation}\label{eq:range}
+   0<\xi<\rho/32,\qquad
+   \xi+\theta<\min(2\rho/3,2\sigma),\qquad \theta+2\rho<1 .
+\end{equation}
+Then for some \(\delta,\eta>0\), uniformly in \(M\) and the class,
+all but \(O(|\mathcal T|X^{-\eta})\) targets of \(\mathcal T\)
+with \(D(N)\ge X^{1-\delta}\) satisfy
+\[
+      \sum_{p_1+p_2=N} A_1(p_1)A_2(p_2)
+                     \gg_\eps D(N)X^{-\eps}/\log^2 X
+\]
+for every fixed \(\eps>0\) and sufficiently large \(X\).
+For the binary digit-sum class modulo two on one prime and the
+ternary digit-sum class modulo three on the other, the same
+exceptional fraction includes the failure of compatibility.
+\end{theorem}
+
+\begin{proof}
+Normalize the elements of a class \(a\bmod M\) by \(N\mapsto(N-a)/M\).
+For measures supported there, the \(t\)-th Fourier moment is
+unchanged, by Haar invariance. Thus \eqref{eq:moment} is the
+moment bound \(X^\xi/(X/M)\) at the quotient scale.
+For any \(d\) coprime to \(M\) with \(Md\le X\), it gives
+\begin{equation}\label{eq:concentration}
+   \nu(N\equiv b\bmod d)\ll (X^\xi/d)^{1/t}.
+\end{equation}
+In fact, all targets satisfying the additional condition are in
+one class modulo \(Md\). The transform of this submeasure has
+modulus at least a fixed fraction of its mass on each of the
+\(Md\) disjoint arcs of radius \(c/X\) about \(j/(Md)\), for an
+absolute \(c>0\). Its even moment is at most the full moment,
+by the equal-sum expansion. Applying \eqref{eq:moment} cancels
+\(M\) in the two bounds.
+
+In the major-arc calculation of \cite[Proposition~2, Section~2.1]{transfer},
+the only use of the target moment is to remove the exceptional
+character divisibility set. Its moduli \(d\) are divisors of the
+squarefree part \(r_*\) of the exceptional conductor with primes
+in \(6W\) removed. They are coprime to \(M\), have \(d\le P^2\),
+and \(Md\le X\) by \eqref{eq:range}. The potentially bad divisors
+have size \(\gg_W P^{1/4}\), and their number is \(X^{o(1)}\).
+Applying \eqref{eq:concentration} to each gives the same
+relative removal \(O(X^{-\rho/(8t)})\) as in that proposition.
+The pointwise major-arc lower bound on matched physical windows
+therefore has the original shape and is uniform in both endpoints.
+
+For the minor arcs, the smoothed endpoint selection argument of
+\cite[Section~2.2]{transfer} only uses the weighted moment of the
+target polynomial. On a target residue class its coefficients
+can be indexed by an affine quotient, and their norm is bounded
+by the original moment using the even equal-sum expansion.
+Since \(M\le X^\theta\), the bound \eqref{eq:moment} has the
+ordinary exponent with \(\xi+\theta\) in place of \(\xi\).
+The minor-arc averaged error therefore saves
+\[
+                         \kappa=(2\rho/3-\xi-\theta)/t>0 .
+\]
+The logarithmic factors are absorbed into a fixed part of that
+saving. The large smoothing shifts use only the coefficient
+mass and have the same rapid decay as in \cite{transfer}.
+The Chebyshev estimate and the union over the physical
+residues \(Q\le X^\beta\) go through with, for example,
+\(\beta=\min(\rho/256,\kappa/64)\). In particular the exceptional
+set is uniform in all physical windows at this scale once the
+target set is fixed. Here \(Q\) denotes the small modulus of
+the physical cells, distinct from \(M\).
+
+Likewise the integer and prime digital discrepancies in
+\cite[Theorem~3]{transfer} use the ordinary moment bound with
+\(\xi+\theta\), and their mean errors save
+\(\kappa_d=(2\sigma-\xi-\theta)/t>0\).
+Choose the cell depth sufficiently small in terms of \(\beta\)
+and the positive savings, and then choose \(\delta\) smaller
+than the cell loss and these savings as in that theorem.
+The retained compatible cells give the asserted lower bound.
+For the two stated digit-sum classes the profiles on the
+double units modulo six have a positive constant product.
+Every even \(N\) admits such a pair of unit residues, and the
+integer Fourier discrepancy yields \(D(N)\gg X\) outside a
+power-saving relative exceptional set, using \(\kappa_d>0\).
+All constants used in this proof are independent of \(M\)
+and of the chosen target residue.
+\end{proof}
+
+\section{Filling residue classes by a prefix}
+
+Let the normalized recurrence weights be
+\(w_i=\sum_{j=1}^R c_j b_j^i\), with fixed nonzero integer
+\(c_j\) and distinct integer bases \(b_j\).
+Fix a prime \(\pi\) and suppose one base is
+\(b=\pi^e\), all the other bases have \(\pi\)-valuation
+at least \(e>0\), and \(w_0\) is a \(\pi\)-adic unit.
+For a word \(u=(u_i)\) its value is \(\sum_i u_i w_i\),
+with the first digit at index zero.
+The prefix below is allowed to use a fixed enlarged alphabet.
+
+\begin{lemma}[An exact covering prefix]\label{lem:prefix}
+For each prefix length \(\ell\) there is a family of
+\(b^\ell\) distinct prefix values mapping bijectively to
+\(\mathbb Z/b^\ell\mathbb Z\), and lying in an interval of
+length \(O(b^\ell)\). The estimate concerns variation, so
+a common part of the prefix values may be larger.
+Every suffix starting at index \(\ell\) contributes a multiple
+of \(b^\ell\).
+\end{lemma}
+
+\begin{proof}
+Let \(P_b(Z)=\prod_{b_j\ne b}(Z-b_j)\), of degree \(R-1\).
+The change given by \(\pi^\nu Z^i P_b(Z)\) at the digit level
+gives only the contribution \(d\,\pi^A b^i\), where \(d\)
+is a \(\pi\)-adic unit and
+\[
+         A=\nu_\pi(c_b P_b(b))+\nu\ \ge\ e(R-1).
+\]
+Here \(\nu\) is a fixed nonnegative integer. If \(e\ell>A\),
+choose \(0\le s<\pi^A\) freely at index zero and use shifted
+copies of \(\pi^\nu P_b\) with coefficients equal to the
+base-\(b\) digits of an integer \(0\le U<\pi^{e\ell-A}\).
+The last such digit has a reduced range when needed.
+The number of digit slots of \(U\) is
+\(\lceil(e\ell-A)/e\rceil\le\ell-(R-1)\), so every shifted
+copy fits in the prefix. Start with a fixed positive digit
+at every prefix index, large enough to absorb all negative
+coefficients from the overlapping copies. This baseline and
+the digit bound can be fixed independently of \(\ell\).
+After subtracting the baseline value, the prefix value is
+\(w_0s+d\,\pi^A U\). The seed \(s\) fixes the first \(A\)
+base-\(\pi\) digits, and \(U\) bijects over the remaining
+digits of the residue. The variation in value is \(O(b^\ell)\).
+If \(1\le e\ell\le A\), use only the seed with
+\(0\le s<\pi^{e\ell}\). The empty prefix is one value.
+For the suffix divisibility, each term with index \(i\ge\ell\)
+is a multiple of \(\pi^{e\ell}\).
+\end{proof}
+
+\section{Sharp conditioned moments}
+
+Fix a positive exponential-growth length residue of a regular
+suffix language as in \cite[Theorem~3]{partition}. Use it after
+the prefix in Lemma~\ref{lem:prefix}. Let \(K\) be the total
+length and \(0\le\alpha<1\), with \(\ell=\alpha K+O(1)\).
+Consider the suffix component chains allowed in its length
+residue, with their time partitions
+\(\alpha=\tau_0\le\cdots\le\tau_m=1\).
+For each maximal component \(j\) and every active base \(b_i\)
+use its grid data
+\[
+  \gamma_{p,(j,i)}=\tau_{j-1}\nu_p(b_i)\log p,
+  \qquad v_{(j,i)}=\tau_j\log b_i .
+\]
+Let \(\eta_{\rm tail}(\alpha)\) be the minimum partition
+cost of \cite[Theorem~1]{partition} over these chains and time
+partitions. This is measured in units of \(K\), using the
+positions in the entire word.
+
+\begin{theorem}[Exact moments in every residue class]\label{thm:condition}
+Let \(0\le h\le e\ell\), \(D=\pi^h\), and let \(\mu_{h,a}\) be
+the normalized word measure restricted to the class \(a\bmod D\).
+Each class has the same word mass. The sharp high even-moment
+exponent of \(\mu_{h,a}\), in logarithmic units of \(K\), is
+\begin{equation}\label{eq:sharp}
+       \eta_{\rm tail}(\alpha)+K^{-1}\log(b^\ell/D),
+\end{equation}
+uniformly in \(a\) and \(h\) in the following sense.
+For every fixed \(\eps>0\) all sufficiently large fixed even
+\(t\) give an upper bound \(\ll_{\eps,t}\) the exponential of
+\(-K\) times \eqref{eq:sharp} plus \(K\eps\).
+For every fixed even \(t\ge2\) there is a matching lower bound
+up to a polynomial in \(K\).
+If the suffix value map is injective, all these claims also
+hold for uniform distinct values, and every class has the same
+number of distinct targets.
+\end{theorem}
+
+\begin{proof}
+Write \(M_0=b^\ell\). The class condition restricts only the
+prefix. It gives \(M_0/D\) representatives, distinct modulo
+\(M_0\), each combined with the full suffix. If the suffix
+is injective, different prefixes give disjoint sets of
+values by reduction modulo \(M_0\), so the whole word map
+is injective as well.
+
+The suffix moment bound is the block proof of
+\cite[Theorem~3]{partition} with the positions taken in
+\([\ell,K-1]\). Explicitly the integers in the Vandermonde
+extraction are fixed because the absolute factor \(b_i^j\)
+is extracted at index \(j\) of the full word. The coefficient
+\(c_i\) is unchanged. Freeze a suffix path skeleton and round
+its residence lengths as multiples of the cyclic periods.
+The same Perron and miss-pattern estimates as in that proof
+apply since \(K-\ell\asymp K\). The upper estimate therefore
+has the claimed suffix cost. The frozen subfamily on a
+minimizing chain has inverse polynomial word mass, and every
+word there has phase within a fixed small angle of a common
+phase on the intersection of all zero-shift constraints
+at the corresponding absolute positions. This gives the same
+suffix cost in the lower bound.
+
+Let \(\lambda_{h,a}\) be the probability on the conditioned
+prefix values and \(\tau\) the full suffix probability.
+Then \(\mu_{h,a}=\lambda_{h,a}*\tau\). The modulus of
+\(\widehat\tau\) is periodic with period \(1/M_0\).
+Since the conditioned prefixes have distinct residues
+modulo \(M_0\), discrete orthogonality gives, for every \(u\),
+\[
+       \frac1{M_0}\sum_{j=0}^{M_0-1}
+          |\widehat\lambda_{h,a}(u+j/M_0)|^2=D/M_0.
+\]
+Using \(|\widehat\lambda_{h,a}|\le1\) for the higher powers
+shows that the \(t\)-th moment of \(\mu_{h,a}\) is at most
+\(D/M_0\) times the suffix moment. This proves the upper bound.
+
+For the lower bound keep the frozen suffix subfamily above.
+The conditioned prefix values are congruent modulo \(D\) and
+have variation \(O(M_0)\). Consequently all prefixes have
+nearly the same phase on
+\(\operatorname{dist}(u,D^{-1}\mathbb Z)\le c/M_0\)
+with \(c>0\) small. Intersect this with the zero-shift suffix
+constraints. In the partition formula the added prefix grid
+can be a singleton of cost \(K^{-1}\log(M_0/D)\).
+The common-shift lower bound of \cite[Theorem~1]{partition}
+therefore gives measure at least a constant times the
+exponential of \(-K\) times \eqref{eq:sharp}.
+The frozen subfamily has the required Fourier amplitude
+on this intersection. Even moments are monotone under
+adding a nonnegative submeasure by the equal-sum expansion.
+Changing the ideal positions to the rounded positions
+alters the cost by \(O(1/K)\). All constants in the prefix
+phase estimate and the grid theorem are uniform in \(h\)
+and in the selected prefix class.
+\end{proof}
+
+\paragraph{The length needed for coverage.}
+For the binary-branch suffix of \cite{codes}, with fixed block
+length \(L\), this prefix is nearly minimal for filling all
+residues. Fix a stage-length profile and consider modulus
+\(\pi^h\) with \(h>e\ell\). Each varying suffix block has
+valuation at least \(e\) times its absolute index, and starts
+are spaced by \(L\). Thus at most
+\((h-e\ell)/(eL)+O(1)\) binary choices can be visible at this
+modulus. The markers contribute fixed values for the profile.
+There are polynomially many profiles, so the whole layer
+occupies at most
+\[
+   (1+K)^{O(1)}\pi^{e\ell}\,2^{(h-e\ell)/(eL)+O(1)}
+\]
+residue classes. If \(eL\log\pi>\log 2\), complete coverage
+consequently implies \(h-e\ell=O(\log K)\).
+For a single profile the bound improves to \(O(1)\).
+
+\section{An application to two digital prime restrictions}
+
+Take \(p=2^a,\ q=6p\) and the normalized weights
+\(p^i+2q^i\); double the values to obtain even targets.
+For the suffix take the order \(p,q,p\), using the
+injective branch and marker construction of
+\cite[Theorem~1]{codes}. Align the prefix length with its
+fixed block length \(L\), rounding it by \(O(1)\),
+so the valuation residues of tags still use the same
+absolute positions modulo \(L\). Put
+\[
+                  r=\log_p q,\qquad \kappa=1/(a+1).
+\]
+
+\begin{corollary}[The sharp exponent with a prescribed prefix fraction]\label{cor:formula}
+For this suffix,
+\[
+ \frac{\eta_{\rm tail}(\alpha)}{\log p}
+   =1-\alpha-\max\{0,\min(\kappa/r,\,1/r-\alpha)\}.
+\]
+In particular the full distinct layer has exponent at least
+\(\eta_0=(1-\kappa/r)\log p\), with equality throughout
+\(0\le\alpha\le (1-\kappa)/r\).
+\end{corollary}
+
+\begin{proof}
+In units of \(\log p\) the three bands are
+\([\alpha,x],[rx,ry],[y,1]\), where \(\alpha\le x\le y\le1\).
+Put \(B=\max(1,ry)\) and \(G=\min(y,(1+1/a)x)\).
+The common exponent between the last two grids is \(G\).
+A block containing the first grid and another has gcd exponent
+\(\alpha\). Evaluating the five partitions gives the least cost
+\[
+ \min\{\,1-\alpha+(r-1)(y-x),\quad
+           B-\alpha,\quad B-\alpha+x-G\,\}.
+\]
+The first two costs cannot give a saving below \(1-\alpha\).
+For fixed \(y\), the maximum of \(G-x\) over
+\(\alpha\le x\le y\) is \(\min(\kappa y,y-\alpha)\),
+by comparing the crossing \(x=(1-\kappa)y\) to the lower
+endpoint \(\alpha\).
+This maximum is nondecreasing and \(1\)-Lipschitz in \(y\).
+Consequently, when \(\alpha\le1/r\), the third cost is
+minimized at \(y=1/r\). For larger \(\alpha\) it cannot
+give a saving and the first cost \(1-\alpha\) is attainable
+with \(x=y\). This gives the displayed formula, and
+Theorem~\ref{thm:condition} gives the full-layer exponent.
+\end{proof}
+
+\paragraph{A simultaneous merge of three suffix grids.}
+The same conditioned moment formula can preserve
+interactions involving more than two active grids.
+For example, use \(p=2^a\), \(q_1=6p\), \(q_2=10p\),
+\(r_j=\log_p q_j\), and put \(y=1/r_2\),
+\(x=(1-\kappa)y\), \(z=(x+y)/2\).
+Take the fixed stage order \(p,q_1,q_2,p\) with
+stage times \(\alpha,x,z,y,1\), where \(0\le\alpha<x\).
+The rounded path profile can use the same injective tags
+with normalized weights \(p^i+2q_1^i+2q_2^i\).
+The three latter grids share gcd exponent \(y\) in units
+of \(\log p\) and have largest end \(1\).
+Keeping them in one block gives suffix cost \(1-y+x-\alpha\).
+A partition joining the first and last grids costs at
+least \(1-\alpha\). Otherwise their two blocks must pay
+at least \(x-\alpha\) and \(1-y\) respectively. Putting
+either middle grid in the first block increases its end,
+and a separate block of middle grids has positive cost.
+Thus partitions using only singleton and pair blocks
+have strictly greater cost. The conditional prefix cost
+from Theorem~\ref{thm:condition} adds to this sharp suffix
+cost, with the same proof when the stage times are fixed.
+
+\begin{theorem}[A single layer at two modulus ranges]\label{thm:application}
+Let \(\theta>0\) satisfy
+\(\theta<\min(2\rho/3,2\sigma)\) and \(\theta+2\rho<1\),
+with the constants for the binary digit sum modulo two and the
+ternary digit sum modulo three. Fix \(0<\gamma<1\).
+For all sufficiently large fixed \(a\) there are finite layers
+\(T_K\) as above with values comparable to \(X_K=q^K\),
+balanced on all even classes modulo \(M\asymp X_K^\gamma\),
+where \(M=2p^\ell\). Each of these classes contains exponentially
+many distinct values. For either binary class and any ternary
+class, the following hold for some \(\eta>0\).
+
+\begin{enumerate}
+\item For every \(2^h\mid M\) with \(2^h\le X_K^\theta\) and
+\(h\ge1\), every specified even class has at most a
+\(O(X_K^{-\eta})\) fraction of targets without a representation
+by the two digit-restricted primes.
+\item At the finest modulus \(M\), all but \(O(M X_K^{-\eta})\)
+even classes have the same power-saving bound on their
+exceptional fraction.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First choose \(\theta'>\theta\) satisfying the same two
+strict inequalities, and reserve the modulus budget
+\(\theta'\) in Theorem~\ref{thm:transfer}.
+Choose \(a\) large enough that \(\alpha=\gamma r<1\) and that
+\(\eta_0/\log q=(1-\kappa/r)/r\) is sufficiently close to one.
+Choose lengths with \(\ell=\alpha K+O(1)\) and with the suffix
+in its allowed residue. Positive top digits in the suffix and
+the bounded alphabet give the common target scale \(X_K\).
+Every prefix gives the whole suffix in its own even residue
+class. For fixed \(\alpha<1\) the suffix contains
+exponentially many distinct values.
+
+For each coarser even class modulo \(D=2^h\mid M\), apply
+Theorem~\ref{thm:condition} with normalized modulus \(D/2\).
+The dilation of values by two leaves the moments unchanged,
+so Corollary~\ref{cor:formula} gives
+\(\int|\widehat\mu_{h,a}|^t\ll D X_K^{-1+\xi_0}\) for a
+sufficiently small fixed \(\xi_0>0\) and a fixed even \(t\).
+Take \(\xi_0\) with room inside \eqref{eq:range} for
+the modulus budget \(\theta'\).
+To work in dyadic windows, split any such class into the
+bounded number of windows containing its targets.
+Discard pieces of relative mass at most \(X_K^{-\eps_0}\)
+and use even-moment domination for submeasures on the rest.
+For \(\eps_0>0\) small enough the renormalization loss
+\(X_K^{t\eps_0}\) fits inside \eqref{eq:range}, as does the
+constant factor between a window scale and \(X_K\).
+Theorem~\ref{thm:transfer} now gives the first assertion,
+uniformly in \(h\) and the residue.
+
+Apply the same transfer to the whole layer with the trivial
+target modulus. Its high-moment exponent is at least
+\(\eta_0\), so the total exceptional fraction has a
+power saving. Since the \(M/2\) even fibers have identical
+cardinality, the same holds for the mean of their exceptional
+fractions. Markov's inequality, with half this saving as the
+threshold, gives the second assertion. This part uses the
+full-layer bound and does not require \(M\le X_K^\theta\).
+\end{proof}
+
+Bauer and Wang \cite[Theorem~1]{BW} impose congruences on the
+prime summands and work with full target progressions.
+Cumberbatch \cite[Theorem~1.1 of the preprint]{cumberbatch}
+treats fixed digit alphabets for the target and unrestricted
+prime summands. The relative moment argument here imposes
+a growing congruence on a sparse target family, while the
+prime conditions remain two separate digital restrictions.
+
+\begin{thebibliography}{9}
+\bibitem{partition} Article 04 research record,
+\emph{A partition formula for grid intersections and high Fourier
+moments of recurrence words},
+\href{partition_formula_fourier_moments.pdf}{companion paper}.
+\bibitem{codes} Article 04 research record,
+\emph{Distinct targets in switched integer recurrences with a common prime},
+\href{valuation_codes_distinct_targets.pdf}{valuation construction}.
+\bibitem{transfer} Article 04 research record,
+\emph{Digit-restricted binary Goldbach on sparse target sets},
+\href{sparse_digit_goldbach.pdf}{digital transfer}.
+\bibitem{BW} C. Bauer and Y. Wang,
+\href{https://doi.org/10.4064/aa159-3-2}
+{The binary Goldbach conjecture with primes in arithmetic
+progressions with large modulus}, \emph{Acta Arith.} 159 (2013),
+227--243.
+\bibitem{cumberbatch} J. Cumberbatch,
+\href{https://doi.org/10.1017/S0004972724001096}
+{Digitally restricted sets and the Goldbach conjecture},
+\emph{Bull. Aust. Math. Soc.} 111 (2025), 469--477.
+\href{https://arxiv.org/abs/2402.07921}{Preprint}.
+\end{thebibliography}
+\end{document}

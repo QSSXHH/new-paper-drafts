@@ -1,0 +1,837 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\numberwithin{equation}{section}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Supplementary note on reflected Ostrowski phases (10 pages)},
+  pdfsubject={Research note alongside the 325-page manuscript v0.48r1}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{When reflected Ostrowski digit phases have power savings}
+\author{}
+\date{\small\shortstack[c]{Supplementary research note (10 pages)\\[0.4em]
+  \href{../ostrowski_carry_spectral_gap.pdf}{\underline{Full manuscript v0.48r1 (325 pages)}}\quad
+  \href{../chen_exact_rosser_proof_v1.01.pdf}{\underline{Chen proof continuation v1.01 (560 pages)}}}}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We give a necessary and sufficient condition for uniform
+power savings at every fixed order of the reflected
+Ostrowski digit phases. Besides a linear bound on the
+logarithms of the convergent denominators, the condition
+for a rational phase pair of order \(d\) is positive
+lower density of partial quotients outside \(d\mathbb Z\).
+For the converse we prove a Fourier lower bound, uniform
+in the reflection target, controlled by the number of
+violations of a recurrence for arbitrary real digit weights.
+The same bound holds on full integer intervals through an
+auxiliary continued fraction preserving the sampled digits.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(\alpha\) be an irrational in \((0,1)\) and let \(q_k\)
+be its convergent denominators. We consider the two digit
+phases evaluated at opposite sides of a fixed target, both
+on the circle and in integers. For constant digit weights,
+the criterion in Corollary~\ref{cor:cap-density-exact}
+classifies every fixed nonzero pair. A single fixed order
+with power decay already forces the criterion. Its
+sufficiency gives power decay at every fixed order.
+
+Coquet, Rhin and Toffin~\cite[Theorem~4]{crt-spectrum} gave
+one-variable equidistribution criteria for Ostrowski phases
+with a fixed additive twist. Drmota, M\"ullner and
+Spiegelhofer~\cite[Section~5.2]{dms-fib} proved all-order
+uniformity for the single Zeckendorf phase on the circle.
+Jelinek~\cite[Theorem~1.6]{jelinek-thesis} developed
+one-sided estimates for bounded-partial-quotient Ostrowski
+systems with a nonresonance parameter.
+The lower bound here concerns the finite-scale Fourier
+maximum of the two coupled phases at each reflection
+target. The frequency may vary with the depth and the
+target. The proof telescopes the digit weights in
+unimodular coordinates and tests the resulting few
+factors with uniformly summable Fourier coefficients.
+
+\section{A cap-density criterion for reflected cubes}
+\label{sec:sparse-cap-marker-reflection}
+
+Let \(\alpha=[0;a_1,a_2,\ldots]\) be irrational, with ordinary
+convergents \(p_j/q_j\), \(q_{-1}=0,q_0=1\), and set
+\[
+ c_j=a_{j+1},\qquad E_j=q_j\alpha-p_j=(-1)^j e_j .
+\]
+Use the usual Ostrowski digits: the zeroth digit is less than \(c_0\),
+each later digit is at most \(c_j\), and a maximal digit forces its
+predecessor to be zero. Write \(z(n)\) for their sum and \(Z_k(x)\) for
+the sum of the first \(k\) digits in the true circle partition described
+below. Set
+\[
+ \begin{aligned}
+ F_{k,U}(x)&=\mathrm e(\theta_1 Z_k(x)+\theta_2 Z_k(U-x)),\\
+ b(i)&=\max_{a=1,2}\|c_i\theta_a\|,
+ \qquad \mathrm e(x)=\exp(2\pi\mathrm i x).
+ \end{aligned}
+\]
+Here \(\|x\|\) is distance to the nearest integer. We take the usual
+\(U^s\) cube product, with conjugation at the vertices whose Hamming
+weight is odd.
+
+\begin{theorem}\label{thm:cap-marker-density-reflection}
+Fix \(s\geq2\), and put \(P=\lceil\log_2(4(s+2))\rceil\) and
+\(D_s=32+12P\). Say that an interval \([\mu,b)\subseteq[2,k)\)
+contains four separated indices when it contains \(i_1<i_2<i_3<i_4\)
+such that \(i_1-\mu\), \(b-i_4\) and all successive gaps are at least
+\(D_s\). Given \(\eta>0\), consider such intervals for which
+\(b(i_j)\geq\eta\) for all four indices. Then
+\[
+ \sup_{U\in\mathbb T}\|F_{k,U}\|_{U^s(\mathbb T)}^{2^s}
+ \leq \exp\left(-4\eta^2\sum_{[\mu,b)}
+                    \prod_{j=\mu}^{b-1}(1+c_j)^{-(s+1)}\right)
+\]
+for every disjoint choice of these intervals.
+
+Suppose further that \(\log q_k=O(k)\) and that
+\(\{i:b(i)\geq\eta\}\) has positive lower density for some
+\(\eta>0\). Then the left side is \(O(q_k^{-c})\) for \(c>0\).
+The same hypotheses give a power saving for full integer reflected
+cube sums on intervals of length \(H\), normalized by \(H^{s+1}\),
+whenever all supported digit arguments are nonnegative.
+\end{theorem}
+
+\begin{proof}
+\emph{True cylinders and one terminal digit.}
+The recurrence gives \(q_{j+2}\geq2q_j\),
+\(e_{j-1}=c_je_j+e_{j+1}\), and \(e_j>2e_{j+2}\).
+For a legal low word \(V<q_w\), the true cylinder is
+\(V\alpha+\mathcal J_w(\iota)\), with orientation \((-1)^w\) and
+\[
+ \mathcal J_w(\iota)=(-e_w,e_{w-1}-\iota e_w),\qquad
+ \iota={\bf1}_{\{\text{digit }w-1>0\}} .
+\]
+In this orientation the child of digit zero has range
+\((-e_w,e_{w+1})\), while the child of digit \(a>0\) has range
+\(((a-1)e_w+e_{w+1},a e_w+e_{w+1})\). The largest allowed
+\(a\) is \(c_w-\iota\), so these ranges partition the parent
+up to endpoints. This starts at depth zero on
+\((-e_0,1-e_0)\), where the largest allowed first digit is
+\(c_0-1\). Thus the displayed intervals give the circle coding.
+In particular the circle point \(n\alpha\) with \(n\geq0\)
+has the integer digits of \(n\): choose a depth past its
+last occupied digit, where this point is an interior point of its
+cylinder, and follow that cylinder up the partition.
+On the true tail, appending a legal high word gives
+\(Z_k(V\alpha+y)=z(V)+Z_k(y)\), for \(y\in\mathcal J_w(\iota)\)
+in its physical orientation, off the finitely many further
+endpoints. This follows either by refinement or by first
+checking the dense nonnegative integer orbit. The endpoint
+labels of this cylinder are \(V-q_w\) and
+\(V-q_{w-1}-\iota q_w\). Both are negative, since a zero
+last digit gives \(V<q_{w-1}\). When the target \(U\) is an
+endpoint, choose any nested chain of legal cylinder closures.
+
+We use throughout
+\[
+ \begin{gathered}
+ g_t=t+2P,\quad b_t=t+3+2P,\quad h_t=t+7+4P,\\
+ u_t=t+8+6P,\qquad T_*=2P+16 .
+ \end{gathered}
+\]
+Suppose a low-word witness has been obtained at depth \(w\).
+In all \(s+1\) independent coordinates put a unit digit at
+\(p=w+2P+2\) or \(w+2P+3\) and set the other digits through
+depth \(\nu=w+T_*\) equal to zero. Both variants are legal,
+even when the unit digit is maximal. Their coordinate tails
+at depth \(w\) are \(y_\ell=E_p+t_\ell\) with
+\(t_\ell\in\mathcal J_\nu(0)\), in physical orientation.
+In particular \(|t_\ell|\le e_{\nu-1}<e_p/64\), since
+\(\nu-1-p\ge12\). Every vertex sum \(Y_\varepsilon\) of
+these \(y_\ell\), with the base coordinate always included,
+has the sign of \(E_p\) and satisfies
+\[
+ 63 e_p/64\le |Y_\varepsilon|<2(s+2)e_p .
+\]
+The \(t_\ell\) are the common parameters of the paired product
+cylinders. This guard uses no cap bound.
+
+\emph{Two axial witnesses near a low orbit label.}
+Let \(t\geq\mu\), \(\ell\geq u_t+4\), and suppose
+\[
+ U=C_0\alpha+Y\pmod1,\qquad C_0\in\mathbb Z,\quad |C_0|\le q_t,\qquad
+ |Y|\le e_{\ell+2P+7}/4 .
+\]
+Set \(d=q_{h_t}\), \(D=\ell+4\), \(w=D+1\). The complementary
+high words
+\[
+\begin{array}{ll}
+ X^+=q_\ell,&H^+=c_{\ell+3}q_{\ell+3}+c_{\ell+1}q_{\ell+1},\\
+ X^-=q_\ell+q_{\ell+2},&
+ H^-=(c_{\ell+3}-1)q_{\ell+3}+c_{\ell+2}q_{\ell+2}
+                   +(c_\ell-1)q_\ell+q_{\ell-1}
+\end{array}
+\]
+are legal, have common sum \(q_D\), and their respective
+lowest indices are \((\ell,\ell)\) and \((\ell+1,\ell-1)\).
+The two identities follow from the continuant recurrence.
+Let \(b_j^{\rm in}<q_t\) be the incoming coordinate words.
+Use \(X^\pm-sd+q_{g_t}+b_0^{\rm in}\) in the base coordinate
+and \(d+b_j^{\rm in}\) in each step. Indeed,
+\(sd<q_{u_t-1}\) and the short circular representative of
+\((X^\pm-sd)\alpha\) has modulus at most
+\((s+2)e_{h_t}<e_{b_t}\). The same bound with \(s+3\)
+holds for \(H^\pm-sd\), since \(H^\pm=q_D-X^\pm\).
+These high words therefore have zero digits below \(b_t\).
+The added base word \(q_{g_t}+b_0^{\rm in}\) is below
+\(q_{g_t+2}=q_{b_t-1}\), so it appends with one vacant
+place. The corresponding step words are legal for the same
+reason.
+
+At a vertex of layer \(j\) put \(Y_j=(s-j)d\) and
+\(B=q_{g_t}+\sum\varepsilon_l b_l^{\rm in}\).
+Both \(B\) and \(B'=B-C_0\) lie in \((0,q_{g_t+2})\subset(0,d)\)
+by \(q_{g_t}\geq 2^Pq_t\).
+The two vertex words are \(X^\pm-Y_j+B\) and
+\(H^\pm+Y_j-B'\). They lie between zero and \(q_D\),
+since all high words and their complements are at least
+\(q_{\ell-1}\) and \(sd+B+B'<q_{\ell-1}\).
+For \(j<s\) the first word borrows and the second appends a
+positive common low word. At \(j=s\) the roles reverse.
+A high word \(V\) whose least occupied index is \(m\) borrows
+\(0<R<q_a\), \(a<m\), \(a\equiv m\pmod2\), by the legal rule
+\[
+ V-R=(V-q_m)+\sum_{\substack{a<i<m\\i\equiv a+1\pmod2}}
+                           c_iq_i+(q_a-R).
+\]
+The bridge telescopes to \(q_m-q_a\); its saturated digits
+are separated by zeros and the top digit after subtraction
+is below its cap. On each side use the same \(a\) from
+\(\{u_t,u_t+1\}\) for the two words; it is below \(\ell-1\)
+and \(q_a>sd\). On the \(H\) side the extra bridge digit
+is \(c_\ell\), while the bridges on the \(X\) side have the
+same count. The constant differences cancel in
+\(\sum_{j=0}^s(-1)^j\binom sj\), leaving the signed phase
+vector \((-1)^s(0,c_\ell)\). Swapping \(X^\pm,H^\pm\) gives
+\((-1)^s(-c_\ell,0)\).
+
+Use the terminal guard with \(p=w+2P+2=\ell+2P+7\).
+The forward residual is \(Y_\varepsilon\); the reflected
+one is \(-E_D+Y-Y_\varepsilon\), as the two integer words
+sum to \(q_D+C_0\).
+In orientation \((-1)^w\), \(-E_D\) is the right endpoint
+\(e_D\) of the true zero interval. The second residual is
+strictly inside because
+\(|Y|\le e_p/4\),
+\((-1)^wY_\varepsilon\ge63e_p/64\), and
+\(2(s+2)e_p\le e_D/4\), using \(p-D=2P+3\).
+The forward residual is also inside the zero interval.
+Both variants have these same true residuals at each vertex.
+
+\emph{Two axial witnesses away from endpoints.}
+Put \(u=u_\mu\). Suppose the target has a positive digit at
+\(m\geq i+2\), with true prefix \(C\) through \(m\), where
+\(i\geq r+4\). Let \(C_L\) be its value below \(r\).
+If the common digit at \(r\) is maximal put \(M=q_{r-1}\);
+otherwise put \(M=q_r\). Assume
+\[
+ q_{u-1}\le C_L\le M-1-q_{u-1},\qquad
+ {\rm dist}(C\alpha,\partial I)>2e_i
+\]
+in the chart of its true depth-\((r+1)\) cylinder \(I\).
+Then \(T_+=C-q_{i+1}\) and \(T_-=T_++q_i\) have the
+same digits as \(C\) through \(r\), since both displacements
+have magnitude \(<2e_i\). Write \(T_\pm=H_\pm+C_L\).
+
+Here \(d=q_{h_\mu}\) and \(Y_j=(s-j)d\). Take forward active
+words \(W_j^+=q_{i+1}-Y_j\) and \(W_j^-=W_j^+-q_i\).
+For \(j<s\) they have common lower remainder \(q_{i-1}-Y_j\)
+and the digit difference at \(i\) is one. At \(j=s\) the
+positive variant carries to \(q_{i+1}\), giving difference
+\(1-c_i\). The remainders have zero true digits below
+\(b_\mu\) by \((s+1)e_{h_\mu}<e_{b_\mu}\).
+Thus \(W_0^\pm\) and the repeated step \(d\) append arbitrary
+incoming words. With \(B_1=\sum\varepsilon_l b_l^{\rm in}\)
+the forward labels are \(W_j^\pm+B_1\) and the reflected
+labels are \(H_\pm+(C_L+Y_j-B_1)\).
+Here \(B_1<q_{b_\mu-1}<d\), so the forward carry persists
+and the parenthesized reflected word lies in \([0,M)\)
+because \((s+1)d<q_{u-1}\). The reflected difference is
+constant, giving phase vector \((-1)^{s+1}(c_i,0)\).
+
+For the mirror, let \(C'_0\) be the part of \(C\) below
+\(\mu+1\). Choose \(g=b_\mu\) or \(b_\mu+1\) so that
+\(-E_g\) moves \((C-C'_0)\alpha\) toward the farther end of
+its depth-\((\mu+1)\) zero cylinder.
+The width is at least \(e_{\mu+1}\), while
+\(e_g<e_{\mu+1}/16\). After this displacement the distances
+to both ends are at least \(e_g\). The additional two shifts
+defining \(T_\pm\) are smaller than \(e_g\). Hence
+\(T_\pm-C'_0-q_g\) have true zero digits below \(\mu+1\).
+Use these in the base with the same step \(d\).
+The mirror reflected labels are \(W_{s-j}^\pm+Z\), where
+\(Z=C'_0+q_g-B_1\in(0,d)\).
+For \(j>0\) this shared remainder stays below \(q_{i-1}\);
+for \(j=0\) use \(Z<q_{i-2}\) to append it to the carried
+and uncarried words. The common forward correction is
+\(C_L+B_1+jd-C'_0-q_g\in[0,M)\). Its high-word difference
+is constant and the reflected difference is \(1-c_i\)
+at \(0\) and one otherwise. This gives \((0,-c_i)\).
+
+In both pairs the integer labels lie in \([0,q_w)\), \(w=m+1\).
+For the forward pair the active labels are \(<q_{i+2}\le C\)
+and the two sides sum to \(C\). For the mirror the reflected
+active labels are again \(<q_{i+2}\); the forward labels have
+the form \(T_\pm+B_1+jd-C'_0-q_g<C\), using
+\(T_-\le C-q_{i-1}\) and \((s+1)d<q_{i-1}\).
+The target residual \(Y\) belongs to the closure of
+\(\mathcal J_w(1)\). Choose \(p\) so that \(E_p\) and \(Y\)
+have the same physical sign, either choice at zero.
+Each of \(Y_\varepsilon,Y-Y_\varepsilon\) is strictly
+inside this narrower true interval, since both half-widths
+are at least \(e_{w+1}\) and
+\(2(s+2)e_p\le e_{w+1}/2\). This applies at both endpoints.
+The matched variants have the same residual at every vertex.
+
+\emph{The four cases and their exact depths.}
+For the four separated indices let \(p_j=i_j+2P+7\), and choose
+\[
+ r=p_1+9,\quad t_{\mathrm e}=r+2,\quad i=i_3,\quad
+ v=i+2,\quad z=p_4+9 .
+\]
+With \(u=u_\mu\) the separation assumptions ensure
+\[
+ i_1\ge u_u+4,\quad i_2\ge u_{t_{\mathrm e}}+4,\quad
+ i_3\ge p_2+8,\quad i_4\ge u_v+4,\quad z+T_*\le b .
+\]
+For the target low value below \(r\), fix its digit at \(r\);
+the legal low range is \([0,M)\), with \(M\) as above.
+Fixing its digits on \([u,r)\) partitions this range into
+consecutive integer boxes of lengths \(q_u\) or \(q_{u-1}\).
+In the first box the high piece is zero. In the last box
+its value is the part of \(M-1\) at indices \([u,r)\).
+The expansion of \(M-1\) is alternating saturated digits
+downwards, by \(q_j-1=c_{j-1}q_{j-1}+q_{j-2}-1\);
+the high piece telescopes to \(q_{m'+1}-q_{a-1}\) with
+\(a\in\{u,u+1\}\), \(m'\in\{r-2,r-1\}\).
+In either extreme box, moving this difference, if present,
+into the integer and residual parts gives \(U=C_0\alpha+Y\)
+with \(|C_0|\le q_u\), \(|Y|\le2e_{r-1}<e_{p_1}/4\).
+Use the low-orbit witnesses at \((t,\ell)=(u,i_1)\).
+
+Off those boxes \(q_{u-1}\leq C_L\leq M-1-q_{u-1}\).
+If the digits in \([v,z)\) vanish, then
+\(U=C_0\alpha+Y\) with \(C_0<q_v\) the prefix below \(v\)
+and \(|Y|\leq e_{z-1}<e_{p_4}/4\). Use \((v,i_4)\).
+Otherwise choose \(m\in[v,z)\) with positive digit and
+use its prefix \(C\). If within distance \(2e_{i_3}\) of
+an endpoint of the depth-\((r+1)\) cylinder, let \(C_0\)
+be that endpoint's exact integer label. The two possible
+labels given above have modulus at most \(q_{r+2}\).
+The new residual has size at most
+\(2e_{i_3}+e_m<3e_{i_3}<e_{p_2}/4\).
+Use \((t_{\mathrm e},i_2)\).
+In the remaining case use the two interior axes at \(i_3\).
+All depth-\(\nu\) witnesses end by \(z+T_*\le b\).
+Thus every target and every entering product has a pair
+with phase distance at least \(\eta\).
+It suffices to retain terminal digits zero.
+
+\emph{Iteration and density.}
+Set \(L_j=e_{j-1}+e_j\). For a fixed \(F_{k,U}\), let \(M_t\)
+be the largest absolute normalized cube integral over products
+of true depth-\(t\) cylinders. These maxima are nondecreasing by
+refinement. The paired child volumes are equal. In each
+coordinate the parent length is at most \(L_t\); the
+zero-terminal child length is \(L_\nu\).
+Since \(L_j\le(1+c_j)L_{j+1}\), one child's fraction of the
+parent mass is at least
+\(v=\prod_{j=\mu}^{b-1}(1+c_j)^{-(s+1)}\).
+The two integrals differ by a constant unit phase
+\(\mathrm e(\varphi)\) because their full future coordinates
+are identical and the vertex tails are true.
+Their combined contribution uses
+\(|1+\mathrm e(\varphi)|\le2-4\|\varphi\|^2\) child budgets.
+Consequently \(M_\mu\le(1-4\eta^2v)M_b\), by monotonicity
+before and after the witness depth. Iterate and use \(M_k\le1\).
+
+If the lower density is positive, choose \(\delta>0\) so that
+at least \(\delta k\) indices up to \(k\) satisfy the phase test
+for all large \(k\). Split into full blocks of fixed length
+\(B\ge 24D_s/\delta\). A block with at least \(6D_s\) such
+indices contains four separated ones: trim the first and last
+\(D_s\) positions and greedily choose four with gaps \(D_s\).
+Blocks with fewer than \(6D_s\) carry at most \(\delta k/4\)
+of the tested indices, apart from the last incomplete block.
+So there are at least \(\delta k/(2B)\) usable blocks for large
+\(k\). Also
+\(\sum_{j<k}\log(1+c_j)\le k\log2+\log q_k=O(k)\).
+At least half the usable blocks therefore have their sum of
+\(\log(1+c_j)\) uniformly bounded. Their weights \(v\) are
+bounded below, giving an exponential bound in \(k\), hence a
+power of \(q_k\).
+
+For the integer version take the orientation with nonnegative
+steps, fix the high part in each independent coordinate at and above
+\(t=\max\{j:q_j\le\sqrt H\}\), and discard the product boxes
+meeting a support boundary. Such boxes affect \(O_s(q_t H^s)\)
+tuples, by counting the base coordinate within \(O_s(q_t)\)
+of each of the finitely many boundary faces for fixed step
+coordinates. In a full box the children with terminal digit
+zero admit all legal suffixes compatible with its fixed
+high words. A positive digit can only remove suffixes.
+Consequently the two zero-terminal children have equal
+counts and maximal size, while the number of children is
+at most \(\prod_{j=\mu}^{b-1}(1+c_j)^{s+1}\).
+Use the same contraction with counting measure. The integer
+phase identity holds by sampling \(U=N\alpha\) at a coding
+depth \(k'\ge t\) with \(q_{k'}>N\), whose true endpoints have
+negative orbit labels. Finally \(t\gg\log H\) follows
+from \(\log q_{t+1}=O(t+1)\). This gives a power after
+normalization, including the discarded \(O_s(H^{-1/2})\).
+\end{proof}
+
+\begin{corollary}\label{cor:cap-marker-moduli}
+Assume \(\log q_k=O(k)\) and fix a digit modulus \(m_0\).
+For all nonzero phase pairs of that modulus the preceding
+power savings hold if, for every prime \(p\mid m_0\),
+the caps not divisible by \(p\) have positive lower density.
+If additionally \(\log a_j=o(j)\), these are the digital
+inputs to the strict Type~I and fixed-target Chen transfers.
+\end{corollary}
+
+\begin{proof}
+For a nonzero phase pair let \(d>1\) be its order in
+\((\mathbb R/\mathbb Z)^2\), so \(d\mid m_0\).
+Choose any prime \(p\mid d\). When \(p\nmid c_i\),
+one has \(b(i)\ge1/m_0\).
+The additional height condition is used only in the arithmetic
+transfer. For example the cap word \(2^13^12^23^2\cdots\),
+with each exponent denoting the length of a run, satisfies
+the criterion for every fixed modulus. For \(m_0=6\), each of the four fixed bands must have cap gcd coprime to
+\(m_0\), requiring a change between 2 and 3 in each band.
+The gaps between successive changes tend to infinity.
+\end{proof}
+
+\begin{remark}[Uniformity with respect to the phases]
+Let \(g\ge1\) and \(\log q_k=O(k)\). Suppose that for each prime
+\(p\) the caps not divisible by \(p^{v_p(g)+1}\) have positive
+lower density. Then for every fixed \(s\) there is \(c>0\) such that
+\[
+ \sup_U\|F_{k,U}\|_{U^s}^{2^s}
+ \le \exp\left(-c k\max_{a=1,2}\|g\theta_a\|^2\right)
+\]
+for all sufficiently large \(k\), uniformly in the real phases.
+Indeed \(\sum_{j<k}\log(1+c_j)=O(k)\), so a fixed alphabet
+\(\{1,\ldots,A_0\}\) contains at least half the caps in every
+large prefix. For prime powers \(p^{v_p(g)+1}>A_0\) all these
+caps pass the corresponding divisibility test. There are only
+finitely many remaining prime powers. Truncating at a larger
+fixed \(A\), their passing caps up to \(A\) retain a common
+positive density. Thus for some \(\delta>0\) the set of
+values \(a\le A\) having at least \(\delta k\) occurrences
+up to \(k\) has gcd dividing \(g\) for every large \(k\).
+A bounded Bezout combination on this set gives \(g\), with
+coefficient bound \(K=K(A,g)\) by finiteness. Some value
+in the set gives \(b(i)\ge K^{-1}\max_a\|g\theta_a\|\) at
+each of its occurrences. Apply the four-index estimate to
+that value. The block sizes and weight bound depend on the
+common density and logarithmic growth bound.
+\end{remark}
+
+\section{A converse from sparse phase defects}
+\label{sec:sparse-phase-defects}
+
+Write \(v_j=(q_j,p_j)\) for the convergent columns, including
+\(v_{-1}=(0,1)\) and \(v_0=(1,0)\), and \(c_j=a_{j+1}\), so
+\(v_{j+1}=c_jv_j+v_{j-1}\). For \(a=1,2\), let the digit
+weights \(\omega_{a,j}\) belong to \(\mathbb T\), starting at
+\(j=-1\). The weight at \(-1\) only enters the recurrence test.
+For the digit \(\epsilon_j(x)\) of the true circle partition,
+put
+\[
+ f_{a,k}(x)=\mathrm e\!\left(\sum_{j=0}^{k-1}
+                         \omega_{a,j}\epsilon_j(x)\right),
+ \qquad G_{k,U}(x)=f_{1,k}(x)f_{2,k}(U-x).
+\]
+Define the defects and their count by
+\[
+ \Delta_{a,j}=\omega_{a,j+1}-c_j\omega_{a,j}-\omega_{a,j-1}
+      \quad\text{in }\mathbb T,\qquad
+ R_k=\#\{0\le j<k-1:(\Delta_{1,j},\Delta_{2,j})\ne(0,0)\}.
+\]
+On the nonnegative integers the same formula for the phases
+uses the legal integer digits. Write \(g_{k,N}(n)\) for the
+product of these two integer phases at \(n,N-n\).
+
+\begin{theorem}\label{thm:sparse-defect-fourier}
+There are absolute constants \(c,C>0\) such that for every
+irrational \(\alpha\), every \(k\ge1\), all weights and all
+reflection parameters \(U\),
+\[
+ \sup_{h\in\mathbb Z}|\widehat G_{k,U}(h)|
+                   \ge c\exp(-C R_k).
+\]
+The bound can be attained with \(|h|\le C q_k\exp(C R_k)\).
+For every integer \(N\ge2\), take \(k\) to be the least index
+with \(q_k>N\). With the same absolute constants after adjustment,
+\[
+ \sup_{\xi\in\mathbb R}\left|
+       \frac1{N+1}\sum_{n=0}^{N}g_{k,N}(n)\,\mathrm e(\xi n)
+                 \right|\ge c\exp(-C R_k).
+\]
+Here \(\xi\) can be chosen rational with denominator at most
+\(C(N+1)\exp(C R_k)\).
+In both cases the corresponding normalized cube moment at
+every fixed order \(s\ge2\) is at least
+\(c_s\exp(-C_s R_k)\). In the integer case the sum is over
+all integer cubes supported in \([0,N]\), divided by
+\((N+1)^{s+1}\).
+\end{theorem}
+
+\begin{proof}
+\textit{The cuts of the digit phase.}\enspace
+Fix one weight sequence and omit \(a\). Put
+\[
+ S_t(x)=\sum_{j<t}\epsilon_j(x)v_j=(V_t(x),P_t(x)).
+\]
+Since adjacent convergent columns are unimodular, there is a
+unique \(\lambda_j\in\mathbb T^2\) with
+\(\lambda_j\cdot v_{j-1}=\omega_{j-1}\) and
+\(\lambda_j\cdot v_j=\omega_j\).
+The recurrence shows that \(\lambda_{j+1}=\lambda_j\) exactly
+when \(\Delta_j=0\). By summation by parts,
+\begin{equation}\label{eq:sparse-defect-cuts}
+ \sum_{j<k}\omega_j\epsilon_j
+   =\lambda_{k-1}\cdot S_k+
+       \sum_{t=1}^{k-1}(\lambda_{t-1}-\lambda_t)\cdot S_t
+                 \quad\text{in }\mathbb T .
+\end{equation}
+Thus the two phases together have at most \(2(R_k+1)\) factors
+of the form \(\mathrm e(\lambda\cdot S_t)\). It suffices to
+test each such factor with a common bounded cost.
+
+\medskip\noindent\textit{A weighted test for one cut.}\enspace
+Lift the circle to the interval \((-\alpha,1-\alpha)\).
+A true depth-\(t\) cylinder has the real description
+\[
+ x=V\alpha-P+y,\qquad y\in {\cal J}_t(\iota),
+\]
+where \(V,P\) are the two low labels from \(S_t\) and
+\(\iota\) records positivity of digit \(t-1\).
+In orientation \((-1)^t\) the interval \({\cal J}_t(\iota)\)
+is \((-e_t,e_{t-1}-\iota e_t)\).
+The real lift follows by the child partition at each
+level, starting from the entire interval at level zero.
+At depth \(t\) the integer low labels are \(0\le V<q_t\).
+The zero last-digit labels are \(0\le V<q_{t-1}\).
+
+For each of the at most two groups of consecutive labels,
+thicken the first coordinate \(V\) by its half-unit strip.
+The two resulting rectangles are
+\[
+ [-\tfrac12,q_{t-1}-\tfrac12)\times{\cal J}_t(0),\qquad
+ [q_{t-1}-\tfrac12,q_t-\tfrac12)\times{\cal J}_t(1),
+\]
+where the second is omitted if empty. Map them by
+\[
+ {\cal A}_t(X,y)=(E_t X+q_t y,E_{t-1}X+q_{t-1}y).
+\]
+Their images are a fundamental domain modulo \(\mathbb Z^2\)
+up to boundaries. Indeed \({\cal A}_t\) factors through
+\((X,\alpha X+y)\) followed by the unimodular matrix
+with rows \((-p_t,q_t)\), \((-p_{t-1},q_{t-1})\).
+If two images agree modulo \(\mathbb Z^2\), the original
+\(X\)'s differ by an integer and hence have the same
+relative position in their unit strips. The second congruence
+then compares their true circle cylinders, whose interiors
+are disjoint. The area of the two rectangles is
+\(q_t e_{t-1}+q_{t-1}e_t=1\).
+
+On each rectangle use the weight \(b(u)b(v)\), where \(u,v\)
+are the normalized coordinates in \((0,1)\) and
+\(b(z)=16z^2(1-z)^2\) there, extended by zero. Denote the
+pushforward weight on the fundamental domain by \(W_t\).
+At an actual circle point \(x\), set
+\(\mathbf z={\cal A}_t(V,y)\) and
+\(\mathbf q=(q_t,q_{t-1})\). Then
+\[
+ \mathbf q x-\mathbf z=(Vp_t-Pq_t,Vp_{t-1}-Pq_{t-1}).
+\]
+This is an integer unimodular transform of \((V,P)\).
+Thus \(\mathrm e(\lambda\cdot(V,P))
+   =\mathrm e(\mathbf a\cdot(\mathbf qx-\mathbf z))\)
+for a representative \(\mathbf a\in[-1/2,1/2]^2\).
+Let \(\Psi\) on \(\mathbb T^2\) be the periodization of
+\(W_t(\mathbf z)\mathrm e(-\mathbf a\cdot\mathbf z)\) from
+the two parallelograms. The weight vanishes on their
+boundaries. With \(w_t(x)=W_t(\mathbf z)\) this gives
+\begin{equation}\label{eq:sparse-defect-multiplier}
+ w_t(x)\mathrm e(\lambda\cdot S_t(x))
+        =\mathrm e((\mathbf a\cdot\mathbf q)x)\,
+                               \Psi(\mathbf q x\bmod1).
+\end{equation}
+
+The Fourier coefficients of \(\Psi\) have uniformly bounded
+absolute sum. To see this, for either parallelogram let \(B\)
+be its matrix of edge vectors. Both vectors have bounded norm,
+since \(q_t e_{t-1}\le1\) and each side length in \(y\) is
+at most \(e_{t-1}+e_t\). Two integrations by parts in each
+coordinate bound the Fourier coefficient at \(h\in\mathbb Z^2\)
+by a constant times
+\[
+ |\det B|\prod_{\ell=1}^2
+         \big(1+|(B^{\mathsf T}(h+\mathbf a))_\ell|\big)^{-2}.
+\]
+Sum this over the shifted lattice using the cells
+\(B^{\mathsf T}(h+\mathbf a+[0,1)^2)\).
+Their volumes are \(|\det B|\), and the displayed decay at
+their basepoints is comparable to the decay anywhere in the
+cells because their diameters are bounded. The integral of
+the decay on \(\mathbb R^2\) is finite. Pullback by \(\mathbf q\)
+can only decrease the absolute Fourier sum by the triangle
+inequality, including when multiple frequencies coincide.
+
+Also \(-\int_{\mathbb T}\log w_t\) is bounded by an absolute
+constant. In each of the two groups, the \(V\) coordinate
+samples the equally spaced midpoints of its thickened strip,
+with equal mass per label. The \(y\) coordinate is uniform in
+its tail interval. The function \(-\log b\) is convex on
+\((0,1)\) and integrable, so the midpoint average is bounded
+by the integral. This gives the claimed bound, irrespective of
+the relative widths of the two groups.
+
+\medskip\noindent\textit{The combined test on the circle.}\enspace
+Split the lifted arc \((-\alpha,1-\alpha)\) at the seam of
+the second variable \(U-x\). There are at most two subintervals.
+Use one interval \(I\) of length at least \(1/2\), where the
+second chart lift is \(U'-x\) for a fixed real \(U'\).
+Multiply the tests \eqref{eq:sparse-defect-multiplier} for
+all factors of both phases in \eqref{eq:sparse-defect-cuts},
+and multiply by \(b((x-\inf I)/|I|)\) restricted to \(I\).
+On this interval the product agrees with \(G_{k,U}\) times
+the product of the nonnegative weights. Define the test
+to be zero off \(I\) and periodize it.
+
+Its absolute Fourier sum is at most \(C_1^{2(R_k+1)+1}\)
+for an absolute \(C_1\). All the \(\Psi\) terms, including
+the reflected translates, have bounded absolute Fourier sums.
+The real carriers combine into one \(\mathrm e(\nu x)\)
+up to a constant of modulus one. For this carrier times the
+interval bump, shift by the integer nearest \(\nu\). The
+remaining modulation has frequency of magnitude at most
+\(1/2\), so the periodized bump has bounded \(W^{2,1}\) norm
+and therefore bounded absolute Fourier sum.
+
+On \(I\) the mean of the negative logarithm of each cut weight
+is bounded, since the whole-circle integral is bounded and
+\(|I|\ge1/2\). The interval bump has this property by rescaling.
+Jensen's inequality bounds the integral of the product of all
+the weights below by \(\exp(-C_2(R_k+1))\) times \(|I|\).
+The integral of the test times \(\overline{G_{k,U}}\) is
+exactly this nonnegative integral. Bounding that pairing by the
+absolute Fourier sum of the test times
+\(\sup_h|\widehat G_{k,U}(h)|\) proves the first assertion.
+The function \(G_{k,U}\) is a step function with at most
+\(2q_k\) jumps of magnitude at most two. Hence its Fourier
+coefficients at \(|h|>0\) are \(O(q_k/|h|)\), which puts
+the peak within the claimed height after adjusting constants.
+
+\medskip\noindent\textit{A discrete log bound without bounded type.}\enspace
+For the integer assertion it is useful to choose a new
+rotation for these samples. Keep the caps through \(c_{k-2}\).
+Replace the last cap by
+\[
+ c_{k-1}'=\min(c_{k-1},\lfloor N/q_{k-1}\rfloor+1)
+\]
+and take all subsequent caps equal to one. Call the new
+irrational \(\beta\) and its \(k\)-th denominator \(Q\).
+Then \(N<Q\le3N\). All integer digits of \(n\le N\) are
+unchanged. Indeed if the last cap decreased, the top digit
+is smaller than both caps, and each lower place and constraint
+is unchanged. The defects in \eqref{eq:sparse-defect-cuts}
+use only the unchanged caps. The new rotation may be used
+in the test because the additive frequency in the integer
+sum is arbitrary.
+
+The next two denominators are \(Q+q_{k-1}\) and \(2Q+q_{k-1}\).
+Best approximation gives
+\(\|h\beta\|\ge 1/(5Q)\) for \(1\le |h|\le2Q\).
+Thus the full sample \(0\le n<Q\) is separated by
+\(1/(5Q)\) on the circle. At each cut \(t\le k\) all
+depth-\(t\) cylinder endpoints have integer orbit labels
+in \([-q_t,-1]\), with the denominators of \(\beta\) used
+here and below. This follows from the labels \(V-q_t\) and
+\(V-q_{t-1}-\iota q_t\). No sample lies at an endpoint.
+
+The horizontal midpoint average stays bounded in the integer
+sample. Every low label \(V\) of a given terminal type
+has the same number of high continuations among \(n<Q\).
+The only compatibility test is at the first high digit.
+For the vertical coordinate of the bump, a point within
+relative distance \(\delta\) of an endpoint is in one of
+\(O(q_t)\) intervals of length \(O(\delta/q_t)\).
+Spacing bounds the count by \(O(Q\delta+q_t)\).
+An endpoint label differs from any sample label by a
+nonzero integer of magnitude at most \(2Q\). Since the
+tail interval length is \(O(1/q_t)\), the count is zero
+for \(\delta<c_0q_t/Q\), for an absolute \(c_0>0\).
+Together these estimates bound the fraction by \(O(\delta)\).
+Integrating this bound, or using the two endpoint logarithms
+of \(b\), bounds the discrete mean of \(-\log w_t\) on all
+\(n<Q\) by an absolute constant.
+
+Now take \(U=N\beta\) and choose a chart interval \(I\)
+containing at least half of the \(N+1\) samples. Its length
+is bounded below by an absolute constant, by spacing.
+Its two endpoints on the circle are the seams with integer
+orbit labels \(-1\) and \(N+1\). The interval bump has
+bounded mean negative logarithm on this sample as well:
+the fraction within relative distance \(\delta\) of an
+endpoint is \(O(\delta)\), by spacing and the lower
+bound on endpoint distance. The cut weights on both legs
+retain bounded means on the chosen sample. Each leg uses
+a subset of the \(Q\) points, with size at least
+\((N+1)/2\), which is comparable to \(Q\).
+Repeat the Jensen pairing with the normalized counting measure.
+Its Fourier expansion tests only additive frequencies of
+the form \(h\beta\) and gives the asserted lower bound.
+The normalized exponential sum has derivative bounded by
+\(\pi N\) as a function of \(\xi\). Sampling it on a rational
+grid of spacing comparable to \(\exp(-C R_k)/(N+1)\)
+preserves the lower bound up to adjustment of \(c\).
+
+On the circle \(U^s\) dominates every absolute Fourier
+coefficient for \(s\ge2\). For the integer cube statement,
+embed \([0,N]\) in a cyclic group of order \(M>(s+1)N\)
+with \(M\asymp_s N+1\). Extend the twisted function by zero.
+Every supported cube lifts uniquely to an integer cube:
+lift the base and first neighbors in \([0,N]\), and their
+integer sums differ from any supported vertex by less than \(M\).
+The additive twist cancels on each lifted cube, while the
+normalized \(U^s\) norm dominates the twisted mean. The
+normalization costs only a constant depending on \(s\).
+\end{proof}
+
+\begin{corollary}[Exact criterion for a fixed phase pair]
+\label{cor:cap-density-exact}
+Let \((\theta_1,\theta_2)\in\mathbb T^2\) be fixed and nonzero.
+The following are equivalent:
+\begin{enumerate}
+\item One has \(\log q_k=O(k)\). If the phase pair has finite order
+\(d>1\), the caps not divisible by \(d\) have positive lower density.
+\item At every fixed order \(s\ge2\), the circle reflected cube moment
+has a power saving in \(q_k\), uniformly in \(U\).
+\item At some fixed order \(s\ge2\), the circle reflected cube moment
+has a power saving in \(q_k\), uniformly in \(U\).
+\item At some fixed order \(s\ge2\) the normalized full integer cube
+moment on \([0,N]\) has a power saving in \(N\), uniformly in \(N\).
+\end{enumerate}
+Under \textup{(1)} the integer assertion holds at every fixed order.
+Consequently simultaneous uniform power savings over all
+nontrivial pairs of a fixed modulus are equivalent to
+\(\log q_k=O(k)\) and the prime-by-prime density condition
+of Corollary~\ref{cor:cap-marker-moduli}.
+\end{corollary}
+
+\begin{proof}
+For constant weights \(\Delta_{a,j}=-c_j\theta_a\), so
+in the rational case the number \(R_k\) counts the caps
+not divisible by \(d\), up to the terminal index.
+Each nonzero defect has norm at least \(1/d\).
+Theorem~\ref{thm:cap-marker-density-reflection} gives both
+power savings from positive lower density.
+Conversely a power bound at any fixed order, by
+Theorem~\ref{thm:sparse-defect-fourier}, implies
+\(\log q_k\ll R_k+1\). For the integer bound take \(N=q_k-1\).
+The same inference follows from a power bound restricted
+to even targets by using the largest even integer below
+\(q_k\), whose cutoff is \(k\) for large \(k\).
+Since \(R_k\le k-1\) this gives \(\log q_k=O(k)\).
+In the rational case \(q_k\ge\exp(c k)\) then gives positive
+lower density of the caps not divisible by \(d\).
+For the irrational case,
+\(\sum_{j<k}\log(1+c_j)=O(k)\) ensures that some fixed
+bounded range of caps contains at least half the indices
+of every sufficiently long prefix. For a fixed irrational
+phase the minimum of \(\|c\theta_a\|\) on that range is
+positive. Apply the same sufficient criterion.
+For a fixed modulus choose a prime \(p\mid d\) to obtain
+sufficiency for each order \(d>1\) from its \(p\)-condition.
+Failure for some prime \(p\) is detected by the pair
+\((1/p,1/p)\).
+\end{proof}
+
+\begin{remark}[Variable digit weights]
+The four-index proof of Theorem~\ref{thm:cap-marker-density-reflection}
+also applies to variable weights when its test at index \(j\)
+is \(\max_a\|\Delta_{a,j}\|\).
+In the interior construction the ordinary active difference
+is \(\omega_i\), and the carrying layer has difference
+\(\omega_{i+1}-(c_i-1)\omega_i-\omega_{i-1}=\omega_i+\Delta_i\).
+In the zero module the extra bridge digit on the \(H\) side
+adds \(c_i\omega_i\), while the different deleted bottom digits
+add \(-\omega_{i+1}+\omega_{i-1}\), yielding \(-\Delta_i\).
+Both constructions therefore keep the chosen defect on one axis,
+up to sign. Shared tails still cancel because the weights
+are tied to their physical positions.
+In particular if the nonzero maximum defect norms are bounded
+below, the same equivalence holds with positive lower
+defect density in place of the cap condition.
+\end{remark}
+
+\paragraph{Examples at the boundary.}
+Take \(c_j=2\) except at positive square indices, where \(c_j=1\),
+and take \(\theta_1=\theta_2=1/2\).
+Every divisible run in the first \(k\) indices has length
+\(O(\sqrt{k})\). The defect count is \(O(\sqrt{k})\), so
+Theorem~\ref{thm:sparse-defect-fourier} gives a peak of size
+at least \(\exp(-C\sqrt{k})\) at every circle target and
+on the full integer intervals at this depth.
+For the growth condition take all caps \(c_j=2^{j+1}+1\)
+and the same phases. The nondivisibility density is one and
+\(\log q_k\gg k^2\). The lower bound
+\(\exp(-Ck)\) excludes power savings in \(q_k\).
+
+For variable weights the gap from zero in the defect sizes
+is relevant. With every cap equal to two, take
+\(\omega_{1,j}=\varepsilon 2^{-j}\) for \(j\ge-1\), where
+\(0<\varepsilon<1/16\), and the second weights zero.
+All the first defects are nonzero in \(\mathbb T\). The
+total angle in cycles of the first phase is between
+zero and \(4\varepsilon\) on the entire circle.
+Its zero-frequency coefficient has real part at least
+\(\cos(8\pi\varepsilon)>0\), at every depth.
+
+\begin{thebibliography}{9}
+
+\bibitem{crt-spectrum}
+J. Coquet, G. Rhin and P. Toffin, Fourier--Bohr spectrum of sequences
+related to continued fractions, \emph{J. Number Theory} 17 (1983), 327--336.
+\href{https://doi.org/10.1016/0022-314X(83)90050-1}{DOI}.
+
+\bibitem{dms-fib}
+M. Drmota, C. M\"ullner and L. Spiegelhofer,
+Primes as sums of Fibonacci numbers,
+\emph{Memoirs Amer. Math. Soc.} 305 (2025), no. 1537.
+\href{https://arxiv.org/html/2109.04068}{Author version}.
+
+\bibitem{jelinek-thesis}
+P. Jelinek, Digitally defined sequences and substitutions,
+Ph.D. thesis, TU Wien, 2026.
+\href{https://doi.org/10.34726/hss.2026.140722}{DOI}.
+
+\end{thebibliography}
+\end{document}

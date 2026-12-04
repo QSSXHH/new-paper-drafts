@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=blue!50!black,
+  pdftitle={Zeckendorf reflection in a thin rotation arc}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\Cov}{Cov}
+\title{Zeckendorf reflection in a thin rotation arc}
+\author{}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed integer \(N\), consider the two Zeckendorf digit sums of
+\(n\) and \(N-n\), conditioned on a fixed congruence class and a
+rotation arc of length \(w\). The conditional covariance is of order
+\(1+\log((N+1)w)\) in both directions whenever \((N+1)w\to\infty\).
+We obtain a joint local limit and a wrapped Gaussian law up to the
+square root of this scale. The proof reduces each pair of fixed
+low words to an exact smaller integer reflection and shows that
+neighbouring pieces of an arc use one common Gaussian. Two even-target
+examples give a one-point window and empty modular classes,
+respectively. The argument uses two Fourier estimates for
+unconditioned integer reflections, stated explicitly below.
+\end{abstract}
+
+\section{The conditional law}
+
+Set \(\alpha=(\sqrt5-1)/2\), \(q_0=q_1=1\), and
+\(q_{j+1}=q_j+q_{j-1}\). Write a nonnegative integer as
+\(n=\sum_{j\ge1}d_j(n)q_j\) with \(d_j(n)\in\{0,1\}\) and no
+adjacent ones. Let \(z(n)=\sum_jd_j(n)\),
+\(S_N(n)=(z(n),z(N-n))\), and \(k=\min\{j:q_j>N\}\). For a positive
+definite matrix \(\Sigma\), let \(\phi_\Sigma\) denote the centred
+Gaussian density on \(\mathbb R^2\) with covariance \(\Sigma\).
+We use the uniform law on \([0,N]\cap\Z\).
+
+\begin{theorem}[Arbitrary rotation arcs]\label{thm:thin}
+Fix an integer \(g\ge1\). Let \(b\bmod g\) and an arc \(W\subset\T\)
+of length \(w>0\) vary with \(N\). Set
+\[
+ \mathcal A=\{n\equiv b\bmod g,\ \{n\alpha\}\in W\},\qquad
+ X=(N+1)w,\qquad L=1+\log X .
+\]
+As \(X\to\infty\), uniformly in \(N,b,W\),
+\[
+ \Prob(\mathcal A)=\frac{w}{g}+O_g\!\left(\frac{L}{N+1}\right),
+ \qquad c_g L\Id\le\Sigma_{\mathcal A}\le C_g L\Id ,
+\]
+where \(\mu_{\mathcal A}\) and \(\Sigma_{\mathcal A}\) are the actual
+conditional mean and covariance of \(S_N\). Uniformly in \(v\in\Z^2\),
+\begin{equation}\label{eq:unwrapped}
+ \Prob(S_N=v\mid\mathcal A)
+ =\phi_{\Sigma_{\mathcal A}}(v-\mu_{\mathcal A})
+   +O_g\!\left(L^{-5/4}(\log(3L))^3\right).
+\end{equation}
+For every fixed \(T>0\), uniformly in \(2\le m\le T\sqrt L\) and
+\(v\bmod m\),
+\begin{equation}\label{eq:wrapped}
+ \Prob(S_N\equiv v\bmod m\mid\mathcal A)
+ =\sum_{j\in\Z^2}\phi_{\Sigma_{\mathcal A}}(v+mj-\mu_{\mathcal A})
+   +O_{g,T}\!\left(m^{-2}L^{-1/4}(\log(3L))^3\right).
+\end{equation}
+The Gaussian sum is bounded below by \(c_{g,T}m^{-2}\). If \(X\) is
+bounded and \(\mathcal A\) is nonempty, the conditional support has
+bounded diameter in \(\mathbb R^2\), with a bound depending only on
+an upper bound for \(X\).
+\end{theorem}
+
+\begin{corollary}[Original square-root scale]\label{cor:threshold}
+Along any sequence of nonempty conditioning events with
+\(m\asymp\sqrt{\log N}\), a uniform lower bound
+\(\min_{v\bmod m}\Prob(S_N\equiv v\bmod m\mid\mathcal A)\gg m^{-2}\)
+holds if and only if
+\(1+\log^+((N+1)w)\gtrsim\log N\).
+In particular, it holds uniformly for \(w\ge N^{-1+\varepsilon}\)
+at every fixed \(\varepsilon>0\).
+\end{corollary}
+
+\begin{proof}
+Sufficiency follows from \eqref{eq:wrapped}. If the scale ratio
+tends to zero along a subsequence, the conditional variance is
+\(o(m^2)\) on that subsequence. Among the residue pairs at least
+\(c m^2\) have first-coordinate circular distance at least \(m/4\)
+from the first-coordinate mean modulo \(m\). Their total conditional
+probability is \(o(1)\) by Chebyshev's inequality. This gives a
+class of mass \(o(m^{-2})\).
+\end{proof}
+
+\section{Exact reduction of fixed low words}\label{sec:geometry}
+
+Define the numerator recurrence by \(p_0=0,p_1=1\), and
+\(p_{j+1}=p_j+p_{j-1}\). Then
+\[
+ E_j=q_j\alpha-p_j=(-1)^j\alpha^{j+1},\qquad
+ P(r):=\sum_{j\ge1}d_j(r)p_j=\lfloor(r+1)\alpha\rfloor.
+\]
+Indeed the geometric sums over the odd and even positions give
+\(-\alpha<r\alpha-P(r)<\alpha^2\), with strictness because the
+word is finite. Set \(u(r)=\{(r+1)\alpha\}\). If \(d_1(r)=0\),
+the lower bound for the residual improves to \(-\alpha^3\).
+If \(d_1(r)=1\), then \(d_2(r)=0\) and the residual is less than
+\(-\alpha^2+\alpha^5/(1-\alpha^2)=-\alpha^3\).
+Consequently \(d_1(r)=0\) precisely when \(u(r)\in(\alpha^2,1)\).
+
+\begin{lemma}[Exact smaller reflection]\label{lem:reduction}
+Fix a depth \(a\ge3\) and two low-word values \(V_1,V_2<q_a\).
+Let \(\iota_i=d_{a-1}(V_i)\), \(J_0=(0,1)\), \(J_1=(\alpha^2,1)\),
+and \(\lambda_a=(-\alpha)^{a-1}\).
+Every sample with these low words has the unique representation
+\[
+ n=V_1+T_a(r),\qquad N-n=V_2+T_a(s),\qquad
+ T_a(r)=q_{a-1}r+q_{a-2}P(r).
+\]
+For each \(N,V_1,V_2\) there is at most one pair
+\((R,\epsilon)\in\Z_{\ge0}\times\{0,1\}\) satisfying
+\begin{equation}\label{eq:target}
+ N-V_1-V_2=q_{a-1}R
+            +q_{a-2}\bigl(\lfloor(R+2)\alpha\rfloor-\epsilon\bigr).
+\end{equation}
+When the pair exists, the remaining condition on \(r\in[0,R]\cap\Z\)
+is \(u(r)\in J_{\iota_1}\), \(u(R-r)\in J_{\iota_2}\), and
+\[
+ u(r)+u(R-r)=\{(R+2)\alpha\}+\epsilon .
+\]
+On this set,
+\begin{equation}\label{eq:pullback}
+ \begin{split}
+ S_N(n)&=(z(V_1),z(V_2))+S_R(r),\\
+ n\alpha-P(n)&=V_1\alpha-P(V_1)+\lambda_a\bigl(u(r)-\alpha\bigr).
+ \end{split}
+\end{equation}
+An additional fixed congruence and an angular subarc pull
+back to a set
+\begin{equation}\label{eq:gate}
+ \mathcal E=\bigcup_{c\bmod g}\{r\equiv c\bmod g,\ x_r\in I_c\},
+ \qquad x_r=\{(r+1)\alpha/g\},
+\end{equation}
+where each \(I_c\) is a union of \(O_g(1)\) arcs. If the angular
+subarc of the two fixed words has width \(w_i\), the reference mass
+of \(\mathcal E\) is
+\(\rho=g^{-1}\sum_c|I_c|=w_i/(g|\lambda_a|)\).
+\end{lemma}
+
+\begin{proof}
+The recurrence implies
+\(q_{a+j}=q_{a-1}q_{j+1}+q_{a-2}p_{j+1}\) for \(j\ge0\).
+Thus \(T_a\) takes the digits of \(r\) to positions shifted up by
+\(a-1\). The adjacent-digit rule across the seam is precisely
+\(u(r)\in J_{\iota_1}\) or \(u(s)\in J_{\iota_2}\) on the respective
+leg. With \(R=r+s\) we have
+\(P(r)+P(s)=\lfloor(R+2)\alpha\rfloor-\epsilon\).
+For consecutive \(R\), the right side of \eqref{eq:target} with
+\(\epsilon=0\) increases by at least \(q_{a-1}>q_{a-2}\).
+The two values for the same \(R\) differ by \(q_{a-2}\). This proves
+uniqueness. The condition on the sum of fractional parts is an arc
+restriction on \(u(r)\) because \(u(s)=\{(R+2)\alpha-u(r)\}\).
+The two identities in \eqref{eq:pullback} now follow from shifting
+the digits and from \(E_{a+j}=\lambda_a E_{j+1}\).
+
+For the congruence, the numerator recurrence gives
+\[
+ \binom n{P(n)}
+ =\binom{V_1}{P(V_1)}
+  +\begin{pmatrix}q_{a-1}&q_{a-2}\\p_{a-1}&p_{a-2}\end{pmatrix}
+   \binom r{P(r)} .
+\]
+The matrix has determinant \(\pm1\). Since
+\(P(r)\equiv\lfloor gx_r\rfloor\bmod g\) and \(u(r)=\{gx_r\}\),
+an angular restriction in \(u(r)\) splits into at most \(g\)
+pieces in \(x_r\). The congruence keeps exactly \(g\) of the \(g^2\)
+formal pairs \((r,P(r))\bmod g\) at every allowed \(u\).
+Each such lift has reference weight \(g^{-2}\) times Lebesgue
+measure in \(u\). On a nonempty double cylinder, the physical
+reflection fixes the sum of the two normalised angles as a real
+number, because its physical range has length \(2|\lambda_a|<1\).
+Evaluating at one sample identifies this sum with the carry
+condition. Hence the allowed \(u\)-length is \(w_i/|\lambda_a|\)
+by \eqref{eq:pullback}. This gives \eqref{eq:gate} and its mass.
+\end{proof}
+
+The actual depth-\(a\) cylinder of a low word \(V\) on the circle
+is the arc \(V\alpha+\lambda_a(J_\iota-\alpha)\) modulo one.
+To verify that these arcs partition the circle up to endpoints,
+there are \(q_{a-1}\) words with last digit zero and \(q_{a-2}\)
+with last digit one. Their total arc length is
+\(q_{a-1}\alpha^{a-1}+q_{a-2}\alpha^a=1\).
+The integer orbit is dense and every sample belongs to the open
+arc assigned by \eqref{eq:pullback}. Thus the open arcs cannot
+overlap and their common endpoints contain no integer orbit sample.
+
+\begin{lemma}[Adjacent cylinders]\label{lem:adjacent}
+In the orientation of \(\lambda_a\), the successor of \(V\) is
+\(V+q_{a-1}\) for \(V<q_{a-2}\), and \(V-q_{a-2}\) otherwise.
+The digit sums of neighbouring labels differ by at most one.
+\end{lemma}
+\begin{proof}
+The outgoing endpoint of \(V\) is \(V\alpha+\lambda_a\alpha^2\).
+The two proposed successors have incoming endpoint there, using
+\(E_{a-1}=\lambda_a\alpha\) and \(-E_{a-2}=\lambda_a\).
+Adding \(q_{a-1}\) to \(V<q_{a-2}\) appends one legal digit.
+For the other successor it suffices to show
+\(z(D+q_t)-z(D)\in\{0,1\}\) for \(0\le D<q_{t+1}\).
+For \(D<q_{t-1}\) one digit is appended. For
+\(q_{t-1}\le D<q_t\), replace the top term \(q_{t-1}\) and
+the added \(q_t\) by \(q_{t+1}\). For \(q_t\le D<q_{t+1}\),
+write \(D=q_t+D_0\), \(D_0<q_{t-1}\), and apply
+\(2q_t=q_{t+1}+q_{t-2}\). The new top term is legal and the same
+claim at \(t-2\) handles the lower terms. The cases \(t=1,2\) are
+immediate.
+\end{proof}
+
+\section{A conditional local limit at the smaller scale}\label{sec:conditional}
+
+\paragraph{Integer Fourier inputs.}
+Let \(K=\min\{j:q_j>R\}\), and let \(\mu_R,\Sigma_R\)
+be the mean and covariance under the uniform law on
+\([0,R]\cap\Z\), denoted by \(\E_R\) and \(\Prob_R\).
+The sole inputs from the preceding integer draft \cite{integer}
+are the following.
+\begin{align}
+ cK\Id &\le\Sigma_R\le CK\Id,\label{eq:oldcov}\\
+ \sup_{\xi\in\mathbb R}
+  \big|\E_R\,\ee^{i\theta\cdot S_R+2\pi i\xi r}\big|
+ &\le C\exp(-c K|\theta|^2),\qquad \theta\in[-\pi,\pi]^2 .
+ \label{eq:olddecay}
+\end{align}
+Both are given by \texttt{lem:reflection-covariance}.
+For the near frequencies, we use the integer proof of the
+joint local limit theorem in \cite{integer}. For each fixed \(A\),
+it gives, uniformly at \(|\theta|\le A\sqrt{\log(3K)/K}\),
+\begin{equation}\label{eq:oldnear}
+ \big|\E_R\,\ee^{i\theta\cdot S_R}
+      -\ee^{i\theta\cdot\mu_R-\theta^\mathsf T\Sigma_R\theta/2}\big|
+ \ll_A K^{-1/4}(\log(3K))^{3/2}.
+\end{equation}
+Here the centred block argument bounds the leading pointwise error
+by \(K^{-1/4}(|t|\sqrt{\log(3K)}+|t|^3)\), with
+\(t=\sqrt K\,\theta\). The next terms are
+\(O(K^{-1/2}(|t|^2\log(3K)+|t|^4)+K^{-3})\).
+Thus the input is uniform on the growing near-frequency region.
+
+For clarity, the elementary rotation discrepancy used below is as
+follows. If a rotation step is of bounded type and an arc has
+length at most \(C/Q\), the count among \(H\) consecutive
+iterates differs from \(H\) times its length by
+\[
+ O\bigl(1+\log^+(H/Q)\bigr).
+\]
+On a convergent-denominator block the rational grid gives \(O(1)\)
+endpoint error, since perturbations are at most the inverse of
+the next denominator. Decompose into \(O(1)\) blocks per depth
+down to a denominator comparable to \(Q\). Bounded type gives
+the stated number of depths and spacing \(\gg 1/Q\) in the
+last, shorter block. The same proof with \(Q=1\) applies to
+arbitrary arcs. Also, fixing the high digits at positions
+\(\ge t\) of one leg gives a contiguous integer fibre of length
+\(q_t\) or \(q_{t-1}\), according to whether position \(t\) is
+zero or one. The joint high fibres for \(r,R-r\) are their
+common refinement. There are \(O(R/q_t+1)\) of them,
+each of length \(O(q_t)\).
+
+\begin{lemma}[Polynomially small rotation restrictions]\label{lem:gate}
+Fix \(g,D,c_0>0\) with \(g\) an integer, and a bound on the number
+of arcs in each \(I_c\) of \eqref{eq:gate}. Suppose
+\(\rho\ge c_0 K^{-D}\).
+Then \(\Prob_R(\mathcal E)=\rho+O(\log(2R)/R)\), and
+\begin{equation}\label{eq:momentgate}
+ |\mu_{R\mid\mathcal E}-\mu_R|\ll\log(3K),\qquad
+ \|\Sigma_{R\mid\mathcal E}-\Sigma_R\|\ll \sqrt K\log(3K).
+\end{equation}
+Equations \eqref{eq:unwrapped} and \eqref{eq:wrapped} hold for
+\(S_R\) conditioned on \(\mathcal E\) with \(L\) replaced by \(K\).
+The Gaussian parameters may be taken either from the conditional
+law or from the full integer law. The constants are uniform in
+\(R\) and the arc locations.
+\end{lemma}
+\begin{proof}
+Within a fixed physical residue \(c\), the rotation in \(x_r\)
+has step \(\alpha\). Therefore the count of \(\mathcal E\) in
+an integer interval of length \(H\) is
+\(\rho H+O(\log(2H))\). Apply this to the high fibres at depth
+\(t_0\) and use the global mass formula. The total variation
+distance between the conditional and full high-word laws is
+\[
+ O\!\left(\frac{1+t_0}{\rho q_{t_0}}\right).
+\]
+With \(t_0=O(\log(3K))\) and a sufficiently large constant this is
+\(O(K^{-B})\) for any fixed \(B\). Restoring the at most \(t_0\)
+low positions adds \(O(t_0|\theta|)\) to the characteristic-function
+comparison, and \(O(t_0)\) to the difference of means. The high-word
+covariances differ by \(O(K^{2-B})\) by total variation and bounded
+support. Under the full law their norms are \(O(K)\), by
+\eqref{eq:oldcov} and the low-word bound. The same then holds under
+conditioning. Cauchy--Schwarz bounds the cross-terms with the low
+words by \(O(\sqrt K\,t_0)\) under each law. This proves
+\eqref{eq:momentgate}.
+
+For the far frequencies, convolve each arc indicator with the
+uniform box of width \(R^{-1/2}\), then truncate to \(|h|\le R\).
+The average over a residue of the error in the end bands is
+\(O(R^{-1/2})\) by discrepancy. The Fourier truncation also
+costs \(O(R^{-1/2})\) uniformly, because the coefficients of an
+arc are \(O((1+|h|)^{-1})\) and the box multiplier is
+\(O(\min(1,\sqrt R/|h|))\) for \(h\ne0\).
+The truncated \(\ell^1\) norm is \(O(\log(2R))\).
+Completing the residue condition additively gives only phases
+\(\xi r\). Applying \eqref{eq:olddecay} to each phase and dividing
+by the actual gate mass gives
+\begin{equation}\label{eq:far}
+ \big|\E_R[\ee^{i\theta\cdot S_R}\mid\mathcal E]\big|
+ \ll K^{D+1}\exp(-cK|\theta|^2)+K^D R^{-1/2}.
+\end{equation}
+
+On the region \(|\theta|\le A\sqrt{\log(3K)/K}\), the comparison
+to the full characteristic function and \eqref{eq:oldnear}
+give pointwise error \(O(K^{-1/4}(\log(3K))^{3/2})\).
+This region has area \(O(\log(3K)/K)\) and contains
+\(O_T(\log(3K))\) points of the modular Fourier grid
+\(\theta=2\pi h/m\) when \(m\le T\sqrt K\).
+For large fixed \(A\), \eqref{eq:far} gives \(O(K^{-2})\) for both
+the far integral and the unnormalised far grid sum. The Gaussian
+tails satisfy the same bounds. Fourier inversion on \(\Z^2\) and
+Poisson summation on \(m\Z^2\) now give the two claims with the
+full-law parameters.
+
+Finally, for two such Gaussian characteristic functions with
+parameter differences \(\Delta\mu,\Delta\Sigma\), a line segment
+in the parameters bounds their difference by
+\[
+ C\bigl(|\theta|\,|\Delta\mu|+|\theta|^2\|\Delta\Sigma\|\bigr)
+    \exp(-cK|\theta|^2).
+\]
+By \eqref{eq:momentgate} the integral costs
+\(O(K^{-3/2}\log(3K))\) and the unnormalised modular grid sum
+costs \(O_T(K^{-1/2}\log(3K))\).
+This justifies the conditional parameters.
+\end{proof}
+
+\section{Joining the pieces of the original arc}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thin}]
+For \(X\) large choose \(a\ge3\) with \(q_a\asymp 1/w\).
+The two arcs \(W\) and \(N\alpha-W\) meet only \(O(1)\) adjacent
+cylinders each because all depth-\(a\) cylinder lengths are
+\(\asymp q_a^{-1}\). They partition \(W\) into \(O(1)\) pieces of
+fixed low words on both legs. For every nonempty piece,
+\eqref{eq:target} gives \(R\asymp N/q_a\asymp X\) and
+\(K=k-a+O(1)\asymp L\). All these targets differ by \(O(1)\),
+since \(V_i<q_a\) and the right side of \eqref{eq:target}
+is \((q_{a-1}+\alpha q_{a-2})R+O(q_a)\).
+The low-word digit-sum vectors also differ by \(O(1)\), by
+Lemma~\ref{lem:adjacent}.
+
+On the physical congruence class the rotation \(n\alpha\) has
+step \(g\alpha\). It is of bounded type since
+\(\|j g\alpha\|\gg_g 1/j\), where \(\|\cdot\|\) is distance
+to the nearest integer. The short-arc discrepancy at
+\(Q\asymp 1/w\) gives the mass formula for \(\mathcal A\),
+and gives count \((N+1)w_i/g+O_g(L)\) for a piece of width \(w_i\).
+Pieces with \(w_i<wL^{-4}\) together have conditional mass
+\(O_g(L^{-4})\). On every remaining piece,
+Lemma~\ref{lem:reduction} gives \(\rho\gg_g L^{-4}\), so
+Lemma~\ref{lem:gate} applies. For moduli \(m\le T\sqrt L\)
+one can enlarge its fixed bound on \(m/\sqrt K\).
+
+To compare the Gaussian parameters on these pieces, first compare
+\(S_R\) and \(S_{R+h}\) under the full integer laws for bounded \(h\).
+Couple the same \(r\) on their intersecting ranges, with
+exceptional mass \(O_h(1/R)\). In the second leg a displacement
+by \(h\) changes the high word at depth \(t\) only within distance
+\(|h|\) of one of its integer-fibre boundaries. This has
+probability \(O_h(q_t^{-1}+R^{-1})\).
+Elsewhere the digit-sum change is at most \(2t\). Summing this
+tail up to \(t=K+O(1)\) gives bounded \(L^2\) difference under the
+coupling, including the exceptional mass whose digit sums
+are \(O(K)\). Thus the full means differ by \(O_h(1)\) and
+the covariances by \(O_h(\sqrt K)\), using \eqref{eq:oldcov}.
+
+With one such full-law reference after adding its low-word vector,
+all retained pieces have centre difference \(O(\log(3L))\) and
+covariance difference \(O(\sqrt L\log(3L))\), by
+\eqref{eq:momentgate}. These bounds pass to the actual conditional
+parameters by total covariance. Indeed all samples on the deleted
+pieces differ by \(O(L)\) from the common low-word reference
+vector, and their mass \(O_g(L^{-4})\) makes their contribution
+to the second moment \(O_g(L^{-2})\). In particular the actual
+covariance is comparable to \(L\Id\).
+The Gaussian parameter comparison in Lemma~\ref{lem:gate}
+transfers both inversions to this one actual Gaussian.
+The deleted mass also fits both inversion errors.
+
+There are \(\gg_T L/m^2\) points in every translated modular lattice
+within distance \(O_T(\sqrt L)\) of \(\mu_{\mathcal A}\).
+At each such point the Gaussian density is \(\gg_{g,T}L^{-1}\),
+giving the lower bound. If \(X\) stays bounded, take \(a=k\).
+Then \(W\) and \(N\alpha-W\) cross only a bounded number of adjacent
+cylinders. There are no digits in positions \(\ge k\), and
+Lemma~\ref{lem:adjacent} gives bounded support diameter directly.
+\end{proof}
+
+\section{Two exact even-target examples}
+
+\begin{example}[A single admissible point]\label{ex:singleton}
+Take even \(j\to\infty\), \(r_0=q_j-1\), and
+\(N=2(V+T_a(r_0))\) with \(a\ge3\) and \(V<q_{a-1}\).
+Both depth-\(a\) low words are \(V\) and their last digits are zero.
+Their genuine double-cylinder intersection has \(u\)-coordinate
+\((0,2e_j)\), where \(e_j=\alpha^{j+1}\).
+In fact \(u(r_0)=e_j\) and \eqref{eq:pullback} forces the sum of
+the two normalised angles to be \(2e_j\). There is no other
+circle lift because \(2|\lambda_a|<1\).
+The smaller target is \(R=2q_j-2\). For \(r\ne r_0\)
+with \(0\le r\le R\), best approximation by convergents gives
+\[
+ \|(r-r_0)\alpha\|\ge e_{j-1}>e_j
+ \qquad(0<|r-r_0|<q_j).
+\]
+Hence only \(r_0\) lies in the arc. Its physical width is
+\(2|\lambda_a|e_j\asymp N^{-1}\). The conditional covariance
+is zero, even with \(a/(a+j)\) tending to any prescribed number
+in \((0,1)\). For any fixed \(g\), take \(0\le V<g\) with
+\(V+T_a(r_0)\equiv1\bmod g\) once \(a\) is large. Both
+legs of the unique point are then units modulo \(g\).
+\end{example}
+
+\begin{example}[Growing sample with empty classes]\label{ex:empty}
+Take integers \(r_0\to\infty\) such that
+\(u_0=u(r_0)\in[1/8,3/8]\), and again put
+\(N=2(V+T_a(r_0))\) with \(V<q_{a-1}\).
+The double-cylinder intersection is now \((0,2u_0)\) in \(u\),
+so \(w\asymp q_a^{-1}\). The smaller target is \(R=2r_0\).
+Take \(a\to\infty\) with \(\log R=o(\sqrt a)\), and choose \(V\)
+as in Example~\ref{ex:singleton}. By the discrepancy estimate
+the physical unit class has \(\asymp_g R\) members in the arc.
+Here \(k=a+O(\log R)\), whereas the remaining digit depth is
+\(K=O(\log R)=o(\sqrt k)\). The first digit sum lies in
+\(z(V)+[0,K]\). Thus for \(m\asymp\sqrt k\) some first-coordinate
+classes, and hence some pairs, are exactly empty. On its own
+scale \(\sqrt K\), the smaller reflection still satisfies
+Theorem~\ref{thm:thin}.
+\end{example}
+
+\paragraph{Exact replay.}
+From the repository root, run the standard-library checker in
+PowerShell with the following commands.
+\begin{verbatim}
+$checker = @(rg --files -g check_zeckendorf_locked_deflation.py)
+if ($checker.Count -ne 1) { throw "Expected one checker" }
+python -I -B -X utf8 $checker[0]
+\end{verbatim}
+The checker verified \(17{,}735\) nonempty fixed-word pairs
+over \(65{,}863\) sample occurrences, \(2{,}579\) circular
+adjacencies, and \(80\) even-target singleton instances in unit
+classes. A finite example of the second kind has
+\((k,m,R)=(236,15,180)\). Its physical class has nine samples
+and only three first-coordinate residue classes.
+The calculation uses exact integer square roots for
+\(\lfloor j\alpha\rfloor\).
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{integer}
+\emph{Joint local limits at a fixed reflection target}, internal
+working section,
+\href{run:../reflected_digit_local_limits_section.tex}
+{\texttt{reflected\_digit\_local\_limits\_section.tex}}.
+Lemma \texttt{reflection-covariance} and the integer proof of
+Theorem \texttt{fixed-target-joint-local-limit}
+give \eqref{eq:oldcov}--\eqref{eq:oldnear}.
+\end{thebibliography}
+\end{document}

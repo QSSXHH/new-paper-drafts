@@ -1,0 +1,476 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eh}{\mathrm e}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\title{High Fourier moments for languages with recurrence weights}
+\author{Research note for Article 04, with an Ostrowski application}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The high even Fourier moments used in sparse-target binary Goldbach
+extend from positional bases to recurrence weights. We obtain them
+for any exponentially populated regular language of legal words in
+a bounded-type Ostrowski system, including nonperiodic continued
+fractions. We also give a matrix criterion that covers irreducible
+integer recurrences with one strictly dominant root, including
+examples with an expanding conjugate. The proof counts simultaneous
+near-integer phases for scales with bounded successive ratios.
+In the matrix case, cyclically placing the same word difference
+produces a single common scale. These moment bounds give relative
+power-saving Goldbach exceptional sets in recurrence-defined target
+families, with the two independent digit conditions on the prime
+summands retained.
+\end{abstract}
+
+\section{Recurrence weights and the high-moment statement}
+
+Let \(w_i\) be positive integer weights and let
+\(\mathcal L\) be a fixed regular language of finite words in a
+finite alphabet of nonnegative integers. Read the words starting
+with the least significant position and put
+\[
+ V(d_0\cdots d_{k-1})=\sum_{i=0}^{k-1}d_iw_i,\qquad
+ T_k=\{V(d):d\in\mathcal L,\ |d|=k\}.
+\]
+Assume that within each length the evaluation map is injective.
+We work at lengths with \(|T_k|\ge \exp(\chi k)\) for some
+fixed \(\chi>0\). The choice of reading direction is harmless by
+reversal and determinization of a regular language.
+Use \(\eh(\alpha)=\exp(2\pi i\alpha)\) and
+\(\widehat{\one_T}(\alpha)=\sum_{n\in T}\eh(n\alpha)\).
+
+\begin{theorem}[High moments in two recurrence settings]\label{thm:main}
+The following two settings both have the stated moment conclusion.
+\begin{enumerate}
+ \item The weights are convergent denominators \(q_i\) of a fixed
+ bounded-type irrational, and \(\mathcal L\) consists of legal
+ Ostrowski words for these weights. A fixed finite shift of the
+ indexing and a fixed initial string of zeros are permitted.
+ \item For some \(h\ge1\), the weights eventually have an integer
+ matrix representation
+ \[
+    w_{hm+r}=\ell_r v_m\quad(0\le r<h),\qquad
+    v_{m+1}=M v_m .
+ \]
+ Here \(M\) is a fixed integer matrix, \(v_m\) is an integer column
+ vector, and the \(\ell_r\) are fixed integer rows.
+ The characteristic polynomial of \(M\) is irreducible over
+ \(\mathbb Q\) and has a strictly dominant positive root
+ \(\lambda>1\). Assume \(w_{hm+r}\asymp\lambda^m\) for every
+ residue \(r\).
+\end{enumerate}
+In either setting, for every \(\xi>0\) some fixed even \(t\) satisfies
+\begin{equation}\label{eq:moment}
+ \int_\T|\widehat{\one_{T_k}}(\alpha)|^t\,d\alpha
+        \ll |T_k|^t w_k^{-1+\xi}.
+\end{equation}
+\end{theorem}
+
+For the first setting, any chosen regular language must itself
+consist of legal words. When the partial quotients are eventually
+periodic, legality can be included in a finite automaton. For
+nonperiodic quotients there are still many regular sublanguages,
+such as words choosing nonzero digits only at widely separated
+prescribed positions.
+
+\section{A covering estimate for the phase factors}
+
+We use a finite-scale Erd\H{o}s--Kahane counting argument, in
+the form of successive nearest-integer choices (compare
+Baker--Banaji \cite[Section 4.4]{BB}). Here the frequencies may
+come from a different finite menu at each scale, and the
+estimate keeps track of omitted scales.
+
+\begin{lemma}[Scales with bounded ratios]\label{lem:cover}
+Let \(s_0,\ldots,s_{J-1}\ge1\) be positive scales with \(s_0\)
+bounded and \(s_{j+1}/s_j\le B_0\). At step \(j\) let a menu of
+at most \(m_0\) positive integers \(d_{j,\nu}\) satisfy
+\(d_{j,\nu}\asymp s_j\) with fixed constants. For \(0<c<1\)
+write \(f(x)=1-c\|x\|^2\). There exist constants
+\(D>1\) and \(\delta>0\), depending only on the ratio and
+comparability bounds, such that for every set \(S\) of marked
+steps and \(t>0\),
+\begin{equation}\label{eq:cover}
+ \int_\T\prod_{j\in S}\bigl(\max_\nu f(d_{j,\nu}\alpha)\bigr)^t\,d\alpha
+ \ll
+ \frac{D^{J-|S|}\,m_0^{|S|}(1+D e^{-ct\delta^2})^{|S|}}
+      {s_{J-1}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose \(B\ge2\) such that
+\(d_{j+u,\nu'}/d_{j,\nu}\le B^u\) for \(u\ge1\), also
+\(s_{j+u}/s_j\le B^u\). Fix
+\(0<\delta<1/(4(1+B))\). Call a step hit if at least one of its
+phases is within \(\delta\) of an integer.
+
+First impose hits at indices \(G\), with one specified frequency
+at each hit. The initial integer nearest a hit at index \(j\)
+has \(O(B^j)\) choices. After a given nearest integer \(a\) has
+been fixed at a hit \(j\), the nearest integer at another hit
+\(j+u\) is within \(\delta(1+B^u)\) of
+\((d_{j+u,\nu'}/d_{j,\nu})a\).
+For \(u=1\) there is at most one choice. For \(u\ge2\), the
+number of choices is at most \((2B)^{u-1}\).
+At the last hit \(i\) each final interval has length
+\(O(1/s_i)\le O(B^{J-1-i}/s_{J-1})\).
+Thus the measure of the imposed hits is
+\(O(D^{J-|G|}/s_{J-1})\), where \(D=2B\).
+The same upper bound holds for \(G=\varnothing\), since
+\(s_{J-1}\le s_0B^{J-1}\). Allowing the frequency choice at each
+hit multiplies the bound by at most \(m_0^{|G|}\).
+
+Partition the integral by the set \(E\subseteq S\) of marked
+steps that are unhit. The integrand on this part is at most
+\(e^{-ct\delta^2|E|}\). The measure is bounded by the preceding
+estimate at \(G=S\setminus E\). Summing over \(E\) proves
+\eqref{eq:cover}.
+\end{proof}
+
+\section{Branching paths and the phase carriers}
+
+Both weight sequences in Theorem~\ref{thm:main} grow exponentially
+with uniformly controlled ratios over intervals of indices.
+More precisely, for fixed constants \(b_+>b_->1\),
+the ratio \(w_{i+u}/w_i\) is between a constant times \(b_-^u\)
+and a constant times \(b_+^u\) for all positive \(u\) and all
+large \(i\). For the bounded-type case, the upper bound is
+\((1+\sup a_j)^u\) and the lower bound follows by iterating
+\(q_{i+2}\ge q_{i+1}+q_i\). In the matrix case this follows
+from the given growth. In particular \(\log w_k\asymp k\).
+
+\subsection{Concentration in the branching components}
+
+Use a deterministic automaton trimmed to its accessible states
+that can reach acceptance. A word path visits an ordered list of
+distinct strongly connected components, with specified entry and
+exit states, crossing edges and internal stay lengths.
+There are \(O(k^C)\) such descriptions for a fixed automaton.
+Internal paths for one description are independent.
+
+A component with a cycle has spectral radius at least one.
+If it is one, every state has exactly one internal outgoing
+edge, hence the component is a deterministic cycle.
+Indeed a state with two such edges admits two different return
+words, and concatenating them in the two orders gives different
+return words of the same length. Their repeated choices would
+give exponential growth. A component with no internal cycle
+contributes zero internal time.
+
+Fix \(0<\theta<1\). All descriptions that spend at least
+\(\theta k\) steps in deterministic cycles account for only
+\(O(|T_k| w_k^{-c_\theta})\) words for some \(c_\theta>0\).
+To prove this, use a common multiple \(H_0\) of the component
+periods. In a description that visits a branching component,
+reduce the duration in every deterministic cycle modulo \(H_0\)
+and move the removed time, at least \(\theta k-O(1)\), into
+a visited branching component. This preserves all transitions
+and all necessary endpoint residues. The Perron--Frobenius
+bounds for the latter component then give a gain exponential
+in the transferred time in the number of words in the new
+description. This number is at most \(|T_k|\) by injectivity.
+Summing the resulting upper bounds over the polynomially many
+original descriptions gives the claim. Descriptions visiting
+no branching component have only polynomial total population
+and are absorbed using the growth assumption. This is the same
+path counting step as for the positional case in \cite[Theorem 4]{sparse}.
+
+We now choose a fixed block length \(L\), with the value specified
+in each of the cases below, and align length-\(L\) blocks from the
+low end. Ignore a bounded number of low blocks before any weight
+formula becomes valid. In a retained description mark the full
+remaining blocks contained in a branching component. Apart from
+\(O(1)\) endpoint blocks, the missing blocks use time in the
+discardable deterministic cycles. Thus there are
+\(J=k/L+O(1)\) blocks in the range and at most
+\(\theta J+O(1)\) unmarked blocks. Take \(s_j=w_{Lj}\)
+with the index adjusted by the fixed initial omission.
+Then \(s_{J-1}\asymp w_k\).
+
+\subsection{Bounded-type Ostrowski weights}
+
+Use the convention \(q_{-1}=0,q_0=1\) and
+\(q_i=a_iq_{i-1}+q_{i-2}\). For \(m\ge1\) the digits on
+positions \(m,\ldots,r-1\) are bounded by \(a_{i+1}\), and
+equality at a position forces a zero immediately below.
+Let \(U_{m,r}\) be the largest value of a legal word
+supported on these positions. One has
+\[
+ U_{m,m}=0,\quad U_{m,m+1}=a_{m+1}q_m,\quad
+ U_{m,r}=a_rq_{r-1}+U_{m,r-2}\quad(r\ge m+2).
+\]
+For the last recurrence, a smaller highest digit allows at
+most \(U_{m,r-1}<q_{r-1}\) below it by induction. The
+maximal digit instead forces a zero directly below, and
+allows the displayed lower block. The recurrence gives
+\(q_r-U_{m,r}\in\{q_m,q_{m-1}\}\), with alternating values.
+If two different legal substrings starting at \(m\) agree
+above their highest differing digit at position \(r\), their
+values differ by at least \(q_r-U_{m,r}\ge q_{m-1}\).
+Setting the earlier digits to zero when evaluating a substring
+preserves its legality. The same lower bound thus holds
+regardless of its prefix or suffix in the full accepted word.
+
+Choose a fixed \(K\) that is a sufficiently large common
+multiple of the branching component periods. At every
+state \(p\) in a branching component, fix two different
+return words \(u_p,v_p\) of length \(K\).
+For any much larger \(L\) divisible by those periods and any
+allowed endpoints \(p,q\) of an internal block of length \(L\),
+there exists a path of length \(L-K\) in the component from
+\(p\) to \(q\). In a marked block that starts at \(m\), prefix
+that path by \(u_p\) or \(v_p\). This gives two accepted local
+choices when the rest of the description is fixed. Their
+absolute value difference \(d_{m,p}\) lies between \(q_{m-1}\)
+and \(C_Kq_m\). The lower bound is just proved, and the upper
+bound follows from the fixed word length and bounded partial
+quotients. The constants in this comparison are independent
+of \(L\), once \(K\) is fixed.
+
+The absolute twisted counting matrix for this block is
+bounded entry by entry by its untwisted matrix times
+\[
+ \max_p(1-c\|d_{m,p}\alpha\|^2)
+\]
+for some \(c>0\) independent of position. Indeed the two
+chosen paths give a deficit
+\(2-|1+\eh(d_{m,p}\alpha)|\gg\|d_{m,p}\alpha\|^2\)
+from the triangle-inequality bound, and the total number
+of block words is bounded by a fixed function of \(L\).
+The number of possible \(p\) is at most the number of states.
+Only states that can occur on a retained path at this
+position need to be included in the menu. For unmarked
+blocks the bound is simply the untwisted matrix.
+
+In each description one can remove the block entries that do
+not lie on a path between its prescribed endpoints. This
+changes neither the twisted count nor the unweighted count.
+For a retained description with size \(M_{\rm desc}\),
+matrix multiplication bounds its transform by that size
+times the product of its marked phase factors. Apply
+Lemma~\ref{lem:cover}, with \(s_j=w_{Lj}\). First choose
+\(L\) large enough that \(m_0^{\,k/L+O(1)}\ll w_k^{\xi/4}\),
+using \(\log w_k\gg k\). Then choose \(\theta\) small enough
+to absorb the factor \(D^{\theta k/L+O(1)}\) into \(O(w_k^{\xi/4})\).
+Finally choose an even \(t\) large enough that
+\((1+D e^{-ct\delta^2})^{k/L+O(1)}\ll w_k^{\xi/4}\) and
+\(t c_\theta>1\). The moment bound for the phase product
+is \(O(w_k^{-1+\xi})\). Minkowski sums the \(M_{\rm desc}\)
+to at most \(|T_k|\). The rejected words have \(L^t\) norm
+at most their mass, which is smaller than the claimed
+moment norm. This proves \eqref{eq:moment} in the bounded-type
+case.
+
+\subsection{An irreducible recurrence and a common phase}
+
+Write \(d\) for the dimension of \(M\).
+For every positive integer \(u\) the characteristic polynomial
+of \(M^u\) is still irreducible over \(\mathbb Q\).
+Indeed the \(d\) eigenvalues of \(M\) are the conjugates
+of \(\lambda\). The dominant one \(\lambda^u\) occurs just once
+among their \(u\)-th powers. Each embedding of
+\(\mathbb Q(\lambda^u)\) extends to
+\([\mathbb Q(\lambda):\mathbb Q(\lambda^u)]\) embeddings of
+\(\mathbb Q(\lambda)\) into an algebraic closure.
+Hence the multiplicity of that conjugate is one precisely
+when the extension degree is one. Thus \(\lambda^u\) has
+degree \(d\). In particular every nonzero rational row \(v\)
+is cyclic for \(M^u\): a proper span of its iterates would be
+a nontrivial invariant rational subspace.
+
+Choose \(K\) sufficiently large and divisible by \(h\) and all
+branching component periods. At each branching state \(p\)
+fix two different length-\(K\) return words \(u_0,u_1\).
+Set \(L=(d+1)K\). An allowed block entry \(p\) and exit \(q\)
+in this component have a length-\(K\) connecting word \(z\)
+by periodic Perron--Frobenius. Use a baseline word
+\(u_0^d z\) and the \(d\) words obtained by changing exactly
+one instance of \(u_0\) to \(u_1\).
+All these words are permitted with the same endpoints.
+For a marked block starting at \(i=hm\), the first loop
+difference is \(r_p v_m\) for a fixed integer row \(r_p\).
+The difference for the \(j\)-th loop is
+\(r_pM^{jK/h}v_m\) for \(0\le j<d\). The row \(r_p\)
+is nonzero whenever the state occurs in an accepted marked
+block after the preperiod. Otherwise the two words for
+the first difference, attached to the same full-word
+context, have identical value, contrary to injectivity.
+States with no actual occurrence need no phase bound.
+
+The \(d\) integer rows span the rational row space by
+cyclicity. Multiplying through the denominators and taking
+a common multiple over the finitely many states, we
+obtain a fixed positive integer \(\Delta\) such that
+\(\Delta\ell_0\) is an integer combination of the \(d\)
+difference rows at every state being used. Consequently
+\[
+ \|\Delta w_i\alpha\|
+       \ll\max_{0\le j<d}
+                    \|r_pM^{jK/h}v_m\alpha\|.
+\]
+Pair each of the \(d\) alternative words with the baseline
+in the triangle inequality. The maximal resulting
+deficit bounds the modulus of the block sum by its count
+times \(1-c\|\Delta w_i\alpha\|^2\) for a fixed \(c>0\).
+This phase is common to all entry and exit states. Thus
+Lemma~\ref{lem:cover} applies with \(m_0=1\), even if
+some separate word differences would have grown on
+subdominant scales. The choices of \(\theta,t\) and
+Minkowski summation of descriptions are as before.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\paragraph{A reducible recurrence with cancellation at the main scale.}
+Take \(w_i=3^i+2^i\) and the low-to-high regular language
+\((30\mid01)^*\). At each block \(j\), the difference between
+the two word values is \(3w_{2j}-w_{2j+1}=4^j\).
+Thus at even lengths \(k=2m\) the \(2^m\) evaluations are
+injective but lie in an interval of length \(O(4^m)\).
+On an interval of frequencies of length \(\gg 4^{-m}\)
+centred at zero, translating the targets by the left
+endpoint makes all phases lie in an arc of bounded small
+length. The normalized \(t\)-th moment is therefore
+\(\gg_t 2^{-k}\) for each fixed \(t\), whereas
+\(w_k^{-1+\xi}\asymp 3^{-k(1-\xi)}\).
+For \(0<\xi<1-\log 2/\log 3\), the conclusion fails.
+A unique dominant growth rate alone does not ensure
+that a word difference sees that scale.
+
+\section{Applications to sparse even targets}
+
+In the setting of Theorem~\ref{thm:main}, the evaluated
+words have value \(O(w_k)\) since the alphabet is fixed and
+the weight ratios give \(\sum_{i<k}w_i=O(w_k)\).
+One may therefore embed the values in an even target set
+by replacing \(v\) by \(2C_k+2v\), with \(C_k\asymp w_k\)
+chosen so that all \(v\le C_k\). Its high moments are
+unchanged by this affine map. When the original language
+itself gives even targets and requires a positive top
+digit, no such embedding is needed. In that case all
+values lie in a fixed comparable physical range
+\([c w_k,C w_k]\).
+
+\begin{corollary}[Digit-restricted prime pairs on recurrence targets]
+\label{cor:primes}
+Let \(\mathcal T_k\) be either target family just described.
+Fix two possibly different automatic prime digit conditions,
+or fixed Zeckendorf digit-sum congruences on either side,
+and use the double-unit integer compatibility mass \(D(N)\)
+from \cite{sparse}. There exist \(\delta,\eta>0\) such that
+outside \(O(|\mathcal T_k|w_k^{-\eta})\) even targets in
+\(\mathcal T_k\) with \(D(N)\ge w_k^{1-\delta}\) there are
+\[
+   \gg_\eps D(N)w_k^{-\eps}/\log^2 w_k
+\]
+ordered prime pairs with both stipulated conditions,
+for every fixed \(\eps>0\) and sufficiently large \(k\).
+\end{corollary}
+\begin{proof}
+For the affine target family apply \cite[Theorem 3]{sparse}
+directly. For an original even family in a comparable
+physical range, cover that range by a fixed number of
+dyadic intervals. Fix a sufficiently small \(\xi>0\) for
+the prime transfer in \cite{sparse} and take the full-layer
+moment of exponent \(\xi/3\) at a fixed even order \(t\).
+Ignore dyadic pieces of size
+\(\le|\mathcal T_k| w_k^{-\xi/(3t)}\).
+On every other piece, even moment domination by the
+full layer loses at most \(w_k^{\xi/3}\) after changing
+the mass normalization. Thus it supplies the exponent
+\(\xi\) at its own physical scale.
+Apply the prime transfer separately to the remaining
+pieces and absorb the discarded mass into the relative
+exceptional set. Constant factors in the compatibility
+threshold are absorbed by slightly decreasing \(\delta\).
+\end{proof}
+
+\paragraph{Zeckendorf and bounded-type examples.}
+For Zeckendorf weights one may prescribe that ones occur
+only at selected positions modulo a fixed period, leaving
+a zero between any two available positions. This gives
+genuinely sparse exponential populations. The theorem
+allows arbitrary regular constraints on the resulting
+words. For a direct nonperiodic even example, take any
+fixed nonperiodic continued fraction with all partial
+quotients in \(\{1,3\}\). In this case
+\(q_i\bmod2\) has period three and is zero at
+\(i\equiv2\bmod3\). Use binary digits, allow ones only at
+those positions, and require the last such digit to be
+one at lengths \(k=3m\). The words are legal, every value
+is even, and the number of targets is \(2^{m-1}\).
+The leading digit is positive. Likewise for \([0;\overline{1,2}]\), the recurrence modulo
+two gives \(q_i\) even at \(i\equiv3\bmod4\). Ones
+confined to those positions, with the last one prescribed,
+give an even regular target family at lengths \(k=4m\).
+
+\paragraph{An expanding conjugate.}
+Take
+\[
+ w_0=1,\quad w_1=3,\quad w_2=9,\quad w_3=25,\qquad
+ w_{j+4}=2w_{j+3}+2w_{j+2}+2w_j .
+\]
+The companion characteristic polynomial \(x^4-2x^3-2x^2-2\)
+is irreducible by Eisenstein at two. Its companion matrix
+is primitive, with a strictly dominant positive root
+\(\lambda\in(2,3)\). Its polynomial also has a root in
+\((-2,-1)\), so \(\lambda\) is non-Pisot.
+The positive seed gives \(w_j\asymp\lambda^j\) and
+\(w_{j+1}\ge2w_j\) for all \(j\). Therefore binary words
+are injective in these weights: the contribution of the
+highest differing position is larger than all lower
+ones combined. Every \(w_j\) for \(j\ge4\) is even.
+Setting the four low digits to zero and the top digit
+to one, with the remaining binary digits free, gives
+a regular, exponentially populated set of sparse even
+targets to which Corollary~\ref{cor:primes} applies.
+One may restrict the free digits further by any fixed
+regular rule with exponential population.
+
+For these examples one can prescribe the binary digit
+sum modulo two and the ternary digit sum modulo three
+on the two prime summands. The two constant integer
+profiles give \(D(N)\gg w_k\) outside a relative
+power-saving set, by the same Fourier calculation in
+\cite[Section 5]{sparse} with the moments just proved.
+The target digits and the two summand digit conditions
+are three distinct roles in the argument.
+
+\paragraph{Scope.}
+Cumberbatch \cite{Cumberbatch} proves a sparse Goldbach
+exceptional-set theorem for a fixed allowed digit set
+in an integer base. The noninteger-ratio phase estimate
+here permits regular languages on Ostrowski place values.
+Hieronymi--Terry \cite{HT} prove finite-state recognizability
+of addition for quadratic Ostrowski systems. Our moment
+bound uses only legal word structure and a control of
+simultaneous near-integer phases. The expanding conjugate
+example concerns target values. The one-dimensional prime
+Fourier estimates for the summands still come from the
+automatic and Zeckendorf systems used in \cite{sparse}.
+
+\begin{thebibliography}{9}
+\bibitem{BB} S. Baker and A. Banaji,
+\href{https://doi.org/10.1007/s00208-025-03091-z}{Polynomial Fourier
+decay for fractal measures and their pushforwards},
+\emph{Math. Ann.} 392 (2025), 209--261.
+\bibitem{Cumberbatch} J. Cumberbatch,
+\href{https://doi.org/10.1017/S0004972724001096}{Digitally restricted sets
+and the Goldbach conjecture: an exceptional set result},
+\emph{Bull. Aust. Math. Soc.} 111 (2025), 469--477.
+\bibitem{HT} P. Hieronymi and A. Terry Jr.,
+\href{https://arxiv.org/abs/1407.7000}{Ostrowski numeration systems,
+addition and finite automata}, \emph{Notre Dame J. Formal Log.} 59 (2018), 215--232.
+\bibitem{sparse} Article 04 research record,
+\emph{Digit-restricted binary Goldbach on sparse target sets},
+Theorem 3 and applications, 3 December 2026,
+\texttt{sparse\_digit\_goldbach.tex}.
+\end{thebibliography}
+\end{document}

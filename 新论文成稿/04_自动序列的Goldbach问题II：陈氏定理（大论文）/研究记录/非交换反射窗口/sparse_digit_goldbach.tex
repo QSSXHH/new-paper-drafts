@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eh}{\mathrm e}
+\newcommand{\LC}{\Lambda_0}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\mathfrak S}
+\newcommand{\rad}{\operatorname{rad}}
+\title{Digit-restricted binary Goldbach on sparse target sets}
+\author{Research note for Article 04}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A high even Fourier moment of a sparse target set controls both
+the digit transfer errors and the minor arcs of a localized
+binary prime estimate. It also bounds the targets concentrated
+in the exceptional-character divisibility classes. The minor-arc
+estimate is simultaneous over the two physical window endpoints.
+For target languages recognized by a finite automaton, exponential
+population implies the required high moments. The argument
+localizes branching in strongly connected components and uses
+one transfer-operator estimate per marked digit block.
+Applications include even targets from arbitrary such regular
+languages and targets twice a fixed polynomial evaluated at a prime, with
+independent automatic or Zeckendorf constraints on the two prime
+summands.
+\end{abstract}
+
+\section{A moment condition on the targets}
+
+Write \(\eh(\alpha)=\exp(2\pi i\alpha)\),
+\(\widehat f(\alpha)=\sum_n f(n)\eh(n\alpha)\), and let
+\(\mathcal T\) be a nonempty set of even targets in \([X,2X]\).
+For \(t\ge2\) an even integer and \(\xi>0\), the condition used
+below is
+\begin{equation}\label{eq:moment}
+ \int_\T |\widehat{\one_{\mathcal T}}(\alpha)|^t\,d\alpha
+       \ll |\mathcal T|^t X^{-1+\xi}.
+\end{equation}
+The implied constant is uniform in \(X\). An even moment of a
+weighted subfamily, with coefficients of modulus at most one,
+is at most the unweighted moment on \(\mathcal T\). The same
+holds after an injective affine change of its integer indices.
+Indeed in either case one counts signed solutions of the same
+equal-sum equation, and their total absolute weight is bounded
+by the unweighted count.
+
+\begin{lemma}[Mean error and local concentration]\label{lem:tools}
+Suppose \eqref{eq:moment} holds. If \(F,G\) are functions on
+\(\T\) with \(\|F\|_2,\|G\|_2\ll X^{1/2}(\log X)^C\) and
+\(\|F\|_\infty\ll X^{1-\sigma}(\log X)^C\) on
+some \(\mathcal B\subseteq\T\), then
+\[
+ \sum_{N\in\mathcal T}
+ \left|\int_{\mathcal B}F(\alpha)G(\alpha)\eh(-N\alpha)\,d\alpha\right|
+ \ll|\mathcal T| X^{1-(2\sigma-\xi)/t}(\log X)^{O(1)} .
+\]
+The same bound holds on a single target residue class when the
+coefficient index is \((N-a)/Q\). For \(1\le d\le X\) one also has
+\[
+ |\mathcal T\cap(a+d\mathbb Z)|
+                  \ll|\mathcal T|\, (X^\xi/d)^{1/t}.
+\]
+\end{lemma}
+\begin{proof}
+For the first bound linearize the absolute values using complex
+coefficients of modulus one. With \(K\) the resulting coefficient
+polynomial, apply
+\[
+ \int_{\mathcal B}|FGK|
+ \le \|F\|_{L^\infty(\mathcal B)}^{2/t}
+             \|F\|_2^{1-2/t}\|G\|_2\|K\|_t
+\]
+and the preceding weighted moment observation, including its
+affine variant. For the second bound, on intervals of radius
+\(c/X\) around each \(j/d\) the transform of the chosen residue
+class has modulus at least half its mass, for an absolute
+\(c>0\). Indeed all terms at a centre are equal in phase, and
+the perturbation uses frequencies of absolute size at most
+\(2X\). The intervals are disjoint for small \(c\). Comparing
+the lower bound from those \(d\) peaks with
+\eqref{eq:moment} proves the claim.
+\end{proof}
+
+\section{Prime windows on the sparse targets}
+
+Use the localized Montgomery--Vaughan argument of \cite{sibling}.
+Fix squarefree \(W\) divisible by \(2\), let \(P=X^\rho\) with
+the absolute \(\rho>0\) sufficiently small as there, and put
+\[
+ w=P/X,\quad
+ \mathfrak M=\bigcup_{q\le P}\bigcup_{(u,q)=1}
+       \{\alpha\in\T:\operatorname{dist}(\alpha,u/q)\le w\},
+ \qquad \mathfrak m=\T\setminus\mathfrak M.
+\]
+For even \(N\), let
+\(\sg^{(Q)}(N)=\prod_{p\nmid Q}(1+c_p(N)/(p-1)^2)\)
+be the positive singular factor from the fixed reduced classes
+modulo \(Q\). We keep the following major-arc input and give
+the modifications needed for this application.
+
+\begin{proposition}[Two simultaneous physical windows]\label{prop:prime}
+Suppose \eqref{eq:moment} holds with \(0<\xi<\rho/32\).
+There exist \(\beta,\eta>0\), independent of \(X\) and of
+the window endpoints, with the following property. Outside a set
+of \(O(|\mathcal T| X^{-\eta})\) targets in \(\mathcal T\), for
+every \(Q\le X^\beta\) with \(\rad Q\mid W\), each reduced
+\(a_i\bmod Q\) with \(N\equiv a_1+a_2\bmod Q\), and any two
+intervals \(I_i\subseteq[\sqrt X,2X]\) with
+\(\ell=|I_1\cap(N-I_2)|\ge X^{1-\beta}\), one has
+\begin{equation}\label{eq:window}
+ \sum_{\substack{p_1+p_2=N\\p_i\in I_i,\ p_i\equiv a_i\bmod Q}}
+        \log p_1\log p_2
+ \gg_{\eps,W,t,\xi}
+       X^{-\eps}\frac{Q}{\varphi(Q)^2}\sg^{(Q)}(N)\ell
+\end{equation}
+for every fixed \(\eps>0\) and all sufficiently large \(X\).
+\end{proposition}
+
+\subsection{Major arcs and relative exceptional-character removal}
+
+Set \(\LC(n)=\one_{\mathbb P}(n)\log n\) and
+\[
+ F_a(\alpha)=\sum_{\substack{1\le n\le 2X\\n\equiv a\bmod Q}}
+           \LC(n)\eh\bigl(\alpha(n-a)/Q\bigr).
+\]
+For a sharp prime window insert its indicator in this sum.
+For the major-arc calculation, assume
+\(Q\le P^{1/128}\), that both intervals have length at most
+\(2L\), and that their reflected overlap is \(\asymp L\) with
+\(L\ge XP^{-1/64}\). The character and quotient-coordinate
+expansions of \cite[Section 1]{sibling} apply with \(L\).
+Here are the relevant size estimates. The sum of absolute
+completed local coefficients for each primitive character pair
+is \(O(\sg^{(Q)}(N))\). Gallagher's short-interval estimate
+with level \(R=P^2\) gives the sum of the major arc error
+norms \(O(\sqrt{QL}\,\mu\exp(-c/\rho))\), where \(\mu=1\)
+without an exceptional real zero and otherwise
+\(\mu=\min\{1,(1-\beta_e)\log X\}\).
+The short interval in the norm comparison has length
+\(QX/(2P)\ll L\). The companion model norms are \(O(\sqrt{QL})\).
+Thus all analytic errors use the short scale \(QL\) after
+multiplication of the two norms. Extending the discrete model
+integrals gives the exact reflected overlap, with tail
+\(O(Q^2X/P)\) before the coefficient normalization.
+The absolute error from primes dividing the character moduli
+is \(O(P^4(\log X)^C)\) after integration. These bounds use at
+most the indicated lengths and the lower overlap, so they apply
+also to unequal translated intervals.
+
+In the absence of an exceptional zero the major arc lower
+bound is \(\gg L Q\sg^{(Q)}(N)/\varphi(Q)^2\).
+With an exceptional conductor \(r\), the same bound times
+\(\mu\) holds if \(r/(r,Q)\le P^{1/2}\). In this range one
+completes the model terms with an absolute tail
+\(O(P^{-1/4+o(1)}\sg^{(Q)}(N))\). They complete to the positive
+average of \((1-\chi(v)x^{\beta_e-1})(1-\chi(z)y^{\beta_e-1})\)
+on compatible unit pairs at \(x+y=N\). An outside prime
+\(p\ge5\) dividing \(r\) gives a fraction at least \(1/3\) with
+\(\chi(v)=-1\), since the two unit tests exclude at most one
+first-leg unit at \(p\). If only primes in \(6W\) divide \(r\)
+its conductor lies in a fixed finite set. These conductors are
+absent from the exceptional region for sufficiently large \(X\).
+On the retained fraction the product is \(\gg\mu\), since both
+physical arguments are at least \(\sqrt X\).
+
+If \(r/(r,Q)>P^{1/2}\), set \(r_*=\prod_{p\mid r,\ p\nmid 6W}p\).
+One has \(r_*\gg_W P^{1/2}\) uniformly in \(Q\).
+On targets with \((r_*,N)\le\sqrt{r_*}\) the exceptional
+terms are \(O(P^{-1/4+o(1)})\) in units of the ordinary
+main term. This uses the normalized single- and double-character
+factors of magnitude \(1/(p-2)\) at \(p\mid r_*,p\nmid N\)
+and \(O(1)\) in the Euler-product comparison at the remaining
+primes. The principal term is positive. By Lemma~\ref{lem:tools}
+the excluded targets with \((r_*,N)>\sqrt{r_*}\) have relative
+size
+\[
+ \ll X^{o(1)} (X^\xi/P^{1/4})^{1/t}
+              \ll X^{-\rho/(8t)} .
+\]
+Here \(P^{1/4}\) is allowed a fixed constant factor,
+there are at most \(\tau(r_*)=X^{o(1)}\) relevant divisors, and
+\(r_*\le P^2<X\). The conductor \(r_*\) is common to all the
+\(Q\) under consideration. This is the only sparsity estimate
+used for the major arcs.
+
+Take \(\rho\) sufficiently small for the Gallagher error
+coefficient. Siegel's theorem makes \(\mu\gg_{\eps}X^{-\eps}\)
+for every fixed \(\eps>0\); when comparing the power-sized
+arithmetic errors we may take \(\eps\) sufficiently small
+in this assertion. The major arc contribution for all the
+stated sharp windows is consequently
+\[
+ \gg_{\eps,W} X^{-\eps}\,\frac{QL}{\varphi(Q)^2}
+                                      \sg^{(Q)}(N)
+\]
+outside the single relative exceptional set just described.
+In particular the exceptional set on the major arcs is
+independent of all endpoints and all class pairs.
+
+\subsection{Smoothing without an endpoint counting loss}
+
+We bound the smoothed minor-arc contribution for \emph{any}
+selection of two sharp windows for every target. Let
+\(H=\lfloor XP^{-1/4}\rfloor\), and let \(K_H\) be the
+\(m\)-fold convolution on \(\mathbb Z\) of the uniform probability
+on \([-\lfloor H/m\rfloor,\lfloor H/m\rfloor]\cap\mathbb Z\).
+Here \(m\) is a fixed positive integer chosen below.
+For any integer interval \(J_i\), set \(g_i=\one_{J_i}*K_H\).
+Its Fourier transform satisfies
+\[
+ |\widehat g_i(\zeta)|\ll m_H(\zeta):=
+   \min(X,\|\zeta\|^{-1})
+   \min(1,C_m/(H\|\zeta\|))^m
+\]
+for \(J_i\subseteq[1,2X]\), with the obvious limit at zero and
+an absolute constant allowed in the first minimum.
+In particular \(\int_\T m_H\ll\log X\).
+The smoothed prime sum can be written as
+\[
+ S_{a,g_i}(\alpha)
+  =\int_\T \widehat g_i(-\zeta)\eh(a\zeta)
+                           F_a(\alpha+Q\zeta)\,d\zeta.
+\]
+For a fixed residue pair and arbitrary two interval choices at
+each target, linearize the minor arc absolute values by a complex
+sign at each target. Insert the two Fourier integrals above.
+For each pair \(\zeta_1,\zeta_2\) the signs and the endpoint
+Fourier coefficients now go into a polynomial in the index
+\(M=(N-a_1-a_2)/Q\). All its coefficient moduli are
+\(O(m_H(\zeta_1)m_H(\zeta_2))\). Its \(L^t\) norm is
+\(\ll m_H(\zeta_1)m_H(\zeta_2)|\mathcal T|X^{(-1+\xi)/t}\)
+by the weighted moment observation.
+
+If both shifts have \(\|\zeta_i\|\le w/(2Q)\), then
+\(\alpha+Q\zeta_i\) is on the minor arcs defined with half
+the original half-width whenever \(\alpha\in\mathfrak m\).
+Vaughan's bound used in \cite[Section 1.1]{sibling} there is still
+\(O(XP^{-1/3})\), by Dirichlet approximation at height
+\(\lceil2QX/P\rceil\). Each shifted prime polynomial has
+\(L^2\) norm \(O(\sqrt X\log X)\).
+Lemma~\ref{lem:tools}, followed by integration in the shifts,
+therefore gives the sum bound
+\(|\mathcal T|X^{1-\kappa}(\log X)^C\), with
+\(\kappa=(2\rho/3-\xi)/t>0\).
+On the complement, use just two \(L^2\) bounds and the
+\(L^\infty\) norm of the coefficient polynomial.
+The contribution has the same bound because
+\[
+ \int_{\|\zeta\|>w/(2Q)}m_H(\zeta)\,d\zeta
+               \ll_m (QX/(HP))^m .
+\]
+Indeed \(QX/(HP)\ll P^{-3/4+1/128}\) and \(m\) can be chosen
+large enough. The estimate is uniform in the entire selection
+of endpoint pairs. Taking a maximizing choice at each target
+is permitted since there are finitely many integer intervals.
+
+For each fixed \(Q,a_1,a_2\), the minor-arc contribution is
+then at most \(X^{1-\kappa/3}\) for all endpoint pairs outside
+\(O(|\mathcal T|X^{-2\kappa/3}(\log X)^C)\) targets. Choose
+\(\beta=\min\{\rho/256,\kappa/64\}\). There are
+\(O_W((1+\log X)^{\omega(W)})\) moduli supported on \(W\) and at
+most \(X^{2\beta}\) class pairs per modulus. Taking their union
+and the major arc exceptional set still costs
+\(O(|\mathcal T| X^{-\eta})\) for some \(\eta>0\).
+
+For an arbitrary original pair \(I_i\) with overlap \(\ell\) in
+the proposition, take the matched inner windows
+\(I_1\cap(N-I_2)\) and \(N-(I_1\cap(N-I_2))\).
+Remove \(H+O(1)\) from each end before smoothing. The resulting
+weights \(g_i\) are between zero and one and supported in the
+original windows. They are averages of sharp windows whose
+reflection overlap is \(\ell+O(H+1)\sim\ell\) and whose
+individual lengths are \(\ll\ell\). Thus their major-arc
+contribution is at least the same pointwise lower bound from
+the preceding subsection. The minor-arc allowance
+\(X^{1-\kappa/3}\) is smaller than this lower bound when one
+uses \(\eps'=\min\{\eps,\kappa/12\}\) in the lower bound, since
+\(\ell Q/\varphi(Q)^2\ge X^{1-2\beta}\).
+This proves \eqref{eq:window} for the smoothed convolution, hence
+also for the genuine prime count by nonnegativity.
+
+\section{Two independent restrictions on the prime summands}
+
+Each \(A_i\) below is the indicator of a prescribed value of a
+fixed automatic sequence in an integer base, or of a prescribed
+Zeckendorf digit-sum class modulo a fixed integer.
+For a suitable fixed squarefree \(W\) define
+\[
+ D(N)=\sum_{\substack{x+y=N\\x,y\ge1,\ (xy,W)=1}} A_1(x)A_2(y).
+\]
+
+\begin{theorem}[Digit transfer on sparse targets]\label{thm:main}
+Suppose that for every \(\xi>0\) the sets
+\(\mathcal T\subseteq[X,2X]\cap2\mathbb Z\) satisfy
+\eqref{eq:moment} for some fixed even \(t=t(\xi)\).
+There are \(\delta,\eta>0\) such that for all but
+\(O(|\mathcal T|X^{-\eta})\) targets in \(\mathcal T\)
+with \(D(N)\ge X^{1-\delta}\), the count of ordered prime
+pairs with their two prescribed conditions satisfies
+\[
+ \sum_{p_1+p_2=N} A_1(p_1)A_2(p_2)
+             \gg_\eps \frac{D(N)X^{-\eps}}{\log^2 X}.
+\]
+This holds for each fixed \(\eps>0\) and sufficiently large \(X\).
+The assumptions on the targets can be replaced by
+\eqref{eq:moment} at one fixed sufficiently small \(\xi>0\)
+depending on the summand sequences.
+\end{theorem}
+
+\begin{proof}
+Use the exact good-cell decomposition of
+\cite[Section 2.1]{sibling}. For a fixed sufficiently small
+\(\tau>0\), on \([\sqrt X,2X]\) and the \(W\)-units, each
+\(A_i\) restricted to the good cells is
+\(A_i^g=\Phi_i+U_i\). The two profiles are nonnegative
+and at most one, and constant on disjoint cells of the
+form interval times residue class at a common modulus
+\(Q\le X^{3\tau}\), \(\rad Q=W\), with at most \(X^{4\tau}\)
+cells per side. The omitted set inside the units
+has size \(O(X^{1-b\tau}+\sqrt X)\) for some fixed \(b>0\).
+The Fourier bounds are
+\[
+ \|\widehat U_i\|_\infty+\|\widehat{\LC U_i}\|_\infty
+                  \ll X^{1-\sigma}
+\]
+for a fixed \(\sigma>0\). One may choose \(\sigma\) first,
+then take \(\tau\) as small as needed, since there are
+fixed power savings before assembling the finitely many
+leading and trailing depth pieces. This uses the
+M\"ullner matrix coefficient estimates and the
+integer and prime Zeckendorf estimates as specified in
+\cite[Section 2.1]{sibling}.
+
+Choose \(\xi<\min\{\sigma,\rho/32\}\), fix an even \(t\) from
+\eqref{eq:moment}, and use the window exponent \(\beta\) of
+Proposition~\ref{prop:prime}. In either the integer
+or prime convolution, expand the difference of the good
+weights and the profile product as
+\(U_1\otimes A_2^g+\Phi_1\otimes U_2\), with the
+two \(\LC\) factors for the prime convolution.
+Apply Lemma~\ref{lem:tools} on the whole torus to each
+convolution term, with its uniform leg as \(F\). The
+other leg is bounded by \(1\) or \(O(\log X)\) at each
+integer, hence has the required \(L^2\) norm.
+With \(\kappa_d=(2\sigma-\xi)/t>0\), both differences are
+\(O(X^{1-\kappa_d/3})\) outside
+\(O(|\mathcal T|X^{-2\kappa_d/3}(\log X)^C)\) targets.
+
+Choose \(\tau<\beta/32\), then take
+\(\delta<\min\{b\tau/4,\beta/4,\kappa_d/16\}\).
+The modulus is in Proposition~\ref{prop:prime}'s range.
+The at most \(X^{8\tau}\) pairs of cells with reflected overlap
+shorter than \(X^{1-\beta}\) account for
+\(O(X^{8\tau}(X^{1-\beta}+1))=o(X^{1-\delta})\)
+integer mass. The total rounding error in counts in the
+other pairs is \(O(X^{8\tau})\). Dropping the omitted unit
+integers costs at most \(O(X^{1-b\tau}+\sqrt X)\)
+in the actual integer count for every target. It follows
+that the sum over the long compatible pairs of
+\(\Phi_1\Phi_2\,\ell/Q\) is \(\gg D(N)\) on the stated
+targets. As in \cite{sibling}, the coefficients here depend
+on the pair of cells, and \(\ell\) is its actual reflected overlap.
+
+Apply \eqref{eq:window} on the same targets for all these
+pairs. The lower bound \(Q\sg^{(Q)}(N)/\varphi(Q)^2
+\gg1/Q\) gives a prime-profile lower bound of order
+\(D(N)X^{-\eps'}\) for every fixed \(\eps'>0\).
+Taking \(\eps'\le\min(\eps,\kappa_d/16)\) absorbs the prime
+digital discrepancy, and \(A_i\ge A_i^g\) preserves the
+lower bound. Divide by \(\log^2(2X)\) to obtain the result.
+All estimates for the absolute exceptional counts are
+relative to \(\mathcal T\).
+\end{proof}
+
+\section{High moments for regular target languages}
+
+The following lemma supplies \eqref{eq:moment} for full
+accepted layers. It accommodates dependent digit patterns
+and reducible automata.
+
+\begin{theorem}[An even moment for each exponentially populated layer]
+\label{thm:dfa}
+Fix \(b\ge2\) and a regular language over its digit alphabet.
+Let \(S_k\) be the integers represented by the accepted
+words of length \(k\), allowing a leading zero if the word
+belongs to the language. Suppose \(|S_k|\ge b^{\chi k}\)
+on the lengths under consideration, with \(\chi>0\).
+For every \(\xi>0\) there is a fixed even \(t\) such that
+\[
+ \int_\T|\widehat{\one_{S_k}}(\alpha)|^t\,d\alpha
+               \ll |S_k|^t b^{-(1-\xi)k}.
+\]
+The assertion is uniform over those lengths.
+\end{theorem}
+
+\begin{proof}
+Use a deterministic automaton for the language.
+Delete states that are inaccessible from the initial state
+or cannot reach an accepting state. For the path of a word,
+record the ordered strongly connected components, the
+entering and exiting states, the edge and digit on each
+transition between components, and the total time within
+each component. Each path visits any one component only
+once along this list. The number of such descriptions is
+\(O((1+k)^s)\) for a constant \(s\). Within a description
+one may choose the internal words independently.
+An irreducible component with internal edges has
+Perron--Frobenius eigenvalue either one or larger than one.
+In the first case each state has a unique outgoing
+internal digit. Indeed two choices at a state can be
+completed to two distinct loops of equal length by
+concatenating individual return loops in opposite orders.
+This gives exponential growth. Thus an eigenvalue-one
+component is a deterministic cycle. A component with no
+internal edge contributes zero internal time.
+
+Choose a common multiple \(M\) of the periods of the
+nontrivial components. Fix a small \(\theta>0\), and consider
+descriptions with at least \(\theta k\) total time in
+deterministic cycles. If one such description visits a
+component of eigenvalue \(\lambda>1\), replace the time in
+each deterministic cycle by its least residue modulo \(M\).
+This preserves the internal endpoints and the admissible
+path. Add the removed time to the stay in that one
+branching component. All other stays and transition edges
+are unchanged. The added time is \(u\ge\theta k-O(1)\), a
+multiple of its period. The new length is large and has the
+same admissible residue as the old one. The usual periodic
+Perron--Frobenius bounds, uniform for the fixed endpoint
+pairs, compare the old number of paths with the new one by
+a factor \(O(\lambda^{-u})\). In particular the old
+description contains at most \(O(\lambda^{-u}|S_k|)\)
+words. Descriptions visiting no branching component
+contribute at most \(O((1+k)^s)\) words in total.
+Summing the bounds and using the growth assumption shows
+that all the rejected descriptions together have total
+size \(O(|S_k|b^{-c_\theta k})\) for some \(c_\theta>0\).
+
+Choose a large common block length \(L\), a multiple of the
+periods of all branching components, and put \(B=b^L\).
+For every allowed pair of endpoints in a branching component,
+a block of length \(L\) has at least two different words.
+This uses the lower Perron--Frobenius bound along the
+permitted residue, and there are finitely many pairs.
+For each pair choose two words, take their nonzero absolute
+numeric difference \(d\), and choose a fixed integer
+\(\Delta\) divisible by all the chosen differences.
+The twisted block counting matrix (entries are sums of
+the word phases) is bounded entry by entry in modulus by
+its counting matrix times
+\[
+ f(\Delta\alpha),\qquad f(x)=1-c\|x\|^2
+\]
+for some uniform \(0<c<1\).
+Indeed the pair contributes a deficit
+\(2-|1+\eh(d\alpha)|\gg\|d\alpha\|^2\), and
+\(\|\Delta\alpha\|\le(\Delta/d)\|d\alpha\|\).
+The total count of a length-\(L\) block is uniformly
+bounded by \(B\), giving the stated normalized estimate.
+
+Align the length-\(L\) blocks globally from the least
+significant end, corresponding to powers \(B^j\).
+In a retained description, mark each full aligned block
+lying entirely in a branching component. Apart from the
+deterministic time and \(O(1)\) blocks meeting a boundary,
+all blocks are marked. Thus their number is at least
+\((1-\theta)k/L-O(1)\). If the unweighted size of this
+description is \(m_{\mathrm{desc}}\), its Fourier transform
+is bounded by
+\[
+ m_{\mathrm{desc}}\prod_{j\ {\rm marked}}
+                           f(\Delta B^j\alpha).
+\]
+This follows by ordinary matrix multiplication and
+entrywise domination, with the trivial bounds for all
+remaining subwords and edges.
+
+For completeness use the transfer operator of multiplication
+by \(B\) on the circle. For \(x\in[0,1)\) there is at most
+one preimage \((x+a)/B\), \(0\le a<B\), whose distance to an
+integer is \(<1/(2B)\). Thus
+\[
+ \frac1B\sum_{a=0}^{B-1} f((x+a)/B)^t
+       \le \frac{1+(B-1)\exp(-ct/(4B^2))}{B}=A_t.
+\]
+On an unmarked step the corresponding normalized sum of
+ones is one. Iterating gives an integral of the \(t\)-th
+power of the product at most \(A_t^{\,\#\{\text{marked}\}}\).
+The fixed multiplication \(\alpha\mapsto\Delta\alpha\)
+preserves Haar measure. For any \(0<\xi<1\), choose
+\(0<\theta<\xi/4\), then \(t\) even and large enough
+that \(A_t\le B^{-1+\xi/4}\) and \(c_\theta t>1\).
+The \(L^t\) norm of each retained transform is then
+\(O(m_{\mathrm{desc}}b^{-(1-\xi)k/t})\).
+Minkowski sums the sizes exactly to at most \(|S_k|\).
+The rejected words have \(L^t\) norm at most their mass,
+which is smaller. This proves the moment bound.
+\end{proof}
+
+\section{Two applications and the scope of the result}
+
+By Theorem~\ref{thm:dfa}, one can take
+\(\mathcal T=\{2b^k+2n:n\in S_k\}\), \(X=2b^k\).
+Moment invariance under this affine map is exact.
+For an application to a given automatic target set one
+may also fix a leading digit \(a\ne0\), set \(X=ab^k\),
+and take the even targets in the corresponding leading
+cylinder. The remaining \(k\)-digit language is regular:
+read from the state after \(a\), adjoining the parity
+check to the automaton. On layers with exponential growth
+the same theorem applies. For example, one may prescribe
+that no two ones are adjacent in binary. This language
+has \(\asymp\varphi^k\) words at length \(k\), where
+\(\varphi=(1+\sqrt5)/2\); adjoining a fixed initial and
+final word as above preserves this exponent.
+
+Another choice is \(\mathcal T=\{2\Phi(r):X\le2\Phi(r)\le2X,
+\ r\text{ prime}\}\), for a fixed integer polynomial \(\Phi\)
+of degree \(d\ge2\) and positive leading coefficient.
+The interval of large roots has length \(\asymp_\Phi Y\),
+where \(Y=X^{1/d}\), and \(\Phi\) is eventually strictly
+increasing. After discarding finitely many small roots, its
+values on this interval are distinct and the number of prime
+roots is \(\asymp_\Phi Y/\log X\) by the prime number theorem.
+Apply even moment domination by the full sequence of integer
+roots \(1\le r\le O_\Phi(Y)\) with its nonnegative
+multiplicities. For every \(\xi'>0\), the polynomial moment
+bound in \cite[(7)]{BKW} is \(O(Y^{t-d(1-\xi')})\) for a
+sufficiently large fixed even \(t\).
+Taking \(\xi'<\xi\) absorbs the logarithmic normalization of
+the prime subset. Thus \eqref{eq:moment} holds for arbitrary
+fixed \(\xi>0\). One may also use all integer roots.
+For \(\Phi(r)=r^d\), the classical Hua moment \(t=2^d\) suffices.
+
+For either example take the binary digit sum modulo two
+on the first prime and the ternary digit sum modulo three
+on the other. Their two nontrivial integer spectra have
+the separate power savings used in \cite[Section 2.2]{sibling}.
+On the double units modulo \(6\), the constant parts have
+product \(1/6\). The integer convolution and
+Lemma~\ref{lem:tools} show \(D(N)\gg X\) outside a power-saving
+fraction of the given targets, since every even target has
+a compatible reduced pair modulo \(6\). Theorem~\ref{thm:main}
+then gives two actual digit-restricted primes on the
+rest, for any chosen residues of those digit sums.
+One may equally use the mixed Thue--Morse--Zeckendorf
+example of \cite{sibling} with its constant profiles.
+
+Br\"udern--Kawada--Wooley \cite{BKW} develop the
+high-moment exceptional-set argument for polynomial targets.
+Cumberbatch \cite[Lemmas 3.1--3.2]{Cumberbatch} treats target
+languages with a fixed set of allowed digits.
+Byeon--Jeong \cite{BY} also impose fixed arithmetic
+constraints on prime summands along polynomial targets.
+Our additional steps are the full accepted-layer moment
+for a regular language, the extraction of exceptional
+residue-class control from that single moment, and the
+endpoint-uniform transfer of both digit conditions to
+genuine prime pairs. The conclusions measure the
+exceptional set relative to each target family, and the
+main theorem requires positive joint integer mass.
+Menon's digital prime uniformity theorem \cite[Theorem 1.8]{Menon}
+gives strong additive estimates for the fixed digit-sum examples.
+His linear-pattern theorem requires pairwise independent linear
+parts; the fixed-target forms here have linear parts \(1\) and
+\(-1\) in the same one-dimensional space.
+
+\begin{thebibliography}{9}
+\bibitem{BKW} J. Br\"udern, K. Kawada and T. D. Wooley,
+\href{https://doi.org/10.1112/S002557930001576X}{Additive representation
+in thin sequences, II: The binary Goldbach problem},
+\emph{Mathematika} 47 (2000), 117--125.
+\bibitem{BY} D. Byeon and K. Jeong,
+\href{https://arxiv.org/abs/1510.04145}{The exceptional set in a generalized
+Goldbach's problem}, arXiv:1510.04145.
+\bibitem{Cumberbatch} J. Cumberbatch,
+\href{https://doi.org/10.1017/S0004972724001096}{Digitally restricted sets
+and the Goldbach conjecture: an exceptional set result},
+\emph{Bull. Aust. Math. Soc.} 111 (2025), 469--477.
+\bibitem{Menon} S. Menon,
+\href{https://arxiv.org/abs/2611.37382}{Gowers uniformity of primes
+with sum-of-digits restrictions}, arXiv:2611.37382.
+\bibitem{sibling} Article 04 research record,
+\emph{Binary Goldbach with two independent digit conditions},
+3 December 2026, \texttt{binary\_goldbach\_transfer.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,476 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.17in]{geometry}
+\setlength{\emergencystretch}{3em}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{Q_8}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\tel}[2]{[#1]_{#2}}
+\newcommand{\paper}{Paper~04}
+\title{Chen representations with quaternion digit conditions}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Read the ternary digits from most significant to least significant
+as the quaternion labels \(1,i,j\). For every sufficiently large even
+target we prescribe a compatible quaternion label on one summand
+and a ternary digit-sum class modulo any fixed odd modulus on the other.
+Either summand can be the prime. We also prescribe compatible
+quaternion labels on both summands outside a power-sparse set.
+An explicit family of targets misses half of these pairs.
+The analytic transfer expands each group coefficient into
+block-local scalar factors before digit removal. This supplies the
+four-form estimates for the two Chen switches.
+\end{abstract}
+
+\section{Statements}
+Read \(Q(n)=q_{d_{K-1}}\dots q_{d_0}\) on a padded ternary word
+with \(q_0=1,q_1=i,q_2=j\) in
+\(\Q=\{\pm1,\pm i,\pm j,\pm ij\}\).
+Its value is independent of leading zeroes.
+Write \(s_3(n)\) for the ternary digit sum and
+\(\Omega(n)\) for the number of prime factors with multiplicity.
+The four labels compatible with odd \(n\) are
+\(\mathcal O=\{\pm i,\pm ij\}\).
+For even \(N\) write
+\[
+ \mathfrak S(N)=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+   \prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2},
+ \qquad
+ \mathcal B(N)=10.5\,e^{-\gamma}\mathfrak S(N)\frac{N}{\log^2 N}.
+\]
+The products are over primes and \(\gamma\) is Euler's constant.
+
+For \(3^{K-1}\le N<3^K\), let \(N_j\) denote its digits
+numbered from the bottom. Position \(j\ge1\) is mixing if
+\(N_j=1\) or \(\{N_{j-1},N_j\}=\{0,2\}\).
+For \(0<\eta<1\) let \(\calE_\eta\) consist of the targets having
+an interval \([m,m+r)\subseteq[0,K)\) with \(m,r\ge\eta^2 K\)
+and fewer than \(\eta r\) mixing positions. This is the set
+of \paper, v1.8, Section~22 \cite{paper04}.
+
+\begin{theorem}[One quaternion label and one odd modulus]\label{thm:odd}
+Fix an odd positive integer \(M\).
+For every \(u\in\mathcal O\), \(v\bmod M\), and sufficiently
+large even \(N\), there are at least
+\[
+                  \frac{\Phi_2-o(1)}{4M}\,\mathcal B(N)
+\]
+representations \(N=p+n\) with \(p>3\) prime, \(\Omega(n)\le2\),
+and \(Q(p)=u,\ s_3(n)\equiv v\pmod M\). The same bound
+holds with the two digit conditions interchanged.
+\end{theorem}
+
+\begin{theorem}[Two quaternion labels]\label{thm:two}
+For each fixed \(0<\eta\le\eta_0\) with \(\eta_0>0\) sufficiently
+small, every sufficiently large even \(N\notin\calE_\eta\) and
+every \(u,v\in\mathcal O\) have at least
+\[
+                  \frac{\Phi_2-o(1)}{16}\,\mathcal B(N)
+\]
+representations \(N=p+n\) with \(p>3\), \(\Omega(n)\le2\), and
+\(Q(p)=u,\ Q(n)=v\). Here \(p\) is prime. Moreover
+\(\#(\calE_\eta\cap[1,X])\ll_\eta X^{1-\eta^2/3}\).
+For \(N=3^K-1\), eight of the sixteen pairs in \(\mathcal O^2\)
+are impossible as odd integer splittings.
+\end{theorem}
+
+Here \(\Phi_2\) is the exact signed Chen bracket of \paper,
+Section~3, equation \textup{(s3:Phi2)} in the source.
+Its decimal approximation begins \(0.04936646\). The \(o(1)\) is uniform in all specified
+classes with the other data fixed.
+
+\section{Window estimates}
+Let \(f(n)=(-1)^{\#\{j:d_j(n)=2\}}\) and
+\(e_\ell(n)=\e(\ell s_3(n)/M)\), where \(\e(x)=e^{2\pi i x}\).
+For a word of \(r\) digits, subscript \(r\) means the reading
+on \([0,3^r)\) extended periodically.
+If one kept factor is a coefficient of the faithful
+two-dimensional representation of \(\Q\), the fixed-reflection
+contraction of \cite[Theorem~1]{q8} applies. The other factor may
+be a quaternion coefficient, a character of \(\Q\), or \(e_\ell\).
+Indeed \(f\) is the character of \(\Q\) with values \(1,1,-1\) on the
+three digit labels, and \(e_\ell\) is an odd-order decoration.
+The bound is uniform in the unit coefficient vectors and target.
+For a single nonconstant \(e_\ell\) use the two-track
+window lemma of \paper, Section~22.3, with the other phase
+zero and \(2\ell/M\notin\Z\). Affine reflection covers either side.
+
+\begin{lemma}[The order-two digit character]\label{lem:f}
+For every \(s\ge2\), the \(U^s(\Z/3^r)\) norm of
+\(f_r(x)e_{\ell,r}(c-x)\) decays exponentially in \(r\),
+uniformly in \(c\) and \(\ell\bmod M\). There are constants
+\(A_s,\xi_s>0\) such that
+\[
+ \|f_r(x) f_r(c-x)\|_{U^s(\Z/3^r)}^{2^s}
+                \le A_s\,3^{-\xi_s\operatorname{mix}(c)} .
+\]
+Here \(\operatorname{mix}(c)\) counts mixing positions of its
+\(r\)-digit representative. Both bounds allow interchange of legs.
+\end{lemma}
+
+\begin{proof}
+In a cyclic cube of order \(s\), the entering carry at each vertex
+is in \([0,s]\) and the reflected borrow is in \(\{0,1\}\).
+Choose \(r_0,\ell_0\) with \(3^{r_0}\ge2s+3\) and \(B=3^{\ell_0}>s\).
+On the first \(r_0\) digits of a test block take all shifts zero.
+If their target is \(C_0\ge s+1\), choose starting word zero.
+If \(C_0\le s\), choose the word \(C_0+1\).
+Every ordinary carry then exits at zero. The reflected borrows
+are all zero in the first case, since
+\(C_0-\kappa-\beta_{\rm in}\ge0\). They are all one in the second
+case, since \(-3^{r_0}<C_0-(C_0+1)-\kappa-\beta_{\rm in}<0\).
+Denote the common borrow by \(\beta\).
+
+Write the target on the next \(\ell_0+2\) digits as
+\(BC_H+C_L\) with \(0\le C_H<9\), \(0\le C_L<B\).
+Use starting words \(Ba+B-s,\ Ba'+B-s\) for \(0\le a<a'<8\)
+and take all \(s\) shifts equal to one within this part.
+At a vertex of Hamming weight \(j<s\) the left high words
+are \(a,a'\). At \(j=s\) they are \(a+1,a'+1\).
+Both low words on each side agree within the pair.
+The right high words, before reduction modulo \(9\), are
+\(C_H+k_j-a,\ C_H+k_j-a'\), where
+\[
+      k_j=\left\lfloor (C_L-\beta-B+s-j)/B\right\rfloor .
+\]
+These values \(k_j\) lie in an adjacent pair, with
+\(k_*=\min_jk_j\in\{-2,-1\}\).
+Put \(z=C_H+k_*\). The outgoing right borrow agrees within
+the pair if, for \(t=0,1\),
+\begin{equation}\label{eq:floor}
+     \left\lfloor(z+t-a)/9\right\rfloor
+            =\left\lfloor(z+t-a')/9\right\rfloor .
+\end{equation}
+The outgoing left carry is zero. A change of sign between
+\(f(a')/f(a)\) and \(f(a'+1)/f(a+1)\) gives a left
+alternating cube ratio \(-1\).
+Adding a multiple of \(9\) to \(z\) does not affect any test.
+
+For the odd companion, take \((a,a')=(2,3),(0,1),(1,3)\)
+for \(z=0,1\text{--}7,8\), respectively. In each case
+\eqref{eq:floor} and the left sign change follow from the
+two-digit \(f\)-values \(+,+,-,+,+,-,-,-,+\).
+The right cube ratio is an \(M\)-th root of unity.
+The sum of the two path scalars has modulus at most
+\(2\cos(\pi/(2M))\); thus there is a fixed positive fractional
+loss at every block of length \(W_s=r_0+\ell_0+2\).
+
+For the second bound require also that the ratios
+\(f(\tel{z+t-a'}9)/f(\tel{z+t-a}9)\) agree for \(t=0,1\).
+The same nine \(f\)-values give the table
+\[
+\begin{array}{c|rrrrrrrr}
+ z & 0&1&2&3&4&5&6&8\\ \hline
+ (a,a')&(2,5)&(4,5)&(0,1)&(6,7)&(0,2)&(0,2)&(0,1)&(1,6).
+\end{array}
+\]
+For \(1\le C_H\le7\), both \(C_H-1,C_H-2\) occur in the table
+modulo \(9\). The right ratio is constant over the vertices
+and has alternating product one. The two paths cancel exactly.
+Every mixing position can end such a block when there are
+\(W_s-1\) lower digits available. A largest residue class of
+endpoints modulo \(W_s\) gives at least
+\(\operatorname{mix}(c)/W_s-O_s(1)\) disjoint contracting blocks.
+
+For each entering state both paths have probability
+\(3^{-(s+1)W_s}\) and have the same outgoing state.
+Group paths by outgoing carry vector and sum the absolute
+partial weights. Triangle inequality makes each operator
+nonexpanding on this sum, with the stated strict loss at
+a contracting block. Iteration proves the bounds. Swapping
+the legs uses invariance under \(x\mapsto c-x\).
+\end{proof}
+
+\section{Transfer of the kept coefficients}
+The arithmetic estimates used in this section are those of
+\paper, v1.8 \cite{paper04}. Let \(A_K(X),B_K(X)\) be
+matrix coefficients of ordered products of fixed unitary digit
+matrices. We use unit vectors. A factor may be the constant
+representation. Both coefficients are read on \(K\) digits
+and extended periodically. For \(h=3^K-1-N\) set
+\begin{equation}\label{eq:G}
+     G(X)=A_K(X) B_K(3^K-1-\tel{X+h}{3^K}) .
+\end{equation}
+On \([0,N]\) this is \(A_K(X)B_K(N-X)\).
+The second argument of \eqref{eq:G} is read with complemented
+digit labels, in the original most-significant-first order.
+We require the power Gowers bounds only at the windows below.
+
+\paragraph{Block expansion after the arithmetic grouping.}
+In Theorems II and \({\rm II}_{\rm wf}\) the first arithmetic
+Cauchy--Schwarz gives a correlation with four forms
+\(\alpha n+\beta,\alpha n+\beta+h,\gamma n+\delta,\gamma n+\delta+h\).
+Fix the actual cut for each piece of \(\mathcal F_\nu\) in T,
+or the small-gcd and dyadic piece in \({\rm T}_{\rm wf}\).
+Expand all four products by inserting bases between their
+block matrices. A path fixes the indices of the matrix coefficient
+on each block. For each removed block use the exact splitting
+\[
+ z=\tfrac12(U_+(z)+U_-(z)),\qquad
+ U_\pm(z)=z\pm i\frac{z}{|z|}\sqrt{1-|z|^2}\quad(z\ne0),
+ \quad U_\pm(0)=\pm1 .
+\]
+Each exterior factor is then unimodular and depends only on
+its own block. The kept factor is a single coefficient.
+This is the one-control-state case of the state--index expansion
+and unimodular splitting of \paper, Section~15.
+The expansions are performed before the first van der Corput
+inside a piece. Their total absolute coefficient sum is bounded
+in terms of the fixed matrix dimensions and number of cuts.
+It is carried through each power \(P\ge1\) by
+\((\sum w_t x_t)^P\le(\sum w_t)^{P-1}\sum w_t x_t^P\).
+No grouping over a growing number of arithmetic pieces is
+introduced by the expansion.
+
+\paragraph{Four-form removal and the kept cube.}
+Use the same shifts for the two forms of each common slope.
+In the initial difference the high factor cancels except at
+the carry jumps modulo \(3^\lambda\), counted separately for
+the four arguments. Wrap-around at \(3^K\) is included
+among these jumps when \(\lambda<K\).
+At each further difference the two vertices paired in the
+appropriate direction have the same removed block away from
+the usual digit boundary sets. The two unimodular factors
+cancel there. These are the identical block comparisons of the
+term cube identity in \paper, Section~15, applied separately
+to all four forms. The union of the exceptional sets costs a
+fixed factor and has the original arithmetic bounds.
+There is no extra control state crossing a cut in a path term.
+
+In the Beatty boxes of Section~22.4 write
+\(m_*=(J+1)\mu\), \(\rho=\lambda-m_*\),
+\(h_1=\lfloor h/3^{m_*}\rfloor\).
+For \(Y_e=(n\alpha+\beta+e r_0\alpha)/3^{m_*}\) the shifted floor
+is \(\lfloor Y_e\rfloor+h_1+\kappa_e\) with a common
+\(\kappa_e\in\{0,1\}\) on the retained box. As in that section's
+carry lemma, at most three box types per slope need be removed
+to fix the floors and both bits. The shifted forms add no boxes.
+Thus the kept pair on the face with bit \(\kappa\) is exactly
+\begin{equation}\label{eq:window}
+ g^{(\kappa)}(u)=
+   \phi_1(\tel{u}{3^\rho})\,
+   \phi_2(\tel{-1-h_1-\kappa-u}{3^\rho}).
+\end{equation}
+The two kept coefficients \(\phi_1,\phi_2\) may have different
+indices from those of the other slope. The window target
+\(-1-h_1-\kappa\) is congruent to
+\(\lfloor N/3^{m_*}\rfloor-\kappa\bmod 3^\rho\).
+No reordering of the matrices is needed.
+
+After Cauchy--Schwarz separates the two slopes, the main
+square for one slope is \(\sum_{c,\mathbf s}|\Gamma(c;\mathbf s)|^2\).
+Here \(\Gamma\) is the sum over the kept base value \(b\) of the
+cube product, with \(g^{(\kappa_0)}\) and \(g^{(\kappa_1)}\) on its
+two faces. Writing the second base value as \(b+t\) makes the
+square divided by \(3^{(J+3)\rho}\) the mixed Gowers average of order \(J+2\).
+Gowers--Cauchy--Schwarz applies to any fixed choices of the
+retained indices. In the estimates for T and \({\rm T}_{\rm wf}\),
+this is the only main term that uses the window function.
+The valuation counts, discrepancy in the unshifted boxes,
+floor multiplicities and small-gcd sums are those in Section~22.4.
+They depend on the original arithmetic family.
+This gives the two maximum-shift estimates with the same
+windows and finite orders as in \paper. In particular
+\[
+ m_*\ge\tfrac{\varepsilon}{4}\log_3x,\qquad
+ \rho\ge\tfrac{\varepsilon^3}{2\cdot10^4}\log_3x,\qquad
+ \lambda\le(1-\varepsilon/2)\log_3x
+       \tag{4}
+\]
+at scale \(x=AB\); here \(\lambda<K\) for the actual sieve
+scales \(N^{1-3\varepsilon}<x\le N\).
+Fixing a cut in its own piece leaves the length and shift
+maxima in their original places.
+
+\paragraph{Level \(1\).}
+For small moduli put \(P_0=3^K\).
+An interval of length at most \(N\) splits into at most two
+pieces inside full periods. The normalized Fourier \(\ell^1\)
+norm of a progression clipped to such a piece is
+\(O(1+\log P_0)\), by the geometric-sum bound on the
+mesh of denominator \(P_0/\gcd(Q,P_0)\) for step \(Q\).
+The number of points is at most that denominator.
+Each progression sum is thus
+\(O(P_0(1+\log P_0)\|G\|_{U^2(\Z/P_0)})\).
+When the full-word norm saves \(P_0^{-c_2\eta}\) as below,
+\(Q\le N^{\delta_1}\), with \(\delta_1=c_3\eta>0\)
+small enough, has a summed power saving.
+Under uniform window contraction \(\delta_1\) is a fixed
+positive constant.
+
+For larger moduli complete the progression-index interval
+as in Section~22.5 of \paper. Apply the same two-track path
+expansion, with one slope, to its large-modulus proposition.
+The twist in the index gives a constant after the first
+difference. The mixed \(\Gamma\)-square is treated just as above.
+The valuation-bad slopes are counted on the original dyadic
+range before the extension of the positive good envelope
+to a complete period for the last floor. This preserves the
+order of (A4\(^{\prime}\)) and the full-period fibre count.
+With \(N^{\delta_1}<D\le N^{1-\varepsilon'}\) and
+\(L=\lfloor N/D\rfloor+2\), the parameters of that
+proposition give
+\[
+ m_*,\rho\ge c_{\varepsilon'}\delta_1K-O_{\varepsilon'}(1),
+ \qquad m_*+\rho<K .
+       \tag{5}
+\]
+The last inequality uses the scale bound (8) in its parameters.
+The order required is bounded in terms of \(\varepsilon'\).
+This proves (A1) at \(N\) under the corresponding kept bounds.
+
+\paragraph{Signed sieve inputs.}
+Theorems II and \({\rm II}_{\rm wf}\) read the sequence through
+the two maximum-shift estimates. The extension \eqref{eq:G}
+is defined at the arguments of interval completion and
+Perron's formula. The prime level assertion uses (A1) at \(N\)
+and \({\rm II}_{\rm wf}\). Each of the two switched assertions
+uses \({\rm II}_{\rm wf}\) with the original ordered triple
+products. This is the input of the two-track remark in
+Section~22.4 of \paper. Its scales are
+\(N^{1-3\varepsilon}<x\le N\) for \(\varepsilon=0.005/100\),
+and (A1) may be taken at level \(1-2\varepsilon\).
+This supplies the assembly inputs \((L_a^N),(L_b^N)\) of
+Section~22.7, with arbitrary logarithmic savings for each
+nonconstant mode in either orientation. The required Gowers
+bounds are at (4)--(5) and in the full-word \(U^2\) estimate
+used for the small moduli.
+
+\section{Checking the actual windows}
+Every nonconstant mode of the odd-companion model has a
+kept bound for all targets by Section~2.
+For two quaternion labels the only mode that requires
+mixing is \(f(X) f(N-X)\). A faithful coefficient on either leg
+uses \cite{q8}. A single \(f\) uses Lemma~\ref{lem:f} with
+constant companion.
+
+For \(N\notin\calE_\eta\), the full word contains
+\(\gg\eta K\) mixing positions by taking an admissible middle
+interval. Thus its \(U^2\) exponent is at least \(c_2\eta\).
+Every window starting at \(m\ge\eta^2K\) with
+\(\rho\ge\eta^2K\) has at least \(\eta\rho-O(1)\) marks after
+the incoming bit in \eqref{eq:window}. Dropping the first
+position can cost one mark. Subtracting one replaces the initial
+zero run by a two run and changes the first nonzero digit.
+This affects only a fixed number of marks at their ends.
+Lemma~\ref{lem:f} gives an exponent proportional to \(\eta\)
+at every fixed order. With \(\varepsilon'=2\varepsilon\) and
+\(\delta_1=c_3\eta\), (5) lies above both \(\eta^2K\)
+thresholds for sufficiently small fixed \(\eta\).
+The windows (4) do so after decreasing the same upper
+limit on \(\eta\). This verifies all windows in the original
+arithmetical proof for the two-label theorem.
+The counting bound for \(\calE_\eta\) is that of
+\paper, Section~22.8. On a window with fewer than
+\(\eta r\) mixing positions choose the exceptional positions
+and their digits freely. Elsewhere the digits continue
+a \(0\)- or \(2\)-run, except just after a \(1\).
+For small fixed \(\eta\) this gives \(O(3^{r/2})\) words.
+The union over \(O(K^2)\) intervals of length \(r\ge\eta^2K\)
+and over \(K\) gives \(\#(\calE_\eta\cap[1,X])\ll X^{1-\eta^2/3}\).
+
+\section{Assembly with the original switches}
+Let \(\chi_i,\chi_j\) be the characters negative on \(i,j\),
+respectively, and positive on the other generator.
+Then \(\chi_i(Q(X))=(-1)^X\) and \(\chi_j(Q(X))=f(X)\).
+For \(u\in\mathcal O\) and odd \(X\) finite group Fourier
+inversion gives
+\[
+ {\boldsymbol 1}_{Q(X)=u}
+   =\tfrac14\bigl(1+\chi_j(u) f(X)
+             +\operatorname{tr}(\varrho(u)^*\varrho(Q(X)))\bigr),
+\]
+where \(\varrho\) is the faithful two-dimensional representation.
+Split the trace into two unit-vector coefficients.
+This identity combines the four one-dimensional characters
+in pairs using \(\chi_i(Q(X))=\chi_i(u)=-1\).
+Use finite Fourier inversion for the companion digit-sum class
+or a second copy of this identity for the second quaternion label.
+The full integer weight has a common odd-class indicator
+and constant density \(\sigma=1/(4M)\) or \(\sigma=1/16\).
+
+Apply the target-dependent assembly proposition of
+\paper, Section~22.7, with \(g=2,\ b=1\).
+In the original prime sum the sifted variable is \(X=N-p\).
+In both switches use \(X=m\), the actual ordered product.
+Thus \(Q(p)=u\) is read at \(N-m\) after switching and the
+digit condition on the other summand is read at \(m\).
+In the original partition into a prime \(a\) and a
+two-prime product \(b\), the two cases are
+\[
+ \begin{array}{c|ccc}
+       &a&b&\text{ordering}\\ \hline
+ \mathcal R_2&\varpi_2&\varpi_1\varpi_3&a\le P^+(b)\\
+ \mathcal R'_2&\varpi_1&\varpi_2\varpi_3&a\le P^-(b).
+ \end{array}
+\]
+Here \(P^+,P^-\) are the largest and least prime factors.
+In both cases \(a\ge N^{1/3-\delta}\) with \(\delta=0.005\).
+This is the original prime-leg size of the Type II estimate.
+Perron cuts at \(a-\tfrac12\) for the ordering and \(N-\tfrac12\)
+for the product keep equality of the primes and the condition
+\(m<N\). All switched products are odd. On the prime side the term
+at \(p=2\) is \(N^{o(1)}\) after divisor-bounded averaging
+over \(d\mid N-2\). Removing it makes the odd class automatic
+in the analytic remainders. Thus all nonconstant modes
+satisfy the input bounds above on the stated targets.
+
+For fixed \(X\equiv r\bmod3\) only \(r\not\equiv0,N\) admits
+a main term. The mass in a class is
+\(\sigma\operatorname{li}(N)/(\varphi(3)\varphi(2))\).
+There are two such classes for \(3\mid N\) and one otherwise.
+Their sum cancels the \(3\)-Euler correction from
+\(\mathfrak S_6(N)/\mathfrak S_2(N)\), which is \(1\) and \(2\)
+in these cases, respectively. The exceptional-square
+estimate depends only on these unit residues and the odd
+support, as in the original assembly. The three masses in the
+signed bracket have the same factor \(\sigma\). Both switches
+use the checked nonconstant remainder bounds.
+The result is \((\Phi_2-o(1))\sigma\mathcal B(N)\), since
+\(\varphi(2)=1\) and \(\mathfrak S_2(N)=\mathfrak S(N)\).
+The main count uses \(p>3\).
+
+For \(N=3^K-1\) each digit of \(N-p\) is \(2-d_j(p)\).
+Thus for odd \(p\),
+\[
+       \#2(p)+\#2(N-p)\equiv K-\#1(p)\equiv K-1\pmod2 .
+\]
+Two of the four admissible labels have each sign of \(\chi_j\).
+Half of the sixteen pairs violate the necessary product of
+signs. This proves the claimed obstruction.
+
+\section{Position relative to prime results}
+M\"ullner's prime number theorem for strongly connected
+prolongable automata concerns a single prime variable \cite{mullner}.
+Menon's prime application for fixed ordinary digit-sum classes
+has independent pairs of linear parts \cite[Theorem~1.4]{menon}.
+The two forms \(X,N-X\) at fixed \(N\) are affinely dependent.
+Here the digit estimates track their prescribed reflection
+throughout the signed Chen argument. The two-digit tables and complemented window indices are
+checked by \texttt{check\_q8\_chen\_interface.py}.
+Finite group inversion, unit residues and the signed switch
+ledger are checked independently by
+\texttt{check\_Q8\_chen\_true\_weights.py}.
+
+\begin{thebibliography}{9}
+\bibitem{paper04}
+\emph{Goldbach Problems for Automatic Sequences II: Chen's Theorem},
+Paper 04, version 1.8, main paper and supplement, 3 December 2026.
+\bibitem{q8}
+\emph{Quaternion digit products at a fixed reflection},
+companion note to Paper 04, 3 December 2026, Theorem 1.
+\bibitem{mullner}
+C.~M\"ullner, \emph{Automatic sequences fulfill the Sarnak conjecture},
+Duke Math. J. \textbf{166} (2017), 3219--3290.
+\href{https://arxiv.org/abs/1602.03042}{arXiv:1602.03042}.
+\bibitem{menon}
+S.~Menon, \emph{Gowers uniformity of primes with sum-of-digits
+restrictions}, \href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}, 2026.
+\end{thebibliography}
+\end{document}

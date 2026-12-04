@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pp}{\mathfrak P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\ind}{\mathbf 1}
+\title{Joint cells in the fixed-target Chen sieve}
+\author{Research note for Article 04}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a fixed-target assembly for a nonnegative digital weight on
+\(p,N-p\) with a common interval and congruence profile. Both genuine
+switched terms use the same profile, with the interval reflected
+before the distribution estimates are applied. The result accepts
+arbitrarily thin intersections of two polylogarithmic partitions and
+joint mass as small as any fixed negative power of \(\log N\) times \(N\).
+For two sequences with only one uniform component, the existing
+single-track estimates suffice even when their bases are
+multiplicatively independent. Two simultaneous uniform components
+enter through explicitly stated signed remainder estimates.
+\end{abstract}
+
+\section{Set-up}
+
+Use the notation and parameters of Article 04 v1.8, \S3.3 and \S8.2:
+\[
+\begin{gathered}
+v=10.5,\quad \delta=.005,\quad \xi=1/v,\quad \beta=1/3-\delta,\quad
+z=N^\xi,\quad Y_0=N^\beta,\\
+\vartheta_A=.495,\quad \vartheta_B=.49,\quad w=N^{\vartheta_B/2}.
+\end{gathered}
+\]
+All targets \(N\) are even. Put \(L=\log N\) and let the fixed
+positive integer \(W\) be squarefree. The modulus \(Q=Q(N)\)
+satisfies \(\rad Q=W\) and \(Q\le L^B\) for some fixed \(B\).
+Sifting uses the primes \(\Pp=\{\ell:\ell\nmid 2NQ\}\), with
+\(P(u)=\prod_{\ell\in\Pp,\ \ell<u}\ell\).
+We use exactly the sets of products
+\[
+\begin{split}
+\R_2&=\{\varpi_1\varpi_2\varpi_3<N:
+ z\le\varpi_1<Y_0\le\varpi_2\le\varpi_3\},\\
+\R'_2&=\{\varpi_1\varpi_2\varpi_3<N:
+ Y_0\le\varpi_1\le\varpi_2\le\varpi_3\}.
+\end{split}
+\]
+Here all \(\varpi_i\) are prime. A physical interval of integers
+is written \([u,v_0)\cap\mathbb Z\) with integral endpoints.
+In this convention \(N-[u,v_0)=[N-v_0+1,N-u+1)\) on integers.
+
+Partition \([1,N)\cap\mathbb Z\) into at most \(L^B\) intervals
+\(\mathcal I\). Set
+\[
+\begin{split}
+P_N(x)&=\sigma_{I,a}\in[0,1]
+ \quad\text{if }x\in I,\ x\equiv a\pmod Q,\quad (a(N-a),Q)=1,\\
+P_N(x)&=0\quad\text{on the remaining residue classes},\\
+D_N&=\sum_{1\le x<N}P_N(x).
+\end{split}
+\]
+Let \(\psi_N:[1,N)\cap\mathbb Z\to[0,1]\), and write
+\(G_N(x)=\psi_N(x)-P_N(x)\) on the admissible classes.
+
+The signed inputs are the following estimates for every fixed
+\(A,C>0\), every subinterval \(J\subset I\) and admissible \(a\).
+The weights \(\lambda\) are supported on squarefree \(d\)
+prime to \(2NQ\) and satisfy \(|\lambda(d)|\le\tau(d)^C\).
+Uniformly for \((N^{\vartheta_A},Y_0)\)-factorable \(\lambda\), require
+\begin{equation}
+ \left|\sum_d\lambda(d)
+ \sum_{\substack{p\in J\ \mathrm{prime}\\
+                  p\equiv a\ (Q),\ p\equiv N\ (d)}}G_N(p)\right|
+ \ll_{A,C} NL^{-A}.
+ \tag{A}\label{eq:primeInput}
+\end{equation}
+Uniformly for \((N^{\vartheta_B},1)\)-factorable \(\lambda\) supported
+on \(d\mid P(w)\), and for each \(\R\in\{\R_2,\R'_2\}\), require
+\begin{equation}
+ \left|\sum_d\lambda(d)
+ \sum_{\substack{m\in\R\cap(N-J)\\
+                   m\equiv N-a\ (Q),\ m\equiv N\ (d)}}
+ G_N(N-m)\right|\ll_{A,C} NL^{-A}.
+ \tag{B}\label{eq:switchInput}
+\end{equation}
+The definition of factorable weights is that of Article 04,
+the definition with label \texttt{s3:fact}.
+
+\section{The shared coefficient}
+
+\begin{theorem}[Joint-cell transfer]\label{thm:transfer}
+Under \eqref{eq:primeInput} and \eqref{eq:switchInput}, for every fixed \(H>0\)
+\begin{equation}
+ \sum_{\substack{p<N\ \mathrm{prime}\\ \Omega(N-p)\le 2}}\psi_N(p)
+ \ \ge\
+ (\Phi_2-o(1))\, v e^{-\gamma}\,\Sg_Q(N)\,
+        \frac{W}{\varphi(W)}\,\frac{D_N}{L^2}
+ \ - O_H(NL^{-H}).
+ \label{eq:transfer}
+\end{equation}
+Here \(\Phi_2\) is the same sieve bracket as in Article 04 v1.8,
+and \(\Sg_Q(N)\) is its even singular series with the Euler factors
+at primes dividing \(Q\) removed from the sifting product.
+In particular a lower bound \(D_N\gg N L^{-h}\), for fixed \(h\ge0\),
+gives a relative \(\Phi_2-o(1)\) bound by taking \(H>h+2\).
+\end{theorem}
+
+We first verify both local arithmetic main terms without a
+minimum-length hypothesis on a cell.
+
+\begin{lemma}[Products in an arbitrary interval]\label{lem:products}
+For \(E>0\), \(t\in[NL^{-E},N]\), put \(u=\log t/L\).
+There are bounded Lipschitz functions \(F_2,F'_2\) of \(u\) near \(1\),
+with \(F_2(1)=I_3(v)\) and \(F'_2(1)=I'_3\) of Article 04, such that
+for every interval \(K\subseteq[NL^{-E},N]\) and every fixed \(A>0\),
+\[
+ |\R_j\cap K|=\int_K \frac{F_j(\log t/L)}{L}\,dt+O_{A,E}(NL^{-A}),
+ \qquad j\in\{2,2'\}.
+\]
+The same \(O_{A,E}(NL^{-A})\) bounds the error uniformly when
+a real endpoint is replaced by the adjacent integer endpoint.
+\end{lemma}
+
+\begin{proof}
+Fix \(\varpi_1\varpi_2=n\) with the first two factors in the
+prescribed ranges. Apply the prime number theorem to the last prime
+on the exact interval \(K/n\) intersected with \([\varpi_2,\infty)\).
+Its endpoints, if nonempty, are \(\ge N^\beta\) and
+\(\le N/n\). The error is \(O_A((N/n)L^{-A})\). The sum of \(1/n\)
+over the two prime factors \(\ge N^\xi\) is \(O(1)\) by Mertens.
+Repeated primes are counted with the displayed ordering. Conventions
+at a last-prime endpoint can be enforced by a half-integer cut; any
+\(O(1)\) per pair is absorbed by \(O_A((N/n)L^{-A})\), since
+\(N/n\ge N^\beta\) for every pair in use.
+
+After reversing the integral and the two prime sums, the integrand
+is
+\[
+ \sum_{\varpi_1,\varpi_2}
+ \frac{\ind[\,\varpi_1\varpi_2^2\le t\,]}
+      {\varpi_1\varpi_2\log(t/(\varpi_1\varpi_2))}.
+\]
+Write the exponent variables \(s=\log\varpi_1/L,\ r=\log\varpi_2/L\).
+The measures \(\sum_\varpi \varpi^{-1}\delta_{\log\varpi/L}\) on
+\([\xi,1]\) have interval discrepancy \(O_A(L^{-A})\) from \(ds/s\):
+apply partial summation to the prime number theorem for
+\(\varpi\ge N^\xi\). For each fixed outer variable the inner
+range is an interval and the smooth factor \(1/(u-s-r)\) and its
+first derivatives are bounded on the allowed ranges. After the
+inner integration, the remaining factor has bounded variation
+in \(s\), uniformly for \(u\) near \(1\); its endpoints are constant
+or affine functions of \(s,u\) on finitely many pieces. A second
+partial summation gives the densities \(F_2(u)\) and \(F'_2(u)\)
+as integrals of \(1/[sr(u-s-r)]\) in the respective regions
+\[
+ \xi\le s<\beta\le r,\quad s+2r\le u,
+ \qquad\text{and}\qquad
+ \beta\le s\le r,\quad s+2r\le u .
+\]
+Their Lipschitz bounds follow from boundedness of the integrands
+and the area of the strips swept by the moving side. At \(u=1\),
+integrate first in \(r\), up to \((1-s)/2\), to obtain
+\[
+ F_2(1)=\int_\xi^\beta
+ \frac{\log((1-s-\beta)/\beta)}{s(1-s)}\,ds,\qquad
+ F'_2(1)=\int_\beta^{1/3}
+ \frac{\log((1-2s)/s)}{s(1-s)}\,ds .
+\]
+This calculation keeps every product in the original physical
+interval. An exceptional choice of a real endpoint changes each
+count by at most one at that endpoint.
+\end{proof}
+
+\begin{lemma}[The two switched remainders]\label{lem:bv}
+For either \(\R\), every interval \(K\subseteq[1,N)\), and any fixed
+\(A,C>0\), the following holds. If \(d\le N^{\vartheta_B}\)
+is squarefree and \((d,2NQ)=1\), let \(c_d\) be the class modulo
+\(Qd\) given by \(N-a\bmod Q\) and \(N\bmod d\).
+Then
+\[
+ \sum_d\tau(d)^C\left|
+   \#\{m\in\R\cap K:m\equiv c_d\ (Qd)\}
+       -\frac{|\R\cap K|}{\varphi(Qd)}
+ \right|\ll_{A,C} NL^{-A}.
+\]
+\end{lemma}
+
+\begin{proof}
+The Chinese remainder class is reduced. To apply the bilinear
+Bombieri--Vinogradov input (BV) of Article 04 \S3.1, split the middle
+prime \(\varpi_2\) into geometric intervals with ratio \(1+\Delta\),
+where \(\Delta=L^{-T}\) and \(T\) is a large fixed constant.
+When \(\varpi_3\) is at least the upper endpoint, the condition
+\(\varpi_3\ge\varpi_2\) is automatic. Write \(n=\varpi_1\varpi_2\).
+The coefficient of \(n\) is \(0\) or \(1\), since the factorization
+is ordered. The prime \(\varpi_3\) is in a fixed interval of
+\([N^\beta,N]\) and \(n\le N^{1-\beta}\).
+The true cut \(n\varpi_3\in K\) is a difference of two endpoints in
+(BV). The \(O(L^{T+1})\) splits and the injection \(d\mapsto Qd\)
+are paid by taking the logarithmic saving in (BV) sufficiently large.
+The moduli remain \(<N^{1/2}L^{-D}\) for any fixed \(D\).
+The weighted form follows from Cauchy--Schwarz, the trivial bound
+\(O(N/\varphi(Qd))\), and
+\(\sum_{d<N}\tau(d)^{2C}/\varphi(d)\ll_C L^{O_C(1)}\).
+
+For the discarded diagonal, \(\varpi_2\le\varpi_3<
+(1+\Delta)\varpi_2\). Brun--Titchmarsh and
+\(\varpi_1\varpi_2^2\le N\) give at most
+\(O(\Delta N/L)\) such products: use
+\(\sum_{\varpi_1,\varpi_2\ge N^\xi,\ \varpi_i<N}1/(\varpi_1\varpi_2)
+=O(1)\).
+For a product \(m\) the actual sum over \(d\mid N-m\) is at most
+\(\tau(N-m)^{C+1}\). Cauchy--Schwarz with the divisor moment on
+\(1\le N-m<N\) bounds its weighted contribution by
+\(O(NL^{-T/2+O_C(1)})\); the principal terms cost
+\(O(NL^{-T+O_C(1)})\).
+Finally, the principal count in (BV) initially omits \(m\) with
+\((m,Qd)>1\). Every \(m\) is prime to \(Q\), and a prime dividing
+both \(m\) and \(d\) must be at least \(z\). Therefore the extra
+weighted error is at most
+\[
+ \sum_{\ell\ge z}\frac{N}{\ell}
+ \sum_{\substack{d\le N^{\vartheta_B}\\\ell\mid d,\ d\text{ squarefree}}}
+             \frac{\tau(d)^C}{\varphi(Qd)}
+ \ \ll_C\ N L^{O_C(1)}\sum_{\ell\ge z}\frac1{\ell(\ell-1)}
+ \ \ll_C\ N z^{-1} L^{O_C(1)} .
+\]
+These estimates apply separately to the two actual switched sets.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Trim the two ends to \(U\le x,N-x\), where
+\(U=\lceil NL^{-H-5}\rceil\). Restrict the interval partition and
+the weight to these integers and to admissible classes.
+The lost profile mass is at most \(2U\).
+We use one sieve on the union, since all cells have the same
+sifting primes. With retained intervals denoted by \(J\), define
+\[
+ X=\frac{1}{\varphi(Q)}\sum_{J,a}\sigma_{I,a}\li(J),\qquad
+ X_j=\frac{1}{\varphi(Q)}\sum_{J,a}\sigma_{I,a}|\R_j\cap(N-J)|.
+\]
+The first sequence is \(N-p\), with weight \(\psi_N(p)\); the
+other two are \(N-m\), with \(m\in\R_j\) and weight \(\psi_N(N-m)\).
+For every \(d\) the divisibility condition is \(p\equiv N\bmod d\)
+in the first sum, and \(m\equiv N\bmod d\) in either switch.
+On the cell the residue condition is respectively \(a\bmod Q\)
+and \(N-a\bmod Q\). Consequently the three decompositions have
+main terms \(X/\varphi(d)\), \(X_2/\varphi(d)\), and
+\(X_{2'}/\varphi(d)\). Their prime or product remainders are bounded
+by the ordinary weighted Bombieri--Vinogradov estimate and
+Lemma~\ref{lem:bv}. The signed digital remainders are precisely
+\eqref{eq:primeInput}--\eqref{eq:switchInput}.
+Even after summing over the cells and classes, all three
+well-factorable remainder bounds are \(O_A(NL^{-A})\) for every
+fixed \(A\).
+
+The number of integers in a residue class in \(J\) is
+\(|J|/Q+O(1)\), and \(1/\log t=L^{-1}(1+O_H(\log L/L))\) on the
+trimmed interval. The discrepancy summed over all cells is
+\(O(L^{2B})\). Thus \(X=(1+o(1))QD_N/(\varphi(Q)L)\)
+whenever \(D_N\ge NL^{-H-2}\).
+Lemma~\ref{lem:products} gives
+\(X_j=(I_j+o(1))X\) there, uniformly: both intervals have the same
+cardinality as integer intervals, and the added errors are
+\(O_A(NL^{-A})\) for each fixed \(A\). This argument works even if
+some common cells consist of a single integer.
+
+Apply Article 04, Proposition \texttt{s3:chen}, using the
+nonnegative weights throughout. Its proof applies term by term
+because the linear-sieve inequalities are pointwise and the two
+weighted corrections are nonnegative sums. The signed weight
+inequality preceding that proposition also holds by pointwise
+comparison. Its exclusions cost
+\(O(\omega(2NQ)+N/z+\sqrt N)\) for the prime divisors of \(2NQ\)
+and repeated large prime factors. The switch \(\R_j\) has
+sifted variable \(N-m\), so terms where it equals a prime
+\(\le w\) cost \(O(w)\). In particular the weights in the
+subtracted terms are exactly \(\psi_N(N-m)\).
+The three remainder terms are \(o(XV(z))\); the auxiliary
+linear-sieve accuracy can tend to zero sufficiently slowly.
+Here
+\[
+ V(z)=\prod_{\ell\in\Pp,\,\ell<z}\left(1-\frac1{\ell-1}\right)
+ =(1+o(1))\,v e^{-\gamma}\,\Sg_Q(N)/L .
+\]
+The Mertens approximation is uniform in \(N\) and \(Q\): the
+primes initially removed from the finite product that are
+\(\ge z\) and divide \(N\) contribute \(1+O(1/z)\), since their
+number is bounded. This gives \eqref{eq:transfer}. When
+\(D_N<NL^{-H-2}\), its proposed main term is \(O(NL^{-H})\),
+using \(\Sg_Q(N)\ll_W L\) by Mertens, so nonnegativity of the
+count suffices.
+\end{proof}
+
+\section{Joining the two profiles}
+
+Write \(A(x)=\ind[a(x)=c_1]\), \(B(x)=\ind[b(x)=c_2]\) and
+\(\psi_N(x)=A(x)B(N-x)\). Suppose
+\[
+ A=P_a+U_a+E_a,\qquad B=P_b+U_b+E_b,
+\]
+with bounded terms, \(P_i\in[0,1]\) constant on leading intervals
+and residue classes modulo \(Q_i\), and \(E_i\) supported on
+\(O_A(NL^{-A})\) integers for any prescribed fixed \(A\).
+For the profiles of Article 04, Proposition \texttt{asm:prp:S},
+choose the two resolutions as large fixed multiples of \(\log\log N\)
+to get this rate. Their structured decomposition follows
+\href{https://arxiv.org/abs/2002.09509v3}{Byszewski--Konieczny--M\"ullner}.
+Use \(Q=\operatorname{lcm}(Q_a,Q_b)\) and the common refinement
+\(I_a\cap(N-I_b)\) in \([1,N)\). The class for the second profile
+on \(x\equiv a\pmod Q\) is \(N-a\bmod Q_b\). Thus on this cell
+\begin{equation}
+ \sigma_{I,a}=P_a(a\bmod Q_a,I_a)\,
+              P_b((N-a)\bmod Q_b,I_b).
+ \label{eq:cellProduct}
+\end{equation}
+The ordered interval boundaries of \(\mathcal I_a\) and
+\(N-\mathcal I_b\) give at most the sum of their numbers of cells.
+Admissibility must be imposed on the common \(Q\).
+On the cells, up to errors supported on the union of the two sparse
+sets (one reflected), the signed remainder is
+\[
+ P_b(N-x)U_a(x)+P_a(x)U_b(N-x)+U_a(x)U_b(N-x).
+\]
+The sparse errors are harmless in \eqref{eq:primeInput} and
+\eqref{eq:switchInput} by Cauchy--Schwarz and divisor moments.
+In the prime sum the relevant divisor is \(d\mid N-p\), while
+in each switch it is \(d\mid N-m\). The reflected errors have
+the same support size. The two coefficients in the mixed terms
+are constant on the cell. Hence the single-track inputs of 04
+give their estimates, and the double-uniform term must satisfy
+the displayed two-track inputs.
+
+For an integer counting form, additionally verify on the same
+cells that the signed double-uniform term has sum \(O_A(NL^{-A})\)
+in the physical class. The two mixed sums obey this unweighted
+bound by the one-track level estimate (Article 04
+Theorem \texttt{la:thm:L}, taking one modulus), and the sparse
+errors have the same bound. Summation over the cells then replaces
+\(D_N\) by
+\[
+ D^{\mathrm{int}}_N=\#\{1\le x<N:\ (x(N-x),W)=1,\
+                                  a(x)=c_1,\ b(N-x)=c_2\}
+\]
+with arbitrary logarithmic absolute accuracy, by picking the
+input saving and the resolutions large enough. The structured
+coefficient \eqref{eq:cellProduct} also applies in the absence of
+this additional counting-form input.
+
+
+\begin{lemma}[Integer masses for almost every target]\label{lem:int-averaged}
+For any two automatic indicators, with their respective structured
+and uniform parts as in the decomposition used above, there is
+\(\eta>0\) such that for all but \(O(X^{1-\eta})\) targets
+\(X\le N<2X\),
+\[
+ D_N^{\mathrm{int}}=
+ \sum_{\substack{1\le x<N\\(x(N-x),W)=1}}
+       A_{\mathrm{str}}(x)B_{\mathrm{str}}(N-x)
+ +O(X^{1-\eta}).
+\]
+This assertion allows both bases to be independent. For the
+approximating profiles its conclusion is
+\(D_N^{\mathrm{int}}=D_N+O_H(X(\log X)^{-H})\) for any
+prescribed fixed \(H\), after choosing the resolutions accordingly.
+\end{lemma}
+
+\begin{proof}
+Write each of the three terms in the difference as a convolution
+of two bounded functions supported on \([1,2X]\), at least one of
+which is a uniform part. The restriction on \(x(N-x)\) is
+the product of the two restrictions to units modulo \(W\),
+so it can be inserted on the two legs separately.
+Work on a cyclic group of order \(M\) between \(8X\) and \(9X\)
+divisible by \(W\), and extend the functions by zero.
+The order-two Gowers estimate from Theorem C of
+\href{https://arxiv.org/pdf/2002.09509#page=4}
+     {Byszewski--Konieczny--M\"ullner}
+gives \(\|\widehat f\|_\infty\ll X^{1-\gamma}\) on the uniform leg
+for some \(\gamma>0\), with unnormalized Fourier transform.
+In detail, divide the Fourier coefficient by \(M\) and bound it
+by the cyclic order-two norm. The interval norm gives the cyclic
+estimate by zero extension, since supported parallelograms have
+their additive relation in the integers. Passing to the
+unit restriction is a finite sum of Fourier shifts modulo \(M\).
+
+Plancherel then gives
+\(\sum_{n\bmod M}|(f*g)(n)|^2\le
+\|\widehat f\|_\infty^2\sum_n|g(n)|^2\ll X^{3-2\gamma}\).
+The cyclic convolutions at \(N\in[X,2X)\) are the original ones
+because both supports are positive and extend only to \(2X\).
+Taking \(\eta\le\gamma/2\) for the three terms gives the
+exceptional-set bound. The replacement by \(D_N\) uses the sparse
+exceptional sets of the two profiles, each counted over \([1,2X]\),
+before or after reflection.
+\end{proof}
+
+\begin{corollary}[A structured companion in another base]\label{cor:mixed}
+Assume the single-track estimates for \(A\) in Article 04 v1.8
+(Theorem \texttt{la:thm:L} and Proposition \texttt{asm:prp:UQ}).
+If \(B\) admits the indicated structured approximations with
+\(U_b=0\), the bound \eqref{eq:transfer} holds with \(D_N^{\mathrm{int}}\).
+The base of the structured companion can be independent of
+the base for \(A\).
+\end{corollary}
+
+\begin{proof}
+The double-uniform term vanishes. The class modulus for the
+remaining single-track input may be any \(Q\le L^B\) containing
+the primes of the track base. Indeed, in Type I, the relevant
+unit class forces the variable factors to be coprime to \(Q\).
+The class then lifts to the modulus \(mdQ\), and the
+level-one estimate has a maximum over all moduli.
+The multiplicity is bounded by \(\tau(md)^2\), which is absorbed
+by Cauchy--Schwarz and the polynomial level-one saving.
+In Type II, expand the unit class of the physical product
+modulo \(Q\) as the average of Dirichlet characters. The
+characters split over the two factors and preserve the
+coefficient bounds. The interval restrictions and both switches
+stay exactly those of \eqref{eq:primeInput}--\eqref{eq:switchInput}.
+These are the same arguments as in the proof of
+\texttt{asm:prp:UQ}. There is no simultaneous base condition for
+one uniform track.
+\end{proof}
+
+For example, let \(A\) be one of the two Thue--Morse signs and
+let \(B\) prescribe the first ternary digit \(d\in\{1,2\}\).
+The latter weight is the union of the intervals
+\([d3^j,(d+1)3^j)\); the former has profile \(1/2\) on odd integers.
+Take \(Q=W=2\). If \(A_d(N)\) is the number of integers
+\(1\le n<N\) with first ternary digit \(d\), then
+\(D_N=\frac14 A_d(N)+O(\log N)\). Counting the complete ternary
+scales and the final truncated interval gives
+\[
+ A_1(N)\ge N/2-O(1),\qquad A_2(N)\ge N/4-O(1).
+\]
+Consequently, for each even sufficiently large \(N\) and for
+either sign and either first ternary digit, the number of
+representations in this example is at least
+\[
+ (\Phi_2-o(1))\,v e^{-\gamma}\Sg(N)\,
+                  \frac{A_d(N)}{2(\log N)^2}.
+\]
+\end{document}

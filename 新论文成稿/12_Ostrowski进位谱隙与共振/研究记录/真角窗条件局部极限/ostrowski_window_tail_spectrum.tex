@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Id}{\mathrm{Id}}
+\DeclareMathOperator{\Cov}{Cov}
+\title{Local tail spectra and compatible colours in Ostrowski windows}
+\author{}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a necessary and sufficient local criterion for the one-peak
+integer Fourier bound under arbitrary additive twists. A weighted
+packing of four-marker blocks distinguishes exponential decay on the
+whole tail from erasure of the nonzero peaks in a true angular window.
+At surviving peaks we identify exact colour fibres in a fixed physical
+class and give residue asymptotics. The colour comparison also allows
+exceptional caps in two growing end segments of the tail.
+\end{abstract}
+
+\section{A spectral criterion from the actual tail}
+
+Fix bounded caps \(1\le d_j\le A\) in an Ostrowski parameter
+\(\beta=[0;d_0,d_1,\ldots]\), and let \(Q_j\) be its convergent
+denominators. Put \(K=\min\{j:Q_j>R\}\), where \(R\) is a
+fixed integer reflection target. The notation \(\E_R\) refers
+to the full integer law on \([0,R]\), and
+\(S_\beta(r;R)=(z_\beta(r),z_\beta(R-r))\).
+For real \(\theta\in\T^2\), define
+\[
+ \mathcal F_R(\theta)
+ =\sup_{\xi\in\mathbb R}
+       |\E_R\,\ee(\theta\cdot S_\beta(r;R)+\xi r)|,\qquad
+ b_d(\theta)=\max_{i=1,2}\|d\theta_i\|.
+\]
+For a cutoff \(t\le K-1\), let \(B_d(t)\) be the largest total
+weight of disjoint intervals \([\mu,b)\subset[2,t)\)
+containing four positions with cap \(d\). The intervening
+gaps and the outer margins of these positions must be at least
+\(92\). An interval has weight \(\prod_{\mu\le j<b}(1+d_j)^{-5}\).
+This score can be computed by weighted interval scheduling.
+
+\begin{theorem}[Tail spectrum]\label{thm:spectrum}
+With constants depending on \(A\),
+\begin{equation}\label{eq:pack}
+ \mathcal F_R(\theta)
+ \ll_A \exp\!\left(-c_A\sum_{d=1}^A B_d(t)b_d(\theta)^2\right)
+                +(Q_t/(R+1))^{1/16}.
+\end{equation}
+For a sequence of tails and targets with \(K\to\infty\),
+a uniform bound \(C\exp(-cK b_{g_*}(\theta)^2)\) holds if and only
+if each prime power \(p^{v_p(g_*)+1}\le A\) fails to divide
+a uniformly positive proportion of the caps at positions
+\(1,\ldots,K-2\). In particular \(g_*=1\) needs no unit caps.
+
+Along a subsequence on which each cap frequency converges, let
+\(g\) be the gcd of the caps with positive limiting frequency.
+The fixed phases which can fail exponential decay are exactly
+\((g^{-1}\mathbb Z/\mathbb Z)^2\). At every such phase,
+\(\mathcal F_R(\theta)\ge \exp(-o(K))\).
+\end{theorem}
+
+\begin{proof}
+Use order four in the integer four-marker theorem of
+\cite[Section~4]{core}. Its witness has required separation
+\(32+12\lceil\log_2(4(4+2))\rceil=92\).
+For a block with four cap-\(d\) witnesses, the larger coordinate of
+\(d\theta\) supplies the defect threshold \(b_d(\theta)\).
+The contraction loss in the exponent is at least a fixed
+multiple of the block weight times \(b_d(\theta)^2\).
+In the integer proof the boxes fix all high digits from \(t\)
+in the cube coordinates. The normalization of the boundary boxes
+is \(O(Q_t/(R+1))\) for every \(t<K\), since each supported point
+in a mixed box is within \(O(Q_t)\) of a support face.
+The conditional argument inside a complete box is unchanged
+at this cutoff. The additive twist cancels in the cube, and
+the cyclic embedding and its fixed order root give the estimate
+with \(B_d(t)b_d(\theta)^2\) for each single \(d\).
+Taking the smallest of these bounds replaces the maximum in the
+exponent by at least \(A^{-1}\) times the displayed sum.
+
+For the density implication take the last \(Q_t\le R^{1-\epsilon}\).
+By \(Q_{j+2}\ge2Q_j\) and bounded caps,
+\(K-t\le C_A\epsilon K+O_A(1)\). A sufficiently small fixed
+\(\epsilon\) preserves the positive prevalence of every required
+cap. A fixed-length blocking argument furnishes \(\gg K\)
+weighted blocks for each prevalent cap. A finite B\'ezout
+combination then bounds \(b_{g_*}\) by a fixed constant times
+the maximum of the prevalent \(b_d\).
+To prove the converse, if a stated nondivisibility density tends
+to zero, put \(\theta=(1/p^{v_p(g_*)+1},0)\). Its recurrence defect
+count at the active positions is \(o(K)\). The integer sparse-defect
+Fourier lower bound of \cite[Section~4]{core} gives
+\(\mathcal F_R(\theta)\ge\exp(-o(K))\), while \(b_{g_*}(\theta)>0\)
+is fixed. The same argument at \(h/g\) proves the subsequence
+claim because the caps not divisible by \(g\) have total frequency
+zero. The upper bound away from its grid follows from the
+prevalent caps.
+\end{proof}
+
+\section{Erasing residual peaks by sparse blocks}
+
+We use the exact window decomposition of \cite{tails}.
+In that notation a piece \(\Gamma\) fixes two original low
+words \(V_1,V_2\), their maximal-first-digit corrections
+\(\delta_1,\delta_2\), and the small-target carry. At original
+depth \(a\), the tail is \(\beta=[0;c_a,c_{a+1},\ldots]\).
+The original two sums have shift
+\[
+ D_\Gamma=(z_\alpha(V_1)+\delta_1,z_\alpha(V_2)+\delta_2).
+\]
+The first integer is
+\(n=V_1+q_a(r+\delta_1)+q_{a-1}\lfloor(r+1)\beta\rfloor\).
+The two smaller arguments are \(r,R-r\), with targets differing
+by \(O(1)\) between pieces. A physical congruence and angular
+arc become a gate in \(r\bmod G\) and \(\{(r+1)\beta/G\}\).
+For a fixed folded original circle one first cuts its floor seams.
+Bounded caps allow \(q_a\asymp w^{-1}\), where \(w\) is the
+original arc length, and then there are boundedly many pieces
+with \(R\asymp Nw\).
+
+\begin{theorem}[Sparse erasure]\label{thm:erasure}
+Suppose macroscopically prevalent caps in the actual tails
+have gcd \(g\), with fixed positive prevalence bounds.
+At the last \(Q_t\le R K^{-L}\) for a sufficiently large fixed
+\(L\), set
+\[
+ E_h=\sum_d B_d(t)b_d(h/g)^2,\qquad
+ E_{\min}=\min_{h\in(\Z/g)^2\setminus\{0\}}E_h .
+\]
+If \(E_{\min}\to\infty\) uniformly on the relevant pieces, the
+finite shifted Gaussian mixture of \cite[Theorem~2]{tails}
+holds for the true arcs at \(m\le T\sqrt K\), with uniform
+error \(o(m^{-2})\). In particular every class has conditional
+mass \(\gg_T m^{-2}\).
+\end{theorem}
+
+\begin{proof}
+The dominant caps give the envelope \(e^{-cK b_g(\theta)^2}\)
+in \eqref{eq:pack}. In a fixed small neighbourhood of \(h/g\),
+each \(b_d(h/g)>0\) retains at least half its value. Thus
+the exponential in \eqref{eq:pack} is bounded by
+\(C e^{-cK b_g(\theta)^2-cE_h}\) there.
+On a grid of mesh \(1/m\), \(m\le T\sqrt K\), the sum of the
+Gaussian factor in any peak neighbourhood is bounded uniformly,
+even when that peak is off the grid.
+
+For an arbitrary true gate, erode and enlarge each of its
+boundedly many arcs by \(\delta=\exp(-\sqrt{E_{\min}})\), and
+convolve both indicators with a box probability supported in
+a radius \(\delta\) interval. These give pointwise lower and
+upper weights. Their mean difference is \(O(\delta)\), their
+total variations are bounded uniformly, and their Wiener norms
+are \(O(1+\log(1/\delta))\) by the arc and box Fourier bounds.
+Completion of the fixed physical class has bounded absolute
+coefficient sum. Thus the sum of all nonzero peaks is
+\(O((1+\log(1/\delta))\exp(-cE_{\min}))=o(1)\), before modular
+normalisation by \(m^2\). Increasing \(L\) pays the boundary
+term of \eqref{eq:pack}.
+
+At the zero peak the bounded-type low--high separation and
+the block Gaussian comparison of \cite[Theorem~2]{tails}
+apply with the same constants. The low test has uniformly
+bounded variation, so the interval discrepancy proof carries
+over to the convolved weights by integration in the arc endpoints.
+Use this separation before dividing by any gate mass.
+For the full tail, covariance is comparable with \(K\Id\):
+the upper bound follows from summable digit covariances and
+the lower follows by evaluating the dominant-peak envelope
+at fixed large \(t/\sqrt K\) in every direction.
+On the near region of radius \(A_0\sqrt{\log K/K}\) the
+Gaussian error after summing is \(o(1)\). The dominant-peak
+envelope pays the remaining zero-peak tail.
+The periodic Gaussian density is \(O_T(m^{-2})\), so the mean
+difference of the two smooth gates costs \(O(\delta m^{-2})\).
+After squeezing, the branch angle lengths give the true weights.
+The bounded target shifts allow the same tail Gaussian parameters,
+as in \cite{tails}. Each nonnegative mixture component has
+periodic density bounded below by \(c_Tm^{-2}\), and the
+component masses sum to one asymptotically.
+\end{proof}
+
+\begin{example}[All classes without the one-peak exponential bound]
+Use caps six except in increasingly separated blocks of cap five.
+Choose \(a_{j+1}\ge a_j^2\), and put the \(j\)-th cap-five block
+at \(a_j+\lfloor a_j/4\rfloor\) with length \(\lfloor\sqrt{a_j}\rfloor\).
+Take \(N_j=2q_{a_j+\lfloor a_j/2\rfloor}\) and an arbitrary arc of
+width \(e_{a_j-1}/8\). Its branches have tail depth
+\(\lfloor a_j/2\rfloor+O(1)\). The background gives \(B_6\gg K\),
+and the cap-five block gives \(B_5\gg\sqrt K\), since a run of
+fixed length \(460\) contains a witness block. The gcd is six and
+cap five attenuates each nonzero peak. Theorem~\ref{thm:erasure}
+gives all classes. At \((1/2,0)\) the defect count is only
+\(O(\sqrt K)\), so the sparse-defect converse precludes the
+one-peak exponential bound. Here \(w=N_j^{-2/3+o(1)}\).
+The constant-six growth per digit is \(\log(3+\sqrt{10})\),
+and replacing cap six by five changes a continuant by a
+factor in \([5/6,1]\) by positivity and linearity in that cap.
+There are only \(o(a_j)\) such replacements.
+\end{example}
+
+\section{Exact colour gates when the peaks survive}
+
+Use a fixed physical congruence \(n\equiv b\bmod G\).
+An observed folding modulo \(g_0\), with \(g_0\mid G\),
+also fixes \(P_\alpha(n)\bmod g_0\) on each of its floor pieces,
+where \(P_\gamma(x)=\lfloor(x+1)\gamma\rfloor\) for integer \(x\).
+The spectral \(g\) and the folding \(g_0\) are independent.
+First assume every tail cap \(d_j\), \(1\le j\le K-2\),
+is divisible by \(g\). On all occupied positions,
+\[
+ z_\beta(r)\equiv r+(1-c_a)P_\beta(r)\pmod g ,
+\]
+by starting with the first two continuant columns and using the tail
+recurrence. Write
+\[
+ (A_1,A_2)
+ =(1,1-c_a)
+ \begin{pmatrix}q_a&q_{a-1}\\p_a&p_{a-1}\end{pmatrix}^{-1}.
+\]
+The original first colour in a fixed low word is exactly
+\begin{equation}\label{eq:row}
+ z_\alpha(n)\equiv z_\alpha(V_1)+A_1(n-V_1)
+           +A_2(P_\alpha(n)-P_\alpha(V_1))\pmod g .
+\end{equation}
+The maximal-digit correction is absorbed because the row takes
+value one on \((q_a,p_a)\).
+The total of the two colours is fixed by \(N\), the low words,
+and the actual carry for the two numerator sums.
+At fixed folded floor value, the first colour is an affine coset
+of the subgroup with step
+\begin{equation}\label{eq:coset}
+ h_\Gamma=\gcd(g,G A_1,g_0 A_2).
+\end{equation}
+Indeed the original pair coordinates vary by \(G\) and \(g_0\)
+respectively, and the unimodular change of coordinates preserves
+residue multiplicities modulo \([g,G]\). The \(g/h_\Gamma\)
+colours on this affine line therefore have equal angular
+Haar weight. For the unlifted circle \(\gcd(A_1,A_2)=1\) gives
+\[
+ h_\Gamma=\gcd\bigl(g,G,q_{a-1}-(1-c_a)q_a\bigr).
+\]
+
+\begin{theorem}[Compatible colours with growing end exceptions]
+\label{thm:colors}
+Suppose the prevalent caps have gcd \(g\) and all caps at
+\(J+1\le j\le K-J-2\) are multiples of \(g\),
+where \(J=o(K^{1/5})\).
+Each original piece \(\Gamma\) and exact colour
+\(\mathbf a\bmod g\) has a computable reference weight
+\(\omega_{\Gamma,\mathbf a}\), described below.
+Let \(d=\gcd(m,g)\), \(M=[m,g]\), and set
+\(\rho(v)=\sum_{\Gamma,\mathbf a\equiv v\ (d)}
+\omega_{\Gamma,\mathbf a}\). For any fixed \(D,T>0\), when
+\(\rho(v)\ge K^{-D}\) and \(m\le T\sqrt K\), the conditional
+mass at \(v\bmod m\) equals
+\begin{equation}\label{eq:profile}
+ \sum_{\Gamma,\mathbf a\equiv v\ (d)} g^2\omega_{\Gamma,\mathbf a}
+    \sum_{\ell\in\Z^2}
+       \phi_{\Sigma_*}(v_{\mathbf a}+M\ell-D_\Gamma-\mu_*)
+       +o(\rho(v)/m^2).
+\end{equation}
+Here \(v_{\mathbf a}\bmod M\) is the joint CRT lift and the common
+tail covariance satisfies \(cK\Id\preceq\Sigma_*\preceq CK\Id\).
+If \(\rho(v)=0\), the residue pair is absent on the true window.
+Uniform lower bounds \(c m^{-2}\) for all pairs hold exactly when
+the minimum compatible mass over all coarse pairs \(v\bmod d\)
+has a uniform positive lower bound.
+\end{theorem}
+
+\begin{proof}
+Anchor a row in tail coordinates by giving it value one modulo
+\(g\) on both columns numbered \(J,J+1\). It then gives one on
+\(J,\ldots,K-J-1\). Write its linear part as
+\(U r+V P_\beta(r)\). The exact residue correction is a function
+of digits below \(J\) and digits at least \(K-J\). The low part
+is a true cylinder step function in \(\{r\beta\}\) with
+\(O(Q_J)\) cuts. Fixing the upper words of the two legs yields
+\(\exp(O(J))\) integer fibres \(I_H\) in \([0,R]\).
+On each fibre the upper correction is fixed, so for each original
+piece and colour there is a low test \(F_{H,\mathbf a}\)
+in \(r\bmod[g,G]\) and \(\{(r+1)\beta/[g,G]\}\).
+It is a union of \(\exp(O(J))\) angular arcs.
+Its reference Haar average \(\bar F_{H,\mathbf a}\) is obtained by
+measuring the arcs and counting the finite group solutions.
+Set
+\[
+ p_{\Gamma,\mathbf a}=
+       \sum_H \frac{|I_H|}{R+1}\bar F_{H,\mathbf a},
+ \qquad
+ \omega_{\Gamma,\mathbf a}
+   =\frac{(R+1)p_{\Gamma,\mathbf a}}{(N+1)w/G}.
+\]
+Rotation discrepancy on the fibres and bounded caps give absolute
+error \(O(\exp(CJ)K^C/R)\) between these weights and the actual
+conditional weights. If a sample occurs, its exact colour and
+its low and carry conditions hold on a one-sided angular
+neighbourhood in that fibre. True word seams, carry seams and
+folded floor seams avoid the samples. Hence a zero reference
+weight excludes any such sample. When \(J=0\), the earlier
+equal-coset formula gives
+\(\omega_{\Gamma,\mathbf a}=|\Gamma|h_\Gamma/(wg)\)
+up to the exponentially small normalisation error.
+
+Let \(L_0=J+\log(3K)\). For a gate of mass at least an inverse
+fixed power of \(K\), its conditional characteristic function
+at a small displacement \(t\) differs from the full tail one by
+\(O(L_0|t|+K^{-B})\), for arbitrary fixed \(B\).
+To see this, initially remove \(O(L_0)\) positions at both ends.
+On every high fibre starting after the first removed segment,
+the test \(F_H\) can be replaced by its reference angular mean.
+The high stratum \(H\) is fixed there. Summing the discrepancy
+over these fibres costs
+\(O(\exp(CJ)K^C/Q_{t_0-1})\), where \(t_0=C_0L_0\).
+The resulting weight \(\bar F_H\) is a bounded high-word test.
+The retained phase is a lower-word test ending before the upper
+removed segment, so the exponential low--high separation of
+\cite{tails} factors it from the weight. Taking \(C_0\) sufficiently
+large pays the relative gate normalisation. Restoring the
+removed positions costs \(O(L_0|t|)\) under both laws.
+
+For far modes use angular smoothing and the additive completion
+of each integer fibre and its physical class. The total
+Fourier cost is \(\exp(CJ)K^C\): each arc collection has
+\(\exp(O(J))\) pieces and an integer interval has logarithmic
+completion cost in a cyclic group of size \(O(R)\).
+The dominant \(g\)-envelope from Theorem~\ref{thm:spectrum}
+therefore pays frequencies outside radius
+\(C_1\sqrt{L_0/K}\) at each peak, even after a fixed polynomial
+gate normalisation. At a retained peak \(h/g\), on the chosen
+colour the actual phase is \(\mathrm e(h\cdot\mathbf a/g)\)
+times the small displacement phase. Inside the usual
+\(\sqrt{\log K/K}\) region the full-law Gaussian comparison
+of \cite{tails} applies. In the additional annulus the full
+characteristic function and the Gaussian have summable tails
+by the \(g\)-envelope. The conditional comparison error on the
+expanded region sums to
+\[
+ O\bigl(L_0^{5/2}/\sqrt K+K^{-1/4}(\log(3K))^3\bigr)=o(1)
+\]
+before modular normalisation. The first term uses \(O_T(L_0)\)
+modular points and the bound \(O(L_0|t|)\). The targets are
+\(O(1)\) apart, so their reference tail parameters can again
+be replaced by a common pair.
+
+Invert at \(M\) on this exact colour. All \(g^2\) peaks are on the
+grid and their phases cancel against the joint lift
+\(v_{\mathbf a}\). If a colour is incompatible it contributes
+zero exactly. The remaining inverse sum gives \eqref{eq:profile}
+for each gate above the cutoff. In summing eligible gates one
+may discard those with weight below \(\rho(v)K^{-4}\).
+There are boundedly many original pieces and exact colours.
+Their total cost, including the reference mass error, is
+\(o(\rho(v)/m^2)\). The wrapped Gaussian sum is comparable
+with \(M^{-2}\), so the positive lower bound follows for each
+compatible pair of polynomially bounded below weight.
+Conversely the total mass in the \((m/d)^2\) classes above a
+coarse pair equals its compatible weight up to exponential
+error. Averaging over those classes proves necessity of the
+uniform coarse-colour bound.
+\end{proof}
+
+\paragraph{Exact replay.}
+In the repository root, run the standard-library checker.
+\begin{verbatim}
+$checker = @(rg --files -g check_ostrowski_window_tail_spectrum.py)
+if ($checker.Count -ne 1) { throw "Expected one checker" }
+python -I -B -X utf8 $checker[0]
+\end{verbatim}
+The replay checked 6,600 digit colours, 7,140 physical and
+folded cosets with equal fibres, 2,160 endpoint corrections
+and ten exact block-packing comparisons.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{core}
+\emph{Fixed-target Chen representations with Ostrowski digit
+constraints}, core proof of Sections 1--11, internal working
+manuscript. Section 4 gives the four-marker contraction and
+the quantitative sparse-defect converse.
+\bibitem{tails}
+\emph{Ostrowski reflection in a thin rotation arc},
+\texttt{ostrowski\_window\_tail\_system.tex}.
+Lemma 1 and Theorem 2 give the exact tail reduction and the
+bounded-type probability tools used above.
+\end{thebibliography}
+\end{document}

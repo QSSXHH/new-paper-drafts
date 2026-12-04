@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\title{Distinct targets in switched integer recurrences with a common prime}
+\author{Research note for Article 04}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a regular language with any prescribed finite order
+of active integer recurrence bases sharing a prime. Every word
+of a given length is recoverable from its integer value.
+Branching and stage-marker contributions have disjoint
+valuation residues. The construction realizes the sharp
+grid-partition moment exponent on uniform distinct values
+and controls their occupied residue classes modulo growing
+prime powers. For pairs exhibiting a strict shared-prime loss,
+the exponent still suffices for a binary Goldbach application
+in every such occupied class with independent digital
+restrictions on the two prime summands.
+\end{abstract}
+
+\section{Isolation and injectivity}
+
+Let \(b_1,\ldots,b_R\ge2\) be distinct integers all divisible by
+a prime \(\varpi\), let \(c_j\ne0\) be integers, and take
+\(w_i=\sum_j c_j b_j^i\). A word is read from low indices to high
+and has value \(\sum_i d_i w_i\). Fix an ordered list
+\(j_1,\ldots,j_m\) of base indices, allowing repetitions.
+The moment exponent of a word measure or distinct-value measure
+means the \(k\)-exponential rate in the limit of large fixed
+even moments, in the sense of \cite[Theorem~3]{partition}.
+
+\begin{theorem}[Injective regular languages]\label{thm:code}
+For the prescribed order there is a regular language of
+nonnegative integer words with one active base in each stage.
+All stages have the same exponential growth rate.
+The value map is injective at each accepted length, and
+each word can be recovered from its value and length by
+reading the smallest remaining \(\varpi\)-valuation.
+The uniform measure on distinct values has the sharp
+high-moment exponent given by \cite[Theorem~3]{partition}
+for the ordered list and its time simplex.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+       P_j(Z)=\prod_{h\ne j}(Z-b_h),\qquad
+       a_j=c_j P_j(b_j)\in\mathbb Z\setminus\{0\}.
+\]
+Use \(R\) branching tags, one for each base, and \(m\)
+marker tags, all based on \(b_1\), one to end every stage.
+A tag \(t\) based on \(b_j\) will use \(Z^{r_t}P_j(Z)\)
+in its block. Set \(e_j=\nu_\varpi(b_j)>0\).
+Choose a prime \(L>2R+m\) with \(L>e_j\) for every
+\(j\), and choose offsets \(r_t\in\{0,\ldots,L-R\}\)
+so that the numbers
+\[
+                    \nu_\varpi(a_j)+e_j r_t\pmod L
+\]
+are pairwise distinct over the tags. There are
+\(L-R+1\) available offsets for each tag, and each
+forbidden residue excludes at most one offset.
+
+Choose a common baseline polynomial \(U(Z)\) of degree
+\(L-1\) with all \(L\) coefficients equal to a sufficiently
+large positive integer. Its coefficients remain positive
+after adding any of the tag polynomials.
+At stage \(s\) concatenate arbitrary copies of either
+\(U\) or \(U+Z^{r_t}P_{j_s}\), using the branching tag
+\(t\) of \(b_{j_s}\). End the stage by the single block
+\(U+Z^{r_{t'}}P_1\) for its marker tag \(t'\).
+The aligned length-\(L\) blocks define a regular language.
+Tag polynomials of different types are distinct, as
+otherwise their isolated contributions at a block would
+be the same despite their distinct valuation residues.
+Markers are disjoint from the branching choices.
+At a stage, the two returns differ only in its prescribed
+mode and the Perron root is \(2^{1/L}\).
+If \(n\) is the total number of branching blocks, the
+word length is \(k=L(n+m)\), and the profiles are the
+weak compositions of \(n\) into \(m\) parts.
+
+Subtract from a value the contribution obtained by taking
+\(U\) at every block. Each tagged block of start \(i\),
+with \(L\mid i\), contributes just \(a_j b_j^{i+r_t}\).
+To compare two words of length \(k\), cancel contributions
+of the same tag at the same start. Among the remaining
+signed terms, different tags have different valuation
+residues and the same tag at different starts has strictly
+different valuations. If the words differ, the term of
+smallest valuation is unique, so the sum is nonzero.
+
+In the residual value for a single word, the valuation
+modulo \(L\) identifies the tag of the smallest term.
+The valuation of that term is
+\(\nu_\varpi(a_j)+e_j(i+r_t)\), which also identifies its
+position \(i\). Subtract the term and repeat. When the
+residual is zero there can be no remaining tag, by the
+uniqueness of the smallest valuation. Untagged blocks
+are \(U\). This gives the decoder and proves injectivity,
+including across different stage-length profiles.
+Theorem~3 of \cite{partition} applies directly, since the
+uniform word and distinct-value measures are identical.
+\end{proof}
+
+\begin{corollary}[Occupied prime-power classes]\label{cor:classes}
+Let \(T_k\) be the distinct-value set of this language,
+and \(e_*=\min_j e_j\). At a fixed profile, let \(\ell_h\)
+be the number of branching positions whose nonzero
+choice has \(\varpi\)-valuation strictly below \(h\).
+Every residue class modulo \(\varpi^h\) occupied by this
+profile contains exactly \(2^{n-\ell_h}\) targets from it.
+Every occupied residue class for the whole layer has
+relative mass at least
+\[
+                \binom{n+m-1}{m-1}^{-1} 2^{-1-h/(Le_*)}.
+\]
+\end{corollary}
+
+\begin{proof}
+For a fixed profile the markers are fixed. Choices with
+valuation at least \(h\) do not affect the residue.
+Distinct configurations of choices below \(h\) have a
+unique smallest valuation in their difference and are
+distinct modulo \(\varpi^h\). This proves the fiber count.
+The valuation is at least \(e_* i\), where \(i\) is
+the block start. Thus \(\ell_h\le h/(Le_*)+1\).
+Use one profile occupying the given residue and the
+full layer size \(2^n\binom{n+m-1}{m-1}\), which follows
+from Theorem~\ref{thm:code}.
+\end{proof}
+
+\section{A shared-prime loss on distinct targets}
+
+Take \(R=2\) and \(p<q\) with a shared prime, weights \(w_i=2(p^i+q^i)\), and
+the order \(p,q,p\). Write \(r=\log_p q\) and
+\[
+  g(s)=\sum_{\ell\mid p}\log_p\ell\,
+                    \min\{s\nu_\ell(q),\nu_\ell(p)\},
+       \qquad \kappa=\max_{0\le s\le1}\{g(s)-s\},
+\]
+where the sum is over primes. The three-band calculation
+in \cite[Section~3]{partition} gives the exact exponent
+\[
+                  \eta=(1-\kappa/r)\log p .
+\]
+The theorem above realizes this same value on distinct
+even targets. The highest digit is positive and the alphabet is bounded,
+so all targets lie between fixed positive multiples of \(q^k\).
+For \(p=2,q=6\) there is no loss. For \(p=2,q=12\),
+\(g(s)=\min(2s,1)\), so the exponent is strictly below
+\(\log 2\). Both pairs are multiplicatively independent.
+This gives a distinction between these two base pairs
+in unweighted target moments.
+
+\begin{corollary}[Two digit conditions on the prime summands]\label{cor:prime}
+For all sufficiently large fixed integers \(a\), let
+\(p=2^a,\ q=6p\), and let \(T_k\) be the set of distinct
+even values of the three-stage language in
+Theorem~\ref{thm:code}. Fix either binary digit-sum class
+modulo two on one prime and any ternary digit-sum class
+modulo three on the other. For all sufficiently large
+accepted \(k\), all but \(O(|T_k|q^{-\xi k})\) values of
+\(T_k\) have a representation by such a prime pair,
+for some \(\xi>0\). In addition, there are \(\zeta,\xi'>0\)
+such that for every \(h\le\zeta k\) and every occupied
+class modulo \(2^h\), the exceptional fraction in that
+class is \(O(q^{-\xi' k})\), uniformly in the class.
+The distinct target set is exponentially large, and its
+exact high-moment exponent is strictly smaller than
+\(\log p\).
+\end{corollary}
+
+\begin{proof}
+Here \(g(s)=\min((1+1/a)s,1)\) and \(\kappa=1/(a+1)\),
+so the loss is strict. On the ambient \(q^k\)-scale the
+moment exponent is \((1-\kappa/r)/r\to1\) as \(a\to\infty\).
+By \cite[Theorem~3]{partition} and Theorem~\ref{thm:code},
+the uniform probability on \(T_k\) meets the sufficiently
+small fixed moment loss of \cite[Theorem~3]{sparse}
+when \(a\) is large. In applying that theorem, split into
+a bounded number of dyadic windows. With a fixed small
+\(\epsilon>0\), discard the windows containing at most a
+\(q^{-\epsilon k}\) relative fraction of the targets.
+On the rest, monotonicity of even moments for nonnegative
+submeasures allows a normalization loss of at most
+\(q^{\epsilon t k}\) in a fixed moment \(t\).
+Choose the initial moment loss and then \(\epsilon\)
+small enough for the threshold in the transfer theorem.
+The binary and ternary summand classes have the constant
+profiles and integer convolution estimates on the units
+modulo six in \cite[Section~5]{sparse}. In each retained
+window these give its compatibility condition outside a
+power-saving relative exceptional set. The unweighted
+digit transfer now supplies the exceptional fraction in
+the full layer. Divide it by the mass lower bound in
+Corollary~\ref{cor:classes}. The factor
+\(\binom{n+m-1}{m-1}2^{1+h/(Le_*)}\) can be absorbed in
+\(q^{(\xi-\xi')k}\) for some \(\xi'>0\) and all
+\(h\le\zeta k\) with \(\zeta>0\) small enough.
+The cardinality is \(2^n\binom{n+m-1}{m-1}\).
+\end{proof}
+
+Cumberbatch's digitally restricted target theorem
+\cite[Theorem~1.1 of the preprint]{cumberbatch} gives an unweighted
+exceptional bound for a fixed digit alphabet in one base.
+Here the support is an image of regular words under
+switched recurrence weights, with distinct values controlled
+by valuation classes. The parameter controlling its moments
+depends on the shared prime exponents and on the order and
+duration of the stages.
+
+\begin{thebibliography}{9}
+\bibitem{partition} Article 04 research record,
+\emph{A partition formula for grid intersections and high Fourier
+moments of recurrence words}, 3 December 2026,
+\href{partition_formula_fourier_moments.pdf}{companion paper}.
+\bibitem{sparse} Article 04 research record,
+\emph{Digit-restricted binary Goldbach on sparse target sets},
+3 December 2026,
+\href{sparse_digit_goldbach.pdf}{digit transfer paper}.
+\bibitem{cumberbatch} J. Cumberbatch,
+\href{https://doi.org/10.1017/S0004972724001096}
+{Digitally restricted sets and the Goldbach conjecture},
+\emph{Bull. Aust. Math. Soc.} 111 (2025), 469--477. \href{https://arxiv.org/abs/2402.07921}{Preprint}.
+\end{thebibliography}
+\end{document}

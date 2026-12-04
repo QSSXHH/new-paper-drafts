@@ -1,0 +1,236 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\LNg}{\mathcal L_{N,g}}
+\title{Position-weighted digit constraints in the fixed-target Chen estimate}
+\date{3 December 2026}
+\begin{document}
+\begin{abstract}
+The reflected four-marker test controls finite-group digit observables
+with positive density of nonzero recurrence defects for each
+nontrivial character. The same analytic transfer gives a fixed-target
+Chen estimate for two such observables. For Zeckendorf numeration
+this allows independent even- and odd-position congruences on both
+summands. For counts by position modulo \(h\) the defect test is a
+Lucas-number coprimality condition.
+\end{abstract}
+\maketitle
+
+\section{Reflected phases with position weights}
+
+Let \(\alpha\) have convergent denominators \(q_j\), and write
+\(c_j=a_{j+1}\), so that \(q_{j+1}=c_jq_j+q_{j-1}\).
+For \(a=1,2\), take fixed finite abelian groups \(A_a\) and weights
+\(\omega_{a,j}\in A_a\). With the genuine digits \(\epsilon_j(n)\), set
+\[
+ C_a(n)=\sum_{j\ge0}\epsilon_j(n)\omega_{a,j},
+ \qquad D_{a,j}=\omega_{a,j+1}-c_j\omega_{a,j}-\omega_{a,j-1}.
+\]
+For \(\chi_a\in\widehat A_a\), use circle phases \(w_{a,j}\) defined
+by \(\chi_a(\omega_{a,j})=\e(w_{a,j})\), where
+\(\e(t)=\exp(2\pi it)\). Write
+\(\Delta_{a,j}=w_{a,j+1}-c_jw_{a,j}-w_{a,j-1}\) in \(\T\).
+Suppose that for each leg and each nontrivial \(\chi_a\),
+\begin{equation}\label{eq:density}
+ \liminf_{k\to\infty} k^{-1}
+ \#\{2\le j<k:\chi_a(D_{a,j})\ne1\}>0 .
+\end{equation}
+On the genuine circular partition, \(\epsilon_j(x)\) denotes
+the digit at position \(j\) in the cylinder of \(x\) truncated
+at \(k>j\). Let
+\[
+ F_{k,U}(x)=\e\left(\sum_{j<k}w_{1,j}\epsilon_j(x)+
+                       \sum_{j<k}w_{2,j}\epsilon_j(U-x)\right).
+\]
+
+\begin{lemma}\label{lem:weight}
+Assume \(\log q_k=O(k)\) and \eqref{eq:density}. For every
+fixed \(s\ge2\) and every nontrivial character pair there is
+\(\sigma>0\) with
+\[
+      \sup_{U\in\T}\|F_{k,U}\|_{U^s(\T)}^{2^s}\ll q_k^{-\sigma}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the genuine cylinder pairing of the four-marker theorem
+\cite{volume}. The construction depends on the Ostrowski caps
+and the reflection angle. To verify its phase comparison,
+take positive variation minus negative variation and give
+a cube vertex sign \((-1)^{|\varepsilon|}\). The comparisons
+at a chosen marker \(i\) have signatures
+\[
+\begin{array}{c|cc}
+  &\text{first leg}&\text{second leg}\\ \hline
+ \text{zero branch}&0&(-1)^{s+1}\Delta_{2,i}\\
+ \text{zero branch, legs exchanged}&(-1)^s\Delta_{1,i}&0\\
+ \text{interior forward test}&(-1)^s\Delta_{1,i}&0\\
+ \text{interior reflected test}&0&\Delta_{2,i}.
+\end{array}
+\]
+In the interior forward test the usual active difference is
+\(w_{1,i}\), and the top cube layer changes it to
+\(w_{1,i+1}-(c_i-1)w_{1,i}-w_{1,i-1}=w_{1,i}+\Delta_{1,i}\).
+In the reflected test the carry is at the bottom layer of the
+other leg. In the zero branch, the two words of the inactive
+leg have the same bottom position and identical borrow corrections.
+The top layer on the active leg has an extra bridge
+\(c_iw_{2,i}\) and changed deleted bottom digits
+\(-w_{2,i+1}+w_{2,i-1}\). These give \(-\Delta_{2,i}\).
+Shared high tails agree position by position. The layer-constant
+differences cancel in the alternating sum, leaving the signatures
+in the table. Thus the active axis can be chosen independently
+at each marker. These replacements account for all digit-phase
+uses in the comparison, as also described in the variable-weight
+remark of \cite{volume}.
+
+Let \(E\) be the exponent of \(A_1\times A_2\).
+For a nontrivial pair, choose the positive-density set of
+markers for one nontrivial character. Each chosen marker has
+defect norm at least \(1/E\). The paired masses and the
+successive conditional averages in \cite{volume} therefore give
+\[
+  \|F_{k,U}\|_{U^s}^{2^s}\le
+  \exp\left(-4E^{-2}\sum_I\prod_{j\in I}(1+c_j)^{-(s+1)}\right),
+\]
+where \(I\) ranges over disjoint blocks with four markers separated
+from one another and the endpoints by the theorem's fixed guard.
+Greedily building these blocks loses only a bounded number
+of candidate indices per block, yielding \(\gg k\) blocks.
+The inequalities \(q_{j+1}\ge c_jq_j\) give
+\[
+  \sum_{2\le j<k}\log(1+c_j)\le k\log2+\log q_k=O(k).
+\] A positive fraction of the blocks
+have bounded log cost, so the exponent is at most \(-c k\)
+for some \(c>0\). This implies the claimed bound uniformly in \(U\).
+\end{proof}
+
+\section{Fixed-target Chen transfer}
+
+For even \(N\), fix \(g\ge1\) and \(b\bmod g\) with
+\(\gcd(b(N-b),g)=1\). Let \(z=N^{.082}\) and let \(\LNg\)
+be the usual mass of Core Chapter 8~\cite{core8},
+\[
+ \LNg=\frac{N}{\varphi(g)\log N}
+       \prod_{\substack{\ell<z,\ \ell\ {\rm prime}\\ \ell\nmid Ng}}
+                 \left(1-\frac1{\ell-1}\right).
+\]
+
+\begin{theorem}\label{thm:transfer}
+Assume \(\log q_j=O(j)\), \(\log c_j=o(j)\), and
+\eqref{eq:density}. For every sufficiently large even \(N\)
+and every prescribed \(u_a\in A_a\), the number of \(p\) prime
+in the class \(b\bmod g\) for which \(N-p>1\) has at most two
+prime factors counted with multiplicity, all at least \(z\),
+and \(C_1(p)=u_1,\ C_2(N-p)=u_2\), is at least
+\[
+                     \frac{.02385+o(1)}{|A_1|\,|A_2|}\LNg.
+\]
+All parameters and both sequences of weights are fixed.
+\end{theorem}
+
+\begin{proof}
+Expand the two indicators in characters. For a fixed pair,
+write
+\[
+  G_N(n)=\chi_1(C_1(n))\chi_2(C_2(N-n)).
+\]
+On integer arguments the depth-\(k\) version is
+\(F_{k,N\alpha}(n\alpha)\). The phase inputs and their transfers
+in \cite{core5,core67,core8} admit the following replacements.
+
+In the strict Type I and the two bilinear proofs, paired
+vertices with opposite conjugation have identical discarded
+digits at each physical position. The corresponding
+character factors cancel individually. The lengths of the
+guarded intervals and the discarded sets depend only on the
+digits and caps. The depth-\(k\) phase is constant on a
+refinement of the two original digit partitions. As a function
+of one angular coordinate it has at most \(2q_k\) jumps of
+size at most two. Thus the step and variation bounds used in
+the sampling, including the final conditioned sampling in
+the nested cofactor argument, retain the same constants.
+The surviving Gowers averages are exactly those of
+\(F_{k,U}\). Lemma~\ref{lem:weight} supplies each fixed order
+needed by the selected window parameters. All phase constants
+can be chosen uniformly over the finite character set.
+
+The Rosser divisors and both Vaughan identities retain the
+same integer intervals and the same coefficient-sharing
+conditions. In a genuine switch the whole ordered pair of
+position-weight sequences and characters is exchanged.
+Reflection \(x\mapsto U-x\) interchanges the two circle
+factors, so the same spectral estimates apply in the switched
+Type II sums. The signed pointwise Chen comparison
+\cite{core8} accepts an arbitrary colour indicator. Its
+ordinary and switched zero-character masses are those of Chapter 8.
+The nontrivial character sums on the original and switched
+terms save a fixed power, while inversion puts coefficient
+\(1/(|A_1||A_2|)\) on the zero mode. The positive
+bracket is greater than \(.02385\LNg\) asymptotically.
+Discarding \(N-p=1\) costs at most one.
+\end{proof}
+
+\section{Congruences on position classes}
+
+For Fibonacci numeration \(c_j=1\), take \(A_a=(\mathbb Z/m)^h\)
+and \(\omega_{a,j}=e_{j\bmod h}\), with \(e_i\) the \(i\)-th
+coordinate vector. This records the numbers of \(1\)-digits in
+the \(h\) position classes. When \(h=2\), the neighbours have
+the same weight, so \(D_{a,j}=-e_{j\bmod2}\).
+Every nontrivial character has a marker in at least one
+parity class, of density \(1/2\).
+
+\begin{corollary}[Four independent Zeckendorf residues]
+For each fixed \(m\ge2\), prescribe the even-position and
+odd-position counts modulo \(m\) independently on each
+summand. In every admissible physical class, each sufficiently
+large even \(N\) has at least
+\((.02385+o(1))m^{-4}\LNg\) such rough Chen representations.
+\end{corollary}
+
+For general \(h\), the columns of \(S-I-S^{-1}\), where \(S\)
+is the cyclic shift, are the defects over a period.
+They generate \((\mathbb Z/m)^h\) exactly when condition
+\eqref{eq:density} holds. With \(\varphi_0,\psi_0\) the roots
+of \(t^2-t-1\) and \(L_h=\varphi_0^h+\psi_0^h\), the
+eigenvalues give
+\[
+ \det(S-I-S^{-1})
+ =\prod_{\zeta^h=1}
+      \frac{(\zeta-\varphi_0)(\zeta-\psi_0)}{\zeta}
+ =(-1)^{h+1}\bigl(1+(-1)^h-L_h\bigr).
+\]
+The transfer thus gives factor \(m^{-2h}\) if
+\(\gcd(m,L_h)=1\) for odd \(h\), or
+\(\gcd(m,L_h-2)=1\) for even \(h\).
+
+\begin{example}
+For \(\omega_j=q_j\bmod m\), all defects vanish and
+\(C(n)=n\bmod m\). The \(d=1\) Type I sum for the two
+characters \(u,v\bmod m\) has full length upon the twist
+\(\xi=(v-u)/m\). The two specified residues must sum to
+\(N\bmod m\). For the three position classes modulo \(2\)
+in Zeckendorf numeration, the same recurrence carrier
+\(q_j\bmod2\) is \(3\)-periodic and defines a nonzero
+character of the count vector. Some prescribed pairs are
+therefore impossible for every even target.
+\end{example}
+
+\begin{thebibliography}{9}
+\bibitem{volume} Article 12, complete proof volume v1.01,
+four-marker density theorem (source label
+\texttt{thm:cap-marker-density-reflection}) and variable-weight remark.
+\bibitem{core5} Article 12, Core Chapter 5, \emph{Strict Type I}.
+\bibitem{core67} Article 12, Core Chapters 6--7,
+\emph{Unit Type II and nested cofactor dispersion}.
+\bibitem{core8} Article 12, Core Chapter 8,
+\emph{True Rosser weights and the Chen lower bound}, Theorem 8.10.
+\end{thebibliography}
+\end{document}

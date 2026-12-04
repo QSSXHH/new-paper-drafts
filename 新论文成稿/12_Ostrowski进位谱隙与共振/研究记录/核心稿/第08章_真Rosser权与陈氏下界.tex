@@ -1,0 +1,1268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{True Rosser Supports and a Fixed-Target Digital Chen Bound}
+\author{}
+\date{Paper 12, proof of Chapter 8}
+\begin{document}
+\maketitle
+\begin{abstract}
+The actual cubic Rosser words give a divisor choice compatible
+with nested cofactor dispersion and stable under deletion.
+Two Vaughan decompositions evaluate the original
+prime weights. An exact separation of logarithmic comparisons
+gives a direct zero-phase proof for the two real switches.
+With the analytic phase inputs of Chapters 5--7, the same
+sieve and its rational bracket give the digital Chen bound.
+\end{abstract}
+\setcounter{section}{7}
+% Core section 8, support and exact divisor selection.
+% Insert before the Vaughan decomposition. The two lemmas are elementary.
+\section{Rosser weights and the fixed-target Chen bound}
+\label{sec:core08-rosser-divisors}
+
+
+Let \(g_N(n)=e(\theta_1 z(n)+\theta_2 z(N-n))\) for
+\(0\le n\le N\), where \(z\) is the Ostrowski digit sum
+and \(e(t)=\exp(2\pi it)\).
+For the analytic transfers we use the finite-height
+condition \(\log a_j=o(j)\) and a uniform polynomial
+decay of the reflected circle Gowers norms at the fixed
+orders used by the following estimates.
+
+\begin{enumerate}
+\item Chapter 5, Theorem 5.1. At every fixed \(\vartheta<1\),
+the sum over \(d\le H^\vartheta\), with fixed divisor
+weights, of the maximum absolute \(g_N(n)e(\xi n)\)
+sum on an arbitrary residue class in an interval of
+length \(H\) is \(O(H^{1-c})\). Both the origin and
+real twist may vary with \(d\).
+
+\item Chapter 6, Theorem 6.1. Put \(T=\min(P,M)\) in
+a bilinear box \(p\sim P,\ m\sim M\). At level \(T^\eta\),
+for fixed \(\eta<1\), the sum of the absolute
+bilinear sums in unit classes is \(O(MP\,T^{-c})\).
+The product interval, twist, unit class and bounded
+coefficients can vary with the modulus.
+
+\item Chapter 7, Theorem 7.1. In a box \(r\sim R,\ m\sim M\)
+with moduli \(oe\), use dyadic scales \(o\sim Q_0\) and
+\(e\sim E\). The signed sum is \(O(RM X^{-c})\) if
+\(E\ge X^\varepsilon\), \(Q_0X^\varepsilon\le M\) and
+\(Q_0E^2X^\varepsilon\le R\) with fixed \(\varepsilon>0\).
+Here \(X\) bounds the heights polynomially, the long
+coefficient is shared over \(e\) at fixed \(o,r\),
+and the unit class, twist and product interval may
+vary with the pair \((o,e)\).
+\end{enumerate}
+
+The order choices in these proofs are fixed before
+choosing the power-saving exponent in the circle bound.
+Thus a uniform bound at one order at least the largest
+of those choices is sufficient by monotonicity of the
+Gowers norms. We invoke the estimates box by box at
+strict levels. Polylogarithmic factors and fixed divisor
+growth on polynomial-height arguments are absorbed by
+the fixed power margins.
+
+Let \(N>1\) be an integer. All sifting primes used below
+are outside the prime divisors of \(N\).
+For a finite set of such primes \(\mathcal P\), put
+\(P=\prod_{p\in\mathcal P}p\).
+At level \(Y>1\), the upper and lower cubic Rosser
+weights \(\lambda_Y^\pm(d)\) are \(\mu(d)\) on their respective admitted
+squarefree words \(d\mid P\), and zero otherwise.
+For \(d=p_1\cdots p_j\), arrange \(p_1>\cdots>p_j\).
+The upper word tests odd \(i\), and the lower word
+tests even \(i\), by the strict inequalities
+\begin{equation}\label{eq:core08-cubic-prefix}
+                 p_1\cdots p_{i-1}p_i^3<Y .
+\end{equation}
+The empty word has weight one. In a lower weight
+we assume \(\max\mathcal P<Y\) whenever \(\mathcal P\)
+is nonempty. These are the cubic prefix tests of the
+linear Rosser construction. The exponent three includes
+the last prime already in the tested prefix
+\cite[(3.6)]{iw-cubic-linear-sieve}.
+
+\begin{lemma}[Exact support and gaps after deletion]
+\label{lem:core08-rosser-gaps}
+At level \(Y=N^D\), the base upper support uses \(q=1\).
+For each nonempty lower word take \(q\) to be its
+largest prime. For an upper weight at level \(Y/q\)
+with a distinguished prime \(q<Y\) outside its sifting
+primes, keep this \(q\). In each case the resulting
+modulus is squarefree, prime to \(N\) when \(q\)
+is prime to \(N\), and has the form
+\[
+      k=q\ell_1\cdots\ell_j,\qquad \ell_1>\cdots>\ell_j.
+\]
+Put \(Q=\log_N q,\ t_i=\log_N\ell_i,\ \kappa=\log_N k\).
+Then \(\kappa<D\) and
+\begin{equation}\label{eq:core08-odd-cubic}
+           Q+\sum_{s<i}t_s+3t_i<D\qquad(i\text{ odd}).
+\end{equation}
+For a lower weight the sign changes under removal of
+its largest prime. In fact for every positive integer \(n\),
+\begin{equation}\label{eq:core08-lower-regroup}
+ \sum_{d\mid(n,P)}\lambda_Y^-(d)
+   =1-\sum_{\substack{q\in\mathcal P\\q\mid n}}
+         \ \sum_{e\mid(n,P_{<q})}\lambda_{Y/q}^+(e),
+ \qquad P_{<q}=\prod_{\substack{p\in\mathcal P\\p<q}}p,
+\end{equation}
+where the upper weight in each inner sum uses \(\mathcal P\)
+restricted to primes below \(q\).
+
+For a word satisfying \eqref{eq:core08-odd-cubic} and
+\(\kappa<D\), retain any subset of its prime factors.
+Retain the distinguished designation if \(q\) survives
+and put \(Q'=0\) if it is deleted. Let \(\kappa'\)
+be the full retained exponent and \(t_i\) any retained
+small exponent in its old position. If \(T'_i\) is the
+sum of the retained small exponents below it, then
+\begin{equation}\label{eq:core08-tail-deficit}
+                   t_i-T'_i<D-\kappa' .
+\end{equation}
+The subset sums of the retained small exponents run from
+zero to \(\kappa'-Q'\) and have successive gaps at most
+\(D-\kappa'\). This holds also for the original word.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:core08-cubic-prefix}, equality is a failed
+test. The pointwise sieve signs follow directly from this
+convention. In the full squarefree inclusion--exclusion
+sum, group rejected words by their first failed prefix.
+The remaining factors may be any subset of the smaller
+primes dividing the argument. Hence the contribution of
+each such group either vanishes or has the sign of the
+failed prefix, negative for an upper word and positive
+for a lower word.
+
+For a nonempty lower word \(d=qe\), position \(i+1\)
+of \(d\) is position \(i\) of \(e\). Removing \(q\)
+therefore converts each even test into the odd test at
+level \(Y/q\). Conversely an admitted \(e\) made of
+primes below \(q\) gives precisely such a lower word.
+As \(q\nmid e\), \(\mu(qe)=-\mu(e)\), proving
+\eqref{eq:core08-lower-regroup}.
+Multiplication by the distinguished \(q\) in an upper
+weight at level \(Y/q\) gives \eqref{eq:core08-odd-cubic}
+directly. With at least one small factor, the last odd
+test is at \(i=j\) or \(i=j-1\). In the first case the
+remaining product is \(\ell_i\), and in the second it
+is \(\ell_i\ell_{i+1}\). Both are smaller than
+\(\ell_i^3\), so the final product is \(<Y\) even when
+its last position is untested. A lower singleton is
+\(<Y\) by the sifting threshold. An empty small word
+has \(k=q<Y\), including \(q=1\).
+
+Write \(h=D-\kappa>0\) and \(T_i=\sum_{s>i}t_s\).
+At an odd \(i\), \eqref{eq:core08-odd-cubic} says
+\(2t_i-T_i<h\). At an even \(i\) the preceding odd test
+says \(2t_{i-1}-t_i-T_i<h\). Since \(t_i\le t_{i-1}\),
+both imply \(t_i-T_i<h\). This covers a terminal even
+position as well. Upon any deletion, \(T_i-T'_i\le
+\kappa-\kappa'\), which gives
+\eqref{eq:core08-tail-deficit}. The argument uses the
+tests of the original word at their original positions.
+It also covers deletion of its last factor or of the
+distinguished factor.
+
+Put \(h'=D-\kappa'\). Add the retained exponents in
+increasing order, thickening every subset sum by
+\([0,h']\) on its right. If the smaller atoms have
+total \(T'_i\), induction gives a thickened interval
+\([0,T'_i+h']\). Adding \(t_i\) takes the union with
+its translate by \(t_i\). The intervals overlap by
+\eqref{eq:core08-tail-deficit}, giving the interval
+\([0,T'_i+t_i+h']\). Starting from the empty subset
+proves the gap assertion, including a surviving singleton.
+\end{proof}
+
+In the Chen application, take \(Y=N^D\), and use
+\(p<z\) for the base lower and upper weights.
+For the distinguished upper term take \(z\le q<y\)
+and use primes \(p<z\) in the upper weight at \(Y/q\).
+Thus the prime designation is unique for each of the
+three original supports. More generally, if
+\(z=N^\gamma\) with \(\gamma<\min(D,1/3)\), and the
+extra prime has a fixed exponent bound \(<1/3\) and
+is \(<Y\), a common \(Q_*<1/3\) bounds the designated
+exponents of all three supports. The same bound holds
+under deletion. An integer choice of the level bounded
+by \(N^D\) still satisfies the strict word condition
+at \(N^D\).
+
+\begin{lemma}[One nested divisor choice for each short box]
+\label{lem:core08-nested-divisors}
+Fix \(0<D<1/2\), \(0<Q_*<1/3\), and
+\(Q_*<\kappa_0<1/3\). Let \(\kappa,Q\) be the actual
+exponents of an original or retained word as above,
+with \(Q\le Q_*\) and \(\kappa<D\).
+For the divisor choice assume \(\kappa\ge\kappa_0\) and
+fix parameters satisfying
+\begin{align*}
+ &0<\delta\le u-\delta\le A<B_*<\nu,\qquad D<\nu,\\
+ &Q_*+\delta\le B_*<\kappa_0,\qquad
+       \delta<\kappa_0-Q_*,\\
+ &\chi-D-Q_*-\delta\ge A,\qquad
+       \chi-D-\nu-2\delta>0 .
+\end{align*}
+For every exact short-scale exponent
+\(a\in[u-\delta,A]\cup[B_*,\nu]\) there is a splitting
+\(k=oe\) with
+\begin{equation}\label{eq:core08-both-divisors}
+ \log_N e\ge\delta,\qquad
+ \log_N o+\delta\le a
+          \le\chi-2\kappa+\log_N o-\delta .
+\end{equation}
+If the dyadic lengths \(M=N^a,R=N^b\) obey \(a+b\ge\chi\),
+and \(O\le o<2O,\ E\le e<2E\) are their modulus-factor
+boxes, then for all sufficiently large \(N\), with
+\(\varepsilon=\delta/4\),
+\begin{equation}\label{eq:core08-nested-scale-handoff}
+ E\ge N^\varepsilon,\qquad O N^\varepsilon\le M,\qquad
+ O E^2 N^\varepsilon\le R.
+\end{equation}
+These are the scales of
+Theorem~7.1 with \(X=N\).
+\end{lemma}
+
+\begin{proof}
+Write \(\beta=\kappa-Q\), and let \(\mathcal S\)
+be the small-prime subset sums. By
+Lemma~\ref{lem:core08-rosser-gaps} they cover zero to
+\(\beta\) with gaps at most \(h=D-\kappa\).
+In the low range choose \(o\) from these small primes.
+For \(s=\log_N o\in\mathcal S\) the admissible interval
+of \(a\) is
+\[
+               [s+\delta,\ s+\chi-2\kappa-\delta].
+\]
+Its width exceeds \(h\) by
+\(\chi-D-\kappa-2\delta>0\).
+Consequently their union is the full closed interval
+from \(\delta\) to \(\chi-\kappa-Q-\delta\).
+The latter endpoint exceeds \(A\) by \(\kappa<D\),
+\(Q\le Q_*\), and the stated parameter inequality.
+Moreover \(\kappa-s\ge \kappa-a+\delta>\delta\),
+since \(a\le A<\kappa_0\). Thus \(e=k/o\) has the
+required exponent.
+
+In the high range choose \(e\) from the small primes.
+Its exponent must lie in the closed interval \([L,H]\),
+where
+\[
+       L=\max(\delta,\kappa-a+\delta),\qquad
+       H=\chi-\kappa-a-\delta.
+\]
+Here \(L\le\beta\) by \(a\ge Q+\delta\) and
+\(\beta\ge\kappa_0-Q_*>\delta\).
+The exact excess over the gap bound is
+\begin{equation}\label{eq:core08-high-gap}
+  H-L-h=\chi-D-\max(a,\kappa)-2\delta
+       \ge\chi-D-\nu-2\delta>0 .
+\end{equation}
+If \(H\ge\beta\) use \(\beta\), including \(H=\beta\).
+Otherwise the interval lies within the covered range of
+subset sums, and its length exceeds the maximal gap.
+The resulting pair satisfies
+\eqref{eq:core08-both-divisors}. Both short-scale ranges
+use their endpoints.
+
+Choose one admissible pair for each actual \(k\) and
+fixed short box, for instance by the least possible \(o\).
+The product \(oe=k\) is exact, and squarefreeness
+implies \((o,e)=1\). Also
+\(\log_N(oe^2)=2\kappa-\log_N o\le b-\delta\).
+Consequently \(o\le MN^{-\delta}\) and
+\(oe^2\le RN^{-\delta}\), while \(e\ge N^\delta\).
+Dyadic lower endpoints preserve the first two upper
+bounds and \(E\ge e/2\). This proves
+\eqref{eq:core08-nested-scale-handoff}.
+\end{proof}
+
+\paragraph{General parameters and the critical modulus.}
+Moduli with exact \(\kappa\le\kappa_0\) are assigned
+to the small-modulus branch, including equality.
+If \(D\le\kappa_0\) this branch includes the whole
+support. The small branch may use any
+\(\kappa_0<u_1<(1-\kappa_0)/2\), which leaves
+\(2u_1+\kappa_0<1\) and an \(\eta<1\) with
+\(\eta u_1>\kappa_0\).
+When \(D>\kappa_0\), the parameters of the second lemma
+can also meet
+\[
+ \begin{gathered}
+ 0<u<A<B_*<\nu<v<(1+\chi)/2<1,\quad \nu<1/2,\\
+ u+v+D<1,\qquad 3B_*<\chi,\qquad
+ 2B_*-A+D<1,\qquad B_*-A<v .
+ \end{gathered}
+\]
+Indeed, the limiting choices are \(B_*=Q_*\),
+\(A_0=\min(Q_*,1-D-Q_*)\), \(\nu=v=D\), and
+\(\chi=1\). The limiting \(2B_*-A_0+D\) equals
+\(\max(Q_*+D,3Q_*+2D-1)<1\), and
+\(B_*-A_0=\max(0,2Q_*+D-1)<D\).
+Choose \(A\) a little below \(A_0\), then take \(B_*\),
+\(\nu,v\) slightly above their limiting values in the
+indicated order and \(\chi\) slightly below one.
+Finally choose \(u>0\) and then \(\delta>0\) sufficiently
+small. This gives the general range \(D<1/2\),
+\(Q_*<1/3\) with fixed strict margins.
+
+\paragraph{The fixed parameters at level \(.499\).}
+Use the following exact decimals:
+\begin{equation}\label{eq:core08-fixed-499}
+ \begin{gathered}
+ D=.499,\quad Q_*=.332,\quad \kappa_0=.333,\quad
+ \chi=.9999,\quad \delta=.0001,\\
+ u=.001,\quad A=.1687,\quad B_*=.3322,\quad
+ \nu=.4992,\quad v=.4995 .
+ \end{gathered}
+\end{equation}
+The low union reaches at least \(.1688\), and its
+excess width over \(D-\kappa\) is at least \(.0017\).
+The high-width excess is at least \(.0015\).
+Also \(B_*-Q_*-\delta=.0001\) and
+\(\kappa_0-Q_*-\delta=.0009\).
+At the analytic interfaces \(u_1=.3332,\eta=.9998\)
+give \(2u_1+\kappa_0=.9994\),
+\(\eta u_1-\kappa_0=.00013336\), and
+\(\eta\nu-D=.00010016\). The first period exponent
+is \(u+v+D=.9995\). The open bridge \(A<a<B_*\)
+can use the auxiliary margin \(\omega=.0002\), giving
+\(2B_*-A+D+2\omega=.9951\) and
+\((\chi-3B_*)/2=.00165\).
+The nested scales take \(\varepsilon=.000025\).
+
+All support and divisor tests above use exact integer
+products or their exact logarithms. For a retained product
+\(n=mr\ge N^{(1+\chi)/2}\), dyadic lower endpoints
+\(M\le m<2M,\ R\le r<2R\) give
+\[
+       a+b=\log_N(MR)\ge (1+\chi)/2-\log_N4>\chi
+\]
+for large \(N\). If \(m\ge N^u\), then
+\(a\ge u-\log_N2>u-\delta\); the fixed full-square
+margin likewise absorbs a dyadic rounding of \(\nu\).
+The endpoints \(A,B_*,\nu\) may be assigned to the
+closed divisor ranges, and the gap between \(A\) and
+\(B_*\) is open. After the actual pair \(o,e\) is chosen,
+there are only logarithmically many factor-size boxes
+in each variable. No enumeration of all subset choices
+enters the analytic estimate.
+
+\subsection{Exact cuts and the zero phase of the two switches}
+\label{sec:core08-exact-switched-zero}
+
+\begin{lemma}[Finite Fourier separation of log cuts]
+\label{lem:core08-integer-log-cuts}
+Fix the number of positive integer variables, an upper bound
+\(X^C\) for them, and a finite set of integer powers.
+The joint indicator of any fixed finite collection of
+comparisons between such products can
+be expressed as a sum of products of one-variable factors of
+modulus at most one. The sum of the absolute coefficients is
+\(O((\log(2X))^C)\), with an exponent and constant depending
+on the number and heights of the comparisons. Strict and
+nonstrict comparisons are both allowed. The constants in the
+products may vary through positive integers of polynomial
+height. In particular this applies to common product intervals
+and rational affine inequalities in the logarithms.
+\end{lemma}
+
+\begin{proof}
+Clear fixed denominators, move negative powers across the
+inequality, and write one comparison as
+\(\prod_i n_i^{a_i}\le\prod_i n_i^{b_i}\), putting constant
+factors among the \(n_i\). Both products are integers at
+most \(X^{C_1}\) for a fixed \(C_1\).
+Unequal products have logarithms separated by
+\(\gg X^{-C_1}\). Use \(L=\lceil X^{C_1+2}\rceil\)
+and put \(j_i=\lfloor L\log n_i\rfloor\).
+The error of \(\sum_i(a_i-b_i)j_i\) as an approximation
+to \(L\log(\prod_i n_i^{a_i-b_i})\) is at most
+\(A=\sum_i|a_i-b_i|\).
+For equal products the sum is in \([-A,A]\). For unequal
+products it has the correct sign and absolute value
+larger than \(A+1\) for sufficiently large \(X\).
+Thus the nonstrict test is the integer interval
+\(\sum_i(a_i-b_i)j_i\le A\), and the strict version is
+\(\sum_i(a_i-b_i)j_i<-A\), inside the fixed range of this
+sum. On a cyclic group larger than twice that range,
+the indicator of the interval has normalized Fourier
+coefficient sum \(O(\log(2X))\), by the geometric-series
+formula. Each Fourier phase factors in the separate
+\(n_i\). Multiplying the expansions for the finite list
+of comparisons proves the assertion. Integer endpoints
+of a given real product interval are obtained before
+applying this argument.
+\end{proof}
+
+\begin{lemma}[Zero phase with the actual switched cuts]
+\label{lem:core08-switch-bv}
+Let \(\mathcal V\) be the multiset of products of distinct
+primes \(rst\) in one dyadic box \(r\sim R,\ s\sim S,\
+t\sim T\). Allow any fixed number of common log comparisons
+as in Lemma~\ref{lem:core08-integer-log-cuts}, including
+a common product interval. Use \(M=RS\), and suppose some
+fixed \(\epsilon>0\) gives
+\[
+      M,T\ge X^\epsilon,\qquad MT\ll X,\qquad
+                    D_0\le (MT)^{1/2}X^{-\epsilon}.
+\]
+All three sizes are of polynomial height in \(X\).
+For each fixed \(A,C>0\),
+\[
+ \sum_{d\le D_0}\tau(d)^C\max_{(a,d)=1}
+ \left|\#\{v\in\mathcal V:v\equiv a\bmod d\}
+        -\frac{\#\{v\in\mathcal V:(v,d)=1\}}{\varphi(d)}
+ \right|\ll_{A,C,\epsilon} \frac{X}{(\log(2X))^A}.
+\]
+The conditions may depend on \(X\) but are common to the
+progressions in the row. This applies to the two ordered
+triple sets with their exact largest-prime cells at the
+fixed-power product cutoff \(v\ge X^{1-10^{-5}}\),
+including join with a fixed physical modulus.
+\end{lemma}
+
+\begin{proof}
+For each unit class use character orthogonality and remove
+the principal character. Every remaining character modulo
+\(d\) is induced by a unique primitive character \(\chi^*\)
+of conductor \(q>1\), with \(d=q l\).
+The sum for that character is the primitive sum with
+\((rst,l)=1\); the primitive character itself checks
+coprimality with \(q\). Both \(\tau(ql)^C\le
+\tau(q)^C\tau(l)^C\) and
+\(\varphi(ql)\ge\varphi(q)\varphi(l)\) hold without
+coprimality between \(q\) and \(l\).
+We use the resulting positive sum with weight
+\(\tau(q)^C\tau(l)^C/(\varphi(q)\varphi(l))\).
+The sum over \(l\) of \(\tau(l)^C/\varphi(l)\)
+is logarithmically bounded, by the Euler product
+over prime factors of \(l\).
+
+First take \(q\le(\log(2X))^{B_0}\), where \(B_0\)
+will be chosen large. For fixed \(r,s\), every comparison
+as a condition on \(t\) is an interval, an empty set
+or the whole set, since it is a linear inequality
+in \(\log t\). Their intersection with the dyadic
+\(t\)-box and the ordinary product interval is again
+an interval. Before imposing \((t,l)=1\), the
+Siegel--Walfisz theorem bounds the prime \(t\)-sum
+by \(O_K(T(\log(2X))^{-K})\) for every fixed \(K\),
+uniformly in this interval. Deleting the possible
+prime \(t\)-divisors of \(l\) costs \(O_\epsilon(1)\),
+since \(t\ge X^\epsilon\).
+After summing the \(O(M)\) choices of \(r,s\), take
+\(K\) large enough to pay the character counts,
+divisor factors on \(q\) and the extra \(l\)-sum.
+This pays these conductors at the required scale.
+
+For larger \(q\), use the finite Fourier expansion
+of the exact cuts from Lemma~\ref{lem:core08-integer-log-cuts}.
+Its coefficients are common to \(q,l\).
+For one Fourier term and fixed \(l\), write the separated
+primitive sum as
+\[
+   \left(\sum_{t\sim T}A_t\chi^*(t)\right)
+   \left(\sum_{m\sim M}^{*}B_m\chi^*(m)\right),
+   \qquad m=rs .
+\]
+Here \(A_t\) is bounded by one on primes \(t\) coprime
+to \(l\), and the star denotes an interval of length
+\(O(M)\) containing all products of the short pair.
+The coefficient \(B_m\) is bounded by \(\tau(m)\) and
+vanishes if \((m,l)>1\). These facts remain true when
+ordering or separate prime restrictions are included.
+The two squared coefficient sums are \(O(T)\) and
+\(O(M(\log(2X))^3)\).
+
+In a block \(q\sim Z\), use the multiplicative large sieve
+\cite{montgomery-vaughan-large-sieve} and Cauchy--Schwarz.
+After scaling by \(1/\varphi(q)\) in place of \(q/\varphi(q)\),
+the sum with the additional divisor factor is at most
+\[
+ \ll_{\epsilon'} MT\,(\log(2X))^2 Z^{\epsilon'}
+   \left(\frac1Z+\frac1{\sqrt T}+\frac1{\sqrt M}
+                           +\frac Z{\sqrt{MT}}\right)
+\]
+for arbitrarily small fixed \(\epsilon'>0\).
+The multiplicative sieve here follows from the additive
+large sieve on the reduced fractions \(a/q\), by the
+primitive Gauss-sum identity and character orthogonality
+on the unit classes. The first term saves an arbitrary
+logarithmic power by the choice of \(B_0\); the remaining
+terms save fixed powers by the size hypotheses, after
+decreasing \(\epsilon'\).
+The dyadic \(Z\)-sum, the bounded coefficient sum for the
+cuts and the \(l\)-sum can all be paid by these margins.
+This proves the estimate.
+
+For the switches, take \(X=N\) and retain a dyadic triple
+box only if it meets \(N^{1-10^{-5}}\le v<N\).
+Then \(MT\gg N^{1-10^{-5}}\), and the two legs have
+fixed positive power height. The cell level \(N^B\)
+has \(B\le.498\), so \(N^B/(MT)^{1/2}\ll
+N^{-.001995}\). A fixed physical modulus multiplies
+the permitted level by a fixed factor and is absorbed
+by the same strict margins.
+\end{proof}
+
+When only the full switched mass is desired at zero phase,
+the restriction \((v,d)=1\) in the principal term can be
+removed at a total cost \(O(N^{1-\gamma+o(1)})\) if every
+prime factor of the distinct ordered triples is at least
+\(z=N^\gamma\). Indeed a fixed prime \(\ell\ge z\) divides
+at most \(O(N/\ell)\) of the products, since each product
+has a unique increasing triple representation. The sum of
+the reciprocal totient weights over \(d\) divisible by
+\(\ell\) is \(\ll(\log(2N))^C/(\ell-1)\) for some fixed
+\(C\), even with a fixed divisor weight.
+Summing over \(\ell\) gives the claimed cost.
+
+\begin{lemma}[Volume of each true switched cell]
+\label{lem:core08-switch-volume}
+Put \(\gamma=.082\), \(b=.332\), and let \(J\subseteq
+[b,1-\gamma-b]\) be one fixed interval of relative
+largest-prime exponents \(t_0=\log t/\log v\), \(v=rst\).
+Use the increasing triple domains
+\[
+ \mathcal V_1=\{N^\gamma\le r<N^b\le s<t\},\qquad
+ \mathcal V_2=\{N^b\le r<s<t\}
+\]
+on \(N^{1-10^{-5}}\le v<N\), restricting \(t_0\) to \(J\).
+Each of their masses is
+\[
+ \frac{N}{\log N}
+       \left(\int_J \frac{Q_j(t_0)}{t_0}\,dt_0+o(1)\right).
+\]
+Here \(Q_j(t_0)\) integrates \(1/[u(1-t_0-u)]\)
+on, respectively,
+\[
+ [\max(\gamma,1-2t_0),\,\min(b,1-b-t_0)] ,
+ \qquad [\max(b,1-2t_0),\,(1-t_0)/2].
+\]
+An interval whose right endpoint is at or below its left
+contributes zero.
+\end{lemma}
+
+\begin{proof}
+The increasing prime triple for a given \(v\) is unique.
+Thus reducing the count to \(N/(\log N)^2\le v<N\) changes
+it by \(O(N/(\log N)^2)\). In this range
+\(\log v/\log N=1+o(1)\) uniformly. With
+\(u=\log_N r\), \(t_1=\log_N t\), the middle exponent
+is \(1-u-t_1+o(1)\) and \(t_0=t_1+o(1)\).
+Take a fixed \(\delta>0\).
+Away from the \(\delta\)-neighborhoods of the finitely many
+bounding lines, all the inequalities for \(s\) are fulfilled
+for \(N/(rt(\log N)^2)\le s<N/(rt)\) if the pair \((u,t_1)\)
+is in the indicated polygon. Outside the polygon and its
+neighborhood there are no contributions, for sufficiently
+large \(N\).
+For pairs in the interior, use the prime number theorem on
+that interval, uniformly because its upper endpoint is
+at least \(N^{c_1}\) for a fixed \(c_1>0\).
+The prime count is
+\[
+ (1+o(1))\,\frac{N}{rt \log N\, (1-u-t_1)} .
+\]
+For any contributing boundary pair one still has
+\(N/(rt)\ge N^\gamma\), so the same expression with a fixed
+constant bounds the prime count.
+On any fixed \([u_0,u_1]\subset(0,1)\) the harmonic prime
+measure in \(u=\log_N r\) tends to \(du/u\) by Mertens'
+prime sum. The corresponding product measures in
+\((u,t_1)\) converge on the fixed polygons and their
+fixed neighborhoods, whose line boundaries have zero
+measure. The integrand \(1/(1-u-t_1)\) is bounded on all
+contributing regions. The total bound for the boundary
+pairs, divided by \(N/\log N\), is therefore
+\(O(\delta)+o(1)\). Let \(N\) tend to infinity and then
+\(\delta\) to zero. The inequalities
+\(s\le t\), \(s\ge N^b\) in the first domain, and
+\(r\le s\) in the second give exactly the inner endpoints
+in the statement.
+\end{proof}
+
+\subsection{The Vaughan transfers on the actual supports}
+\label{sec:core08-rosser-vaughan}
+
+Use the reflected phase \(g_N\) and the finite-height and circle
+Gowers hypotheses of Theorem~6.1.
+The strict Type~I estimate of
+Theorem~5.1 is available at any
+fixed level below one by choosing its number of windows.
+Throughout, \(\tau(k)\) is the divisor function and \(x\sim X\)
+means \(X\le x<2X\).
+
+Here is the arithmetic input required from the Rosser support.
+Let \({\cal K}\) be a set of squarefree \(k<N^D\) with
+\((k,N)=1\), where \(0<D<1/2\). Choose \(0<\kappa_0<1/3\).
+For the large moduli \(k>N^{\kappa_0}\), use constants
+\[
+ \begin{gathered}
+ 0<u<A<B_*<\min(\kappa_0,\nu),\qquad
+ D<\nu<v<(1+\chi)/2<1,\qquad
+ 0<\delta<u/2,\\
+ u+v+D<1,\qquad 3B_*<\chi,\qquad
+ 2B_*-A+D<1,\qquad B_*-A<v .
+ \end{gathered}
+\]
+For every short exponent \(a\in[u-\delta,A]\cup[B_*,\nu]\)
+and each such actual modulus, the divisor selection supplies
+\(k=oe\) with
+\begin{equation}\label{eq:core08-vaughan-routing}
+ \log_N e\ge\delta,\qquad
+ \log_N o+\delta\le a,\qquad
+ 2\log_N k-\log_N o+\delta\le\chi-a .
+\end{equation}
+For applications involving deleted factors use this same
+selection for every survivor in the relevant support family.
+The logarithmic conditions are on the actual factors; the
+dyadic scales will use a smaller fixed margin.
+
+\begin{proposition}[Prime transfer from a divisor selection]
+\label{prop:core08-rosser-vaughan}
+Under these hypotheses, for every fixed \(C\ge0\) one has
+\begin{equation}\label{eq:core08-rosser-prime-transfer}
+ \sum_{k\in{\cal K}}\tau(k)^C
+ \left|
+ \sum_{\substack{p\in I_k,\ p\ {\rm prime}\\p\equiv N\ (k)}}
+   g_N(p)e(\xi_kp)\right|\ll N^{1-c}
+\end{equation}
+for some \(c>0\), uniformly in \(N\) and the independent
+intervals \(I_k\subset[1,N-1]\) and real twists \(\xi_k\).
+Each summand may also have an independently chosen test
+\((p,C_k)=1\) for \(1\le C_k\le N^{C'}\), \(C'\) fixed.
+If the support hypothesis includes the survivors under
+arbitrary prime deletions, the estimate also holds with
+the progression indicator replaced by
+\[
+ \prod_{\ell\mid k}
+   \left({\bf1}_{p\equiv N\ (\ell)}
+          -\frac{{\bf1}_{(p,\ell)=1}}{\ell-1}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Write \(\chi_1=(1+\chi)/2\) and first use \(\Lambda(n)\)
+in place of the prime indicator. Intersect every \(I_k\)
+with \([N^{\chi_1},N-1]\). The discarded terms cost
+\(N^{\chi_1+o(1)}\) in the summed absolute value: each
+\(k\) occurring at \(n<N\) divides the positive integer
+\(N-n\), so both the number of moduli and their divisor
+weights are \(N^{o(1)}\) at a fixed \(n\). We use this
+retained size range in both decompositions below.
+
+\paragraph{Vaughan's identity and the Type~I interface.}
+For \(Y\ge1\) subscripts such as \(\le Y\) denote a
+literal restriction of the arithmetic function.
+With convolution on the positive integers,
+\begin{equation}\label{eq:core08-vaughan-identity}
+ \Lambda
+  = \Lambda_{\le V}+\mu_{\le U}*\log
+    -\mu_{\le U}*\Lambda_{\le V}*1
+    +\Lambda_{>V}*(\mu_{>U}*1).
+\end{equation}
+Indeed \(\log=\Lambda*1\) and \(\mu*1\) is the convolution
+identity, so the last three terms sum to \(\Lambda_{>V}\).
+In the two Type~I parts the free factor has weight
+\(\log(n/d_0)\) or \(1\), where the fixed divisor \(d_0\)
+is at most \(U\) or \(UV\), respectively. Their coefficients
+at \(d_0\) have size at most \(\tau(d_0)\log N\);
+for the second part the coefficient is
+\(-\sum_{ab=d_0,\ a\le U,\ b\le V}\mu(a)\Lambda(b)\).
+
+We describe the summation rule for these and the later
+Type~I terms. Take the triangle inequality inside each
+modulus before grouping the fixed divisors. A term with
+\(d_0\mid n\) can be nonempty only when \((d_0,k)=1\),
+since \((k,N)=1\). The two congruences then give one
+actual residue class modulo \(d_0k\).
+For the later terms the identical rule uses \(md_1\)
+in place of \(d_0\), and the period is \(md_1k\).
+In either case the residue is allowed to be arbitrary
+in the Type~I estimate. Writing each period \(q\) in
+these ways costs at most \(\tau(q)^{O(1)}\) presentations.
+The fixed-divisor coefficients, including the later
+weight at \(m\), are also bounded by a fixed divisor
+power of \(q\) times logarithms.
+
+On \(n\ge d_0\) or \(n\ge md_1\), partial summation
+removes the free logarithm at cost \(O(\log N)\) and
+a supremum over subintervals. Every such interval
+inside \([0,N-1]\) is a discrete Fourier combination of
+characters on \(\mathbb Z/(2N)\), with absolute
+coefficient sum \(O(\log(2N))\) by a geometric sum.
+Its effect is therefore bounded by the supremum over
+the additive twist on the full \(N\)-point interval.
+Taking maxima of these bounds over the presentations
+of \(q\), and then summing over \(q\), is exactly the
+arbitrary-residue estimate
+of Theorem~5.1. In particular, whenever
+the period bound has a fixed power margin below \(N\),
+the entire Type~I contribution has a power saving.
+This argument permits independent \(I_k,\xi_k\), with
+no assumption on a common signed coefficient over \(k\).
+
+\paragraph{Small moduli and the first large-modulus split.}
+Choose \(\kappa_0<u_1<(1-\kappa_0)/2\).
+For \(k\le N^{\kappa_0}\) take \(U=V=N^{u_1}\) in
+\eqref{eq:core08-vaughan-identity}.
+The small Mangoldt term is empty in the retained range
+(or costs \(N^{u_1+o(1)}\) by the same divisor count).
+The two Type~I periods are at most \(N^{2u_1+\kappa_0}\).
+In the last term write \(n=mr\) with the coefficients
+\begin{equation}\label{eq:core08-true-long-mangoldt}
+ {\cal B}_U(m)=\sum_{\substack{d\mid m\\d>U}}\mu(d),
+ \qquad \Lambda(r){\bf1}_{r>V}.
+\end{equation}
+Nonzero contributions have \(m>U\), \(r>V\).
+Split into dyadic boxes \(m\sim M,r\sim R\).
+Their minimum scale is at least \(N^{u_1}/2\), and a
+fixed \(\eta<1\) with \(\eta u_1>\kappa_0\) gives the
+hypothesis of Theorem~6.1.
+Divide the coefficients in \eqref{eq:core08-true-long-mangoldt}
+by their uniform \(N^{o(1)}\) bounds before applying that
+theorem. Restoring these bounds costs \(N^{o(1)}=T^{o(1)}\)
+for \(T=\min(M,R)\) here. The product interval is the
+retained \(I_k\), the residue is the unit \(N\bmod k\),
+and the twist is \(\xi_k\).
+
+For \(N^{\kappa_0}<k<N^D\) take \(U=N^u,V=N^v\).
+The small Mangoldt term is again empty, and the first
+two Type~I periods are at most \(N^{u+v+D}\).
+In the last term keep the literal coefficients
+\eqref{eq:core08-true-long-mangoldt}.
+On a nonempty dyadic box put \(a=\log_N M\),
+\(b=\log_N R\). Since \(n\ge N^{\chi_1}\) and
+\(n<4MR\), one has \(a+b\ge\chi\) for all sufficiently
+large \(N\). Also \(a\ge u-o(1)\) and \(b\ge v-o(1)\).
+If \(\min(a,b)>\nu\), apply the unit full-square estimate
+with \(\eta\nu>D\), again dividing out the \(N^{o(1)}\)
+coefficient bounds. Thus when a short scale needs further
+treatment, it is \(a\le\nu\) and the long variable is the
+one carrying the actual \(\Lambda(r)\) in
+\eqref{eq:core08-true-long-mangoldt}.
+
+\paragraph{Using the actual divisor in a nested box.}
+For \(a\in[u-\delta,A]\cup[B_*,\nu]\) assign a single
+divisor pair \(o,e\) to each \(k\) by
+\eqref{eq:core08-vaughan-routing}, depending on the
+fixed short dyadic box and \(k\).
+If \(\kappa=\log_N k\) and \(\gamma_o=\log_N o\),
+then \(\log_N(oe^2)=2\kappa-\gamma_o\le b-\delta\).
+Also \(e\ge N^\delta\), \(o\le MN^{-\delta}\).
+After subdividing \(o,e\) dyadically these are the
+conditions of Theorem~7.1
+with \(X=N\) and, for instance, \(\varepsilon=\delta/2\)
+for large \(N\). The long coefficient in
+\eqref{eq:core08-true-long-mangoldt} is independent of
+both \(o\) and \(e\), so in particular is shared over
+the inner factor. The interval and additive twist
+are independent data for each actual pair \(o,e\).
+To get the sum of absolute values, multiply each
+chosen pair's summand by the conjugate of its phase
+at the resulting per-modulus sum, times \(\tau(k)^C\).
+The theorem is uniform over these coefficients, and
+\(\tau(oe)^C\le\tau(o)^C\tau(e)^C\).
+This is the elementary dual formula for the \(\ell^1\)
+norm in \(k\), using one pair per modulus and box.
+
+\paragraph{The second Vaughan decomposition in the bridge.}
+It remains to treat \(A<a<B_*\).
+Choose \(\omega>0\) so small that
+\[
+ B_*-A+\omega<v,\qquad 2B_*-A+D+2\omega<1,
+\]
+and put \(w=B_*-a+\omega\), \(W=N^w\).
+Apply \eqref{eq:core08-vaughan-identity} to the
+\(\Lambda(r)\) in \eqref{eq:core08-true-long-mangoldt},
+with both cutoffs \(W\). The factor \(r>N^v\) remains
+a restriction on \(r\), so \(\Lambda_{\le W}(r)\) is
+empty. The original \(r\)-interval
+\([R,2R)\cap(V,\infty)\) has integer endpoints
+\(r_-\le r\le r_+\) when nonempty.
+These are common to the moduli in the box.
+All modulus-dependent interval cuts remain on the
+product \(n\) in the retained \(I_k\).
+
+In each new Type~I term fix \(m,d_1\), with \(d_1\le W^2\).
+The \(r\)-interval becomes the exact interval
+\([mr_-,mr_+]\) on \(n\). The CRT period is \(md_1k\)
+as above. Its exponent is at most
+\[
+ a+2w+D+o(1)=2B_*-a+D+2\omega+o(1)
+             \le 2B_*-A+D+2\omega+o(1)<1 .
+\]
+Thus both new Type~I terms have the required fixed
+margin. The outside factor \({\cal B}_U(m)\) only
+changes the divisor power at that period.
+
+In the last term of the second identity write \(r=st\),
+with coefficients \({\cal B}_W(s)\) and
+\(\Lambda(t){\bf1}_{t>W}\). Both factors exceed \(W\).
+Use dyadic boxes \(s\sim S,t\sim T\), keeping those
+that meet the original \(r\)- and product supports.
+The condition \(r_-\le st\le r_+\) is an exact
+separated Fourier sum by
+Lemma~\ref{lem:core08-integer-log-cuts}, with absolute
+coefficient sum \(O(\log N)\).
+In this case one can use the two integer coordinates
+\(\lfloor L_0\log s\rfloor,\lfloor L_0\log t\rfloor\)
+with \(L_0=\lceil N^6\rceil\). Their sum differs from
+\(L_0\log(st)\) by less than two. The integer product
+lies on the proper side of both half-integer thresholds
+\(r_- -1/2,r_++1/2\) with logarithmic distance
+\(\gg N^{-1}\). Hence the exact logarithmic interval
+test is unaffected by this rounding. The Fourier coefficients
+are common to the moduli, so we take the triangle inequality
+over the Fourier indices before applying the per-modulus bounds.
+At each Fourier index its two characters are factors in \(s\) and \(t\);
+the original multiplier \(e(\xi_k mst)\) is unchanged
+as a product twist.
+
+Join the factor of smaller dyadic scale, say \(s\), to
+\(m\). Ties can be assigned in advance. The coefficient
+at \(x=ms\) is the sum over its ordered factorizations
+in the two fixed boxes, with the weights
+\({\cal B}_U(m){\cal B}_W(s)\) times the Fourier character
+of \(s\). If \(t\) is joined to \(m\), its Mangoldt
+weight is used instead. In both cases this coefficient
+and the ungrouped coefficient are independent of \(k\).
+They remain divisor-bounded up to a logarithm.
+Split the grouped product \(x\) into at most two
+dyadic sizes, and compare the resulting two actual
+scales. The grouped exponent is at least \(a+w-o(1)\),
+and the other is at least \((\chi-a)/2-o(1)\).
+Indeed \(s,t>W\), and in a nonempty original box
+\(8MST\ge N^{\chi_1}\). Thus both new scales exceed
+\(N^{B_*}\) by a fixed exponent margin, using
+\(3B_*<\chi\) and the choice of \(\omega\).
+Their exponents still sum to at least \(\chi\).
+If their minimum exceeds \(\nu\) use the unit
+full-square bound. Otherwise use the high range of
+\eqref{eq:core08-vaughan-routing} for the new smaller
+scale and apply the nested theorem, with the variables
+interchanged if necessary. The literal interval
+condition on \(n=mst\) stays in \(I_k\) throughout,
+and both coefficients qualify whichever is the long
+one. In particular the divisor assignment is made only
+after the grouped dyadic scales have been fixed.
+
+The number of dyadic boxes in either decomposition is
+polylogarithmic. The fixed-power parameter margins make
+the savings uniform in those boxes. Adding the Fourier
+cost and the \(N^{o(1)}\) coefficient costs preserves a
+power saving. Since a nonempty product box has scale
+product \(O(N)\), this proves the Mangoldt estimate
+\(O(N^{1-c})\) in the retained intervals.
+
+\paragraph{Primes, unit masks, and deleted factors.}
+Prime powers of exponent at least two contribute
+\(N^{1/2+o(1)}\), again counting only divisors of \(N-n\)
+at each power. Partial summation removes \(\log p\);
+the estimates are uniform over independent interval
+endpoints, so taking an interval supremum separately
+in each modulus is allowed. This proves
+\eqref{eq:core08-rosser-prime-transfer}.
+
+The unit test \((p,C_k)=1\) can be imposed at this point.
+It removes only \(O_{C'}(\log N)\) primes per modulus,
+with total cost \(N^{D+o(1)}\). In particular it does
+not enter either Vaughan leg as a coefficient depending
+on \(k\). An equivalent earlier treatment would use
+\({\bf1}_{(n,C_k)=1}=\sum_{d\mid C_k}\mu(d)
+d^{-1}\sum_{j\bmod d}e(jn/d)\) and the independent
+additive-twist maxima, at total factor \(N^{o(1)}\).
+
+Finally, for squarefree \(k\) expand the primitive product as
+\[
+ \sum_{c\mid k}\frac{\mu(c)}{\varphi(c)}
+           {\bf1}_{(p,c)=1}\,{\bf1}_{p\equiv N\ (k/c)} .
+\]
+Fix \(c\) before invoking the estimate. Its survivor
+\(k'=k/c\) determines \(k=ck'\) uniquely, and all chosen
+data on the resulting family may be indexed by \(k'\).
+The extra unit test is \((p,cC_{ck'})=1\), of polynomial
+height in \(N\). The survivor family has the stated
+support hypothesis and \(\tau(ck')^C=\tau(c)^C\tau(k')^C\).
+The resulting sum of absolute deletion weights is
+\(\sum_{c\le N^D}\mu(c)^2\tau(c)^C/\varphi(c)
+\ll(\log(2N))^{O_C(1)}\), by the prime Euler product.
+It preserves the power saving and proves the primitive
+version.
+\end{proof}
+
+\paragraph{Fixed numerical margins in the Chen application.}
+For the fixed \(.499\) parameters in
+\eqref{eq:core08-fixed-499}, all three analytic thresholds
+lie in the stated ranges. The bridge Type~I exponent is
+\(.9951\), and one may take the full-square level
+\(\eta=.9998\).
+
+\begin{corollary}[Transfer on both actual Rosser supports]
+\label{cor:core08-both-weights}
+Fix \(D<1/2\) and \(Q_*<1/3\). Consider actual upper
+or lower words at level \(N^D\), with the largest
+prime designated for a nonempty lower word, or an upper
+word at level \(N^D/q\) with a distinguished prime.
+Use only the supports and prime designations of
+Lemma~\ref{lem:core08-rosser-gaps}, with \(Q\le Q_*\),
+and allow all their factor deletions. The estimates
+of Proposition~\ref{prop:core08-rosser-vaughan} hold
+uniformly for these families.
+\end{corollary}
+
+\begin{proof}
+Use Lemmas~\ref{lem:core08-rosser-gaps} and
+\ref{lem:core08-nested-divisors} with their fixed
+parameter choices. If \(D\le\kappa_0\), only the
+small-modulus argument of the proposition is used.
+In the large-modulus branch its three routing
+inequalities are exactly \eqref{eq:core08-both-divisors}.
+The gap proof applies to the actual survivor, so
+all unit masks and primitive product expansions of
+the proposition remain within the same family.
+\end{proof}
+
+
+
+% Core section 8 insert. Mathematical baseline: v1.01,
+% cor:chen-full-rosser-digital-chen and eq:chen-weighted-TV.
+% Iwaniec, Acta Arith. 36 (1980), 171--202, doi:10.4064/aa-36-2-171-202.
+% Motohashi, Proc. Japan Acad. 52 (1976), 273--275, doi:10.3792/pja/1195518296.
+% The companion zero-phase lemmas are lem:core08-switch-bv and
+% lem:core08-switch-volume.
+% Replay from the project research-record directory, Python standard library:
+% python -E -s -B -X utf8 check_chen_both_rosser_budget.py
+% python -E -s -B -X utf8 check_chen_full_square_budget.py
+% Both were rerun. The second is the historical .00521 calculation.
+% Audit boundary: the pointwise and rational checks do not certify the
+% fixed-target Type I, reflected Gowers or nested CRT inputs. The Claude
+% v0.37 review used the historical calculation and explicitly left parts
+% of those upstream proofs outside its scope.
+
+\subsection{The two true switches and the Chen bracket}
+\label{sec:core08-chen-budget}
+
+Let \(N\) be even, \(g\ge1\) be fixed and \(b\bmod g\) satisfy
+\((b(N-b),g)=1\). Take
+\[
+ \gamma=.082,\quad \upsilon=.332,\quad D=.499,\quad
+ z=N^\gamma,\quad y=N^\upsilon,\quad P_*=N^{10^{-5}}.
+\]
+For a real threshold \(a\), write \(P(a)=\prod_{\ell<a,\,\ell\nmid Ng}\ell\),
+over primes \(\ell\), and set
+\[
+ V_{N,g}(a)=\prod_{\ell\mid P(a)}(1-1/(\ell-1)),\qquad
+ {\cal L}_{N,g}=\frac{NV_{N,g}(z)}{\varphi(g)\log N}.
+\]
+For a level \(L\), let \(\lambda^\pm_{L,a}\) be the cubic
+Rosser weights on \(P(a)\). They equal \(\mu(d)\) for legal
+descending squarefree words \(d=p_1\cdots p_j\). The tests
+\(p_1\cdots p_{i-1}p_i^3<L\) are imposed at odd slots for the
+upper weight and even slots for the lower weight. The empty word
+has weight one. The strict test is equivalent to the nonstrict
+integer bound \(\lceil L\rceil-1\).
+Put \(U_{L,a}(v)=\sum_{d\mid(v,P(a))}\lambda^+_{L,a}(d)\) and
+\(L^-(v)=\sum_{d\mid(v,P(z))}\lambda^-_{N^D,z}(d)\).
+These are the pointwise upper and lower bound polynomials of
+\cite[\S3, \S4 and Theorem~1]{iw-cubic-linear-sieve}.
+Taking \(q=p_1\) out of a nonempty lower word shifts the parity
+and divides the level by \(q\). In particular,
+\begin{equation}\label{eq:core08-lower-word-split}
+ L^-(v)=1-\sum_{\substack{q\mid v\\q\in{\cal P}(z)}}U_{N^D/q,q}(v),
+ \qquad {\cal P}(z)=\{\ell:\ell\mid P(z),\ \ell\text{ prime}\}.
+\end{equation}
+The summand for the least sifting prime of a nonrough \(v\) is one.
+All the upper polynomials are nonnegative. For the distinguished
+prime term put
+\[
+ W(v)=\sum_{\substack{z\le q<y,\ q\ {\rm prime}\\q\nmid Ng,\ q\mid v}}
+                      U_{N^D/q,z}(v).
+\]
+Its modulus \(qd\) specifies \(q\) uniquely, because every
+prime of \(d\) is below \(z\).
+
+For switches put \(v=rst<N\), with \(r,s,t\) distinct primes, in
+one of the two ordered domains
+\begin{equation}\label{eq:core08-two-switch-domains}
+ {\cal T}_1:\ z\le r<y\le s<t,\qquad
+ {\cal T}_2:\ y\le r<s<t .
+\end{equation}
+Use the actual restriction \(v\ge N/P_*\).
+Partition \([\upsilon,1-\gamma-\upsilon]\) into \(12000\)
+equal cells, with shared endpoints assigned to one cell.
+For a cell \(J=[\tau_-,\tau_+]\) of \(\log t/\log v\), set
+\[
+ a_J=\min(\tau_-,1-\tau_+),\qquad
+ B_J=\min(.498,.998a_J).
+\]
+For \(n=N-v\), define \(U_{j,N}(n)=U_{N^{B_J},\,N^{B_J/3}}(n)\)
+on the \(j\)-th retained switch support and zero elsewhere.
+The ordered triple and cell are unique for every \(v\) involved.
+Write \(P_N(n)\) for the indicator that \(1\le n<N\),
+\(n\) is prime and \(n\nmid N\), and put
+\[
+ \big(L_N^-(n),W_N(n),U_N^+(n)\big)
+ =P_N(n)\big(L^-(N-n),W(N-n),U_{N^D,z}(N-n)\big).
+\]
+Before restriction to \(n\equiv b\bmod g\), set
+\begin{align}
+ S_N^{\rm Ch}&=L_N^--\tfrac12 W_N-\tfrac12 U_{1,N}-U_{2,N},
+                                      \label{eq:core08-chen-signs}\\
+ V_N^{\rm Ch}&=2U_N^+-L_N^-+\tfrac12 W_N+\tfrac12 U_{1,N}+U_{2,N}.
+                                      \notag
+\end{align}
+Subscript \(b\) denotes the restriction, and \(M_b(Q)=\sum_nQ_b(n)\).
+The pointwise sieve comparisons give \(|S_b^{\rm Ch}|\le V_b^{\rm Ch}\).
+
+\begin{lemma}[Pointwise comparison]\label{lem:core08-pointwise}
+For \(0\le C(n)\le1\), let \(R_b(C)\) be the sum of \(C(n)\) over
+representations \(N=n+(N-n)\) in the class \(b\), with \(n\) prime
+and \(N-n\) having at most two prime factors counted with
+multiplicity, all at least \(z\). Then
+\[
+ \sum_n C(n)S_b^{\rm Ch}(n)-O(N/P_*+N^{1-\gamma}+N^{.166})
+ \ \le R_b(C)\
+ \le \sum_n C(n)U_b^+(n)+O(\log N).
+\]
+\end{lemma}
+
+\begin{proof}
+On the prime support with \(n\nmid N\), the two arguments are
+coprime to \(N\). Membership in the class \(b\) makes them units
+modulo \(g\). Thus \((v,P(z))=1\) here is exactly the required
+roughness. Equation~\eqref{eq:core08-lower-word-split} gives
+\(L^-(v)=1\) on rough \(v\) and \(L^-(v)\le0\) otherwise.
+On a rough \(v\), \(W(v)\) counts its distinct prime factors in
+\([z,y)\). Two such factors already make \(L^--W/2\le0\).
+For squarefree \(v\), at least four prime factors and at most
+one below \(y\) contradict \(\gamma+3\upsilon>1\).
+Hence among squarefree rough nonrepresentations the only positive
+base weights are \(1/2\) and \(1\) on the two domains in
+\eqref{eq:core08-two-switch-domains}. Repeats cost at most
+\(\sum_{\ell\ge z}N/\ell^2\ll N^{1-\gamma}\), because the base
+weight is at most one. If a genuine switched triple is dropped,
+its product is \(<N/P_*\) or its complementary prime \(n\)
+is below the cell threshold \(N^{B_J/3}\le N^{.166}\).
+On the remaining genuine triples \(U_{j,N}(n)=1\),
+and on all other points \(U_{j,N}(n)\ge0\). Uniqueness of the
+triple bounds both exceptions by the number of their integer
+arguments. The upper polynomial \(U_N^+\) covers all rough
+representations on its prime support, including repeated
+factors. At most \(\omega(N)\) primes were omitted.
+\end{proof}
+
+\begin{proposition}[Ordinary masses]\label{prop:core08-ordinary-masses}
+For the same weights, as \(N\) runs through even integers,
+\[
+ M_b(S^{\rm Ch})\ge(.02385+o(1)){\cal L}_{N,g},
+ \qquad
+ 0\le M_b(V^{\rm Ch}),M_b(U^+)\ll_g {\cal L}_{N,g}.
+\]
+\end{proposition}
+
+\begin{proof}
+Ordinary Bombieri--Vinogradov~\cite{bombieri-large-sieve} applies to the three prime
+polynomials up to the joined levels \(gd\) and \(gqd\),
+at most \(gN^{.499}\). Their original divisor parts are
+units with \(N\) and coprime to \(g\). The main densities are
+\(1/(\varphi(g)\varphi(d))\) and
+\(1/(\varphi(g)(q-1)\varphi(d))\).
+Removing primes dividing \(N\) from these weighted sums
+costs \(N^{o(1)}\) by the divisor bound on \(N-n\).
+The dimension-one model has local density \(1/(\ell-1)\).
+Its product condition is uniform in \(N\), by comparison with
+Mertens and an absolutely convergent \(1+O(\ell^{-2})\)
+correction on odd primes. Apply the model upper and lower
+estimates of \cite[(3.4)--(4.2) and Theorem~1]{iw-cubic-linear-sieve}
+to the two actual Rosser supports. With the usual linear-sieve
+functions \(f,F\), the lower coefficient of
+\(L_N^- -W_N/2\), in units \({\cal L}_{N,g}\), is
+\begin{equation}\label{eq:core08-prime-bracket}
+ f(D/\gamma)-\tfrac12\int_\gamma^\upsilon
+                        F((D-u)/\gamma)\,\frac{du}{u}+o(1).
+\end{equation}
+Here prime Mertens gives the \(q\) integral. The omitted
+\(q\mid Ng\) above \(z\) contribute \(o(1)\) to it.
+The unmarked upper polynomial has ordinary mass \(O_g({\cal L}_{N,g})\).
+
+In cell \(J\), the switched congruence is \(v\equiv N\bmod d\)
+with \(v\equiv N-b\bmod g\), a unit class modulo \(gd\).
+Lemma~\ref{lem:core08-switch-bv} gives the ordinary
+distribution error \(o({\cal L}_{N,g})\) after expansion of the
+true upper polynomial. The main term is the coprime triple mass
+divided by \(\varphi(gd)\). A prime factor of \(gd\) that is
+present in a triple must be \(\ge z\), and the number of such
+factors is bounded. Each loses at most \(N/z\) products.
+After summing \(1/\varphi(gd)\) the resulting error is
+\(O_g((N/z)\log N)\). Write \((u,1-u-\tau,\tau)\) for the three exponents on the
+product boundary. The allowed intervals in \(u\) are
+\[
+ \begin{split}
+ I_1(\tau)&=[\max(\gamma,1-2\tau),
+                         \min(\upsilon,1-\upsilon-\tau)],\\
+ I_2(\tau)&=[\max(\upsilon,1-2\tau),(1-\tau)/2].
+ \end{split}
+\]
+An interval with reversed endpoints contributes zero. In \(I_1\)
+the upper bound \(\min(\upsilon,1-\upsilon-\tau)\) already
+ensures \(u\le(1-\tau)/2\).
+Put \(J_j(\tau)=\int_{I_j(\tau)}du/[u(1-\tau-u)]\).
+In units \(N/\log N\) the triple mass of a cell is
+\(\int_J J_j(\tau)\,d\tau/\tau+o(1)\) by
+Lemma~\ref{lem:core08-switch-volume}.
+
+The switched sieve parameter is \(3\). Uniform prime
+Mertens gives
+\[
+ \frac{V_{N,g}(N^{B_J/3})}{V_{N,g}(z)}
+                    =\frac{3\gamma}{B_J}+o(1).
+\]
+Using \(F(3)=2e^{\gamma_{\rm E}}/3\), the weighted switch
+deduction in \eqref{eq:core08-chen-signs}, in units
+\({\cal L}_{N,g}\), is at most
+\begin{equation}\label{eq:core08-switched-bracket}
+ e^{\gamma_{\rm E}}\gamma\int_\upsilon^{1-\gamma-\upsilon}
+        \frac{J_1(\tau)+2J_2(\tau)}{\tau B(\tau)}\,d\tau+o(1),
+ \qquad B(\tau)=B_J\quad(\tau\in J).
+\end{equation}
+The two terms have the same fixed-class factor \(1/\varphi(g)\)
+as the prime polynomials.
+
+Here are rational enclosures after division by \(2e^{\gamma_{\rm E}}\).
+\[
+ \begin{array}{ll}
+ \text{lower Rosser term} & \ge 280704312975/10^{12}\\
+ \text{prime half-penalty} & \le 216991521349/10^{12}\\
+ \text{one-small switch}  & \le 57003682097/10^{12}\\
+ \text{all-large switch}  & \le 9033389/10^{12}.
+ \end{array}
+\]
+For reproducibility, the functions
+\(sF(s)/(2e^{\gamma_{\rm E}})\) and
+\(sf(s)/(2e^{\gamma_{\rm E}})\) have initial values \(1\)
+through \(3\) and \(0\) through \(2\), respectively.
+After these stops, the derivative is the other numerator
+at \(s-1\), divided by \(s-1\). Enclose each integral increment
+on a mesh of step \(1/48000\) by the endpoint numerators and
+opposite endpoint denominators. Use the same number of
+subintervals for the prime half-penalty and round at
+scale \(10^{18}\) in the indicated direction.
+For a switched cell, enlarge \(I_j\) to its endpoint
+envelope \([l,h]\) and put \(c=1-\tau_+\).
+The enlarged primitive is
+\(c^{-1}\log(h(c-l)/(l(c-h)))\). Use \(\tau_-\) in the
+outer denominator. The logarithm is enclosed by the first
+14 terms of \(2\sum_{k\ge0}x^{2k+1}/(2k+1)\) at
+\(x=(v-1)/(v+1)\), where \(v\ge1\) is its argument,
+and the geometric upper bound for the remaining tail.
+Together with \(2e^{\gamma_{\rm E}}>89/25\), the rounded
+table already gives \(0.0238522710584>.02385\).
+The Euler-constant inequality follows from
+\(\gamma_{\rm E}>\sum_{j=1}^{1000}j^{-1}-\log(1001)>\log(89/50)\),
+where the latter comparison uses the same upper bound for
+the logarithm series.
+Keeping the unrounded rationals gives the lower enclosure
+\(23852271065/10^{12}\) in the replay.
+Finally \(L_N^-\le U_N^+\) and \eqref{eq:core08-prime-bracket}
+give \(0\le M_b(L^-)\ll_g{\cal L}_{N,g}\) for large \(N\).
+The upper terms above and the definition of \(V_b^{\rm Ch}\)
+finish the mass bounds.
+\end{proof}
+
+
+\begin{theorem}[Fixed-target digital Chen bound]
+\label{thm:core08-digital-chen}
+Let \(g\ge1\) and \(m_0\ge2\) be fixed. Assume that the
+analytic inputs of Chapters 5--7 hold for each nonzero
+phase \((j_1/m_0,j_2/m_0)\), \(j_1,j_2\bmod m_0\),
+in the Ostrowski system in question.
+For every sufficiently large even \(N\), any admissible
+\(b\bmod g\), and any specified pair of digit classes
+modulo \(m_0\), the number of rough representations in
+those classes with prime leg \(p\equiv b\bmod g\) is at
+least
+\[
+              (.02385+o(1))\,m_0^{-2}\,\mathcal L_{N,g}.
+\]
+The bound is uniform in the classes, with the thresholds
+allowed to depend on the fixed phase inputs.
+\end{theorem}
+
+\begin{proof}
+
+For a prescribed nonconstant phase with the preceding analytic
+inputs, apply Corollary~\ref{cor:core08-both-weights} to each original
+prime polynomial. The three supports are the unmarked upper
+word, the marked word of \(W(v)\), and \eqref{eq:core08-lower-word-split}
+with \(q\) the largest prime of the lower word. A fixed
+physical class may be included by additive completion on the
+prime side. The switches use Theorem~6.1
+with legs \(rs,t\), interchanged digital phases, modulus \(gd\)
+and product interval \([N/P_*,N)\).
+Each shorter leg has exponent at least
+\((1-10^{-5})a_J+o(1)\), and
+\[
+ .999(1-10^{-5})a_J-B_J\ge .00032868332 .
+\]
+Lemma~\ref{lem:core08-integer-log-cuts} separates the tests
+\(t>s\) and \(t^{c-a}\ge(rs)^a\) for a fixed rational cell
+endpoint \(a/c\), with the appropriate strictness.
+The finite Fourier coefficient cost is \(O((\log N)^C)\).
+The factorization of \(rs\) is unique in the ordered pair,
+so \(s\) and all phases attached to its leg depend only on \(rs\).
+This yields power savings for both actual switches, uniformly
+in the target and in each fixed phase under the analytic inputs.
+For a fixed digit modulus \(m_0\) whose nontrivial phases all
+satisfy these inputs, inversion supplies zero-mode factor
+\(m_0^{-2}\). Proposition~\ref{prop:core08-ordinary-masses}
+and Lemma~\ref{lem:core08-pointwise} therefore give the
+coefficient \((.02385+o(1))m_0^{-2}{\cal L}_{N,g}\).
+The nonzero-character assertion uses \(\log a_j=o(j)\)
+and the separate fixed-target Type~I, uniform reflected
+Gowers power bounds and nested cofactor inputs on their
+stated supports. A resonant phase is handled by the
+character analysis for its carrier.
+
+\end{proof}
+
+\paragraph{Earlier numerical normalization.}
+The historical \(.005210087751\) enclosure used lower exponent
+\(.3329\), upper exponent \(.499\), the same two switch
+deductions, and half of the two additional small-core charges.
+At that stage a signed upper-weight remainder still entered
+the Chen bound with coefficient \(-1/2\). The historical
+digit conclusion with coefficient \(.005210\) used cancellation
+of that remainder. The present bracket uses lower exponent
+\(.499\) and evaluates the entire original upper weight.
+\begin{thebibliography}{9}
+\bibitem{iw-cubic-linear-sieve}
+H.~Iwaniec, \emph{Rosser's sieve}, Acta Arith. \textbf{36}
+(1980), 171--202.
+\href{https://doi.org/10.4064/aa-36-2-171-202}{Published paper}.
+
+\bibitem{montgomery-vaughan-large-sieve}
+H.~L. Montgomery and R.~C. Vaughan, \emph{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+\href{https://www.cambridge.org/core/journals/mathematika/article/abs/large-sieve/2B0269C6D6662EED351C6C06AA8D62ED}{Published paper}.
+
+\bibitem{bombieri-large-sieve}
+E.~Bombieri, \emph{On the large sieve}, Mathematika
+\textbf{12} (1965), 201--225.
+\href{https://doi.org/10.1112/S0025579300005313}{Published paper}.
+\end{thebibliography}
+\end{document}

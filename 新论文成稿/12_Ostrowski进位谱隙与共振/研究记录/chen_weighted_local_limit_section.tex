@@ -1,0 +1,561 @@
+\section{Exact digit sums and critical moduli in Chen's theorem}
+\label{sec:chen-weighted-local-limit}
+
+Assume the bounded-type and \(g=1\) hypotheses of
+Theorem~\ref{thm:fixed-target-joint-local-limit} and use its notation.
+
+Let \(R_z(N;v)\) count \(p+P_2\) representations with
+exact digit vector \(v\) and all prime factors of \(P_2\)
+at least \(z=N^{.082}\).
+As in Proposition~\ref{prop:chen-digit-class-concentration},
+\(R_z(N;v,m)\) denotes the corresponding count modulo \(m\).
+
+\begin{theorem}[Central digit sums and all classes at the critical scale]
+\label{thm:chen-critical-digit-classes}
+For each sufficiently large even \(N\), uniformly in \(v\in\mathbb Z^2\),
+\[
+ R_z(N;v)\ \ge\ .02385\,{\cal L}_N G_N(v)-o_\alpha({\cal L}_N/k).
+\]
+In particular, for each fixed \(T>0\), uniformly in
+\(|v-\mu_N|\le T\sqrt{k}\), one has
+\[
+             R_z(N;v)\ge (.02385+o_{\alpha,T}(1)){\cal L}_N G_N(v).
+\]
+Uniformly in \(2\le m\le T\sqrt{k}\) and in \(v\bmod m\),
+\[
+ R_z(N;v,m)\ge (.02385+o_{\alpha,T}(1)){\cal L}_N
+                           \sum_{w\in\mathbb Z^2}G_N(v+mw).
+\]
+In both central ranges the Gaussian factor is bounded below
+by a positive multiple of \(k^{-1}\) or \(m^{-2}\), respectively.
+If \(m=o(\sqrt k)\) the wrapped factor is
+\((1+o(1))m^{-2}\), uniformly over the classes.
+The upper bounds \(R_z(N;v)\ll_\alpha {\cal L}_N/k\) and
+\(R_z(N;v,m)\ll_\alpha {\cal L}_N(m^{-2}+k^{-1})\) hold for
+all \(v\) and integers \(m\ge2\).
+\end{theorem}
+
+\subsection{A common linear twist on the sieve supports}
+
+Write \(B_X=\log(3X)\). In this subsection let
+\(2\le P=X^{o(1)}\), and let the common additive slope be
+\(\vartheta=A_0\alpha\pmod1\) with
+\begin{equation}\label{eq:chen-linear-frequency-range}
+                       0<|A_0|\le X P^{-12}.
+\end{equation}
+The variable \(P\) in this section is a scale parameter,
+unrelated to the product \(P(z)\) of sifting primes.
+We use the positive kernels
+\(G_Y(t)=\min(1,(Y\|t\|)^{-1})\) with value one at the integers,
+as in the earlier bilinear argument.
+From \eqref{eq:full-square-rational-spacing}, if
+\(|\gamma-a/q|\le q^{-2}\) with \((a,q)=1\), then
+\begin{equation}\label{eq:chen-linear-spacing}
+ \frac1Z\sum_{1\le n\le CZ}G_Y(\gamma n)
+ \ll_C q^{-1}+Z^{-1}+\frac{\log(2q)}Y
+                             +\frac{q\log(2q)}{ZY}.
+\end{equation}
+All scales in the proof are bounded by fixed powers of \(X\).
+
+\begin{lemma}[Square labels at arbitrary rational depth]
+\label{lem:chen-fejer-square-labels}
+Suppose \(D\ge1\), \(U,V\ge X^\epsilon\), and
+\(X/P\ll D^2 UV\ll X\).
+Under \eqref{eq:chen-linear-frequency-range}, for each
+fixed \(C_1\) one has
+\[
+ \frac{1}{DU}\sum_{d\sim D}\sum_{1\le w\le C_1 U}
+              G_V(\vartheta d^2 w)
+              \ll_{\alpha,\epsilon,C_1} B_X^C P^{-c}.
+\]
+The same conclusion permits any fixed divisor powers on
+the two labels, with a change of \(c,C>0\).
+\end{lemma}
+
+\begin{proof}
+If \(D\le P\), fix \(d\) and use a Dirichlet approximant
+for \(\vartheta d^2\) to height \(\lfloor UV/P\rfloor\).
+Bad approximation of \(\alpha\) shows that its reduced
+denominator is at least a constant times
+\(UV/(P|A_0|d^2)\gg P^6\). Use
+\eqref{eq:chen-linear-spacing} directly with \(Z=U,Y=V\).
+
+If \(D>P\), let \(\ell=\lfloor V/P\rfloor\) and let
+\(F_\ell\) be the one-dimensional Fej\'er kernel
+with integral one and \(F_\ell(0)=\ell\).
+Then \(G_V(t)\ll P^{-1}+F_\ell(t)/\ell\).
+Indeed \(F_\ell(t)/\ell\) is bounded below when
+\(\|t\|\le(2\ell)^{-1}\), and outside this arc
+\(G_V(t)\le 2\ell/V\).
+Expand the kernel, separate the zero frequency, and collect
+the products \(jw=n\) of its harmonics and the inner label.
+The nonzero part is bounded in absolute value by a constant
+times
+\[
+ \left|\frac1{U\ell}\sum_{1\le n\le C_1 U\ell}
+       c_n\,\frac1D\sum_{d\sim D}\mathrm e(\vartheta n d^2)\right|,
+                 \qquad |c_n|\le\tau(n),
+\]
+together with the conjugate sum. The zero frequency costs
+\(O(\ell^{-1})\). Apply Cauchy--Schwarz in \(n\), using
+the second divisor moment. In the opened square the
+diagonal costs \(O(D^{-1})\).
+Each nonzero difference \(b=d^2-d'^2\) has
+\(O(\tau(|b|))\) representations, since
+\(b=(d-d')(d+d')\). The off-diagonal part is bounded by
+\[
+ \frac1{D^2}\sum_{0<|b|\le4D^2}
+                     O(\tau(|b|))G_{U\ell}(\vartheta b).
+\]
+Cauchy--Schwarz and \(G_{U\ell}\le1\) reduce this to
+a fixed power of \(B_X\) times the square root of the
+unweighted mean. Take the Dirichlet height
+\(\lfloor D^2U\ell/P\rfloor\) for \(\vartheta\).
+It is \(\gg X/P^3\), so the denominator is
+\(\gg X/(P^3|A_0|)\gg P^9\).
+The last term in \eqref{eq:chen-linear-spacing} is
+\(O(B_X/P)\), and the other terms save at least the
+same power of \(P\) up to logarithms. This closes
+the estimate. Additional divisor weights cost logarithms
+and a fixed root by H\"older applied to the positive kernel.
+\end{proof}
+
+The square-labelled geometric kernel is also used in
+Matom\"aki's estimate for prime exponential sums
+\cite[Lemma~8 and Proposition~9]{matomaki-bv-exponential}
+and in Nath's bilinear estimates
+\cite[Lemma~6.2 and Corollaries~6.3--6.4]{nath-missing-digit}.
+Matom\"aki's Lemma~8 with product scale \(D^2UV\)
+already gives the kernel bound for \(D>P\). The Fej\'er proof keeps
+the inner label at its full length, then combines it
+with the kernel frequencies before opening the square.
+
+\begin{proposition}[A linear phase in joined unit congruences]
+\label{prop:chen-linear-joined}
+Take \(R,M\) with \(X/P\ll RM\ll X\).
+For \(o\sim O\) and \(e\sim E\), allow coefficients
+\(a_{r,o}\), \(b_{m,o,e}\), and \(\omega_{o,e}\) of fixed
+divisor growth, as in
+Theorem~\ref{thm:chen-composite-outer-dispersion}.
+The integers \(o,e\) are coprime and the target residue
+\(b_0\) is a unit modulo \(oe\) on the support.
+For each \((m,o,e)\), permit an independent integer
+interval \(J_{m,o,e}\) for \(r\).
+Suppose \(E\ge1\) and
+\begin{equation}\label{eq:chen-linear-joined-scales}
+                   M/O\ge X^\epsilon,\qquad
+                   R/(OE^2)\ge X^\epsilon .
+\end{equation}
+Then the following sum is \(O(RM B_X^C P^{-c})\)
+under \eqref{eq:chen-linear-frequency-range}:
+\[
+ \sum_{o,e}\omega_{o,e}
+   \sum_{\substack{r\sim R,\ m\sim M,\ r\in J_{m,o,e}\\
+                   rm\equiv b_0\pmod{oe}}}
+                 a_{r,o} b_{m,o,e}\mathrm e(\vartheta rm).
+\]
+In particular \(E=1\), with \(e=1\) on the support,
+gives the linear analogue of the unit full-square average
+for moduli in the strict power interior of \(\min(R,M)\).
+\end{proposition}
+
+\begin{proof}
+First use coefficients bounded by one. Apply
+Cauchy--Schwarz over \((o,r)\); its outer cost is \(O(OR)\).
+There is no division into short pieces of the \(m\)-interval.
+The \(m=m'\) contribution to the normalized square
+\((RM)^{-2}|\cdot|^2\) is \(O((O/M)B_X)\), by
+\eqref{eq:chen-composite-diagonal}.
+
+For \(m\ne m'\) put \(g=(e,e')\) and
+\((f,f')=(e/g,e'/g)\). Each row requires that its short
+variable be a unit modulo the corresponding modulus.
+Then compatibility is equivalent to \(og\mid(m'-m)\).
+After interchanging the two legs if necessary, write
+\(m'=m+og u\), with \(0<u\ll M/(og)\).
+The common long progression has step \(ogff'\).
+Its range is an intersection of integer intervals,
+so its twisted sum is at most a constant times
+\[
+ K_G G_{K_G}(\vartheta(og)^2ff'u),\qquad
+ K_G=\frac{R}{OE^2}G,\qquad g\sim G .
+\]
+Indeed advancing \(r\) once in that progression changes
+the phase by \(\vartheta(m'-m)ogff'\).
+Set \(O_G=OG,\ E_G=E/G,\ U_G=M/(OG)\).
+The trivial label count is \(O(O_GE_G^2 M U_G)\), and
+\[
+ OR\,(O_GE_G^2 M U_G)\,K_G=(RM)^2/G .
+\]
+A nonempty block has \(G\ll M/O\), so the interval in
+\(u\) has at most \(O(U_G)\) entries. Blocks \(G\ge P\)
+are paid by their \(1/G\) bound.
+
+For \(G<P\), use the grouped labels \(d=og,\ w=ff'u\).
+Their ordered multiplicity is at most \(\tau(d)\tau_3(w)\).
+The expanded positive kernel is thus an average over
+\(d\sim O_G,\ w\ll W_G=E_G^2U_G\) with fixed divisor weights.
+The two dyadic blocks suffice since \(og\in[OG,4OG)\).
+One has
+\[
+                       O_G^2W_G K_G=RM.
+\]
+Also \(W_G,K_G\ge X^{\epsilon/2}\) for large \(X\):
+\(U_G\ge X^\epsilon/P\), \(E_G\gg1\) in a nonempty block,
+and \(K_G\ge X^\epsilon\).
+Lemma~\ref{lem:chen-fejer-square-labels} pays each average.
+Sum the blocks, and take the square root.
+
+For general coefficients, the original progression measure
+in the proof of Lemma~\ref{lem:uniform-phase-divisor-moments}
+has fixed divisor moments of size \(RM B_X^C\).
+Its short-divisor argument applies since \(oe\ll R/X^\epsilon\).
+Clip each coefficient at \(P^{\eta_0}\) with \(\eta_0\)
+a sufficiently small fixed constant. Higher moments bound
+the removed part by \(RM B_X^C P^{-\eta_0}\), and rescaling
+the retained coefficients preserves the dependence of
+the long coefficient on \(o\) alone.
+\end{proof}
+
+\begin{proposition}[Linear twists on the actual cubic supports]
+\label{prop:chen-linear-rosser}
+On the true supports of
+Theorem~\ref{thm:chen-true-rosser-prime-phase},
+with independent prime intervals \(I_d\), one has
+\[
+ \sum_d \tau(d)^C
+   \left|\sum_{\substack{p\in I_d,\ p\ {\rm prime}\\
+                         p\equiv N\pmod d}}
+                  \mathrm e(\vartheta p)\right|
+       \ll_{C,\alpha} N(\log(3N))^{C'}P^{-c}
+\]
+under \eqref{eq:chen-linear-frequency-range} with \(X=N\).
+The slope \(\vartheta\) is common to the family.
+\end{proposition}
+
+\begin{proof}
+First, for Type~I, split the progression periods
+\(l\le X^{1-\epsilon_0}\) into dyadic blocks \(l\sim D\).
+The absolute sum on any interval is at most a constant times
+\((X/D)G_{X/D}(\vartheta l)\).
+For \(D\le P\), the bound
+\(\|\vartheta l\|\gg_\alpha(|A_0|l)^{-1}\) pays the orbit
+sum trivially by \(O(|A_0|D^2 B_X^C)\).
+For \(D>P\) use \eqref{eq:chen-linear-spacing}
+with \(Z=D,Y=X/D\) and Dirichlet height \(\lfloor X/P\rfloor\).
+The denominator is \(\gg P^{11}\) and \(q/(ZY)\le P^{-1}\).
+Divisor weights are handled by H\"older in the positive mean.
+After summing the blocks this gives \(O(X B_X^C P^{-c})\).
+There is no additional slope from interval completion.
+Logarithmic coefficients are removed by partial summation.
+
+For the prime bound use the divisor choices and the two
+Vaughan decompositions in the proof of
+Theorem~\ref{thm:chen-true-rosser-prime-phase}.
+In place of the old initial cutoff, keep \(n\ge X/P\).
+The discarded \(\Lambda(n)\) terms cost
+\(O(X B_X^C P^{-1/2})\), by Cauchy--Schwarz and the
+fixed divisor moment of \(\tau(N-n)\).
+Every modulus measured here divides \(N-n\).
+All the old strict exponent intervals still apply,
+since \(X/P\ge X^{(1+\chi)/2}\) for large \(X\).
+Each nonempty product box on the retained range now has
+\(RM\gg X/P\).
+
+In the three Type~I parts the periods are \(d_0d\)
+or \(m d_1d\) with the same strict upper exponents as before.
+The factorization multiplicity is divisor bounded, so the
+linear progression estimate just proved applies.
+For the explicit parameters \eqref{eq:chen-true-rosser-parameters},
+with \(u_1=.3332,\ \omega=.0002\), the three upper
+exponents are \(.9994,.9995,.9951\).
+In the Type~II portions use
+Proposition~\ref{prop:chen-linear-joined}.
+For the unit full-square cases take \(E=1\), and for
+the other cases the same \(o,e\) assignments give
+\eqref{eq:chen-linear-joined-scales}.
+The scalar expressing an absolute modulus sum can be
+absorbed into \(\omega_{o,e}\). The cuts on \(n=rm\)
+give an interval in \(r\) for each \(m,o,e\).
+In the second Vaughan decomposition the Fourier completion
+of the interval on the factor product separates into the
+two leg coefficients, so no new slope is added to
+\(\mathrm e(\vartheta rm)\).
+The existing strict margins and the polylogarithmic cost of
+that completion therefore suffice.
+Prime powers cost a fixed power, and partial summation
+removes the prime logarithm. Removing \(p\mid N\) costs
+only \(O(X^D B_X^{C'})\) in the modulus average at level
+\(X^D\). This proves the estimate with or without this
+exclusion.
+\end{proof}
+
+\subsection{The true switched terms}
+
+Use exactly the two domains \({\cal T}_1,{\cal T}_2\),
+the cells \([t_-,t_+]\), and the upper-sieve levels
+\(N^B\) of Corollary~\ref{cor:chen-full-rosser-digital-chen}.
+Take cells half-open at a common endpoint so that every
+product occurs once. For the switched measure retain
+\(v=rst\ge N/P\). In its \(j\)-th domain write
+\(U_{j,N}(n)\) for the corresponding upper linear sieve
+weight of \(n=N-v\), and put it equal to zero off the
+retained domain. Thus \(U_{j,N}\ge0\).
+
+\begin{proposition}[The linear frequency in both switches]
+\label{prop:chen-linear-switches}
+Under \eqref{eq:chen-linear-frequency-range} with \(X=N\),
+\[
+   \sum_n U_{j,N}(n)\mathrm e(\vartheta n)
+                    \ll_\alpha N(\log(3N))^C P^{-c}
+                              \qquad(j=1,2).
+\]
+\end{proposition}
+
+\begin{proof}
+On one cell set \(m=rs\), with \(r<s\) and the two prime
+conditions for that domain. For each \(m\) the factorization
+with ordered distinct primes is unique.
+The constraints on \(t\) are intersected integer intervals:
+it is above \(s\), it has \(N/P\le mt<N\), and the cell condition
+\(\log t/\log(mt)\in[t_-,t_+]\) is precisely the interval
+with endpoints \(m^{t_-/(1-t_-)}\) and \(m^{t_+/(1-t_+)}\),
+with the given endpoint convention.
+Use dyadic boxes for \(m,t\). In every nonempty box their
+scale product is \(\gg N/P\), and the smaller exponent is
+at least \(\min(t_-,1-t_+)-o(1)\).
+The moduli \(d\le N^B\) of the upper weight have a fixed
+power margin below both legs by the definition of \(B\).
+Apply Proposition~\ref{prop:chen-linear-joined} with \(e=1\),
+the congruence \(mt\equiv N\bmod d\), and the indicated
+interval in \(t\) for each \(m\).
+The sign change of the common slope comes from
+\(\mathrm e(\vartheta(N-mt))\).
+As before all sifting primes exclude divisors of \(N\),
+so the residue is a unit. The \(O((\log N)^2)\) boxes and
+the fixed number of cells only cost logarithms.
+\end{proof}
+
+\subsection{The true sieve and the digit comparison}
+
+Set \(\Delta=\lfloor k^{1/8}\rfloor\) as in
+Lemma~\ref{lem:reflection-middle-moments}. For the rest of
+the proof take \(P=\exp(c_1\Delta)\) with \(c_1>0\) sufficiently small.
+At zero phase the evaluation of the original terms in
+Corollary~\ref{cor:chen-full-rosser-digital-chen} applies.
+Its convolution Bombieri--Vinogradov estimate with the
+logarithmic mesh gives the same upper bounds for the two
+switched masses. To compare the current cutoff \(N/P\) to
+the cutoff \(N/(\log N)^H\) in that argument, use uniqueness
+of the ordered prime product and the bound
+\(U_{j,N}(N-v)\le\tau(N-v)\). The difference is
+\(O(N(\log N)^{-B_0})\) for any fixed \(B_0\) on taking
+\(H\) large, by Cauchy--Schwarz and the divisor second moment.
+The same observation applies to the old
+nonzero reflected phases.
+
+Suppress \(n\) outside \([1,N-1]\) in the following measures.
+Let \(L_N^-(n)\) and \(W_N(n)\) be the original weights
+\(L^-(N-n),W(N-n)\), each multiplied by the indicator
+that \(n\) is prime and \(n\nmid N\).
+Let \(U_N^+(n)\) be the same indicator times the base
+upper sieve for \(N-n\) at level \(N^{.499}\), sifting at \(z\).
+Define the signed coefficient and its positive majorant by
+\[
+\begin{split}
+ S_N^{\rm Ch}(n)&=L_N^-(n)-W_N(n)/2-U_{1,N}(n)/2-U_{2,N}(n),\\
+ V_N^{\rm Ch}(n)&=2U_N^+(n)-L_N^-(n)
+                         +W_N(n)/2+U_{1,N}(n)/2+U_{2,N}(n).
+\end{split}
+\]
+The positive part of \(L^-\) is the rough indicator
+by the pointwise identity in the earlier Chen proof.
+Therefore \(|L_N^-|\le 2U_N^+-L_N^-\) and
+\begin{equation}\label{eq:chen-weighted-TV}
+  |S_N^{\rm Ch}|\le V_N^{\rm Ch},\qquad
+  V_N^{\rm Ch}\ge0,\qquad
+  \sum V_N^{\rm Ch}\ll{\cal L}_N .
+\end{equation}
+For the last bound use the zero-phase estimates for all
+these terms. The lower sieve has positive total mass
+for its present parameters, and its upper bound also
+follows from \(L_N^-\le U_N^+\).
+The numerical budget from the earlier theorem gives
+\begin{equation}\label{eq:chen-weighted-zero}
+         \sum_n S_N^{\rm Ch}(n)
+                      \ge (.02385+o(1)){\cal L}_N .
+\end{equation}
+For any set of digit vectors, the count of rough
+representations in that set is at least
+the sum of \(S_N^{\rm Ch}\) on the set, less
+\(O(N/P+N^{1-c_0})\) for a fixed \(c_0>0\).
+The pointwise Chen inequality from the earlier proof gives this
+after removing short switched products (\(O(N/P)\) of them),
+repeated prime factors and small exceptional primes.
+The true representations with \(p\nmid N\) are upper
+bounded pointwise by \(U_N^+\), and the primes dividing
+\(N\) add \(O(\log N)\).
+
+For a test \(F\) prescribing at most \(C_2\log(3k)\)
+digits on the two legs in \([\Delta,k-\Delta)\),
+and \(Q_N\) any of \(S_N^{\rm Ch},V_N^{\rm Ch},U_N^+\), we claim
+\begin{equation}\label{eq:chen-weighted-middle}
+ \sum_n Q_N(n)F(n)
+   =\left(\sum_n Q_N(n)\right)\mathbb E_{\rm int}F
+                                +O_{\alpha,C_2}(N e^{-c\sqrt\Delta}),
+\end{equation}
+where \(\mathbb E_{\rm int}\) is the uniform average on
+\(0\le n\le N\).
+
+To prove it, use the same Fej\'er convolutions and boundary
+majorants as in Lemma~\ref{lem:reflection-middle-moments},
+with cutoff \(H_0=\lfloor\exp(\sqrt\Delta)\rfloor\).
+All sampled frequencies are \(\vartheta=A_0\alpha\bmod1\),
+with \(|A_0|\ll C_2\log(3k)H_0q_{k-\Delta}\).
+The choice of \(c_1\) ensures \(|A_0|\le N P^{-12}\):
+\(q_k=O_\alpha(N)\) and
+\(q_{k-\Delta}/q_k\ll 2^{-\Delta/2}\).
+For \(A_0=0\) the two sides match exactly after multiplying
+the reference law by the actual mass. For \(A_0\ne0\),
+Propositions~\ref{prop:chen-linear-rosser}
+and \ref{prop:chen-linear-switches} give
+\(O(N(\log N)^C P^{-c})\) for the weighted sum.
+The integer mean of the same phase is
+\(O_\alpha(|A_0|/N)\).
+Combining all Fourier terms costs
+\(\exp(O(\sqrt\Delta\log(3k)))\), which is absorbed
+by the exponential saving in \(\Delta\).
+
+For each single boundary majorant only its constant
+frequency survives before an error \(O(N e^{-c\Delta})\).
+Indeed \((q_{j+1},q_j)=1\) and \(H_0<q_j\).
+Its constant coefficient is \(O(e^{-c\sqrt\Delta})\).
+Apply this to \(V_N^{\rm Ch}\) and \(U_N^+\), whose masses
+are \(O({\cal L}_N)\), to pay the pointwise boundary errors.
+For the signed weight use \eqref{eq:chen-weighted-TV}.
+The product of the smoothed indicators is still bounded
+by one, so the boundary errors add. This proves
+\eqref{eq:chen-weighted-middle}.
+
+\subsection{Inversion on the sieve certificate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chen-critical-digit-classes}]
+Write
+\(\widehat Q_N(\theta)=\sum_n Q_N(n)\mathrm e(\theta\cdot S_N(n))\),
+and \(\Phi_N(\theta)=\mathbb E_{\rm int}\mathrm e(\theta\cdot S_N(n))\).
+For \(\theta\) in the square of principal representatives
+let \(\Lambda_\theta=\max_i|\theta_i|\).
+For each fixed \(K,B_1>0\), \eqref{eq:chen-weighted-middle}
+gives, on \(\Lambda_\theta\le K\sqrt{\log(3k)/k}\),
+\begin{equation}\label{eq:chen-true-near-origin}
+ \widehat Q_N(\theta)-\widehat Q_N(0)\Phi_N(\theta)
+      \ll_{\alpha,K,B_1}{\cal L}_N(\Delta\Lambda_\theta+k^{-B_1})
+                  \qquad(Q_N=S_N^{\rm Ch},\,U_N^+).
+\end{equation}
+Here are the details of the signed Taylor step.
+Let \(Z=u\cdot(S_N^\circ-\mu_N^\circ)/\sqrt k\) for a unit
+vector \(u\) and the trimmed digits of
+Lemma~\ref{lem:reflection-middle-subgaussian}.
+Expanding its moments of orders at most \(r=O_{K,B_1}(\log k)\)
+into digit tests costs \(\exp(O((\log k)^2))\) terms and
+bounded coefficients per digit. Thus, after normalization
+by \({\cal L}_N\), \eqref{eq:chen-weighted-middle} matches
+these moments to the corresponding integer moments times
+the normalized mass, with error \(O(e^{-c'\sqrt\Delta})\).
+For even \(r\), apply this to \(V_N^{\rm Ch}\) and \(U_N^+\);
+their absolute \(r\)-th moments after normalization are
+at most \((C_\alpha\sqrt r)^r\) by
+Lemma~\ref{lem:reflection-middle-subgaussian}.
+This also bounds the Taylor remainder for the signed term.
+The rescaled phase is \(O_K(\sqrt{\log k})\), so a sufficiently
+large fixed multiple \(r\) of \(\log k\) gives remainder
+\(O(k^{-B_1})\), by \(r!\ge(r/\mathrm e)^r\).
+The sum of the absolute Taylor coefficients is at most the
+exponential of the rescaled phase size, so the comparison
+error in the moments is also \(O(k^{-B_1})\).
+Restoring both end segments costs
+\(O({\cal L}_N\Delta\Lambda_\theta)\) by the total variation
+bound. This proves \eqref{eq:chen-true-near-origin}.
+
+For the full digits the earlier phase-uniform arithmetic
+bound \eqref{eq:phase-uniform-rosser} applies on the original
+terms. The two switched terms use the earlier unit
+full-square bound with the logarithmic mesh and the
+physical cutoff as above. Consequently, for each fixed
+\(B_2>0\),
+\[
+ |\widehat Q_N(\theta)|\ll_{\alpha,B_2}
+          N k^C e^{-c k\Lambda_\theta^2}+N k^{-B_2},
+\]
+with the second term unnecessary for \(Q_N=U_N^+\).
+Removing \(p\mid N\) costs a fixed power of \(N\)
+below the trivial scale, which is absorbed by decreasing
+the constant \(c\) in that envelope.
+Choose \(B_2\) and then \(K\) large enough.
+Outside the near region in \eqref{eq:chen-true-near-origin},
+this estimate and Lemma~\ref{lem:reflection-covariance}
+give an \(O({\cal L}_N k^{-4})\) uniform comparison error,
+using \({\cal L}_N\gg N/k^2\).
+Integrate \eqref{eq:chen-true-near-origin} on the remaining
+region for exact digit vectors. Its contribution is
+\(O({\cal L}_N k^{-11/8}(\log(3k))^{3/2})\) on taking
+\(B_1\) large. On the grid of residues with \(m\le T\sqrt k\)
+there are \(O_T(\log(3k))\) points in that region,
+so the corresponding error after dividing by \(m^2\)
+is \(O_{\alpha,T}({\cal L}_N m^{-2}k^{-3/8}(\log(3k))^{3/2})\).
+
+Write \(M_N^{\rm Ch}=\widehat S_N^{\rm Ch}(0)\).
+By the integer formulas of
+Theorem~\ref{thm:fixed-target-joint-local-limit},
+\[
+ \sum_{S_N(n)=v} S_N^{\rm Ch}(n)
+ =M_N^{\rm Ch}G_N(v)+O_\alpha({\cal L}_N k^{-5/4}(\log(3k))^3).
+\]
+The wrapped formula is
+\[
+\begin{split}
+ \sum_{S_N(n)\equiv v\bmod m} S_N^{\rm Ch}(n)
+ &=M_N^{\rm Ch}\sum_{w\in\mathbb Z^2}G_N(v+mw)\\
+ &\quad+O_{\alpha,T}({\cal L}_N m^{-2} k^{-1/4}(\log(3k))^3).
+\end{split}
+\]
+The pointwise Chen comparison, \eqref{eq:chen-weighted-zero},
+and the Gaussian lower bounds prove the two lower
+estimates in the theorem. When \(k/m^2\to\infty\), all
+nonzero terms in the Gaussian frequency grid have total
+size \(o(1)\) before the factor \(m^{-2}\), by the covariance
+lower bound. This gives the stated asymptotically uniform
+wrapped factor.
+
+For the upper estimate one can remove the logarithmic
+factor from the full-frequency envelope of \(U_N^+\).
+Inside the near region \eqref{eq:chen-true-near-origin}
+gives an error \(O({\cal L}_N k^{-3/8}\sqrt{\log(3k)})\).
+Reducing \(c\) makes this error at most
+\(O({\cal L}_N e^{-c k\Lambda_\theta^2})\)
+there, and the reference mean satisfies the same bound.
+Outside the near region the high-frequency bound for
+\(U_N^+\) has no additive error and its polynomial factor
+can be absorbed into the exponential after reducing \(c\).
+Thus \(|\widehat U_N^+(\theta)|\ll_\alpha{\cal L}_N
+ e^{-c k\Lambda_\theta^2}\) on the full torus.
+Integration gives \(O({\cal L}_N/k)\) for exact values.
+Averaging on an arbitrary \(m\)-grid gives
+\(O({\cal L}_N(m^{-2}+k^{-1}))\).
+This proves the assertions for the actual representations
+by the positive upper sieve comparison.
+\end{proof}
+
+The local formula is for the signed sieve certificate.
+For the actual representations it gives two-sided bounds
+of the same order at every central digit vector, and a
+Gaussian lower profile on every critical modulus class.
+
+For the golden rotation a frequency at the upper cutoff
+can have nearly constant argument. Take \(N=q_j\) and
+\(A_0=q_j\). Then \(N|E_j|\to1/\sqrt5\); the phase on
+\([0,N]\) lies on a circular arc of length tending to
+\(2\pi/\sqrt5<\pi\). Every nonnegative measure there
+has a Fourier sum at this frequency of modulus at least
+\((\cos(\pi/\sqrt5)-o(1))\) times its mass. The top trim
+in the digit comparison excludes this obstruction.

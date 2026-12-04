@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\title{Pointwise Sieve Losses and a Fourier Energy Criterion\\
+for Thin Bohr Windows}
+\author{}
+\date{Paper 12, proof module}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A spacing estimate for square divisors makes the pointwise
+losses in the fixed-power Chen weights negligible in Bohr windows
+of width \(N^{-\beta}\), for any fixed \(\beta<1/3\).
+A smooth nonnegative test reduces the remaining lower bound
+to a Fourier energy estimate for the original signed weight.
+We give a compactly supported correlation input, an independent
+upper sieve bound, and
+two limitations of absolute estimates in individual frequencies
+and residue classes.
+\end{abstract}
+
+\section{Counting large square divisors inside a window}
+
+Write \(\e(t)=\exp(2\pi i t)\) and
+\(\|t\|=\operatorname{dist}(t,\mathbb Z)\).
+Let \(\vartheta\) be badly approximable, in the sense that
+\(\|a\vartheta\|\ge c_\vartheta/|a|\) for every nonzero integer \(a\).
+All circle intervals below are taken with a fixed half-open convention.
+
+\begin{proposition}\label{prop:bohr-power-divisors}
+Let \(k\ge2\) and \(J\ge1\) be fixed, \(X\ge2\), and \(z\ge1\).
+Let \(W\subseteq\T\) be a union of at most \(J\) intervals of total
+length \(w\), and let \(\gamma_q\in\R\) be any translates. Then
+\[
+ \sum_{q\ge z}\ \sum_{1\le m\le X/q^k}
+              {\bf1}_W(\gamma_q+q^k m\vartheta)
+ \ll_{\vartheta,k,J}
+    \frac{wX}{z^{k-1}}+X^{k/(2k-1)}\bigl(\log(2X)\bigr)^{(k-1)/(2k-1)}.
+\]
+In particular, for \(k=2\) the number of \(v\le X\) with a
+divisor \(q^2\) for some \(q\ge z\) in any rotated or reflected
+window is \(O(wX/z+X^{2/3}(\log(2X))^{1/3})\).
+\end{proposition}
+
+\begin{proof}
+For \(q\sim Q\), write \(M_q=\lfloor X/q^k\rfloor\).
+Apply the one-dimensional Erd\H{o}s--Tur\'an inequality
+at height \(H\) to the \(M_q\) actual samples. This is also
+the dimension-one case of \cite[Theorem~3.13]{dms}.
+The translations \(\gamma_q\) give only factors of modulus one
+in each frequency. The total over the block is
+\[
+ w\sum_{q\sim Q}M_q+
+ O_J\left(\frac{X}{H Q^{k-1}}+
+  \sum_{1\le h\le H}\frac1h\sum_{q\sim Q}
+               \min(M_q,\|h q^k\vartheta\|^{-1})\right).
+\]
+For a fixed \(h\), the points \(h q^k\vartheta\) and the origin
+are mutually separated by \(\gg_{\vartheta,k}(h Q^k)^{-1}\).
+To see this, apply bad approximation to each nonzero
+integer difference \(h(q^k-q'^k)\), including \(q'=0\).
+On ordering the distances to zero, the \(j\)-th distance
+is \(\gg_{\vartheta,k} j/(h Q^k)\). The inner sum is therefore
+\(O_{\vartheta,k}(h Q^k\log(2Q))\). This uses neither
+a common length \(M_q\) nor a common translate.
+Writing \(L=\log(2X)\), the error for the block is
+\[
+ O_{\vartheta,k,J}\left(X/(H Q^{k-1})+H Q^k L\right).
+\]
+Put \(Q_0=(X/L)^{1/(2k-1)}\). For \(Q\le Q_0\), take
+\(H=\max(1,\lfloor\sqrt{X/(Q^{2k-1}L)}\rfloor)\).
+The error is \(O(\sqrt{X Q L})\), and the sum over these
+dyadic blocks is \(O(\sqrt{X Q_0 L})\).
+For \(Q>Q_0\) the total count is \(O(X Q_0^{1-k})\).
+Both errors are \(O(X^{k/(2k-1)}L^{(k-1)/(2k-1)})\).
+Summing the main terms over blocks beginning at \(z\) proves
+the claim.
+\end{proof}
+
+We also use the ordinary rotation count on any \(Y\le X\)
+consecutive integers,
+\begin{equation}\label{eq:bohr-rotation}
+ \sum_{m\in I,\ |I|=Y} {\bf1}_W(\gamma+m\vartheta)
+      = wY+O_{\vartheta,J}\big((\log(2X))^2\big),
+\end{equation}
+where \(I\) denotes the integer interval. Indeed choose
+\(H=\lceil X\rceil\) in Erd\H{o}s--Tur\'an. In each block
+\(h\sim L_0\), spacing of the points \(h\vartheta\) and the
+origin gives \(\sum_{h\sim L_0}\|h\vartheta\|^{-1}
+\ll_\vartheta L_0\log(2L_0)\). Sum with weights \(1/h\).
+The proof also applies to any fixed nonzero integer
+multiple of \(\vartheta\) as the step.
+
+\section{Local losses for the genuine Chen weights}
+
+Use the original three weights in the fixed-power resonance
+section of Paper 12, on an admissible physical class \(b\bmod g\).
+Here \(g\) is fixed, \(\alpha\) is of bounded type,
+\(\vartheta=\alpha/g\), \(x_n=(n+1)\vartheta\bmod1\),
+\(z=N^{.082}\), \(P_*=N^{10^{-5}}\), and
+\(\mathcal L=\mathcal L_{N,g}\gg_g N/(\log N)^2\).
+A rough representation means \(N=p+P_2\), with \(p\) prime and
+\(P_2\) having at most two prime factors counted with multiplicity,
+each at least \(z\). Write \(S_b(n)\) for the original signed
+weight \(S_b^{\rm Ch}\), including the actual switched cutoff
+\(v\ge N/P_*\). These weights give the established ordinary
+mass and total variation bounds
+\begin{equation}\label{eq:bohr-weight-mass}
+ M_b=\sum_n S_b(n)\ge(.02385+o(1))\mathcal L,\qquad
+ \sum_n|S_b(n)|\ll \mathcal L .
+\end{equation}
+
+\begin{corollary}\label{cor:bohr-loss}
+Uniformly for a fixed finite number of Bohr arcs \(W\) of total
+width \(w\), the rough representation count on \(x_p\in W\)
+and \(p\equiv b\bmod g\) is at least
+\[
+ \sum_{x_n\in W} S_b(n)
+  -O\left(\frac{wN}{P_*}+\frac{wN}{z}
+       +N^{2/3}(\log(2N))^{1/3}\right).
+\]
+The same error controls the loss after multiplication by
+any weight \(0\le\phi\le{\bf1}_W\). For \(w\gg N^{-\beta}\)
+and fixed \(\beta<1/3\) it is \(o(w\mathcal L)\).
+\end{corollary}
+
+\begin{proof}
+The original pointwise Chen inequality subtracts the two
+counts of ordered distinct-prime triples \(v=rst<N\) with
+\(N-v\) prime and coefficients \(1/2\) and \(1\).
+A product occurs at most once in each triple count.
+The cutoff drops \(v<N/P_*\) from the positive majorants
+of those subtracted counts. On the event, \(x_{N-v}=
+(N+1)\vartheta-v\vartheta\) lies in \(W\).
+Equation~\eqref{eq:bohr-rotation} therefore bounds this
+loss by \(O(wN/P_*+(\log(2N))^2)\).
+The small complementary primes below the switch sifting cut
+\(p<N^{.498/3}\) cost \(O(N^{.498/3})\) by the same uniqueness.
+The restriction away from primes dividing \(N\) is harmless
+for the lower bound. Counting or omitting them costs
+\(O(\log N)\) in actual representations.
+
+The remaining exception on the lower side comes from repeated
+factors of rough \(v=N-p\). On these integers the positive
+contribution to the signed sieve lower bound is
+at most one. Dropping the physical class and primality condition
+only increases the upper bound on this loss. Apply
+Proposition~\ref{prop:bohr-power-divisors} for \(k=2\) to the
+reflected window and to all integer \(q\ge z\). This gives
+\(O(wN/z+N^{2/3}(\log(2N))^{1/3})\). There are no remaining
+pointwise losses on the squarefree rough products: their
+small-factor penalty and the two distinct triple switches
+are the original pointwise inequality. Each exceptional
+term is nonnegative, so it is bounded by the same window
+count after multiplying by \(0\le\phi\le{\bf1}_W\).
+Finally divide the displayed loss by \(w\mathcal L\).
+The short product and repeated-factor main terms cost
+\(O((\log N)^2(P_*^{-1}+z^{-1}))\). The remaining term
+costs \(O(N^{\beta-1/3}(\log(2N))^{7/3})\).
+\end{proof}
+
+\section{A genuine upper bound at every fixed polynomial width}
+
+\begin{proposition}\label{prop:bohr-upper}
+For any fixed \(0<\beta<1\) and \(w\gg N^{-\beta}\), the true
+rough representation count on \(x_p\in W\), \(p\equiv b\bmod g\)
+is \(O(w\mathcal L_{N,g})\), uniformly in even \(N\), in admissible
+\(b\), and over the stated windows.
+\end{proposition}
+
+\begin{proof}
+Take \(R=N^r\) with \(r>0\) so small that \(4r<1-\beta\), and
+\(z'=R^c<z\) with a sufficiently small fixed \(c>0\).
+Apart from \(p<z'\), a true representation avoids the roots
+\(n(N-n)\equiv0\pmod{\ell}\) for primes \(\ell<z'\) outside \(g\).
+There are \(\nu(\ell)=1\) roots when \(\ell\mid N\), and two
+otherwise. In particular \(\nu(2)=1<2\) because \(N\) is even.
+Write \(P'=\prod_{\ell<z',\,\ell\nmid g}\ell\), and extend
+\(h(\ell)=\nu(\ell)/\ell\) and
+\(\gamma(\ell)=h(\ell)/(1-h(\ell))\) multiplicatively
+to squarefree divisors of \(P'\).
+
+Use real coefficients \(\lambda_d\) on \(d\le R\), \(d\mid P'\),
+with \(\lambda_1=1\). The square
+\((\sum_{d\mid n(N-n)}\lambda_d)^2\) majorizes the required
+indicator away from \(p<z'\).
+On expansion put \(l=[d,e]\). Each of its \(\nu(l)\) roots
+joins \(n\equiv b\pmod g\) in a single progression. Its step
+on the circle is \(l\alpha\), and its integer length is
+\(N/(gl)+O(1)\).
+Erd\H{o}s--Tur\'an at height \(\lceil N\rceil\), using the
+argument for \eqref{eq:bohr-rotation} with spacing
+\(\gg_\alpha 1/(lL_0)\) in a frequency block \(h\sim L_0\),
+gives error \(O(l(\log(2N))^2)\) for each root, uniformly
+in \(W\) and in its starting point.
+Thus for divisor-bounded \(\lambda_d\) the window sum is
+\[
+ \frac{wN}{g}\sum_{d,e}\lambda_d\lambda_e h([d,e])
+                       +O(R^{4+o(1)}).
+\]
+
+For completeness, put
+\(y_l=\sum_{l\mid d}\lambda_d h(d)\) and
+\(G(R)=\sum_{l\le R,\,l\mid P'}\gamma(l)\).
+By multiplicativity the quadratic form equals
+\(\sum_l y_l^2/\gamma(l)\). Indeed
+\(h([d,e])/(h(d)h(e))=\sum_{l\mid(d,e)}1/\gamma(l)\).
+Set \(y_l=\mu(l)\gamma(l)/G(R)\) on \(l\le R\), \(l\mid P'\),
+and use inversion. It gives \(\lambda_1=1\),
+\(|\lambda_d|\le\gamma(d)/h(d)\le3^{\omega(d)}\),
+and a quadratic form of \(1/G(R)\).
+To bound \(G(R)\), normalize the unrestricted \(\gamma(l)\)
+weights on divisors of \(P'\). A prime is chosen independently
+with probability \(h(\ell)\). The expected \(\log l\) is
+\(\sum_{\ell<z'}h(\ell)\log\ell\ll\log z'\) by the elementary
+prime-sum estimate. Taking \(c\) sufficiently small ensures
+that at least half the mass has \(l\le R\). Consequently
+\[
+ G(R)^{-1}\ll\prod_{\ell<z',\,\ell\nmid g}(1-h(\ell))
+      =\prod_{\ell<z',\,\ell\nmid g}(1-1/\ell)\,V_{N,g}(z')
+      \ll \frac{V_{N,g}(z)}{\log N}.
+\]
+The last step uses Mertens' estimate and that \(z',z\) are fixed
+positive powers of \(N\). The error \(R^{4+o(1)}+O(z')\) is
+\(o(w\mathcal L_{N,g})\) by the choice of \(r,c\).
+\end{proof}
+
+\section{A criterion involving only the signed weight}
+
+For each \(N,b\) put
+\(\widehat S_b(h)=\sum_n S_b(n)\e(hx_n)\).
+Use a fixed \(0<\beta<1/3\), \(w\asymp N^{-\beta}\), and
+\(H=\lceil N^{\beta+\epsilon}\rceil\) with a fixed
+\(0<\epsilon<1-2\beta\).
+
+\begin{proposition}\label{prop:bohr-energy}
+Suppose, uniformly for all sufficiently large even \(N\) and
+admissible \(b\bmod g\), that
+\begin{equation}\label{eq:bohr-energy}
+ \sum_{0<|h|\le H}|\widehat S_b(h)|^2=o(w\mathcal L^2).
+\end{equation}
+Then for every \(W\) of width \(w\) with a bounded number of
+components, the rough representation count is
+\(\gg w\mathcal L\) on the specified window and physical class.
+In particular at \(\beta=1/4\), the input
+\(o(N^{7/4}/(\log N)^4)\) on the left of
+\eqref{eq:bohr-energy} suffices.
+\end{proposition}
+
+\begin{proof}
+Choose a smooth bump of height at most one inside a longest
+component of \(W\), with width comparable to \(w\).
+Its integral is \(\gg w\).
+For its periodic extension \(\phi\),
+\[
+ |\widehat\phi(h)|\ll_A w(1+|h|w)^{-A-1},\qquad
+ \sum_h|\widehat\phi(h)|^2\ll w .
+\]
+The constants are uniform in the centre, including when
+the circle window crosses the origin. Expanding \(\phi\),
+using Cauchy--Schwarz on \(0<|h|\le H\) and total variation
+on the remaining tail, gives
+\[
+ \sum_n S_b(n)\phi(x_n)=M_b\widehat\phi(0)
+   +O\left(\sqrt{w\sum_{0<|h|\le H}|\widehat S_b(h)|^2}
+            +\mathcal L(Hw)^{-A}\right).
+\]
+For large fixed \(A\) both errors are \(o(w\mathcal L)\).
+Use \eqref{eq:bohr-weight-mass} and
+Corollary~\ref{cor:bohr-loss} for the lower bound, and
+Proposition~\ref{prop:bohr-upper} for the upper bound. The proof
+requires the Fourier estimate for \(S_b\) alone.
+\end{proof}
+
+The signed correlation input can be restricted to long shifts
+whose angles lie in a short arc. Fix \(0<\eta<1-\beta\) and
+put \(Y=N^{1-\beta-\eta}\) and \(\Delta=1/(2H)\). Use the
+periodic triangular kernel
+\[
+ K_\Delta(t)=\Delta^{-1}(1-\|t\|/\Delta)_+,
+ \qquad \widehat K_\Delta(h)
+      =\left(\frac{\sin(\pi h\Delta)}{\pi h\Delta}\right)^2 .
+\]
+Here the coefficient at \(h=0\) is one. The formula follows
+by convolving two normalized interval boxes of length
+\(\Delta\). All coefficients are nonnegative, and they are
+at least \(4/\pi^2\) for \(|h|\le H\).
+With \(C_b(u)=\sum_n S_b(n+u)\overline{S_b(n)}\) and weights
+extended by zero, absolute convergence allows the identity
+\[
+ \sum_h \widehat K_\Delta(h)|\widehat S_b(h)|^2
+                     =\sum_u K_\Delta(\vartheta u)C_b(u).
+\]
+The diagonal on the right is \(O(HN^{1+o(1)})\) by the
+pointwise divisor bounds for \(S_b\).
+It is \(o(w\mathcal L^2)\) because \(2\beta+\epsilon<1\).
+For \(0<|u|\le Y\), the points \(\vartheta u\) and the origin
+are separated by \(\gg_\vartheta 1/Y\). In the support
+\(\|\vartheta u\|\le\Delta\) there are \(O_\vartheta(Y\Delta)\)
+such points, including the case in which the arc is too
+small to contain any. Thus \(\sum_{0<|u|\le Y}
+K_\Delta(\vartheta u)\ll_\vartheta Y\).
+Since \(|C_b(u)|\le C_b(0)\ll N^{1+o(1)}\), the short shift
+contribution is \(O(N^{2-\beta-\eta+o(1)})=o(w\mathcal L^2)\).
+
+A sufficient remaining input for \eqref{eq:bohr-energy} is
+therefore the one-sided comparison
+\begin{equation}\label{eq:bohr-off-diagonal}
+ \sum_{\substack{|u|>Y\\ \|\vartheta u\|\le\Delta}}
+             K_\Delta(\vartheta u) C_b(u)
+       \ \le\ |M_b|^2+o(w\mathcal L^2).
+\end{equation}
+The sum is real by pairing \(u\) and \(-u\).
+The comparison \eqref{eq:bohr-off-diagonal} remains an
+arithmetic input for the true signed weight.
+
+\section{Scope of the available absolute estimates}
+
+A bounded positive model shows the strength needed beyond
+the original individual-frequency bound. Fix one arc of width
+\(w=N^{-\beta}\) with \(\beta>\kappa_*=10^{-5}/256\).
+Take a constant weight on the integers \(n\equiv b\bmod g\)
+in \([1,N-1]\) for which \(x_n\notin W\), and zero elsewhere.
+Choose the constant \(a_N\) so that its mass is \(\mathcal L\).
+Equation~\eqref{eq:bohr-rotation} gives \(\asymp_g N\) such
+integers and \(a_N\ll_g1\), using the original scale of
+\(\mathcal L\). For \(0<|h|\le N P_*^{-12}\), a geometric sum
+on the full progression and the count of omitted integers give
+\[
+  \left|\widehat A_b(h)\right|
+       \ll_{\alpha,g} a_N\big(|h|+wN+(\log(2N))^2\big)
+       \ll N^{1-\kappa_*}.
+\]
+The model has the specified mass and the individual-mode
+bound while the window has zero mass.
+
+There is also a discretization constraint for an absolute sum
+of discrepancies maximized over residue classes. In \([1,N]\)
+choose \(W\) containing \(x_1\). For all \(D\le d<2D\) with
+\(D\ge4Nw\), the unit residue class \(1\bmod d\) has at least
+one point in the window. Its volume prediction is at most
+\(w(N/d+1)\le1/2\) for large \(N\). Thus the sum of the
+maximum absolute discrepancies on the block is \(\gg D\).
+For \(D/(Nw)\to\infty\) this exceeds the entire target scale
+\(Nw\), even for unweighted integers. A window-relative
+estimate in that large-modulus range has to use information
+beyond these residue-by-residue maxima.
+
+\begin{thebibliography}{9}
+\bibitem{dms}
+M.~Drmota, C.~M\"ullner and L.~Spiegelhofer,
+\emph{Primes as sums of Fibonacci numbers},
+Mem. Amer. Math. Soc. 305 (2025), no. 1537.
+\href{https://arxiv.org/abs/2109.04068v2}{arXiv:2109.04068v2}.
+\end{thebibliography}
+\end{document}

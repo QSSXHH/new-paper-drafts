@@ -1,0 +1,669 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cA}{\mathcal A}
+\title{Two full digit sums over prescribed near-ambient\\Goldbach target moduli}
+\author{Article 04 research record}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Under Dirichlet GRH, we obtain binary Goldbach representations
+with full sum-of-digits conditions on both primes in every
+specified even target class modulo \(D=2^h\le X/(\log X)^A\),
+outside a relative exceptional set with a power saving in
+\(Y=X/D\). One condition can be the Thue--Morse class and
+the other a residue of the full sum in a sufficiently large
+fixed base \(2^a\). A digit multiplier acts on the folded
+prime approximation with its Wiener cost at the quotient scale.
+Small physical denominators are paid for by the other digital
+prime sum. A relative Rankin estimate on the singular series
+handles the logarithmic endpoint. The same method applies
+to two multiplicatively independent bases at any fixed
+target exponent below one. A separate low-residue estimate gives the
+original binary and ternary conditions up to target exponents below
+one third.
+\end{abstract}
+
+\section{Statements}
+
+Write \(\ee(z)=e^{2\pi i z}\), and let
+\(S(\alpha)=\sum_{n\le2X}\Lambda(n)\ee(n\alpha)\).
+Let \(0\le A_1(n)\le1\) have a fixed reference density
+\(a_1>0\) such that
+\[
+ \left\|\sum_{n\le2X}\Lambda(n)(A_1(n)-a_1)\ee(n\alpha)
+             \right\|_\infty\ll X^{1-\sigma_1}
+\]
+for a fixed \(\sigma_1>0\).
+The Thue--Morse parity classes have \(a_1=1/2\)
+by Martin, Mauduit and Rivat \cite[Theorem~1]{MMR}.
+For a large fixed integer base \(Q\), let
+\(A_2(n)=1_{s_Q(n)\equiv j_2\pmod{\ell}}\)
+with fixed \(\ell\ge2\) and \((\ell,Q-1)=1\).
+Then \(a_2=1/\ell\) and the same uniform bound
+holds for the second discrepancy with some \(\sigma_2>0\)
+by the character expansion of the digit-sum class.
+
+\begin{theorem}\label{thm:main}
+Assume the Dirichlet zero-free half-plane \(\Re s>1/2\)
+in Dirichlet GRH. Fix an even \(t\ge2\) and choose
+a sufficiently large fixed power of two \(Q\), depending
+on \(\sigma_1\). Let \(D\) be any power of two, put
+\(Y=X/D\), and fix one even class \(r\bmod D\).
+Let \(\nu\) be a probability measure on its targets in
+\([X,2X]\) with
+\begin{equation}\label{eq:moment}
+ \int_\T|\widehat\nu(\alpha)|^t\,d\alpha\ll Y^{-1+\xi}.
+\end{equation}
+There are positive constants \(\xi_0,A,\kappa,\eta\)
+such that if \(\xi<\xi_0\) and \(Y\ge(\log X)^A\),
+then all but \(O(Y^{-\eta})\) of the \(\nu\)-mass has
+the following simultaneous estimate for
+\(m\mid D\), \(m\le Y^\kappa\) and odd \(b\bmod m\):
+\begin{align}
+ \sum_{\substack{p+p'=N\\p'\equiv b\bmod m}}
+      A_1(p) A_2(p')\log p\log p'
+ &= \frac{a_1a_2(N-1)\mathfrak S(N)}{\varphi(m)}
+       \notag\\[-2pt]
+ &\quad + O\left(\frac{X\mathfrak S(N)}{m}
+       \left\{Y^{-\eta}+
+             \exp\left(-\frac{\log Y}{12\log\log X}\right)
+       \right\}\right).
+       \label{eq:main}
+\end{align}
+The residue condition is void for \(m=1\).
+Here \(\mathfrak S(N)\) is the binary Goldbach singular series.
+The lower bound implicit in \eqref{eq:main} is positive
+for the stated choice of \(A\).
+\end{theorem}
+
+The theorem uses the precise Dirichlet GRH statement
+in the formally verified result \cite{GRH}.
+The two digit sums are over the entire expansions.
+For instance one may take \(\ell=3\) and \(Q=2^a\)
+with \(a\) odd, so the second condition uses the
+contribution of every digit of each base-\(Q\) block.
+The uniform distribution on all targets in an even class
+has \(\xi=0\) in \eqref{eq:moment} by Parseval.
+
+\section{Fourier multipliers on a target fiber}
+
+For a function \(H\) on the physical frequency circle define
+\[
+ \cA_D H(\alpha)=
+       \left(\frac1D\sum_{j\bmod D}|H(\alpha+j/D)|^2\right)^{1/2}.
+\]
+If \(D\mid D'\), each \(D\)-fiber is part of a \(D'\)-fiber,
+and at the same argument
+\(\cA_D H\le\sqrt{D'/D}\,\cA_{D'}H\).
+Choose the smallest power \(D'\) of \(Q\) that is a
+multiple of \(D\). Then \(D'\le QD\).
+Put \(Y'=X/D'\), so \(Y/Q\le Y'\le Y\).
+
+Let \(M_w\) multiply the integer Fourier coefficients
+of \(H\) by a bounded periodic \(w(n)\).
+For a digit phase \(w(n)=\ee(\alpha_0 s_Q(n))\),
+use the periodic extension from \(0\le n<D'L\), with
+\(L\) the smallest power of \(Q\) exceeding \(2X/D'\).
+The multiplier agrees with the actual digit phase on
+the support of the prime sums. Denote by \(\|\widehat
+w\|_{\ell^1}\) its normalized finite Fourier algebra norm.
+
+\begin{lemma}[Digit multiplier bounds]\label{lem:multiplier}
+Put \(c_Q=\log(C(1+\log Q))/\log Q\) for an absolute
+constant \(C\). Let \(w=A_2-a_2\) with its digit-periodic
+extension. Multiplying \(w\) also by \(1_{n\equiv b(m)}\),
+where \(m\mid D'\), preserves the following bounds:
+\[
+ \|M_w H\|_1\ll X^{c_Q}\|H\|_1,\qquad
+ \|M_w H\|_2\le\|H\|_2,\qquad
+ \|\cA_{D'}(M_w H)\|_\infty
+       \ll (Y')^{c_Q}\|\cA_{D'}H\|_\infty .
+\]
+The constants may depend on \(Q\) and \(\ell\).
+\end{lemma}
+
+\begin{proof}
+The transform of the digit phase at a frequency \(j/Q^u\)
+is the product of \(u\) normalized kernels
+\[
+ K_{\alpha_0}(z)=Q^{-1}\sum_{d=0}^{Q-1}\ee((\alpha_0+z)d)
+\]
+evaluated at the successive quotients \(j/Q^v\).
+At the last place split \(j\) into its residue modulo
+\(Q^{u-1}\) and one digit \(i\).
+The earlier factors are independent of \(i\).
+The geometric sum bound gives
+\(\sum_{i<Q}|K_{\alpha_0}(z+i/Q)|\le C(1+\log Q)\)
+uniformly in \(z,\alpha_0\), by summing reciprocal
+distances on this equally spaced grid.
+Induction gives an \(\ell^1\) norm at most \(Q^{uc_Q}\).
+The character expansion of \(A_2-a_2\) has bounded total
+coefficients. The physical residue indicator has
+Fourier algebra norm one. This proves the \(L^1\)
+bound by frequency translation since \(D'L\ll_Q X\).
+Parseval gives the \(L^2\) bound.
+
+For the final bound, decompose \(H\) into the
+\(D'\) quotient polynomials, with entries
+\[
+ H_d(\beta)=\sum_k \widehat H(D'k+d)\ee(k\beta),
+                  \qquad 0\le d<D'.
+\]
+At \(\beta=D'\alpha\) their Euclidean norm is
+\(\cA_{D'}H(\alpha)\). For each digit phase,
+\(s_Q(D'k+d)=s_Q(k)+s_Q(d)\) on the period,
+where \(k\) is taken modulo \(L\).
+The low factor is diagonal and unitary on the entries.
+The quotient phase convolves with its normalized
+transform on the circle, using the same translations
+in every entry. Its \(\ell^1\) norm is at most
+\(L^{c_Q}\ll_Q(Y')^{c_Q}\).
+The residue indicator is a projection on the entries.
+The triangle inequality and the finite digit-phase
+expansion give the result.
+\end{proof}
+
+\section{Logarithmic estimates for the ordinary prime model}
+
+Use the quotient Ramanujan model of \cite{fold} at
+modulus \(D'\), with quotient cutoff \(P=(Y')^{1/6}\).
+Above a quotient center \(a/q\), \(q\le P\), an arc has
+physical half-width \(P/(qX)\). A lift of reduced
+physical denominator \(d\) has amplitude
+\(\mu(d)V(\lambda)/\varphi(d)\), where
+\(V(\lambda)=\sum_{n\le2X}\ee(n\lambda)\).
+On these arcs the reduced denominator satisfies
+\(q=d/(d,D')\). Set \(S^*=0\) off the arcs.
+The quotient arcs are disjoint since \(P^2/Y'=o(1)\).
+
+The estimates in \cite{fold} give, with a fixed power
+of \(\log X\) in place of \(X^\epsilon\),
+\begin{equation}\label{eq:GRHfib}
+ \|\cA_{D'}(S-S^*)\|_\infty
+        \ll\frac{X}{\sqrt{D'}}(Y')^{-1/6}(\log X)^C,
+ \qquad
+ \|S\|_2+\|S^*\|_2\ll \sqrt X(\log X)^C .
+\end{equation}
+Here are the details relevant at logarithmic \(Y'\).
+On a quotient major arc, apply the GRH character
+prime number theorem on modulus \(D'q\) and
+Parseval over its reduced residue classes.
+Within each residue modulo \(D'\) there are at most
+\(q\) terms to combine. With \(X|\lambda|\le P/q\)
+this gives \(\sqrt X P(\log X)^C\) for the fiber error.
+On quotient minor arcs approximate the quotient
+frequency with denominator \(q\le (Y')^{2/3}\).
+The same calculation gives
+\(\sqrt X((Y')^{1/3}+1)(\log X)^C\).
+The principal part on these minor arcs contributes
+at most \(X(\log X)^C/(\sqrt{D'}P)\), because its
+physical squarefree lifts with common factor
+\(s=(D',d)\) number \(\varphi(s)\).
+There are only the two choices \(s=1,2\).
+All occurrences of the reciprocal totient are
+bounded by \(O(\log(2q)/q)\) or the corresponding
+bound in \(d\). These terms give \eqref{eq:GRHfib}.
+Parseval and the sum over the squarefree amplitudes
+give the stated \(L^2\) bounds.
+
+Split \(S^*\) at a physical denominator \(R\).
+Summing the \(L^1\) norm of \(V\) over numerators
+yields \(\|S^*_{\le R}\|_1\ll R\log X\).
+There are at most two active model points in each
+\(D'\)-fiber. Thus
+\[
+ \|\cA_{D'}S^*_{>R}\|_\infty
+       \ll \frac{X(\log X)^C}{R\sqrt{D'}} .
+\]
+These estimates hold even when one segment is empty.
+
+\section{The digital cross term}
+
+Let \(F_i=\widehat{\Lambda(A_i-a_i)1_{[1,2X]}}\).
+The subscript \(b\) on \(S,F_2\), or a Fourier
+model will mean multiplication by
+\(1_{n\equiv b\bmod m}\) on coefficients.
+The exact product is
+\[
+ (a_1S+F_1)(a_2 S_b+F_{2,b})
+       =a_1a_2 SS_b+a_2 F_1S_b+a_1SF_{2,b}+F_1F_{2,b}.
+\]
+The last term is estimated by applying the digit
+multiplier for \(A_2-a_2\) and the residue projection
+to \(S-S^*\), \(S^*_{\le R}\), and \(S^*_{>R}\)
+in the second factor.
+
+Let \(H\) be any of the products to be estimated.
+Let \(\Pi_{D,r}\) project to the prescribed Fourier
+indices \(N\equiv r\bmod D\).
+Hölder at the relative moment \eqref{eq:moment} gives
+\begin{equation}\label{eq:holder}
+ \sum_N\nu(N)|\widehat H(N)|
+ \ll \|H\|_1^{1-2/t}\|\Pi_{D,r}H\|_2^{2/t}
+                            Y^{(-1+\xi)/t}.
+\end{equation}
+This follows by taking phases on the coefficients
+of \(\nu\) and expanding its even moment.
+For products \(HG\), Cauchy--Schwarz on each fiber
+gives
+\(\|\Pi_{D,r}(HG)\|_2\le
+ \|\cA_D H\|_\infty\|G\|_2\).
+The \(L^1\) norm of each product here is
+\(O(X(\log X)^C)\) by its \(L^2\) bounds.
+
+Lemma~\ref{lem:multiplier}, \eqref{eq:GRHfib},
+and the comparison of \(D,D'\) bound the folded
+supremum of the digit-multiplied error by
+\[
+                 \frac{X}{\sqrt D}Y^{-1/6+c_Q}(\log X)^C.
+\]
+Multiplication by \(F_1\) and \eqref{eq:holder}
+then gives a mean absolute coefficient error
+\[
+      O\!\left(X(\log X)^C Y^{-(1/3-2c_Q-\xi)/t}\right).
+\]
+For the low physical denominators every coefficient
+is \(O(X^{1-\sigma_1+c_Q}R\log X)\), by the Wiener
+bound and \(\|F_1\|_\infty\).
+For the high denominators the folded supremum of the
+multiplied model is
+\(O((X/\sqrt D)Y^{c_Q}R^{-1}(\log X)^C)\).
+Choose \(c_Q<\min(1/12,\sigma_1/4)\) and
+\(R=X^{\sigma_1/2}\). The low error then saves a fixed
+power of \(X\), and the high error via \eqref{eq:holder}
+saves a fixed power of \(Y\) for sufficiently small \(\xi\).
+
+The two single-discrepancy terms use the same argument
+with the ordinary prime as the modeled factor, preserving
+the Fourier saving when a residue projection is placed
+on the digital leg. A residue projection on the ordinary
+leg is a contraction of the fiber norm since \(m\mid D'\).
+Their low models use the individual Fourier savings
+\(\sigma_i\), and the high models have no digit multiplier cost.
+The prime-model replacements in \(SS_b\) use
+\eqref{eq:GRHfib} and the same Hölder estimate.
+All mean errors thus have size
+\(O(X(\log X)^C Y^{-c})\) for some fixed \(c>0\)
+when \(\xi<\xi_0\), for a sufficiently small fixed \(\xi_0\).
+
+\section{The principal term at the logarithmic endpoint}
+
+The quotient model at the even modulus \(D'\) gives
+pointwise
+\(S^*S_b^*=(S^*)^2/\varphi(m)\)
+for \(m\mid D'\) a power of two and odd \(b\).
+Indeed, where \(S^*\) is active, in the residue average
+only the shifts zero and \(1/2\) can have squarefree
+physical denominator. The latter changes the sign of
+both the amplitude and the odd residue factor.
+The widths of the paired arcs coincide.
+For \(m=1\) the claimed identity is immediate.
+
+For \((S^*)^2\), the physical factors at \(2\) sum
+to \(2\) for even \(N\). The remaining \(q\) are odd,
+with signed amplitudes \(\mu(q)^2c_q(N)/\varphi(q)^2\).
+Extending the integral of \(V^2\) on the arc of width
+\(P/(qX)\) to the full circle costs \(O(Xq/P)\).
+Its full coefficient is \(N-1\).
+To control the tails uniformly let
+\(a_q(N)=\mu(q)^2|c_q(N)|/\varphi(q)^2\) and
+\(\delta=1/\log\log X\).
+Then
+\[
+   \sum_q a_q(N)q^\delta
+          \ll \sum_q a_q(N) \ll\mathfrak S(N).
+\]
+For the first bound the ratio of the products is at
+most \(\exp(\sum_p a_p(N)(p^\delta-1))\).
+For \(p\nmid N\) use \(a_p(N)=1/(p-1)^2\).
+For \(p\mid N\), \(p\le(\log X)^2\), use
+\(p^\delta-1\ll\delta\log p\) and
+\(\sum_{p\le T}\log p/(p-1)\ll\log T\).
+The larger divisors \(p\mid N\) give a bounded sum
+by their number \(O(\log X/\log\log X)\).
+The second bound follows by comparing the absolute
+and signed Euler factors, since only the \(p\nmid N\)
+factors differ and \(N\) is even.
+Rankin's bound now controls the total weight with
+\(q>P^{1/2}\) by \(O(\mathfrak S(N)P^{-\delta/2})\).
+For \(q\le P^{1/2}\) the integral tail costs only
+\(O(XP^{-1/2})\) times its absolute weight.
+The principal term therefore differs from
+\((N-1)\mathfrak S(N)/\varphi(m)\) by
+\[
+   O\!\left(\frac{X\mathfrak S(N)}{m}
+        \exp\left(-\frac{\log Y}{12\log\log X}\right)\right).
+\]
+The replacement of \(Y'\) by \(Y\) changes an
+absolute factor depending on \(Q\).
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Take \(A\) large enough to absorb all logarithmic
+losses in the mean errors, and to make the principal
+tail smaller than a fixed fraction of the main term.
+For each \(m,b\), Markov's inequality with threshold
+\(X Y^{-\eta}/m\) absorbs the factor \(m\le Y^\kappa\).
+The number of dyadic pairs of this kind is \(O(Y^\kappa)\),
+so we may take the same good set for all pairs with
+\(\kappa,\eta>0\) sufficiently small.
+Higher prime powers cost \(O(\sqrt X\log^3 X)\)
+pointwise and fit the same threshold after decreasing
+\(\eta,\kappa\). The lower bound for the singular series
+on even targets gives positivity in \eqref{eq:main}.
+\end{proof}
+
+\section{Other bases and the scope of the result}
+
+\begin{corollary}\label{cor:unaligned}
+For any fixed \(0<\theta<1\), take a sufficiently large
+fixed base \(Q\) with \((\ell,Q-1)=1\).
+The two full digit conditions admit the same type of
+representation over every prescribed target class
+of an arbitrary modulus \(D\le X^\theta\), subject to
+\eqref{eq:moment} with sufficiently small fixed \(\xi\).
+The relative exceptional fraction has a power saving in
+\(X\). The bases can be multiplicatively independent,
+for example \(2\) and a sufficiently large power of \(3\)
+with \(\ell=3\).
+\end{corollary}
+
+\begin{proof}
+For the unaligned base, the full-period Fourier expansion
+of each digital multiplier shifts the physical circle
+with total cost \(X^{c_Q}\) in both \(L^1\) and folded
+supremum. Use the ordinary prime-model estimate of
+\cite{fold} with error \(X/\sqrt D\) times
+\(X^{-(1-\theta)/6+\epsilon}\) and with the high
+physical segment bounded by
+\((X/\sqrt D)R^{-1/2}X^\epsilon\).
+Choose \(c_Q<(1-\theta)/12\) and \(c_Q<\sigma_1/8\),
+and again \(R=X^{\sigma_1/2}\).
+Each step in the cross term then has a power saving,
+and the earlier principal term applies with \(m=1\).
+\end{proof}
+
+The dyadic case can use the balanced sparse recurrence
+layers of \cite{layers} at every fixed power below one.
+For these applications choose the parameters to give
+the required relative moment at the quotient scale.
+Cumberbatch \cite{Cumberbatch} gives a relative exceptional
+set on digitally defined targets. Salmensuu \cite{Salmensuu}
+studies progression constraints on both prime summands.
+The cover here is uniform over prescribed target classes
+and retains two full digit restrictions on the summands.
+The estimate on the exceptional fraction uses a growing
+quotient interval. The proof requires a sufficiently low
+Fourier algebra cost on one of the full digit weights,
+which is provided here by a large base.
+
+\section{A low-residue estimate for small bases}
+\label{sec:small-bases}
+
+Write \(T(n)=\ee(\alpha_0 s_q(n))\) for a fixed nontrivial
+rational digit phase whose denominator is coprime to \(q-1\).
+We use Toumi's cyclic \(U^3\) bound for the truncated periodic
+phases \cite[Theorem~1.7]{Toumi}, in the form recorded in
+\cite[Theorem~2.3]{Menon}. An unequal split of the digit
+block permits a long arbitrary weight in its lower part.
+
+\begin{theorem}[Arbitrary low-residue weights]\label{thm:mask}
+Fix \(0<\theta<1/3\). For \(D=q^h\le X^\theta\),
+every \(|w|\le1\) on \(\mathbb Z/D\mathbb Z\), and every
+real \(\alpha\), there is the uniform unconditional bound
+\[
+ \left|\sum_{n\le2X}\Lambda(n)T(n)w(n\bmod D)\ee(n\alpha)\right|
+                  \ll X^{1-\eta_0}
+\]
+for some fixed \(\eta_0>0\).
+In particular the Fourier polynomial \(F_T\) of
+\(\Lambda(n)T(n)1_{[1,2X]}(n)\) satisfies
+\(\|\cA_D F_T\|_\infty\ll (X/\sqrt D)X^{-\eta_0/3}\).
+\end{theorem}
+
+\begin{proof}
+Apply the Heath--Brown identity \cite{HB} at dyadic scales
+\(Z\), discarding \(n<X^{z_0}\) for \(3\theta<z_0<1\)
+at a cost \(O(X^{z_0}\log X)\).
+At each remaining scale \(D\ll Z^{\theta/z_0}\).
+Put \(H(n)=T(n)w(n\bmod D)\).
+
+\smallskip\noindent\textit{Type I.}
+Let \(d\asymp M\le Z^{1/2-\epsilon_0}\), with the
+inner sum over multiples of \(d\) in an interval
+within \([0,2Z]\). The endpoints may depend on \(d\),
+and a logarithmic coefficient is removed by partial
+summation. Split each interval into aligned \(q\)-adic
+blocks, with at most \(2q\) blocks of each length \(B\).
+Choose \(C_0\) the least power of \(q\) at least
+\(\max(D,4M^2)\). For \(B<C_0\) count multiples
+directly, giving a total \(O((C_0+M)\log Z)\).
+
+For \(B\ge C_0\), the Fourier sum on an aligned
+block has the same absolute value as
+\(\Phi_B(\beta)=\sum_{n<B}H(n)\ee(n\beta)\),
+because \(D\mid B\) and the upper digits contribute
+a scalar of modulus one. Factoring the digits above
+\(C_0\) gives
+\[
+    |\Phi_B(\beta)|\ll (B/C_0)^{1-\gamma}
+                                 |\Phi_{C_0}(\beta)|
+\]
+with fixed \(\gamma>0\). Indeed the product of two
+consecutive normalized digit kernels has supremum
+strictly below one. Equality in both would force
+\((q-1)\alpha_0\) to be integral.
+
+Detect multiples of \(d\) by additive characters.
+Group \(k/d\) by \(g=(k,d)\). Within a \(g\)-group
+the reduced fractions are distinct, of denominators
+of order \(M/g\), with separation \(\gg(g/M)^2\).
+The additive large sieve bounds the square sum of
+\(|\Phi_{C_0}(\alpha+k/d)|\) by
+\(O((C_0+(M/g)^2)C_0)=O(C_0^2)\).
+There are \(O((M/g)^2)\) fractions, so
+Cauchy--Schwarz with the divisor \(1/d\)
+gives \(O(C_0/g)\) for the group.
+Summing \(g\) and the block lengths bounds the Type I
+expression by
+\[
+       O\bigl((\log Z)^C(C_0+M+Z^{1-\gamma}C_0^\gamma)\bigr).
+\]
+This saves a power because \(C_0\ll Z^{1-\epsilon_1}\)
+for some \(\epsilon_1>0\). Divisor-bounded outer
+coefficients fit after decreasing the saving.
+
+\smallskip\noindent\textit{Type II.}
+Take \(m\asymp M\le N\asymp n\), \(MN\asymp Z\),
+and \(D\le M^{1-\epsilon_2}\) with \(M\) a fixed
+positive power of \(Z\).
+First let the separated coefficients be one-bounded.
+Cauchy--Schwarz in \(m\) and van der Corput in \(n\)
+bound the squared normalized sum by \(O(R^{-1}+R/N)\)
+and the mean of the absolute \(m\)-correlations
+at shifts \(1\le r\le R\). Choose \(R\) a sufficiently
+small fixed power of \(M\).
+For \(q^\lambda\asymp MR^2\), truncating the phases
+at digit \(\lambda\) only loses products \(mn\)
+within \(O(MR)\) of a multiple of \(q^\lambda\).
+Their count with multiplicity is
+\(O_\epsilon(Z^{1+\epsilon}/R)\) by the divisor bound.
+The weight \(w\) survives the truncation.
+
+Put \(H_\lambda=T_\lambda w\) on the group
+\(G=\mathbb Z/q^\lambda\mathbb Z\).
+The \(m\)-sum has summand
+\[
+          H_\lambda((n+r)m)\overline{H_\lambda(nm)}
+                                        \ee(\alpha rm).
+\]
+Complete the interval and its linear phase on \(G\).
+The correlation is bounded by \(O(R^2\log Z)\)
+times the \(U^2\) norm on \(G\).
+Completing the average of these norms over \(n\)
+adds a factor \(O(R^2)\).
+
+Multiplying \(r\) by a unit of \(G\) preserves
+the complete average by inverse dilation of \(n,m\).
+The unit orbit of \(r\) has density
+\(\gg_q1/(r,q^\lambda)\). Extending it to \(G\)
+costs \(O_q(R)\).
+Hölder reduces matters to the fourth-power mean
+of the \(U^2(G)\) norm of
+\(\overline{H_\lambda(nm)}H_\lambda(xm)\) in \(m\).
+Here \(n,x\) are independent and uniform on \(G\).
+
+Take \(u=\max(h,\lceil\lambda/2\rceil)\) and \(v=\lambda-u\).
+Write \(m=m_0+q^u m_1\), and split \(n,x\) in the
+same way. The \(U^2\) fourth power is at most the
+average of the fourth powers on the cosets with
+fixed \(m_0\). To see this, group the Fourier
+coefficients by restriction to \(q^uG\); the
+sum of fourth powers over the characters in each
+group is at most the square of their square sum.
+Parseval on the quotient and Cauchy--Schwarz give
+the stated average.
+The weight \(w\) and the low digit phases are
+constant on each relevant coset.
+The remaining functions are two \(T_v\) phases at
+\[
+ n_0m_1+n_1m_0+\lfloor n_0m_0/q^u\rfloor,\qquad
+ x_0m_1+x_1m_0+\lfloor x_0m_0/q^u\rfloor
+                      \pmod{q^v}.
+\]
+The high-high term vanishes by \(2u\ge\lambda\).
+Since \(u\ge v\), the low variables
+\(m_0,n_0,x_0\) are uniform modulo \(q^v\).
+
+Discard low triples with one of these variables
+divisible by \(p^k\) for some \(p\mid q\);
+their proportion is \(O_q(q^{-c k})\).
+On the remaining triples, each of the two shifts
+in the displayed arguments can be averaged
+unrestrictedly at cost at most \((m_0,q^v)\).
+Expand the \(U^2\) fourth power and apply
+Cauchy--Schwarz to the two phase correlations.
+For the first squared correlation, \(n_0h_i\)
+can be averaged over each full increment at cost
+\((n_0,q^v)\) for \(i=1,2\).
+The squared average over starting points then
+gives \(\|T_v\|_{U^3}^8\), by taking the difference
+of the starts as the third increment.
+The other correlation is identical with \(x_0\).
+Including the cost of the two starting shifts,
+the good triples are bounded by
+\[
+             q^{4k}\|T_v\|_{U^3(\mathbb Z/q^v\mathbb Z)}^8 .
+\]
+Toumi's bound, with \(k\) a sufficiently small
+fixed multiple of \(v\), gives \(O(q^{-c'v})\)
+including the bad triples.
+Here \(v\gg\log M\) since \(D\le M^{1-\epsilon_2}\).
+The exponent of \(R\) can therefore be chosen
+small enough to absorb \(R^5\log Z\) and the carry
+error, leaving a fixed power saving.
+A product cutoff \(mn\in[Z,2Z]\) follows by
+truncated Perron inversion at half-integer endpoints
+with height \(Z^3\). This takes separated multiplicative
+phases at \(L^1\) cost \(O(\log Z)\) and total
+truncation error \(O_\epsilon(Z^{-1+\epsilon})\).
+Divisor-bounded weights fit in the same range
+by using their \(Z^\epsilon\) bound.
+
+\smallskip\noindent\textit{Combining the ranges.}
+In the three-level Heath--Brown identity the truncated
+Möbius variables have size \(O(Z^{1/3})\).
+Choose \(u_0\in(\theta/z_0,1/3)\) and split the
+variables into dyadic boxes.
+A factor above \(Z^{1-u_0}\) is free or logarithmic,
+and leaves a Type I outer product \(O(Z^{u_0})\).
+Otherwise any factor between \(Z^{u_0}\) and
+\(Z^{1-u_0}\) gives a Type II split.
+If every factor is below \(Z^{u_0}\), take a
+minimal initial product crossing \(Z^{u_0}\).
+It is at most \(Z^{2u_0}\), and the other product
+is \(\gg Z^{1-2u_0}\).
+Both thus have size \(\gg Z^{u_0}\) and the
+margin above \(D\) required for Type II.
+The grouped coefficients are divisor-bounded
+and there are only a power of \(\log Z\) boxes.
+This proves the masked sum.
+
+Finally at each quotient frequency choose \(w\)
+to align the phases of all \(D\) residue entries
+of \(F_T\). Their absolute values sum to
+\(O(X^{1-\eta_0})\) and each is bounded by
+\(O((X/D+1)\log X)\).
+Multiplying these bounds controls the sum of
+squares. Taking the square root gives the
+asserted fiber bound.
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+The original full binary parity and full ternary
+digit-sum class modulo three can both be prescribed
+with a power-saving relative exceptional fraction
+in every designated class of even targets modulo
+a power \(D\le X^\theta\) of two or three, for
+each fixed \(\theta<1/3\)
+and sufficiently small relative moment loss.
+The ordinary prime input is Dirichlet GRH.
+Using the \(7/8\) zero-free half-plane gives the
+same conclusion for \(\theta<1/4\).
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:mask} pays for the digital cross
+term using the fiber bound on the digit leg whose
+base generates the target modulus and the other
+\(L^2\) norm. The ordinary prime model of \cite{fold}
+pays for the main term and the single-discrepancy
+terms, using the ordinary uniform Fourier bound for
+each digit phase. Apply \eqref{eq:holder} with the
+stated relative moment loss. A compatible physical
+residue modulo \(m\mid D\) acts by a contraction on
+either leg's fiber and preserves its Fourier saving.
+Taking \(m\) below a sufficiently small fixed power of
+\(X\) absorbs the reduction of the principal term.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{MMR} B. Martin, C. Mauduit and J. Rivat,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/83070}{Th\'eor\`eme des nombres premiers pour les fonctions digitales},
+\emph{Acta Arith.} 165 (2014), 11--45.
+\bibitem{GRH} L. Alp\"oge, Dirichlet GRH formal development.
+\href{https://math.mit.edu/~drew/grh/}{Independent verification and statements}.
+\bibitem{fold} Article 04 research record, \emph{Ramanujan arc folding for
+digital prime pairs in prescribed target classes}, 4 December 2026,
+\texttt{ramanujan\_folding\_digital\_primes.tex}.
+\bibitem{layers} Article 04 research record,
+\emph{Prescribed residue layers and their sharp Fourier moments},
+3 December 2026, \texttt{prescribed\_residue\_layers.tex}.
+\bibitem{Cumberbatch} J. Cumberbatch,
+\href{https://arxiv.org/abs/2402.07921}{Digitally restricted sets
+and the Goldbach conjecture: an exceptional set result},
+arXiv:2402.07921.
+\bibitem{Salmensuu} J. Salmensuu,
+\href{https://arxiv.org/abs/2106.00778}{The Goldbach conjecture with summands in arithmetic progressions},
+\emph{Q. J. Math.} 73 (2022), 1375--1401.
+\bibitem{Menon} S. Menon,
+\href{https://arxiv.org/abs/2611.37382}{Gowers uniformity of primes with
+sum-of-digits restrictions}, arXiv:2611.37382.
+\bibitem{Toumi} N. Toumi,
+\href{https://arxiv.org/abs/2504.02784}{The level of distribution of the
+sum-of-digits function in arithmetic progressions},
+\emph{Int. J. Number Theory} 21 (2025), 2359--2426.
+\bibitem{HB} D. R. Heath--Brown,
+\href{https://doi.org/10.4153/CJM-1982-095-9}{Prime numbers in short
+intervals and a generalized Vaughan identity},
+\emph{Canad. J. Math.} 34 (1982), 1365--1377.
+\end{thebibliography}
+\end{document}

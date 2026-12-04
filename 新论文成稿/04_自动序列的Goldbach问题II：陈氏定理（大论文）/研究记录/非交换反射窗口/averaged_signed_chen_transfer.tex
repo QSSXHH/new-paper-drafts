@@ -1,0 +1,599 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\1}{\mathbf1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\li}{\operatorname{li}}
+\title{Averaging the signed Chen sieve with two digit conditions}
+\author{Research note for Article 04}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix the ordinary Rosser divisor weights on a dyadic block of
+targets. On the coprime part, the weights in the prime term, the
+half-sum, and both genuine Chen switches then separate into
+one-dimensional convolutions. Spectral bounds for one uniform
+digit component, including its product with an arbitrary bounded
+truncated divisor sum, give power-sparse target exceptions by
+Parseval. The structured main term is evaluated target by target
+with its physical interval and reduced residue class. The method
+applies to arbitrary automatic indicators in independently chosen
+bases and to a Zeckendorf digit-sum congruence on the prime with
+an automatic condition on the almost prime.
+\end{abstract}
+
+\section{The averaged transfer}
+
+Let \(X\le N<2X\) be even, let \(L=\log X\), and fix all sieve
+parameters on the block:
+\[
+ \begin{gathered}
+ \xi=1/10.5,\quad \delta=.005,\quad \beta=1/3-\delta,\quad
+ z=X^\xi,\quad y=X^\beta,\\
+ D_A=X^{.495},\quad D_B=X^{.49},\quad w=X^{.245}.
+ \end{gathered}
+\]
+Write \(\vartheta_A=.495,\ \vartheta_B=.49,\ v=10.5\).
+Use \(\cR_2,\cR'_2\) for the products \(m=p_1p_2p_3<2X\)
+with respectively \(z\le p_1<y\le p_2\le p_3\) and
+\(y\le p_1\le p_2\le p_3\).
+Both sets are independent of \(N\); a positive partner
+\(N-m\) enforces the actual cut \(m<N\).
+
+Fix a squarefree \(W\), and let \(Q=Q_X\) satisfy
+\(\rad Q=W,\ Q\le L^B\), allowing \(B\) to depend on a requested
+logarithmic accuracy. Let \(A,B_0:\mathbb N\to[0,1]\) have
+decompositions, on \(1\le n\le2X\),
+\[
+ A=P_A+U_A+E_A,\qquad B_0=P_B+U_B+E_B.                 \tag{1}
+\]
+The profiles \(P_A,P_B\) are nonnegative and at most one, and
+are constant on their respective partitions by \(O(L^B)\)
+intervals crossed with the classes modulo \(Q\). The
+\(U_i,E_i\) are uniformly bounded. Given any \(H>0\), the
+decomposition can be chosen with the same \(W\) so that
+\(\#\operatorname{supp}E_A+\#\operatorname{supp}E_B
+ \ll_H XL^{-H}\).
+Write \(\widehat f(\alpha)=\sum_n f(n)\e(\alpha n)\),
+where \(\e(t)=e^{2\pi it}\), and all functions are supported on
+\(1\le n\le2X\).
+
+The spectral inputs below hold with some fixed \(\rho>0\)
+independent of the requested logarithmic accuracy.
+\begin{align}
+ \left\|\widehat{\1_{\mathbb P}U_A}\right\|_\infty
+   &\ll X^{1-\rho},                                           \tag{P}\label{eq:aaP}\\
+ \left\|\widehat{U_i C_c}\right\|_\infty
+   &\ll X^{1-\rho}\quad (i=A,B),\qquad
+   C_c(n)=\sum_{d\mid n}c(d),                                  \tag{D}\label{eq:aaD}\\
+ \left\|\widehat{\1_{\cR_2}U_B}\right\|_\infty+
+ \left\|\widehat{\1_{\cR'_2}U_B}\right\|_\infty
+   &\ll X^{1-\rho}.                                           \tag{T}\label{eq:aaT}
+\end{align}
+In \eqref{eq:aaD} the bound is uniform for
+\(c\) supported on \(d\le D_A\) with \(|c(d)|\le\tau(d)\);
+the function \(c=\1_{d=1}\) is included.
+Put
+\[
+ D_N^{\rm int}=\sum_{\substack{x+y=N,\ x,y\ge1\\(xy,W)=1}}A(x)B_0(y),
+ \qquad
+ \Sg_W(N)=2\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right)
+              \prod_{\substack{\ell>2\\\ell\mid NW}}
+                      \frac{\ell-1}{\ell-2}.
+\]
+
+\begin{theorem}[Power-sparse exceptional set]\label{thm:averagedSigned}
+Suppose (1) and \eqref{eq:aaP}--\eqref{eq:aaT} hold. There
+is \(\eta>0\) such that, for every \(H>0\), all but
+\(O_H(X^{1-\eta})\) even targets in \([X,2X)\) satisfy
+\[
+ \sum_{\substack{p<N\ {\rm prime}\\\Omega(N-p)\le2}} A(p)B_0(N-p)
+ \ \ge\
+ (\Phi_2-o(1))\,v e^{-\gamma}\Sg_W(N)
+       \frac{W}{\varphi(W)}\frac{D_N^{\rm int}}{\log^2 N}
+       -O_H(XL^{-H}).                                         \tag{2}\label{eq:aaResult}
+\]
+Here \(\Phi_2\) is the bracket in Article 04 v1.8, \S3.3.
+For \(D_N^{\rm int}\gg N/\log^h N\) with \(h\) fixed, the
+bracket is genuinely positive for sufficiently large \(X\).
+\end{theorem}
+
+\section{Freezing the four signed terms}
+
+Use the ordinary lower and upper linear Rosser weights
+\(\lambda^-_{D,u},\lambda^+_{D,u}\) with baseline sieving
+primes \(\ell\nmid 2W\), \(\ell<u\). Their coefficients have
+absolute value at most one, vanish off squarefree \(d\le D\),
+and are the signed M\"obius coefficients of the usual
+ordered-prime stopping conditions at level \(D\).
+The support rule involves only the decreasing primes of \(d\).
+See the explicit supports in
+\href{https://arxiv.org/pdf/2109.02851#page=9}{Lichtman, (3.1)}.
+For the true sieving primes \(\ell\nmid 2NW\) the weights
+are therefore precisely
+\(\lambda^\pm_{D,u}(d)\1_{(d,N)=1}\).
+In particular, on a variable coprime to \(N\), all divisor
+polynomials are the same for all targets in the block.
+Define the three baseline functions
+\[
+ \begin{split}
+ F_-(s)&=\sum_{d\mid s}\lambda^-_{D_A,z}(d),\\
+ F_+(s)&=\sum_{\substack{r\mid s,\ z\le r<y\\ r\ {\rm prime},\ r\nmid 2W}}
+                       \sum_{d\mid s/r}\lambda^+_{D_A/r,z}(d),\\
+ G(s)&=\sum_{d\mid s}\lambda^+_{D_B,w}(d).
+ \end{split}                                                 \tag{3}\label{eq:aaFreezer}
+\]
+The effective coefficient of \(t=rd\) in \(F_+\) is
+supported on \(t\le D_A\) and has modulus at most \(\tau(t)\).
+Thus all three functions are admissible in \eqref{eq:aaD}
+and are \(O(\tau(s)^2)\). The same bound holds for their
+true \(N\)-dependent versions \(F_{-,N},F_{+,N},G_N\)
+using the primes \(\ell\nmid 2NW\).
+
+Write \(\omega(n)=\1_{(n,W)=1}\).
+For bounded \(a,b\) define the true signed expression
+\[
+\begin{split}
+ {\cal C}_N(a,b)={}&
+   \sum_{p<N\ {\rm prime}}\omega(p)\omega(N-p)a(p)b(N-p)
+       [F_{-,N}(N-p)-\tfrac12 F_{+,N}(N-p)]\\
+ &-\tfrac12\sum_{m\in\cR_2,\,m<N}
+               \omega(m)\omega(N-m)b(m)a(N-m)G_N(N-m)\\
+ &-\sum_{m\in\cR'_2,\,m<N}
+               \omega(m)\omega(N-m)b(m)a(N-m)G_N(N-m).
+\end{split}                                                  \tag{4}\label{eq:aaSigned}
+\]
+The ordering and both physical variables in (4) are those
+of the two actual switches.
+When \(a,b\) are nonnegative and at most one, the pointwise
+linear sieve inequalities and Chen's inequality give
+\[
+ \sum_{\substack{p<N\ {\rm prime}\\\Omega(N-p)\le2}}a(p)b(N-p)
+ \ge {\cal C}_N(a,b)-O(X^{1-\xi}+X^{1/2}+w+\log X).            \tag{5}\label{eq:aaChen}
+\]
+Indeed, with \(s=N-p\), the Chen weight is \(1\) minus
+half the number of primes from \([z,y)\) dividing \(s\),
+minus the two penalties \(\frac12\1_{\cR_2}\) and
+\(\1_{\cR_2'}\). For \(s\) squarefree, prime to \(2NW\)
+and sifted by primes below \(z\), that weight is at most
+\(\1_{\Omega(s)\le2}\). This uses \(y^3>2X/z\)
+and \(y^4>2X\) and so works over the whole dyadic block.
+The exceptions are \(p\mid 2NQ\) and squares of primes
+\(\ge z\) dividing \(s\), amounting to
+\(O(\log X+X/z+\sqrt X)\). In each subtraction, if
+\(m=s\in\cR_j\) and \(N-m=p>w\) is prime, it survives
+the switch sieve. The small prime exceptions cost
+\(O(w)\) per switch. The upper Rosser inequalities bound
+these subtractions from above and the lower inequality
+bounds the initial sifted sum from below, giving (5).
+
+Replace the three true weights in (4) by (3), and denote
+the resulting expression by \({\cal C}_N^0(a,b)\).
+For the prime terms the difference is supported on
+\(p\mid N\), since \((N-p,N)=(p,N)\).
+For a switch it is supported on \((m,N)>1\); every such
+\(m\) is divisible by a prime factor of \(N\) of size at
+least \(z\). There are \(O(1)\) such prime factors and
+at most \(O(X/z)\) products \(m\) in their union.
+Using the divisor bound \(X^{o(1)}\), this proves
+\begin{equation}
+ {\cal C}_N(a,b)={\cal C}_N^0(a,b)+O(X^{1-\xi/2})               \label{eq:aaCdiff}
+\end{equation}
+uniformly for all bounded weights. Relative restrictions at
+primes dividing \(N\) will still be used when evaluating
+the structured part.
+
+Each of the four terms of \({\cal C}_N^0(a,b)\) is a
+convolution on \([1,2X]\). For example, the half-sum is
+\((\omega\1_{\mathbb P}a)*(\omega F_+ b)\)
+and the first switch is
+\((\omega G a)*(\omega\1_{\cR_2}b)\).
+Here multiplication inside each pair of parentheses is
+pointwise. There is no target-dependent interval or
+coefficient in these four convolutions.
+
+\section{Mean square and the pointwise main term}
+
+Expand
+\[
+ A(x)B_0(y)-P_A(x)P_B(y)
+   =(U_A(x)+E_A(x))B_0(y)+P_A(x)(U_B(y)+E_B(y)).
+\]
+For each \(E_i\) term the true or baseline signed expression
+has pointwise size \(O_H(XL^{-H})\) after choosing the
+accuracy in (1) sufficiently large. In fact its support in
+either variable has \(O_M(XL^{-M})\) members and the
+divisor moments \(\sum_{n\le2X}\tau(n)^4\ll XL^{O(1)}\)
+pay the multiplier by Cauchy--Schwarz. Reflection preserves
+the cardinality of the exceptional subset.
+
+On a uniform leg of a baseline convolution, \eqref{eq:aaP},
+\eqref{eq:aaD}, or \eqref{eq:aaT} gives a Fourier power
+bound, with \(\omega\) included by finite additive Fourier
+expansion modulo \(W\). On the other leg the squared norm is
+\(O(XL^{O(1)})\) by boundedness and the divisor moment.
+Accordingly
+\[
+ \sum_N|(f*g)(N)|^2
+   \le \|\widehat f\|_\infty^2\sum_n|g(n)|^2
+   \ll X^{3-2\rho}L^{O(1)}
+\]
+for every such term. Outside \(O(X^{1-\rho/2})\) targets
+all the uniform convolutions have size \(O(X^{1-\rho/2})\).
+When the divisor polynomial is absent, the same proof uses
+\eqref{eq:aaD} with \(c=\1_{d=1}\). Together with
+\eqref{eq:aaCdiff}, it gives
+\begin{align}
+ {\cal C}_N(A,B_0)&={\cal C}_N(P_A,P_B)+O_H(XL^{-H}), \label{eq:aaSwap}\\
+ D_N^{\rm int}&=
+  \sum_{x+y=N}\omega(x)\omega(y)P_A(x)P_B(y)+O_H(XL^{-H}).
+                                                               \label{eq:aaSwapInt}
+\end{align}
+The exceptional exponent is independent of the requested
+logarithmic accuracy. The estimates apply when the decompositions
+are chosen for the whole dyadic block as in (1).
+
+Here is the pointwise computation of the structured version
+of (4). Trim the endpoints with \(\min(x,y)<V=XL^{-M}\), with \(M\)
+large in terms of \(H,B\) and the fixed divisor moments.
+Their effect in the signed expression is \(O_H(XL^{-H})\),
+by the same Cauchy--Schwarz bound used for the sparse errors.
+Refine the leading intervals in the prime coordinate \(x\)
+by the actual reflected intervals of \(y=N-x\).
+Use \(J\) for a retained cell and \(a_0\bmod Q\) for a
+class with \((a_0(N-a_0),Q)=1\). Let \(\sigma_{J,a_0}\)
+be the product profile on that cell. The three masses
+are
+\[
+ M_0=\frac1{\varphi(Q)}\sum_{J,a_0}\sigma_{J,a_0}\li(J),
+ \qquad
+ M_j=\frac1{\varphi(Q)}
+     \sum_{J,a_0}\sigma_{J,a_0}|\cR_j\cap(N-J)|
+       \quad (j=2,2').
+                                                               \tag{6}\label{eq:aaMasses}
+\]
+For the prime sequence, the CRT conditions are
+\(p\equiv a_0\bmod Q,\ p\equiv N\bmod d\).
+For a true switched product, the conditions are
+\(m\in N-J\), \(m\equiv N-a_0\bmod Q\), \(m\equiv N\bmod d\).
+In both cases \(d\) is prime to \(2NW\); the CRT class
+is reduced and \(\varphi(Qd)=\varphi(Q)\varphi(d)\).
+For the upper bound in the half-sum the modulus is
+\(Qrd\), where \(r\) is a prime in \([z,y)\), coprime
+to \(2NW\). Equivalently use the combined coefficients
+of \(rd\) in (3); their multiplicity is bounded by \(\tau(rd)\).
+
+The weighted ordinary Bombieri--Vinogradov theorem
+controls the prime discrepancy up to \(d\le D_A\).
+For the switched product use the bilinear version with
+one prime variable, largest prime \(p_3\) and
+ordered coefficient \(p_1p_2\), up to \(d\le D_B\).
+The details for arbitrary true intervals are Lemmas 2 and 3 of
+\href{joint_cells_chen_transfer.pdf}{\emph{Joint cells in the fixed-target Chen sieve}}.
+They also apply with thresholds fixed at \(X\) and with
+maximum product \(2X\). To recall, geometric bins of ratio
+\(1+(\log X)^{-C}\) for \(p_2\) enforce \(p_3\ge p_2\)
+off one thin diagonal. A prefix difference keeps the real
+product interval. The diagonal and the omitted condition
+\((m,Qd)>1\) in the principal count cost
+\(O_A(XL^{-A})\) by divisor moments and \(p_i\ge z\).
+The maximum over a reduced class and endpoints, and the
+strict margins \(.495,.49<.5\), make these errors uniform
+even after summation over all cells and all Rosser weights.
+The three reduced main terms for divisibility by \(d\) are
+\(M_0/\varphi(d),M_2/\varphi(d),M_{2'}/\varphi(d)\).
+
+The last-prime prime number theorem in the same interval
+lemma gives \(M_2=(I_3(v)+o(1))M_0+O_A(XL^{-A})\) and
+\(M_{2'}=(I'_3+o(1))M_0+O_A(XL^{-A})\).
+Indeed \(\log t/\log X=1+O_M(\log L/L)\) on both
+retained physical ranges. At those parameters the density
+of \(p_1p_2p_3=t\), after the two prime reciprocal sums,
+is the integral of \(1/[uv(\log(t)/L-u-v)]\) over the
+appropriate ordered exponent region, divided by \(L\).
+The two integrals therefore tend to the original
+\(I_3(v)\) and \(I'_3\). The estimates include intervals of
+arbitrary length, with an absolute logarithmic error;
+they can be summed over tiny intersections.
+
+Let \(V_N(u)=\prod_{\ell<u,\ \ell\nmid 2NW}(1-1/(\ell-1))\).
+Use the linear Rosser main-term inequalities for these primes,
+with local densities \(1/(\ell-1)\) and the cubic stopping rules
+of (3.1) in the reference above. For the explicit weighted
+form of Iwaniec's estimate, see
+\href{https://www.preprints.org/manuscript/202611.0694}{Khanh, Theorem 2.5}.
+The dimension-one condition holds uniformly: for \(2\le a<b\),
+the product of \((1-1/(\ell-1))^{-1}\) over retained primes
+in \([a,b)\) is at most
+\(\frac{\log b}{\log a}(1+O(1/\log a))\).
+This follows by bounding it by the product over all odd primes
+in the same range and applying Mertens' theorem. The main-term constant from \(F_{-,N}\) is
+\(\mathsf f(\vartheta_Av)+o(1)\), in units \(M_0V_N(z)\).
+The half-sum main constant to subtract is
+\[
+ \frac12\int_{\xi}^{\beta}
+       \mathsf F((\vartheta_A-u)v)\,\frac{du}{u}+o(1)
+\]
+by the elementary prime reciprocal sum; the omitted prime
+divisors of \(2NW\) in this range have negligible total reciprocal
+weight. In both switches the upper function is
+\(\mathsf F(\log D_B/\log w)=\mathsf F(2)=e^\gamma\).
+Also \(V_N(w)/V_N(z)=2/(\vartheta_Bv)+o(1)\) uniformly.
+This follows by Mertens and
+\(\sum_{\ell\mid N,\ \ell\ge z}1/\ell=O(1/z)\).
+All four constants together are exactly
+\[
+ \Phi_2=\mathsf f(\vartheta_Av)-
+ \frac12\int_\xi^\beta\mathsf F((\vartheta_A-u)v)\frac{du}{u}
+ -\frac{e^\gamma I_3(v)}{\vartheta_Bv}
+ -\frac{2e^\gamma I'_3}{\vartheta_Bv}>0.
+\]
+In particular
+\[
+ {\cal C}_N(P_A,P_B)\ge
+ (\Phi_2-o(1))M_0V_N(z)-O_H(XL^{-H}).
+\]
+This argument places no lower bound on \(M_0\). The
+positive profiles ensure the automatic and classical
+sieve errors can be added over the cells.
+
+Finally, in each integer interval \(J\) the class \(a_0\bmod Q\)
+contains \(|J|/Q+O(1)\) integers. Consequently
+\[
+ M_0V_N(z)=(1+o(1))v e^{-\gamma}\Sg_W(N)
+   \frac{W}{\varphi(W)}
+   \frac{\sum_{x+y=N}\omega(x)\omega(y)P_A(x)P_B(y)}
+        {\log^2N}+O_H(XL^{-H}),
+\]
+where \(\log z\sim(\log N)/v\) and \(Q/\varphi(Q)=W/\varphi(W)\).
+The Euler factors removed from the finite product at
+\(\ell\mid NW,\ell\ge z\) contribute \(1+O(1/z)\);
+\(\Sg_W(N)\ll_W L\) suffices for all additive errors.
+Equations \eqref{eq:aaChen}, \eqref{eq:aaSwap} and
+\eqref{eq:aaSwapInt} prove Theorem~\ref{thm:averagedSigned}.
+
+\section{Automatic indicators}
+
+The independent bases enter only through the following
+one-variable bounds.
+
+\begin{lemma}[Additive twists of the basic bilinear estimate]
+\label{lem:aaAutomaticTypeII}
+Let \(U\) be the uniform part of an automatic indicator,
+in the decomposition of Byszewski, Konieczny and M\"ullner
+used in Article 04. For any fixed \(\eps>0\), there is
+\(\eta_0>0\) with
+\[
+ \sup_{\alpha\in\mathbb R}\left|
+ \sum_{a\sim A}\sum_{b\sim B}
+         c_a c'_b\, U(ab)\e(\alpha ab)\right|
+       \ll x^{1-\eta_0},\qquad x=AB,\quad
+                  \min(A,B)\ge x^\eps
+                                                               \tag{7}\label{eq:aaTypeII}
+\]
+for coefficients bounded by
+\(\tau(n)^C(\log x)^C\), with arbitrary fixed \(C\).
+\end{lemma}
+
+\begin{proof}
+Use the \(d=1\) member of the single-track Type II estimate
+of Article 04 v1.8 (Corollary \texttt{ea:cor:IIuni}).
+Here is the additive twist in its proof. After Cauchy--Schwarz
+and the diagonal, the two-form correlation has the
+factor \(\e(\alpha(a_1-a_2)b)\).
+In the proof of Proposition T for the uniform part,
+the correlation is split into common-length blocks and
+then into finitely many pairs of basic state terms.
+The block splitting and all boundary terms are unchanged.
+Each nontrivial basic pair starts its estimate with
+the first van der Corput inequality, as in the lemma
+with label \texttt{s5:lmmvdc}, Step 0. For a shift \(r\)
+the added phase is the constant
+\(\e(\alpha(a_1-a_2)r)\), discarded when taking the absolute
+value of that individual inner correlation. Thus every
+subsequent kept-window bound, boundary error and
+average over \(a_1,a_2\) applies verbatim, with no
+dependence on \(\alpha\). The uniform-part box reduction
+in the supplement (\texttt{ea:Tuniproof}, Steps 1--3)
+uses the same correlation bound on each good block.
+The bad blocks are estimated by boundedness. Take
+the Type II parameter smaller than \(\eps\) so
+\(D=1\le\min(A,B)x^{-\eps/2}\) and the diagonal has
+a fixed saving. This is the required estimate.
+\end{proof}
+
+We describe how the three spectral inputs follow.
+The zero-extended \(U^2\) estimate in
+\href{https://arxiv.org/abs/2002.09509v3}{Byszewski--Konieczny--M\"ullner,
+Theorem C} gives an interval Fourier saving
+\(O(T^{1-\gamma})\) for prefixes up to \(T\), uniformly in the
+real frequency. To see the all-real assertion directly,
+embed an interval of length \(T\) in a cyclic group of
+order \(>4T\) comparable to \(T\).
+The \(U^2\) norm is invariant under an arbitrary linear
+phase on this support, because the supported additive
+parallelograms have their relation in the integers.
+The normalized mean is bounded by \(U^2\).
+Interval differences and expansion of any fixed
+residue condition in additive characters preserve that
+absolute estimate.
+
+For \eqref{eq:aaD}, expand the truncated divisor sum.
+If \(d\le X^\kappa\), each inner sum over \(n\equiv0\bmod d\)
+is \(O(X^{1-\gamma})\) by the interval Fourier saving
+and the average of \(d\) additive characters.
+Choose \(\kappa>0\) sufficiently small relative to \(\gamma\).
+The sum of the \(\tau(d)\) factors costs at most
+\(X^\kappa L^{O(1)}\). For larger \(d\), write \(n=d b\)
+and discard \(n<X^{1-\kappa/4}\) by divisor moments.
+In the remaining dyadic boxes both factors are bounded
+below by a fixed power of \(X\), since \(d\le X^{.495}\).
+They are therefore admissible in \eqref{eq:aaTypeII}.
+The cut on \(db\) is separated by truncated Perron
+at half-integer endpoints and costs logarithms only.
+For clarity, with real part \(1/L\) and height
+\(X^{C_0}\), an exact integer product cut \(n\le T_0\)
+is imposed by the ratio \((\lfloor T_0\rfloor+\tfrac12)/n\).
+For \(n=O(X)\) its logarithm is separated from zero
+by \(\gg X^{-1}\). The integrated powers of
+\(d\) and \(b\) preserve the coefficient bounds
+and the total \(L^1\) cost is \(O(L)\).
+The same separation handles a product interval
+by using both endpoints.
+
+For \eqref{eq:aaP}, apply Vaughan's identity to the
+additively twisted \(\Lambda(n)U(n)\), with both
+parameters \(X^\kappa\) and \(\kappa\) small relative to
+\(\gamma\). The Type I factors are at most \(X^{2\kappa}\),
+so the preceding interval Fourier argument applies.
+The Type II factors are at least \(X^\kappa\), and the
+smaller products can again be dropped. Apply
+\eqref{eq:aaTypeII} to the resulting dyadic boxes.
+Any logarithm on a Type I inner variable is removed
+by partial summation. The powers \(\varpi^j\), \(j\ge2\),
+contribute \(O(X^{1/2}L^{O(1)})\).
+Partial summation gives the unweighted estimate on primes:
+the same argument applies with \(X\) replaced by the
+upper endpoint in the initial sum with \(\Lambda\).
+
+For \eqref{eq:aaT}, take \(a=p_1\), \(b=p_2p_3\) in each
+true switched set. The coefficient on \(b\) selects
+its ordered prime factorization; it is zero or one.
+Both factors are at least fixed powers of \(X\).
+For \(\cR_2\) the threshold \(p_1<y\le p_2\)
+already orders the two factors. For \(\cR'_2\) impose
+\(a\le P^-(b)\) by the ratio \((P^-(b)+\tfrac12)/a\).
+Its Perron integral is separated into an \(a\)-factor
+and a \(b\)-factor, with the same fixed bound on the
+endpoint error as for the product cut. This leaves
+\eqref{eq:aaTypeII} for both true switched sets with
+only logarithmic losses. The argument retains repeated
+prime factors with their original order.
+
+Finally, use Article 04, Proposition \texttt{asm:prp:S},
+on each indicator separately. The exceptional support
+in the approximation of the structured part shrinks
+exponentially in each digit resolution, up to a
+power-saving term. Increase both resolutions by fixed
+multiples of \(\log\log X\) to obtain any requested
+logarithmic bound in (1). The two moduli are then
+polylogarithmic, and their least common multiple has
+a fixed radical. No common automatic base is needed
+for this physical cell model.
+
+\begin{corollary}\label{cor:aaAutomatic}
+For any two automatic sequences \(a,b\) in independently
+chosen integer bases, and any fixed output values, (2)
+holds with their integer joint count \(D_N^{\rm int}\)
+modulo the fixed radical of the two structure moduli.
+In particular, the estimate is valid when both uniform
+components are present and the two bases are multiplicatively
+independent.
+\end{corollary}
+
+\section{A Zeckendorf condition on the prime}
+
+Let \(s_Z(n)\) be the Zeckendorf digit sum, and let the
+prime-side weight be \(\1[s_Z(n)\equiv r\pmod M]\),
+with fixed \(M\ge2\). Its profile is \(1/M\) and \(E=0\);
+its remaining terms are finite linear combinations of
+\(\e(\theta s_Z(n))\) with
+\(\theta\in M^{-1}\mathbb Z\setminus\mathbb Z\).
+Here only \eqref{eq:aaP} and \eqref{eq:aaD} are
+needed for the Zeckendorf component; the genuine
+product leg in each switch carries the automatic
+component \(U_B\).
+
+We give the details of the linear twist needed from
+\href{https://arxiv.org/abs/2109.04068}{Drmota--M\"ullner--Spiegelhofer,
+\emph{Primes as sums of Fibonacci numbers}}.
+For the Type I estimate, their first Cauchy--Schwarz
+and van der Corput step from (6.25) to (6.27)
+permits an independent real twist \(\xi_d\) for each
+progression: the \(\e(r\xi_d)\) is discarded
+inside the absolute value after fixing \(d,r\).
+No later term, including the carry error, depends on it.
+Thus (6.26) and the completion of the progression
+intervals still hold with \(\xi_d=\alpha d\).
+For completion on a fixed dyadic block, the coefficients
+of each endpoint indicator have a common summable
+majorant of total \(O(L)\). The phase from completion
+just adds a frequency to \(\xi_d\).
+The Type I ranges in Theorem 2.4, with the usual
+\(X^{o(1)}\) divisor weights absorbed in the saving,
+therefore give \eqref{eq:aaD}.
+
+For the prime estimate the Vaughan parameters from
+their \S2.2 can be retained. Their Type I term is
+handled by the same argument, including all additive
+phases. In the Type II estimate the two-form correlation
+in (7.2) now has an arbitrary linear frequency
+\(\xi_{p,q}\) for each fixed pair \((p,q)\).
+After the first van der Corput step in \S7.2, for each
+\(p,q,r\) the twist contributes the scalar
+\(\e(r\xi_{p,q})\). The parameter \(q\) is fixed when
+estimating \(S_0\). When the \(q\)-factor is discarded
+by its modulus, the scalar stays as a coefficient
+on the \(p\)-sum, independent of its long variable
+\(m\). The next Cauchy--Schwarz in \(m\) introduces
+a pair \(p,p'\); the two coefficients can then be
+discarded on taking the absolute value of the
+individual \(m\)-sum defining \(S_1\).
+The truncations and their carry errors are unchanged.
+This proves the same bound under the requisite phase
+\(\xi_{p,q}\) and the Type II hypotheses
+of Theorem 2.7. Together with Theorem 5.7
+and the Vaughan choice of fixed exponents in the paper,
+this gives a power-saving bound uniform in the additive
+phase for the \(\Lambda\)-weighted sum. As before,
+prime powers and partial summation give \eqref{eq:aaP}.
+
+\begin{corollary}\label{cor:aaZeck}
+The conclusion of Theorem~\ref{thm:averagedSigned}
+holds with any fixed Zeckendorf digit-sum congruence
+on \(p\) and an arbitrary automatic condition on \(N-p\).
+For example, if the second condition is either fixed
+Thue--Morse sign, then, outside \(O(X^{1-\eta})\)
+even \(N\in[X,2X)\), the count is at least
+\[
+ (\Phi_2-o(1))\,\frac{v e^{-\gamma}}{2M}\,
+            \Sg_2(N)\frac{N}{\log^2N}.
+\]
+\end{corollary}
+For the example the two profiles are \(1/M\) and \(1/2\)
+on the odd units, so their joint mass is \(N/(4M)+O(1)\).
+This uses both genuinely fluctuating digit conditions.
+
+\begin{remark}
+Article 01, Theorem B, treats the binary prime problem
+for automatic conditions with density-zero target
+exceptions by a different structured arithmetic step
+(the circle method). The present transfer applies to a
+Chen lower bound and obtains a power-sparse target
+exception by keeping the structured arithmetic pointwise.
+Article 04 v1.8 treated additive convolution in the
+binary Thue--Morse example. Formula (4) shows why the
+weighted argument here also works for all four signed
+Chen terms, at levels \(X^{.495}\) and \(X^{.49}\).
+For comparison, the restricted Chen sieve of
+\href{https://www.preprints.org/manuscript/202611.0694}{Pham Van Khanh,
+Theorem F}, averages an arithmetic remainder at levels
+\(N^\theta\), \(3/4<\theta<1\), with logarithmically sparse
+exceptions. The power saving in the present theorem concerns
+the digit residuals, with the arithmetic part evaluated
+for every target at the stated levels.
+\end{remark}
+\end{document}

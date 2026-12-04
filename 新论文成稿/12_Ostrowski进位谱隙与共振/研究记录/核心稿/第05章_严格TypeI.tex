@@ -1,0 +1,671 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\title{Strict Type I Transfer for Reflected Ostrowski Digit Sums}
+\author{}
+\date{Paper 12, self-contained proof of Section 5}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer uniform circle Gowers estimates for reflected Ostrowski
+digit phases to short arithmetic progressions, uniformly in their
+starts, in the additive twist, and in the reflected integer target.
+With \(k\) windows the arithmetic argument uses order \(k+2\)
+and reaches levels \(\vartheta<W_k/(1+W_k)\), where
+\(W_k=8/9+(k-3)/4\). The passage through the early windows acts
+directly on the absolute value of the base integral. The final
+quadratic sample bound retains the true angular mask.
+\end{abstract}
+
+\setcounter{section}{4}
+\section{Strict Type I transfer}
+\label{sec:chen-core-strict-type-I}
+
+Let \(\alpha=[0;a_1,a_2,\ldots]\) be irrational. Use its
+Ostrowski digits \(d_j(n)\) with basis \(q_j\), digit caps
+\(c_j=a_{j+1}\), \(0\le d_0<a_1\), and the rule that a maximal
+digit at \(j\ge1\) requires a zero digit at \(j-1\).
+Write \(z(n)=\sum_j d_j(n)\), \(E_j=q_j\alpha-p_j=(-1)^je_j\),
+and \(\e(x)=\exp(2\pi i x)\). For fixed \((\theta_1,\theta_2)\)
+let
+\[
+ g_N(n)=\e\bigl(\theta_1 z(n)+\theta_2 z(N-n)\bigr),\qquad
+ 0\le n\le N.
+\]
+Let \(Z_b(x)\) be the digit sum below depth \(b\) on the true
+circle partition defined below, and put
+\[
+ f_{b,U}(x)=\e\bigl(\theta_1 Z_b(x)+\theta_2 Z_b(U-x)\bigr).
+\]
+The choice of values at circle partition endpoints does not
+affect the Haar norms. Nonnegative integer orbit points avoid
+these endpoints.
+
+\begin{theorem}\label{thm:chen-core-strict-type-I}
+Assume \(\log c_j=o(j)\), and let \(k\ge3\) be fixed.
+Suppose the uniform circle estimate
+\begin{equation}\label{eq:chen-core-TypeI-input}
+ \sup_{U\in\T}\|f_{b,U}\|_{U^{k+2}}^{2^{k+2}}
+                       \le C_0 q_b^{-\sigma}
+\end{equation}
+holds with \(\sigma>0\).
+Put \(W_k=8/9+(k-3)/4\).
+For every \(0<\vartheta<W_k/(1+W_k)\) and \(B_0\ge0\),
+there is \(c>0\) such that
+\begin{equation}\label{eq:chen-core-TypeI}
+ \sup_{N\ge H-1}\sum_{d\le H^\vartheta}\tau(d)^{B_0}
+ \max_{r\bmod d}\ \sup_{I,\xi}
+ \left|\sum_{\substack{n\in I\\ n\equiv r\bmod d}}
+                   g_N(n)\e(\xi n)\right|\ll H^{1-c},
+\end{equation}
+where \(I\) ranges over intervals of \(H\) consecutive integers
+in \([0,N]\), and \(\xi\in\R\). After \(k,\vartheta\) are fixed,
+the saving \(c\) may be taken to be a fixed positive multiple
+of \(\min(\sigma,1)\), with the large-size threshold allowed to
+depend on the finite-height cap bound and on \(\sigma,C_0\).
+The endpoint \(\vartheta=1\) fails for these individual maxima.
+\end{theorem}
+
+\subsection{True cylinders and digit guards}
+
+The legal words below \(b\) have values \(0\le V<q_b\), each
+exactly once. When a fixed higher word has a maximal initial
+digit, the admissible low values are \(0\le V<q_{b-1}\);
+otherwise all \(V<q_b\) are allowed. Indeed the recurrence
+\(q_{b+1}=c_bq_b+q_{b-1}\) partitions the word values at the
+next depth into \(c_b\) full intervals and a final short one.
+Let \(\iota\) be the positivity of the digit at \(b-1\).
+Use the orbit interval \(V\alpha+J_b(\iota)\), where \(J_b\)
+has oriented residual interval
+\[
+ (-e_b,\ e_{b-1}-\iota e_b)
+ \quad\text{in orientation }(-1)^b .
+\]
+In the same coordinates its depth-\(b+1\) children are
+\((-e_b,e_{b+1})\) for digit zero and
+\(((t-1)e_b+e_{b+1},t e_b+e_{b+1})\) for
+\(1\le t\le c_b-\iota\).
+These tile the parent since \(e_{b-1}=c_b e_b+e_{b+1}\).
+At depth one this is the circle partition using
+\(a_1\alpha+e_1=1\) and \(0\le t<a_1\).
+The children shrink and contain the orbit point of their own
+word. Extending the digits of any nonnegative integer by zero
+therefore proves \(Z_b(n\alpha)=\sum_{j<b}d_j(n)\).
+The two endpoints have orbit labels
+\(V-q_b\) and \(V-q_{b-1}-\iota q_b\), both negative.
+In the second expression \(\iota=0\) implies \(V<q_{b-1}\).
+There are \(q_b\) cylinders, so \(f_{b,U}\) has \(O(q_b)\) jumps
+uniformly in \(U\).
+
+\begin{lemma}\label{lem:chen-core-true-detector}
+A prescribed legal word in \([a,b)\), \(1\le a<b\), is
+detected by a parallelogram for the orbit
+\((nE_b,nE_{b-1})\bmod\Z^2\).
+Its area is \(O(q_a/q_b)\), with two-sided comparability for
+the zero word. If the word is zero, its angular support
+is the disjoint union, up to endpoints,
+\[
+ \bigcup_{0\le V<q_a}(V\alpha+J_b(0))\pmod1 .
+\]
+The edge directions are uniformly transverse.
+\end{lemma}
+
+\begin{proof}
+The word in \([a,b)\) fixes the terminal flag and leaves a
+consecutive range of \(q_a\) or \(q_{a-1}\) low labels. Map the
+strips \([V-1/2,V+1/2)\times J_b(\iota)\) by
+\[
+ A_b(x,y)=x(E_b,E_{b-1})+y(q_b,q_{b-1})\pmod{\Z^2}.
+\]
+This is the map \((x,\alpha x+y)\) followed by a unimodular
+integer matrix. Equal images force equal fractional offsets
+of the first coordinate inside the strips and membership of
+the same true angular cylinder. The strip interiors are
+therefore disjoint, and their areas sum to one over all
+legal words. The point \((n,0)\) maps into exactly the strip
+of the actual low word of \(n\). Combining the consecutive
+strips gives the claimed parallelogram. Its area follows
+from the determinant and
+\(q_b e_{b-1}+q_{b-1}e_b=1\). The angle has sine at least
+\(1/(2q_b e_{b-1})\ge1/2\).
+\end{proof}
+
+\begin{lemma}\label{lem:chen-core-two-guards}
+Let \(a<\ell<c<d<u<b\) be digit depths.
+There are at most four forbidden words on \([\ell,c)\)
+and four on \([d,u)\). At an argument with neither forbidden
+word, the digits in \([c,d)\) are preserved by a displacement
+\(L+V\) with \(|L|<q_{\ell-1}\) and \(\|V\alpha\|<e_u\),
+provided the initial and final integers are nonnegative.
+In particular take a difference of two integers having
+zero word on \([a,b)\). Its lower part \(L\) has \(|L|<q_a\),
+and the remaining part \(V\) has
+\(\|V\alpha\|\le e_{b-1}+e_b\).
+\end{lemma}
+
+\begin{proof}
+Fix the high word from \(c\) on. Subdivide its interval of
+possible low words by their digits on \([\ell,c)\).
+Each child interval has at least \(q_{\ell-1}\) integers.
+Discard the two extreme child words for each possible cap
+condition at the join. Adding \(L\) preserves the high word,
+including the upper guard. It also keeps the intermediate
+integer nonnegative.
+Now subdivide the true depth-\(d\) circle cylinder by its
+children at depth \(u\). Each child has length at least \(e_u\).
+The two extreme child words for both possible parent
+terminal flags suffice for the upper guard. Adding \(V\)
+stays in that circle cylinder. Thus the middle digits agree.
+For a difference of two masked words, its lower labels lie
+in \([0,q_a)\), and the absolute value of a lift of its
+upper rotation is at most
+\(\sum_{j\ge b} c_j e_j=e_{b-1}+e_b\).
+All comparisons apply to the opposite sign as well.
+\end{proof}
+
+\subsection{Finite-height discrepancy and the last sample}
+
+\begin{lemma}\label{lem:chen-core-finite-height-digit-discrepancy}
+Assume \(\log c_i=o(i)\). Fix \(C>0\) and \(X\ge2\), and take
+\(q_b,D,T\le X^C\). For \(n=a_0+jd\), \(d\sim D\), \(0\le j<T\),
+the average over \(d\) of the discrepancy of the word and the
+joint word-interval test is bounded respectively by
+\begin{align}
+ &X^{o(1)}
+   \left(D^{-1}+T^{-1/4}+q_b^{-1/2}
+                        +\frac{q_b}{D\sqrt T}\right)\log^2(2T),
+                                                   \label{eq:chen-core-2disc}\\
+ &X^{o(1)}
+   \left(D^{-1}+T^{-1/4}+q_b^{-1/4}
+                        +\frac{q_b}{D\sqrt T}\right)\log^3(2T).
+                                                   \label{eq:chen-core-3disc}
+\end{align}
+The references are \(|P|\) and \(|P||I|\). These estimates
+allow the supremum over \(a_0\ge0\), the legal word at the
+same depths, and \(I\) inside the average. The average of the
+supremal one-dimensional interval discrepancy for \(n\alpha\)
+alone is \(X^{o(1)}T^{-1/2}\log(2DT)\).
+For bounded partial quotients the factors \(X^{o(1)}\) can
+be replaced by constants depending on the cap bound.
+\end{lemma}
+
+\begin{proof}
+Take \(B=2+\max_{i\le C_1\log(3X)}c_i\), where \(C_1\)
+depends only on the fixed height range. Minimal Fibonacci
+growth puts all the cutoffs in this range. The same holds
+for the next convergent for each complete quotient beginning
+at a relevant cutoff and tested at height at most \(X^{2C}\).
+Thus \(B=X^{o(1)}\). For any such complete quotient \(\alpha'\),
+including \(\alpha\), if \(q_j'\le u<q_{j+1}'\),
+best approximation gives
+\[
+  \|u\alpha'\|\ge\|q_j'\alpha'\|
+     \ge (q_j'+q_{j+1}')^{-1}\gg (Bu)^{-1}.
+\]
+The constants are independent of the starting cutoff.
+The reciprocal relation between \(E_{b-1}\) and \(E_b\)
+and \(|E_b|\gg (Bq_b)^{-1}\) imply for a nonzero pair of
+integers of height \(L\)
+\[
+ \frac{c}{B^2 Lq_b}\le
+ |\omega|=|u_1 E_b+u_2 E_{b-1}|\le\frac{C'}{q_b}L.
+\]
+Indeed divide by \(E_b\) and apply the finite-height
+approximation for the complete quotient when \(u_2\ne0\).
+The case \(u_2=0\) follows from the lower bound on \(E_b\).
+
+Use the parallelotope discrepancy inequality of
+Drmota, M\"ullner and Spiegelhofer
+\cite[Theorem~3.13]{dms-fibonacci}.
+For dimension \(j=2,3\) the total weights at height \(L\)
+are \(O(\log^j(2L))\). Group frequencies by unit boxes in
+the coordinates determined by the edge directions.
+Their uniform inverse bounds control the occupation of
+each box, and the reciprocal weights give the harmonic sums.
+Translations, words and interval endpoints have the same
+positive weight bound. The normalized exponential sum is
+at most \(\min(1,(T\|d\omega\|)^{-1})\).
+
+For the first two coordinates, the set
+\(\|d\omega\|\le P_0/T\) is covered by
+\(O(DL/q_b+1)\) intervals, each containing
+\(O(1+B^2P_0Lq_b/T)\) integers \(d\). The geometric
+bound on the complement is \(O(P_0^{-1})\).
+With \(P_0=\sqrt T/L\), \(L\le\sqrt T\), the averaged bound is
+\[
+ \ll B^2\left(D^{-1}+L/q_b+L/\sqrt T+q_b/(D\sqrt T)\right).
+\]
+Take \(L\) comparable to \(\min(T^{1/4},q_b^{1/2})\) and
+include the discrepancy cutoff error \(O(L^{-1})\).
+This proves \eqref{eq:chen-core-2disc}.
+
+If the third frequency \(u_3\ne0\), its slope is
+\(\omega=u_3\alpha+u_1E_b+u_2E_{b-1}\).
+Choose \(L\) a sufficiently small constant times
+\(B^{-1/4}\min(T,q_b)^{1/4}\). For \(1\le l\le L\),
+the first term has distance \(\gg B^{-1}L^{-2}\) from
+the integers and the other terms have size \(O(L^2/q_b)\)
+after multiplication by \(l\). Hence \(\|l\omega\|\gg
+B^{-1}L^{-2}\). Two distinct integers \(d\) within distance
+\(L\) cannot both have \(\|d\omega\|\le cL/T\):
+the triangle inequality would give a contradiction since
+\(BL^3\ll T\) with a sufficiently small constant.
+Their fraction is \(O(L^{-1}+D^{-1})\).
+The geometric bound on all other \(d\) is \(O(L^{-1})\).
+The frequencies with \(u_3=0\) use the first bound at
+this cutoff. Absorb the extra fixed powers of \(B\) into
+\(X^{o(1)}\), and use the trivial estimate when the
+cutoff is bounded. This gives \eqref{eq:chen-core-3disc}.
+
+Finally the points \(hd\alpha\) for the enlarged integer
+set \(hd\in[hD,2hD)\) are separated from one another and
+from zero by \(\gg(BhD)^{-1}\).
+For these enlarged integer points the spacing gives
+\[
+ \sum_{hD\le u<2hD}\|u\alpha\|^{-1}\ll BhD\log(2hD).
+\]
+In the Erd\H{o}s--Tur\'an inequality the contribution before
+the reciprocal weight is therefore
+\[
+             O\bigl(Bh\log(2hD)/T\bigr).
+\]
+Taking \(h\le\sqrt T\) proves the final assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:chen-core-quadratic-last-window}
+Let \(f:\mathbb T\to\mathbb C\) have modulus at most one
+and \(O(Q)\) jumps, and be constant between its jumps.
+Let \(\mathbf u\) consist of \(k\) independent Haar
+directions and put \(f_{\mathbf u}=\Delta_{\mathbf u}f\).
+For each \(\mathbf u\), suppose the last sample
+direction \(v\) is a mixture of common translates
+of points \(n_j\alpha\), where \(0\le n_j<q_a\) are
+distinct and \(q_a\le Q\).
+If the weights have maximum at most \(K/q_a\), then
+\[
+ \mathbb E_{\mathbf u,v}
+       \left|\int_{\mathbb T}f_{\mathbf u}(x+v)
+                           \overline{f_{\mathbf u}(x)}\,dx\right|
+ \ll_k \left(\frac{KQ}{q_a}\right)^{1/3}
+                         \left(\|f\|_{U^{k+2}}^{2^{k+2}}\right)^{1/3}.
+\]
+The mixture, common translations and weights can depend on
+\(\mathbf u\) as long as their weight bound is uniform.
+\end{lemma}
+
+\begin{proof}
+The nontrivial differences of the integer labels have
+absolute value below \(q_a\). Their circle distances are at
+least \(|E_{a-1}|\ge 1/(q_a+q_{a-1})\ge1/(2q_a)\),
+by best approximation. For any fixed \(\mathbf u\) the
+displayed integrand as a function \(H(v)\) has Lipschitz
+constant \(O_k(Q)\); integrating a translate of its step
+factors costs their total variation times the translation.
+
+For any translate of the sample points \(v_j\), the arcs of
+radius \(H(v_j)/(4L_*)\), with \(L_*=C_kQ\) sufficiently large,
+are disjoint and have \(H(v)\ge H(v_j)/2\).
+Consequently \(\sum_j H(v_j)^3\ll L_*\int H^2\).
+H\"older gives
+\(\sum_j w_j H(v_j)\ll(\max_j w_j)^{1/3}
+ (L_*\int H^2)^{1/3}\). The estimate passes to the mixture.
+Now apply Jensen to the Haar directions. In the squared
+correlation, the second base point differs from the first
+by an independent Haar direction. Together with \(v\) in
+the Haar integral of \(H^2\), this gives the
+\((k+2)\)-cube identity for the displayed Gowers norm.
+\end{proof}
+
+
+\subsection{A single transfer through all windows}
+
+For length \(T\), put \(d\sim D\) for \(D\le d<2D\) and define
+\[
+ {\cal A}(T,D)=\frac1D\sum_{d\sim D}
+ \sup_{a,\xi}\left|T^{-1}\sum_{j=0}^{T-1}g_N(a+dj)\e(\xi j)\right|.
+\]
+Here \(a\ge0\) and \(a+(T-1)d\le N\); an empty supremum is
+zero. Fix \(N\) during the proof. For each \(d\) one can fix
+a maximizing start and twist, or take a limit of choices
+arbitrarily near the supremum. All the errors below are
+uniform in these choices.
+
+We use the following zero-extension form of differencing.
+If \(b_j\) is supported in an interval of at most \(T\)
+integers and \(K\subset\Z\) is nonempty with diameter at
+most \(T\), then
+\[
+ \left|T^{-1}\sum_j b_j\right|^2
+ \le 2\,\mathbb E_{s,t\in K}
+       \left|T^{-1}\sum_j b_{j+s-t}\overline{b_j}\right|.
+\]
+Indeed express \(|K|\sum_j b_j\) as a sum of \(\sum_{s\in K}b_{j+s}\)
+over at most \(2T\) indices, apply Cauchy--Schwarz and expand.
+The triangular weights for \(K=[0,R)\) are bounded by \(1/R\);
+the positive and negative shifts have equal absolute
+correlations. Its zero shift costs \(O(R^{-1})\).
+This is the arbitrary-shift differencing used in
+\cite[Proposition~6.14]{dms-fibonacci}.
+
+Let \(R=\lfloor T^r\rfloor\). Choose \(q_\lambda\) at height
+\(DRT^\zeta\), up to a factor \(T^{o(1)}\).
+At an active pair \(j,j+h\), \(0\le h<R\), compare the
+labeled integers in each leg. A high-word interval at depth
+\(\lambda\) has length \(q_\lambda\) or \(q_{\lambda-1}\).
+In an interval of length \(O(Td)\) there are
+\(O(1+Td/q_{\lambda-1})\) such boundaries, and at most \(h\)
+sampled indices can cross each boundary. Counting both
+legs pays
+\begin{equation}\label{eq:chen-core-guard-first}
+ E_0\ll R^{-1}+R/T+RD/q_{\lambda-1}.
+\end{equation}
+On all other active pairs the two high words cancel
+in the initial difference. The twist is constant in \(j\)
+and disappears inside the absolute value. This replaces the
+correlation by that of \(f_{\lambda,N\alpha}\) with
+direction \(hd\alpha\).
+
+First take \(D=T^\rho\) with \(\tfrac14\le\rho\le\rho_*\)
+for some fixed \(\rho_*<W_k\). Use cuts
+\(\lambda=t_0>t_1>\cdots>t_k=\nu\), \(Q=q_\nu\) at height
+\(T^\delta\), and enlarge \([t_i,t_{i-1})\) to
+\([a_i,b_i)\) by multiplying the upper denominator and
+dividing the lower one by \(T^\zeta\).
+All cuts are rounded to actual continuants.
+Define \(w_i\) by the chosen denominator-width exponents:
+\[
+ q_{t_{i-1}}/q_{t_i}=T^{w_i+o(1)},\qquad
+ q_{t_i}/q_{a_i}=T^{\zeta+o(1)},\qquad
+ q_{b_i}/q_{t_{i-1}}=T^{\zeta+o(1)} .
+\]
+Take \(B=\lfloor T^{1-v}\rfloor\) and use the nonempty sets
+\[
+ K_i(d)=\{0\le s<B:\ ds\text{ has zero digits on }[a_i,b_i)\}.
+\]
+Each contains zero. Conditional on \(d\), apply one more
+differencing for each \(K_i(d)\) using independent uniform
+members \(s_i,s'_i\). The new integer-index direction is
+\(h_i=s_i-s'_i\).
+
+For a tuple already chosen at stage \(j'\), extend its
+sequence by zero outside
+\[
+ {\cal J}_{j'}=
+ \bigcap_{\epsilon\in\{0,1\}^{j'+1}}
+   \left(([0,T)\cap\Z)-\epsilon\cdot(h,h_1,\ldots,h_{j'})\right).
+\]
+The notation means that every shifted index belongs to
+\([0,T)\cap\Z\). This is an integer interval, possibly
+empty. The next difference forms the same intersection
+with the new direction. The base shift has size \(<R\)
+and all other shifts have absolute value \(<B\), so at
+most \(O_k(R+B)\) indices are lost from \([0,T)\).
+Every surviving vertex is one of the initial sampled
+indices. Both its integer arguments are nonnegative,
+and the reflection target throughout is \(N\).
+
+Jensen's inequality is applied after each normalized
+average. More explicitly, for any stage mean
+\(X=\mathbb E|\langle b\rangle_T|\) of correlations,
+\(X^2\le \mathbb E|\langle b\rangle_T|^2\), so the
+differencing inequality bounds \(X^2\) by twice the next
+mean. The first error \eqref{eq:chen-core-guard-first}
+is carried additively by \((x+y)^2\le2x^2+2y^2\) and
+the unit bounds. Thus \({\cal A}^{2^{k+1}}\) is at most
+a fixed constant times that first error plus the final
+mean of absolute cube correlations of \(f_{\lambda,N\alpha}\)
+on the active indices. There is no additional squaring
+when the base integral is taken.
+
+At each active edge in direction \(i\), apply
+Lemma~\ref{lem:chen-core-two-guards} to both legs, with the
+opposite displacement for the reflected leg.
+Use lower guard endpoint \(t_i\) with start \(a_i+6\),
+and upper guard start \(t_{i-1}\) with endpoint \(b_i-6\).
+The gaps have a positive power in denominator ratios,
+so they exceed the indicated fixed numbers of positions.
+The uniform inequalities \(q_{j+2}\ge2q_j\) and
+\(e_j>2e_{j+2}\) give the required room in the two guards.
+At each vertex the forbidden word volumes are
+\(T^{-\zeta+o(1)}\).
+For a fixed tuple and \(d\), enlarge any nonempty interval
+of valid vertices to \(T\) terms for purposes of counting
+these positive exceptional tests. Reverse a descending
+reflected progression so its starting value is nonnegative.
+The mean over \(d\) of the exceptional proportions, even
+after taking the supremum over all starts and tuples,
+is at most
+\begin{equation}\label{eq:chen-core-guard-error}
+ T^{o(1)}
+ \left[T^{-\zeta}
+    +\left(D^{-1}+T^{-1/4}+Q^{-1/2}
+         +\frac{q_\lambda T^\zeta}{D\sqrt T}\right)\log^2(2T)\right]
+\end{equation}
+by \eqref{eq:chen-core-2disc}. There are only a number
+depending on \(k\) of edges and forbidden words. Their
+depths in the discrepancy test are at least \(\nu\) and
+at most the last upper enlargement of \(\lambda\).
+
+On the remaining tuples, the contribution of
+\([t_i,t_{i-1})\) cancels along every pair in direction \(i\).
+Indeed the two vertices have equal digits on that window
+in both legs and opposite conjugation signs in the cube.
+This removes all digits above \(\nu\).
+The surviving cube contains \(f=f_{\nu,N\alpha}\), with
+\(O(Q)\) jumps. From this point all functions are defined
+on the entire circle, so extend the base correlation average
+to all \(0\le j<T\) at cost \(O_k((R+B)/T)\).
+
+For fixed other angles, the product inside the correlation
+has coordinatewise total variation \(O_k(Q)\). This follows
+by telescoping the product of at most \(2^{k+1}\) bounded
+shifted step functions. The absolute value of its base
+integral has the same coordinatewise bound: apply the
+triangle inequality to successive changes and integrate
+the product-variation bound. First replace the base
+progression average by Haar measure, with mean error
+\[
+ T^{o(1)} Q T^{-1/2}\log(2DT).
+\]
+Then use the absolute base integral as a test in \(h\)
+and in the window increments. Replace \(hd\alpha\) by
+an independent Haar variable at additional cost
+\(T^{o(1)}Q R^{-1/2}\log(2DR)\).
+The positive-shift average may include the zero index;
+its cost \(O(R^{-1})\) is already present.
+For each fixed \(d\), the conditional discrepancy error is
+uniform in all the other angles.
+
+Here is the normalization used for the early windows.
+If empirical and Haar joint masses of the mask with an
+arbitrary interval differ by at most \(E\), and its Haar
+mass is \(\beta>0\), then their conditioned angular
+measures have interval discrepancy at most \(2E/\beta\).
+Indeed subtract the two unnormalized masses and use the
+whole-circle test to pay the difference of normalizers.
+This identity also gives the bound for very small empirical
+mass. Interval discrepancy bounds integration against a
+test of bounded variation by its variation times that
+discrepancy. With \(s'_i\) fixed, apply this to the angle
+\(s_i d\alpha\), and then translate by \(-s'_i d\alpha\).
+Once that angle is Haar, its translate is Haar independently
+of the remaining variables. For \(i<k\) the mask mass is
+\(\beta_i=T^{-w_i-2\zeta+o(1)}\) by
+Lemma~\ref{lem:chen-core-true-detector}. The conditional
+Haar angular law at this step is the joint-detector
+reference \(|P||I|\). Thus \eqref{eq:chen-core-3disc} and
+successive replacements give the mean error
+\begin{equation}\label{eq:chen-core-early-cost}
+ \ll T^{o(1)}Q T^{w_i+2\zeta}
+ \left[\left(D^{-1}+B^{-1/4}+q_{b_i}^{-1/4}\right)
+             \log^3(2B)+\frac{q_{b_i}}{D\sqrt B}\log^2(2B)\right].
+\end{equation}
+No additional condition on the empirical mass is needed.
+
+For the last window use its actual angular support,
+the union of \(q_{a_k}\) translates of \(J_{b_k}(0)\).
+Integrating the masked test against the ordinary
+one-dimensional discrepancy costs
+\(O_k((Q+q_{a_k})E/\beta_k)\) after normalization.
+The indicator of the union adds \(O(q_{a_k})\) to the
+variation and also controls the difference of normalizers.
+The mean cost is therefore at most
+\begin{equation}\label{eq:chen-core-last-cost}
+ T^{o(1)}(Q+q_{a_k})T^{w_k+2\zeta}B^{-1/2}\log(2DB).
+\end{equation}
+Choose \(s_k\) by normalized length on this union, and keep
+\(s'_k\) fixed. Its contribution to the direction is just
+a common translation of all the cell centers.
+The other directions already integrated are \(h\) and
+the first \(k-1\) window directions, a total of \(k\)
+independent Haar variables. Apply
+Lemma~\ref{lem:chen-core-quadratic-last-window}, uniformly
+in the last translate and then average it.
+The last main term in the bound on \({\cal A}^{2^{k+1}}\) is
+\begin{equation}\label{eq:chen-core-last-main}
+ \ll T^{\zeta/3+o(1)}
+           \big(\|f_{\nu,N\alpha}\|_{U^{k+2}}^{2^{k+2}}\big)^{1/3}.
+\end{equation}
+The variation bound for the absolute base integral is what
+allows the other \(k\) directions to be replaced at this
+stage. The square in the last sampling lemma supplies
+the second base direction. All comparison errors have
+been kept before the final differencing roots.
+
+\subsection{Scale choices and the short intervals}
+
+For an upper ratio \(\rho_*<W_k\) choose \(e>0\) small and
+the positive vector
+\[
+ v^*=\big(\underbrace{\tfrac14,\ldots,\tfrac14}_{k-3},
+                      \tfrac29(1-e),\tfrac16(1-e),\tfrac12\big)
+ \quad\text{with sum }W_0>\rho_*.
+\]
+Choose
+\(w_i=(\rho+r+\zeta-\delta)v^*_i/W_0\).
+At \(r=\zeta=\delta=0\), the widths uniformly satisfy
+\(w_i<\min(\rho,1/4)\) for \(i<k\), \(w_k<1/2\), and
+\(\sum_{j\ge i}w_j>4w_i\) for \(i<k\).
+For the two non-final entries nearest the end the
+unscaled margin is \(e/2\). The earlier quarter entries
+also have a strict suffix margin when \(e\) is small.
+Fixed small \(r,v,\delta>0\) with \(\delta<r/2\), and then
+small positive \(\zeta<\min(\delta/2,\sigma\delta/4)\),
+preserve the following full strict conditions, where
+\(S_i=\sum_{j\ge i}w_j\):
+\begin{align*}
+ w_i&<\rho-\delta-2\zeta,\qquad
+ w_i<(1-v)/4-\delta-2\zeta,\\
+ S_i-4w_i&>3\delta+7\zeta,\qquad
+ w_i<(1-v)/2-\delta-r-4\zeta
+                                           &&(i<k),\\
+ w_k&<(1-v)/2-\delta-2\zeta .
+\end{align*}
+Indeed \(q_{b_i}=T^{\delta+S_i+\zeta+o(1)}\), so the
+third condition pays the corresponding \(q_{b_i}^{-1/4}\)
+error in \eqref{eq:chen-core-early-cost}.
+For the last early condition use
+\(q_{b_i}\le D T^{r+2\zeta+o(1)}\).
+The other inequalities pay the remaining early and last
+terms in \eqref{eq:chen-core-early-cost} and
+\eqref{eq:chen-core-last-cost}.
+The first-cut and guard losses are small by
+\eqref{eq:chen-core-guard-first} and
+\eqref{eq:chen-core-guard-error}; here consecutive
+continuant ratios in the relevant heights are \(T^{o(1)}\).
+The replacement of \(h\) uses \(\delta<r/2\), and
+\eqref{eq:chen-core-TypeI-input} bounds the last main term
+by \(T^{(\zeta-\sigma\delta)/3+o(1)}\).
+All errors save a power of \(T\), uniformly for
+\(\rho\in[1/4,\rho_*]\).
+
+For \(D\le T^{2/5}\) use just the first differencing and
+its true high-word truncation. Now put \(Q'=q_\lambda\)
+at height \(DRT^\zeta\). After replacing the base progressions
+by Haar measure the additional loss is
+\(T^{o(1)}Q'T^{-1/2}\), which is small since \(r+\zeta<1/10\).
+The main average is bounded by the mean of
+\[
+ |C_f(hd\alpha)|,\qquad
+ C_f(y)=\int_{\T} f(x+y)\overline{f(x)}\,\dd x,\qquad
+ f=f_{\lambda,N\alpha}.
+\]
+Discard its diagonal into \(R^{-1}\). The distinct products
+\(hd\) have multiplicity \(T^{o(1)}\) and their circle
+points are separated by \((DR)^{-1}T^{-o(1)}\).
+Take disjoint arcs of radius \((Q')^{-1}T^{-\omega}\)
+around them, with fixed small \(\omega>0\).
+On each arc the value of \(C_f\) changes by \(O(T^{-\omega})\)
+since it is \(O(Q')\)-Lipschitz. Averaging its squared
+size at the centers therefore gives the bound
+\[
+ T^{\zeta+\omega+o(1)}\int_{\T}|C_f(y)|^2\dd y
+                      +O(T^{-2\omega}).
+\]
+The multiplicity is paid on the integral term, and the
+pointwise Lipschitz error is averaged once per pair.
+The integral equals \(\|f\|_{U^2}^4\).
+By monotonicity and \eqref{eq:chen-core-TypeI-input}
+it is \(O((Q')^{-\sigma_0})\) with
+\(\sigma_0=4\sigma/2^{k+2}\).
+Since \(Q'\ge T^{r+o(1)}\), choose
+\(\zeta+\omega<r\sigma_0/2\).
+Cauchy--Schwarz gives a power saving for the mean of
+\(|C_f|\). The two ranges of \(D\) overlap.
+All choices of widths, \(r,v,\delta\) are independent of
+\(\sigma\). Choosing \(\zeta,\omega\) to be sufficiently
+small fixed multiples of \(\min(\sigma,1)\) makes the saving
+after the differencing roots a fixed positive multiple
+of that quantity.
+
+Finally take any \(\vartheta\) of the theorem and choose
+\(\rho_*>\max(1/4,\vartheta/(1-\vartheta))\) below \(W_k\).
+For each dyadic \(D\) let \(T_0=H/D\).
+In a progression in the original interval decompose the
+index interval into dyadic lengths, with a bounded number
+of each length. Discard the lengths
+\(T<T_0^{1-\epsilon}\) at total cost \(O(T_0^{1-\epsilon})\)
+per \(d\). With \(\epsilon>0\) small, every retained \(T\)
+satisfies \(D\le T^{\rho_*}\), by the strict choice of
+\(\rho_*\). Summing the established bounds for
+\(D T\,{\cal A}(T,D)\) over these lengths, and then over \(D\),
+gives \(H^{1-c}\) after decreasing \(c\).
+The fixed divisor weights cost \(H^{o(1)}\).
+
+The unperturbed width bound \(W_k\) is the supremum for
+these suffix and size constraints. The last three widths
+are bounded by \(1/2,1/6,2/9\) in reverse order, and each
+earlier width by \(1/4\). The selected vector approaches
+their sum. For the arithmetic endpoint, if \(H/2<d\le H\),
+a residue class meets any interval of \(H\) consecutive
+integers in exactly one place. Its contribution has
+modulus one. The sum of individual maxima thus has size
+\(\gg H\), which proves the claimed endpoint failure.
+
+\paragraph{Dependence on the uniformity input.}
+A bound stated at order \(k+3\) gives
+\eqref{eq:chen-core-TypeI-input} by monotonicity, with
+\(\sigma\) replaced by half the old power exponent.
+The lower-order input in Theorem~\ref{thm:chen-core-strict-type-I}
+comes from replacing the absolute base integral directly
+in the early directions and squaring the correlation only
+in the last sample estimate.
+
+\begin{thebibliography}{9}
+\bibitem{dms-fibonacci}
+M.~Drmota, C.~M\"ullner and L.~Spiegelhofer,
+\emph{Primes as sums of Fibonacci numbers},
+Mem. Amer. Math. Soc., no. 1537.
+\href{https://arxiv.org/abs/2109.04068v2}{arXiv:2109.04068v2}.
+\end{thebibliography}
+\end{document}

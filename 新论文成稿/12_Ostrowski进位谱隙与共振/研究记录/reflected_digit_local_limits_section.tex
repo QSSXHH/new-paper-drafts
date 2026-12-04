@@ -1,0 +1,777 @@
+\section{Joint local limits at a fixed reflection target}
+\label{sec:fixed-target-local-limits}
+
+In this section, fix an Ostrowski parameter \(\alpha\) with
+bounded partial quotients \(a_j\le A\). For the local limits we
+also assume the cap-density condition of
+Remark~\ref{rem:uniform-phase-cap} with \(g=1\). Thus for every
+prime \(\ell\) a positive lower density of caps is not divisible
+by \(\ell\). The hypotheses include Zeckendorf digits.
+Write \(k=\min\{j:q_j>N\}\), so \(k\asymp_\alpha\log N\).
+Let \(S_N(n)=(z_\alpha(n),z_\alpha(N-n))\). Throughout the section
+\(\mu_N\) and \(\Sigma_N\) are its mean and covariance under
+the uniform measure on the integers in \([0,N]\).
+
+\subsection{A geometric mixing estimate}
+
+\begin{lemma}[Short-arc discrepancy]\label{lem:reflection-short-arc}
+For an arc \(J\subset\mathbb T\) of length at most \(C/q_a\),
+an interval \(I\subset\mathbb Z\) of \(M\) consecutive integers,
+and a real \(y\), one has
+\[
+ \left|\sum_{n\in I}{\bf1}_J(n\alpha+y)-M|J|\right|
+ \ll_{\alpha,C}1+\log^+(M/q_a).
+\]
+\end{lemma}
+
+\begin{proof}
+On each block of \(q_j\) consecutive iterates use the
+\(p_j/q_j\) grid with the same start. Every point moves by
+at most \(1/q_{j+1}\), so only \(O(1)\) grid points at each
+endpoint affect the discrepancy. Greedily split the interval
+into such blocks down to \(q_a\). Bounded partial quotients
+give \(O_A(1)\) blocks at each depth, and \(q_{j+2}\ge2q_j\)
+limits the number of depths to \(O(1+\log^+(M/q_a))\).
+The residual block has fewer than \(q_a\) terms. Best
+approximation gives their spacing \(\gg_A1/q_a\), so the
+residual count and its expected value are both \(O_{\alpha,C}(1)\).
+\end{proof}
+
+\begin{proposition}[Mixing of digit positions]\label{prop:reflection-beta-mixing}
+Let \(n\) be uniform on \(H\) consecutive integers and take
+finitely many fixed nonzero integer slopes \(h_\ell\).
+The arguments \(h_\ell n+t_\ell\) are nonnegative on the interval.
+Consider the joint digit vectors of all these arguments.
+For \(a\le b\) and \(q_b\ll_A H\), the absolute regularity
+coefficient between positions \(<a\) and positions \(\ge b\)
+is \(O_{\alpha,\mathbf h}(e^{-c_\alpha(b-a)})\), uniformly
+in the interval and in the integer translates \(t_\ell\).
+Here the coefficient is the total variation distance between
+the joint law of the indicated blocks and the product of
+their marginal laws.
+
+The same estimate holds for the two circle codings evaluated
+at \(x,U-x\) with \(x\) uniform under Haar measure. In this
+case there is no restriction on \(b\) or on \(U\).
+\end{proposition}
+
+\begin{proof}
+For the integers, fixing all high words gives a partition of
+the sampled interval into at most \(O_{\mathbf h,A}(H/q_b+1)\)
+intervals, each of length \(O(q_b)\). Indeed the high word
+of one nonnegative integer argument has a contiguous integer
+fiber of length \(q_b\) or \(q_{b-1}\). Pull back these
+intervals by each affine map and take their common refinement.
+The joint low words are read from \(x=n\alpha\) via the
+circle maps \(x\mapsto h_\ell x+t_\ell\alpha\). The common
+refinement of their true depth-\(a\) cylinders has
+\(O_{\mathbf h}(q_a)\) arcs of length \(O_A(q_a^{-1})\).
+The exact integer coding and the cylinder endpoints are
+as in Section~\ref{sec:shared-reflection-transfer}.
+
+On each high fiber compare the unnormalized low-arc counts
+with the fiber length times their Haar probabilities.
+Lemma~\ref{lem:reflection-short-arc} bounds the total error
+on all fibers and all arcs, divided by \(H\), by
+\[
+ O_{\alpha,\mathbf h}\!\left(
+     (q_a/q_b+q_a/H)(1+\log(q_b/q_a))\right).
+\]
+This compares the joint law with the product of its high law
+and a fixed low law. Averaging the comparison gives the
+same bound for the two low laws, so the product of the actual
+marginals costs at most twice this error. The asserted
+exponential estimate follows from \(q_{b+2}\ge2q_b\) and
+bounded partial quotients.
+
+For the circle, write \(J_b(p)\) for the true residual
+interval in physical orientation at depth \(b\), with
+terminal positivity flag \(p\in\{0,1\}\).
+A pair of low words \(V,V'\) at depth \(b\) whose cylinders
+meet under reflection has
+\[
+ A_0=V+V',\qquad Y=U-A_0\alpha-w,\qquad
+ y\in J_b(p)\cap(Y-J_b(p'))
+\]
+for an integer \(w\), with \(x=V\alpha+y\pmod1\).
+Fix \(A_0,w,p,p'\). The allowed \(V\)'s are a consecutive
+integer interval. Indeed the words with flag zero are
+exactly \(0\le V<q_{b-1}\), and the other leg is \(A_0-V\).
+There are \(O_A(1)\) such groups, since \(0\le A_0<2q_b\)
+and \(\|U-A_0\alpha\|=O(1/q_b)\) allow only \(O_A(1)\)
+separated orbit points. The two future codes depend on
+\(y,Y-y,p,p'\), independently of \(V\). This follows by
+refining true cylinders, whose residual child intervals
+depend only on the current flag.
+
+Thus, for a low arc \(J\) and any event in the two future
+codes, its joint mass with \(J\) is the sum, over these groups,
+of integrals in \(y\) restricted by the future event, with
+integrand \(\sum_V{\bf1}_J(V\alpha+y)\). Replace this sum by
+\((\#V)|J|\) using Lemma~\ref{lem:reflection-short-arc}.
+The \(y\)-interval in each group has length \(O(1/q_b)\).
+The error per low arc is \(O((1+\log(q_b/q_a))/q_b)\),
+uniformly in the future event. Summing over the \(O(q_a)\)
+low arcs proves the claimed total variation bound.
+\end{proof}
+
+\subsection{Integer characteristic functions and inversion}
+
+\begin{lemma}[Uniform decay and covariance]\label{lem:reflection-covariance}
+For an integer interval \(I\subseteq[0,N]\) with \(H\ge2\) points,
+\(\mathbf t\in[-\pi,\pi]^2\), and any real \(\xi\),
+\[
+ \left|\frac1H\sum_{n\in I}
+      \exp(i\mathbf t\cdot S_N(n))\,\mathrm e(\xi n)\right|
+        \ll_\alpha \exp(-c_\alpha|\mathbf t|^2\log H).
+\]
+In particular \(c_\alpha k\,\mathrm{Id}\le\Sigma_N\le C_\alpha k\,\mathrm{Id}\)
+for all sufficiently large \(N\).
+\end{lemma}
+
+\begin{proof}
+Use the integer part of
+Theorem~\ref{thm:cap-marker-density-reflection} at order \(s=4\).
+The finite-alphabet argument in Remark~\ref{rem:uniform-phase-cap}
+selects a positive density of markers with phase distance
+\(\gg_\alpha|\mathbf t|\), uniformly on the displayed square.
+In the complete integer boxes the normalized contraction
+therefore gives \(O(\exp(-c|\mathbf t|^2\log H))\). The
+discarded boundary contributes \(O(H^{-1/2})\), which fits
+the same bound after reducing \(c\). Pass to the additive
+sum with the cyclic embedding in
+Corollary~\ref{cor:structural-reflected-cubes-applications}.
+The linear twist cancels in the cube. All these roots and
+normalizations preserve an exponential bound with a constant
+independent of \(\mathbf t\).
+
+The variance upper bound follows from
+Proposition~\ref{prop:reflection-beta-mixing} by summing
+the exponentially small covariances. For a unit vector \(u\)
+use the preceding estimate at \(\mathbf t=R u/\sqrt{k}\).
+For fixed \(R\) sufficiently large, the absolute mean is
+at most \(1/2\), uniformly in \(u,N\). After centering,
+\(\cos y\ge1-y^2/2\) gives
+\(1-R^2 u^\mathsf T\Sigma_Nu/(2k)\le1/2\), proving the lower bound.
+\end{proof}
+
+\begin{theorem}[Joint local limits for integers and primes]
+\label{thm:fixed-target-joint-local-limit}
+Let \(\mathbb P_N\) denote either the uniform law on
+\(0\le n\le N\) or the uniform law on primes \(n\le N\).
+Let \(G_N\) be the Gaussian density on \(\mathbb R^2\) of
+mean \(\mu_N\) and covariance \(\Sigma_N\), both calculated
+under the integer law. Uniformly for \(v\in\mathbb Z^2\),
+\[
+ \mathbb P_N(S_N(n)=v)=G_N(v)
+            +O_\alpha\!\left(k^{-5/4}(\log(3k))^3\right).
+\]
+For every fixed \(T>0\), uniformly in \(2\le m\le T\sqrt k\)
+and in the pair of residue classes \(v\bmod m\),
+\[
+ \mathbb P_N(S_N(n)\equiv v\bmod m)
+ =\sum_{w\in\mathbb Z^2}G_N(v+mw)
+   +O_{\alpha,T}\!\left(m^{-2}k^{-1/4}(\log(3k))^3\right).
+\]
+In particular all pairs in this range have mass
+\(\gg_{\alpha,T}m^{-2}\).
+\end{theorem}
+
+\begin{proof}[Proof for the integer law]
+Consider any real unit projection of the centered digit
+vectors \(X_j\). Their magnitudes are uniformly bounded.
+For every consecutive block of \(B\) positions its centered
+sum has variance \(O(B)\) and fourth moment \(O(B^2)\).
+To see the fourth-moment bound, sort any tuple of four
+positions and split at its largest gap \(d\).
+The fourth joint cumulant is \(O(e^{-cd})\). Across this
+split the moment factors up to \(O(e^{-cd})\), by mixing.
+For a split into two pairs its product is canceled by the
+corresponding covariance term. For a singleton split the
+product vanishes by centering. In each case the remaining
+pairings contain a covariance across the gap. Summing the
+cumulant costs \(O(B)\), because the three gaps have a
+summable exponential in their maximum. The variance squared
+gives the claimed fourth moment. The third absolute moment
+is then \(O(B^{3/2})\).
+
+Partition the \(k\) positions into retained blocks of length
+\(B=\lfloor\sqrt k\rfloor\), separated by gaps of length
+\(\lceil C\log(3k)\rceil\), and discard the last incomplete
+block. There are \(O(\sqrt k\log(3k))\) discarded positions.
+Their centered sum has standard deviation
+\(O(k^{1/4}\sqrt{\log(3k)})\), by the same summable covariance
+bound. The characteristic function for the retained sum
+differs from the product of its block functions by \(O(k^{-3})\)
+if \(C\) is large. This follows from the mixing bound by
+factoring one block past the previous blocks at a time.
+The sum of the block covariance matrices differs from
+\(\Sigma_N\) by \(O(\sqrt k\log(3k))\) in operator norm.
+Indeed the covariance terms meeting the discarded positions
+have this total bound, and the cross-block terms come from
+gaps of length at least \(C\log(3k)\).
+
+At \(\mathbf t=u/\sqrt k\), compare each centered block
+function with its Gaussian function. Taylor's formula
+and the third absolute moment bound give an error
+\(O(|u|^3 B^{3/2}/k^{3/2}+|u|^4 B^2/k^2)\) per block.
+Both kinds of factors have absolute value at most one.
+Using the omitted sum and the covariance comparison, the
+total error in the full centered function is therefore
+\[
+ O_\alpha\!\left(
+ k^{-1/4}(|u|\sqrt{\log(3k)}+|u|^3)
+ +k^{-1/2}(|u|^2\log(3k)+|u|^4)+k^{-3}\right).
+\]
+On \(|u|\le K\sqrt{\log(3k)}\), the integral of this bound
+over \(u\) is \(O(k^{-1/4}(\log(3k))^3)\).
+The two characteristic functions have a Gaussian bound in
+\(u\) by Lemma~\ref{lem:reflection-covariance}. Their integral
+outside this region is \(O(k^{-3})\) if the fixed \(K\) is
+chosen large. Fourier inversion on the integer lattice,
+with \(d\mathbf t=k^{-1}\,du\), proves the first formula.
+
+For the residue formula use the grid of frequencies
+\(\mathbf t=2\pi h/m\) represented in \([-\pi,\pi)^2\).
+The sum of the errors inside the same disc in \(u\) satisfies
+the same \(O_{\alpha,T}(k^{-1/4}(\log(3k))^3)\) bound,
+since the \(u\)-spacing is bounded below in terms of \(T\)
+and the disc has \(O_T(\log(3k))\) grid points.
+The Gaussian tail on the grid is again \(O_{\alpha,T}(k^{-3})\).
+Extending the Gaussian sum to the full grid outside the
+basic frequency square only adds \(O_{\alpha,T}(e^{-ck})\).
+The resulting sum equals the periodized density by
+Poisson summation. Dividing by \(m^2\)
+gives the formula. Each translated lattice has
+\(\gg_T k/m^2\) points in a square of radius \(O_T(\sqrt k)\)
+about \(\mu_N\). The covariance bounds give Gaussian density
+\(\gg_{\alpha,T}1/k\) on this square, proving the lower bound.
+\end{proof}
+
+\subsection{Comparison of middle digit events on the primes}
+
+\begin{lemma}[Middle digits on primes and integers]
+\label{lem:reflection-middle-moments}
+Let \(\Delta=\lfloor k^{1/8}\rfloor\). Choose at most \(r\le C_0\log(3k)\)
+digit positions in \([\Delta,k-\Delta)\), on either of the
+two legs \(n,N-n\), and prescribe their values. The difference
+of the probabilities of these tests under the prime and integer
+laws is \(O_{\alpha,C_0}(\exp(-c\sqrt{\Delta}))\), uniformly
+in the choices of sides, positions, and \(N\).
+\end{lemma}
+
+\begin{proof}
+For a prescribed value at position \(j\) use
+Lemma~\ref{lem:shared-word-detector} on \([j,j+1)\).
+It detects the digit with a parallelogram of perimeter \(O_A(1)\)
+in the \((nE_{j+1},nE_j)\)-torus. For the other leg evaluate
+the same detector at the fixed target point minus the sample point.
+Fix \(H_0=\lfloor\exp(\sqrt{\Delta})\rfloor\) and
+\(\delta=H_0^{-1/2}\). Convolve each indicator with the
+product Fej\'er kernel of degree \(H_0\). The convolution
+lies in \([0,1]\), and outside the \(\delta\)-neighborhood
+of the boundary its pointwise error is \(O((H_0\delta)^{-1})\).
+This follows from the kernel mass outside the coordinate box
+of side \(2\delta\). The \(\delta\)-neighborhood itself is
+majorized by the Fej\'er smoothing of the \(2\delta\)-neighborhood,
+divided by \(1-O((H_0\delta)^{-1})\). Its constant
+coefficient is \(O_A(\delta)\).
+
+Every integer frequency \(A_0\) in the sampled polynomials
+is a sum of at most \(r\) terms
+\(\pm(h_1 q_{j+1}+h_2q_j)\), with \(|h_i|\le H_0\).
+This uses \(nE_j\equiv nq_j\alpha\pmod1\).
+The fixed target translation only changes the Fourier
+coefficients by phases. We have \(|A_0|\le N e^{-c_0\Delta}\)
+for some fixed \(c_0>0\), by the upper trim and
+\(q_{j+2}\ge2q_j\). If \(A_0\ne0\), choose a reduced
+Dirichlet approximant for \(A_0\alpha\) to height
+\(Q=\lfloor N e^{-c_0\Delta/2}\rfloor\).
+Since \(\|q A_0\alpha\|\gg_A(q|A_0|)^{-1}\), its denominator
+satisfies \(q\gg_A Q/|A_0|\) and \(q\le Q\).
+For \(|A_0\alpha-a/q|\le q^{-2}\) Vaughan's estimate gives
+\[
+ \left|\sum_{n\le x}\Lambda(n)\mathrm e(A_0\alpha n)\right|
+ \ll (xq^{-1/2}+x^{4/5}+\sqrt{xq})(\log(2x))^4
+\]
+\cite[Theorem~13.6]{iwaniec-kowalski-analytic-number-theory}.
+Apply this for \(N e^{-c_0\Delta/8}\le x\le N\), and use
+trivial counting below that range. Removing prime powers
+and partial summation give an error \(\ll e^{-c_1\Delta}\)
+under the normalized prime law. The normalized integer mean
+of this frequency is \(O_A(|A_0|/N)\) by the geometric sum.
+Thus all nonzero sampled frequencies in this range are small
+under both laws. Their zero frequencies have identical means.
+
+For a single detector, the only zero frequency in a polynomial
+of degree \(H_0\) is \((h_1,h_2)=(0,0)\), since
+\((q_{j+1},q_j)=1\) and \(H_0<q_j\). Applying the estimates
+to the preceding majorant bounds the probability of the
+boundary neighborhood by \(O(\delta+H_0^2e^{-c_1\Delta})\)
+under both measures. The error in replacing the product of
+indicators by their convolutions is bounded by the sum of
+these individual errors. The absolute coefficient sum of the
+product of the convolutions is at most \((2H_0+1)^{2r}\).
+Compare its means frequency by frequency. Any exact zero
+relation among different positions contributes the same term
+under both measures. The nonzero contribution is
+\(O((2H_0+1)^{2r}e^{-c_1\Delta})\), which is exponentially
+small in \(\Delta\) in the given range of \(r\).
+\end{proof}
+
+\begin{lemma}[Moments at the square-root scale]
+\label{lem:reflection-middle-subgaussian}
+For integers \(n\) uniform on \([0,N]\), let \(S_N^\circ(n)\)
+be the two digit sums restricted to the positions in the
+middle interval of Lemma~\ref{lem:reflection-middle-moments}
+and let \(\mu_N^\circ\) be their mean. For unit \(w\) and
+\(2\le r\le C_0\log(3k)\),
+\[
+ {\mathbb E}\left|w\cdot(S_N^\circ-\mu_N^\circ)/\sqrt{k}\right|^r
+       \le (C_\alpha\sqrt r)^r
+\]
+for all sufficiently large \(k\).
+\end{lemma}
+
+\begin{proof}
+For a complete word range put
+\(Z_j(t)=\sum_{n<q_j}\exp(tz_\alpha(n))\).
+With \(c_j=a_{j+1}\), the top digit recursion gives
+\[
+ Z_{j+1}(t)=\left(\sum_{b=0}^{c_j-1}e^{bt}\right)Z_j(t)
+                  +e^{c_jt}Z_{j-1}(t),\qquad j\ge1 .
+\]
+Indeed a maximal digit leaves \(q_{j-1}\) choices for the low
+word. Write \(R_j=Z_j/Z_{j-1}\). For \(j\ge2\),
+\(1+1/(A+1)\le R_j(0)\le A+1\).
+The map \(R_j(t)\mapsto R_{j+1}(t)\) is a uniform
+contraction in a small disc about \(R_j(0)\) for all complex
+\(t\) in a sufficiently small fixed disc.
+For the reciprocal term this uses
+\(|e^{c_jt}|/(\inf |R_j|)^2<1\) there.
+The perturbation at \(R_j(0)\) is \(O_A(|t|)\).
+Start with \(R_2(t)\), which takes only finitely many
+forms, and iterate the contraction to find
+\(|R_j(t)-R_j(0)|=O_A(|t|)\). The logarithms of these
+ratios, with their values at zero subtracted, have
+uniformly bounded analytic Taylor remainders of order two
+on a smaller disc. The first ratio too belongs to a finite
+family and has this bound.
+
+Summing the logarithms gives
+\(\mathbb E e^{t(z-\mathbb E z)}\le e^{C_A kt^2}\)
+for real small \(|t|\) on \(n<q_k\). Chernoff bounds the
+tail by \(C_A\exp(-c_A\min(u^2/k,u))\).
+The event \(n\le N\) has probability at least \(1/(A+1)\)
+in this complete range. Conditioning therefore preserves the
+tail bound with a constant change, and shifts the center by
+at most \(O_A(\sqrt k)\). The reflected argument has the same
+marginal law. Deleting the two end segments changes each
+sum by \(O_A(\Delta)\), so Minkowski's inequality yields
+the assertion from the one-coordinate tail moments.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed-target-joint-local-limit} for primes]
+Let \(W=w\cdot(S_N^\circ-\mu_N^\circ)/\sqrt k\) for unit \(w\).
+Every moment up to any even order \(r\le C_0\log(3k)\)
+expands into at most \((C_A k)^r\) middle-digit tests with
+bounded factors, allowing repetitions or conditioning on
+both sides. Lemma~\ref{lem:reflection-middle-moments} gives
+a comparison error \(O(e^{-c'\sqrt{\Delta}})\) for each
+such moment after expansion. In particular the even moment
+bound of Lemma~\ref{lem:reflection-middle-subgaussian}
+holds also for the primes, up to changing its constant.
+
+For \(|u|\le K\sqrt{\log(3k)}\), choose \(r\) even and of
+size \(C_K\log(3k)\). The error after Taylor terms through
+degree \(r-1\) in \(e^{i|u|W}\) is bounded by
+\[
+ \frac{|u|^r \mathbb E|W|^r}{r!}
+        \le (e C_\alpha |u|/\sqrt r)^r .
+\]
+Choose \(C_K\) large enough to make this \(O(k^{-3})\).
+The comparison error on the Taylor terms is smaller,
+since the sum of their absolute multipliers is at most
+\(e^{|u|}\). Restoring the removed digits costs
+\(O(\Delta |u|/\sqrt k)\). This proves, on the whole
+small-frequency disc, the comparison of the two full
+characteristic functions with error
+\(O_\alpha(k^{-3}+\Delta |u|/\sqrt{k})\).
+
+For the complementary frequencies, the modulus-one
+instance of \eqref{eq:phase-uniform-rosser} gives
+\(O_\alpha(k^C e^{-c|\mathbf t|^2 k})\) for the normalized
+prime characteristic function. If \(N\) is prime,
+the single endpoint contributes \(O(1/\pi(N))\).
+Taking \(K\) larger in the disc and then choosing \(r\)
+with this \(K\) pays the polynomial factor in the tail.
+The integrated prime-to-integer error in the small disc in
+\(u\) is \(O_\alpha(k^{-3/8}(\log(3k))^{3/2})\).
+The error summed over the residue grids has the same bound
+for fixed \(T\), using the grid spacing in the integer proof.
+These errors fit the stated local limits and preserve
+the integer mean and covariance in the Gaussian.
+\end{proof}
+
+\begin{corollary}[Prime samples in small arithmetic moduli]
+\label{cor:reflected-prime-small-progression}
+Fix \(B>0\). The prime formulas in
+Theorem~\ref{thm:fixed-target-joint-local-limit} hold with
+the same \(\mu_N,\Sigma_N\) for the uniform law on primes
+in \(I\cap\{n:n\equiv b\bmod d\}\), where the interval
+\(I\subseteq[0,N]\) has length at least \(N/(\log N)^B\),
+\(d\le(\log N)^B\), and \((b,d)=1\).
+The error constants may depend on \(B\).
+For the full prime interval one also has, on \([-\pi,\pi]^2\),
+\[
+ \left|\frac{1}{\pi(N)}\sum_{p\le N}
+                  \exp(i\mathbf t\cdot S_N(p))\right|
+       \ll_\alpha \exp(-c_\alpha k|\mathbf t|^2).
+\]
+\end{corollary}
+
+\begin{proof}
+For a nonzero \(A_0\) in the middle-digit proof, complete the
+congruence additively. In the rational approximation for
+\(A_0\alpha+j/d\) the lower bound on \(q\) becomes
+\(\gg_A Q/(d^2|A_0|)\), by multiplying the approximation by
+\(d\) and using bad approximation. This still grows
+exponentially in \(\Delta\). Subtract the two interval endpoints
+in the exponential-sum estimate. Siegel--Walfisz, with an
+arbitrarily large fixed log saving, gives
+\(\gg_B N/(\log N)^{2B+1}\) primes in the specified sample.
+For endpoints below \(\sqrt N\) a trivial bound suffices,
+and for larger endpoints the modulus is bounded by a fixed
+power of the logarithm of that endpoint.
+Nonzero sampled frequencies are therefore exponentially
+small under its normalized law. All zero sampled frequencies
+remain constants on this sample. The middle-digit comparison,
+including its boundary majorants, and the Taylor argument
+apply without further changes.
+For the distant frequencies use the modulus-one progression
+bound with individual additive twists and an arbitrary interval,
+as in \eqref{eq:phase-uniform-rosser}, and complete the
+congruence. The polynomial loss from dividing by the prime
+sample size is absorbed by increasing \(K\) in the small disc.
+
+For the full prime sample, the error of comparison on the
+small disc is \(O(k^{-3/8}\sqrt{\log(3k)})\).
+Choose \(c_\alpha>0\) sufficiently small that this error is
+dominated by \(\exp(-c_\alpha k|\mathbf t|^2)\) all through
+that disc. The integer function satisfies the same bound.
+Outside the disc, reducing \(c_\alpha\) absorbs the
+polynomial loss in the original prime estimate.
+\end{proof}
+
+\subsection{Dependence of the covariance on the target}
+
+Write \(Z_a(x)\) for the sum of the first \(a\) circle digits,
+and \(F_a(x)=Z_a(x)-\int_{\mathbb T}Z_a\).
+Define the continuous function
+\[
+ C_a(U)=\int_{\mathbb T}F_a(x)F_a(U-x)\,dx .
+\]
+
+\begin{proposition}[Typical and exceptional targets]
+\label{prop:reflection-target-covariance}
+The off-diagonal covariance of \(S_N\) is
+\[
+       (\Sigma_N)_{12}=C_k(N\alpha)+O_\alpha(1).
+\]
+Its mean square over the even targets in
+\([q_{k-1},q_k)\) is \(O_\alpha(k)\).
+For Zeckendorf digits, the two target words
+\((10)^r\) and \((100)^r\), read from high to low, have
+limiting off-diagonal covariance divided by their number of
+positions equal to
+\[
+              \frac12-\frac{13\sqrt5}{50},
+       \qquad -1+\frac{137\sqrt5}{300},
+\]
+respectively. Every value between these two constants is
+attained as a limit along even Zeckendorf targets.
+\end{proposition}
+
+\begin{proof}
+Under the integer law on \(n\le N\), compare the joint
+low digits through depth \(b\) with their Haar law at
+\(U=N\alpha\). By the short-arc discrepancy on their common
+refinement, the total variation is
+\(O((1+k-b)q_b/q_k)\), since \(N+1\asymp_A q_k\).
+For two positions \(i\le j\), the difference of their
+covariances is therefore \(O(e^{-c(k-1-j)})\) by choosing
+\(b=j+1\). It is also \(O(e^{-c(j-i)})\) by the two mixing
+estimates. Summing the minimum over the position pairs
+costs \(O(1)\), since for \(r,s\ge0\) the sum of
+\(\min(e^{-cr},e^{-cs})\) is finite. This proves the
+covariance comparison, including coincident positions.
+
+We next bound the mean square of \(C_a\). A positive digit
+value \(v\) at position \(j\) is detected by translates
+\(V\alpha+I_{j,v}\) with a common interval \(I_{j,v}\) of
+length \(e_j\). The permitted \(V\)'s are \(0\le V<q_j\)
+for \(v<c_j\), and \(0\le V<q_{j-1}\) for \(v=c_j\).
+This follows from the child intervals of the true coding.
+For a nonzero integer frequency \(h\), the Fourier
+coefficient of this digit is consequently
+\[
+ \ll_A \min(q_j^{-1},|h|^{-1})
+            \min(q_j,\|h\alpha\|^{-1})
+ \ll_A \min(|h|/q_j,q_j/|h|).
+\]
+Sum over \(j<a\) using the geometric growth of \(q_j\).
+It follows that \(\sup_{h\ne0}|\widehat F_a(h)|\ll_A1\).
+The single-leg variance bound from circle mixing gives
+\(\|F_a\|_2^2\ll_A a\). By Parseval for the convolution,
+\[
+ \int_{\mathbb T}|C_a(U)|^2\,dU
+         =\sum_{h\ne0}|\widehat F_a(h)|^4\ll_A a .
+\]
+
+Choose \(a=k-\lceil D\log(3k)\rceil\), with \(D\) large.
+Circle mixing gives \(\sup_U|C_k(U)-C_a(U)|=O(\log k)\),
+by summing the covariances involving a removed position.
+The function \(F_a\) has \(O(q_a)\) jumps and is bounded
+by \(O_A(a)\). Thus the total variation of \(C_a^2\) is
+\(O_A(a^3 q_a)\), using convolution and
+\(\sup|C_a|\ll_A a\). Sampling the even targets is a
+rotation by \(2\alpha\) in a block of length \(\asymp_A q_k\).
+This rotation has bounded partial quotients. Its ordinary
+interval discrepancy is \(O_A(\log q_k)\) in unnormalized
+counts, by the same grid decomposition as before.
+Bounded variation then compares the average of \(C_a^2\)
+with its integral at cost \(O_A(a^3 q_a k/q_k)=O(1)\)
+for \(D\) large. Restoring the high positions and the
+integer covariance proves the mean-square assertion.
+
+\medskip\noindent\textit{Two periodic target words.}\enspace
+Use the Fibonacci weights \(Q_j=F_{j+2}\), \(j\ge0\),
+with \(Q_{-1}=1\), and let \(K\) be the length of the target
+word in this indexing. Thus \(k=K+1\) for these words.
+The marginal digit variance is \((\sqrt5/25)K+O(1)\)
+on any full-length target range. In fact the recursion
+\(Z_{j+1}=Z_j+e^t Z_{j-1}\) for these weights gives
+this variance on a complete word range, by differentiating
+the log of the larger root \((1+\sqrt{1+4e^t})/2\).
+For an incomplete range, partition at the first digit
+where the word is smaller than the target, and include the
+singleton target. Each resulting suffix of length \(j\)
+is a complete word range. The mass of suffix lengths \(j\)
+decays geometrically in \(K-j\). Their means differ from
+\(K/(\phi\sqrt5)\) by \(O(1+K-j)\). The total variance
+formula gives the stated \(O(1)\) error.
+
+The following finite computation gives the variance of the
+difference of the two digit sums. At a high-to-low step
+with target bit \(u\), leg bits \(x,y\), and previous leg
+bits \(p,p'\), use the transition
+\[
+ (A_1,B_1,p,p')\longmapsto(A_1+B_1+u-x-y,A_1,x,y)
+ \quad (xp=yp'=0)
+\]
+with weight \(e^{t(x-y)}\). The initial state is
+\((0,0,0,0)\), and acceptance means \(A_1+B_1=0\).
+The transition is the Fibonacci recurrence on the remaining
+discrepancy in the basis \(Q_{j+1},Q_j\). At the bottom
+\(Q_0=Q_{-1}=1\), proving the acceptance rule.
+In any accepted run both coefficients are in \([-3,3]\).
+To check this, evaluate \(\phi A_1+B_1\) and
+\(\psi A_1+B_1\), where \(\psi=-1/\phi\).
+The update is multiplication of each evaluation plus
+\(u-x-y\) by \(\phi\) or \(\psi\).
+The conjugate value is bounded by \(2\phi\) going forward.
+At acceptance this gives \(|A_1|\le2\). Going backward
+bounds the first evaluation by \(2\phi^2\).
+Solving for the two coefficients gives magnitudes less than
+four.
+
+Set \(X=e^t\) and \(s=X+X^{-1}\).
+For the two-step block \(10\), delete inaccessible states
+and states with no route to acceptance, then combine the
+three states with coefficient pair \((-1,1)\).
+In the order given by the initial state, the combined state,
+and \((0,1,0,0)\), the block matrix is
+\[
+ \begin{pmatrix}s&1&0\\0&s&1\\1&0&0\end{pmatrix}.
+\]
+For \(100\) the same deletion leaves the eight rows below.
+The initial row is \(2\) and the accepting rows are \(0,2,3,4\).
+An entry \(j:c\) denotes the weight \(c\) in column \(j\),
+and omitted entries are zero.
+\[
+\begin{array}{c|c|l}
+  & (A_1,B_1,p,p') & \text{entries}\\ \hline
+0&(-1,1,1,1)&1:s,\ 3:X^{-1},\ 4:X,\ 7:1\\
+1&(0,-1,0,0)&2:1\\
+2&(0,0,0,0)&1:1,\ 2:s,\ 3:1,\ 4:1,\ 7:s\\
+3&(0,0,0,1)&1:1,\ 2:X,\ 3:1,\ 4:1,\ 7:s\\
+4&(0,0,1,0)&1:1,\ 2:X^{-1},\ 3:1,\ 4:1,\ 7:s\\
+5&(0,1,0,1)&4:X,\ 7:1\\
+6&(0,1,1,0)&3:X^{-1},\ 7:1\\
+7&(1,0,0,0)&0:1,\ 5:X^{-1},\ 6:X
+\end{array}
+\]
+The characteristic polynomials, with powers of \(\lambda\)
+removed, are
+\[
+\begin{split}
+ &\lambda(\lambda-s)^2-1,\\
+ &\lambda^4-(2+s)\lambda^3-2\lambda^2+(2+s)\lambda
+                       +s^3-s^2-2s+1 .
+\end{split}
+\]
+Both block matrices are irreducible and have a self-loop.
+Their simple Perron roots at \(t=0\) are \(\phi^2,\phi^3\).
+With the initial and accepting vectors just specified,
+the second derivative of the log generating function
+for \(r\) blocks is \(r\) times the second derivative
+of the log Perron root at zero, up to \(O(1)\).
+This follows from the spectral gap and analytic
+perturbation of the simple root.
+Since \(s'(0)=0,\ s''(0)=2\), implicit differentiation
+of the two polynomials gives difference variances per
+position \(-1+3\sqrt5/5\) and \(2-5\sqrt5/6\).
+Subtract half the difference variance from the marginal
+variance to obtain the two claimed covariances.
+
+For every common length \(K\) divisible by \(12\), both
+periodic words are even targets. Indeed the first value
+is \(F_{K+2}-1\) and the second is a sum of \(K/3\) odd
+Fibonacci numbers. Both lie in \([q_{k-1},q_k)\).
+The even targets in this interval form an
+\(O_A(q_k^{-1})\)-net of rotation points. To see this,
+use a complete denominator block for \(2\alpha\) of
+length comparable to the number of even targets.
+The function \(C_a\) is continuous and satisfies
+\[
+ |C_a(U')-C_a(U)|\le
+       O_A(a^2 q_a)\|U'-U\|,
+\]
+by the translation bound for a function of bounded variation
+inside the convolution. Thus its values change by \(o(1)\)
+at the net scale, for the chosen \(a\).
+The intermediate value theorem between the periodic examples,
+the net, and the uniform \(O(\log k)\) cost of restoring
+the high positions give every intermediate limiting
+covariance along even targets.
+\end{proof}
+
+The prime moment comparison also gives
+\(\mathbb E_{\rm primes}S_N-\mu_N=O(k^{1/8})\) and
+\(\operatorname{Cov}_{\rm primes}(S_N)-\Sigma_N=o(k)\).
+For the latter, compare the two trimmed covariances first,
+then use Cauchy--Schwarz for the cross terms involving the
+discarded digits. In particular the variation in the
+off-diagonal covariance is present in the prime law as well.
+
+The one-coordinate prime local limit and polygon detectors
+come from Drmota, M\"ullner and Spiegelhofer
+\cite[Theorem~1.2 and Chapters~4, 8]{dms-fibonacci}.
+The reflection comparison keeps the exact zero relations
+among all tested frequencies, which allows the covariance
+to depend on the fixed target. The negative covariance
+in the Fibonacci special case is also related by
+complementation to Steiner's greedy/lazy Fibonacci
+joint limit \cite{steiner-greedy-lazy}.
+
+\subsection{Limits of the uniform Gaussian statement}
+
+\paragraph{Large caps.}
+One can have the hypotheses of
+Theorem~\ref{thm:growing-digit-chen} with \(g=1\)
+and a non-Gaussian digit law. Take \(c_j=1\) except at
+\(j_r=2^{2^r}\), where \(c_{j_r}=j_r^2\).
+The caps are at most polynomial, the ones have density one,
+and \(\log q_k=O(k)\) by summing \(\log(1+c_j)\).
+For \(j=j_r\), take \(N=q_{j+1}-1\), or reduce this value
+by one to make it even. The top digit of \(n\le N\) is
+\(\lfloor n/q_j\rfloor\). Dividing it by \(c_j\) gives a
+variable tending to uniform on \([0,1]\). The top digit of
+the reflected leg, divided by \(c_j\), differs from its
+complement by \(O(c_j^{-1})\), by the floor identity.
+The sum of all earlier caps is \(O(j)=o(c_j)\).
+The full normalized vector therefore tends to \((V,1-V)\)
+for uniform \(V\) on \([0,1]\).
+
+\paragraph{Short intervals.}
+Even with Zeckendorf digits a power-short interval can
+have a different limit. Take \(N=2q_K\) and
+\(I=[q_K-q_h,q_K+q_h]\) with \(h/K\to\eta\in(0,1)\)
+and \(K-h\) even. For \(1\le j\le q_h\), the greedy rules
+give
+\[
+ z_\alpha(q_K+j)=1+z_\alpha(j),\qquad
+ z_\alpha(q_K-j)=(K-h)/2+z_\alpha(q_h-j).
+\]
+The second relation uses the legal alternating word for
+\(q_K-q_h\), starting at position \(h+1\).
+The two lower digit sums on \(1\le j\le q_h\) differ by
+\(O(\sqrt h)\) in centered \(L^2\), and their means differ
+by at most \(O(1)\), since their ranges differ by endpoints.
+The difference of the two reflected digit sums hence has
+opposite shifts of order \(K-h\) on the two halves of \(I\).
+After standardization by its actual variance it tends to
+the equal mixture of \(-1\) and \(1\).
+
+\subsection{A bound for the true Chen representations}
+
+\begin{proposition}[Concentration in digit classes]
+\label{prop:chen-digit-class-concentration}
+Under the hypotheses of Theorem~\ref{thm:growing-digit-chen},
+let \(R_z(N;v,m)\) count \(p+P_2\) representations in the
+two specified digit classes \(v\bmod m\), with
+all prime factors of \(P_2\) at least \(z=N^{.082}\).
+For all \(m\ge2\) and even \(N\) sufficiently large,
+\[
+       R_z(N;v,m)\ll_{\alpha,g}
+             {\cal L}_N\left(m^{-2}+\frac{\log(3k)}k\right).
+\]
+For a specified exact vector of digit sums the upper bound is
+\(O_{\alpha,g}({\cal L}_N\log(3k)/k)\).
+For every \(m\) at least \(\gg_{\alpha,g}\min(m^2,k/\log(3k))\)
+pairs of classes each contain \(\gg_{\alpha,g}{\cal L}_N/m^2\)
+such representations.
+\end{proposition}
+
+\begin{proof}
+The true upper linear sieve at level \(N^{.499}\)
+pointwise majorizes the indicator of \(z\)-rough \(N-p\)
+for \(p\nmid N\). Its total prime mass is
+\(O({\cal L}_N)\), by the ordinary upper-sieve evaluation
+in Corollary~\ref{cor:chen-full-rosser-digital-chen}.
+The omitted primes dividing \(N\) cost \(O(\log N)\).
+For the weighted phase average take the minimum of its
+total mass bound and \eqref{eq:phase-uniform-rosser},
+after absorbing the factor \(N/{\cal L}_N\ll(\log N)^2\).
+The resulting bound is
+\[
+ {\cal L}_N\min\big(O(1),O(k^C e^{-ck\max_i\|g\theta_i\|^2})\big).
+\]
+The set \(\max_i\|g\theta_i\|\le C_1\sqrt{\log(3k)/k}\)
+has torus area \(O(\log(3k)/k)\), and \(C_1\) can be
+chosen to make the complementary integral \(O(k^{-2})\).
+This proves the exact digit upper bound.
+On a grid of spacing \(1/m\), multiplication by \(g\) gives
+a grid of spacing \((g,m)/m\) with multiplicity \((g,m)^2\).
+The near set has \(O_g(1+m^2\log(3k)/k)\) points, counting
+multiplicity. The complementary terms contribute
+\(O(k^{-2})\) after averaging. This proves the modular bound.
+
+The unrestricted total is \(\gg{\cal L}_N\) by the
+positive Chen budget. Discard the classes having fewer
+than \(c{\cal L}_N/m^2\) representations for a fixed
+sufficiently small \(c>0\). At least a fixed fraction
+of the mass remains. The modular upper bound gives the
+claimed number of occupied pairs.
+\end{proof}
+
+At \(m\) of order \(\sqrt{k}\) coprime to \(g\), the
+far-frequency bound in \eqref{eq:phase-uniform-rosser}
+leaves, after multiplying the indices by \(g\), the harmonics
+\(|h|\ll\sqrt{\log(3k)}\) of the actual signed Chen weight
+and its switched terms. The prime local limit above
+determines these main terms on unrestricted prime samples
+and on the small progressions of
+Corollary~\ref{cor:reflected-prime-small-progression}.
+The full sieve requires the corresponding weighted averages
+at the large moduli and in the two switched convolutions.

@@ -1,0 +1,527 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.16in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\B}{\mathcal B}
+\title{Interior ternary windows in a two-sided quaternion Chen sieve}
+\date{3 December 2026}
+
+\begin{document}
+\begin{abstract}
+The genuine Chen weights of Paper~04 transfer through a product of
+tests on specified interior digits. The mask may be any Boolean
+function of a sublinear power of \(\log N\) observable positions.
+Its nonconstant Fourier modes
+have rational denominators bounded away from both endpoints by
+fixed powers. A spacing estimate on the original bilinear divisor
+groups controls these modes, including on each ordered switch.
+We apply the transfer to reflected quaternion labels. If the
+complement of the target has a sublinear power of \(\log N\)
+active positions, every odd label pair is represented, with a lower
+bound proportional to its actual compatible integer mass.
+Active positions include transitions between zero and two runs
+at arbitrary interior depths.
+\end{abstract}
+\maketitle
+
+\section{The interior digit transfer}
+
+We use the parameters of Paper~04, v1.8, Section~3
+\cite{paper04}. Thus
+\[
+ \delta_0=.005,\quad \varepsilon_0=\delta_0/100,\quad
+ z=N^{1/10.5},\quad y=Y_0=N^{1/3-\delta_0},\quad
+ D_A=N^{.495},\quad D_B=N^{.49}.
+\]
+Let \(\Phi_2>0\) denote the original Chen bracket in that section.
+With \(\mathfrak S(N)\) the usual Goldbach singular series
+normalised to include its factor \(2\), write
+\[
+ \B(N)=10.5\,e^{-\gamma}\mathfrak S(N)N/(\log N)^2 .
+\]
+We count actual representations with a prime \(p\) and
+\(\Omega(N-p)\le2\), where prime factors in \(\Omega\) have
+multiplicity. All logarithms are natural unless a base is indicated.
+
+Let \(B\ge2\) be a fixed integer base. Fix \(0<\eta<1/2\),
+\(0<\beta<1\) and \(C>0\). A mask \(F_N\) is any Boolean
+function of the digits at \(r\le(\log(3N))^\beta\) distinct
+positions. The positions \(j\), numbered from zero, lie between
+\(\eta\log_B N\) and \((1-\eta)\log_B N\). Suppose its exact
+period mean satisfies \(\mu\ge(\log(3N))^{-C}\).
+
+\begin{theorem}[Interior digit transfer]\label{thm:interior}
+Uniformly in such masks and in all sufficiently large even
+\(N\), the number of Chen representations with \(F_N(p)=1\)
+and \(3\nmid p(N-p)\) is at least
+\[
+                    (\Phi_2-o_{\eta,\beta,C,B}(1))\,\mu\,\B(N).
+\]
+On any one admissible prime class \(a\bmod6\), the same lower
+bound is divided by the number of admissible classes.
+The transfer uses the original two ordered triple sets and
+the original sieve levels.
+\end{theorem}
+
+We prove the estimate at the level of the four weighted
+remainders in the original sieve. The following lemma supplies
+the comparison for constant digit modes.
+
+\begin{lemma}[Intermediate rational denominators]\label{lem:rational}
+Fix \(0<s\le10^{-6}\) and put \(P=N^s\). Let
+\(\theta=a/q\) be reduced with
+\[
+                   P^{20}\le q\le N/P^{20}.
+\]
+In the prime sum of Paper~04, Theorem~(levels)(a), restrict
+\(p\) to a fixed class \(a_0\bmod6\), with
+\(\gcd(a_0(N-a_0),6)=1\). Replace its digital amplitude by
+\(\e(\theta p)\), where \(\e(u)=\exp(2\pi i u)\).
+For every divisor-bounded \((D_A,Y_0)\)-factorable weight,
+the sum is \(O_s(N^{1-c_s})\) for some \(c_s>0\).
+The same holds in each genuine ordered switch of (levels)(b),
+for \((D_B,1)\)-factorable weights and the phase on the actual
+product \(m\), at the class \(N-a_0\bmod6\). The estimates are
+uniform in interval restrictions on the prime or product.
+No sieve prime divides \(6N\).
+\end{lemma}
+
+\begin{proof}
+A fixed additive completion for the physical class changes
+the denominator by at most a fixed factor in either direction.
+We call the resulting slope \(\vartheta\) and its denominator
+\(q'\); thus \(q'\asymp q\) with absolute comparison constants.
+The sign of the slope is immaterial.
+
+First remove \(n\le N/P\) from the prime and product sums.
+In the actual sums \(1\le n<N\), so the absolute total of
+the sieve weights incident to \(n\) is
+\(\sum_{d\mid N-n}O(\tau(d)^C)=N^{o(1)}\). Each switched
+integer occurs once per ordered set. The removed contribution
+is \(O(NP^{-1}N^{o(1)})\). Prime powers and ordinary partial
+summation can be handled exactly as in (levels)(a). Use the
+Heath--Brown grouping of that proof, with the extra lower
+endpoint \(N/P\). All relevant dyadic products are
+\(\asymp N\) up to a factor \(O(P)\).
+
+Write \(G_Y(t)=\min(1,(Y\|t\|)^{-1})\), with value \(1\)
+when \(t\) is integral. For a reduced fraction \(a'/b'\),
+summing on an interval of \(O(Z)\) integers gives
+\begin{equation}\label{eq:spacing}
+ \sum_v G_Y(va'/b')\ll
+        (1+Z/b')\bigl(1+(b'/Y)\log(2b')\bigr).
+\end{equation}
+A complete period visits the equally spaced residues once.
+An incomplete period is bounded by the sum over one full
+period. This proves \eqref{eq:spacing}.
+
+In Type~I, the actual periods \(l\) are
+\(\ll N^{1-2\varepsilon_0}\), with at most a fixed divisor
+power of presentations per period apart from logarithms.
+The free variable runs through an interval. Its sum is
+\(O((N/L)G_{N/L}(l\vartheta))\) at \(l\asymp L\).
+For \(L\le P\) one can use \(O(q')\) at each \(l\), since
+\(q'\gg P^{20}\) and \(l\vartheta\) is nonintegral. The total
+is \(O(Pq'N^{o(1)})\). For \(L>P\), apply
+\eqref{eq:spacing} with \(Z=L\), \(Y=N/L\). After division
+by \(L\) its terms are bounded by
+\[
+ O\!\left(\frac1{q'}+\frac1L+
+           \frac{\log(2q')}{Y}+\frac{q'\log(2q')}{N}\right).
+\]
+This saves a fixed power. A possible smooth logarithm in
+the free variable costs another logarithm.
+
+For Type~II we give the geometric argument with the actual
+divisor groups. In the notation of Paper~04 let \(m\asymp M\)
+be the leg corresponding to its \(A\), \(r_1\asymp R\) the
+other leg, \(o\asymp O\) the outer divisor and \(e\asymp E\)
+the inner divisor. Its factorable grouping gives
+\[
+ RM\gg N/P,\quad RM\ll N,\quad
+ M/O\gg P^4,\qquad R/(OE^2)\gg P^4.                 \tag{1}
+\]
+Indeed the two gaps there are at least \(x^{2\varepsilon_0}\)
+and \(x^{\varepsilon_0}\), respectively, for \(x=RM\) in
+the retained range. These are unaffected by bounded
+dyadic factors. The original choices of \(D_{\rm out}\)
+and \(D_{\rm in}\) are used before grouping. In the
+\(\mathcal R_2\) switch the legs are
+\(\varpi_2,\varpi_1\varpi_3\). In the \(\mathcal R'_2\)
+switch they are \(\varpi_1,\varpi_2\varpi_3\).
+The ordering and product cutoffs are separated with the
+same Perron integrals as in (levels)(b), so all coefficients
+remain bounded by divisor powers times logarithms. The
+analogous product cutoff on the prime side is the one in
+(levels)(a). Independent interval endpoints can be handled
+by taking differences of cutoffs.
+
+All divisor-bounded coefficients are \(N^{o(1)}\) in these
+boxes. Squaring by Cauchy--Schwarz over \((o,r_1)\) and then
+dropping their absolute bounds gives the fixed factor
+\(ORN^{o(1)}\) outside the sum. Put \(h=(e,e')\) and
+\(e=hf,\ e'=hf'\). The two unit congruences require
+\(m\equiv m'\pmod{oh}\) and put \(r_1\) in one class
+modulo \(ohff'\). The diagonal contributes, after
+normalisation by \((RM)^2\),
+\(O((O/M)N^{o(1)})\), since
+\(\sum_{e,e'\asymp E}(e,e')\ll E^2\log(2E)\).
+For a dyadic off-diagonal with \(h\asymp G\), write
+\(m'-m=ohu\ne0\) and set
+\[
+ D=OG,\quad U=M/(OG),\quad F=E/G,\quad
+ V=RG/(OE^2),\quad W=F^2U .
+\]
+The geometric factor from the \(r_1\)-sum is
+\(O(VG_V((oh)^2ff'u\vartheta))\).
+The trivial total in the square is \(O(N^{o(1)}/G)\).
+For \(G\ge P\) it saves a power without another estimate.
+For \(G<P\), group by \(d=oh,\ w=ff'u\), losing
+\(N^{o(1)}\) divisor multiplicity and retaining
+\(D^2WV=RM,\ W,V\gg P^3\). The normalised square is
+at most \(O(N^{o(1)}/G)\) times the mean of
+\(G_V(d^2w\vartheta)\) over \(d\asymp D,\ 0<|w|\ll W\).
+
+For \(D\le P\), the exact denominator of \(d^2\vartheta\)
+is \(q'/\gcd(q',d^2)\), between \(\gg P^{18}\) and
+\(O(N/P^{20})\). Apply \eqref{eq:spacing} in \(w\):
+\(WV\gg N/P^3\), and the mean is \(O(P^{-3}\log N)\).
+For \(D>P\), let \(L=\lfloor V/P\rfloor\) and \(Z=WL\).
+The Fej\'er kernel satisfies
+\(G_V(x)\ll P^{-1}+F_L(x)/L\). Its constant term costs
+\(1/L\). In the other terms put \(v=wj\),
+\(0<|j|<L\). Divisor counting and Cauchy--Schwarz over
+\(v\) bound their mean by
+\[
+ N^{o(1)}
+ \left(\frac{1}{D^2 Z}\sum_{0<|v|\ll Z}
+       \left|\sum_{d\asymp D}\e(vd^2\vartheta)\right|^2
+ \right)^{1/2}.
+\]
+After opening the square, the diagonal is \(O(D^{-1})\).
+For \(u=d^2-d'^2\ne0\), there are \(O(\tau(|u|))\)
+presentations. The normalised off-diagonal is bounded by
+\(N^{o(1)}\) times the mean of \(G_Z(u\vartheta)\) on
+\(0<|u|\ll D^2\). Use \eqref{eq:spacing} again:
+\(D^2Z\gg N/P^2,\ Z\gg P^5,\ D>P\).
+It is \(O(P^{-2}\log N)\) before the divisor loss.
+In particular the kernel mean is \(O(P^{-1/4})\) for
+all sufficiently large \(N\). Both the small and large
+outer-divisor blocks are covered by this calculation.
+
+This is the geometric joined calculation in Paper~12,
+Section~10 \cite{paper12}, with exact rational spacing
+in place of its Diophantine approximation bound. Taking
+the square root, summing the dyadic groups, and paying
+the fixed number of Perron and partial-summation factors
+gives a fixed power saving. The asymptotic divisor factors
+are absorbed by decreasing \(c_s>0\).
+\end{proof}
+
+\begin{lemma}[Fourier approximation of the mask]\label{lem:mask}
+For each \(A>0\), write the mask as \(F_N=F_{N,H}+E_{N,H}\),
+where \(H\) is a sufficiently large fixed power of \(\log N\).
+The approximant satisfies \(0\le F_{N,H}\le1\). Its constant
+coefficient is \(\mu+O((\log N)^{-A})\), the sum of absolute
+coefficients is \(N^{o(1)}\), and all nonconstant phases
+have reduced denominators in the range of Lemma~\ref{lem:rational}
+for \(s=\min(10^{-6},\eta/100)\). Under any of the incident
+divisor-bounded weights on the prime or switches the total
+absolute error is \(O_A(N(\log N)^{-A})\).
+\end{lemma}
+
+\begin{proof}
+If there are no tested positions the mask is constant.
+Otherwise the digit \(d\) at \(j\) is the arc
+\([d/B,(d+1)/B)\) on \(n/B^{j+1}\bmod1\).
+Convolve its indicator with the nonnegative normalised
+Fej\'er kernel of order \(H\). At every point the \(B\)
+convolutions for one position form a probability vector.
+Define \(F_{N,H}\) as the expectation of the Boolean mask
+on the product of these probability vectors. This gives a
+number between zero and one. Each convolution has
+coefficient mass \(O(1+\log H)\). Summing the tensor terms
+over all assignments gives total mass at most
+\((O_B(1+\log H))^r=N^{o(1)}\).
+Each frequency is a sum of terms \(l_j/B^{j+1}\), \(|l_j|<H\).
+A nonzero such sum has absolute value at most \(rH/B^{1+\min j}\).
+If it is written in lowest terms, its denominator is at least
+the reciprocal of this bound and divides \(B^{1+\max j}\).
+Both estimates have fixed power margins relative to the
+range in Lemma~\ref{lem:rational}. In particular zero is
+the only integral frequency.
+
+Outside distance \(H^{-1/2}\) of the two endpoints of an
+arc, its convolution differs from the indicator by
+\(O(H^{-1/2})\), by the Fej\'er tail bound. Among \(N\)
+integers the endpoint bands for each test contain
+\(O(NH^{-1/2}+N/B^{j+1})\) integers. The same relative
+bound holds on a complete common period. The error in the Boolean expectation is bounded by the
+probability that at least one sampled digit differs from
+the real digit. The latter is at most the sum of the
+one-position errors. Hence the error bound does not
+grow by the number of assignments. On a complete
+period the true Boolean mask has mean \(\mu\). The
+normalised mean of the approximation is its entire zero
+Fourier coefficient, including all cancelling tuples of
+digit frequencies.
+For signed arithmetic sums bound the error absolutely,
+using Cauchy--Schwarz and the fixed divisor moment bound
+\(\sum_{n<N}(\sum_{d\mid N-n}\tau(d)^C)^2\ll
+N(\log N)^{C'}\). Prime or switched values are each a
+subset of the same integer range in their own sums.
+All errors are as small as required by enlarging the fixed
+power in \(H\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interior}]
+Fix one admissible class modulo six. Apply the original
+Chen proposition with the additional bounded nonnegative
+mask on the prospective prime. In a switch \(m=N-p\),
+the mask becomes \(F_N(N-m)\); on Fourier terms this only
+changes the phase to a constant times \(\e(-\theta m)\).
+The zero-frequency term uses ordinary Bombieri--Vinogradov
+on the original prime and both ordered triple populations.
+For all nonzero frequencies use Lemma~\ref{lem:rational},
+and for their coefficient mass and replacement error
+use Lemma~\ref{lem:mask}. The resulting remainders can
+be made \(O_A(N(\log N)^{-A})\) for every \(A\), while
+the three main populations are multiplied by the same
+\(\mu\ge(\log(3N))^{-C}\). The ordinary prime
+and switched Bombieri--Vinogradov errors are multiplied
+by that coefficient as well. Hence the original
+\(\Phi_2\) bracket applies. The square and small-prime
+error from the pointwise Chen comparison is \(O(N/z+w)\)
+where \(w=N^{.49/2}\); this is negligible on the mask scale.
+Finally the fixed-class factor \(1/\varphi(6)\), with the
+removed local Euler factor in the sieve product, is the
+same as in the original fixed-class proof. Summing the
+one or two admissible classes gives the displayed formula.
+\end{proof}
+
+\section{A two-sided nonabelian application}
+
+Let \(Q(n)\) be the most-significant-first quaternion word with
+ternary labels \(1,i,j\), and let \(\ord=\{\pm i,\pm ij\}\).
+Define \(f(n)=(-1)^{\#2(n)}\), the character \(\chi_j(Q(n))\).
+Put \(K=\min\{k:3^k>N\}\), \(c=3^K-1-N\).
+Write \(c=\sum_{j<K} c_j3^j\). Use the deterministic
+carries
+\[
+ b_0=0,\qquad b_{j+1}=\mathbf1[c_j+b_j\ge2],\qquad
+ \mathcal J=\{j: c_j+b_j\in\{1,2\}\}.
+\]
+An active position is one in \(\mathcal J\).
+
+For an even \(N\), let \(\rho_\omega\) be the fraction of
+integers \(1\le n<N\) with \(n\) odd, \(3\nmid n(N-n)\),
+on which \(f(n)f(N-n)=\omega\), for \(\omega=\pm1\).
+
+\begin{theorem}[Several quiet runs]\label{thm:q8}
+Fix \(0<\eta<1/2\) and \(0<\sigma<1\). Suppose that \(N\)
+is even, \(c_j=0\) outside \([\eta K,(1-\eta)K-1]\), and
+\(1\le|\mathcal J|\le K^\sigma\).
+For every ordered pair \((\gamma_1,\gamma_2)\in\ord^2\),
+there are at least
+\[
+       (\Phi_2-o_{\eta,\sigma}(1))\,
+          \frac{\rho_\omega}{8}\B(N),\qquad
+          \omega=\chi_j(\gamma_1)\chi_j(\gamma_2),
+\]
+actual Chen representations with
+\(Q(p)=\gamma_1,\ Q(N-p)=\gamma_2\) and
+\(3\nmid p(N-p)\). Each sign satisfies
+\(\rho_\omega\ge1/3-o_\eta(1)\). All sixteen label pairs
+therefore have coefficient at least
+\((\Phi_2-o_{\eta,\sigma}(1))/24\) on \(\B(N)\).
+\end{theorem}
+
+\begin{proof}
+On \(1\le n<N\) use \(N-n=3^K-1-(n+c)\).
+Ternary complement on a \(K\)-digit word gives
+\[
+ f(n)f(N-n)=(-1)^{K+1}f(n)f(n+c)\qquad(n\text{ odd}),
+\]
+because \(c\) is even and \(\#1(n+c)\equiv n+c\pmod2\).
+
+Let \(j_0\) be the least nonzero position of \(c\).
+The true carry into \(j_0\) is zero. If \(c_{j_0}=1\),
+input digits \(0,1\) have the same outgoing carry zero and
+opposite signs in \(f(n)f(n+c)\). If \(c_{j_0}=2\), input
+digits \(1,2\) have outgoing carry one and opposite signs.
+The digits below \(j_0\) have no effect. For every fixed
+upper word and a full interval of length \(3^{j_0+1}\),
+both choices thus allocate \(3^{j_0}/6+O(1)\) to each
+sign in the admissible class \(n\equiv1\bmod6\).
+Here \(c\equiv0\bmod3\) and \(N\equiv2\bmod3\),
+so there is just this one class. The last incomplete block
+has \(O(3^{j_0+1})\) elements. Both \(3^{-j_0}\) and
+\(3^{j_0+1}/N\) tend uniformly to zero under the hypothesis.
+This gives the asserted lower bound for \(\rho_\omega\).
+
+For the compatible sign mask, put
+\(L=\lceil10\log_3\log(3N)\rceil\).
+Observe all positions at which \(c_j=1\). For every maximal
+zero or two run of \(c\), other than the initial zero run,
+observe its first \(L\) positions or all its positions if
+shorter. A zero run has stable carry zero, and its other
+incoming carry resets as soon as the input digit differs
+from two. A two run has stable carry one, and its other
+incoming carry resets as soon as the input digit differs
+from zero. On either run, beyond the reset the output
+digits equal the input digits. For each run of length
+larger than \(L\), discard the event that all the observed
+digits equal the corresponding exceptional digit
+(two on a zero run, zero on a two run). On what remains
+the entire product \(f(n)f(n+c)\) can be read from the
+observed positions, since each unobserved stretch has
+stable carry and contributes unit sign. The initial
+zero run already has carry zero.
+
+There are at most \(|\mathcal J|+1\) zero or two runs.
+In the prescribed carry path a digit one keeps the state.
+A direct switch between zero and two is an active position.
+A run beginning immediately after ones can be charged
+to the last one before it. This proves the run count.
+The list of observed positions has size \(O(K^\sigma L)\)
+and lies in \([\eta K/2,(1-\eta/2)K]\) for large \(N\).
+Consequently it meets the interior transfer conditions
+with any fixed exponent \(\beta\in(\sigma,1)\).
+Each discarded event has full-period mass \(3^{-L}\).
+Let \(F_{N,\omega}\) denote the Boolean mask requiring
+the surviving observed pattern and the indicated sign.
+Its exact period mean is
+\[
+ \mu_\omega=\rho_\omega+
+       O_{\eta}\bigl(K^\sigma 3^{-L}+3^{-\eta K/3}\bigr).
+\]
+Indeed the joint tests have a common period \(q_*=3^{1+\max j}\)
+over the observed positions. In the admissible class
+\(n\equiv1\bmod6\), they retain exactly their full-period
+frequencies on complete periods of \(2q_*\). All tested
+positions are above the lowest digit, and the parity
+condition is independent since \(q_*\) is odd.
+The last incomplete period changes frequencies by
+\(O(q_*/N)\). The union of discarded events contributes
+the other error term. In particular \(\mu_\omega\) has
+a fixed positive lower bound.
+
+Fix the mask for \(\omega=\chi_j(\gamma_1)\chi_j(\gamma_2)\).
+The product of the two quaternion indicators on its
+support has constant term \(1/8\).
+Indeed the single-leg formula on odd integers is
+\[
+ \mathbf1[Q(n)=\gamma]=\tfrac14\bigl(1+\chi_j(\gamma)f(n)
+              +\operatorname{tr}(\varrho(\gamma)^*\varrho(Q(n)))\bigr).
+\]
+Here \(\varrho\) is the faithful representation.
+The two constant contributions come from \(1\) and the
+fixed product of the two characters. Each other term
+has a faithful coefficient on a leg or a single
+nonconstant \(f\). The expansion of the masked indicators
+with these terms is an identity on every integer, since
+both sides vanish outside the exact mask.
+
+For clarity these remaining modes can be tested with an
+arbitrary additional linear phase \(e(\xi n)\) in the inputs
+of \cite[Sections~2--4]{twoq}. In Type~I for small moduli the
+clipped progression multiplied by a real linear phase
+has the same \(O(1+\log(3^K))\) Fourier mass bound.
+For example, the sum on the progression of length up
+to its cyclic period is a geometric sum at a translated
+frequency grid. For large moduli the phase in the
+progression index is allowed to depend on the modulus.
+Its first van der Corput difference becomes a constant
+for that progression. Hence the good-slope averaging
+and the last-floor count, which no longer contain its phase,
+are unchanged even for a per-progression maximum. In T and \(\mathrm T_{\rm wf}\)
+the added phase after the first arithmetic Cauchy--Schwarz
+is linear on the progression variable. Its first
+van der Corput difference is again a constant in that
+variable. The absolute values in the ensuing shifted
+correlation estimates remove that constant before the
+four-form removal and mixed cube bounds. Thus the
+same retained-window tests from \cite{twoq} work in both
+orientations, uniformly in \(\xi\). The two actual
+switched factorizations and their ordering cuts are the
+ones used in Lemma~\ref{lem:rational}.
+
+Use Lemma~\ref{lem:mask} on the already expanded masked
+indicators. Its errors are bounded by its absolute
+majorants, even on the differences at mask boundaries.
+The nonconstant quaternion terms have power savings
+in the original Type~I/II input, with \(N^{o(1)}\)
+total Fourier mass. The constant \(1/8\) times the
+mask uses Lemmas~\ref{lem:rational} and \ref{lem:mask},
+as in Theorem~\ref{thm:interior}. Applying the original
+sieve to this nonnegative product of indicators gives
+the result.
+\end{proof}
+
+\begin{corollary}[A movable zero in an all-two target]\label{cor:island}
+Take \(N=3^K-1-2\cdot3^j\) with
+\(\eta K\le j\) and \(j+1\le(1-\eta)K\), and \(j\ge1\).
+Of the sixteen ordered label pairs, eight have Chen lower
+coefficient \((\Phi_2-o_\eta(1))/12\) and the other eight
+have coefficient \((\Phi_2-o_\eta(1))/24\) on \(\B(N)\).
+\end{corollary}
+
+\begin{proof}
+For digit \(d_j(n)=0\) the product \(f(n)f(n+c)\) is
+always \(-1\). At digits \(1,2\) the two local signs
+are opposite and the common outgoing carry gives the
+same upper contribution. Each of the three digit choices
+has asymptotic proportion \(1/3\) in the physical class on
+a full block, uniformly in the block. Thus the two sign
+masses are \(2/3+o_\eta(1)\) and \(1/3+o_\eta(1)\) up to
+the common complement factor. Apply Theorem~\ref{thm:q8}.
+\end{proof}
+
+\paragraph{Examples and scope.}
+Turning on a two run in \(c\) and subsequently turning
+it off adds just two active positions, whatever the
+length of the run. Hence the theorem permits multiple
+macroscopically long alternating runs in \(N\).
+If \(c=0\) the sign is locked and precisely eight
+odd label pairs are allowed, as in \cite{twoq}.
+The arithmetic transfer applies to sparse Boolean tests
+in any fixed base. Maynard's theorem on primes with a
+missing digit uses a different Fourier problem, namely
+an exclusion at all positions of one prime \cite{maynard}.
+The Gowers decomposition of Byszewski, Konieczny and
+M\"ullner \cite{bkm} concerns an individual automatic
+sequence. In the present application the compatibility
+gate depends on the specified reflected target and the
+arithmetical error is controlled on each true switch.
+The exact carry reconstruction, sign masses and rational
+label grouping are replayed by
+\texttt{check\_q8\_interior\_windows.py}.
+
+\begin{thebibliography}{9}
+\bibitem{paper04}
+\emph{Goldbach Problems for Automatic Sequences II: Chen's Theorem},
+Paper 04, version 1.8, main paper and supplement.
+\bibitem{twoq}
+\emph{Chen representations with quaternion digit conditions},
+companion note to Paper 04, Sections 2--4.
+\bibitem{paper12}
+\emph{Ostrowski digit conditions and a Chen sieve}, Paper 12,
+95-page core manuscript, Section~10.
+\bibitem{maynard}
+J. Maynard, \emph{Primes with restricted digits}, Invent. Math. 217
+(2019), 127--218.
+\href{https://arxiv.org/abs/1604.01041}{Author's preprint}.
+\bibitem{bkm}
+J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences}, Discrete Anal.
+2023:4. \href{https://arxiv.org/abs/2002.09509}{Author's preprint}.
+\end{thebibliography}
+\end{document}

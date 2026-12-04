@@ -1,0 +1,325 @@
+\section{Shifted digit windows in very thin rotation classes}
+\label{sec:chen-shifted-windows}
+
+Keep the hypotheses and notation of
+Theorem~\ref{thm:chen-resonant-lattice}, including a fixed
+admissible arithmetic class \(b\bmod g\). This section uses
+a prescribed low word on each of the two legs. A thin
+rotation arc can be split into a bounded number of such
+pieces at the depth corresponding to its length.
+
+Fix \(1/2<\beta<1\) and put \(\tau=k^\beta\).
+Let \(E\subseteq E_{N,b,\varepsilon}\) be a union of at
+most \(J\) arcs of total length \(\rho\ge e^{-C\tau}\).
+Suppose the two low words below depth \(a\le C\tau\) are
+constant on the sampled part of \(E\), with joint digit
+sum \(s_E\). Suppose also that \(\rho q_a\ge k^{-C}\).
+Set
+\[
+ m_E=s_E+\mathbb E_{\rm int}S_{\ge a},\qquad
+ S_{\ge a}=\sum_{j=a}^{k-1}X_j,\qquad
+ G_E(x)=G_N(x-m_E+\mu_N).
+\]
+Here \(G_E\) has mean \(m_E\) and the full integer
+covariance \(\Sigma_N\). For a fixed test
+\(\psi\in C_c^\infty(\mathbb R^2)\) write
+\(\psi_{y,w}(x)=\psi((x-y)/w)\).
+
+\begin{theorem}[Shifted windows and compatible residue classes]
+\label{thm:chen-shifted-windows}
+For each fixed \(T>0\) there are constants \(c>0\) and
+\(C_0>0\) such that the following holds for all sufficiently
+large \(N\), uniformly for
+\[
+ C_0\sqrt{\tau\log(3k)}\le w\le T\sqrt{k},\qquad
+ g\mid\ell,\quad g\le\ell\le c\sqrt{k/\tau},\quad
+ v\equiv\varepsilon\bmod g.
+\]
+Use the signed and the upper weights \(Q_b\) from the
+resonant sieve with a cutoff \(P=\exp(c_1\tau)\) fixed
+as in the proof below. Write \(M_b(Q)=\sum_n Q_b(n)\).
+For some \(\kappa>0\), uniformly in \(y\in\mathbb R^2\),
+\begin{align}
+ &\sum_{S_N(n)\equiv v\ (\ell)}
+    Q_b(n){\bf1}_E(x_n)\psi_{y,w}(S_N(n))
+ \notag\\
+ &\quad=\frac{g^2}{\ell^2}M_b(Q)\rho
+     \int_{\mathbb R^2}\psi_{y,w}(x)G_E(x)\,dx
+  +O_{\psi,T}\!\left(
+   \frac{\rho{\cal L}_{N,g}w^2}{k\ell^2}
+     \left(\frac{\sqrt{\tau\log(3k)}}w+k^{-\kappa}\right)
+                  \right).
+ \label{eq:chen-shifted-windows}
+\end{align}
+Constants may also depend on \(\alpha,g,\beta,C,J\).
+The same formula without a residue condition omits the
+factor \(g^2/\ell^2\) and the \(\ell^{-2}\) in the error.
+
+In particular for \(C_0\) sufficiently large, every
+square of radius \(w\), centered at \(|y-m_E|\le T\sqrt k\),
+contains
+\[
+  \asymp_T \frac{\rho{\cal L}_{N,g}w^2}{k\ell^2}
+\]
+actual rough \(p+P_2\) representations on \(E\) in each
+compatible class. Each such class contains at least
+one exact pair of digit sums having
+\(\gg_T\rho{\cal L}_{N,g}/k\) representations. One can
+therefore find \(\gg k^{1-\beta}\) distinct exact pairs
+with that lower bound in the square.
+\end{theorem}
+
+\subsection{The reference law and a block concentration bound}
+
+Each one-leg digit block of length \(s\) has centered
+moments \((C\sqrt{sr})^r\) on the full integer interval,
+for every \(r\ge2\). To see this start with the uniform
+complete words \(0\le n<q_k\) and expose digits from
+high to low. The state records whether the digit just
+above was maximal. A forced zero resets the state.
+Otherwise the probability of a maximal digit at
+position \(j\ge1\) is \(q_{j-1}/(c_jq_j+q_{j-1})\le1/2\).
+This contracts the effect of the entering state
+geometrically. After conditioning on the state above
+the block, any one exposure changes the expectation
+of the remaining block sum by \(O_\alpha(1)\).
+The two possible state-conditioned means differ by
+\(O_\alpha(1)\). The martingale bounded difference
+inequality therefore gives
+\(C\exp(-c u^2/s)\) for the tail at distance \(u\).
+Restriction to \(0\le n\le N\) has bounded conditioning
+cost since \(q_k\ll N\); the mean changes by
+\(O(\sqrt{s})\) by integration of the same tail.
+The reflected leg has the same marginal law, so the
+tail bound and the moments hold for a unit projection
+of the two-leg block. No independence of the legs
+is required.
+
+Choose \(h=a+B\), \(B=\lceil C_2\log(3k)\rceil\).
+On each joint high-word fiber, the arc discrepancy
+in the arithmetic progression is \(O(k)\).
+Summing over \(O(N/q_h+1)\) fibers gives
+\begin{equation}\label{eq:shifted-high-word-law}
+ \mathbb E_b[{\bf1}_E(x_n) f(S_{\ge h})]
+   =\rho\mathbb E_{\rm int}f(S_{\ge h})
+        +O(k\|f\|_\infty/q_h).
+\end{equation}
+This is the high-word separation in
+\eqref{eq:sqrt-log-bv-split}, with the same Haar mean
+on every fiber. The assumption on \(q_a\rho\) makes
+the error \(O(\rho k^{-D})\) for any prescribed \(D\),
+on choosing \(C_2\).
+
+The unconditioned vector \(S_N\) has point masses
+\(O(1/k)\) by its full Fourier envelope. Hence it
+has mass \(O(w^2/k)\) in any square of radius \(O(w)\)
+when \(w\ge1\). Fourier inversion with the rapidly
+decaying transform of \(\psi\) and the base-peak estimate
+\eqref{eq:resonant-origin-Gaussian} also gives
+\[
+ \mathbb E_{\rm int}\psi_{y,w}(S_N)
+   =\int\psi_{y,w}(x)G_N(x)\,dx
+         +O_{\psi,T}((w^2/k)k^{-\kappa}).
+\]
+Indeed on the fixed base peak multiply the error of
+the characteristic functions by \(w^2\|\widehat\psi\|_\infty\).
+All frequencies outside that peak cost \(O_{\psi,D}(w^{-D})\).
+
+For the reference law on \(E\) compare \(S_N\) first
+with \(s_E+S_{\ge h}+\mathbb E_{\rm int}S_{[a,h)}\).
+On \(E\) this costs a displacement \(O(B)\).
+Transfer the high word to the unrestricted law by
+\eqref{eq:shifted-high-word-law}. In the unrestricted
+law the resulting variable differs from
+\(S_N+s_E-\mathbb E_{\rm int}S_{<a}\) by the centered
+low block below \(h\). By the block tail bound it
+has magnitude at most \(D_1=C_3\sqrt{\tau\log(3k)}\)
+except with probability \(O(k^{-D})\) for any fixed
+required \(D\). It follows, since \(w\ge D_1\), that
+the conditional law on \(E\) has mass \(O(w^2/k)\)
+in such squares. More precisely this argument for
+smooth tests gives
+\begin{equation}\label{eq:shifted-reference-window}
+ \mathbb E_b[{\bf1}_E\psi_{y,w}(S_N)]
+   =\rho\int\psi_{y,w}(x)G_E(x)\,dx+
+ O_{\psi,T}\!\left(\frac{\rho w^2}{k}
+             \left(D_1/w+k^{-\kappa}\right)\right).
+\end{equation}
+At each displacement, the difference of the two test
+values is bounded by its Lipschitz constant times the
+displacement divided by \(w\). It is zero unless
+at least one vector is within the enlarged support
+window. Its probability there is \(O(w^2/k)\) by
+the preceding concentration comparison. The
+\(O(k^{-D})\) events may be paid by the full test norm.
+
+\subsection{Relative characteristic transfer below the window frequency}
+
+Fix a sufficiently small \(\epsilon>0\) with
+\(\epsilon<\beta-1/2\). Put \(R=k^\epsilon/w\).
+We use a top cut \(\Delta=\lceil C_4\tau\rceil\)
+and the weights of Section~\ref{sec:chen-resonant-local-limit}
+with \(P=\exp(c_1'\Delta)\). Choose \(C_4\) sufficiently
+large after the low cut described below and \(c_1'>0\)
+sufficiently small depending on \(\alpha\).
+Enlarge \(C_4\) to have \(c_1'C_4>C+1\).
+Let \(Y=S_N-T_\Delta+m_*\), where \(m_*\) is the
+rounded complete-word mean of the two top blocks.
+For each \(D>0\) the following comparison holds uniformly
+for \(|t|\le R\):
+\begin{equation}\label{eq:shifted-window-near-transfer}
+ \sum_n Q_b(n){\bf1}_E(x_n)\e(t\cdot Y(n))
+  = M_b(Q)\mathbb E_b[{\bf1}_E(x_n)\e(t\cdot Y(n))]
+                    +O(\rho{\cal L}_{N,g} k^{-D}).
+\end{equation}
+Here and below one can include the positive majorant
+in the weights being compared.
+
+For completeness take the even Taylor degree
+\(r\asymp_D kR^2+\log(3k)\), with a sufficiently large
+constant multiplier. Since \(w\gg\sqrt{\tau\log k}\),
+\(r\log k=o(\tau)\). Choose detectors of height
+\(H=\exp(C_5\tau)\) and a low cut \(a_1=O(\tau)\)
+with \(H<q_{a_1}\). Increase \(a_1\) so that
+\(k/q_{a_1}\ll\rho e^{-\tau}\).
+The multiplier consisting of \({\bf1}_E\) and the
+whole phase below \(a_1\) is a step function of
+the circle with \(O(q_{a_1})\) jumps.
+Smooth it in one coordinate at
+\(H_L=\exp(C_6(a_1+\tau))\). For the positions
+\(a_1\le j<k-\Delta\) use the two-coordinate
+detectors from the previous section. Their truncated
+absolute Fourier sums are \(O_\alpha(\log^2(3H))\).
+Thus the product has absolute Fourier sum
+\(\exp(O(a_1+\tau)+O(r\log k))\). Its sampled
+frequencies have magnitude at most
+\(O_g(H_L+(r+1)Hq_{k-\Delta})\le NP^{-12}\).
+The positive boundary estimates from the proof of
+\eqref{eq:sqrt-log-trimmed-compare} apply to each
+detector and to the low multiplier. All joint moments,
+even after the normalized moment expansion with cost
+\(\exp(O(r\log k))\), can be compared to errors
+\(O({\cal L}_{N,g}e^{-C_7\tau})\), for any needed
+fixed \(C_7\), by the choices of constants.
+
+On the integer side the middle block above \(a_1\)
+has the unconditional moment bound on \(E\), up to
+the high-word separation error in
+\eqref{eq:shifted-high-word-law}. This error is
+\(O(k/q_{a_1})\) for bounded tests and stays
+exponentially small after multiplication by
+\((C\sqrt{k})^r\), since \(r\log k=o(\tau)\).
+Consequently its centered normalized \(r\)-th moment
+on \(E\) is at most \(\rho(C\sqrt r)^r\) up to
+negligible error. The moment transfer with the
+positive majorant and the arc indicator gives
+the same bound for the signed Taylor remainder.
+Stirling's bound makes the remainder
+\(\ll \rho{\cal L}_{N,g}k^{-D}\) on \(|t|\le R\).
+This proves \eqref{eq:shifted-window-near-transfer}.
+
+The top displacement \(|Y-S_N|\) is
+\(\le D_2=C_8\sqrt{\tau\log(3k)}\) outside a bad
+event. On the arc, the bad event has mass
+\(O(\rho k^{-D})\) in the reference law, and
+\(O(\rho{\cal L}_{N,g}k^{-D})\) in the positive sieve
+majorants. This is \eqref{eq:sqrt-log-weighted-top-tail}
+with \(\Delta\asymp\tau\). Its proof uses the block
+tail bound and \(\exp(O(\Delta))\) top-word intervals.
+To sum the interval errors use \(P'=\exp(k^{\nu'})\)
+with \(\beta<\nu'<1\) and keep the original product
+cut in the switches. The arc coefficients have only
+\(\exp(O(\tau))\) range. Angular errors in the
+positive boundary and zero phase can be made
+\(O(\rho k^{-D})\) in the respective normalizations.
+
+The full positive mass on \(E\) is \(O(\rho{\cal L}_{N,g})\),
+by the same angular comparison with no top-word test.
+Integrating \eqref{eq:shifted-window-near-transfer}
+against \(w^2\widehat\psi(wt)\e(-t\cdot y)\), the
+tail \(|t|>R\) costs \(O(\rho{\cal L}_{N,g}k^{-D})\)
+by rapid decay. Hence the smooth-window expectation
+for \(Y\) has the same comparison error for all
+three weights. In particular a smooth cutoff equal to
+one on any enlarged test window gives positive sieve
+mass \(O(\rho{\cal L}_{N,g}w^2/k)\) there for \(Y\),
+using the reference window bound and the top
+displacement event. Restore \(S_N\) by the same
+localized Lipschitz bound as for the reference law.
+This gives error \(O(\rho{\cal L}_{N,g}w^2D_2/(kw))\)
+on the good part and negligible error on the bad part.
+Together with \eqref{eq:shifted-reference-window},
+this proves the no-residue formula.
+
+\subsection{Residue classes in shrinking shifted windows}
+
+The full phase envelope
+\eqref{eq:resonant-sieve-far} remains valid with any
+additional common additive twist. The Type~I and
+prime estimates already allow it, and it cancels in
+the reflected cube used for each squared estimate.
+The switched product cuts were separated in
+Section~\ref{sec:chen-resonant-local-limit} without
+adding any restriction on that twist.
+Approximate the indicator of \(E\) at height
+\(\exp(C_9\tau)\); the absolute sum of its Fourier
+coefficients is \(O_J(1+\tau)\) by the arc Fourier
+coefficients. The approximation's boundary error is
+\(O(\rho{\cal L}_{N,g}k^{-D})\), by the low angular
+comparison and the positive majorants.
+It follows that the transform with \(E\) included
+is \(\ll Nk^C\exp(-c_2 k\Lambda_g(t)^2)\) up to this
+same error.
+
+Expand the modular condition by its \(\ell^2\) characters
+and multiply the transform by the smooth window.
+Exactly \(g^2\) of these characters are identically
+one on the selected color after multiplication by
+the inversion phase for \(v\). Every other frequency
+is at distance \(\gg 1/\ell\) from the resonance grid
+before adding the smooth window frequency. On
+\(|t|\le R\) this lower bound persists since
+\(\ell R\ll k^{1/2-\beta+\epsilon}/\sqrt{\log k}=o(1)\).
+Taking the constant in \(\ell\le c\sqrt{k/\tau}\)
+sufficiently small pays \(e^{-C\tau}\) and any fixed
+power of \(k^{-1}\) in those terms of the envelope.
+The part \(|t|>R\) is negligible by the Fourier
+tail of the test, relative even after division by
+\(\ell^2\). The \(g^2\) remaining characters yield
+exactly \(g^2/\ell^2\) times the no-residue formula.
+This proves \eqref{eq:chen-shifted-windows}.
+
+For the count bound choose fixed nonnegative smooth
+interior and exterior tests, with the interior test
+at most the indicator of the square. The Gaussian
+integrals are comparable to \(w^2/k\) in the asserted
+central range. Increase \(C_0\) to make the relative
+error small in the lower bound with the signed
+coefficient from \eqref{eq:resonant-sieve-mass}.
+The pointwise sieve exceptions are exponentially
+smaller than the asserted lower bound on \(E\).
+For the exact-pair assertion, the square contains
+at most \(O((w/\ell)^2)\) digit pairs in one residue
+class, because \(w/\ell\to\infty\). Average the count
+within that class, then choose \(\ell\asymp\sqrt{k/\tau}\)
+divisible by \(g\) and use all the compatible classes.
+
+For a general bounded union of arcs of total length
+\(\rho_*\ge e^{-C k^\beta}\), choose \(q_a\asymp1/\rho_*\)
+and intersect the arcs with the two low-word partitions
+and the exact color sets. There are a bounded number
+of pieces since each one-leg partition has spacing
+\(\asymp q_a^{-1}\). Discard pieces of mass at most
+\(\rho_* k^{-D}\); their positive sieve mass is negligible
+for the formulas by the linear angular comparison at
+absolute error \(o(\rho_*{\cal L}_{N,g}k^{-D})\), even
+if a piece has arbitrarily small mass. Apply the theorem to the
+other pieces and sum for a Gaussian mixture with the
+individual shifts. On the Pell sector of
+Proposition~\ref{prop:pell-native-colour-shift} one can
+take \(a=j\), \(\rho\asymp\alpha^j\). The center in
+the exact suffix reduction differs from \(m_E\) by
+\(O(\log k)\), by \eqref{eq:shifted-high-word-law}
+and the \(O(\log k)\) bridge. Thus for
+\(j\asymp k^\beta\) the shifted windows may equivalently
+be centered at \((j,j)+\mu_M\).

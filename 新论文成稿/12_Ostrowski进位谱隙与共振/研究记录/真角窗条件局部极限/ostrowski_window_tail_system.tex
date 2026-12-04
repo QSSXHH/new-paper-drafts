@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks,allcolors=blue!50!black,
+  pdftitle={Ostrowski reflection in a thin rotation arc}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Id}{\mathrm{Id}}
+\DeclareMathOperator{\Cov}{Cov}
+\title{Ostrowski reflection in a thin rotation arc}
+\author{}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fixing low words on both legs of an Ostrowski reflection leads to
+at most three smaller integer targets in one common continued-fraction
+tail system. A binary correction records a maximal first retained
+digit. For bounded caps, a uniform tail Fourier estimate gives a finite
+Gaussian mixture and identifies the covariance as the sum, to relative
+error, of the tail covariance and the covariance of the exact low-word
+shifts. Two bounded-cap examples separate the two effects. Adjacent
+cylinders can differ by linearly many digits in their sums. A long run
+of even caps can also exclude modular classes throughout a fixed-power
+arc even when the full system has positive lower density of unit caps.
+\end{abstract}
+
+\section{Exact reduction in the continued-fraction tail}
+
+Let \(\alpha=[0;c_0,c_1,\ldots]\) be irrational. Use convergents
+\(p_j/q_j\) starting with \((q_{-1},p_{-1})=(0,1)\) and
+\((q_0,p_0)=(1,0)\), and write
+\(E_j=q_j\alpha-p_j=(-1)^j e_j\).
+The digits satisfy \(d_0<c_0\), \(d_j\le c_j\) for \(j\ge1\),
+and \(d_{j-1}=0\) if \(d_j=c_j\). They are nonnegative.
+For any parameter \(\gamma\), use \(z_\gamma(n)\) for its digit sum
+and \(P_\gamma(n)=\lfloor(n+1)\gamma\rfloor\).
+The numerator digit sum equals \(P_\gamma(n)\): the error sum
+over odd positions is strictly greater than \(-\gamma\), and that
+over even positions is strictly less than \(1-\gamma\), by
+telescoping the continued-fraction error recurrence.
+
+The depth-\(a\) low words have labels \(0\le V<q_a\).
+In the circle coordinate \(x=\{n\alpha\}\) their true cylinders are
+\begin{equation}\label{eq:cyl}
+ I_a(V)=V\alpha+(-1)^a(-e_a,e_{a-1}-\iota e_a)\pmod1,
+ \qquad \iota=\mathbf 1_{\{V\ge q_{a-1}\}} .
+\end{equation}
+Here a negative multiplier reflects the real interval. For completeness,
+at depth \(a\) the legal low labels fill \([0,q_a)\) by adjoining
+the next digit \(t<c_a\) to the full lower range and the digit
+\(t=c_a\) to the range \([0,q_{a-1})\).
+The corresponding subintervals of \eqref{eq:cyl} tile the parent
+because \(e_{a-1}=c_a e_a+e_{a+1}\). The two endpoints have
+orbit labels \(V-q_a\) and \(V-q_{a-1}-\iota q_a\), both negative.
+Thus nonnegative integer samples avoid the seams.
+These are also the identities in Section~3 of \cite{core}.
+
+Fix \(a\ge2\) and put
+\[
+ \beta=[0;c_a,c_{a+1},\ldots]=e_a/e_{a-1},\qquad
+ \lambda=(-1)^a e_{a-1}.
+\]
+Let \(P_j/Q_j\) be the convergents for \(\beta\) with the same
+initial convention. The two recurrences give
+\begin{equation}\label{eq:columns}
+ \binom{q_{a+j}}{p_{a+j}}
+ =Q_j\binom{q_a}{p_a}+P_j\binom{q_{a-1}}{p_{a-1}},
+ \qquad E_{a+j}=\lambda(Q_j\beta-P_j).
+\end{equation}
+
+\begin{lemma}[Two-leg reduction]\label{lem:reduction}
+Let \(V\) be the depth-\(a\) low word of \(n\), and set
+\(\delta=\mathbf 1_{\{d_a(n)=c_a\}}\).
+After subtracting \(\delta\) from the first high digit, the high
+word becomes the standard \(\beta\)-word of an integer \(r\ge0\).
+The exact equations are
+\begin{align}
+ n&=V+q_a(r+\delta)+q_{a-1}P_\beta(r),\notag\\
+ z_\alpha(n)&=z_\alpha(V)+\delta+z_\beta(r),\label{eq:one}\\
+ n\alpha-P_\alpha(n)
+   &=V\alpha-P_\alpha(V)+\lambda(u-\beta+\delta\beta),
+   \qquad u=\{(r+1)\beta\}.\notag
+\end{align}
+Conversely, every \(r\ge0\) is allowed if \(\delta=0\).
+For \(\delta=1\), the exact requirements are
+\(V<q_{a-1}\) and \(1-\beta<u<1\).
+
+For a fixed target \(N\), fix \(V_1,V_2,\delta_1,\delta_2\)
+on the two legs. There is at most one pair
+\((R,\epsilon)\in\Z_{\ge0}\times\{0,1\}\) for which
+\begin{equation}\label{eq:target}
+ N-V_1-V_2-q_a(\delta_1+\delta_2)
+ =q_a R+q_{a-1}\bigl(\lfloor(R+2)\beta\rfloor-\epsilon\bigr).
+\end{equation}
+When it exists, the change of variables identifies the samples
+with \(r\in[0,R]\cap\Z\) and second leg \(s=R-r\), subject to
+the two single-leg restrictions and the carry relation
+\[
+ \{(r+1)\beta\}+\{(s+1)\beta\}=\{(R+2)\beta\}+\epsilon .
+\]
+The integer map is bijective on that set. For fixed \(V_1,V_2\)
+there are at most three targets \(R\) as the corrections vary.
+\end{lemma}
+\begin{proof}
+The maximal first high digit is allowed precisely when the
+preceding low digit is zero. Decreasing it by one produces a legal
+standard tail word. To undo the decrease, its bottom digit must
+be \(c_a-1\) and the next one must be nonmaximal.
+If \(c_a\ge2\), the true cylinder of the bottom digit \(c_a-1\)
+is \(1-\beta<u<1\) in the \(u\)-coordinate, by \eqref{eq:cyl}
+at depth one in the tail system. Its positive bottom digit
+already forces the next one to be nonmaximal.
+If \(c_a=1\), the only standard bottom digit is zero. Deleting
+the maximal next digit restricts its residual from the flag-zero
+interval to the flag-one interval in \eqref{eq:cyl} at depth one.
+This again gives \(1-\beta<u<1\). The boundary would make
+\((r+2)\beta\) integral and cannot occur.
+
+The three equations in \eqref{eq:one} follow from
+\eqref{eq:columns} and the numerator digit identity.
+Adding the first equations for the two legs and using
+\(P_\beta(r)+P_\beta(s)=\lfloor(R+2)\beta\rfloor-\epsilon\)
+gives \eqref{eq:target}. For fixed \(R\) the two possible right
+sides differ by \(q_{a-1}\). For consecutive \(R\) the highest
+right side increases by at least \(q_a>q_{a-1}\), so the pairs
+do not overlap. The value of \(\delta_1+\delta_2\) takes only
+three values. Conversely the stated carry and leg restrictions
+make both shifted words legal, and the sum is \(N\).
+Increasing \(r\) increases the first integer in \eqref{eq:one}
+strictly, which gives the claimed bijection.
+\end{proof}
+
+The physical chart \eqref{eq:cyl} consists in normalised
+coordinates of \((-\beta,1-\beta)\) on the \(\delta=0\) branch
+and, when allowed, \((1-\beta,1)\) on the \(\delta=1\) branch.
+Across an actual nonempty double cylinder, the two normalised
+residuals have fixed real sum when \(2(e_{a-1}+e_a)<1\).
+Their physical sum is specified modulo one, and its range has
+length less than one. Evaluating it at one sample identifies its
+carry. We henceforth choose \(a\ge4\), which ensures this bound
+by \(e_{a-1}\le 1/q_a\) and \(q_a\ge5\).
+
+The congruence transformation is integral:
+\begin{equation}\label{eq:congruence}
+ \binom{n}{P_\alpha(n)}
+ =\binom{V}{P_\alpha(V)}
+  +\begin{pmatrix}q_a&q_{a-1}\\p_a&p_{a-1}\end{pmatrix}
+     \binom{r+\delta}{P_\beta(r)} .
+\end{equation}
+The matrix has determinant \(\pm1\). For fixed \(G\), put
+\(x_r=\{(r+1)\beta/G\}\). Then \(P_\beta(r)\bmod G=\lfloor Gx_r\rfloor\)
+and \(u=\{Gx_r\}\). On each branch a physical congruence
+\(n\equiv b\bmod G\) and an arc in \(n\alpha\) become
+\begin{equation}\label{eq:gate}
+ \bigcup_{c\bmod G}\{r\equiv c\bmod G,\ x_r\in I_c\},
+\end{equation}
+with a bounded number of arcs in each \(I_c\).
+If the physical branch has angular length \(w_i\), the reference
+Haar mass of \eqref{eq:gate} is
+\(\rho_i=G^{-1}\sum_c|I_c|=w_i/(G|\lambda|)\).
+Indeed at a fixed \(u\) there are \(G\) solutions out of the
+\(G^2\) formal pairs \((r,P_\beta(r))\bmod G\), each of weight
+\(G^{-2}\) in \(u\). The angular length changes by
+\(|\lambda|\) in \eqref{eq:one}.
+The same construction describes arcs in
+\(\{(n+1)\alpha/g\}\) for fixed \(g\mid G\):
+split at its \(g\) floor seams and use \eqref{eq:congruence}
+to fix \(P_\alpha(n)\bmod g\). The physical arc derivative then
+has absolute value \(|\lambda|/g\) and there are \(G/g\)
+formal solutions. Thus the same mass formula uses branch length
+measured in the lifted circle.
+
+\section{A finite mixture under a uniform tail estimate}
+
+Write \(S_\gamma(n;N)=(z_\gamma(n),z_\gamma(N-n))\) and
+\(\mathrm e(t)=\exp(2\pi i t)\). For an integer tail target \(R\)
+let \(\E_R\) denote its full uniform integer law on \([0,R]\),
+and set \(K_R=\min\{j:Q_j>R\}\).
+The required spectral input for a retained tail is the uniform
+estimate
+\begin{equation}\label{eq:tail-input}
+ \sup_{\xi\in\mathbb R}\big|
+ \E_R\,\mathrm e(\theta\cdot S_\beta(r;R)+\xi r)\big|
+ \le C\exp(-cK_R|\theta|^2),
+ \qquad \theta\in[-1/2,1/2]^2 .
+\end{equation}
+For bounded caps, a sufficient condition is that every sufficiently
+long interval of the original cap sequence have at least a fixed
+positive proportion of unit caps. To check this, use the integer
+four-marker argument of \cite[Theorem \nolinkurl{core04-marker-decay}]{core}
+up to the last \(Q_j\le\sqrt R\), whose index is comparable with
+\(K_R\). For constant phase weights each unit cap supplies defect
+\(-\theta\). A positive fraction of fixed-length blocks supplies
+four separated markers. Bounded caps give a uniform child fraction,
+and each contraction costs a constant times \(|\theta|^2\).
+The omitted integer boxes contribute \(O(R^{-1/2})\) in the cube
+average, absorbed by reducing \(c\). The twist cancels in the
+cubes and the cyclic embedding gives \eqref{eq:tail-input}, with
+the fixed order root absorbed in the constants. This argument also
+works when the requisite reserve is known only in the usable
+prefix of each tail in the assertion.
+
+\begin{theorem}[Mixture and covariance]\label{thm:mixture}
+Fix a bound on the caps and a physical modulus \(G\).
+Condition the uniform integer \(n\in[0,N]\) on
+\(\mathcal A=\{n\equiv b\bmod G,\ \{n\alpha\}\in W\}\), where
+\(W\) is a single arc of length \(w\) and \(X=(N+1)w\to\infty\).
+Set \(K=1+\log X\). Choose \(a\ge4\) with \(q_a\asymp w^{-1}\),
+and partition the arc by the two true low words and their two
+binary corrections as in Lemma~\ref{lem:reduction}.
+There are boundedly many pieces. Let \(w_i\) be their angular lengths,
+\(D_i=(z_\alpha(V_1)+\delta_1,z_\alpha(V_2)+\delta_2)\) their shifts,
+and \(\mathcal I=\{i:w_i\ge wK^{-4}\}\).
+Assume \eqref{eq:tail-input} with fixed constants for the smaller
+targets on these retained pieces.
+
+Let \(\mu_*,\Sigma_*\) be the full integer tail parameters at
+any one retained target and \(\phi_{\Sigma_*}\) its centred
+Gaussian density. Then \(cK\Id\le\Sigma_*\le CK\Id\).
+For fixed \(T>0\), uniformly in \(2\le m\le T\sqrt K\) and \(v\bmod m\),
+\begin{align}
+ \Prob(S_\alpha(n;N)\equiv v\bmod m\mid\mathcal A)
+ &=\sum_{i\in\mathcal I}\frac{w_i}{w}
+       \sum_{\ell\in\Z^2}
+           \phi_{\Sigma_*}(v+m\ell-D_i-\mu_*)\notag\\
+ &\quad+O\!\left(m^{-2}K^{-1/4}(\log(3K))^3\right).
+ \label{eq:mixture}
+\end{align}
+The right side gives a lower bound \(\gg_T m^{-2}\) for every
+class. The corresponding unwrapped formula replaces the inner
+sum by the value at \(\ell=0\) and has uniform error
+\(O(K^{-5/4}(\log(3K))^3)\).
+In the actual conditional law let \(D\) be the shift of the sampled
+piece, including pieces below the cutoff. Set
+\(B_*=\Sigma_*+\Cov(D\mid\mathcal A)\). Uniformly in the Loewner order,
+\begin{equation}\label{eq:covariance}
+ (1-\varepsilon_K)B_*
+ \preceq\Cov(S_\alpha(n;N)\mid\mathcal A)
+ \preceq (1+\varepsilon_K)B_*,
+ \qquad \varepsilon_K=O(K^{-1/2}\log(3K)).
+\end{equation}
+If \(m/\sqrt K\to\infty\), at least one residue pair has mass
+\(o(m^{-2})\).
+For a fixed \(\varepsilon>0\) and
+\(w\ge N^{-1+\varepsilon}\), every \(m\le T\sqrt{\log N}\)
+has the stated positive lower bound, with adjusted constants.
+All statements also hold for \(W\) in the lifted circle
+\(\{(n+1)\alpha/g\}\) with fixed \(g\mid G\), with piece lengths
+measured on that circle.
+\end{theorem}
+
+\begin{proof}
+All depth-\(a\) cylinders have length comparable with \(1/q_a\),
+since \(q_a e_{a-1}+q_{a-1}e_a=1\) and \(e_a<e_{a-1}\).
+Bounded caps let us choose \(q_a\asymp w^{-1}\) even across
+a denominator jump. The two arcs \(W,N\alpha-W\) therefore meet
+boundedly many cylinders. The binary cuts at most double each
+single-leg count. In a lifted circle the reflection is
+\((N+2)\alpha/g-x\bmod1\). Split both arcs at the floor seams
+before projecting, so the piece count changes by a fixed factor.
+The coefficient \(q_a+\beta q_{a-1}=1/|\lambda|\)
+in \eqref{eq:target} gives \(R_i=N|\lambda|+O(1)\), since both
+low labels and the binary offsets are \(O(q_a)\).
+In particular \(R_i\asymp X\), \(K_{R_i}\asymp K\), and the
+targets differ by \(O(1)\).
+
+We record the two quantitative steps for the tail. First, the full
+law has a Gaussian approximation on
+\(|\theta|\le A\sqrt{\log(3K)/K}\), with pointwise error
+\(O_A(K^{-1/4}(\log(3K))^{3/2})\).
+Here is a uniform argument for that assertion. Fixing the two
+high words from depth \(v\) partitions the integer range into
+\(O(R/Q_{v-1}+1)\) intervals of length at most \(Q_v\).
+The two low words below depth \(u\) make \(O(Q_u)\) arcs of length
+\(O(1/Q_u)\). For bounded-type rotation their count on an interval
+of length \(H\) has error \(O(1+\log^+(H/Q_u))\).
+This follows by the convergent-grid argument down to scale \(Q_u\),
+where the final short block is separated at distance \(\gg 1/Q_u\).
+Summing over high fibres gives exponential absolute regularity in
+\(v-u\), because \(Q_{j+2}\ge2Q_j\) and the caps are bounded.
+
+In particular digit covariances are summable. The third absolute
+moment of a centred block of \(b\) positions, in any real unit
+direction, is \(O(b^{3/2})\). One way to see this is the complete-word
+two-state count of \cite[Section~11]{core}. A free digit is maximal
+with probability \(Q_{j-1}/Q_{j+1}\le1/2\) and then forces the next
+digit down to zero. Otherwise the next state is free. Coupling the
+two states makes disagreement decay geometrically. Revealing a word
+from the top therefore bounds the sum of the squared Doob increment
+limits by \(O(b)\) for a block of \(b\) tested positions, by summing
+the geometric influence kernel. The centred block is sub-Gaussian.
+Restricting a full word to \([0,R]\), on either leg, costs only a bounded
+factor since \(Q_{K_R}\ll R\). Its actual mean differs from the
+full-word mean by \(O(\sqrt b)\). This proves the moment bound.
+The forced bottom convention affects only one bounded digit.
+
+Use retained blocks of length \(\lfloor\sqrt K\rfloor\) and gaps
+of length \(C_0\log(3K)\). Summable covariances pay
+\(O(|\theta|K^{1/4}\sqrt{\log(3K)})\) for the centred gaps, and
+absolute regularity makes the retained product independent at
+cost \(O(K^{-3})\). The covariance of this product differs
+from the full covariance by \(O(\sqrt K\log(3K))\), using the
+covariances meeting the discarded positions and the exponentially
+small covariances between separated blocks. Taylor comparison
+of each block with its Gaussian costs
+\(O(|\theta|^3 K^{3/4}+|\theta|^4K)\).
+Summation over \(O(\sqrt K)\) blocks gives the asserted near
+bound, including the gap and covariance errors. The full variance
+upper bound is \(O(K)\) by summable covariances. For the lower bound,
+take \(\theta=A_0 u/\sqrt K\) for any unit \(u\), with \(A_0\)
+a sufficiently large constant, and use \eqref{eq:tail-input}
+and \(\cos x\ge1-x^2/2\) on the centred characteristic function.
+This gives the two covariance bounds uniformly in the tail family.
+
+Second, a gate of the form \eqref{eq:gate} with
+\(\rho_i\gg K^{-4}\) preserves this near-frequency comparison.
+On \(r\equiv c\bmod G\) the step in \(x_r\) is \(\beta\), so the
+absolute count error on any interval is \(O_G(\log(2H))\).
+Apply it on the common high fibres at depth \(t=C_1\log(3K)\).
+After division by actual gate mass the conditional high law is
+within \(O(K^{-B})\) in total variation of the full high law, for
+arbitrary fixed \(B\). Restoring the low words costs
+\(O(|\theta|\log(3K))\) in the characteristic function and
+\(O(\log(3K))\) in the mean. The high covariances are \(O(K)\)
+and their comparison costs \(O(K^{2-B})\). The cross-terms
+with the low words are \(O(\sqrt K\log(3K))\) by Cauchy--Schwarz.
+Thus the conditional mean and covariance differ from the full ones
+by \(O(\log(3K))\) and \(O(\sqrt K\log(3K))\), respectively.
+
+For the far frequencies, convolve the arc indicators in the
+gate with a box of width \(R^{-1/2}\) and truncate Fourier at \(R\).
+Discrepancy in the endpoint bands and the Fourier tail each cost
+\(O(R^{-1/2})\) in average unconditioned mass. The truncated absolute
+coefficient sum is \(O(\log R)\). Complete \(r\bmod G\) additively
+and apply \eqref{eq:tail-input}, then divide by actual gate mass.
+The resulting conditional bound is
+\[
+ O\bigl(K^5\exp(-cK|\theta|^2)+K^4 R^{-1/2}\bigr).
+\]
+On the near region there are \(O_T(\log(3K))\) modular Fourier
+points, or area \(O(\log(3K)/K)\) for unwrapped inversion.
+Taking the fixed near-region constant large and using the Gaussian
+tail bounds gives both inversions under the gate with the rates
+in the theorem. This argument uses the full-law tail parameters.
+
+The full laws for \(R_i\) and a reference \(R_*\) can be coupled by
+the same \(r\) on their common integer range, with exceptional mass
+\(O(1/R_*)\). Moving the second argument by \(O(1)\) can change
+its high word at depth \(t\) only within distance \(O(1)\) of
+a high-fibre boundary. The probability is
+\(O(Q_t^{-1}+R_*^{-1})\). Elsewhere only \(t\) bounded digits
+can change. Summing this tail gives an \(O(1)\) bound on the
+\(L^2\) change in the digit-sum vector. The corresponding changes
+in means and covariances are \(O(1)\) and \(O(\sqrt K)\).
+The Gaussian characteristic-function difference is then bounded
+by \(C(|\theta|+\sqrt K|\theta|^2)\exp(-cK|\theta|^2)\).
+This is smaller than the two claimed inversion errors, so one
+common pair \(\mu_*,\Sigma_*\) suffices.
+
+Finally the physical progression rotation has step \(G\alpha\)
+or \((G/g)\alpha\) in the lifted circle. Both are of bounded
+type by the lower bound \(\|j\alpha\|\gg 1/j\).
+The short-arc estimate down to denominator scale \(1/w\) gives
+absolute count error \(O_G(K)\) on \(W\) and each piece.
+Consequently their relative weights are \(w_i/w+O_G(K/X)\),
+and discarded pieces have total conditional mass \(O(K^{-4})\).
+Formula~\eqref{eq:mixture} and its unwrapped version now follow.
+The Gaussian sum in every retained piece is \(\gg_T m^{-2}\):
+its translated \(m\)-lattice has \(\gg_T K/m^2\) points within
+distance \(O_T(\sqrt K)\) of the mean.
+
+For \eqref{eq:covariance}, write \(H=S_\alpha(n;N)-D\).
+On retained pieces the mean of \(H\) is \(\mu_*+O(\log(3K))\),
+and its covariance is \(\Sigma_*+O(\sqrt K\log(3K))\).
+On discarded pieces \(|H|=O(K)\) because their targets still
+satisfy \(R_i\asymp X\). Thus
+\[
+ \Cov(H\mid\mathcal A)=\Sigma_*+O(\sqrt K\log(3K)),
+ \qquad
+ \big\|\E[H\mid\text{piece}]-\mu_*\big\|_{L^2(\mathcal A)}
+       =O(\log(3K)).
+\]
+For any unit vector \(u\), the mixed term in the variance of
+\(u\cdot(D+H)\) is
+\(O(\sqrt{\operatorname{Var}(u\cdot D\mid\mathcal A)}\log(3K))\),
+by conditioning first on the piece and using Cauchy--Schwarz.
+The inequality \(2\sqrt{K v}\le K+v\) and
+\(\Sigma_*\succeq cK\Id\) give the relative Loewner bound.
+
+For the large-modulus claim, the distance on \(\mathbb R/m\mathbb Z\)
+from every first-coordinate centre \((D_i)_1+(\mu_*)_1\) exceeds
+\(c_1m\) on a fixed positive proportion of the residue pairs.
+Here \(c_1>0\) is small enough in terms of the bounded piece count.
+On these pairs the first-coordinate tail differs from \((\mu_*)_1\)
+by at least \(c_1m\), so their total mass is \(O(K/m^2)=o(1)\).
+One of them has mass \(o(m^{-2})\).
+\end{proof}
+
+\section{Two fixed bounded-cap obstructions}
+
+\begin{example}[A linear jump across a true seam]\label{ex:seam}
+Take \(c_{2j}=1\), \(c_{2j+1}=2\), \(a=2s+1\),
+\(V=q_{a-1}-1\), and \(V'=q_a-1\).
+In the common orientation \((-1)^a\) the successor of a depth-\(a\)
+word \(J\) is \(J-q_{a-1}\bmod q_a\), by matching the endpoints
+in \eqref{eq:cyl}. Thus these two cylinders share the seam
+\(x_0=-\alpha\bmod1\). The exact legal words are
+\[
+ V=\sum_{i=1}^s 2q_{2i-1},\qquad
+ V'=\sum_{i=1}^s q_{2i}.
+\]
+Both identities follow from the alternating continuant recurrence,
+and their digit sums are \(2s\) and \(s\).
+Take \(N=2(q_{2a}-1)\) and the arc about \(x_0\) of radius
+\(e_{a-1}/8\). The half-target angle is \(x_0+E_{2a}\), with
+\(|E_{2a}|=o(e_{a-1})\). The arc crosses just the two displayed
+first-leg cylinders and gives each a proportion bounded below by
+discrepancy. On the first coordinate the branch shift is
+\(2s+O(1)\) or \(s+O(1)\). The alternating sequence meets the
+local unit-cap criterion for \eqref{eq:tail-input}, so
+\eqref{eq:covariance} gives
+\(\operatorname{Var}(z_\alpha(n)\mid\mathcal A)\gg a^2\),
+whereas \(\log(Nw)\asymp a\) and \(w=N^{-1/2+o(1)}\).
+Here one may take \(G=1\).
+
+There is also a discrepancy from a single Gaussian on the modular
+scale even with the actual covariance. Take \(s=m^2\). On the
+first-coordinate frequency \(1/m\), the two shifts have equal
+phase up to \(O(m^{-1})\). Their common tail characteristic
+function has modulus bounded below, by \eqref{eq:mixture},
+Poisson summation and \((\Sigma_*)_{11}\ll a\).
+The Gaussian with actual conditional
+covariance has that Fourier coefficient tending to zero because
+its first-coordinate variance is \(\gg a^2\).
+\end{example}
+
+\begin{example}[Forbidden classes throughout a fixed-power arc]
+\label{ex:gcd}
+Construct one infinite cap sequence as follows. Start with unit
+caps. Choose an index \(a_1\ge7\) with \(q_{a_1},q_{a_1-1}\) both
+odd, and set the caps on \([a_1,2a_1)\) to two. Having chosen
+\(a_j\), continue with unit caps up to the first index
+\(a_{j+1}\ge(2a_j)^2\) whose consecutive denominators are both
+odd, and again set \([a_{j+1},2a_{j+1})\) to two.
+In a unit-cap run the nonzero consecutive parity pairs cycle in
+three steps, so each choice succeeds. All unspecified caps are
+one. Each new block starts after a prefix containing \(o(a_j)\)
+earlier cap-twos. The largest proportion of cap-twos during
+the new block is at its right end, where it is \(1/2+o(1)\).
+Thus cap-one has positive lower prefix density, and the full
+system satisfies the \(g=1\) constant-phase hypothesis of
+\cite[Lemma \nolinkurl{core09-constant-phase}]{core}.
+
+For \(a=a_j\), take \(\ell=\lfloor a/2\rfloor\) in the tail system.
+Choose \(r_0=Q_\ell+O(1)\) with
+\(u_0=\{(r_0+1)\beta\}\in[1/8,3/8]\). This is possible by
+bounded-type rotation discrepancy on a fixed-length arc.
+Choose any \(V<q_{a-1}\) fixed and small, and set
+\[
+ n_0=V+q_a r_0+q_{a-1}P_\beta(r_0),\qquad N=2n_0 .
+\]
+Take \(W\) about \(n_0\alpha\bmod1\) of radius \(e_{a-1}/16\).
+It is entirely inside the standard \(\delta=0\) branch of
+the cylinder of \(V\), by \eqref{eq:one} and the choice of \(u_0\).
+The reflection \(N\alpha-x\) preserves this whole arc.
+Thus \emph{every} sample in \(W\) has the same low word \(V\)
+on both legs. Moreover \(N<q_{2a}\) for large \(a\), since
+\(N\asymp q_a Q_\ell\) and \(q_{2a}\ge q_aQ_a\).
+All occupied high places therefore lie in the cap-two block.
+Their original denominators are odd throughout that block, by
+the parity recurrence and the choice of its entrance.
+Consequently every sample in the window satisfies
+\[
+ z_\alpha(n)\equiv z_\alpha(V)+n-V,\qquad
+ z_\alpha(N-n)\equiv z_\alpha(V)+N-n-V\pmod2 .
+\]
+The two parities agree because \(N\) is even. For every even
+\(m\), all residue pairs of unlike parity are absent.
+This assertion holds with \(G=1\). In a fixed odd class modulo
+two, both parities are fixed individually.
+
+The caps are bounded, \(w\asymp q_a^{-1}\), and
+\(Nw\asymp Q_\ell\) grows exponentially in \(a\).
+In fact \(\log q_a/a\to\log((1+\sqrt5)/2)\) because the final
+unit-cap run before \(a\) has length \(a-o(a)\).
+Inside the cap-two run,
+\(\log Q_\ell=\ell\log(1+\sqrt2)+O(1)\).
+Hence \(w=N^{-\tau+o(1)}\) for the fixed number
+\[
+ \tau=\frac{\log((1+\sqrt5)/2)}
+            {\log((1+\sqrt5)/2)+\tfrac12\log(1+\sqrt2)}
+       \ \in(0,1).
+\]
+This gives empty classes at even \(m\asymp\sqrt{\log N}\)
+on a fixed-power angular scale. The full-system prefix reserve
+does not supply the tail estimate \eqref{eq:tail-input} on
+these windows.
+\end{example}
+
+\paragraph{Exact replay.}
+From the repository root, run the standard-library checker in
+PowerShell.
+\begin{verbatim}
+$checker = @(rg --files -g check_ostrowski_window_tail_system.py)
+if ($checker.Count -ne 1) { throw "Expected one checker" }
+python -I -B -X utf8 $checker[0]
+\end{verbatim}
+Consecutive convergents bracket each irrational floor. Across four
+cap sequences the checker verified \(65{,}515\) nonempty branches
+and \(127{,}896\) sample occurrences. It also verified \(24\)
+adjacent jumps in Example~\ref{ex:seam} and the whole forbidden
+parity pairs at two finite targets from one cap sequence.
+The smaller parity example was checked against every original
+integer in the target interval.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{core}
+\emph{Fixed-target Chen representations with Ostrowski digit
+constraints}, internal working core, Sections~3--4 and 9--11,
+\emph{Core proof of Sections 1--11}. See the true-cylinder
+recurrence, the integer part of the four-marker theorem, and the
+full-word martingale in Section~11.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,517 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\title{Sharp Fourier moments for three stages in coprime bases}
+\author{Research note for Article 04}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For recurrence words with two coprime integer modes \(p^i,q^i\),
+where \(p<q\), we prove the sharp high-moment scale \(p^k\)
+for maximal-growth paths assigned the three stages \(p,q,p\).
+The logarithmic frequency union may have length strictly
+less than \(k\log p\). In this range the first \(p\)-stage
+localizes the Fourier variable. A short-interval counting
+lemma for two shifted coprime grids supplies the saving
+missing from frequency union alone. The lemma follows
+by differencing two near coincidences and applying a
+\(p\)-adic approximation theorem of Schlickewei.
+For nearby coprime bases the resulting word measure
+gives a power-saving exceptional mass for two independent
+prime digit conditions, and exponentially many distinct
+successful even targets.
+\end{abstract}
+
+\section{Statement and recurrence word model}
+
+Fix coprime integers \(2\le p<q\), nonzero integer
+coefficients \(c_p,c_q\), and weights
+\(w_i=c_p p^i+c_q q^i\).
+Let \(\mathcal L\) be a regular language in a finite alphabet
+of nonnegative integer digits, read from low to high.
+Every accepted word has value \(\sum_{i<k}d_i w_i\).
+Let \(N_k\) be the number of accepted words of length \(k\).
+The measure \(\mu_k\) assigns weight \(1/N_k\) to each
+word and pushes forward by this value. We write
+\(\widehat\mu_k(\alpha)=\sum_v \mu_k(v)\e(v\alpha)\),
+where \(\e(z)=\exp(2\pi\mathrm i z)\).
+Several words can contribute to the same value.
+
+Trim a deterministic automaton to its accepting paths.
+Let \(H\) be a common multiple of the cyclic component
+periods. In a fixed word-length residue \(\ell\bmod H\),
+a component is eligible if some accepted path of length
+in this residue visits it. Let \(\lambda_\ell>1\) be the
+maximal adjacency Perron root among the eligible components.
+The eligible components with this root will be called
+maximal. A component retains a base \(b\in\{p,q\}\) if
+two equal-length return words at a state have different
+base-\(b\) values \(\sum_j d_j b^j\).
+This test is finite by the return potential criterion in
+\cite{spectral}. Absence of a retained base means that
+the corresponding value is fixed given the two endpoints
+and the length of an internal path.
+
+\begin{theorem}[A sharp moment bound for a \(p,q,p\) sequence]\label{thm:main}
+Assign to every maximal component a base that it retains.
+On each accepted path in residue \(\ell\), ignore its
+nonmaximal components and read the assigned bases in order.
+Assume the resulting list has at most one consecutive run
+of \(q\)'s, so it consists of a \(p\)-part, a \(q\)-part
+and a \(p\)-part, any of which may be empty.
+Then for every \(\eps>0\) and all sufficiently large fixed
+even \(t\),
+\begin{equation}\label{eq:main}
+           \int_\T|\widehat\mu_k(\alpha)|^t\,d\alpha
+                          \ll_{\eps,t}p^{-(1-\eps)k}
+                          \qquad(k\equiv\ell\pmod H).
+\end{equation}
+If a maximal component retains \(p\) and does not retain
+\(q\), then for every fixed even \(t\ge2\) the left side
+of \eqref{eq:main} is \(\gg_t p^{-k}(1+k)^{-A t}\) for a
+fixed \(A\). Thus the limiting high-moment exponent is
+exactly \(\log p\). The same limiting exponent holds for
+uniform measure on distinct values if the maximal word
+multiplicity per value is \(\exp(o(k))\).
+\end{theorem}
+
+\section{A local intersection bound for two rational grids}
+
+\begin{lemma}[Shifted coprime grids in a short interval]\label{lem:grids}
+Fix \(p,q\) as above, \(0<c<C\) and \(\gamma>0\).
+Put \(P=p^n,Q=q^m\), where \(ck\le n,m\le Ck\).
+Suppose a real tolerance \(w>0\) satisfies
+\[
+                       w\max(P,Q)\le p^{-ck}.
+\]
+Let \(I\subset\mathbb R\) be an interval of length \(L\le1\).
+Then for any real \(u,v\) the number of pairs with
+\[
+ x\in I\cap(u+P^{-1}\mathbb Z),\qquad
+ y\in v+Q^{-1}\mathbb Z,\qquad |x-y|\le w
+\]
+is
+\begin{equation}\label{eq:pairs}
+                      \ll_{p,q,c,C,\gamma}
+                             p^{\gamma k}(1+LPQw).
+\end{equation}
+The constant is independent of the shifts and the interval.
+\end{lemma}
+
+\begin{proof}
+We use the \(n=1\) case of \cite[Theorem 1.1]{Schlickewei}.
+For every fixed \(\tau>0\), only finitely many pairs of
+integers \(X,Y\) satisfy
+\[
+ 0<|X-Y|\,|X|
+     \prod_{\mathfrak q\mid q}|X|_{\mathfrak q}
+     \prod_{\mathfrak p\mid p}|Y|_{\mathfrak p}
+        \le\max(|X|,|Y|)^{-\tau}.
+\]
+Here the products are over prime divisors, and
+\(|\cdot|_{\mathfrak p}\) is the normalized prime-adic
+absolute value. In that theorem take \((s_1,s_2)=(X,-Y)\),
+real coefficient \(1\), and the disjoint prime sets of
+\(q\) and \(p\).
+
+Put \(s=p^{-\gamma k}\min\{1,(PQw)^{-1}\}\).
+Suppose two different pairs have first centers separated
+by at most \(s\). Their differences are \(A/P\) and
+\(B/Q\) with \(A,B\in\mathbb Z\).
+Neither difference vanishes for all sufficiently large
+\(k\), because the spacing in either grid exceeds \(2w\).
+Write \(X=QA\), \(Y=PB\). We have \(X\ne Y\): if they
+were equal, the common difference \(A/P=B/Q\) would
+be an integer by coprimality, contrary to being nonzero
+and at most \(s<1\).
+Now
+\[
+ |X-Y|\le 2PQw,\quad |X|\le PQs,\quad
+ \prod_{\mathfrak q\mid q}|X|_{\mathfrak q}
+ \prod_{\mathfrak p\mid p}|Y|_{\mathfrak p}\le(PQ)^{-1}.
+\]
+The product in the approximation theorem is therefore
+at most \(2p^{-\gamma k}\). The height
+\(\max(|X|,|Y|)\ll PQ\) is at most exponential in \(k\),
+so a small fixed \(\tau\) satisfies the displayed
+hypothesis for all sufficiently large \(k\).
+But \(|X|\ge Q\) and \(|Y|\ge P\) both tend to infinity,
+which contradicts finiteness. Thus the first centers
+are separated by more than \(s\).
+The bound \(1+L/s\ll p^{\gamma k}(1+LPQw)\) follows.
+Enlarging the constant handles bounded \(k\), since
+in that range the number of points in the grids inside
+the relevant bounded intervals is uniformly bounded.
+\end{proof}
+
+The use of the theorem is on differences of nearby
+pairs, so the shifts need no arithmetic restrictions.
+Also, if the permitted grid neighborhoods have
+half-widths \(w_p,w_q\), take \(w=w_p+w_q\) in the lemma.
+After covering the first centers in an interval enlarged
+by \(w_p\), each pair contributes at most
+\(2\min(w_p,w_q)\) to the length of the common set.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\subsection*{Paths and usable frequencies}
+Use the same finite path descriptions as in \cite{mixed}.
+There are polynomially many descriptions, specifying the
+component sequence, crossing edges, endpoints and times.
+The word count satisfies
+\[
+        \lambda_\ell^k\ll N_k\ll (1+k)^A\lambda_\ell^k .
+\]
+For the lower bound, insert returns in an eligible maximal
+component in a fixed accepting path of the given residue.
+The needed insertion length is a multiple of \(H\),
+so periodic Perron--Frobenius applies for all large \(k\).
+For the upper bound, multiply the path count in each
+component. Descriptions spending at least \(\theta k\)
+internal positions outside maximal components have total
+word fraction \(O(\exp(-c_\theta k))\), by the strict
+Perron root drop. If there are no smaller cyclic components
+such descriptions are absent for large \(k\).
+
+Fix a common aligned block length \(B_0\) divisible
+by \(H\), and mark the blocks wholly inside maximal
+components. We recall the local frequency extraction.
+For the retained base, choose two equal-length returns,
+transport them to each state, and pad by common returns to
+one sufficiently large length \(K\) divisible by \(H\).
+In a length-\(B_0\) block from state \(u\) to \(v\)
+use two repeats of the first return followed by a common
+connection from \(u\) to \(v\). A sufficiently large
+\(B_0\) permits the connection at all allowable endpoints.
+Replacing one copy of the return gives the two differences
+\[
+                  a p^i+b q^i,\qquad
+                  a p^{i+K}+b q^{i+K}
+\]
+at a block starting at \(i\). The coefficient in the
+assigned base is nonzero. An integer linear
+combination of these differences is a fixed nonzero
+integer multiple of that base to the power \(i\).
+Thus, for one fixed positive integer \(\Delta\)
+common to the finite choices, the normalized twisted
+block entry is bounded by
+\[
+             f(\Delta p^i\alpha)\quad\hbox{or}\quad
+             f(\Delta q^i\alpha),\qquad
+             f(z)=1-c_1\|z\|^2 ,
+\]
+for some \(c_1>0\). This follows by grouping a pair of
+paths in the triangle inequality and using
+\(2-|1+\e(z)|\gg\|z\|^2\), exactly as in \cite{mixed}.
+All remaining blocks use ordinary counts.
+Multiplying the block matrices in absolute value bounds
+the twisted word sum for a description by its word count
+times the product of these factors.
+For the resulting integrals one can take \(\Delta=1\),
+since \(\alpha\mapsto\Delta\alpha\) preserves Haar measure.
+
+After dropping times in smaller components and crossing
+edges, the retained stages have endpoints \(0,xk,yk,k\)
+up to \(O(\theta k+B_0)\), for some \(0\le x\le y\le1\).
+For example, compress away the discarded positions
+and rescale back to length \(k\).
+The marked blocks in each stage are on the same alignment,
+with at most \(O(\theta k+B_0)\) missing underlying
+positions. This allows a bounded number of component
+boundary blocks as well as the omitted nonmaximal times.
+Write \(r=\log q/\log p>1\). In \(\log_p\) frequency the
+three ideal bands are \(k\) times
+\[
+            [0,x],\qquad [rx,ry],\qquad [y,1].
+\]
+Let \(U(x,y)\) be their union length before multiplication
+by \(k\). We bound the moment of the block product for
+every description, uniformly in \(x,y\).
+
+\subsection*{Frequency covering when the union is large}
+Choose a small fixed \(\delta>0\) and call a frequency
+\(d\) a hit when \(\|d\alpha\|\le\delta\). A miss
+contributes at most \(\exp(-c_1t\delta^2)\) in the
+\(t\)-th moment integrand.
+On the part of the torus with more than \(\theta k\)
+misses this already supplies any required exponential bound
+when \(t\) is fixed sufficiently large.
+On the remaining part, the possible miss sets number
+\(\exp(o_\theta(1)k)\), where \(o_\theta(1)\to0\) as
+\(\theta\to0\). Coincident frequencies may be removed
+in this argument since the factors are at most one.
+
+For a fixed set of prescribed hits, order the remaining
+frequencies by their \(\log_p\)-values.
+Within an ideal band, capping the gaps at a sufficiently
+large fixed constant (depending on \(B_0,p,q\))
+retains all aligned successive gaps except at the missing
+positions. The total length of the retained gaps,
+counting overlaps of the three bands just once, is at least
+\(kU(x,y)-O(\theta k+B_0)\).
+Indeed the missing positions and shifted endpoints
+remove intervals of total length \(O(\theta k+B_0)\).
+Subdivide each retained interval by all sorted frequencies.
+All these subgaps have bounded size.
+For \(\delta\) sufficiently small, on each subgap the
+nearest integer at the earlier hit fixes the next,
+since the uncertainty in the next integer is at most
+\(\delta(1+p^{g})\) when the logarithmic gap is \(g\).
+On other gaps there are \(O(p^g)\) choices.
+There are \(O(\theta k+1)\) such gaps. The initial
+integer count and the final interval length cancel
+the uncovered gap factors exactly as in \cite{mixed}.
+Thus the measure for this hit pattern is at most
+\[
+                  p^{-kU(x,y)+O(\theta k+B_0)}.
+\]
+This argument uses logarithmic ratios, which may be real.
+For a sufficiently small fixed \(\sigma>0\), if
+\(U(x,y)\ge 1-\sigma\), the total measure after summing
+the miss patterns gives \eqref{eq:main}, with arbitrarily
+small exponent loss as \(\sigma,\theta\) tend to zero.
+
+\subsection*{The range of overlapping scales}
+Suppose now \(U(x,y)<1-\sigma\).
+Then \(rx<1\), since otherwise the \(q\)-band begins
+after the last \(p\)-band ends and the union length
+is \(1+(r-1)(y-x)\ge1\).
+The first \(p\)-band has disjoint interior from the
+\(q\)-band. Consequently
+\[
+ U=1+(r-1)(y-x)
+                -\bigl(\min(ry,1)-\max(rx,y)\bigr)_+ .
+\]
+In particular
+\begin{equation}\label{eq:margin}
+        \min(ry,1)-\max(rx,y)>\sigma .
+\end{equation}
+Also \(x>\sigma/(r-1)\), since \(U\ge1-(r-1)x\).
+The \(q\)-band has length at least \(\sigma\) by
+\eqref{eq:margin}, and \(y\le1-\sigma\).
+All three parts have positive length bounded away from
+zero in terms of \(r,\sigma\).
+
+Fix a miss pattern with at most \(\theta k\) misses.
+Within a part of base \(b\in\{p,q\}\), the required
+hits may be covered by translated grids.
+If \(i_0\) and \(i_1\) are the first and last hit
+indices, the covering consists of
+\(p^{O(\theta k+B_0)}\) choices of a translate of
+\(b^{-i_0}\mathbb Z\), with a neighborhood of
+half-width \(O(b^{-i_1})\).
+To see this, the successive nearest integers obey
+\(z'=b^g z+e\), \(g\) the index gap.
+Here \(e\) is a bounded integer in an interval
+of length \(O(b^g)\), and is zero at normal
+adjacent aligned positions when \(\delta\) is small.
+The sum of the index gaps where normal adjacency
+fails is \(O(\theta k+B_0)\).
+Fixing their possible errors gives a translate of
+the initial grid, since the final center divided by
+\(b^{i_1}\) is \(z_0/b^{i_0}\) plus an offset determined
+by those errors. This argument covers actual hits without
+imposing any restriction on the resulting shifts.
+
+For the first \(p\)-part the first hit has index
+\(O(\theta k+B_0)\), and the last index is
+\(xk+O(\theta k+B_0)\). In \([0,1)\) its covering
+therefore restricts \(\alpha\) to
+\(p^{O(\theta k+B_0)}\) short intervals of length
+\[
+                         L=p^{-xk+O(\theta k+B_0)} .
+\]
+For the late \(p\)-part and the middle \(q\)-part,
+respectively, the grids and half-widths are
+\[
+ \begin{array}{c|cc}
+  &\text{denominator}&\text{half-width}\\ \hline
+ \text{late }p & p^{yk+O(\theta k+B_0)}
+                       & p^{-k+O(\theta k+B_0)}\\
+ \text{middle }q & q^{xk+O(\theta k+B_0)}
+                       & q^{-yk+O(\theta k+B_0)} .
+ \end{array}
+\]
+The denominators here are exact powers with integral
+exponents. By \eqref{eq:margin}, choosing \(\theta\)
+sufficiently small makes the larger width exponentially
+smaller than either grid spacing. We can therefore use
+Lemma~\ref{lem:grids} in each first-part interval, enlarged
+by the smaller or larger width as needed. This enlargement
+does not change its stated exponent.
+The exponent of the resulting upper bound for the measure
+is, apart from \(O(\theta)\) and the arbitrarily small
+loss \(\gamma\) in Lemma~\ref{lem:grids},
+\[
+ \min\bigl\{\max(1,ry),\,1+ry-y-rx+x\bigr\}
+   =\min\bigl\{\max(1,ry),\,1+(r-1)(y-x)\bigr\}
+   \ \ge\ 1 .
+\]
+Indeed the intersection length is at most
+\(2\min(w_p,w_q)\) times the number of near pairs,
+bounded by \(p^{\gamma k}(1+LPQ(w_p+w_q))\).
+Summing the shifts and hit patterns costs only
+\(p^{o_\theta(1)k+O(B_0)}\).
+This proves the desired bound in the overlapping range.
+
+Choose \(\sigma\) small relative to \(\eps\), then choose
+\(\theta,\gamma\) small enough to absorb all the losses,
+and finally take the fixed even \(t\) large enough for
+the miss contribution. Minkowski's inequality sums the
+normalized word counts of the descriptions. Increase \(t\)
+if necessary to suppress the exponentially small fraction
+of descriptions spending too long in smaller components.
+This establishes \eqref{eq:main}.
+
+\subsection*{Sharpness and distinct-value layers}
+For a maximal component retaining only \(p\), take a
+fixed accepted witness path through one of its states.
+Insert a length-\((k-k_0)\) return at that state.
+These words contribute fraction \(\gg (1+k)^{-A}\)
+of the full layer. Their \(q\)-value from the inserted
+part is constant at fixed length, and their \(p\)-values
+vary in an interval of length \(O(p^k)\).
+The exterior digits have a common value for that length.
+The Fourier sum of this submeasure has modulus at least
+half its mass for \(|\alpha|\le c_2p^{-k}\), after
+removing a common phase. Even moments are monotone for
+nonnegative submeasures by the equal-sum expansion, which
+proves the lower bound.
+
+If the maximal multiplicity is \(\exp(o(k))\),
+the normalized word and value count differ by at most that
+factor. The unnormalized even moment of the distinct-value
+set is at most the word moment term by term. This gives the
+upper bound after changing normalization at a cost
+\(\exp(o(k))\) for fixed \(t\).
+The narrow subfamily in the preceding proof contains a
+fraction at least \(\exp(-o(k))\) of the distinct values,
+giving the same lower exponent. This finishes the proof
+of Theorem~\ref{thm:main}.
+
+\section{A coprime-base family and prime representations}
+
+Take \(w_i=2(p^i+q^i)\), and let
+\[
+     {\cal U}=\{(q,0),(0,1)\},\qquad
+     {\cal V}=\{(p,0),(0,1)\}.
+\]
+Use the regular language
+\({\cal U}^*M_1{\cal V}^*M_2{\cal U}^*1\)
+with distinct two-digit markers \(M_1,M_2\)
+having first digits greater than \(q\) and second digits
+zero. The final high digit is \(1\).
+The three branching components all have Perron root
+\(\sqrt{2}\). The \({\cal U}\) differences retain \(p\)
+alone and the \({\cal V}\) differences retain \(q\) alone.
+All values are even and in a comparable range at scale
+\(q^k\). Theorem~\ref{thm:main} gives the exact exponent
+\(\log p\) for word measure. This conclusion needs no
+injectivity between words with different choices of blocks.
+
+For comparison, the frequency union by itself can
+give a strictly smaller exponent for the same model.
+At \(x=1/r^2\), \(y=1/r\), it has length
+\(1-(r-1)/r^2\) in units of \(\log p\).
+When the bases are powers of a common integer, this
+loss is attained in the mixed-scale example of \cite{mixed}.
+The difference in the coprime case comes from the short
+interval intersection result, rather than changing the
+optimization of real interval lengths.
+
+\begin{corollary}[Prime pairs on the coprime-base word measure]\label{cor:prime}
+Fix sufficiently large consecutive \(p,q=p+1\) in the
+preceding example. Prescribe a binary digit-sum class
+modulo two on the first prime and a ternary digit-sum
+class modulo three on the second.
+The mass of words whose value has no such prime
+representation is \(O(p^{-\eta k})\) for some \(\eta>0\).
+In particular there are at least \(p^{\eta' k}\)
+distinct even values with such a representation, for
+some \(\eta'>0\) and all sufficiently large accepted
+lengths \(k\).
+\end{corollary}
+
+\begin{proof}
+The target moment estimate in \cite[Lemma 1,
+Proposition 2 and Theorem 3]{sparse} also applies to a
+nonnegative probability measure \(\nu\) on the
+even targets in a dyadic window. To make this explicit,
+the required Fourier input is
+\(\int|\widehat\nu|^t\ll X^{-1+\xi}\).
+When linearizing absolute values or selecting targets in
+one progression, the target polynomial has coefficients
+of modulus at most a fixed factor times \(\nu(N)\).
+Its \(L^t\) bound follows from the same equal-sum comparison.
+The bound for concentration in a residue class uses
+the mass there in place of its size, by the same
+\(d\) disjoint intervals of width \(O(1/X)\) on the torus.
+These are the target-dependent inputs in the proof.
+Thus every exceptional-set estimate, including
+the exceptional-character removal and the endpoint
+selection on the minor arcs, is an estimate of \(\nu\)-mass.
+The integer compatibility mass for the prescribed digit
+classes in this corollary is \(\gg X\) outside a further
+power-saving exceptional mass by the integer Fourier
+estimate with positive constant profiles on the double
+units modulo six in \cite[Section 5]{sparse}.
+
+Since \(\log p/\log q\to1\) for consecutive large integers,
+\eqref{eq:main} meets the required small fixed \(\xi\) at
+scale \(X\asymp q^k\). Cover the comparable target range
+by a bounded number of dyadic windows.
+Discard pieces of relative exponentially small mass.
+On each other piece the unnormalized even moment is at
+most the full moment, and taking a smaller exponent loss
+in advance absorbs the cost of new normalization.
+Applying the weighted estimate just described yields the
+exceptional mass claimed. Finally
+\(\mu_k(N)^t\le\int|\widehat\mu_k|^t\), by the tuple
+consisting entirely of that value in the equal-sum
+expansion. The successful mass therefore needs
+exponentially many distinct values.
+\end{proof}
+
+\paragraph{Relation to earlier results.}
+Schlickewei's product theorem is used in a short real
+window after the shifts of the rational grids have
+canceled. Glasscock, Moreira and Richter \cite{GMR}
+establish additive and geometric transversality for
+multiplicatively independent invariant integer sets.
+Here the stages occur in finite layers with starts and
+ends depending on the word path. The local grid count
+is uniform in those endpoints and fits the finite
+high-moment and digital prime estimates. The proof
+of Lemma~\ref{lem:grids} does not produce an explicit
+length threshold.
+
+\begin{thebibliography}{9}
+\bibitem{Schlickewei} H. P. Schlickewei,
+\href{https://doi.org/10.4064/aa-31-4-389-398}
+{On products of special linear forms with algebraic coefficients},
+\emph{Acta Arith.} 31 (1976), 389--398.
+\bibitem{GMR} D. Glasscock, J. Moreira, and F. K. Richter,
+\href{https://doi.org/10.1112/jlms.12902}{Additive and geometric
+transversality of fractal sets in the integers},
+\emph{J. Lond. Math. Soc.} 109 (2024), e12902.
+\bibitem{spectral} Article 04 research record,
+\emph{A finite spectral criterion for high moments of recurrence words},
+3 December 2026, \texttt{recurrence\_spectral\_criterion.tex}.
+\bibitem{mixed} Article 04 research record,
+\emph{Sharp high Fourier moments for mixed recurrence scales},
+3 December 2026, \texttt{mixed\_recurrence\_scale\_moments.tex}.
+\bibitem{sparse} Article 04 research record,
+\emph{Digit-restricted binary Goldbach on sparse target sets},
+3 December 2026, \texttt{sparse\_digit\_goldbach.tex}.
+\end{thebibliography}
+\end{document}

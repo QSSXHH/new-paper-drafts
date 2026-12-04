@@ -1,0 +1,882 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Averaged Type II at Every Strict Unit-Class Level}
+\author{}
+\date{Paper 12, self-contained proof of Section 6}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assuming power decay of the reflected circle Gowers estimate at
+one fixed order, we prove the averaged bilinear estimate for
+Ostrowski digit phases in unit progressions at every strict
+level measured on the shorter factor. Both multiplicative
+arguments use the same reflection centre. Positive rotation
+kernels and conditional sampling of the digit guards give
+the estimates needed to remove the digit windows.
+\end{abstract}
+\setcounter{section}{5}
+
+% Core section 6. Independent of the earlier balanced, averaged, half-range,
+% prime-pair and composite Type II theorems and of their proofs.
+% External analytic input: DMS, arXiv:2109.04068v2, Theorem 3.13
+% (parallelotope discrepancy), also used in dimension one.
+% The power bound for the reflected circle Gowers norms is an explicit
+% hypothesis here. The arithmetic deduction and the phase certificates
+% that verify this hypothesis belong to the adjoining core sections.
+\section{Averaged Type II for unit classes}
+\label{sec:core06-full-square}
+
+Let \(\alpha\in(0,1)\) be irrational, with convergents
+\(p_j/q_j\), \(E_j=q_j\alpha-p_j=(-1)^je_j\), and partial
+quotients \(a_j\). The Ostrowski digit at position \(j\) is
+bounded by \(a_{j+1}\), with a maximal digit requiring a
+zero predecessor and the initial digit strictly below \(a_1\).
+Write \(z(n)\) for the sum of the true digits of \(n\) and
+\(Z_j\) for their circle coding below \(j\), constructed below.
+Fix \((\theta_1,\theta_2)\in\mathbb R^2\). With \(e(t)=e^{2\pi it}\),
+put
+\[
+ \begin{aligned}
+ g_N(n)&=e(\theta_1 z(n)+\theta_2 z(N-n)),\\
+ F_{j,U}(y)&=e(\theta_1 Z_j(y)+\theta_2 Z_j(U-y)).
+ \end{aligned}
+\]
+Here \(N\) is a nonnegative integer and \(0\le n\le N\).
+All circle measures in this section are probability Haar measures.
+
+\begin{theorem}[Unit classes at every strict level]
+\label{thm:core06-full-square}
+Suppose \(\log a_j=o(j)\), and, for every fixed \(s\ge2\), there
+are constants \(C_s,\sigma_s>0\) such that
+\[
+  \sup_{U\in\mathbb T}\|F_{j,U}\|_{U^s(\mathbb T)}^{2^s}
+      \le C_s q_j^{-\sigma_s}.
+\]
+Fix \(0<\eta<1\) and \(B\ge0\). Given \(P,M\ge2\), put
+\(T=\min(P,M)\). For each \(d\le T^\eta\) choose a unit
+\(a_d\bmod d\), an interval \(I_d\subseteq[0,N]\), a real
+\(\xi_d\), and coefficients \(|A_{p,d}|,|B_{m,d}|\le1\).
+There is a \(c>0\) such that, uniformly in \(N\) and these choices,
+\[
+ \sum_{d\le T^\eta}\tau(d)^B
+ \left|\sum_{\substack{P\le p<2P,\ M\le m<2M\\
+                 pm\in I_d,\;pm\equiv a_d\ (d)}}
+     A_{p,d}B_{m,d}\,g_N(pm)e(\xi_d pm)\right|
+ \ll MP\,T^{-c}.
+\]
+Here \(p,m\) are integers, and the choices may vary independently
+across moduli. For each \(\eta\), only one fixed Gowers order is needed.
+\end{theorem}
+
+\subsection{True cylinders, detectors and guarded shifts}
+
+For \(V<q_j\) let \(\iota\) indicate positivity of its last digit.
+The depth-\(j\) cylinder of \(V\) is
+\[
+ V\alpha+\mathcal J_j(\iota),\qquad
+ \mathcal J_j(\iota)=(-1)^j(-e_j,e_{j-1}-\iota e_j)
+       \pmod{\mathbb Z}.
+\]
+In orientation \((-1)^j\), digit zero gives
+\((-e_j,e_{j+1})\). An allowed digit \(t>0\) gives
+\(((t-1)e_j+e_{j+1},te_j+e_{j+1})\).
+They tile the parent since \(e_{j-1}=a_{j+1}e_j+e_{j+1}\).
+At depth one the \(a_1\) intervals tile the circle, using
+\(a_1e_0+e_1=1\). Higher cylinders shrink to the orbit point
+with the prescribed integer digits. The endpoints have integer
+orbit labels \(V-q_j\) and \(V-q_{j-1}-\iota q_j\), both
+negative, since \(\iota=0\) implies \(V<q_{j-1}\).
+Thus for \(n\ge0\) the coding \(Z_j(n\alpha)\) is the actual
+digit sum below \(j\), with no orbit-endpoint ambiguity.
+The definition away from the orbit can use any consistent
+half-open convention.
+
+\begin{lemma}[Word detectors and two guards]
+\label{lem:core06-word-guards}
+For \(1\le a<b\), a prescribed legal word on \([a,b)\)
+has a detector on \((nE_b,nE_{b-1})\bmod1\) given by the
+image of a parallelogram under reduction modulo \(\mathbb Z^2\).
+Its area is \(O(q_a/q_b)\), and for the zero word it is
+\(\asymp q_a/q_b\). The edge directions have a uniform
+positive angle of transversality. There is also a detector
+for the full low word below \(b\) being \(<q_{a-1}\), of
+area \(\asymp q_{a-1}/q_b\) and the same directions.
+
+If \(a<\ell<c<d'<u<b\), one may discard at most four
+words on \([\ell,c)\) and four on \([d',u)\) so that a
+displacement \(L+H\), with \(|L|<q_{\ell-1}\) and
+\(\|H\alpha\|<e_u\), preserves the digits in \([c,d')\)
+at every remaining nonnegative integer with nonnegative
+final argument. The same discarded words work for both
+signs. Differences of two legal words with zero digits
+on \([a,b)\) furnish such displacements when
+\(q_{\ell-1}>q_a\) and \(e_u>e_{b-1}+e_b\).
+\end{lemma}
+
+\begin{proof}
+Fix the digits on \([a,b)\). The possible lower values
+constitute one interval of \(q_a\) or \(q_{a-1}\) integers,
+according as its lowest prescribed digit is submaximal or
+maximal. Hence the admissible \(V<q_b\) for that word are
+consecutive, and all have the same depth-\(b\) tail
+\(\mathcal J_b(\iota)\). Map
+\([V-\tfrac12,V+\tfrac12)\times\mathcal J_b(\iota)\) by
+\[
+ (x,y)\longmapsto x(E_b,E_{b-1})+y(q_b,q_{b-1})
+             \pmod{\mathbb Z^2}.
+\]
+This factors through \((x,\alpha x+y)\) and the unimodular
+matrix with rows \((-p_b,q_b),(-p_{b-1},q_{b-1})\).
+Equal images have \(x\) coordinates differing by an integer.
+The two strip coordinates \(x-V\) and \(x'-V'\) then agree,
+so the second-coordinate equality is exactly
+\(V\alpha+y\equiv V'\alpha+y'\pmod1\).
+The true cylinder interiors are disjoint, and the labels
+therefore coincide away from boundaries. Thus the image has
+the same area as its lift. At an orbit point \(n=V+H\),
+the point represented by \((n,0)\) also has a representative
+\((V,y)\) with \(y\equiv H\alpha\), precisely in the true
+cylinder of \(V\). This proves the detection assertion.
+The consecutive rectangles make a single parallelogram.
+For the extra strip use \(0\le V<q_{a-1}\), where
+the depth-\(b\) flag is zero. The determinant identity
+\(q_b e_{b-1}+q_{b-1}e_b=1\) gives the area bounds and
+transversality. In fact the norms of the two generating
+vectors have product at most \(2q_be_{b-1}\le2\).
+
+Fix a high word from \(c\) onward. Its possible low values
+are one interval of length \(q_c\) or \(q_{c-1}\). Partition
+this interval by the word on \([\ell,c)\). Each child has
+length at least \(q_{\ell-1}\), and its relative position
+depends only on the parent type. Remove the first and last
+child of each type. Adding \(L\) to a retained point stays
+in its high-word interval and keeps the intermediate
+integer nonnegative. Next, in a depth-\(d'\) true circle
+cylinder, partition into its depth-\(u\) children. Each has
+length at least \(e_u\), and the relative list of children
+depends only on the last-digit positivity of the parent.
+Remove the two extreme children of each type. Adding
+\(L\) has left this word unchanged. The \(H\) shift now
+stays in the depth-\(d'\) cylinder, so the required digits
+are unchanged. The same distance margins work with either
+sign. For two words with zero on \([a,b)\) the difference
+below \(a\) is \(<q_a\) in absolute value. The high part
+has a real angular lift bounded by
+\(\sum_{j\ge b}a_{j+1}e_j=e_{b-1}+e_b\).
+\end{proof}
+
+\subsection{Positive geometric kernels}
+
+We use \(\|h\alpha\|\ge |h|^{-1}T^{-o(1)}\) for nonzero
+integer heights \(T^{O(1)}\). The same bound holds for the
+error ratio \(e_b/e_{b-1}\) at depths \(b=O(\log T)\).
+To see both, use the best-approximation inequality up to
+the two convergents straddling \(|h|\), for the original
+continued fraction or the corresponding complete-quotient
+tail. Their indices in the original fraction are \(O(\log T)\)
+by Fibonacci growth, and the largest intervening partial
+quotient is \(T^{o(1)}\). This also gives consecutive ratios
+\(T^{o(1)}\) at every denominator of polynomial height and
+\(e_{b-1}\asymp q_b^{-1}\).
+
+Write \(G_K(t)=\min(1,1/(K\|t\|))\) with \(G_K(0)=1\).
+An interval of at most \(O(K)\) consecutive integers
+has exponential sum at frequency \(t\) bounded by
+\(O(KG_K(t))\), uniformly in its start and length.
+For a progression of such points in a fixed-dimensional
+torus and a transverse parallelotope test, normalized by \(K\),
+the parallelotope discrepancy inequality
+\cite[Theorem~3.13]{dms-fibonacci} gives error \(O(H^{-1})\)
+plus a weighted sum of \(G_K(t_{\mathbf h})\) over nonzero
+vectors \(|\mathbf h|\ll H\). The main term is the test
+volume times the actual sample length divided by \(K\).
+The weights have sum \(O(\log^j(2H))\) in dimension \(j\).
+Indeed the map of frequency vectors to their scalar products
+with the unit edge directions has uniformly bounded inverse.
+There are \(O_j(1)\) lattice points in each unit bin of the
+scalar products, and the weight is bounded by a product of
+one-dimensional reciprocal weights. This works for the
+detectors above and their fixed-dimensional products with an
+interval. All the inequalities hold for arbitrary translated
+tests and starts, including the half-open convention by
+one-sided approximation. The kernel for each frequency can
+therefore be averaged before summing the weights.
+
+\begin{lemma}[Rotation and square averages]
+\label{lem:core06-rotation}
+All integer multipliers and geometric cutoffs are of polynomial
+height in \(T\). For a nonzero integer \(A\), a translated
+integer interval of length \(S\), and any angular translate,
+\[
+ \mathbb E_{n\in J_S}G_K(nA\alpha+\gamma)
+     \ll T^{o(1)}\left(\min(S,T)^{-1}+|A|/K\right).
+ \tag{6.1}\label{eq:core06-integer-spacing}
+\]
+Consider labels \(v\in[D,C D]\) with multiplicity at most
+\(T^{o(1)}\) for a fixed \(C\). Put \(S_*=\min(M,T)\).
+With denominator \(D\) for the label average, one has
+\[
+ \begin{aligned}
+ \frac1D\sum_v \mathbb E_{m\in J_{M,v}}G_K(vmA\alpha+\gamma_v)
+ \ll{}& T^{o(1)}\bigl(K^{-1}+H^{-1}+D^{-1}+S_*^{-1}\\
+       &\hspace{28mm}+\sqrt{H|A|/(DS_*)}\bigr).
+ \end{aligned}
+ \tag{6.2}\label{eq:core06-rotation-average}
+\]
+Here the intervals \(J_{M,v}\) of length \(M\), their starts
+and the translates \(\gamma_v\) may depend on \(v\).
+For fixed \(d\in[D,2D)\) the pointwise bound in place of
+\eqref{eq:core06-rotation-average} is
+\(T^{o(1)}(K^{-1}+H^{-1}+DH|A|/M)\).
+For a full dyadic block of positive integers and \(r\ge1\),
+\[
+\begin{aligned}
+ \frac1D\sum_{D\le d<2D}G_K(d^2rA\alpha)
+     &\ll T^{o(1)}(D^{-1}+Dr|A|/K),\\
+ \left|\frac1D\sum_{D\le d<2D} e(A\alpha d^2)\right|
+     &\ll T^{o(1)} (|A|/D)^{1/2}.
+\end{aligned}
+ \tag{6.3}\label{eq:core06-square-kernels}
+\]
+The same positive kernel estimates apply to subsets of the
+blocks with the original denominator.
+\end{lemma}
+
+\begin{proof}
+In a block of at most \(S_*=\min(S,T)\) consecutive indices,
+the rotation points for \eqref{eq:core06-integer-spacing}
+are \(T^{-o(1)}/(S_*|A|)\)-separated. Counting points in
+an arc of radius \(t\) and summing dyadic radii from \(K^{-1}\)
+gives the stated bound. For \(S>T\), use blocks of length
+comparable to \(T\), with a short last block merged into its
+predecessor. For the first square bound replace the rotation
+labels by \(d^2\), whose differences have height \(O(D^2)\).
+Their circle spacing is \(T^{-o(1)}/(D^2r|A|)\), and division
+by \(D\) gives the bound.
+
+If \((a,q)=1\) and \(|u-a/q|\le q^{-2}\), then
+\[
+ \sum_{d\le C D}\min(Y,\|du\|^{-1})
+       \ll_C(D/q+1)(Y+q\log(2q)).
+ \tag{6.4}\label{eq:core06-rational-spacing}
+\]
+In each block of \(\le q\) consecutive indices the points
+are within distance \(1/q\) of a translate of distinct
+mesh points \(i/q\). Ordering by distance to zero proves the
+estimate, including truncation \(Y\) at zero.
+
+For \eqref{eq:core06-rotation-average}, first divide the
+\(m\)-interval into blocks of length \(S\asymp S_*\).
+At fixed \(v\) the bounded variation of \(G_K\), whose Haar
+mean is \(O(\log(2K)/K)\), reduces the estimate to
+one-dimensional Erd\H{o}s--Tur\'an at height \(H\).
+For \(j\le H\) choose a reduced Dirichlet approximation
+for \(u=jA\alpha\) with \(q\le (j|A|DS)^{1/2}+1\).
+The finite-height lower bound gives
+\(q\ge T^{-o(1)}(DS/(j|A|))^{1/2}\).
+On using \eqref{eq:core06-rational-spacing} with \(Y=S\)
+and dividing by \(DS\), its four terms are bounded by
+\[
+ T^{o(1)}\left(\sqrt{j|A|/(DS)}+D^{-1}+S^{-1}\right).
+\]
+Summing with weights \(1/j\) proves the estimate uniformly
+over the blocks and starts. The pointwise version uses
+\(\|jdA\alpha\|^{-1}\ll jD|A|T^{o(1)}\) directly in
+the same Erd\H{o}s--Tur\'an inequality, on the whole interval.
+In particular no frequency height grows with \(M/T\).
+For the last line of \eqref{eq:core06-square-kernels},
+expand the square and use the geometric sum in \(d\)
+for each difference of size \(\le D\). The result before
+normalization is at most
+\(D+O(\sum_{h\le D}\min(D,\|2hA\alpha\|^{-1}))\).
+A Dirichlet denominator \(q\le D+1\) for \(2A\alpha\)
+satisfies \(q\ge T^{-o(1)}D/(2|A|)\).
+Equation~\eqref{eq:core06-rational-spacing} bounds this by
+\(T^{o(1)}D|A|\).
+\end{proof}
+
+\begin{lemma}[Frequencies from convergent errors]
+\label{lem:core06-error-kernels}
+For \(|h_1|,|h_2|,|\ell|\ll H\) set
+\[
+ \omega=h_1E_b+h_2E_{b-1}+\ell\alpha,\qquad
+ A_b(h_1,h_2,\ell)=h_1q_b+h_2q_{b-1}+\ell .
+\]
+Thus \(\omega\equiv A_b\alpha\pmod1\) exactly. If
+\(H^2\le q_bT^{-\epsilon}\) for fixed \(\epsilon>0\),
+\(A_b\) vanishes only on the zero vector at these heights.
+For a nonzero pure error frequency (\(\ell=0\)),
+\[
+ \frac{T^{-o(1)}}{Hq_b}\ll|\omega|\ll H/q_b .
+\]
+For \(V\ge1\),
+\[
+ \mathbb E_{m\in J_S}G_K(mV\omega+\gamma)
+ \ll T^{o(1)}
+        \left(K^{-1}+\frac{Hq_b}{KSV}+\frac{VH}{q_b}+S^{-1}\right)
+ \tag{6.5}\label{eq:core06-pure-rotation}
+\]
+For \(\ell\ne0\) and
+\(V^2H^4\le q_bT^{-\epsilon}\) the same average is
+\[
+ \ll T^{o(1)}(K^{-1}+H^{-1}+VH^2/S).
+ \tag{6.6}\label{eq:core06-mixed-rotation}
+\]
+All translates and starts are allowed.
+\end{lemma}
+
+\begin{proof}
+For a pure nonzero vector use the lower bound for the
+complete-quotient ratio in the real expression for
+\(\omega\). Coprimality rules out \(A_b=0\) in the
+pure case at the stated heights. Otherwise \(A_b=0\)
+would give \(\|\ell\alpha\|\ll H/q_b\), excluded by
+the finite-height bound. In the pure case a real
+interval count bounds the number with
+\(\|mV\omega+\gamma\|\le t\) by
+\(O((SV|\omega|+1)(1+t/(V|\omega|)))\).
+Dyadic radii give \eqref{eq:core06-pure-rotation}.
+In the mixed case, for \(1\le j\le H\) the perturbation
+\(O(jVH/q_b)\) in \(jV\omega\) is smaller than half the
+lower bound \(T^{-o(1)}/(jVH)\) for \(\|jV\ell\alpha\|\).
+Apply one-dimensional Erd\H{o}s--Tur\'an and bounded
+variation of the kernel to get \eqref{eq:core06-mixed-rotation}.
+\end{proof}
+
+Two further bounds concern a real, nonzero \(r\omega\).
+For \(0<t\le1/2\), monotonicity on \([D,2D)\) gives
+\[
+ \#\{d\in[D,2D):\|d^2r\omega\|\le t\}
+ \le (2+3D^2r|\omega|)\bigl(1+t/(Dr|\omega|)\bigr).
+ \tag{6.7}\label{eq:core06-real-squares}
+\]
+The image has length \(3D^2r|\omega|\), so it meets at most
+\(2+3D^2r|\omega|\) of the radius-\(t\) intervals centered
+at integers. The derivative on each inverse interval has
+absolute value at least \(2Dr|\omega|\).
+Also, if \(f(t)=c t^2\) and \(\lambda_2=2|c|>0\), then
+\[
+ \left|\frac1D\sum_{D\le d<2D}e(f(d))\right|
+       \ll \lambda_2^{1/2}+D^{-1}\lambda_2^{-1/2}.
+ \tag{6.8}\label{eq:core06-second-derivative}
+\]
+For \(\lambda_2\ge1\) use the trivial bound. Otherwise put
+\(u=\sqrt{\lambda_2}/10\). The first differences
+\(f(d+1)-f(d)\) form a monotone progression of step
+\(\lambda_2\) in absolute value. There are
+\(O((1+D\lambda_2)(1+u/\lambda_2))\) indices within \(u\)
+of an integer. On each of the \(O(1+D\lambda_2)\) other
+blocks the differences lie in \([j+u,j+1-u]\). Summation
+by parts using \(1/(1-e(f(d+1)-f(d)))\) bounds the exponential
+sum on the block by \(O(u^{-1})\). Indeed this reciprocal
+has constant real part and monotone imaginary part on the
+specified range, with magnitude \(O(u^{-1})\).
+The sum of these bounds is \(O(D\sqrt{\lambda_2}
++\lambda_2^{-1/2})\).
+
+\begin{lemma}[Conditioning and the final angular sample]
+\label{lem:core06-conditioning}
+Let \(E\) be a mask of target mass \(v>0\), and let \(\pi\)
+be an angular coordinate. Suppose the empirical and target
+measures differ by at most \(\Delta\) on all
+\(E\cap\pi^{-1}(I)\), including \(I=\mathbb T\). The
+conditional laws of \(\pi\) differ by at most
+\(2\Delta/v\) on intervals. In a product of conditional
+laws, replacements in a test of coordinate variations \(V_i\)
+cost \(O(\sum_i V_i\Delta_i/v_i)\).
+
+If \(q\) equally weighted starting points \(x_j\) are
+\(s_0\)-separated and \(Y\) is any common independent translate,
+then every \(H:\mathbb T\to[0,1]\) of Lipschitz constant \(L_0\)
+satisfies
+\[
+ \mathbb E_Y\,\frac1q\sum_j H(x_j+Y)
+ \ll \left(\frac{L_0+s_0^{-1}}q \int_{\mathbb T}H^2\right)^{1/3}.
+ \tag{6.9}\label{eq:core06-separated-samples}
+\]
+The estimate is uniform when all \(x_j\) have any additional
+common translate.
+\end{lemma}
+
+\begin{proof}
+If \(v'\) is the empirical mass and \(P(I),P_0(I)\)
+are the conditional probabilities, write
+\[
+ v(P(I)-P_0(I))
+ =v'P(I)-vP_0(I)+(v-v')P(I).
+\]
+Both terms on the right have magnitude at most \(\Delta\),
+also for an arbitrary probability law when \(v'=0\).
+One-dimensional bounded variation and telescoping give the
+product version. For the second estimate fix \(Y\), put
+\(h_j=H(x_j+Y)\), and take disjoint arcs of radii
+\(h_j/[4(L_0+s_0^{-1})]\) around the sample points.
+On each such arc \(H\ge3h_j/4\). Hence
+\(\sum_j h_j^3\ll (L_0+s_0^{-1})\int H^2\),
+and H\"older bounds \(q^{-1}\sum_j h_j\).
+The bound is uniform in \(Y\), so averaging completes the proof.
+\end{proof}
+
+\subsection{Unit progressions and removal of the digit windows}
+
+\begin{proof}[Proof of Theorem~\ref{thm:core06-full-square}]
+Interchange the two variables if necessary so that \(P=T\le M\).
+Consider \(D\le d<2D\) with \(D\le T^\eta\) on a dyadic
+block, and normalize averages of its retained moduli by \(D\).
+For \(x=\log D/\log T\), choose
+\[
+ \begin{gathered}
+ \rho=\frac{1-\eta}{100},\quad \delta=\rho/1000,\quad
+ b_*=2x+5\rho,\\
+ R=\lfloor T^\rho\rfloor,\quad B_H=\lfloor T^{3\rho}\rfloor,
+ \quad B_L=\left\lfloor\frac{T^{1-\rho}}{2D}\right\rfloor .
+ \end{gathered}
+\]
+Set \(Q=q_\nu=T^{\delta+o(1)}\) and
+\(q_\lambda=DT^{1+\rho+\zeta+o(1)}\), choosing the closest
+available denominator at each target scale.
+Use \(k_H=\lceil(1+\eta+\rho)/\delta\rceil+1\) equal windows
+in denominator exponents between \(b_*\) and
+\(1+x+\rho+\zeta\), then
+\(k_L=\lceil(2\eta+5\rho)/\delta\rceil+1\) equal windows
+between \(16\delta\) and \(b_*\), then one window from
+\(16\delta\) to \(\delta\). They are taken in descending order.
+Set \(k=k_H+k_L+1\), \(s=k+1\), and choose
+\(0<\zeta<\min(\delta/100,\sigma_s\delta/4)\). All early
+widths \(w\) are at most \(\delta\) and bounded below
+in terms of \(\eta\). Indeed the high range has width
+\(1-x-4\rho+\zeta\ge96\rho\), and the early low range
+has width at least \(5\rho-16\delta\).
+For each window \([c,e)\) in digit positions choose the
+augmented window \([a,b)\) by extending each endpoint
+by \(\zeta\) in denominator exponents. Denominator rounding
+costs \(o(1)\) uniformly in the exponents, so the extensions
+contain arbitrarily many positions. In these windows all
+cutoffs are at most \(DT^{1+\rho+2\zeta+o(1)}\).
+
+\paragraph{The first difference on a unit progression.}
+Write \(S_d\) for the sum in the theorem and
+\(E_d=|S_d|/(MP/d)\). Cauchy--Schwarz in \(p\) removes
+\(A_{p,d}\). For each eligible \(p\), the \(m\)-sum is
+supported on a single progression of step \(d\). Pad each
+index interval to length \(W=\lceil M/d\rceil+2\), using
+zeros. Ordinary van der Corput with shifts \(dr\) in the
+original variable, \(1\le r<R\), has the same real
+correlation weights \(1-r/R\) for every \(p\).
+Interchange \(p,m\) in each correlation before taking
+absolute values, then use
+\(|B_{m+dr,d}\overline{B_{m,d}}|\le1\).
+For fixed \(d,m,r\), the \(p\)-sum is in
+\(p\equiv a_d\overline m\pmod d\); it is zero for nonunit
+\(m\). Its support is an interval in that progression
+because both product restrictions are intervals.
+Writing \(K_p=T/d\), the diagonal gives \(O(R^{-1})\)
+in \(E_d^2\); the correlation factor is \(O(TW/R)\)
+before division by \((MP/d)^2\). Thus the remaining
+quantity is bounded by the mean over \(m\sim M,\ 1\le r<R\)
+of the absolute \(p\)-correlation normalized by \(K_p\).
+
+For fixed \(p\), an \(m\)-sample can change the high word
+from \(\lambda\) onward only on crossing a boundary of a
+high-word interval. Such intervals have lengths
+\(q_\lambda\) or \(q_{\lambda-1}\), by the low-word
+description in Lemma~\ref{lem:core06-word-guards}.
+Each of the two integer legs \(n=pm\) and \(N-n\)
+has \(O(pM/q_{\lambda-1}+1)\) possible boundaries.
+Each boundary is crossed by \(O(r+1)\) of the \(m\)-samples
+of step \(d\). Normalizing their total over \(p,m\) gives
+\[
+ O\!\left(TdR/q_{\lambda-1}+dR/M\right)
+             =O(T^{-\zeta+o(1)}) .
+\]
+Consequently the upper digits cancel, leaving the same
+\(F_{\lambda,U}\) on each of the two multiplicative
+arguments, with \(U=N\alpha\bmod1\). The remaining
+twist is \(e(\xi_d pdr)\). All errors so far are uniform
+in the target, residue and interval.
+
+\paragraph{Shift sets and simultaneous cancellation.}
+In a high window let \(\mathcal K\) consist of integers
+\(0\le h<B_H\) for which the full low word of \(dhm\)
+below \(b\) is \(<q_{a-1}\). Its true one-detector Haar
+mass is \(\beta\asymp q_{a-1}/q_b\).
+One has \(d^2hr\le 4D^2T^{4\rho}\); this is
+\(<q_a-q_{a-1}\) because
+\(q_a-q_{a-1}\ge q_{a-2}\) and
+\(b_*-\zeta>2x+4\rho\). The addition of \(d^2hr\)
+to the low part of \(dhm\) therefore stays below
+\(q_a\). The upper part can be reattached at the zero
+digit \(b-1\), so both \(dhm\) and \(dh(m+dr)\)
+have zero on \([a,b)\). In a low window, including
+the last, take \(0\le h<B_L\) with the two actual zero
+words in \([a,b)\). Their joint test in the product of
+the two detector tori has Haar mass \(\beta^2\) with
+\(\beta\asymp q_a/q_b\). This mass is a target for
+averaged discrepancy. No individual \((d,m,r)\) is
+assumed to have the product mass. All shift sets contain
+zero, and \(B_H,B_L=o(K_p)\).
+
+For a function \(x_t\) supported on an index interval \(J\),
+and a finite nonempty \(\mathcal K\), apply Cauchy--Schwarz
+to the exact shifted sum over all integers of
+\(\mathbb E_{h\in\mathcal K}x_{t+h}\), extended by zero.
+Its support has length at most \(|J|+\operatorname{diam}\mathcal K\),
+and expansion gives
+\[
+ |\textstyle\sum_t x_t|^2
+ \le (|J|+\operatorname{diam}\mathcal K)
+       \mathbb E_{h,h'\in\mathcal K}
+          \sum_t x_{t+h}\overline{x_{t+h'}} .
+\]
+Apply this in the \(p\)-index for each window, with two
+independent choices \(h_i,h_i'\) in its shift set.
+The support at every iteration is an intersection of
+translates of progression intervals and its length is
+\(\le K_p+O(1)\) in index coordinates. The physical
+increments in \(p\) are \(d(h_i-h_i')\). All resulting
+arguments at supported vertices and their reflections
+are nonnegative. The diameter factors divided by \(K_p\)
+are bounded. After the first \(p\)-difference the twist is
+a constant of modulus one, and the subsequent differences
+cancel it. Jensen can be used at every iteration on the
+same \(d,m,r\) measure and the new uniform shift choices.
+
+For each window the integer displacement between its
+paired vertices has low part of absolute value \(<q_a\)
+and high lift of absolute value at most \(e_{b-1}+e_b\)
+in each multiplicative leg. Its reflected displacement
+has the opposite signs. Use Lemma~\ref{lem:core06-word-guards}
+with \(\ell=a+6,\ u=b-6\), which give margins
+\(q_{\ell-1}>q_a\) and \(e_u>e_{b-1}+e_b\).
+For large \(T\) these positions lie on the correct sides
+of the unaugmented window. The exceptional words have
+detector area \(T^{-\zeta+o(1)}\), using the six-position
+loss and the adjacent ratio bound. For every fixed choice
+of the shifts each vertex has a step \(\pm dm\) or
+\(\pm d(m+dr)\) in the progression index. Its initial
+point may depend on all the outside variables. The guard
+discrepancy below is uniform in this initial point and in
+all shorter supported intervals. It bounds the errors even
+under the selected shift laws. At every vertex outside
+the union of the guard exceptions the digits in each
+window cancel along its assigned edge. Thus one may
+replace the cube on the entire supported progression
+interval by the cube involving only \(F_{\nu,U}\), at
+cost at most twice the union count. The subsequent Haar
+test still uses that original interval.
+
+\paragraph{Guard bounds.}
+Write \(K_*=T/(2D)\), a common lower bound for \(K_p\).
+Use height \(H_g=T^{\ell_g}\) with \(\ell_g=\delta/10\).
+For a guard at depth \(b\), a nonzero frequency is pure and
+has integer coefficient \(A_b(h_1,h_2,0)\) of magnitude
+\(O(H_gq_b)\). At \(q_b\le T^{(1+x)/2}\) use
+\eqref{eq:core06-rotation-average} with \(K=K_*\) and
+\(H=H_g\). Its square-root exponent is at most
+\(\ell_g-(1+x)/4\). If \(x<\ell_g\), instead use the
+pointwise term \(DH_g^2q_b/M\), of exponent at most
+\(x+2\ell_g+(1+x)/2-1\). In both cases the error is
+\(O(T^{-\ell_g+o(1)})\).
+Above the split use \eqref{eq:core06-pure-rotation} with
+\(V=d\), \(S\asymp M\). Its middle terms have exponents
+at most \(x+\ell_g-(1+x)/2\) and
+\(x+\rho+2\zeta+\ell_g-1\), using the full top cutoff.
+Both are below \(-\ell_g\). The bounds apply also to
+the second leg, by translating the \(m\)-interval at each
+fixed \(d,r\). Reversing the sign of the progression has
+no effect. Over \(O_k(1)\) guard tests and vertices this
+gives a total \(O_k(T^{-\zeta+o(1)}+T^{-\ell_g+o(1)})\).
+
+\paragraph{Two-angle bounds, including the zero-sum coefficients.}
+For the base angles and the last direction use
+\(H_0=T^{\rho/4}\) and a common normalization \(K\),
+equal to \(K_*\) at the base or \(B_L\) for the last
+shift. The frequency is
+\[
+       \bigl(d(\ell_1+\ell_2)m+d^2\ell_2r\bigr)\alpha .
+\]
+The pair \((0,0)\) is the Haar main term.
+If \(\ell_1+\ell_2\ne0\), the pointwise outer-rotation
+bound in Lemma~\ref{lem:core06-rotation} gives
+\(T^{o(1)}(K^{-1}+H_0^{-1}+DH_0^2/M)\), adequate since
+\(x+3\rho/4<1\). If \(\ell_1+\ell_2=0\) then
+\(\ell_2\ne0\) and \(r\ge1\), so the surviving coefficient
+of \(d^2\) is nonzero. When \(D<T^\rho\), use
+\eqref{eq:core06-integer-spacing} over \(r\) with coefficient
+\(d^2\ell_2\). When \(T^\rho\le D<T^{3\rho}\), use
+the first bound in \eqref{eq:core06-square-kernels}.
+The respective nontrivial terms \(D^2H_0/K\) and
+\(DRH_0/K\) are \(O(T^{-\rho/4})\) in these ranges.
+
+When \(D\ge T^{3\rho}\), let \(H'=T^{\rho/4+\delta}\).
+For \(u_d=d^2\ell_2r\alpha\), the positive kernel is at
+most the indicator \(\|u_d\|\le1/H'\) plus \(H'/K\).
+Use Erd\H{o}s--Tur\'an on the full block for the indicator
+and the second bound of \eqref{eq:core06-square-kernels}
+with \(A=j\ell_2r\) for \(1\le j\le H'\).
+The height is \(O(T^{3\rho/2+\delta})\).
+The resulting exponent is at most
+\(-3\rho/4+\delta/2\), and \(H'/K\ll T^{-\rho/4}\).
+All these bounds give mean discrepancy
+\(T^{-\rho/4+o(1)}\). The argument uses positive majorants
+before the complete quadratic sum. Thus neither a
+modulus-dependent phase factor nor a modulus-dependent
+subset is inside that quadratic sum.
+
+\paragraph{High-window bounds.}
+For the high safe strip and its first angle apply the
+three-dimensional test to
+\((hdmE_b,hdmE_{b-1},hdm\alpha)\).
+The slope is \(dm\omega\) in the shift \(h\), with
+\(\omega=h_1E_b+h_2E_{b-1}+\ell\alpha\) and height
+\(H=T^{\rho/2}\). Use \(K=B_H\), \(S\asymp M\),
+\(V=d\) in Lemma~\ref{lem:core06-error-kernels}.
+For a mixed slope, \(2x+2\rho<b_*-\zeta\) ensures
+the perturbation condition, and \(dH^2/M\ll T^{-\rho/2}\).
+For a pure slope the middle exponents in
+\eqref{eq:core06-pure-rotation} are at most
+\(-3\rho/2+2\zeta\) and \(x+\rho/2-b_*+\zeta\).
+The mean discrepancy is therefore \(T^{-\rho/2+o(1)}\).
+
+\paragraph{Early low-window bounds.}
+Here the five-coordinate test is the two zero detectors
+and one angular interval, all tested on the same shift \(h\):
+\[
+ (hdmE_b,hdmE_{b-1},
+      hd(m+dr)E_b,hd(m+dr)E_{b-1},hdm\alpha).
+\]
+For the two error vectors \(\mathbf h,\mathbf h'\) and
+the angular coefficient \(\ell\), the slope is exactly
+\((dm A_1+d^2r A_2)\alpha\bmod1\), where
+\[
+  A_1=A_b(\mathbf h+\mathbf h',\ell),\qquad
+  A_2=A_b(\mathbf h',0).
+\]
+Use \(q_b=T^{b_0+\zeta+o(1)}\), \(16\delta\le b_0\le b_*\),
+\(u_0=\min(b_0/4,\rho/4)\), \(H=T^{u_0}\), and \(K=B_L\).
+At this height \(A_b\) is injective at zero by
+Lemma~\ref{lem:core06-error-kernels}, since \(2u_0<b_0\).
+In a nonzero Fourier vector, \(A_1=0\) therefore forces
+\(\mathbf h+\mathbf h'=0,\ell=0\), with \(A_2\ne0\).
+The carriers are determined by the Fourier vector and the
+block cutoffs, independently of \(d,m,r\) and the target.
+
+For \(A_1\ne0\) and \(x\ge\rho\) use
+\eqref{eq:core06-rotation-average}; its square-root term
+saves \(T^{-u_0}\) since \(b_0+4u_0+\zeta<1+x\).
+In fact \(b_0\le2x+5\rho\) gives the stronger sufficient
+inequality \(x+6\rho+\zeta<1\).
+For \(x<\rho\) the pointwise rotation suffices, as
+\(b_*\le7\rho\).
+
+When \(A_1=0\) write
+\(\omega=h_1'E_b+h_2'E_{b-1}\), so
+\(A_2\alpha\equiv\omega\) with
+\(T^{-o(1)}/(Hq_b)\ll|\omega|\ll H/q_b\).
+At \(x<\rho\) use \eqref{eq:core06-integer-spacing}
+in \(r\), giving
+\(T^{o(1)}(R^{-1}+D^2Hq_b/K)\).
+At \(\rho\le x\le5\rho\) the first square bound in
+\eqref{eq:core06-square-kernels} gives
+\(T^{o(1)}(D^{-1}+DRHq_b/K)\).
+The second term is adequate since
+\(4x+(15/2)\rho+\zeta<1\).
+For \(x>5\rho\), the following ranges overlap.
+
+\begin{itemize}
+\item If \(b_0\le x-5\rho/2\), test the arc of
+radius \(1/H'\) with \(H'=T^{u_0+\delta}\), as for the
+two-angle bound. Here \(A=jrA_2\), of height at most
+\(T^{2u_0+\delta+\rho+b_0+\zeta+o(1)}\).
+The quadratic Weyl bound has exponent at most
+\(u_0+\delta/2-3\rho/4+\zeta/2<-u_0\).
+The complement of the arc costs \(H'/K\ll T^{-u_0}\).
+
+\item If \(2\rho+2\delta<b_0<2x-\rho\), use the same
+arc and \eqref{eq:core06-second-derivative} with
+\(f(t)=jr\omega t^2\). Now \(u_0=\rho/4\), and
+\[
+ T^{-u_0-b_0-\zeta-o(1)}
+    \ll 2jr|\omega|\ll T^{2u_0+\delta+\rho-b_0+o(1)} .
+\]
+The two exponents in the second-derivative bound are at
+most \(-u_0-\delta/2+o(1)\) and
+\(-3\rho/8+\zeta/2+o(1)\), both adequate. The arc
+complement has the same bound \(O(T^{-u_0})\).
+
+\item If \(b_0\ge x+2\rho\), sum dyadic arcs using
+\eqref{eq:core06-real-squares}. The mean is bounded by
+\[
+ T^{o(1)}(D^{-1}+DRH/q_b+Hq_b/(KD^2)+K^{-1}).
+\]
+The second term uses \(b_0\ge x+2\rho\), and the third
+uses \(b_0\le2x+5\rho\) and \(x+6\rho+2u_0+\zeta<1\).
+Both save \(T^{-u_0}\).
+\end{itemize}
+
+The lower overlap follows from \(x-5\rho/2>2\rho+2\delta\),
+and the upper one from \(2x-\rho>x+2\rho\).
+The preceding positive bounds give mean discrepancy
+\(T^{-u_0+o(1)}\) for every early low-window test.
+
+\paragraph{The base Haar integral.}
+Let \(F=F_{\nu,U}\) and write
+\(\Delta_v f(y)=f(y+v)\overline{f(y)}\).
+For fixed mask choices the cube in the two base angles
+\(y=pm\alpha\), \(y'=p(m+dr)\alpha\) equals
+\[
+ \overline{\Delta_{v_1}\cdots\Delta_{v_k}F(y)}\,
+           \Delta_{v_1'}\cdots\Delta_{v_k'}F(y').
+\]
+The increments are
+\[
+ v_i=d(h_i-h_i')m\alpha,\quad
+ v_i'=d(h_i-h_i')(m+dr)\alpha .
+\]
+A reversal of the first correlation makes the conjugate
+expression and has the same bounds. The reflection parameter
+is \(U=N\alpha\) in every factor. Each axis has
+\(O_k(Q)\) jumps, because \(Z_\nu\) is constant on each
+of its \(q_\nu\) true cylinders. Split into rectangles
+and apply the two-angle discrepancy bound. Its error in
+mean is \(O_k(Q^2T^{-\rho/4+o(1)})\).
+The supported-length factor of the Haar term is
+\(\le1+O(K_p^{-1})\), and may be bounded by a constant.
+The two Haar integrals factor, and the one in \(y'\)
+has absolute value at most one. Hence it remains to
+bound the average of
+\[
+ \mathcal H(v_1,\ldots,v_k)
+     =\left|\int_{\mathbb T}\Delta_{v_1}\cdots
+                         \Delta_{v_k}F(y)\,dy\right|.
+\]
+This test is bounded by one. Its variation and Lipschitz
+constant in each argument are \(O_k(Q)\), uniformly in
+the others and \(U\). For variation, bound the number
+of jumps before integration in \(y\). For Lipschitz
+continuity, use the \(L^1\) translation bound on
+a bounded step function with \(O(Q)\) jumps in each
+translated copy of \(F\).
+
+\paragraph{Early directions and the true final support.}
+Fix \(d,m,r\) and the second choices \(h_i'\).
+The first choices \(h_i\) have independent conditional
+laws, one for each actual shift set. An angular translate
+from \(h_i'\) only changes the test interval. For a high
+window, its Haar target is a detector times an independent
+circle interval. Its mass before angular testing is
+\(T^{-w-2\zeta+o(1)}\). For an early low window the target
+has the two detectors times an independent angular interval,
+with total mass \(T^{-2w-4\zeta+o(1)}\) before angular
+testing. Lemma~\ref{lem:core06-conditioning} therefore
+replaces the first \(k-1\) first-leg directions by Haar.
+The errors are linear in the individual discrepancies,
+divided by their target masses and multiplied by \(O_k(Q)\).
+In particular, a very small empirical mask can be charged
+to its whole-mask discrepancy with the same bound.
+
+For the last augmented window \([a,b)\), its one-angle
+support, as an actual set of circle points, is
+\[
+ J_*=\bigcup_{V=0}^{q_a-1}\bigl(V\alpha+\mathcal J_b(0)\bigr).
+\]
+The single common tail \(\mathcal J_b(0)\) occurs because
+digit \(b-1\) is zero in every permitted word. In this
+window test \((hdm\alpha,hd(m+dr)\alpha)\) on
+\((J_*\cap I)\times J_*\). This needs \(O(q_a^2)\)
+rectangles, up to splitting at the origin. The two-angle
+bound and Lemma~\ref{lem:core06-conditioning} replace
+the remaining direction by the normalized restriction
+of Haar measure to a translate of \(J_*\). Its cost is
+\[
+ O_k(Qq_a^2\beta^{-2}T^{-\rho/4+o(1)}),
+ \qquad \beta=|J_*|=T^{-15\delta-2\zeta+o(1)}.
+\]
+All replacements use positive errors on the original
+outer measure. The second choices and the progression
+starts may still vary with the outer variables.
+
+The starting points of these \(q_a\) equal cylinders
+are at least \(e_{a-1}\asymp1/q_a\) apart by best
+approximation. Since \(Q/q_a=T^{\zeta+o(1)}\),
+\eqref{eq:core06-separated-samples} with the common tail
+and Jensen over the \(k-1\) Haar directions give
+\[
+ O_k\!\left(T^{\zeta/3+o(1)}
+   \left(\int_{\mathbb T^k}\mathcal H(\mathbf v)^2\,d\mathbf v
+                                      \right)^{1/3}\right).
+\]
+Indeed \(\mathcal H\) has the required Lipschitz constant
+when the earlier directions are fixed. Opening its
+square, take \(y'-y\) as the extra base difference:
+\[
+ \int_{\mathbb T^k}\mathcal H(\mathbf v)^2\,d\mathbf v
+      =\|F_{\nu,U}\|_{U^{k+1}}^{2^{k+1}} .
+\]
+The assumption in the theorem gives the bound
+\(T^{(\zeta-\sigma_s\delta)/3+o(1)}\).
+
+\paragraph{Normalization and the saving.}
+For reference, the successive positive errors before
+the fixed roots, allowing \(T^{o(1)}\) in each row, are
+\[
+ \begin{array}{c|l}
+ \text{operation} & \text{bound}\\ \hline
+ \text{first difference and high-word truncation}
+                   & T^{-\rho}+T^{-\zeta}\\
+ \text{guard tests}& T^{-\zeta}+T^{-\delta/10}\\
+ \text{base angles}& T^{2\delta-\rho/4}\\
+ \text{high masks} & T^{\delta+w+2\zeta-\rho/2}\\
+ \text{early low masks}&T^{\delta+2w+4\zeta-u_0}\\
+ \text{last mask and angle}&T^{33\delta+4\zeta-\rho/4}\\
+ \text{last circle integral}&T^{(\zeta-\sigma_s\delta)/3}.
+ \end{array}
+\]
+Here \(w\le\delta\) for early masks and \(u_0\ge4\delta\).
+The last window has width \(15\delta\).
+All exponents are strictly negative. Jensen first averages
+\(E_d^2\) over the full modulus block, with \(E_d=0\) for
+discarded moduli. Then each shift iteration squares the
+nonnegative mean on the same outer measure, extended by
+the corresponding two choices. This bounds
+\((D^{-1}\sum_d E_d)^{2^{k+1}}\) by a constant times
+the sum of the displayed powers. The average is thus
+\(O(T^{-c_0})\) for some \(c_0>0\).
+Since \(d\asymp D\), conversion to the original sums
+costs \(MP\) times this normalized average, with no
+additional power of \(D\). Sum the dyadic blocks and
+use \(\tau(d)^B=T^{o(1)}\) to obtain the theorem.
+\end{proof}
+
+\begin{remark}[Scope of the phase input and coefficient normalization]
+The carrier tests distinguish the zero Fourier vector from
+nonzero vectors with one zero carrier. The latter are paid for
+by a real rotation or the surviving quadratic frequency.
+The original digit phase is used in the final Gowers estimate.
+If \(\theta_1=\theta_2=0\) then \(F_{\nu,U}=1\) and that step
+has no saving. The theorem applies to any fixed finite collection
+of admissible phase pairs with common constants obtained by
+taking the minimum of their positive phase exponents. In
+applications where \(T\ge N^{c_*}\) for fixed \(c_*>0\),
+divisor-bounded coefficients at integer arguments of polynomial
+height in \(N\), including the logarithmic von Mangoldt bound,
+may be divided by \(N^{o(1)}=T^{o(1)}\) before the theorem.
+Restoring these factors still leaves a power saving. The
+unit condition is used in the first progression reindexing.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{dms-fibonacci}
+M.~Drmota, C.~M\"ullner and L.~Spiegelhofer,
+\emph{Primes as sums of Fibonacci numbers},
+Mem. Amer. Math. Soc., no. 1537.
+\href{https://arxiv.org/abs/2109.04068v2}{arXiv:2109.04068v2}.
+\end{thebibliography}
+\end{document}
