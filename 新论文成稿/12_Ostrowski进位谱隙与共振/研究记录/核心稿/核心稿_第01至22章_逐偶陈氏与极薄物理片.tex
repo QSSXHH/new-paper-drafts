@@ -102,21 +102,25 @@ The error and threshold can depend on the fixed data.
 \end{theorem}
 
 \begin{proof}
-For a character pair \((\chi_1,\chi_2)\), choose weights
-\(\omega_{a,j}\in\T\) with
+For a character pair \((\chi_1,\chi_2)\), choose position weights
 \(\chi_a(\Omega_{a,j})=\e(\omega_{a,j})\).
-Its recurrence defect at \(j\) is the circle phase of
-\(\chi_a(D_{a,j})\). A nontrivial character supplies a positive
-density of defects bounded away from zero, since both groups
-are finite. Theorem~\ref{thm:core04-marker-decay} gives the
-circular power saving at every fixed order, uniformly in
-the reflection angle. The finite-height condition in
-\eqref{eq:core01-growth} allows the transfers
-in Theorems~\ref{thm:chen-core-strict-type-I},
-\ref{thm:core06-full-square} and \ref{thm:core07-nested-dispersion}.
-Apply Theorem~\ref{thm:core08-digital-chen}, which uses these
-estimates on the original weights and after both actual switches.
-The finite character set makes all errors uniform in the classes.
+When the pair is nontrivial, at least one character gives
+a positive lower density of recurrence defects of size at
+least \(1/|A_a|\). Theorem~\ref{thm:core04-marker-decay} therefore
+provides every uniform Gowers bound in
+Theorem~\ref{thm:core08-digital-chen}.
+
+Let \(C(n)\) indicate the two prescribed values. In its
+character expansion the multiplier of
+\(\chi_1(C_1(n))\chi_2(C_2(N-n))\) is
+\(\overline{\chi_1(u_1)\chi_2(u_2)}/(|A_1||A_2|)\).
+Theorem~\ref{thm:core08-digital-chen} bounds the nontrivial
+terms of \(\sum C(n) S_b^{\rm Ch}(n)\), including both
+switches, by a power saving. Its trivial term supplies
+the asserted coefficient. Lemma~\ref{lem:core08-pointwise}
+passes this signed lower bound to the count, since its losses
+are \(o({\cal L}_{N,g})\). The finite character groups give
+uniformity in the classes.
 \end{proof}
 
 \begin{corollary}[Ordinary digital classes]
@@ -571,7 +575,7 @@ For \(\varepsilon\in\{0,1\}^s\) write
 For every choice of the \(t_j\), all \(Y_\varepsilon\) have
 the physical sign of \(E_p\) and
 \begin{equation}\label{eq:core03-terminal-size}
- \frac{63}{64}e_p\le |Y_\varepsilon|<2(s+2)e_p,qquad
+ \frac{63}{64}e_p\le |Y_\varepsilon|<2(s+2)e_p,\qquad
                   2(s+2)e_p\le e_{w+1}/2 .
 \end{equation}
 
@@ -1059,9 +1063,6 @@ and above \(w\) both legs have identical digits under the pairing.
 This proves the assertion for the full weighted phases at depth \(k\).
 \end{proof}
 
-% Chapter 4 insert after the local four-marker witnesses.
-% This fragment proves the Haar and integer steps from the exact local data.
-% It uses the true cylinder partition and the continuant recurrence.
 
 \subsection{Conditional Haar contraction}
 \label{sec:core04-conditional-marker-contraction}
@@ -3201,9 +3202,6 @@ Restoring these factors still leaves a power saving. The
 unit condition is used in the first progression reindexing.
 \end{remark}
 
-% Core section 7, opening lemma. Uses the rotation and carrier lemmas of
-% chen_core06_full_square_draft.tex. No invocation of an earlier Type II,
-% prime-pair, composite-outer or nested-cofactor theorem.
 \section{Nested cofactor dispersion}
 \label{sec:core07-nested-interface}
 
@@ -3547,9 +3545,6 @@ The threshold errors and \eqref{eq:core07-two-samples}
 give the claimed bound.
 \end{proof}
 
-% Append after 第07章_嵌套余因子开和.tex. This subsection uses the
-% frozen Chapter 6 kernel lemmas and the opened positive means of Chapter 7.
-% All bounds here concern geometric kernels before guard and mask normalization.
 \subsection{Window scales and geometric kernels}
 \label{subsec:core07-all-window-kernels}
 
@@ -5145,20 +5140,6 @@ the proposition remain within the same family.
 
 
 
-% Core section 8 insert. Mathematical baseline: v1.01,
-% cor:chen-full-rosser-digital-chen and eq:chen-weighted-TV.
-% Iwaniec, Acta Arith. 36 (1980), 171--202, doi:10.4064/aa-36-2-171-202.
-% Motohashi, Proc. Japan Acad. 52 (1976), 273--275, doi:10.3792/pja/1195518296.
-% The companion zero-phase lemmas are lem:core08-switch-bv and
-% lem:core08-switch-volume.
-% Replay from the project research-record directory, Python standard library:
-% python -E -s -B -X utf8 check_chen_both_rosser_budget.py
-% python -E -s -B -X utf8 check_chen_full_square_budget.py
-% Both were rerun. The second is the historical .00521 calculation.
-% Audit boundary: the pointwise and rational checks do not certify the
-% fixed-target Type I, reflected Gowers or nested CRT inputs. The Claude
-% v0.37 review used the historical calculation and explicitly left parts
-% of those upstream proofs outside its scope.
 
 \subsection{The two true switches and the Chen bracket}
 \label{sec:core08-chen-budget}
@@ -5394,9 +5375,11 @@ finish the mass bounds.
 \begin{theorem}[Chen transfer for a fixed family of characters]
 \label{thm:core08-digital-chen}
 Let \(g\ge1\), \(A_1,A_2\) and the position weights of the
-observables \(C_a\) be fixed. Assume \(\log a_j=o(j)\)
-and the analytic phase inputs of Sections~5--7 for each
-nontrivial character pair arising from the two observables.
+observables \(C_a\) be fixed with \(\log a_j=o(j)\).
+For each nontrivial character pair and every fixed \(s\ge2\)
+assume \(\sup_{U\in\T}\|F_{j,U}\|_{U^s(\T)}^{2^s}\ll_s
+q_j^{-\sigma_s}\) for some \(\sigma_s>0\), where \(F_{j,U}\)
+is the circle phase of \eqref{eq:core01-circle-phase}.
 For every sufficiently large even \(N\), each admissible
 \(b\bmod g\) and any two specified group values, the number
 of rough representations with prime leg \(p\equiv b\bmod g\)
@@ -7035,12 +7018,6 @@ Thus the exact resonance when \(3\mid h\) can be imposed along with
 all the remaining independent position conditions in the sieve.
 
 
-% Uses the true fixed-power cutoff of Sections 8--10.
-% Comparison with the full proof: v1.01, thm:chen-critical-digit-classes,
-% thm:chen-resonant-lattice, thm:chen-sqrt-log-rare-colors.
-% The long rare-packet transfer thm:chen-v099-long-packet-sieve has
-% a physical lock, primitive reserve and typical-target assumptions.
-% The exact packet thm:chen-v100-conditional-packet uses comparable caps.
 \section{Critical digit moduli with slowly growing caps}
 \label{sec:core11-critical-modulus}
 

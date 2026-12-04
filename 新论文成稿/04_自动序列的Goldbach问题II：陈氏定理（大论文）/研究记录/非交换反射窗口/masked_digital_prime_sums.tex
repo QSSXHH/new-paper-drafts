@@ -1,0 +1,509 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\av}{\mathbb E}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb T}}
+\title{Prime sums with arbitrary low-digit weights\\at the two-thirds scale}
+\newcommand{\rootauthor}{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+  Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+  {\small University of Oxford}}
+\author{\rootauthor}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For any fixed strongly multiplicative digit phase other than an additive
+character, we prove prime cancellation uniformly over every bounded
+weight on the bottom digits. The modulus of the weight can reach
+\(X^{2/3}\) up to logarithmic losses. The proof uses an \(L^1\)
+sampling bound just above the square root for Type I. For Type II,
+the short factor is held fixed while the long factor spreads the
+relative translation of the two upper digit blocks. A finite carry
+argument supplies the requisite cyclic \(U^3\) bound. Under Dirichlet
+GRH the estimate gives binary and ternary full-digit restrictions on
+the two prime summands with a relative exceptional set in each
+prescribed target class.
+\end{abstract}
+
+\section{Statements}
+
+Write \(\ee(x)=\exp(2\pi i x)\). Let \(q\ge2\) be an integer and choose
+\(g(0)=1,\ g(1),\ldots,g(q-1)\) on the complex unit circle. Define
+\(f(n)=\prod_jg(d_j(n))\) from the base-\(q\) digits of \(n\).
+For \(D=q^h,\ h\ge0\), and \(|w|\le1\) on \(\Z/D\Z\), put
+\[
+ V(X;D,w,\alpha)=
+  \sum_{n\le 2X}\Lambda(n) f(n)\,w(n\bmod D)\,\ee(n\alpha).
+\]
+Here and below the prime sum permits real additive twists \(\alpha\).
+Let \(K(t)=\sum_{0\le d<q}g(d)\ee(dt)\) and put
+\[
+ \rho(f)=\min\left\{1-\frac{\sup_t|K(t)K(qt)|}{q^2},
+       \ \max_{0\le x\le 2q-3}
+       \left|1-\frac{f(x)f(x+2)^3}{f(x+1)^3 f(x+3)}\right|^2
+          \right\}.
+\]
+
+\begin{theorem}\label{thm:masked}
+The following conclusions hold uniformly over \(w,\alpha\).
+\begin{enumerate}
+\item If \(D\le X^\theta\) for fixed \(\theta<2/3\), there are positive
+constants \(c,C\), depending on \(q,\theta\), such that
+\[
+       |V(X;D,w,\alpha)|\ll_{q,\theta}
+       X(\log(2X))^C\exp(-c\rho(f)\log X).
+\]
+\item If \(f\) is fixed and \(f(n)\ne\ee(kn/(q-1))\) as a sequence
+for every integer \(k\), then for every \(A>0\) there is \(B>0\)
+such that
+\[
+  D\le \frac{X^{2/3}}{(\log X)^B}
+  \quad\Longrightarrow\quad
+  |V(X;D,w,\alpha)|\ll_{A,f} \frac{X}{(\log X)^A}.
+\]
+\end{enumerate}
+The quantity \(\rho(f)\) is positive exactly under the exclusion
+in part 2.
+\end{theorem}
+
+The estimates control a sum of absolute prime discrepancies over the
+\(D\) lower words. Indeed, for any \(\alpha\), align \(w(r)\) with the
+conjugate phase of the sum on \(n\equiv r\bmod D\). As a consequence,
+the estimates remain uniform with one Fourier coefficient of a
+varying digit modulus. For \(f(n)=\ee(\omega s_q(n))\),
+\[
+                  \rho(f)\gg_q \dist{(q-1)\omega}^{\,2}.
+                  \tag{1}\label{eq:digit-gap}
+\]
+Thus for fixed \(\theta<2/3\) and \(\varepsilon>0\), a digit-sum
+class modulo \(\ell\le(\log X)^{1/2-\varepsilon}\) with
+\((\ell,q-1)=1\) may replace \(f\) after subtracting its density
+\(1/\ell\). The resulting bound is
+\(X\exp(-c_{q,\theta,\varepsilon}(\log X)^{2\varepsilon})\), with the
+implicit constant allowed to depend on those data.
+
+\section{Digit estimates}
+
+For a power \(L=q^j\) let \(P_L(t)=\sum_{n<L} f(n)\ee(nt)\).
+Then \(P_L(t)=\prod_{i<j}K(q^it)\), so the definition of \(\rho\)
+gives
+\[
+        \|P_L\|_\infty\ll_q L^{1-c_q\rho(f)} .
+        \tag{2}\label{eq:linfty}
+\]
+Both factors in \(K(t)K(qt)\) can have modulus \(q\) only
+when \(g(d)\ee(dt)=g(d)\ee(qdt)=1\) for all \(d\).
+This gives precisely the excluded additive characters.
+
+There is also a number \(\kappa=\kappa(q)>0\), independent of the
+digit phases, such that
+\[
+                       \|P_L\|_1\ll_q L^{1/2-\kappa}.
+                       \tag{3}\label{eq:l1}
+\]
+To see this, put \(T u(y)=q^{-1}\sum_{qx=y}|K(x)|u(x)\) on \(\T\).
+The folded Parseval identity bounds \(\|T^2 1\|_\infty\) by \(q\).
+Equality at \(y\) requires all \(q^2\) moduli
+\(|K(x)K(qx)|\), \(q^2x=y\), to agree, with a nonzero common value.
+In a group \(x=x_0+j/q\), the second modulus is fixed. Equal
+moduli of the \(q\) first factors force the first cyclic
+autocorrelation of \((g(d)z^d)_{0\le d<q}\) to vanish,
+where \(z=\ee(x_0)\). After dividing by \(z^{1-q}\) this says
+\[
+       z^q \sum_{d=0}^{q-2}g(d+1)\overline{g(d)}
+                       + g(0)\overline{g(q-1)}=0.
+\]
+The \(q\) groups have distinct \(z^q\). The last coefficient
+is nonzero, so equality is impossible. Compactness over the
+digit phases and \(y\) gives \(\|T^2 1\|_\infty\le q(1-c_q')\)
+with \(c_q'>0\). Since
+\(\|P_{q^j}\|_1=\int_\T T^j1\), this proves \eqref{eq:l1}.
+
+Define \(\Phi_B(t)=\sum_{n<B}f(n)w(n\bmod D)\ee(nt)\) for aligned
+lengths \(D\mid B\), both powers of \(q\). The factorization
+\(\Phi_B(t)=\Phi_D(t)P_{B/D}(Dt)\) and the identity
+\[
+       \frac1D\sum_{j\bmod D}
+             |\Phi_D((u+j)/D)|^2=\sum_{r<D}|w(r)|^2\le D
+\]
+give
+\[
+                   \|\Phi_B\|_1\ll_q \sqrt B(B/D)^{-\kappa}.
+                   \tag{4}\label{eq:maskedl1}
+\]
+The same digit factorization gives, for \(D\mid C\mid B\) with
+\(B,C\) powers of \(q\),
+\[
+          |\Phi_B(t)|\ll_q (B/C)^{1-c_q\rho(f)}|\Phi_C(t)|.
+          \tag{5}\label{eq:maskedlinfty}
+\]
+
+\begin{lemma}[A finite carry test]\label{lem:carries}
+Let \(f_j\) be the periodic function on \(\Z/q^j\Z\) given by the
+\(j\) lowest digits. With normalized Gowers norms,
+\[
+                  \|f_j\|_{U^3}\ll_q (q^j)^{-c_q\rho(f)}.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(x,h_1,h_2,h_3\) chosen uniformly modulo \(q^j\), read their
+lower digits first. At each digit the eight carries of
+\(x+\sum_i\omega_i h_i\), \(\omega\in\{0,1\}^3\), have
+\(0\le c_\omega\le|\omega|\). Two consecutive zero input digits
+send every carry vector to zero. Each input digit has weight
+\(q^{-4}\). Its unit phase is the alternating product of the
+values of \(g\) on the eight output digits. The \(j\)-step
+average from zero with terminal function \(1\) is
+\(\|f_j\|_{U^3}^8\).
+
+If the third differences with increments \(1,1,1\) are all
+trivial for \(0\le x\le2q-3\), then
+\(f(n)=A^n B^{\binom n2}\) for \(0\le n\le 2q\), by the consecutive
+third-difference recurrence. The relations
+\(f(q+1)=f(q)f(1)\) and \(f(2q)=f(2)\) with \(f(q)=f(1)\)
+give \(B^q=B^{q^2-1}=1\). Hence \(B=1\) and \(A^{q-1}=1\).
+The digit definition extends this character to every \(n\).
+
+Otherwise take an \(x\) maximizing the third-difference term.
+From state zero the three-digit word
+\((x,1,1,1)\) ends at zero, because all eight vertices are at
+most \(2q<q^3\). Its phase \(v\) is the third difference.
+The three-digit zero word has the same endpoint and phase \(1\).
+After a common two-digit zero prefix from any state these two
+paths each have mass \(q^{-20}\), with a common prefix phase.
+The maximum row sum of absolute values for five transitions is
+at most \(1-q^{-20}(2-|1+v|)\). Since
+\(2-|1+v|\ge |1-v|^2/4\), iteration proves the lemma.
+\end{proof}
+
+For \(g(d)=\ee(\omega d)\), the gap in \eqref{eq:linfty}
+is \(\gg_q\dist{(q-1)\omega}^2\) by the triangle inequality
+\(\dist{(q-1)\omega}\le q\dist{t+\omega}+\dist{qt+\omega}\)
+and the geometric sum bound. For \(q\ge3\), the cubic digit
+difference at \(x=q-3\) has phase \(\ee((q-1)\omega)\).
+For \(q=2\), the differences at \(x=0,1\) have respective
+exponents \(-2,3\) in \(\ee(\omega)\). One of their distances
+from \(1\) is at least \(|1-\ee(\omega)|/2\). This proves
+\eqref{eq:digit-gap}.
+
+\section{Type I above the square root}
+
+Use a product range \(n\le 2Z\), with \(D\le Z^{2/3}\), and
+an outer factor \(d\asymp L\le Z^{1/2+\delta}\).
+Here \(\delta>0\) is sufficiently small depending only on \(q\).
+For an arbitrary interval \(I_d\subset[1,2Z]\), the sum over
+\(n\in I_d,\ d\mid n\) is unweighted apart from
+\(f(n)w(n\bmod D)\ee(n\alpha)\).
+A logarithm on the free factor is removed by partial summation.
+Split \(I_d\) into aligned \(q\)-adic blocks, at most \(2q\) of
+each length \(B\). For \(B<Z^{11/12}\) count multiples directly,
+at cost \(O(B+L)\) after summing in \(d\). At greater lengths
+the absolute values in the progression-character expansion
+are \(|\Phi_B(\alpha+a/d)|\), independently of the block's start.
+
+Write \(b=(a,d)\). For fixed \(b\) the reduced fractions are
+distinct with spacing \(\gg (b/L)^2\). For a trigonometric
+polynomial of degree \(B\) and points with spacing \(\Delta\),
+\[
+       \sum_i |P(t_i)|\ll (B+\Delta^{-1})\|P\|_1 .
+\]
+Indeed, on disjoint intervals about the \(t_i\) of length
+\(\ll\min(B^{-1},\Delta)\), compare the point values to the
+local means and integrate \(|P'|\). The derivative inequality
+\(\|P'\|_1\ll B\|P\|_1\) follows by convolution with the
+de la Vall\'ee Poussin kernel of scale \(B\). The corresponding
+square bound follows by comparing \(|P|^2\) in the same way and
+using Parseval on \(P'\).
+
+Fix \(0<\epsilon<\kappa/4\). For \(b\le L Z^{\epsilon/2}/\sqrt B\),
+use the first sampling bound and the weight \(1/d\). The total
+is bounded by
+\[
+ \sum_b O((L/b^2+B/L)\|\Phi_B\|_1)
+     \ll_q (L+\sqrt B Z^{\epsilon/2})\sqrt B(B/D)^{-\kappa}.
+\]
+Here \(B/D\ge Z^{1/4}\). This bound saves a fixed power for
+\(\delta<\kappa/8\).
+For greater \(b\), take \(C_b\) to be the least power of \(q\)
+above \(\max(D,(2L/b)^2)\). Then \(C_b\ll_q B Z^{-\epsilon_1}\)
+for fixed \(\epsilon_1>0\).
+The square sampling bound at length \(C_b\), Cauchy--Schwarz,
+\(\|\Phi_{C_b}\|_2^2\le C_b\), and \eqref{eq:maskedlinfty}
+give a contribution
+\[
+       \ll_q b^{-1} C_b (B/C_b)^{1-c_q\rho(f)}
+       \ll_q b^{-1}B\,Z^{-c'_q\rho(f)} .
+\]
+Summing all groups and block lengths proves the Type I
+bound \(Z(\log(2Z))^C\exp(-c\rho(f)\log Z)\) for outer
+coefficients of modulus at most one. A logarithmic loss permits
+the coefficient truncation in Section~\ref{sec:assembly}.
+
+\section{Type II with a short factor}
+
+Suppose \(m\asymp M,\ n\asymp N,\ MN\asymp Z\), with \(M\) the
+long length and \(N\) a fixed positive power of \(Z\) or larger.
+Include only \(m,n\) coprime to \(q\). Let \(a_m,b_n\) be
+1-bounded and consider the corresponding sum \(S\) of
+\(a_m b_n f(mn)w(mn\bmod D)\ee(\alpha mn)\) on a rectangle.
+
+Apply Cauchy--Schwarz in \(m\) and van der Corput in \(n\)
+with \(1\le r\le R\). The squared normalized sum is bounded
+by \(O(R^{-1}+R/N)\) plus the mean of the absolute \(m\)-correlations
+over \(n,r\). Let \(L\) be the least power of \(q\) above \(MR^2\).
+Truncate the digit phase to modulus \(L\).
+Only products within \(O(MR)\) below a multiple of \(L\)
+can be affected. For \(R^2\ll N\), the number of affected
+integer products is \(O(Z/R)\). Their multiplicities
+are bounded by \(\tau(k)\). The estimate
+\(\sum_{k\le C Z}\tau(k)^2\ll Z(\log(2Z))^3\) and
+Cauchy--Schwarz cost \(O(Z(\log(2Z))^{3/2} R^{-1/2})\) for
+each correlation summed over \(n,m\).
+All statements concern the upper digit phase, since \(D\mid L\).
+
+Choose a power \(H\) of \(q\) such that
+\[
+       2\le H\le N,\qquad B=L/H\ge\max(D,4N).
+       \tag{6}\label{eq:choice}
+\]
+Fix \(n,n+r\) coprime to \(q\) and write \(m=m_0+B m_1\),
+\(0\le m_0<B\). The lower factors are scalars of modulus at
+most one. In the upper group \(\Z/H\Z\) put
+\[
+ v=\lfloor nm_0/B\rfloor,\quad
+ j=\lfloor(n+r)m_0/B\rfloor-v,\quad s=(n+r)n^{-1}\pmod H .
+\]
+After the unit change \(y=nm_1+v\), the upper phase is
+\(F_c(y)=f_{\log_q H}(sy+c)\overline{f_{\log_q H}(y)}\),
+where \(c=(1-s)v+j\).
+Complete the interval in \(m_1\) and the linear additive twist
+against the finite Fourier coefficients. The \(L^1\) norm of the
+interval coefficients with a real linear twist is \(O(\log(2H))\)
+by the geometric sum bound. The interval contains \(O(1+M/B)\)
+integers, and \(H/(M/B)\ll R^2\). Every coefficient of \(F_c\) is bounded
+by its \(U^2\) norm, also after the unit change.
+The resulting normalized correlation is at most
+\[
+       O(R^2\log(2H))\,\frac1B\sum_{m_0<B}\|F_c\|_{U^2}.
+\]
+
+Each \(v\) has at most \(2B/n\) preimages, and \(0\le j\le r\).
+For fixed \(c,j\), the allowable \(v\)'s form one class modulo
+\(H/(r,H)\) or are absent. Since \(H\le n\), there are at most
+\(2n(r,H)/H\) such \(v\)'s. Thus any \(c\) has mass
+\(O(R^2/H)\) under uniform \(m_0\).
+Writing \(C(h_1,h_2)\) for the \(U^2\) correlation of
+\(f_{\log_q H}\) at those two increments, one has the identity
+\[
+       \av_c\|F_c\|_{U^2}^4
+       =\av_{h_1,h_2} C(sh_1,sh_2)\overline{C(h_1,h_2)}
+       \le \|f_{\log_q H}\|_{U^3}^8 .
+\]
+For the identity, the average over \(c\) makes the two cube starts
+independent. For the bound use Cauchy--Schwarz and the fact that
+\(s\) is a unit. Expanding \(|C|^2\) gives the third increment.
+The fourth-power mean and Lemma~\ref{lem:carries} now give
+\[
+ \frac{|S|^2}{Z^2}\ll_q
+    R^{-1}+R/N+(\log(2Z))^{3/2}R^{-1/2}
+          +R^{5/2}\log(2Z)H^{-c_q\rho(f)} .
+          \tag{7}\label{eq:typeii}
+\]
+All completion has taken place on the long factor with the
+short factor fixed.
+
+\section{Assembly and the logarithmic endpoint}\label{sec:assembly}
+
+Use Heath--Brown's identity \cite{heathbrown} of order three
+at a local dyadic scale \(Z\). The M\"obius factors have size
+\(O(Z^{1/3})\). There are at most six factors in each term.
+Split their sizes into dyadic boxes with product comparable
+to \(Z\). If an individual factor has size at least
+\(Z^{1/2-\delta}\), it is free or logarithmic, and the
+remaining product is \(O(Z^{1/2+\delta})\). Use Type I.
+If all factors are smaller, at least three factors have size at
+least \(Z^u\), for a fixed \(0<u<\delta/4\).
+With at most two such factors the exponent of the entire
+product is at most \(1-2\delta+4u<1\).
+Take the smallest of the three or more factors as the short
+factor \(N\). Then
+\[
+            Z^u\ll N\ll Z^{1/3},\qquad M\gg Z^{2/3}.
+\]
+Grouping the other factors gives divisor-bounded coefficients.
+The product cutoff for a Type II box uses truncated Perron
+inversion at half-integer endpoints, with height \(Z^3\).
+This inserts separated factors of imaginary powers with
+\(L^1\) cost \(O(\log(2Z))\) and pointwise error \(O(Z^{-2})\)
+on the product range. Prime powers of the fixed primes
+dividing \(q\) contribute \(O_q(\log(2X))\) to the original sum.
+All factors can therefore be taken coprime to \(q\).
+
+The mean square and the first moment of each grouped coefficient
+are bounded by fixed powers of \(\log(2Z)\) on its dyadic range.
+For example \(\tau_k(n)^2\le \tau_{k^2}(n)\) by counting a
+\(k\)-by-\(k\) nonnegative integer table with any given row and
+column sums prime by prime. The elementary divisor-sum estimate
+then gives the moments. With a cutoff at \(K_0\) the total
+discarded contribution is \(\ll Z(\log(2Z))^C/K_0\).
+After discarding these terms the cost for going back from
+1-bounded coefficients is at most \(K_0^2\).
+
+If \(D\le X^\theta\), retain \(Z\ge X^a\) for a fixed
+\(3\theta/2<a<1\). Set \(H\asymp Z^s\) with \(s\) a sufficiently
+small fixed positive number relative to \(u\) and
+\(2/3-\theta/a\). This meets \eqref{eq:choice}.
+Take \(R=\max(2,\lfloor Z^{b\rho(f)}\rfloor)\) for a small \(b>0\).
+Choose \(b\) so that \(R^2\ll N\) and
+\((5/2)b<c_qs/2\) in \eqref{eq:typeii}.
+Every term of \eqref{eq:typeii} is a fixed negative exponential
+in \(\rho(f)\log Z\) times a power of \(\log(2Z)\).
+Choose \(K_0=\exp(b'\rho(f)\log Z)\) with \(b'>0\)
+small enough for both estimates. The discarded small prime scale,
+Type I and the polylogarithmic number of boxes fit the same bound.
+This proves part 1 of Theorem~\ref{thm:masked}.
+
+For part 2 fix \(f,A\) and discard \(n<X/(\log X)^{A+3}\).
+Type I still has a fixed power saving. Choose \(K_0\) as a
+sufficiently large fixed logarithmic power to pay for the
+discarded coefficients, the count of boxes and the target error.
+In Type II first take \(R\asymp(\log Z)^r\) so that the first
+three terms of \eqref{eq:typeii} have sufficient logarithmic
+decay after all these losses. Next take \(H\asymp(\log Z)^s\)
+with \(s\) large enough for the last term. The margin
+\(M/N\gg Z^{1/3}\) makes \(H\le N\) and \(B\ge4N\)
+automatic. The hypothesis \(D\le X^{2/3}/(\log X)^B\) with
+a sufficiently large logarithmic exponent ensures \(D\mid L/H\)
+at every retained scale. This completes the proof.
+The elementary character obstruction is exact: for an excluded
+character choose \(w=1\) and the opposing additive twist.
+
+\section{Application to two full digit sums}
+
+\begin{corollary}\label{cor:gold}
+Assume Dirichlet GRH. Fix an even \(t\ge2\).
+Prescribe independently the binary digit sum modulo \(2\) on one
+prime and the ternary digit sum modulo \(3\) on the other.
+Let \(\nu\) be a probability measure on even targets in
+\([X,2X]\) in any one class modulo a power \(D\) of two or three,
+and write \(Y=X/D\).
+\begin{enumerate}
+\item If \(D\le X^\theta\) for fixed \(\theta<2/3\) and
+\(\int_{\T}|\widehat\nu|^t\ll Y^{-1+\xi}\) for sufficiently
+small fixed \(\xi\), the relative exceptional mass is \(O(X^{-\eta})\)
+for some \(\eta>0\).
+\item If \(\int_\T|\widehat\nu|^t\ll Y^{-1}(\log X)^J\) with fixed
+\(J\), and \(A>0\) is given, the relative exceptional mass is
+\(O((\log X)^{-A})\) for \(D\le X^{2/3}/(\log X)^B\)
+with sufficiently large \(B\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For a Fourier polynomial \(H\) write
+\(\cA_DH(\alpha)^2=D^{-1}\sum_{j\bmod D}|H(\alpha+j/D)|^2\).
+For the digital prime discrepancy on the leg in base generating
+\(D\), align the lower weight in Theorem~\ref{thm:masked} to
+bound the sum of absolute values of its \(D\) residue rows.
+The largest row is \(O((X/D+1)\log X)\), by the pointwise
+bound on \(\Lambda\). Parseval on the fiber bounds
+\(\|\cA_D H\|_\infty\) by
+\((X/\sqrt D)X^{-c}\) in the first range and by
+\((X/\sqrt D)(\log X)^{-C}\) for arbitrary \(C\) in the second.
+
+Use the ordinary prime model and the folded H\"older bound
+from \cite{fold}. In the product of the two digital discrepancies
+one leg pays this fiber bound, and the other has its ordinary
+\(L^2\) bound. The normalized mean error is bounded by
+the \(2/t\) power of the relative fiber bound times
+\(Y^{\xi/t}\) or \((\log X)^{J/t}\), with fixed logarithmic losses.
+For a single discrepancy, replace the ordinary prime sum by
+the Ramanujan-arc model. The replacement has a power-saving
+fiber bound under GRH uniformly up to \(D\le X^{2/3}\) by
+\cite[eq.~(14)]{foldaudit}. Split the model at a small positive
+power of \(X\) in physical denominators. On the low part use
+the global digital bound of Theorem~\ref{thm:masked} with \(D=1\)
+and the \(L^1\) model estimate. On the high part use
+the model's power-saving fiber bound and folded H\"older.
+These error terms have power savings for small enough \(\xi\).
+The ordinary main term is a fixed positive multiple of
+\((N-1)\mathfrak S(N)\), uniformly \(\gg X\) on even targets.
+Prime powers cost \(O(\sqrt X(\log X)^3)\) on each target.
+Markov's inequality gives the two stated exceptional masses.
+\end{proof}
+
+\section{Relation to earlier estimates}
+
+For the periodic digit input, finite carry transfer is a short
+direct proof of the \(U^3\) estimate in the stationary case.
+Konieczny \cite{konieczny}, Fan--Konieczny
+\cite{fankonieczny}, and Toumi \cite{toumi}
+give broader Gowers estimates in their respective settings.
+Martin--Mauduit--Rivat \cite{MMR} give prime bounds for digital
+functions. Drmota--Mauduit--Rivat \cite{DMR} control two
+coprime-base phases on a single prime. Menon's
+Theorem~1.8 \cite{menon} gives prime Gowers
+uniformity for a fixed digit class, with a finite-complexity
+counting application. Here the extra weight is allowed to
+vary freely on a polynomially long lower block.
+The case of three comparable factors in the identity uses
+a bilinear split with long length \(Z^{2/3}\). A modulus
+substantially longer than that side requires a new estimate
+in that case.
+
+\begin{thebibliography}{9}
+\bibitem{heathbrown}
+D. R. Heath--Brown, \emph{Prime numbers in short intervals and a
+generalized Vaughan identity}, Canad. J. Math. 34 (1982), 1365--1377.
+\href{https://doi.org/10.4153/CJM-1982-095-9}{doi:10.4153/CJM-1982-095-9}.
+
+\bibitem{konieczny}
+J. Konieczny, \emph{Gowers norms for the Thue--Morse and
+Rudin--Shapiro sequences}, Ann. Inst. Fourier 69 (2019), 1897--1913.
+\href{https://doi.org/10.5802/aif.3285}{doi:10.5802/aif.3285}.
+
+\bibitem{fankonieczny}
+A. Fan and J. Konieczny, \emph{On uniformity of \(q\)-multiplicative
+sequences}, Bull. Lond. Math. Soc. 51 (2019), 466--488.
+\href{https://doi.org/10.1112/blms.12245}{doi:10.1112/blms.12245}.
+
+\bibitem{toumi}
+N. Toumi, \emph{The level of distribution of the sum-of-digits
+function in arithmetic progressions},
+\href{https://arxiv.org/abs/2504.02784}{arXiv:2504.02784}.
+
+\bibitem{MMR}
+B. Martin, C. Mauduit and J. Rivat,
+\emph{Th\'eor\`eme des nombres premiers pour les fonctions digitales},
+Acta Arith. 165 (2014), 11--45.
+\href{https://www.impan.pl/shop/publication/transaction/download/product/83070}{Publisher's text}.
+
+\bibitem{DMR}
+M. Drmota, C. Mauduit and J. Rivat, \emph{Prime numbers in two bases}.
+\href{https://repositum.tuwien.at/handle/20.500.12708/141178}{Author's manuscript}.
+
+\bibitem{menon}
+S. Menon, \emph{Gowers uniformity of primes with sum-of-digits
+restrictions}, \href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}.
+
+\bibitem{fold}
+Article 04 research record, \emph{Ramanujan arc folding for digital
+prime pairs in prescribed target classes}, 4 December 2026,
+\nolinkurl{ramanujan_folding_digital_primes.tex}.
+
+\bibitem{foldaudit}
+Independent verification of the folded prime input, 4 December 2026,
+\nolinkurl{v127_prime_fold_input.md}, Sections 6 and 7.
+\end{thebibliography}
+
+\end{document}

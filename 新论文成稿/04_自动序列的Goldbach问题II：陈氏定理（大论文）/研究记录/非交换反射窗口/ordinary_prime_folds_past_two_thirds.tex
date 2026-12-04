@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb T}}
+\title{Folded prime sums past the two-thirds scale}
+\newcommand{\rootauthor}{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+  Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+  {\small University of Oxford}}
+\author{\rootauthor}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the smoothed prime exponential sum in the square mean over
+all lifts of every frequency modulo \(D\). A fixed zero-free
+half-plane and the \(7/3\) zero-density bound give a power-saving
+model for \(D\le X^\theta\), \(\theta<5/7\). For moduli with
+polylogarithmically bounded prime factors the range reaches
+\(\theta<253/347\). The contour argument uses the effective
+height of the additive twist and pays for it in the square sum.
+We obtain an asymptotic outside a power-saving fraction in each
+prescribed even target class, including sparse probability weights.
+The earlier digit estimates give two prescribed digit sums on
+the prime summands below the separate \(2/3\) digital threshold.
+\end{abstract}
+
+\section{Statements}
+
+Let \(\ee(t)=\exp(2\pi it)\), let \(\mathbb T=\mathbb R/\mathbb Z\),
+and put \(\ell=\log(2X)\). Write
+\[
+ S(\alpha)=\sum_{n\ge1}\Lambda(n)e^{-n/X}\ee(n\alpha),\qquad
+ V(\lambda)=\sum_{n\ge1}e^{-n/X}\ee(n\lambda).
+\]
+\[
+ \cA_D G(\alpha)=
+ \left(D^{-1}\sum_{j\bmod D}|G(\alpha+j/D)|^2\right)^{1/2}.
+\]
+For \(R=X^\rho\), \(Y=X/D\), the major arcs for \(D\alpha\bmod1\)
+have centers \(b/q\) reduced with \(q\le R\) and radii \(R/(qY)\).
+On a physical lift with reduced center \(a/d\) and signed offset
+\(\lambda\), put
+\[
+                        M_D(a/d+\lambda)=\frac{\mu(d)}{\varphi(d)}
+                          V(\lambda).
+\]
+Set \(M_D=0\) off those lifts. A fixed small \(\rho>0\)
+makes the quotient arcs disjoint.
+
+\begin{theorem}[Power-saving folded model]\label{thm:model}
+Suppose that, for a fixed \(1/2\le b_0<1\), all nontrivial zeros of all
+Dirichlet \(L\)-functions have real part at most \(b_0\).
+For any fixed \(\theta<5/7\) and \(D\le X^\theta\) there are
+fixed \(\rho,\eta>0\) such that
+\[
+ \|\cA_D(S-M_D)\|_\infty\ll \frac{X^{1-\eta}}{\sqrt D}.
+\]
+Moreover \(\|M_D\|_2\ll X^{1/2+o(1)}\) and
+\(\|M_D\|_1\ll X^{\rho+o(1)}\). For fixed \(C\), if
+\(P^+(D)\le\ell^C\) with \(P^+(1)=1\), the same conclusions hold
+for every fixed \(\theta<253/347\). It also suffices that \(D\) has a divisor at least \(X^{1/16}\) whose prime factors are at most \(\ell^C\).
+\end{theorem}
+
+The zero-free input holds with \(b_0=7/8\) by
+\cite[Theorem~1.1]{gap}. The public Lean statement covers every
+Dirichlet character, including the principal case off its pole.
+We use the half-plane statement alone. The preceding log-saving
+model \cite{logmodel} has an independent proof from the classical
+zero-free regions when \(D\) has polylogarithmic radical.
+
+For a probability measure \(\nu\) on the even integers in \([X,2X]\)
+in one class modulo \(D\), let
+\(\widehat\nu(\alpha)=\sum_n\nu(n)\ee(-n\alpha)\).
+Let \(\mathfrak S(n)=\sum_d\mu(d)^2 c_d(n)/\varphi(d)^2\) be
+the usual Goldbach singular series, and let \(\Lambda'(p)=\log p\)
+on primes and zero elsewhere.
+
+\begin{corollary}[Prescribed classes with sparse targets]\label{cor:class}
+In either range of Theorem~\ref{thm:model}, fix an even \(t\ge2\).
+There are fixed \(\xi,\eta'>0\) such that, if
+\(\int_{\mathbb T}|\widehat\nu|^t\ll Y^{-1+\xi}\), then
+\[
+ \int\left|\sum_{p+p'=n}\log p\log p'
+                    -(n-1)\mathfrak S(n)\right|\,d\nu(n)
+          \ll X^{1-\eta'}.
+ \tag{1}\label{eq:mean}
+\]
+In particular, the \(\nu\)-mass without two prime summands is
+\(O(X^{-\eta'})\).
+\end{corollary}
+
+\begin{corollary}[Two digit conditions]\label{cor:digits}
+For a fixed \(\theta<2/3\) and \(D\le X^\theta\) a power of two
+or three, the preceding conclusion also holds with the first
+prime restricted to a specified binary digit-sum class modulo
+two and the second to a specified ternary digit-sum class
+modulo three. The main term in \eqref{eq:mean} is multiplied by
+\(1/6\). It also suffices that \(D\) be a multiple of a power
+\(D_0\) of one of the two bases, with \(D/D_0\le X^\kappa\)
+for a sufficiently small fixed \(\kappa>0\).
+\end{corollary}
+
+\section{Fixed-modulus density and the additive height}
+
+For \(L\ge1\), \(T\ge2\) write
+\[
+ \mathcal N_L(\sigma,T)=\sum_{\chi\bmod L}
+   \#\{\rho=\beta+i\gamma:L(\rho,\chi)=0,\ \beta\ge\sigma,\
+                                 |\gamma|\le T,\ 0<\beta<1\}.
+\]
+Chen--Gupta--Li
+\cite[Theorem~1.2]{CGL} give
+\(\mathcal N_L(\sigma,T)\ll_\varepsilon
+ (LT)^{(7/3)(1-\sigma)+\varepsilon}\) for \(1/2<\sigma<1\).
+The count includes multiplicities.
+
+\begin{lemma}[Square sum of the smoothed character errors]\label{lem:zeros}
+Let \(U=1+2\pi X|\lambda|\ll X^{1/2}\) and
+\(T=U\ell^3\). Suppose \(LT\le X^{1-\delta}\) and that
+\[
+ \mathcal N_L(\sigma,T+1)\ll_\varepsilon
+    (L(T+1))^{A(1-\sigma)+\varepsilon},\qquad
+ A\log(L(T+1))\le(2-\delta)\log X
+\]
+for some fixed \(\delta>0\) and \(1/2<\sigma<1\).
+Under the zero-free input of Theorem~\ref{thm:model}, one has
+\[
+ \sum_{\chi\bmod L}|E_\chi(\lambda)|^2\ll X^{2-c},\qquad
+ E_\chi=\sum_n\Lambda(n)\chi(n)e^{-n/X}\ee(n\lambda)
+                        -\mathbf1_{\chi=\chi_0}V(\lambda),
+ \tag{2}\label{eq:characters}
+\]
+for a fixed \(c>0\) depending on \(\delta,b_0\).
+\end{lemma}
+
+\begin{proof}
+Put \(z=X^{-1}-2\pi i\lambda\). Thus
+\(|z|\asymp U/X\) and \(\pi/2-|\arg z|\gg U^{-1}\).
+Pass to the inducing primitive character at a cost \(O(\ell^2)\)
+per character. The omitted terms are prime powers of primes in \(L\).
+On the initial line \(\Re s=2\), the integrand is
+\(-L'(s,\chi^*)\Gamma(s)z^{-s}/L(s,\chi^*)\).
+The tails at height \(T\) from the gamma factor are smaller than
+any fixed negative power of \(X\).
+
+Choose the positive and negative heights of the horizontal
+segments in \([T,T+1]\) in absolute value, a distance
+\(\gg\ell^{-2}\) from all local zero ordinates. Each unit interval
+contains \(O(\log(L(T+2)))=O(\ell)\) nontrivial zeros of the
+primitive \(L\)-function. The usual local log-derivative formula
+bounds the horizontal integrals by a polynomial in \(X\)
+times \(\exp(-c_1T/U)\), which is negligible.
+On \(\Re s=-1/4\), the functional equation and absolute convergence
+at \(5/4\) bound \(L'/L\) by \(O(\log(L(2+|t|)))\).
+The gamma bound gives a vertical integral
+\(O(X^{-1/4}U^{1/2}\ell^C)\).
+The residue at \(s=0\) is \(O(\ell^C)\) from the Laurent expansions
+of \(L'/L,\Gamma,z^{-s}\).
+In the primitive even nonprincipal case, the regular part of
+\(L'/L\) there is given by the functional equation in terms of
+\(L'/L(1,\overline{\chi^*})\) and elementary factors.
+The fixed zero-free gap and the local log-derivative formula
+bound the former by \(O_{b_0}(\ell^C)\).
+This also handles odd characters, and the zeta Laurent terms
+are fixed. The principal residue is \(z^{-1}=V(\lambda)+O(1)\).
+
+Consider a dyadic group of zero ordinates with
+\(H\le 1+|\gamma|<2H\). The functional equation and the assumed
+zero-free region ensure \(1-b_0\le\beta\le b_0\).
+Stirling's bound, with the compact range \(|\gamma|\le1\)
+handled using \(\beta\ge1-b_0\), gives
+\[
+ |\Gamma(\beta+i\gamma)z^{-\beta-i\gamma}|
+ \ll_{b_0} X^\beta H^{-1/2}(H/U)^\beta e^{-c_1H/U}.
+\]
+There are \(O(H\ell)\) zeros in the group for each character.
+Cauchy--Schwarz within the group cancels \(H^{-1}\).
+Summing the group contributions using Cauchy--Schwarz over
+\(O(\ell)\) groups, and bounding \((H/U)^{2\beta}e^{-2c_1H/U}\),
+we obtain
+\[
+ \sum_\chi|E_\chi|^2\ll\ell^C
+       \left(LTX+\sum_\chi
+           \sum_{\substack{\beta>1/2\\|\gamma|\le T+1}}X^{2\beta}\right).
+\]
+Zeros of real part at most \(1/2\) were included in \(LTX\).
+The nontrivial zeros of an induced character equal those of its
+primitive one in the open critical strip, with the original
+multiplicity in the sum over characters. By partial summation,
+the density estimate and \(1-\beta\ge1-b_0\) bound the last sum by
+\(X^{2-\delta(1-b_0)+O(\varepsilon)}\ell^C\).
+Take \(\varepsilon\) small. The \(LTX\) term has a power saving.
+\end{proof}
+
+\section{A model throughout the circle}
+
+Write \(D\alpha=b/q+D\lambda\bmod1\) with \((b,q)=1\).
+On a quotient major arc use its defining rational.
+Elsewhere take \(q\le H=\lfloor\sqrt Y\rfloor\) by Dirichlet,
+with \(|\lambda|\le1/(Dq(H+1))\).
+For a sufficiently small fixed \(\rho\), the major-arc choice
+also has \(q\le H\) and \(|\lambda|\le R/(qX)\). In both cases,
+for \(L=Dq,\ T=(1+2\pi X|\lambda|)\ell^3\),
+\[
+                   LT\ll \sqrt{DX}\,\ell^3.
+ \tag{3}\label{eq:height}
+\]
+The general exponent \(A=7/3\) in Lemma~\ref{lem:zeros}
+therefore works when \(\theta<5/7\).
+
+To reach the larger range with smooth \(D\), it suffices to
+consider \(D\ge X^{2/3}\), since smaller moduli are already covered.
+Put \(\beta_* =47/50\).
+The target \(Q_1=(L(T+1))^{\beta_*}/(T+1)\) is at most \(L\)
+and at least \(\max(q,\sqrt L)\) by a fixed power margin over
+these two lower bounds. Indeed \(q,T\le X^{1/6+o(1)}\) and
+\(L\ge X^{2/3}\). Choose \(L_1=qD_1\) with \(D_1\mid D\)
+and \(Q_1/\ell^C\le L_1\le Q_1\). For example multiply an
+ordered list of the prime factors of \(D\), with repetition,
+until the next multiplication would put \(qD_1\) above \(Q_1\).
+If \(D=BK\) with \(K\ge X^{1/16}\) and \(P^+(K)\le\ell^C\),
+start instead at \(qB\) and multiply the factors of \(K\).
+This start is at most \(Q_1\), since
+\(L/Q_1=(L(T+1))^{3/50}<X^{1/16}\) by \eqref{eq:height}
+in the asserted range.
+In particular \(L_1\ge\sqrt L\). Use the second bound in
+\cite[Theorem~1.2]{CGL} with this divisor. If \(\beta_1=
+\log(L_1(T+1))/\log(L(T+1))\), its four bases, on the logarithmic
+scale of \(L(T+1)\), have exponents bounded by
+\[
+ 2+\beta_1/3,\quad 3-3\beta_1/4,\quad
+ \frac{37+3\beta_1-\sqrt{9\beta_1^2+222\beta_1-71}}{12},
+ \quad \frac{30}{13}.
+\]
+The first bound discards a factor \((T+1)^{-1/3}\).
+Since \(\beta_1=\beta_*+o(1)\), their maximum is
+at most \(347/150+o(1)\).
+For the third entry the comparison with \(2+\beta_*/3\)
+is equivalent to \(\beta_*^2+31\beta_*-30\ge0\).
+Now \(\theta<253/347=4/(347/150)-1\) gives the required
+margin in Lemma~\ref{lem:zeros}.
+
+Let \(d_j=L/(L,b+jq)\) and put
+\(P_j=\mu(d_j)V(\lambda)/\varphi(d_j)\).
+For the centered row error on unit residues \(x\bmod L\)
+use character Parseval to get
+\(\sum_x |E_x|^2=\varphi(L)^{-1}\sum_\chi|E_\chi|^2\).
+Multiplication by \(\ee(bx/L)\) and grouping by \(x\bmod D\)
+cost \(q\) in the squared norm. Additive Parseval identifies
+the resulting norm with the \(D^{-1}\) average over the
+lifts \((b+jq)/L+\lambda\).
+As \(q/\varphi(L)\ll D^{-1}\log\log(3X)\), we get
+\[
+ D^{-1}\sum_{j\bmod D}|S(\alpha+j/D)-P_j|^2
+                     \ll X^{2-c/2}/D .
+\]
+The \(O(\ell^2)\) contribution of the nonunit prime powers
+is absorbed, and the principal character gives \(P_j\)
+by the identity \(c_L(b+jq)/\varphi(L)=\mu(d_j)/\varphi(d_j)\).
+
+The principal lifts also satisfy the exact formula
+\[
+  \left(D^{-1}\sum_j|P_j|^2\right)^{1/2}
+  =
+  \begin{cases}
+    |V(\lambda)|\,|\mu(q)|/(\sqrt{\varphi(D)}\,\varphi(q)),
+                                      &(D,q)=1,\\[2pt]
+    0,&(D,q)>1 .
+  \end{cases}
+ \tag{4}\label{eq:principal}
+\]
+To see this, group the principal transform into rows \(x\bmod D\)
+before additive Parseval. If the fixed \(D\)-row is a unit,
+parametrize \(x=r+Dk\) with \(k\bmod q\).
+For primes of \(q\) dividing \(D\), the unit restriction in \(k\)
+is automatic there, and the primitive additive character in
+\(k\bmod q\) sums to zero on that prime power.
+If \((q,D)=1\), the row sum has modulus \(|c_q(b\overline D)|\),
+and there are \(\varphi(D)\) unit rows.
+This proves \eqref{eq:principal}.
+
+On the quotient major arcs \(P_j=M_D(\alpha+j/D)\).
+On the complement, either \(q>R\) or
+\(X|\lambda|>R/q\).
+In either case \eqref{eq:principal}, \(\varphi(q)\gg q/\ell^C\)
+and \(|V(\lambda)|\ll X/(1+X|\lambda|)\) give
+\(O(XR^{-1+o(1)}/\sqrt D)\).
+This proves the folded error bound everywhere.
+Only squarefree physical denominators \(d\) with
+\(d/(d,D)\le R\) contribute to the model.
+Their number is at most \(R\tau(D)\) and \(d\le DR\).
+Summing over all centers for each \(d\) and using
+\(\|V\|_1\ll\ell\), \(\|V\|_2^2=O(X)\) gives the
+two asserted norms.
+
+\section{Goldbach and the digital transfer}
+
+The \(n\)-th Fourier coefficient of \(M_D^2\), \(X\le n\le2X\),
+is
+\[
+             (n-1)e^{-n/X}\mathfrak S(n)+O(X^{1-\eta_0})
+ \tag{5}\label{eq:main}
+\]
+with some fixed \(\eta_0>0\).
+Indeed the full-circle integral of \(V^2\) gives the first factor.
+The sum of the center phases at denominator \(d\) is \(c_d(n)\).
+For \(\omega=1/4\), the absolute Ramanujan coefficients
+\(a_d=\mu(d)^2|c_d(n)|/\varphi(d)^2\) satisfy
+\(\sum_d a_dd^\omega=X^{o(1)}\) uniformly in \(n\).
+The factors outside \(n\) converge. On primes dividing \(n\)
+the logarithm of the product is bounded by
+\(O(\sum_{p\mid n}p^{-1+\omega})=O(\ell^{1/2})\), by splitting
+at \(\ell^2\).
+At denominators \(d>\sqrt R\) the bound
+\(\|V^2\|_1=O(X)\) costs \(O(XR^{-1/8+o(1)})\) in total.
+At \(d\le\sqrt R\) every center belongs to the model.
+The arc integral extends to the full circle at cost
+\(O(X/\sqrt R)\) per unit coefficient, since
+\(q=d/(d,D)\le d\) and the integral outside
+\(|\lambda|\le R/(qX)\) of \(|V|^2\) is \(O(Xq/R)\).
+This proves \eqref{eq:main}.
+
+For arbitrary coefficients \(|c_n|\le1\) on \(\nu\),
+\(|\widehat{c\nu}|\) is \(1/D\)-periodic. Its \(L^t\) norm
+is bounded by \(\|\widehat\nu\|_t\) for even \(t\) by expansion.
+Cauchy--Schwarz over the lifts and H\"older on the circle give
+\[
+ \int|G_1G_2\widehat{c\nu}|
+ \le\|\cA_D G_1\|_\infty^{2/t}
+            \|G_1\|_2^{1-2/t}\|G_2\|_2\|\widehat\nu\|_t.
+ \tag{6}\label{eq:holder}
+\]
+With \(G_1=S-M_D\) this is \(O(X^{1-\eta/t+o(1)})\)
+for \(\xi<\eta\) and \(\|G_2\|_2\ll X^{1/2+o(1)}\).
+Thus the coefficient of \(S^2\) agrees in mean absolute value
+with \eqref{eq:main} up to a power saving.
+Removing higher prime powers costs \(O(\sqrt X\,\ell^3)\) for
+each coefficient. Dividing by \(e^{-n/X}\) proves
+Corollary~\ref{cor:class}. The exceptional mass bound follows
+from \(\inf_{n\ {\rm even}}\mathfrak S(n)>0\).
+
+For Corollary~\ref{cor:digits}, write the two sums as \(S/2+F_2\)
+and \(S/3+F_3\).
+The fixed-base theorem \cite{masked} gives
+\(\|\cA_{D_0}F_i\|_\infty\ll X^{1-\eta_d}/\sqrt{D_0}\)
+for the base generating \(D_0\) in the corollary.
+It also gives \(\|F_i\|_\infty\ll X^{1-\eta_g}\) on the
+whole circle for either base by taking \(D_0=1\).
+The exponential smoothing in these bounds follows by
+partial summation, splitting at \(X^{1-\delta_0}\) and
+\(X\ell^2\) and keeping a fixed margin below the \(2/3\)
+exponent at the retained scales.
+If \(D_0\mid D\), averaging the \(D_0\)-fold over the extra
+lifts pays at most \((D/D_0)^{1/2}\) relative to the desired
+\(X/\sqrt D\) scale. Take \(\kappa<\eta_d\).
+The product \(F_2F_3\) is controlled by \eqref{eq:holder}
+using the aligned folded bound.
+In each product \(SF_i\), replace \(S\) by \(M_D\) using
+\eqref{eq:holder}. The \(L^1\) norm of the model and global
+bound for \(F_i\) give a power saving if \(\rho<\eta_g\).
+All constants can be selected with strict margins.
+Replacing the principal product by \eqref{eq:main} and
+removing prime powers gives the stated main term and
+exceptional estimate.
+
+\paragraph{A sparse family in every class.}
+Take an even \(r_0\in[X/2,X/2+2D]\) representing the designated
+class, and let \(n=r_0+2D m^2\) lie in \([X,2X]\).
+There are \(\asymp\sqrt Y\) eligible \(m\).
+The fourth moment of their normalized transform is
+\(O(Y^{-1}(\log(2Y))^3)\): expand the moment and bound the
+two-squares multiplicity at \(j\) by \(4\tau(j)\), then sum
+\(\tau(j)^2\) up to \(O(Y)\).
+The integer dilation by \(2D\) preserves this moment.
+Corollary~\ref{cor:class} thus gives a relative power saving
+on these sparse families throughout the ordinary range.
+
+\section{Relation to earlier estimates}
+
+The factor of \(H^{-1/2}\) for the transform at its effective
+height has a counterpart in the smoothed estimates of
+Maynard--Pandey--Radziwi\l\l~\cite[\S2]{MPR}.
+Here the square sum over the characters is taken before
+the physical lifts are grouped. This preserves the
+\(D^{-1/2}\) normalization throughout the quotient circle.
+Salmensuu~\cite{Salm} prescribes progression classes of the
+summands for almost all moduli. Chen--Gupta--Li
+\cite[Corollary~1.3]{CGL} use their density bounds for the
+least ordinary Goldbach number in prime-modulus classes.
+The corollaries above control a relative exceptional set for
+each designated target class and admit additional sparse
+target weights. The \(253/347\) range concerns the ordinary
+folded estimate. The digit-stage estimate is supplied
+separately in its established range.
+
+\begin{thebibliography}{9}
+\bibitem{CGL} B. Chen, V. Gupta and Y. C. Li,
+\emph{Large value estimates for Dirichlet polynomials with
+characters and zero density of Dirichlet \(L\)-functions},
+\href{https://arxiv.org/abs/2507.08296v2}{arXiv:2507.08296v2},
+Theorem 1.2.
+
+\bibitem{gap} OpenAI, \emph{The quasi-Riemann hypothesis:
+a zero-free half-plane \(\Re s>7/8\)}, 2026.
+\href{https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026}{Preprint}
+and \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean\#L17-L22}{Lean statement}.
+
+\bibitem{MPR} J. Maynard, M. Pandey and M. Radziwi\l\l,
+\emph{Exponential sums over primes},
+\href{https://arxiv.org/abs/2608.14777v1}{arXiv:2608.14777v1}.
+
+\bibitem{Salm} J. Salmensuu, \emph{The Goldbach conjecture
+with summands in arithmetic progressions},
+Q. J. Math. 73 (2022), 1375--1401.
+\href{https://doi.org/10.1093/qmath/haac008}{Publisher's article}.
+
+\bibitem{masked} Z. Shen, \emph{Prime sums with arbitrary
+low-digit weights at the two-thirds scale}, 2026.
+\href{masked_digital_prime_sums.pdf}{Article 04 research record}.
+
+\bibitem{logmodel} Z. Shen, \emph{Unconditional digital Goldbach
+in prescribed power-modulus classes}, 2026.
+\href{unconditional_digital_goldbach_power_moduli.pdf}{Article 04 research record}.
+\end{thebibliography}
+\end{document}

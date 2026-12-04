@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb T}}
+\title{Unconditional digital Goldbach in prescribed power-modulus classes}
+\newcommand{\rootauthor}{Zihao Shen\thanks{Address: Mathematical Institute, University of Oxford, Oxford OX2 6GG.\newline
+  Emails: \texttt{shenzihao@xregion.ai}; \texttt{zihao.shen@bnc.ox.ac.uk}.}\\[3pt]
+  {\small University of Oxford}}
+\author{\rootauthor}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We approximate the ordinary prime exponential sum in the square average
+over the lifts of each frequency modulo a large integer \(D\) with
+polylogarithmic radical. The range reaches
+\(D\le X^{2/3}/(\log X)^B\). On quotient minor arcs the prime sum saves
+against arbitrary lower-residue weights. The Type I argument samples
+the lower polynomial and the upper Dirichlet kernel at different
+scales, and Type II separates the long variable modulo \(D\).
+On quotient major arcs an exponential smoothing allows the use of
+fixed-modulus zero density at polylogarithmic height. Combined with
+the estimates for masked digital primes, this gives unconditional
+binary and ternary digit conditions on the two Goldbach summands
+outside a relative logarithmically small exceptional set in each
+prescribed target class.
+\end{abstract}
+
+\section{Statements}
+
+Set \(\ee(\alpha)=\exp(2\pi i\alpha)\), \(\ell=\log(2X)\),
+and write
+\[
+ S(\alpha)=\sum_{n\ge1}\Lambda(n)e^{-n/X}\ee(n\alpha),
+ \qquad
+ \cA_D G(\alpha)=
+   \left(D^{-1}\sum_{j\bmod D}|G(\alpha+j/D)|^2\right)^{1/2}.
+\]
+For \(R=\ell^P\), the quotient major arcs are the arcs for
+\(\beta=D\alpha\bmod1\) centered at reduced \(b/q\) with
+\(q\le R\), of radius \(R/(qY)\), where \(Y=X/D\).
+Each physical lift has center \(a/d\) in lowest terms, with
+\(q=d/(d,D)\) and physical offset \(\lambda\) of absolute size at
+most \(R/(qX)\). Define \(S^\sharp\) on that lift by
+\[
+      S^\sharp(a/d+\lambda)=\frac{\mu(d)}{\varphi(d)}V(\lambda),
+ \qquad V(\lambda)=\sum_{n\ge1}e^{-n/X}\ee(n\lambda).
+\]
+Its value on the complementary arcs is zero.
+
+\begin{theorem}[An ordinary folded prime model]\label{thm:fold}
+Fix \(A>0\) and \(C_0\ge0\). If \(P\) is sufficiently large,
+there is \(B>0\) such that for all integers \(D\) with
+\[
+   D\le X^{2/3}\ell^{-B},\qquad \operatorname{rad}(D)\le\ell^{C_0},
+\]
+the lifts are disjoint up to boundary conventions and
+\[
+       \|\cA_D(S-S^\sharp)\|_\infty\ll (X/\sqrt D)\ell^{-A}.
+       \tag{1}\label{eq:model}
+\]
+Moreover \(\|S^\sharp\|_2\ll X^{1/2}\ell^{O(1)}\) and
+\(\|S^\sharp\|_1\ll R\operatorname{rad}(D)\ell^{O(1)}\).
+On the quotient minor arcs the radical restriction may be omitted.
+\end{theorem}
+
+\begin{corollary}[Two prescribed full digit sums]\label{cor:digits}
+Fix an even integer \(t\ge2\), constants \(A,J>0\), and one
+binary digit-sum class modulo two and one ternary digit-sum
+class modulo three. Let \(D\) be a power of two or a power of
+three with \(D\le X^{2/3}\ell^{-B}\), and let \(\nu\) be a
+probability measure on even targets in \([X,2X]\) in any one
+class modulo \(D\). Suppose
+\[
+               \int_{\T}|\widehat{\nu}|^t\ll (X/D)^{-1}\ell^J .
+\]
+With \(B\) sufficiently large, the \(\nu\)-mass of targets
+without a two-prime representation in the prescribed classes
+is \(O(\ell^{-A})\). The two classes are imposed on the full
+expansions of separate prime summands.
+\end{corollary}
+
+For the uniform measure on an entire designated even class
+the moment condition follows from Parseval. The proof gives
+logarithmic exceptional estimates. A growing power loss in the
+target moment requires a correspondingly stronger major-arc estimate.
+
+\section{Ordinary prime sums on quotient minor arcs}
+
+At a local product scale \(Z\) put \(Y_Z=Z/D\) and
+\(R_Z=RZ/X\). Work first with a sharp product interval inside
+\([Z,2Z]\), and carry a weight \(|w|\le1\) of period \(D\).
+We can take \(Z\) between \(X/\ell^{A_1}\) and \(X\ell^2\),
+where \(A_1\) is a fixed large constant for discarding smaller
+numbers. The exponential smoothing will be applied by partial
+summation. Take \(P\) large relative to \(A_1\).
+The required modulus bound ensures \(D\le Z^{2/3}\) on this range.
+Throughout, harmless powers of \(\ell\) may depend on the order
+of the divisor weights.
+
+\begin{lemma}[Type I sampling]\label{lem:typeI}
+On the quotient minor arcs, a Type I sum with a \(1\)-bounded
+outer coefficient on \(d\asymp L\le Z^{1/2+\delta}\) and an
+unweighted inner variable on an arbitrary interval has size
+\[
+      \ll Z\ell^C\bigl(Z^{-c}+R_Z^{-1/2}\bigr)
+\]
+for absolute \(c,\delta>0\).
+The summand contains \(w(n\bmod D)\ee(n\alpha)\) with \(n\)
+the product. The variables can be restricted to units modulo
+\(D\), and the assertion uses the outer units.
+\end{lemma}
+
+\begin{proof}
+Absorb the unit indicator in the mask. Split the allowed
+product interval for each \(d\) into at most two partial
+\(D\)-blocks and dyadic aligned blocks of lengths \(B=D2^j\).
+There are at most two blocks of each length. For \(B\le
+Z^{11/12}\) count multiples at cost \(O(B+L)\) per length,
+summed over \(d\). This also treats the two partial \(D\)-blocks.
+For the other lengths the absolute Fourier samples on each
+aligned block are those of
+\[
+   \Phi_B(u)=W_D(u)\,V_{B/D}^0(Du),\qquad
+   W_D(u)=\sum_{r<D}w(r)\ee(ru),\quad
+   V_s^0(u)=\sum_{0\le v<s}\ee(vu).
+\]
+The \(D\)-fold of \(W_D\) has normalized square average
+\(\sum_{r<D}|w(r)|^2\le D\). Hence
+\(\|\Phi_B\|_1\ll\sqrt D\,\ell\).
+The weight \(1/d\) from detecting \(d\mid n\) is \(O(1/L)\).
+
+Fix \(g=(a,d)\) in this detection, and put \(K=L/g\).
+Both the physical reduced fractions \(a/d\) and their images
+under multiplication by \(D\) are distinct for fixed \(g\).
+The latter fact uses \((d,D)=1\), which makes multiplication
+by \(D\) a permutation of each reduced denominator. The two
+sets of samples each have spacing \(\gg K^{-2}\).
+For a trigonometric polynomial of degree \(b\) sampled at
+spacing \(\Delta\), the \(L^1\) and square sample sums are
+bounded by \(O(b+\Delta^{-1})\) times the corresponding
+integral. This follows by integrating the variation on
+disjoint intervals of length \(\ll\min(b^{-1},\Delta)\)
+and applying the derivative Bernstein inequalities.
+
+For \(K\ge \sqrt D Z^\epsilon\), with fixed small
+\(\epsilon>0\), use the \(L^1\) bound for \(\Phi_B\).
+After summing over \(g\le L/(\sqrt D Z^\epsilon)\) the
+contribution is \(\ll\ell(L\sqrt D+B Z^{-\epsilon})\).
+Both terms save a power if \(\delta<1/6\).
+
+For \(\sqrt{Y_Z}<K<\sqrt D Z^\epsilon\), sample
+\(W_D(\alpha+a/d)\) and \(V_{B/D}^0(\beta+Da/d)\) separately
+in the square norm. Their square sums are at most
+\(O((D+K^2)D)\) and \(O((Y_Z+K^2)Y_Z)\).
+Cauchy--Schwarz now gives
+\(O(D\sqrt{Y_Z} Z^\epsilon/g)\) after the weight \(1/L\).
+Summing in \(g\) saves a power since \(Y_Z\ge Z^{1/3}\).
+
+It remains to consider \(K\le \min(\sqrt{Y_Z},\sqrt D Z^\epsilon)\).
+Use \(|W_D|\le D\). From quotient spacing, the sum of
+\(|V_{B/D}^0|\) over all except the point closest to
+an integer is \(O(K^2\ell)\).
+Summed over the relevant \(g\)'s, this costs
+\(O(D\sqrt{Y_Z}\ell)\).
+For the closest point, use the minor-arc condition if
+\(K\le\sqrt{R_Z}\). Its denominator \(k\asymp K\) satisfies
+\(k\le R\) for the indicated scales, and its distance to
+an integer is at least \(R/(kY)\).
+The geometric sum is consequently \(O(Y_Z/\sqrt{R_Z})\).
+For \(K>\sqrt{R_Z}\) use the bound \(O(Y_Z)\) and at most
+\(O(L/\sqrt{R_Z})\) such \(g\)'s.
+The closest points thus cost \(O(Z/\sqrt{R_Z})\) in total.
+This proves the estimate, including when the middle range
+is empty.
+\end{proof}
+
+\begin{lemma}[Type II after separating the lower word]\label{lem:typeII}
+Let \(MN\asymp Z\), \(m\asymp M\), \(n\asymp N\), and
+\(M\ge D\). For separated 1-bounded coefficients on a rectangle,
+the sum \(S_{\rm II}\) with factor \(w(mn\bmod D)\ee(\alpha mn)\)
+satisfies
+\[
+ \frac{|S_{\rm II}|^2}{Z^2}\ll\ell\left(
+       \frac1R+\frac1N+\frac D M+\frac1{R_Z}\right)
+\]
+on the quotient minor arcs.
+\end{lemma}
+
+\begin{proof}
+Take Cauchy--Schwarz in \(m\) and expand the square in \(n\).
+For each pair with \(n'-n=r\), write \(m=m_0+Dv\).
+The product of the two lower weights is constant in \(v\).
+The \(v\)-sum is an interval exponential sum with
+frequency \(r\beta\) and length \(O(1+M/D)\).
+As \(M\ge D\), the normalized result is bounded by
+\[
+      O\left(\frac1N+\frac1N\sum_{1\le r\ll N}
+            \min\left(1,\frac{D}{M\dist{r\beta}}\right)\right).
+\]
+Take a Dirichlet approximation \(|\beta-b/q|\le
+1/(q(\lfloor Y/R\rfloor+1))\) with \(q\le Y/R\).
+The minor-arc condition forces \(q>R\).
+On groups of at most \(q/2\) consecutive \(r\)'s the
+values \(r\beta\bmod1\) are \(1/(2q)\)-separated.
+For one group the sum is
+\(O(1+(qD/M)\log(2q))\).
+There are \(O(1+N/q)\) groups.
+In particular \(qD/(MN)\ll 1/R_Z\).
+\end{proof}
+
+Apply Heath--Brown's identity of order three at each scale
+as in \cite{masked}. With at most six factors, an individual
+factor of size at least \(Z^{1/2-\delta}\) is free or logarithmic
+and leaves a Type I outer product \(\ll Z^{1/2+\delta}\).
+Otherwise at least three factors have macroscopic length, and
+their shortest has \(Z^u\ll N\ll Z^{1/3}\), for fixed \(u>0\).
+Its complement satisfies \(M\gg Z^{2/3}\). Use
+Lemma~\ref{lem:typeII} with \(D/M\ll\ell^{-B+2A_1/3}\).
+The product cutoff costs \(O(\ell)\) by the usual separated
+Perron formula. Removing a logarithm on a free variable
+costs \(O(\ell)\) by partial summation. Any terms with a prime
+power of a prime dividing \(D\) cost only \(O(\ell^C)\), so
+the unit restriction is legitimate.
+
+For divisor-bounded coefficients, cut at a sufficiently large
+fixed power of \(\ell\) and use their second moments to discard
+larger values. This is the same log-loss argument as in \cite{masked}.
+Choosing \(A_1\), then \(P\), then \(B\) sufficiently large proves
+\(\sum\Lambda(n)e^{-n/X}w(n)\ee(n\alpha)\ll_A X\ell^{-A}\)
+on the quotient minor arcs. Indeed the dyadic scale estimates
+are uniform over product intervals and hence survive exponential
+smoothing. The very small scales and the tail past \(X\ell^2\)
+have smaller size. Align the phases of \(w\) with the residue
+rows of \(S(\alpha)\). This bounds their sum of absolute values.
+Each row is \(O((X/D+1)\ell)\) absolutely. The square sum of rows
+is the square average over the \(D\) frequency lifts, proving
+the minor-arc part of \eqref{eq:model}.
+
+\section{The major arcs from fixed-modulus zero density}
+
+On a quotient major arc put \(L=Dq\) and use representatives
+\(\alpha+j/D=(b+jq)/L+\lambda\). Thus \(|\lambda|\le R/(qX)\).
+The full set of characters modulo \(L\) obeys the
+Huxley--Jutila bound
+\[
+    \sum_{\chi\bmod L} N(\sigma,T,\chi)
+       \ll (LT)^{(5/2)(1-\sigma)}
+       \qquad (1/2\le \sigma\le1).
+       \tag{2}\label{eq:density}
+\]
+Here \(N\) counts nontrivial zeros with real part at least
+\(\sigma\) and height at most \(T\), including multiplicities.
+One can use \cite[Lemma~3.3]{Ren} with
+\(12/5+\varepsilon<5/2\).
+We need only \(T=R\ell^3\). The radical of \(L\) is bounded by
+\(\ell^{C_0} R\). Iwaniec's zero-free region
+\cite[Theorem~2]{Iwaniec}, in the form recorded in
+\cite[formula (3.1)]{TZ}, gives a gap of order at least
+\[
+  \left(\log(2\operatorname{rad}(L))
+    +(\log(L(T+3))\log\log(3L(T+3)))^{3/4}\right)^{-1}.
+\]
+The only possible exceptional zero is from a real primitive
+character. Its conductor is at most \(8\operatorname{rad}(L)\).
+Siegel's theorem with a sufficiently small fixed exponent
+also gives a gap larger than \(\ell^{-4/5}\) here, once \(X\)
+is sufficiently large. The principal character uses the
+ordinary zero-free region of \(\zeta\).
+Thus all zeros up to height \(T+1\) have real part
+\(\le1-\ell^{-4/5}\) for sufficiently large \(X\).
+
+For a character \(\chi\), use the exponential explicit formula
+with \(z=X^{-1}-2\pi i\lambda\). Mellin inversion gives the
+integrand \(-L'(s,\chi)\Gamma(s)z^{-s}/L(s,\chi)\). The
+principal pole has term \(z^{-1}\). Uniformly
+\(\pi/2-|\arg z|\gg R^{-1}\), so the tails on the initial
+line vanish faster than any power of \(X^{-1}\) beyond \(T\).
+Shift the contour to a real part in \([1/4,1/3]\) for each
+character. Choose the real part and the upper and lower
+heights in \([T,T+1]\) in absolute value away from the
+finitely many real and imaginary zero coordinates by a
+negative fixed power of \(\ell\). This is possible by the
+standard zero count \(O(T\log(L(T+3)))\) per character.
+The local partial fraction bound for \(L'/L\) on the
+contour gives a logarithmic-power cost. The horizontal
+integrals are negligible by the gamma factor, and the
+shifted vertical integral is \(O(X^{1/3}\ell^C)\).
+The involved zeros have \(\beta\ge1/4\), and each residue
+is bounded in modulus by \(X^\beta\ell^C\), by the same
+gamma bound. For the principal term one can use
+\(V(\lambda)=1/(e^z-1)=z^{-1}+O(1)\).
+Imprimitive Euler factors cause only an error of logarithmic
+size, or may be left in the contour since their zeros lie on
+the imaginary axis.
+
+Write \(E_\chi\) for this smoothed sum minus its principal
+term. Cauchy--Schwarz over the at most \(O(T\ell)\) zeros
+per character gives
+\[
+   \sum_{\chi\bmod L}|E_\chi|^2
+   \ll \ell^C\left(X L+
+       \sum_{\chi\bmod L}\sum_{\substack{\beta\ge1/2\\|\gamma|\le T+1}}
+       X^{2\beta}\right).
+\]
+The first term also absorbs the vertical integrals and the
+zeros of smaller real part. By \eqref{eq:density}, partial
+summation bounds the second term by
+\(O(X^2\exp(-c\ell^{1/5}))\).
+Indeed \(LT\le X^{7/10}\) for sufficiently large \(X\),
+so \(2\log X-(5/2)\log(L(T+1))\gg\log X\), and
+\(1-\beta\ge\ell^{-4/5}\).
+This proves \(\sum_\chi |E_\chi|^2\ll_A X^2\ell^{-A}\)
+for every fixed \(A\).
+
+Write \(E_x\) for the prime error in the unit class \(x\bmod L\)
+once \(V/\varphi(L)\) is removed. Character Parseval gives
+\(\sum_x|E_x|^2=\varphi(L)^{-1}\sum_\chi|E_\chi|^2\).
+Grouping these errors in the \(D\) rows, keeping the phase
+\(\ee(bx/L)\), costs at most \(q\) in the square sum by
+Cauchy--Schwarz. Additive Parseval in \(j\bmod D\) identifies
+that sum with the squared fold of the physical error.
+The principal transform is
+\[
+       \frac{c_L(b+jq)}{\varphi(L)}
+                       =\frac{\mu(d_j)}{\varphi(d_j)},
+ \qquad d_j=L/(L,b+jq).
+\]
+This follows by projecting the unit group onto the reduced
+denominator. The contributions of prime powers of primes
+dividing \(L\) are of logarithmic size. Since
+\(q/\varphi(L)\ll D^{-1}\ell^C\), we obtain
+\eqref{eq:model} on every quotient major arc.
+
+A nonzero physical model value has squarefree denominator
+\(d\le R\operatorname{rad}(D)\). The \(L^1\) bound follows
+by summing over its \(\varphi(d)\) centers and using
+\(\|V\|_1\ll\ell\). The square bound follows from disjointness,
+\(\|V\|_2^2=O(X)\), and
+\(\sum_{d\le R\operatorname{rad}(D)}1/\varphi(d)\ll\ell^C\).
+This completes Theorem~\ref{thm:fold}.
+
+\section{Relative approximation and positive representations}
+
+For even \(N\in[X,2X]\) the \(N\)-th coefficient of
+\((S^\sharp)^2\) is
+\[
+       (N-1)e^{-N/X}\mathfrak S(N)+E_N,\qquad |E_N|\le X\mathfrak S(N)/20
+\]
+upon taking \(P\) sufficiently large. To verify the uniform
+error, put \(a_d=\mu(d)^2|c_d(N)|/\varphi(d)^2\).
+The Euler product gives \(\sum_d a_d\asymp\mathfrak S(N)\).
+For \(\omega=1/\log\log X\) and \(X\) sufficiently large,
+\(\sum_d a_d d^\omega\ll\mathfrak S(N)\).
+For primes dividing \(N\) up to \((\log X)^2\) use
+\(\omega\sum(\log p)/p=O(1)\). Above that point the number of
+prime divisors is \(O(\log X/\log\log X)\) and each term in
+the relative Euler product is \(O((\log X)^{-2})\).
+For primes outside \(N\), the square denominator gives
+convergence uniformly. The omitted denominators exceed \(R\).
+Also \(q=d/(d,D)\le d\), so for \(d\le\sqrt R\) extending
+the physical arc integral to the full circle costs
+\(O(X/\sqrt R)\) times \(a_d\), by the geometric sum bound for
+\(V\). The other terms cost \(O(X\mathfrak S(N)R^{-\omega/2})\).
+Taking \(P\) large gives a fixed small relative error.
+The coefficient of \(V^2\) on the full circle is
+\((N-1)e^{-N/X}\), proving the claimed lower bound.
+As $(N-1)e^{-N/X}\ge (X-1)e^{-2}$, the coefficient of the model is uniformly \(\gg X\).
+
+For weights \(|c_N|\le1\) on \(\nu\), the absolute transform
+of \(c\nu\) is \(1/D\)-periodic, and
+\(\|\widehat{c\nu}\|_t\le\|\widehat\nu\|_t\) by expansion of the
+even moment. Cauchy--Schwarz within the lifts and H\"older give
+\[
+  \int_{\T}|G_1G_2\widehat{c\nu}|
+  \le \|\cA_D G_1\|_\infty^{2/t}
+       \|G_1\|_2^{1-2/t}\|G_2\|_2\|\widehat\nu\|_t .
+\]
+In particular, replacing one ordinary leg by the model has
+mean error \(O(X\ell^{-A})\) for any prescribed \(A\) after
+choosing the earlier estimates strongly enough.
+
+For the prescribed digits write the two sums as
+\(a_1 S+F_1\) and \(a_2 S+F_2\), where \(a_1=1/2,\ a_2=1/3\).
+The masked digit theorem of \cite{masked} at its logarithmic
+endpoint bounds the fold of the discrepancy on the leg whose
+base generates \(D\). Choose \(B\) larger to permit partial
+summation. In the product \(F_1F_2\) use that fold and the
+ordinary \(L^2\) bound on the other leg.
+In each product with one discrepancy leg, replace the ordinary
+leg by \(S^\sharp\) using \eqref{eq:model}. For the product
+with the model, the global digital power saving from
+\cite[Theorem~1]{masked} with \(D=1\), together with
+\(\|S^\sharp\|_1\ll\ell^C\), gives a power saving.
+All replacements are controlled in mean absolute value by
+choosing the phases \(c_N\).
+Removing higher prime powers from the coefficient costs
+\(O(\sqrt X\,\ell^3)\) pointwise. Since the model coefficient
+times \(a_1a_2\) is uniformly positive of order \(X\), the
+remaining exceptional mass is \(O(\ell^{-A})\).
+This proves Corollary~\ref{cor:digits}.
+
+Salmensuu \cite{salmensuu} prescribes physical progression
+classes for the two prime summands and obtains results for
+almost all moduli. Chen--Gupta--Li \cite{CGL} prove a density
+improvement and apply it to the least Goldbach number in a
+prime-modulus class. The setting here is a fixed target class
+for each allowable power modulus with two full digit weights.
+Its square average allows a classical fixed-modulus density
+bound to pay for all major-arc lifts together.
+
+\begin{thebibliography}{9}
+\bibitem{masked}
+Z. Shen, \emph{Prime sums with arbitrary low-digit weights
+at the two-thirds scale}, Article 04 research record, 2026.
+\href{masked_digital_prime_sums.pdf}{Local proof, Theorem 1}.
+
+\bibitem{Ren}
+X. Ren, \emph{The Waring--Goldbach problem for cubes},
+Acta Arith. 94 (2000), 287--301.
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa94/aa9432.pdf#page=5}{Lemma 3.3}.
+
+\bibitem{Iwaniec}
+H. Iwaniec, \emph{On zeros of Dirichlet's \(L\) series},
+Invent. Math. 23 (1974), 97--104.
+\href{https://geodesic.mathdoc.fr/item/IM_1974__23_142254/}{Theorem 2}.
+
+\bibitem{TZ}
+J. Thorner and A. Zaman, \emph{Refinements to the prime number theorem
+for arithmetic progressions}, Math. Z. 306 (2024), Paper No. 54.
+\href{https://arxiv.org/abs/2108.10878v2}{Formula (3.1)}.
+
+\bibitem{salmensuu}
+J. Salmensuu, \emph{The Goldbach conjecture with summands in
+arithmetic progressions}, Q. J. Math. 73 (2022), 1375--1401.
+\href{https://doi.org/10.1093/qmath/haac008}{Publisher's article}.
+
+\bibitem{CGL}
+B. Chen, V. Gupta and Y. C. Li, \emph{Large value estimates for
+Dirichlet polynomials with characters and zero density of Dirichlet
+\(L\)-functions}, \href{https://arxiv.org/abs/2507.08296}{arXiv:2507.08296},
+Corollary 1.3.
+\end{thebibliography}
+
+\end{document}

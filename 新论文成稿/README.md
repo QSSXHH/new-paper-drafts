@@ -2,7 +2,38 @@
 
 现行成稿均署名 Zihao Shen。第 12 篇的前序证明卷和核心稿已本地归档，历史进展保留原章节和页码。
 
+## 总览：各篇现状
+
+截至 2026-12-04 的正式稿。全部署名 Zihao Shen。点页数打开 PDF；各篇详情见 [README.pdf](README.pdf)。档次按用户的期刊分级表：L1 为 Acta、Annals、Inventiones、JAMS、IHES；L2 为 CPAM、Duke、GAFA、JEMS、AJM；L3 到 L6 依次往下。档次是内部估计。表中的核对都由 AI 席位完成，还没有人类专家审过。
+
+| 编号 | 文章 | 版本 | 页数 | 档次 | 现状 |
+|---|---|---|---|---|---|
+| | ***A 层：素数加带数字条件的整数，或几乎所有 N*** | | | | |
+| 01 | 自动序列的 Goldbach 问题 I（根文章） | v0.7.2 | [53](<01_自动序列的Goldbach问题I（起始性文章）/goldbach_automatic_I.pdf>) | 目标 L3 | 全文两席核对（含新 §6）。 |
+| 02 | Zeckendorf 数字和的二元 Goldbach 型渐近式 | v1.1.1 | [12](<02_Zeckendorf数字和的二元Goldbach型渐近式/zeckendorf_binary_v1.1.1_submit.pdf>) | L5 | 两席核对，未发现错误。 |
+| 03 | 分形 Goldbach：素数加缺位数字整数 | v3.1.1 | [15](<03_分形Goldbach（十进制缺位数字）/missing_digit_goldbach_v3.1.1.pdf>) | L4–L5 | 两席核对。 |
+| | ***B1 层：每个 N 的 p+P₂，一侧数字条件*** | | | | |
+| 04 | 自动序列的 Goldbach 问题 II：陈氏定理 | v2.0.1 | [111](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.1_main.pdf>) ＋ 补充 [55](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.1_supplement.pdf>) | L3 | 单侧数字条件。N1–N7 换席核对；v2.0.1 起两侧部分移入 13 篇，第 22 节保留两轨 Gowers 工具。 |
+| 05 | 大进制下带数字条件的陈氏定理 | v1.0.1 | [76](<05_大进制下带数字条件的陈氏定理（原05与原08合并）/chen_digital_conditions_large_bases_v1.0.1_submit.pdf>) | L4，可能 L3 | 两篇原文各经两席核对，合并衔接已二读。 |
+| 06 | Zeckendorf 数字和的陈氏定理 | v0.2.3 | [37](<06_Zeckendorf数字和的陈氏定理/zeckendorf_chen_v0.2.3_submit.pdf>) | L3 | 关键模块独立重推，未发现缺口，把握约八成。v0.2.3 只改表述。 |
+| | ***B2/B3 层：两侧数字条件*** | | | | |
+| 07 | 自动序列的 Goldbach 问题 III：两侧 Thue–Morse 条件 | v1.1 | [134](<07_自动序列的Goldbach问题III：两侧Thue-Morse条件（C2）/goldbach_automatic_III_C2_v1.1_submit.pdf>) | L3 | 主要定理两席核对。冲 L2（每个 N 的固定 r）的路线挂起。 |
+| 08 | Zeckendorf 数字和两侧条件的 Goldbach 问题 | v0.5.1 | [27](<08_Zeckendorf数字和两侧条件的Goldbach问题/zeckendorf_twosided_goldbach_v0.5.1_submit.pdf>) | L4–L5 | 全文两席核对。 |
+| 13 | 自动序列的 Goldbach 问题 IV：两侧条件的陈氏定理 | v1.0.1 | [41](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.0.1.pdf>) | L2 候选 | 由 04 v1.9.1 的两侧部分拆出。SP1 成稿，SP3 冷读通过，SP4 修订；待专家审。 |
+| | ***系列之外的短文*** | | | | |
+| 09 | 近似 Cantor 素数 | v2.2.1 | [13](<09_近似Cantor素数/approx_cantor_primes_v2.2.1.pdf>) | 约 L5 | 主体已核对，一处只有梗概。 |
+| 10 | Thue–Morse 导数的 Fourier 性质 | v1.1.1 | [6](<10_Thue-Morse导数的Fourier性质（短文）/tm_derivative_fourier_v1.1.1.pdf>) | L5–L6 | 两席核对。 |
+| 11 | 自动条件下的素数：Linnik–Goldbach 与 PS 素数 | v0.2 | [36](<11_自动条件下的素数：Linnik–Goldbach与PS素数（题目待定）/automatic_primes_linnik_ps_v0.2_submit.pdf>) | L5（合并后可能 L4） | 两部分各经两席核对，衔接已二读。 |
+| | ***新项目*** | | | | |
+| 12 | Ostrowski 数字与陈氏定理 | 核心稿 | [138](<12_Ostrowski进位谱隙与共振/研究记录/核心稿/核心稿_第01至22章_逐偶陈氏与极薄物理片.pdf>)（原稿 [325](<12_Ostrowski进位谱隙与共振/ostrowski_carry_spectral_gap.pdf>)，证明卷 [560](<12_Ostrowski进位谱隙与共振/chen_exact_rosser_proof_v1.01.pdf>)） | L2 候选 | 核心主链已独立重推，现行 §6–7 和外部输入待终读，由 GPT 维护。 |
+
+2026-12-04 02:40 GMT 经用户批准安装：04 v2.0.1、新篇 13（IV v1.0.1）、06 v0.2.3。旧版备份在 `chen-claude-team/lead/snapshots/p04_v1.9.1_p06_v0.2.2_before_split_install_2026-12-04/`。
+
 ## 第 12 篇 · Ostrowski 数字与陈氏定理
+
+**主链复核。** Claude Q12A 补核定理 1.1 主链并独立复算陈氏系数约 .02398。现行 138 页核心稿补明定理 8.10 的 Gowers 假设和定理 1.1 的字符反演，档次仍为 L2 候选。 [Q12A 报告](../chen-claude-team/agents/Q12A_mainchain/REPORT.md)
+
+**固定有限群主定理的审读入口。** 现行 138 页核心稿的第 1–8 节与六类公开引用构成定理 1.1 的正向证明依赖。独立席核过双守卫、两次真倒换和最终净系数 \(0.023852271065\)。复放截取实际源并重编，核过 126 个标签和 91 种引用。专家审读集中在全目标两尾配对、严格 Type I 末窗、嵌套色散的共享长腿与 Vaughan 支集。 [独立审读路线](<../研究接手/二读/v129_p12_core_reader.md>) · [依赖编译复放](<../研究接手/二读/v129_p12_core_dependency_replay.py>)
 
 - **完整原稿 v0.48r1，325 页。** [完整原稿 PDF](12_Ostrowski进位谱隙与共振/ostrowski_carry_spectral_gap.pdf) · [原稿 TeX](12_Ostrowski进位谱隙与共振/ostrowski_carry_spectral_gap.tex)
 - **逐偶陈氏完整证明卷 v1.01，560 页。** R3、R4 已独立重推核心估计。当前列 L2 候选，下方核心稿已合编第 1–14 章。 [完整证明卷 PDF](12_Ostrowski进位谱隙与共振/chen_exact_rosser_proof_v1.01.pdf) · [证明卷 TeX](12_Ostrowski进位谱隙与共振/chen_exact_rosser_proof_v1.01.tex) · [核心稿第 5 章 PDF](12_Ostrowski进位谱隙与共振/研究记录/核心稿/第05章_严格TypeI.pdf) · [核心稿第 6 章 PDF](12_Ostrowski进位谱隙与共振/研究记录/核心稿/第06章_单位满平方.pdf)
@@ -31,9 +62,11 @@
 
 ## 第 04 篇 · 自动序列的陈氏定理
 
-**v1.9.1 正式稿，主稿 143 页，补充 57 页。** Claude 于 2026-12-04 00:37 GMT 安装，已完成 N1–N7 换席核对。第 23 节在乘法相关进制下给出三档陈氏下界：幂次稀疏例外集外、\((\mathrm{UW})\) 下逐偶，以及 \((\mathrm{MW})\) 下在 \(\mathcal E_\eta\) 外逐偶。第 23.11 节允许一侧完全结构化时使用不同进制。新版还并入四元数群固定反射定理。整篇列 L3，第 22–23 节两侧结果列 L2 候选，待人类专家审阅。 [04 主稿 PDF（143 页）](04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v1.9.1_main.pdf) · [04 补充 PDF（57 页）](04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v1.9.1_supplement.pdf)
+**v2.0.1 正式稿（2026-12-04 拆分），主稿 111 页，补充 55 页。** 04 只保留单侧数字条件的结果（到 Theorem E）。第 22 节"Two-track Gowers bounds"保留 Theorem A 的 (A1) 和 §§7、15、18 要用的 12 块两轨工具。两侧部分（原第 22 节其余与第 23 节）移入第 13 篇。拆分经 SP1、SP2 成稿，SP3 冷读，SP4 修订，单侧证明不依赖移出的内容。整篇列 L3。 [04 主稿 PDF（111 页）](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.1_main.pdf>) · [04 补充 PDF（55 页）](<04_自动序列的Goldbach问题II：陈氏定理（大论文）/goldbach_automatic_II_v2.0.1_supplement.pdf>) · [SP3 冷读](../chen-claude-team/agents/SP3_p13_coldread/REPORT.md) · [SP4 修订与核对](../chen-claude-team/agents/SP4_split_fixes/REPORT.md)
 
-**第 04 篇陈氏四权卷积。** 第 04 篇四条陈氏筛权冻结后成为一维卷积。原同余类、真实切口和两次倒换保留，结构主项逐目标计算。两侧均匀项的平均消去只调用单轨估计，支持任意独立进制及 Zeckendorf 素数腿配自动几乎素数腿，例外集为 \(O(X^{1-\eta})\)。共同底的一般双均匀组装经 Claude 审读后并入 v1.9.1 第 23 节。 本方向列 L2 候选。 [7 页四权卷积 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/averaged_signed_chen_transfer.pdf) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/averaged_signed_chen_transfer.tex) · [四权卷积独立二读](../研究接手/二读/2026-12-03_陈氏四权卷积_独立二读.md) · [真筛卷积复算](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/check_averaged_signed_chen_transfer.py) · [Claude N3 二读](../chen-claude-team/agents/N3_p04_v19_assembly_review/REPORT.md)
+**v1.9.1（拆分前）。** Claude 于 2026-12-04 00:37 GMT 安装，已完成 N1–N7 换席核对。第 23 节在乘法相关进制下给出三档陈氏下界：幂次稀疏例外集外、\((\mathrm{UW})\) 下逐偶，以及 \((\mathrm{MW})\) 下在 \(\mathcal E_\eta\) 外逐偶。第 23.11 节允许一侧完全结构化时使用不同进制。这些两侧结果现在都在第 13 篇。旧版在 `chen-claude-team/lead/snapshots/p04_v1.9.1_p06_v0.2.2_before_split_install_2026-12-04/`。
+
+**第 04 篇陈氏四权卷积。** 第 04 篇四条陈氏筛权冻结后成为一维卷积。原同余类、真实切口和两次倒换保留，结构主项逐目标计算。两侧均匀项的平均消去只调用单轨估计，支持任意独立进制及 Zeckendorf 素数腿配自动几乎素数腿，例外集为 \(O(X^{1-\eta})\)。共同底的一般双均匀组装经 Claude 审读后并入 v1.9.1 第 23 节（现在第 13 篇）。 本方向列 L2 候选。 [7 页四权卷积 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/averaged_signed_chen_transfer.pdf) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/averaged_signed_chen_transfer.tex) · [四权卷积独立二读](../研究接手/二读/2026-12-03_陈氏四权卷积_独立二读.md) · [真筛卷积复算](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/check_averaged_signed_chen_transfer.py) · [Claude N3 二读](../chen-claude-team/agents/N3_p04_v19_assembly_review/REPORT.md)
 
 **独立进制下的双素数。** 两侧可选不同进制的自动序列，也可取固定 Zeckendorf 数字和同余。相容整数配对达到 \(X^{1-\delta}\) 时，除 \(O(X^{1-\eta})\) 个偶目标外，可得两侧指定条件的两个真素数。主弧保留异常字符，次弧一次控制全部区间端点。独立复核通过。列 L2 候选。 [8 页证明 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/binary_goldbach_transfer.pdf#page=5) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/binary_goldbach_transfer.tex) · [独立二读](../研究接手/二读/v116_prime_cells_audit.md) · [局部复算](../研究接手/二读/v116_prime_cells_audit_local_check.py)
 
@@ -47,6 +80,12 @@
 
 **互素底三阶段的尖锐高偶矩。** 在互素整数底 \(p<q\) 的低—高—低三段里，第一段先把相位限制在短窗。对两组平移有理格的近交点作差，由 Schlickewei 乘积定理计数，补足频带交叠的节省并恢复锐指数 \(\log p\)。连续整数底足够大时，按词计数有幂次小的双素数异常质量，并给指数多个互异偶目标。列优先 L2 研究候选。 [6 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/coprime_recurrence_moments.pdf#page=2) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/coprime_recurrence_moments.tex) · [独立二读](../研究接手/二读/v121_coprime_moment_audit.md) · [切换与有理格复算](../研究接手/二读/v121_coprime_moment_audit_check.py)
 
+**普通素数折频越过三分之二。** 全商频选择有效零点高度，使 \((Dq)T\ll\sqrt{DX}(\log X)^3\)。Gamma 半次衰减与逐字符零点数在平方和内相抵，固定模密度和公开的 \(7/8\) 零点间隙给任意模 \(\theta<5/7\)，带足够光滑因子时 \(\theta<253/347\)。每个指定偶目标类可容小幂目标矩损失，例外比例为幂小。原数位任意低权保持 \(2/3\)，高导体对偶行和任意系数反例已明确。列第 04 篇 L2 工具候选。 [5 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/ordinary_prime_folds_past_two_thirds.pdf#page=1) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/ordinary_prime_folds_past_two_thirds.tex) · [三因子新接口与独立冷核](../研究接手/二读/v131_triple_residual.md) · [精确复算](../研究接手/二读/v131_prime_fold_replay.py) · [换席复放](../研究接手/二读/v121_v131_换席复放.md)
+
+**无条件的二、三进位双素数。** 普通素数的折频二范在 \(D\le X^{2/3}/(\log X)^B\) 且根基至多对数幂时给任意对数节省。三档 Type I 与分离低字的 Type II 控制次弧，固定模零密度支付主弧的全部提升。对模 \(2^h\) 或模 \(3^h\) 的每个指定偶目标类，近最优目标矩给无 GRH 的两侧完整数字和与任意对数节省的相对例外界。列第 04 篇 L2 工具候选。 [6 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/unconditional_digital_goldbach_power_moduli.pdf#page=1) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/unconditional_digital_goldbach_power_moduli.tex) · [独立二读与三线性缩减](../研究接手/二读/v130_triple_balanced.md) · [精确复算](../研究接手/二读/v130_ordinary_fold_replay.py) · [换席复放](../研究接手/二读/v120_v130_换席复放.md)
+
+**三分之二尺度的任意低位权。** 第 04 篇的 6 页研究短稿，正式题名 *Prime sums with arbitrary low-digit weights at the two-thirds scale*，目前无独立篇号。长因子的低位摊开两个高块的相对平移，短因子保持原区间。Type I 的一范采样跨过平方根，配合三因子分组，对一般强 \(q\) 乘法相的无条件素数消去达到 \(D\le X^{2/3}/(\log X)^B\)。Dirichlet GRH 下接原二进与三进两侧数字类，固定幂界容许小幂矩损失，对数端点用近最优目标矩。列优先 L2 工具方向。 [6 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/masked_digital_prime_sums.pdf#page=1) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/masked_digital_prime_sums.tex) · [独立二读](../研究接手/二读/v129_small_base_long_short.md) · [精确复算](../研究接手/二读/v129_small_base_long_short.py) · [换席复放](../研究接手/二读/v119_v129_换席复放.md)
+
 **逐指定余类的双完整数字和。** 采用 Dirichlet GRH，固定大二幂底的全数字和可与 Thue–Morse 同时指定。目标二幂模可达 \(X/(\log X)^A\)，每个偶类按商尺度有幂小例外。任意低位权的无条件折频估计还把原二进制与三进制各指定单类推到 \(\theta<1/3\)，用 \(7/8\) 半平面则为 \(\theta<1/4\)。列优先 L2 工具方向。 [8 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/paired_digit_prime_folding.pdf#page=1) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/paired_digit_prime_folding.tex) · [独立二读](../研究接手/二读/v128_paired_digit_prime_fold.md) · [五组有限复算](../研究接手/二读/v128_paired_digit_prime_fold.py) · [换席复放](../研究接手/二读/v118_v128_换席复放.md)
 
 **任意指定余类的真素数折频。** 采用独立 Lean 复核过的 Dirichlet GRH 时，任意固定 \(0<\gamma<1\) 的二幂目标模 \(D\asymp X^\gamma\)，每个偶类都有相对例外幂节省。一侧指定完整数位和，另一侧可指定增长的低位字或相容物理类。只使用 \(7/8\) 零自由半平面时可取 \(\gamma<1/4\) 并保留矩余量。列优先 L2 工具方向。 [7 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/ramanujan_folding_digital_primes.pdf#page=2) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/ramanujan_folding_digital_primes.tex) · [独立二读](../研究接手/二读/v127_prime_fold_input.md) · [29,400 项精确复算](../研究接手/二读/v127_prime_fold_input.py) · [换席复放](../研究接手/二读/v117_v127_换席复放.md)
@@ -57,7 +96,7 @@
 
 **任意切换互素底的尖锐高偶矩。** 两两互素整数底任意有限切换。多格差分用 \(p\)-adic 子空间定理禁止一整族距离，频带覆盖给最佳高偶矩指数，即所有最大增长分量中最大活跃底的最小值取对数。五段例的成对证书仅为 \(25/28\)，同时差分恢复到 \(1\)。三个邻近互素底仍有按词质量的数字双素数推论。列优先 L2 研究候选。 [7 页 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/coprime_switching_high_moments.pdf#page=2) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/coprime_switching_high_moments.tex) · [独立二读](../研究接手/二读/v122_coprime_switches_audit.md) · [频带与五段例复算](../研究接手/二读/v122_coprime_switches_audit_check.py)
 
-**第 04 篇联合格胞。** 联合格胞定理在 \(I_a\cap(N-I_b)\) 与共同模双单位类上保留同一主项及两个真实倒换，支持对数幂稀的结构质量和任意薄交片。仅一侧有均匀项时可用不同进制；整数计数主项的幂次例外估计也可用不同进制。一侧完全结构化的异进制逐偶结论并入 v1.9.1 第 23.11 节。 [6 页联合格胞 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/joint_cells_chen_transfer.pdf) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/joint_cells_chen_transfer.tex) · [联合格胞独立二读](../研究接手/二读/2026-12-03_04联合格胞_独立二读.md) · [联合格胞复算](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/check_joint_cells_chen_transfer.py) · [Claude N1 回执](../chen-claude-team/agents/N1_p04_nonab_section/REPORT.md)
+**第 04 篇联合格胞。** 联合格胞定理在 \(I_a\cap(N-I_b)\) 与共同模双单位类上保留同一主项及两个真实倒换，支持对数幂稀的结构质量和任意薄交片。仅一侧有均匀项时可用不同进制；整数计数主项的幂次例外估计也可用不同进制。一侧完全结构化的异进制逐偶结论并入 v1.9.1 第 23.11 节（现在第 13 篇）。 [6 页联合格胞 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/joint_cells_chen_transfer.pdf) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/joint_cells_chen_transfer.tex) · [联合格胞独立二读](../研究接手/二读/2026-12-03_04联合格胞_独立二读.md) · [联合格胞复算](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/check_joint_cells_chen_transfer.py) · [Claude N1 回执](../chen-claude-team/agents/N1_p04_nonab_section/REPORT.md)
 
 **内部数位窗和多游程的四元数群陈氏。** 中间有理分母的线性估计接入第 04 篇原筛权，两次真实倒换和原陈氏括号均可用。可转移任意固定进制的稀疏内部数位布尔条件。双 \(Q_8\) 对补数在中段且活跃位数至多 \(K^\sigma,\ \sigma<1\) 的非全 2 目标，按实际相容份额 \(\rho_\omega/8\) 取真陈氏系数。两种相容符号各至少占 \(1/3-o(1)\)，所以 16 对奇标签各有 \(1/24\) 的渐近主系数下界。 [6 页内部数位窗证明 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/q8_chen_interior_windows.pdf) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/q8_chen_interior_windows.tex) · [相容递推独立审读](../研究接手/二读/2026-12-03_Q8全目标相容递推.md) · [整数复算](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/check_q8_interior_windows.py)
 **长游程的四元数群陈氏下界。** 对只有一段长 0 或长 2、两端短字合计大小至多为对数幂的三进制偶目标，精确进借位判定两腿群标签的相容整数比例。给定一对奇标签，相容比例为 \(\rho_\omega>0\) 即得到原陈氏下界括号的 \(\rho_\omega/8\) 倍（带统一 \(o(1)\)）。特别地 \(N=(A+1)3^K-1\)、偶 \(A\) 至多按对数幂增长时，除全 2 目标只有八对标签外，全部 16 对各有至少 \(1/28\) 的陈氏主系数。 [5 页长游程陈氏证明 PDF](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/q8_chen_long_run.pdf) · [同版 TeX](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/q8_chen_long_run.tex) · [独立推导](../研究接手/二读/2026-12-03_双Q8长游程_独立审读.md) · [整数复算](04_自动序列的Goldbach问题II：陈氏定理（大论文）/研究记录/非交换反射窗口/check_q8_long_run_colours.py)
@@ -72,6 +111,14 @@ Claude U1 报告给出交换子窗口判据及平均反射 Gowers 界。平均�
 
 S3 二读通过第 04 篇两侧新节的共振、局部因子与大模证明。04 采用双阈值例外集。D 组补法已覆盖 Theorem F、补充稿和公理文字。Theorem A 改引新节的结果。 [Claude S3 审读](../chen-claude-team/agents/S3_p04_section_review/REPORT.md)
 
+## 第 06 篇 · Zeckendorf 数字和的陈氏定理
+
+现行 v0.2.3 投稿版 37 页（2026-12-04 安装，只改表述）。Claude 独立重推了传播与倒换模块及 Type II，并重算出筛输入 \(\Phi_2=0.0493665\ldots\)，高于所需的 \(0.049192\)。当前估 **L3**。Claude 独立重推未发现缺口，估计证明把握约八成，待专家审。[投稿版 PDF](<06_Zeckendorf数字和的陈氏定理/zeckendorf_chen_v0.2.3_submit.pdf>) · [v0.2.3 补丁说明](../chen-claude-team/agents/P06D_patch/REPORT.md) · [模块报告](../chen-claude-team/agents/P06A_rederive/REPORT.md) · [Type II 与筛常数报告](../chen-claude-team/agents/P06C_typeII/REPORT.md)
+
 ## 第 07 篇 · 两侧 Thue–Morse
 
-Claude 03:49 GMT 回传 U3 的新 Type I 可读取模数尺度以下的窗口。均值版本仍待二读。剩余主障碍是低位二进扭曲 Type II，07 路线当前 L4+、挂起。 [Claude U3 报告](../chen-claude-team/agents/U3_p07_classA/REPORT.md) · [6 页笔记 PDF](../chen-claude-team/agents/U3_p07_classA/U3_p07_notes.pdf) · [笔记 TeX](../chen-claude-team/agents/U3_p07_classA/U3_p07_notes.tex)
+Claude 03:49 GMT 回传 U3 的新 Type I 可读取模数尺度以下的窗口。均值版本仍待二读。剩余主障碍是低位二进扭曲 Type II。07 现稿列 L3，冲 L2 的路线挂起。 [Claude U3 报告](../chen-claude-team/agents/U3_p07_classA/REPORT.md) · [6 页笔记 PDF](../chen-claude-team/agents/U3_p07_classA/U3_p07_notes.pdf) · [笔记 TeX](../chen-claude-team/agents/U3_p07_classA/U3_p07_notes.tex)
+
+## 第 13 篇 · 自动序列的 Goldbach 问题 IV：两侧条件的陈氏定理
+
+**v1.0.1，41 页，L2 候选。** 2026-12-04 由第 04 篇 v1.9.1 的两侧部分拆出：Theorem G（非共振模数，满足 (LC) 的每个充分大偶数有两侧条件的 \(p+P_2\)）、共振定理（\(N\notin\mathcal E_\eta\)）、锁定进位障碍、切换的 \(P_4/P_3/P_2\) 各档，以及一般自动序列的两侧结果（\(G_{\rm aut}\)、定义 NR、\(Q_8\) 定理、一侧完全结构化）。数学内容照搬 v1.9.1，新写引言、"从 II 引入的设定与结果"和开放问题。对 04 的 334 处引用已冻结为 II v2.0.1 的编号，可独立编译。SP3 冷读通过，SP4 修订八处文字。对 Thue–Morse，本篇在 \(N\notin\mathcal E_\eta\) 上给 \(P_2\)，强于第 07 篇的 \(P_7\)（例外集定义略有不同）。待人类专家审阅。 [PDF（41 页）](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.0.1.pdf>) · [同版 TeX](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/goldbach_automatic_IV_v1.0.1.tex>) · [拆分方案](../chen-claude-team/lead/SPLIT_PLAN_p04_2026-12-04.md) · [SP3 冷读](../chen-claude-team/agents/SP3_p13_coldread/REPORT.md) · [查新](../chen-claude-team/agents/LIT_IV_novelty/REPORT.md)
