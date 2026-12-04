@@ -27,7 +27,7 @@
 | | ***新项目*** | | | | |
 | 12 | Ostrowski 数字与陈氏定理 | 核心稿 | [138](<12_Ostrowski进位谱隙与共振/研究记录/核心稿/核心稿_第01至22章_逐偶陈氏与极薄物理片.pdf>)（原稿 [325](<12_Ostrowski进位谱隙与共振/ostrowski_carry_spectral_gap.pdf>)，证明卷 [560](<12_Ostrowski进位谱隙与共振/chen_exact_rosser_proof_v1.01.pdf>)） | L2 候选 | 核心主链已独立重推，现行 §6–7 和外部输入待终读，由 GPT 维护。 |
 
-2026-12-04 02:40 GMT 经用户批准安装：04 v2.0.1、新篇 13（IV v1.0.1）、06 v0.2.3。旧版备份在 `chen-claude-team/lead/snapshots/p04_v1.9.1_p06_v0.2.2_before_split_install_2026-12-04/`。
+2026-12-04 经用户批准安装：04 v2.0.1、新篇 13（IV v1.0.1）、06 v0.2.3。旧版备份在 `chen-claude-team/lead/snapshots/p04_v1.9.1_p06_v0.2.2_before_split_install_2026-12-04/`。
 
 ## 第 12 篇 · Ostrowski 数字与陈氏定理
 
