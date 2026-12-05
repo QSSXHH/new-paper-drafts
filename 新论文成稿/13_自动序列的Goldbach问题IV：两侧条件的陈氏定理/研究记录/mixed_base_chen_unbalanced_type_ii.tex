@@ -1,0 +1,437 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=23mm,right=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mixed-base Type II sums with reflection and a physical congruence},pdfauthor={Zihao Shen}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Z}{\mathbb Z}
+\title{Mixed-base Type II sums with reflection\\and a physical congruence}
+\author{Zihao Shen}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a power-saving mixed-base Type~II estimate in unbalanced
+bilinear boxes, uniformly in one physical progression of a small
+power modulus. Both complete digit phases are retained through the
+bilinear differencing, with arbitrary offsets and one additional
+additive twist. On the coupled zero frequency, one truncated digit
+period and a cyclic \(U^4\) estimate suffice. On its complement, a
+finite Fourier square norm and the elementary lower bound on the
+nonzero two-base frequency suffice. This applies to all factor
+boxes of both genuine ordered Chen switches at small power moduli,
+uniformly in the even target.
+\end{abstract}
+
+\section{Result}
+
+Write \(\e(t)=\exp(2\pi i t)\) and let \(s_b\) be the base-\(b\)
+digit sum. Fix relatively prime bases \(b_1,b_2\ge2\) and
+positive \(\lambda,\tau,\epsilon\). Let \(X=MB\), with
+\[
+  X^\lambda\le M\le X^{1/2-\tau},\qquad B=X/M .
+\]
+The resonance set in base \(b\) is
+\(J_b=(b-1)^{-1}\Z/\Z\subset\T\).
+Assume that one of the real angles \(\theta_i\) has distance at
+least \(\epsilon\) from \(J_{b_i}\).
+
+\begin{theorem}\label{thm:main}
+There are \(\rho,\eta>0\), depending only on the fixed data,
+such that for \(1\le d\le X^\rho\), \((d,b_1b_2)=1\),
+all classes \(a_0,b_0\bmod d\), nonnegative integer offsets
+\(c_1,c_2\), arbitrary real \(\omega\), and \(|a_m|,|b_n|\le1\),
+\begin{equation}\label{eq:sum}
+ \left|\sum_{\substack{M<m\le2M,\ B<n\le2B\\
+      m\equiv a_0\ (d),\ n\equiv b_0\ (d)}}
+  a_m b_n\,\e\bigl(\theta_1s_{b_1}(mn+c_1)
+                  +\theta_2s_{b_2}(mn+c_2)+\omega mn\bigr)\right|
+ \ll \frac X{d^2}X^{-\eta}.
+\end{equation}
+In particular for \((d,b_1b_2N)=1\), imposing \(mn\equiv N\bmod d\)
+in place of the two individual classes gives \(O(X^{1-\eta}/d)\).
+For every fixed divisor-power coefficient bound the same estimates
+hold with a smaller \(\eta>0\).
+For arbitrary angle pairs put
+\(\Delta_0=\max_i\operatorname{dist}_{\T}(\theta_i,J_{b_i})\).
+For the bounded coefficients one may use \(d\le
+\exp(\rho_0\Delta_0^2\log X)\) and the relative factor
+\(\exp(-\eta_0\Delta_0^2\log X)\) in \eqref{eq:sum}, where
+\(\rho_0,\eta_0>0\) depend only on \(b_1,b_2,\lambda,\tau\).
+\end{theorem}
+
+On an original support \(0<mn<N\), a reflected digit sum is
+\[
+ s_b(N-mn)=K(b-1)-s_b(mn+b^K-1-N),\qquad b^K>N.
+\]
+This identity transfers either reflected track to \eqref{eq:sum}
+with a nonnegative offset and a sign change of its angle.
+It also gives a well-defined continuation to the whole box after
+separating product or ordering conditions by Perron's formula.
+
+\section{A cyclic cube estimate}
+
+For \(Q=b^k\), put \(F(u)=\e(\theta s_b(u\bmod Q))\).
+For a fixed separation \(\epsilon\) there is \(\kappa>0\) such that
+\begin{equation}\label{eq:gowers}
+ \|F\|^{16}_{U^4(\Z/Q\Z)}\ll Q^{-\kappa}
+          \quad\text{if }\operatorname{dist}_{\T}(\theta,J_b)\ge\epsilon .
+\end{equation}
+Here the Gowers norm uses normalized cyclic cube averages.
+An elementary carry proof gives the uniformity required here.
+At each digit, the carries from summing an origin and at most
+four increments range in \(\{0,\ldots,4\}\). The transition
+operator for the digit phase of the cube has absolute row sums
+at most one. A fixed number of all-zero input digits empties the
+carries from any starting state. From this zero state consider
+the two blocks of five digits given by the all-zero inputs and by
+\[
+ h_j=b^{j-1}\quad (1\le j\le4),\qquad
+ x=b^4-\sum_{j=1}^4h_j .
+\]
+Both end with zero carries. For a nonempty missing set \(S\) at a
+corner, set \(v=\sum_{j\in S}h_j\). That corner is \(b^4-v\), and
+\[
+ s_b(b^4-v)=4(b-1)+1-|S|-(b-1)\min_{j\in S}(j-1).
+\]
+The top corner is \(b^4\), with digit sum one. The alternating
+sums of \(1\), \(|S|\), and \(\min_{j\in S}(j-1)\) over nonempty
+\(S\), with signs \((-1)^{|S|}\), are \(-1,0,-3\).
+Thus the two paths have relative phase \(\e(-(b-1)\theta)\).
+They have equal fixed positive transition weights. Summing their
+contributions in the common output entry improves the absolute
+row sum by a fixed positive multiple of
+\(2-|1+\e(-(b-1)\theta)|\).
+This quantity is \(\gg_b \operatorname{dist}_{\T}(\theta,J_b)^2\).
+Iterating padded blocks proves \eqref{eq:gowers}, with a uniform
+implicit constant and \(\kappa=c_b\operatorname{dist}_{\T}(\theta,J_b)^2\)
+for some \(c_b>0\).
+
+We will also use a continuous step representation
+\(f(t)=F(\lfloor Qt\rfloor)\) on the circle, and
+\(D_\ell(t)=f(t+\ell/Q)\overline{f(t)}\). Given
+\(\ell_*\bmod Q\) and \(t_*\in\T\), set
+\begin{equation}\label{eq:diagcube}
+ C_\ell(y,t)=\int_\T
+   \overline{D_\ell(x+t)}D_\ell(x)\,
+   D_{\ell+\ell_*}(x+y+t+t_*)\overline{D_{\ell+\ell_*}(x+y)}
+  \,dx .
+\end{equation}
+The functions \(|C_\ell|\) have Lipschitz constant \(O(Q)\) in
+each continuous variable, by moving the step functions in \(L^1\).
+Uniformly in the two fixed offsets,
+\begin{equation}\label{eq:cubebound}
+ \frac1Q\sum_{\ell\bmod Q}\int_{\T^2}|C_\ell(y,t)|\,dy\,dt
+     \le \|F\|_{U^4(\Z/Q\Z)}^{8}.
+\end{equation}
+For a proof, write \(x,y,t\) as their integer parts on the \(Q\)-grid
+plus fractional parts. For fixed fractional parts the eight
+arguments in \eqref{eq:diagcube} on the finite group are
+\[
+ x_0+\omega_1\ell+\omega_2t_0+\omega_3 y_0+c_{\boldsymbol\omega}
+       \quad(\boldsymbol\omega\in\{0,1\}^3)
+\]
+with fixed translates \(c_{\boldsymbol\omega}\).
+Jensen's inequality removes the average over the fractional part
+of \(x\) in the square. The square in \(x_0\) introduces a fourth
+independent increment, and the Gowers--Cauchy--Schwarz inequality
+bounds the resulting \(16\)-vertex average by \(\|F\|_{U^4}^{16}\).
+Taking the square root yields \eqref{eq:cubebound}.
+
+\section{The three differences}
+
+Use a parameter \(R=\lfloor X^\rho\rfloor\). Let \(A\) be a fixed
+large integer, and \(R_1=R_2=\lfloor R^A\rfloor\).
+For each base \(b_i\) choose two powers \(S_i,P_i\) of that base with
+\begin{equation}\label{eq:levels}
+ S_i\asymp \frac{M}{100dR^A},\qquad
+ P_i\asymp M d R^2,\qquad Q_i=P_i/S_i .
+\end{equation}
+Here \(S_i\) is the largest available power at most the displayed
+quantity, so \(dS_i R_i\le M/100\); \(P_i\) can be rounded upward.
+We take \(\rho\) sufficiently small in terms of \(A,\lambda,\tau\)
+below. Write \(U\asymp M/d\) and \(V\asymp B/d\) for the original
+progression lengths. Implicit constants may depend on the fixed
+bases and the fixed data.
+
+Cauchy--Schwarz over \(m\) and van der Corput over the progression
+of \(n\) first introduce \(q_0=d r_0\), \(1\le r_0\le R\).
+For this difference truncate the two digit functions independently
+at periods \(P_i\). The ratios change only if \(mn+c_i\)
+lies within \(O(M d R)\) of a boundary of its \(P_i\)-cell.
+For fixed \(m\) the residues of \(mn+c_i\) along the \(n\)-progression
+run over a grid of spacing \((md,P_i)\le2M\).
+A full grid has boundary fraction \(O(R^{-1})\).
+The incomplete last cycle costs \(O(P_i/V)\).
+This proves a normalized \(O(R^{-1}+\max_i P_i/V)\) truncation
+error uniformly in the offsets.
+
+Cauchy--Schwarz over \(n\) removes its remaining coefficients.
+Use two van der Corput differences in the \(m\)-progression
+successively, with displacements \(q_i=dS_i r_i\),
+\(1\le r_i\le R_i\). Before the last difference use
+Cauchy--Schwarz over \(n\) again. This gives, for the normalized sum
+\(\mathcal B\) in \eqref{eq:sum} divided by \(UV\),
+\begin{equation}\label{eq:vdc}
+ |\mathcal B|^8\ll R^{-4}+R_1^{-2}+R_2^{-1}
+   +(\max_i P_i/V)^4
+   +\E_{r_0,r_1,r_2}|T(r_0,r_1,r_2)| ,
+\end{equation}
+where \(T\) is the normalized third-difference sum with the
+truncated digit weights. We use the averages over positive shifts
+with denominator the respective \(R_i\); endpoints can be included
+or omitted with the same estimate. At each step the elementary
+van der Corput bound in a progression of length \(L\) with
+stride \(\ell\) in its index has cost \(O(1/R)\) for its diagonal
+if \(\ell R\ll L\), as follows by Cauchy--Schwarz on the enlarged
+support of \(\sum_{r\le R}f(\cdot+r\ell)\).
+Each third-difference sum is over a rectangle of shortened
+progression intervals. The twist \(\e(\omega mn)\) disappears
+because its third difference with these directions is one.
+
+For each \(i\) let \(j\) be the other index in \(\{1,2\}\), and define
+\[
+ t_0=\frac{mn+c_i}{P_i},\quad t_1=t_0+\frac{m q_0}{P_i},
+ \quad t_2=\frac{q_j n}{P_i},\quad t_*=\frac{q_jq_0}{P_i},
+ \quad \ell=d r_i n\bmod Q_i,\quad \ell_*=d r_i q_0\bmod Q_i .
+\]
+The \(m\)-shift \(q_i\) preserves the lower \(S_i\)-digits of its
+own base exactly, so those digits cancel from the cube.
+In the remaining \(Q_i\)-word use
+\(F_i(u)=\e(\theta_i s_{b_i}(u\bmod Q_i))\) to form \(D_\ell\).
+The \(i\)-th part of the integrand of \(T\) is exactly
+\begin{equation}\label{eq:phi}
+ \Phi_{i,\ell}(t_0,t_1,t_2)=
+ \overline{D_\ell(t_0+t_2)}D_\ell(t_0)\,
+ D_{\ell+\ell_*}(t_1+t_2+t_*)\overline{D_{\ell+\ell_*}(t_1)} .
+\end{equation}
+The floor functions in \eqref{eq:phi} implement the genuine
+carry at any boundary.
+
+\section{Low frequencies and the two projections}
+
+Let \(H=\lceil R^{2A+40}\rceil\) and
+\(\gamma=R^{-(A+15)}\). Convolve \(\Phi_{i,\ell}\) separately in
+each of its three circle variables with the normalized positive
+Fej\'er kernel of degree \(H\), to obtain \(\Phi_{i,\ell}^{H}\).
+The kernel mass at distances \(>\gamma\) is \(O((H\gamma)^{-1})\).
+If all four step arguments in \eqref{eq:phi} are farther than
+\(3\gamma\) from their \(Q_i\)-grid boundaries, the approximation
+error is \(O((H\gamma)^{-1})\). Everywhere the smoothed function
+has modulus at most one.
+
+Each of the four actual arguments has the form
+\(((m+q)(n+q')+c_i)/P_i\), \(q\in\{0,q_j\}\),
+\(q'\in\{0,q_0\}\). For fixed \(m\), the numerator modulo \(S_i\)
+has spacing \(g=(m+q,S_i)\) along the \(n\)-progression.
+The count within \(O(P_i\gamma)\) of a grid boundary, in that row,
+has fraction \(O(Q_i\gamma+g/S_i+S_i/V)\).
+Over the \(m\)-progression, using \((S_i,d)=1\),
+\[
+ \frac1U\sum_m(m+q,S_i)
+ \le \frac1U\sum_{h\mid S_i}\varphi(h)(U/h+1)
+ \ll \tau(S_i)(1+S_i/U).
+\]
+Consequently smoothing both tracks changes \(T\) by at most
+\begin{equation}\label{eq:smooth}
+ O\!\left((H\gamma)^{-1}+
+       \sum_i \left(Q_i\gamma+\frac{\tau(S_i)}{S_i}
+                              +\frac{S_i}{V}\right)\right).
+\end{equation}
+The same bound holds for shortened rectangles when counting
+exceptions inside the original rectangle.
+
+Expand each smoothed function in the three circle variables and in
+\(\ell\bmod Q_i\). The coefficient arrays have squared norm at most
+one by normalized Parseval. The three frequencies lie in
+\([-H,H]\). For a pair of frequencies the coefficient of \(mn\) is
+\begin{equation}\label{eq:freq}
+ \xi=\frac{h_{10}+h_{11}}{P_1}+\frac{h_{20}+h_{21}}{P_2}.
+\end{equation}
+The other phase is linear in \(m,n\), plus a constant.
+Since \(P_1,P_2\) are relatively prime and \(2H<\min(P_1,P_2)\),
+the zero in \eqref{eq:freq} requires \(h_{i0}+h_{i1}=0\) for both
+bases. Also a nonzero \(\xi\) has
+\[
+ \frac{1}{P_1P_2}\le|\xi|\ll H/\min(P_1,P_2).
+\]
+
+\paragraph{The nonzero frequencies.}
+After summing the geometric \(n\)-row, the slope across the
+\(m\)-progression in its index is \(\Delta=d^2\xi\).
+Uniformly in its starting point, if \(0<|\Delta|<1/2\), one has
+\[
+ \sum_{k=1}^{U}\min\{V,\|\Delta k+\beta\|^{-1}\}
+ \ll (1+U|\Delta|)\bigl(V+|\Delta|^{-1}\log(2X)\bigr).
+\]
+Indeed the interval of real arguments traverses
+\(O(1+U|\Delta|)\) unit intervals. In each one, the closest point to
+an integer contributes \(O(V)\), and the remaining points are
+bounded by a harmonic sum on a grid of spacing \(|\Delta|\).
+Using \(U\asymp M/d\), \(V\asymp B/d\) and \eqref{eq:levels},
+the normalized geometric kernel is at most a constant times
+\begin{equation}\label{eq:geometric}
+ \frac dM+\frac{Hd}{MR^2}+\frac{d^2MR^4}{B}\log(2X)
+                        +\frac{d}{B}\log(2X).
+\end{equation}
+Cauchy--Schwarz in the coefficient arrays, rather than an
+absolute Fourier one-norm of either complete digit phase, bounds
+the nonzero-frequency contribution by \eqref{eq:geometric} times
+\(O((Q_1Q_2)^{1/2}H^3)\).
+
+\paragraph{The zero frequency.}
+In each base, the projection \(h_{i0}+h_{i1}=0\) is the average
+over a common translation of \(t_0,t_1\).
+For the unsmoothed function it is exactly
+\(C_\ell(y,t)\) of \eqref{eq:diagcube} with
+\(y=m q_0/P_i\), \(t=q_j n/P_i\).
+The projection of the smoothed function differs from it
+uniformly by \(O(Q_i\gamma+(H\gamma)^{-1})\):
+after integrating the common variable \(x\), the union of its
+four \(3\gamma\)-boundary neighborhoods has this measure.
+Both smoothed projections have modulus at most one.
+It thus suffices to bound the average absolute value of one
+projection, for the base whose angle has the fixed separation.
+
+Fix the shifts and that base, abbreviating \(Q=Q_i\), \(S=S_i\),
+\(P=P_i\). Completing the \(n\)-progression to this \emph{one}
+period \(P\) has normalized error \(O(P/V)\).
+In a full period, \(\ell=d r_i n\bmod Q\) is uniform on a subgroup
+of index \(g_i=(r_i,Q)\).
+Conditional on \(\ell\), \(n\) has step \(Q/g_i\).
+The \(t=q_j n/P\) values then form a shifted grid of spacing at most
+\((r_j,P)/(Sg_i)\le r_j/S\), since \(S_j\) is a unit modulo \(P\).
+The Lipschitz estimate following \eqref{eq:diagcube} replaces
+this grid by Haar measure at cost \(O(Q r_j/S)\).
+Next the \(m\)-grid gives \(y=m q_0/P\) with mesh \(d^2r_0/P\),
+covering an interval of length \(\asymp r_0/R^2\) over the
+original \(m\)-interval. Extend to this interval when bounding the
+nonnegative average. The Riemann-sum error is \(O(Qd^2R/P)\).
+Extending the resulting integral to the full circle costs at most
+\(O(R^2/r_0)\). Enlarging the uniform subgroup measure to the
+full group costs \(g_i\). Thus its normalized contribution is
+\begin{equation}\label{eq:diagbound}
+ \ll g_iR^2 Q^{-\kappa/2}
+       +P/V+Q r_j/S+Q d^2 R/P
+       +Q\gamma+(H\gamma)^{-1},
+\end{equation}
+by \eqref{eq:gowers} and \eqref{eq:cubebound}.
+The shifts with \(g_i>R^4\) have proportion at most
+\(\sum_{h\mid Q,\ h>R^4} h^{-1}\ll_{b_i}R^{-2}\), since the
+sum of \(h^{-1/2}\) over all divisors supported on the primes of
+\(b_i\) is bounded in terms of its prime divisors. On these shifts
+use the trivial bound one for the original projected product.
+On the other shifts \(g_i\le R^4\) in \eqref{eq:diagbound}.
+Only the single \(P_i\) of the active angle is completed, including
+in the range \(V\ll P_1P_2\).
+
+\paragraph{Choice of powers.}
+Take \(A=\max(4,\lceil24/\kappa\rceil)\) for the exponent of the
+active angle.
+Choose \(\rho=\min(\lambda,\tau)/(100(A+20))\).
+Then \(d\ll R\) and \(Q_i\asymp d^2R^{A+2}\ll R^{A+4}\).
+The spectral multiplier is \(O(R^{7A+124})\).
+The two largest costs in \eqref{eq:geometric} after that
+multiplier are \(O(R^{9A+163}/M)\) and
+\(O(R^{7A+130}(M/B)\log(2X))\).
+They are power-small even relative to \(R^{-2}\) by the choices
+of \(\rho,\lambda,\tau\). On the retained shifts the first term of
+\eqref{eq:diagbound} is \(O(R^{-6})\), and the discarded proportion
+is \(O(R^{-2})\).
+The discretization errors there are dominated by
+\(O(R^4 M/B+R^{3A+5}/M)\), and \eqref{eq:smooth} is \(O(R^{-2})\)
+after absorbing logarithms. Thus the average of \(|T|\)
+is \(O(R^{-2})\). Equation \eqref{eq:vdc} gives a fixed power
+saving for \eqref{eq:sum}. The extension to the full congruence
+\(mn\equiv N\bmod d\) follows by summing its \(\varphi(d)\)
+admissible residue pairs. The divisor-power coefficient extension
+uses \(\tau(u)^C\ll_{\varepsilon,C}X^\varepsilon\) for \(u\ll X\),
+with \(\varepsilon\) less than one quarter of the obtained saving.
+For the quantitative statement take the track with gap \(\Delta_0\)
+and the explicit \(\kappa\gg_{b_1,b_2}\Delta_0^2\) above.
+Then \(A+20\ll_{b_1,b_2}\Delta_0^{-2}\) and \(\rho\gg\Delta_0^2\).
+The bounds in this section have uniform constants as \(A\) varies:
+the remaining logarithms are accompanied by a fixed negative
+power of \(X\). Thus \(R^{-1/4}\) gives the asserted
+relative factor when \(X^\rho\ge2\). For the bounded range
+\(\Delta_0^2\log X=O(1)\) the trivial bound suffices.
+
+\section{Application to the real Chen switches}
+
+Use a fixed physical bulk interval and the notation of
+\cite{strips}. The original switched arithmetic operands are
+\[
+ \R=\{p_1p_2p_3<N:N^{1/v}\le p_1<Y_0\le p_2\le p_3\},\qquad
+ \R'=\{p_1p_2p_3<N:Y_0\le p_1\le p_2\le p_3\},
+\]
+where \(v=21/2\) and \(Y_0=N^{1/3-.005}\).
+In the first switch use \(m=p_2\) and \(n=p_1p_3\), so the short
+factor lies between \(Y_0\) and \(N^{(1-1/v)/2}\).
+In the second use \(m=p_1\) and \(n=p_2p_3\), with upper bound
+\(N^{1/3}\). Therefore every dyadic box meeting the original
+bulk support has \(MB\asymp N\) and a short factor satisfying the
+hypotheses of Theorem~\ref{thm:main}, for example with
+\(\lambda=.32\) and \(\tau=.04\).
+
+The actual product cutoff and the two possible order cutoffs have
+the half-integer Perron separations of \cite[Section~3]{central}.
+The ordering test uses \(P^+(n)/(m-\tfrac12)>1\) in \(\R\)
+and \(P^-(n)/(m-\tfrac12)>1\) in \(\R'\), where \(P^+,P^-\)
+are the largest and least prime factors. An upper product cutoff
+with largest allowed integer \(Z_0\) is implemented with
+\((Z_0+\tfrac12)/(mn)>1\). Two endpoints give a difference of cutoffs.
+Truncated Perron with height \(N^3\) has power-small error,
+since the arguments are separated from one by \(\gg N^{-1}\)
+near the cutoffs. The integral multiplies each factor coefficient
+by a separated complex weight of bounded modulus and costs fixed
+logarithms. The shifts in Theorem~\ref{thm:main} are independent of
+the resulting coefficients. The fixed compatible
+unit classes of \cite{strips} add only finitely many additive
+twists on the arithmetic operand. Therefore both reflected switched
+digit sums, summed over all original signed coefficients supported
+on \(d\le N^{\rho'}\) for a sufficiently small fixed
+\(\rho'>0\), have a power saving throughout each compact
+nonresonant region for either one of the two angles. This covers
+in particular the region where both angles are separated from
+resonance. For arbitrary fixed \(J,K>0\) the quantitative result
+gives error \(O(N(\log N)^{-J})\) for the switches summed over
+\(d\le(\log N)^K\) when
+\(\Delta_0\ge C_{J,K}\sqrt{\log\log N/\log N}\).
+The genuine two-prime subproduct coefficients are bounded:
+factoring their two primes in increasing order is unique.
+The actual sieve still requires its larger-modulus
+range up to \(N^{.49}\). Prime decompositions also need the
+near-balanced Type~II boxes.
+
+The differencing of two coprime digital tracks originates in
+Drmota--Mauduit--Rivat \cite[Section~8]{dmr}.
+Their Proposition~5 concerns an unprogressed bilinear box and both
+tracks at \(mn\). The argument above keeps the physical progression
+and independent offsets. It uses the unbalanced range to separate
+the nonzero frequencies by their denominator, and estimates the
+coupled zero frequency by a single-period completion and a cyclic
+cube inequality. These estimates give a power saving in the stated
+range.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{dmr}
+M. Drmota, C. Mauduit and J. Rivat, \emph{Prime numbers in two bases},
+Duke Math. J. 169 (2020), 1809--1876.
+\href{https://www.dmg.tuwien.ac.at/drmota/base2and3v19.pdf}{Author preprint}.
+\bibitem{central}
+Z. Shen, \emph{Chen's sieve through sparse central carry changes},
+research note v162.
+\bibitem{strips}
+Z. Shen, \emph{Resonant strips and Gaussian major boxes for
+mixed-base Chen sums}, research note v174.
+\end{thebibliography}
+\end{document}

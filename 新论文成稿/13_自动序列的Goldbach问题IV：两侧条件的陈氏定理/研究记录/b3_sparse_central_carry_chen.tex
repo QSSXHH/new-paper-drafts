@@ -169,25 +169,43 @@ There is \(\eta>0\), depending only on the fixed parameters, for
 which both kinds of signed sums have size \(O(N^{1-\eta})\) in either
 of the following cases.
 \begin{itemize}
-\item The weight on the prime operand is \(\e{\omega x}\) with
-\(\omega\) rational and reduced denominator in \eqref{e:middle}.
+\item The weight on the prime operand is \(\e{\omega x}\), where
+\(\omega=a/r+\beta\), \((a,r)=1\), \(|\beta|<r^{-2}\),
+and \(r(1+N|\beta|)\in[N^\epsilon,N^{1-\epsilon}]\)
+for a fixed \(\epsilon>0\). This includes the rational
+frequencies in \eqref{e:middle}, after reducing \(\epsilon\)
+for any fixed endpoint factors.
 \item It is \(\e{\theta s_q(x)+\omega x}\), with
 \(\theta=j/L\), \((q-1)\theta\notin\Z\), and any \(\omega\in\mathbb R\).
 \end{itemize}
-A fixed congruence on \(x\) modulo \(W\) is permitted. For this
-congruence in the first case it suffices that the denominator bounds
-hold with fixed constant factors at both ends.
+A fixed congruence on \(x\) modulo \(W\) is permitted.
 \end{lemma}
 
 \begin{proof}
 For the first case we use Nath \cite[Lemma~5.5, Corollaries~6.3 and
-6.4(a), Proposition~7.1]{nath}. His parameter \(qH\) is the reduced
-denominator here, since the additive frequency is exactly rational.
-The fixed congruence is expanded into a finite additive average, so
-the estimates apply with the denominator still in an intermediate
-power range. For the primes, work at scale \(X\) equal to the upper
-endpoint if \(X\ge N^{1-\rho}\), where \(\rho>0\) is small in terms
-of \(\epsilon,\delta\). Smaller endpoints contribute
+6.4(a), Proposition~7.1]{nath}. To expand the fixed congruence
+one adds \(j/W\) to \(\omega\). Apply Dirichlet approximation
+at height \(\lfloor N^{1-\epsilon/4}\rfloor\) to the shifted
+frequency and write it as \(a'/r'+\beta'\). Then
+\(r'\le N^{1-\epsilon/4}\), \(|\beta'|<r'^{-2}\) and
+\(r'(1+N|\beta'|)\le 3N^{1-\epsilon/4}\) for large \(N\).
+If \(r'(1+N|\beta'|)<N^{\epsilon/4}\), the rational
+\(a'/r'-j/W\) has a reduced denominator \(s\le Wr'\).
+The original upper bound on \(r(1+N|\beta|)\) gives
+\[
+       rs(|\beta|+|\beta'|)\ll_W N^{-3\epsilon/4}<1 .
+\]
+Thus the two unshifted rationals agree, so \(r=s\) and
+\(\beta=\beta'\). This contradicts
+\(r(1+N|\beta|)\ge N^\epsilon\) since \(r\le Wr'\).
+It follows that \(r'(1+N|\beta'|)\) remains in an
+intermediate power range. On scales \(N^{1-\rho}\le X\le N\),
+\(1+X|\beta'|\) differs from \(1+N|\beta'|\) by a factor in
+\([N^{-\rho},1]\). For \(\rho<\epsilon/16\) this gives
+\(r'(1+X|\beta'|)\in[X^{\epsilon/16},X^{1-\epsilon/16}]\)
+for large \(N\), as required for Nath's bounds. For the primes,
+work at scale \(X\) equal to the upper endpoint if \(X\ge N^{1-\rho}\),
+where \(\rho>0\) is also small in terms of \(\delta\). Smaller endpoints contribute
 \(N^{1-\rho+o(1)}\) by counting divisors of \(N-x\). Subtract endpoint
 bounds for intervals. Prime powers are harmless by the same divisor
 bound and there is uniform partial summation from \(\Lambda\) to the
@@ -215,8 +233,9 @@ Corollary~6.4(a). Its small parameters are bounded using
  \frac{D_1D_2^2 P}{X}\ll\frac{D}{\sqrt X},\quad
  \frac{D_2M}{X}\le\frac{M^2}{X^{3/2}} .
 \end{equation}
-The terms \(D^2/X\), \(M/X\), \(Q/X\), and \(1/Q\) in the
-corollary also save. The residue in this use is \(c=N\). Uniformity
+The terms controlled by \(D^2/X\), \(M/X\),
+\(r'(1+X|\beta'|)/X\), and \(1/[r'(1+X|\beta'|)]\)
+also save. The residue in this use is \(c=N\). Uniformity
 in this residue follows directly from Nath's proof of Lemma~6.2:
 after Cauchy--Schwarz, compatibility of the two congruences on the
 summed variable requires the two short variables to be equal modulo
@@ -343,6 +362,7 @@ over a million retained splits, the excluded conductors by complete
 residue counts, and the factor budgets on a rational mesh.
 
 \begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
 \bibitem{nath} K. Nath, \emph{Primes with a missing digit: Distribution
 in arithmetic progressions and an application in sieve theory},
 J. Lond. Math. Soc. (2024), \href{https://doi.org/10.1112/jlms.12837}{doi:10.1112/jlms.12837}.
