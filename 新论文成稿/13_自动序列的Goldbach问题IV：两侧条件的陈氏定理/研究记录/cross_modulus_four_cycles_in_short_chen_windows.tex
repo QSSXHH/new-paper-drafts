@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Cross-modulus four-cycles in short Chen windows},pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\tr}{tr}
+\title{Cross-modulus four-cycles in short Chen windows}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a short product window, a prescribed low residue can make each
+sieve modulus yield a matching. We show that after summing the fixed
+sieve weights, a fourth-moment estimate on actual harmonics can
+still give relative cancellation. The estimate is uniform over
+factor coefficients that may depend on the harmonic. A separate
+construction inside the original smooth modulus range gives many
+four-cycles with pairwise coprime moduli. Their phases cannot all be
+absorbed into the two factor coefficients.
+\end{abstract}
+
+\section{Signed bounds after summing the moduli}
+
+Write \(\e(t)=\exp(2\pi i t)\) and \(\|t\|=\min_{n\in\mathbb Z}|t-n|\).
+Let \(N\asymp X\) be even, let \(J\) be a real interval of length at
+most \(H\le X\) in a fixed bulk of \((0,N)\), and let
+\(a\in[A,2A)\), \(b\in[B,2B)\), with \(AB\asymp X\). Set
+\[
+ U=H/B,\qquad V=H/A.
+\]
+Fix integers \(Q\ge1\), \(c\), with \((c(N-c),Q)=1\).
+Let \(W\) be a fixed complex matrix, supported on the actual
+conditions \(ab\in J\) and \(ab\equiv c\pmod Q\), with
+\(\max_{a,b}|W_{ab}|\le X^{o(1)}\). In the sieve application it has
+the form
+\begin{equation}\label{eq:matrix}
+ W_{ab}=\one_{ab\in J}\one_{ab\equiv c\ (Q)}
+               \sum_{\substack{d\le D\\ d\mid N-ab}} w_d(a,b).
+\end{equation}
+Divisor-bounded \(w_d(a,b)\) give the required bound since
+\(0<N-ab\ll X\) on the support. The weights may include the original
+product and order cutoffs. Define
+\[
+ \mathcal B(\omega)=\sup_{|u_a|,|v_b|\le1}
+       \left|\sum_{a,b}u_av_b W_{ab}\e(\omega ab)\right|.
+\]
+The supremum is taken at each \(\omega\) after fixing \(W\).
+
+\begin{theorem}[Mean bound on actual harmonics]\label{t:mean}
+Assume \(U/Q,V/Q\ge X^\eta\) for some fixed \(\eta>0\).
+On any real frequency interval \(\Omega\) of length \(\Lambda>0\),
+\begin{equation}\label{eq:real}
+ \frac1{\Lambda}\int_{\Omega}
+       \left(\frac{\mathcal B(\omega)}{H/Q}\right)^4\,d\omega
+ \ll X^{o(1)}\left(\frac Q U+\frac Q V+\frac1{\Lambda UV}\right).
+\end{equation}
+Let \(P\) be a positive integer of polynomial size, with \(Q^2/P\le1/10\).
+For \(\omega_j=\omega_0+j/P\) and any interval \(\mathcal K\) of \(K\)
+consecutive integers,
+\begin{equation}\label{eq:discrete}
+ \frac1K\sum_{j\in\mathcal K}
+       \left(\frac{\mathcal B(\omega_j)}{H/Q}\right)^4
+ \ll X^{o(1)}\left(\frac Q U+\frac Q V+\frac1K
+                  +\frac P{KUV}+\frac{Q^2}{P}\right).
+\end{equation}
+Both bounds are uniform in the frequency origin and in the actual
+product cutoffs encoded in the fixed matrix.
+\end{theorem}
+
+\begin{proof}
+Divide the \(a\)-interval into intervals of length \(\asymp U\).
+The \(b\)-values that can occur over each such interval belong to
+one interval of length \(O(V)\). This follows by evaluating the
+lower and upper quotients of the endpoints of \(J\) by the endpoints
+of the \(a\)-interval. Keep the exact constraint \(ab\in J\) in the
+matrix. In each part, separate the unit residue classes
+\(a\equiv r\pmod Q\), \(b\equiv c r^{-1}\pmod Q\). On any such pair of
+classes the padded matrix dimensions satisfy
+\(m\asymp U/Q\), \(n\asymp V/Q\).
+
+For the local matrix \(M_{ab}=W_{ab}\e(\omega ab)\), the fourth
+power of the local supremum is at most
+\begin{equation}\label{eq:trace}
+ (mn)^2\|M\|_{\rm op}^4
+             \le (mn)^2\tr((MM^*)^2).
+\end{equation}
+In the trace expansion the phase of each ordered rectangle equals
+\begin{equation}\label{eq:cycle}
+                         \e(\omega(a-a')(b-b')).
+\end{equation}
+Repeated vertices contribute at most \(X^{o(1)}mn(m+n)\) to the trace.
+For the other terms let \(h=|a-a'|/Q\), \(k=|b-b'|/Q\). For each
+pair \((h,k)\) there are \(O(mn)\) starting positions and signs.
+The absolute mean of \eqref{eq:cycle} over \(\Omega\) is at most
+\((\pi\Lambda Q^2hk)^{-1}\). The two harmonic sums, together with
+\(Q^2mn\asymp UV\), prove the local form of \eqref{eq:real}.
+
+For \eqref{eq:discrete}, the geometric sum gives the absolute mean
+at most \(\min(1,C/(K\|s h k\|))\), where \(s=Q^2/P\).
+Put \(R=mn\). Each integer \(r=hk\le R\) occurs at most
+\(X^{o(1)}\) times. The sequence \(sr\) enters \(O(1+sR)\)
+unit intervals. The nearest grid point on each side of each
+integer contributes \(O(1)\), and the other points contribute
+\(O(\log(2+1/s)/(Ks))\) by the spacing \(s\). Including true
+integer hits, this yields
+\[
+ \frac1R\sum_{r\le R}\min\left(1,\frac{C}{K\|sr\|}\right)
+        \ll X^{o(1)}\left(\frac1R+s+\frac1K+\frac1{KsR}\right).
+\]
+The terms correspond to the local bound in \eqref{eq:discrete}.
+This argument places no coprimality condition on \(P\) and \(Q\).
+
+For either mean, use the triangle inequality for the supremum
+and Minkowski in frequency \(L^4\). There are \(O(X/H)\) physical
+parts and at most \(\varphi(Q)\) residue pairs per part. Their
+total weight \(mn\) is
+\[
+   O\left((X/H)\varphi(Q)\frac{UV}{Q^2}\right)=O(H/Q).
+\]
+This gives the stated normalization.
+\end{proof}
+
+\begin{corollary}[A sparse low class and a high band]\label{c:numerical}
+Take \(H=X^{.990}\), \(A,B\asymp X^{1/2}\), \(Q\asymp X^{.016}\),
+\(P\asymp X^{.978}\), and \(K\asymp X^{.002}\). Under the hypotheses
+of Theorem~\ref{t:mean}, for all but a fraction
+\(O(X^{-.0012+o(1)})\) of the sampled indices,
+\[
+                 \mathcal B(\omega_j)\le (H/Q)X^{-.0002}.
+\]
+The integer \(P\) may be a radix power. A mode from another radix
+may be included in the fixed \(\omega_0\).
+\end{corollary}
+
+\begin{proof}
+In \eqref{eq:discrete} the fourth moment is \(\ll X^{-.002+o(1)}\).
+Apply Markov's inequality with the displayed threshold.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\section{Pairwise coprime four-cycles in a true window}
+
+The following existence result uses the genuine congruences and
+works independently of the signed theorem.
+
+\begin{theorem}[Cross-modulus phase obstruction]\label{t:graph}
+Fix \(.013<q<.023\). Take \(N=X=2^{2j+1}\), \(A=B=2^j\),
+\(D=X^{.477}\), \(H=X^{.990}\), and a fixed-prime-support
+\(Q\asymp X^q\) with a strict class \(c\pmod Q\).
+There is a true window of length at most \(H\) and a product box
+of dimensions \(\asymp U\) and \(\asymp V\) in that window with the
+following properties. In a single pair of true low residue classes,
+there are \(m\asymp U/Q\), \(n\asymp V/Q\) vertices on the two sides.
+Label a pair \((a,b)\) by a squarefree \(d\in[D/2,D)\) with
+\((d,NQ)=1\) and with all prime factors below \(X^{2/21}\), when
+\(ab\equiv N\pmod d\).
+Each individual label is a matching. Using a subfamily of these
+labels, one can choose one label per retained pair and obtain
+a graph of density \(\rho\gg(\log X)^{-6}\). It has
+\(\gg\rho^4m^2n^2\) ordered four-cycles with four pairwise coprime
+labels.
+
+For any real \(\omega\) with \(|\omega|UV\ge X^{\eta}\) and
+\(|\omega|QU\le X^{-\eta}\) for some fixed \(\eta>0\),
+\(\gg\rho^4m^2n^2\) of these cycles have \eqref{eq:cycle} at distance
+\(\gg\rho^4\) from 1. In particular, for any two unit vertex phase
+functions and any unit constant, \(\gg\rho^4mn\) edges have corrected
+phase at distance \(\gg\rho^4\) from that constant.
+\end{theorem}
+
+\begin{proof}
+Let \(L=D^{1/6}\). For the labels choose one prime factor from each
+interval \([(.90+.01i)L,(.905+.01i)L)\) for \(0\le i<6\).
+They are disjoint, the products lie in \([D/2,D)\), and the prime
+number theorem gives \(\asymp D/(\log X)^6\) labels.
+All the primes are eventually coprime to \(NQ\) and smaller than
+\(X^{2/21}\).
+
+For each label, fixing one endpoint gives a single class modulo
+\(Qd\) for the other. The inequality \(Qd\min(A,B)>H\) makes this
+a matching on any true length-\(H\) window. On the full box
+\([A,1.1A)\times[B,1.1B)\) each label supplies \(\gg X/(Qd)\) pairs.
+Indeed \(Qd=o(\min(A,B))\), there are \(\varphi(Qd)\) permitted pairs
+of residue classes, and each contains \(\gg AB/(Qd)^2\) lattice pairs.
+Any nonzero \(N-ab\) has at most 13 distinct prime factors of size
+\(\asymp L\), so the label multiplicity of any edge is bounded.
+Divide the full box into \(\asymp (X/H)^2\) rectangles of side lengths
+\(\asymp U,\asymp V\), with small constants so that each rectangle's
+product span is at most \(H\). Average first over rectangles and
+then over the residue pairs modulo \(Q\). One true residue pair
+retains density \(\rho\gg(\log X)^{-6}\).
+
+For the resulting zero-one matrix \(T\), testing the constant
+directions gives \(\tr((TT^*)^2)\ge \rho^4m^2n^2\).
+Repeated vertices cost \(O(mn(m+n))\). If two edge labels share a
+prime \(p\), both corresponding products equal \(N\pmod p\).
+For adjacent edges, fix the common vertex and count one residue
+class at each of the other two endpoints. For opposite edges,
+fix the two vertices on one side and count the two imposed
+residue classes on the other side. Since \(m,n\gg p\) and \((p,Q)=1\),
+in either case there are \(O(m^2n^2/p^2)\) rectangles.
+Sum over the possible pairs of edges and primes \(p\asymp L\).
+The total \(O(m^2n^2/L)\) is smaller than the cycle lower bound.
+
+For the phase claim set \(s=|\omega|Q^2\) and \(t=c_1\rho^4\), with
+\(c_1>0\) sufficiently small. In the full rectangle container
+the fraction with \(h=|a-a'|/Q<tm\) is \(O(t+1/m)\).
+For \(h\ge tm\), to count \(1\le k=|b-b'|/Q\le n\) with
+\(\|s h k\|\le t\), cover each encountered integer by an interval of
+radius \(t\). There are \(O(1+shn)\) such intervals and each contains
+at most \(O(1+t/(sh))\) points. The resulting fraction is
+\[
+ O\left(t+\frac{t}{shn}+sh+\frac1n\right)=O(t)+O(X^{-\eta}).
+\]
+Here \(smn\asymp |\omega|UV\), \(sm\asymp |\omega|QU\), and the two
+frequency conditions give \(n\gg X^{2\eta}\).
+Taking \(c_1\) small leaves \(\gg\rho^4m^2n^2\) nonresonant cycles.
+Any unit vertex phases cancel exactly around a cycle. The
+distance of a cycle phase from 1 is at most the sum of the four
+distances of the corrected phases from the same unit constant.
+Each edge belongs to \(O(mn)\) rectangles, which gives the claimed
+edge count.
+\end{proof}
+
+The same matching obstruction holds for a collection of labels
+with a common divisor \(g\) satisfying \(Qg\min(A,B)>H\).
+All labels then prescribe the same residue of the other endpoint
+modulo \(Qg\), so no cycle with distinct vertices occurs in that
+collection.
+
+\section{Sieve scope}
+
+Theorem~\ref{t:mean} permits the fixed ordinary or switched sieve
+coefficients in \eqref{eq:matrix}. For a switch, one factor may be
+a prime and the other the product of the remaining ordered primes.
+The ordered factors of that semiprime are determined by its value,
+so the exact switch cutoffs are allowed in \(W\). The theorem also
+applies to prime bilinear boxes with a fixed sieve weight. It uses
+a frequency mean on one fixed target and window. For comparison,
+Matomäki's short-interval analysis uses Type II estimates while
+averaging the physical interval \cite[Section 5]{matomaki}.
+
+The upper modulus in Corollary~\ref{c:numerical} exceeds the
+single-modulus matching scale. The conclusion is a majority bound
+on the sampled harmonics. A single specified harmonic, or the
+relative Fourier error of a specified sparse high word, requires
+additional information about the weighted four-cycle trace. The
+geometric lower bound of Theorem~\ref{t:graph} uses candidate
+smooth moduli and assumes no lower bound for the actual signed
+Chen sieve weights on that family. The ordinary main-term input
+for growing fixed-prime-support moduli remains the separate
+problem considered in the prescribed-word estimate \cite{sparse}.
+
+\paragraph{Exact checks.}
+The companion replay constructs genuine multi-modulus CRT boxes,
+checks the fourth trace in finite cyclic group rings, and verifies
+the moving-grid and exponent budgets. The script is
+\path{v213_cross_modulus_chen_cycles_replay.py}.
+
+\begin{thebibliography}{9}
+\bibitem{matomaki} K. Matomäki, \emph{Almost primes in almost all
+very short intervals}, J. London Math. Soc. 106 (2022), 1061--1097.
+\href{https://doi.org/10.1112/jlms.12592}{DOI 10.1112/jlms.12592}.
+\bibitem{sparse} Z. Shen, \emph{Sparse low and separated high words in
+short Chen windows}, Article IV research note, 2026.
+\end{thebibliography}
+\end{document}

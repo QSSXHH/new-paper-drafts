@@ -1,0 +1,414 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\xx}{X^{o(1)}}
+\title{Typical high words in sparse short Chen windows}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix the even target, a physical short interval and a strict
+growing low class. We estimate the relative mean square error
+over the actual aligned high words of both summands, with their
+true borrow branches. The three signed sieve expressions have
+the same relative main terms for all but a power-small fraction
+of the high words. The total high-word width can approach
+the whole exponent gap for the low class, twice the width of
+the earlier uniform-in-word argument. A fixed product matrix
+shows that decay of the cross-modulus fourth moment on its own
+can still leave half the high words empty.
+\end{abstract}
+
+\section{The physical sieve and the mean square statement}
+
+Let \(X=N\) be even and let \(J\subset[c_0X,(1-c_0)X]\) be
+an integer interval with \(c_1H\le |J|\le H\), where
+\(0<c_0<1/2\) and \(0<c_1<1\) are fixed. The sieve parameters
+are
+\[
+ H=X^{.990},\qquad D=X^{.477},\qquad z=X^{2/21},
+ \qquad Y=X^{.31},\qquad \kappa=.013,\qquad \delta=.980.
+\]
+Fix \(0<\alpha<\kappa\), a fixed even squarefree \(W\)
+and a modulus \(Q\le X^\alpha\) with radical \(W\).
+Write \(B=H/\varphi(Q)\). Fix \(c\bmod Q\) with
+\((c(N-c),Q)=1\).
+
+Use one genuine prime sieve expression or either of the
+two genuine ordered switched expressions of \cite{middle},
+with the same true cutoffs and admissible divisor-bounded
+sieve coefficients. In the switches the product is
+\(n=p_1p_2p_3<X\). The two regions are
+\(z\le p_1<Y\le p_2\le p_3\) and \(Y\le p_1\le p_2\le p_3\).
+The retained variable \(x\) is \(n\) on the prime arm and
+\(N-n\) on the switched arms. The conditions are
+\(x\in J\) and \(x\equiv c\pmod Q\), and each switched
+interval for \(n\) is \(N-J\). Write the resulting
+linear expression on a mask \(G\) as
+\[
+ L(G)=\sum_{\substack{x\in J\\x\equiv c\ (Q)}} b_x G(x).
+\]
+For each \(L\), its coefficients and intervals are fixed
+before \(G\) is chosen. The original prime and ordered
+product indicators and the divisor bounds give
+\(\max_x|b_x|\le \xx\). Let \(S(\omega)=L(\e(\omega x))\),
+with \(\e(t)=\exp(2\pi i t)\). The relative slow estimate
+of \cite[Lemma 1]{sparse} gives
+\begin{equation}\label{eq:input}
+ \frac{|S(\omega)|}{B}\ll \xx
+ \left[
+ \left(QX^{-\kappa}+\frac{X}{|\omega|H^2}
+                     +|\omega|Q^2D^2\right)^{1/2}
+ +QX^{-\kappa}+\frac{1}{|\omega|H}+Q|\omega|+X^{-1/5}
+ \right]
+\end{equation}
+for nonzero real \(\omega\) with \(|\omega|Q^2D^2=o(1)\).
+Reflection changes the sign of the frequency and introduces
+a constant phase, so the same bound holds for \(S\) on
+each true switched arm.
+
+Fix \(m\ge1\), positive \(w_i\) and exponents \(\sigma_i\).
+Let \(P_i\asymp X^{\sigma_i}\) be integer periods, with
+divisors \(b_i\asymp X^{w_i}\). Put \(s_i=P_i/b_i\).
+For a fixed \(C\ge0\), take a genuine integer interval
+\(I_i\subset[0,s_i)\) of length \(\ell_i\ge s_i/(\log X)^C\).
+Define
+\[
+ G_{\mathbf a}(x)=
+ \prod_{i=1}^m \one_{\,x\bmod P_i\in a_i s_i+I_i},
+ \qquad
+ \Gamma=\prod_{i=1}^m\frac{\ell_i}{P_i},
+ \qquad a_i\in\mathbb Z/b_i\mathbb Z .
+\]
+The index \(a_i\) is the actual high word when \(P_i,b_i\)
+are powers of the same radix. Let
+\[
+ V_i=\sum_{j>i}w_j,\quad V_0=\sum_i w_i,\quad b_0=.954+2\alpha .
+\]
+
+\begin{theorem}\label{t:main}
+Assume the fixed strict inequalities
+\begin{align}
+ V_0&<\kappa-\alpha, \label{eq:w}\\
+ b_0+2w_i+V_i&<\sigma_i<\delta-V_i, \label{eq:depth}\\
+ \sigma_{i+1}-\sigma_i&>w_{i+1}\qquad (i<m). \label{eq:sep}
+\end{align}
+There is \(\eta>0\) such that each fixed sieve expression
+above satisfies
+\begin{equation}\label{eq:result}
+ \E_{\mathbf a}\left|
+ \frac{L(G_{\mathbf a})-\Gamma L(1)}{B\Gamma}
+ \right|^2\ll X^{-\eta}.
+\end{equation}
+The estimate is uniform in the interval, strict low class,
+true branch intervals and admissible coefficients. The
+average is over the specified aligned word indices.
+\end{theorem}
+
+The depth conditions can always be met under \eqref{eq:w}.
+One may take \(\sigma_i=\delta-V_i-(m-i+1)\varepsilon\)
+for a sufficiently small positive fixed \(\varepsilon\).
+In particular there is no restriction on the choice of a
+radix at each separated depth. The periods can share prime
+factors.
+
+\section{Relative Parseval with the true aliases}
+
+Choose a small fixed \(\epsilon>0\). In \(I_i\), trim both
+ends by a distance of order \(R_i=\lfloor X^{-\epsilon}
+\ell_i\rfloor\) and convolve with a fixed number of integer
+probability boxes of total radius at most the trimming distance.
+Use this same smoothing at every shift. It gives
+\(g_i\le\one_{I_i}\), with \(0\le g_i\le1\), equal to \(1\)
+off two edge intervals of length \(O(R_i)\) inside \(I_i\).
+Write \(c_i(k)\) for its normalized Fourier coefficients
+on \(\mathbb Z/P_i\mathbb Z\). With centered frequency
+representatives and sufficiently many boxes,
+\begin{equation}\label{eq:coeff}
+ \gamma_i'=c_i(0)=(1+O(X^{-\epsilon}))\ell_i/P_i,\qquad
+ \frac{|c_i(k)|}{\gamma_i'}
+    \ll_A (1+\gamma_i'X^{-\epsilon}|k|)^{-A}
+\end{equation}
+for any chosen fixed \(A\). The inequality follows from
+the geometric sum of each box, whose length is a fixed
+positive multiple of \(R_i\).
+
+Write \(g_{\mathbf a}(x)=\prod_i g_i(x-a_i s_i)\) and
+\(\Gamma'=\prod_i\gamma_i'\).
+For a vector \(\mathbf k\) of frequency representatives put
+\[
+ C_{\mathbf k}=\prod_i c_i(k_i)/\gamma_i',
+ \qquad A_{\mathbf k}=|C_{\mathbf k}|,\qquad
+ \omega_{\mathbf k}=\sum_i k_i/P_i.
+\]
+Expansion and orthogonality on
+\(\prod_i\mathbb Z/b_i\mathbb Z\) give the exact identity
+\begin{align}
+ &\E_{\mathbf a}\left|
+ \frac{L(g_{\mathbf a})-\Gamma'L(1)}{B\Gamma'}
+ \right|^2 \notag\\
+ &\quad=
+ \sum_{\mathbf r\bmod(b_1,\ldots,b_m)}
+ \left|\sum_{\substack{\mathbf k\equiv\mathbf r\bmod(b_1,\ldots,b_m)\\
+                         \mathbf k\ne\mathbf0}}
+ C_{\mathbf k}\frac{S(\omega_{\mathbf k})}{B}
+ \right|^2 . \label{eq:aliases}
+\end{align}
+Only \(\mathbf k=\mathbf0\) is removed. In particular,
+a proper borrow subinterval can have nonzero multiples of
+\(b_i\) in the zero residue of the shift spectrum.
+
+The sum of \(A_{\mathbf k}\) in any one alias class is
+\(\ll X^{m\epsilon+o(1)}\). Indeed the one-dimensional
+representatives are spaced by \(b_i\), and the bound from
+\eqref{eq:coeff} gives
+\(O_A(1+(\gamma_i'X^{-\epsilon} b_i)^{-1})\).
+Cauchy--Schwarz in each inner sum of \eqref{eq:aliases}
+now bounds it by
+\begin{equation}\label{eq:aliascs}
+ X^{m\epsilon+o(1)}
+ \sum_{\mathbf k\ne\mathbf0}
+   A_{\mathbf k}\,|S(\omega_{\mathbf k})/B|^2 .
+\end{equation}
+We may retain \(|k_i|\le X^{w_i+3\epsilon}\). With \(A\)
+large enough the omitted weighted sum is \(O(X^{-10})\),
+using \eqref{eq:coeff} and the trivial bound
+\(\sup_\omega|S(\omega)|\le B\xx\).
+
+For a retained nonzero vector, let \(i\) be the first
+index with \(k_i\ne0\). From \eqref{eq:sep}, after making
+\(\epsilon\) smaller if necessary,
+\[
+ |\omega_{\mathbf k}|\asymp |k_i|X^{-\sigma_i}.
+\]
+This is nonzero, is larger than \(X^{-1}\), and satisfies
+\(|\omega_{\mathbf k}|Q^2D^2=o(1)\) by \eqref{eq:depth}.
+Upon squaring \eqref{eq:input}, each of the first three
+terms outside the square root is absorbed by the associated
+term inside it. For the term \((|\omega|H)^{-2}\) this
+uses \(X|\omega|\ge1\). Thus the normalized square is
+bounded by \(\xx\) times
+\[
+ QX^{-\kappa}
+       +X^{\sigma_i-\delta}/|k_i|
+       +X^{b_0-\sigma_i}|k_i|
+       +X^{-2/5}.
+\]
+All \(A_{\mathbf k}\) are \(O(1)\).
+Summing over the retained \(\mathbf k\) for this \(i\),
+the exponent contributions in \eqref{eq:aliascs}, up to
+\(O_m(\epsilon)+o(1)\), are
+\[
+ -\kappa+\alpha+w_i+V_i,\qquad
+ \sigma_i-\delta+V_i,\qquad
+ b_0-\sigma_i+2w_i+V_i,\qquad
+ -2/5+w_i+V_i .
+\]
+The middle two sums use
+\(\sum_{1\le |k_i|\le K_i}|k_i|^{-1}\ll\log X\)
+and \(\sum_{1\le |k_i|\le K_i}|k_i|\ll K_i^2\).
+All four displayed exponents are strictly negative.
+
+We restore the actual sharp word intervals uniformly over
+the shifts. The difference between the two masks is
+supported where at least one coordinate is in an edge
+interval of length \(O(R_i)\) and all others are in their
+actual intervals. For any such choice of the edge coordinate,
+use a list of intervals of lengths \(L_j=\ell_j\)
+or \(O(R_i)\) at \(j=i\), with periods \(P_j\).
+Take \(\epsilon\) small enough that
+\(P_{j-1}=o(L_j)\) for \(j>1\), \(Q=o(L_1)\),
+and \(P_m=o(H)\). These inequalities follow from the
+strict depth separation and the lower bound on \(\ell_j\).
+Starting at \(J\), there are \(O(H/P_m)\) possible
+highest intervals. Within each period-\(P_j\) interval
+there are \(O(L_j/P_{j-1})\) intersecting intervals from
+the next list, and the last list contributes \(O(L_1/Q)\)
+points in the strict low class per interval. The total
+count with an edge is therefore
+\[
+ \ll (H/Q)\prod_j(L_j/P_j)\ll (H/Q)\Gamma X^{-\epsilon}.
+\]
+Using the coefficient bound on \(b_x\) yields a pointwise
+relative error \(O(X^{-\epsilon+o(1)})\) for this
+restoration. Replacing \(\Gamma'\) by \(\Gamma\) in
+the mean costs the same, since \(|L(1)|\ll B\xx\).
+This proves \eqref{eq:result}.
+
+\section{Both true summands with simultaneous long words}
+
+\begin{corollary}\label{c:chen}
+In the setting of Theorem~\ref{t:main}, suppose that for
+each \(i\), \(P_i\) and \(b_i\) are powers of a fixed radix
+\(q_i\). For \(N\bmod P_i=C_i s_i+R_i^*\) with
+\(0\le R_i^*<s_i\), choose a real borrow branch
+\(\beta_i\in\{0,1\}\) of length at least \(s_i/(\log X)^C\).
+Outside a proportion \(O(X^{-\eta'})\) of the high word
+tuples \(\mathbf a\), there are
+\[
+ \gg \frac{|J|\Gamma}{\varphi(Q)(\log X)^2}
+\]
+representations \(N=p+y\) with \(p\) prime, \(y\) having
+at most two prime factors counted with multiplicity,
+\(p\in J\), \(p\equiv c\pmod Q\), and with genuine
+high words \(a_i\) on \(p\) and \(C_i-a_i-\beta_i\bmod b_i\)
+on \(y\). The assertion holds for every fixed target,
+physical interval and strict low class, with the exceptional
+word tuples allowed to depend on them.
+\end{corollary}
+
+\begin{proof}
+Write \(p\bmod P_i=a_is_i+u\). Exact subtraction gives
+\(\beta_i=\one_{u>R_i^*}\). Hence fixing that genuine
+branch is exactly \(I_i=[0,R_i^*+1)\) or
+\(I_i=[R_i^*+1,s_i)\) on the integer lower word \(u\).
+Apply \eqref{eq:result} to the finitely many actual
+linear sieve expressions of the Chen point-weight inequality.
+Their coefficients are chosen in the ordinary sieve before
+the digit restrictions. The same inequality can be
+multiplied by any nonnegative indicator on the original
+prime variable before the two genuine switches. In each
+switched expression it thus uses this indicator at \(N-n\)
+exactly. Chebyshev's inequality shows that all of these
+sieve expressions agree with \(\Gamma\) times their
+unrestricted-in-high-words values up to
+\(B\Gamma X^{-\eta/4}\), off a proportion
+\(O(X^{-\eta/2})\) of the tuples.
+
+The ordinary theorem of \cite[Theorem 1]{sparse} and the
+positive sieve bracket of \cite[Section 3]{middle} give
+the lower bound \(\gg B/(\log X)^2\) for the same
+ordinary combined expression. This uses the factor
+\(1/\varphi(Q)\) on the strict atom in all three arms.
+The global exceptions \(O(X/z+X^{49/200})\)
+are smaller by a power than \(B\Gamma/(\log X)^2\),
+since \(\alpha+V_0<.013\). The desired lower bound follows.
+As \(m\) is fixed, one may take the union of the exceptional
+word sets over all choices of branches meeting the length
+condition. A tuple outside the union allows a representation
+for every such branch vector.
+\end{proof}
+
+\paragraph{An explicit pair of radices.}
+Take
+\[
+ Q=2^{\lfloor .006\log_2X\rfloor}
+   3^{\lfloor .004\log_3X\rfloor},\qquad
+ (w_1,w_2)=(.0014,.0014),\qquad
+ (\sigma_1,\sigma_2)=(.97835,.97990).
+\]
+Use \(P_i=q_i^{\lfloor\sigma_i\log_{q_i}X\rfloor}\) and
+\(b_i=q_i^{\lfloor w_i\log_{q_i}X\rfloor}\) for
+\((q_1,q_2)=(2,3)\).
+All conditions in Theorem~\ref{t:main} have margin
+at least \(.00010\). A strict low class retains the
+chosen true low word on each summand in both radices.
+For almost every pair of first-leg high words of the
+displayed lengths it now permits the corresponding
+true reflected high words and the claimed Chen count.
+
+\section{Limitation of the cross-modulus fourth moment}
+
+\begin{proposition}\label{p:counter}
+There are matrices with the genuine product cut
+\(ab\in J\), strict \(ab=1\bmod Q\) and fixed nonnegative
+separated factor selectors for which the discrete fourth
+moment of \cite[Theorem 1]{cycles} saves a power over the
+actual first \(K\) radix harmonics, while at least half
+the aligned high words have zero mass. One can take
+\(A,B_*=X^{1/2}\), \(Q\asymp X^{.016}\),
+\(P\asymp X^{.982}\), and \(K\asymp X^{.004}\), with all
+three moduli powers of two. The total mass is
+\(\gg H/Q\).
+\end{proposition}
+
+\begin{proof}
+Use \(J\) centered at \(t_0=X/2\), length \(H\).
+In the strip choose \(\asymp X/H\) paired rectangles
+\(\mathcal A_j\times\mathcal B_j\) centered at
+\((a_j,b_j)\), where \(a_j\asymp\sqrt X\) and
+\(b_j=t_0/a_j\asymp\sqrt X\). Take neighboring \(a_j\)
+spaced by \(C H/\sqrt X\) for a large fixed \(C\),
+and both sides of each rectangle to have length
+\(c_*H/\sqrt X\) for a small fixed \(c_*>0\).
+Every product in a matched rectangle lies in \(J\).
+For \(j\ne j'\), \(a_jb_{j'}=t_0 a_j/a_{j'}\)
+is a distance \(\gg C H\) from \(t_0\). The same
+statement with a smaller constant holds on the
+crossed rectangles, and their products lie outside \(J\).
+
+On the \(j\)-th matched rectangle split \(ab/P\) as
+\[
+ \frac{t_0}{P}
+  +\frac{b_j(a-a_j)}{P}
+  +\frac{a_j(b-b_j)}{P}
+  +\frac{(a-a_j)(b-b_j)}{P}.
+\]
+The last term is \(O(H^2/(XP))=o(1)\).
+Select \(a\) and \(b\) separately by requiring their
+linear phases to be in short fixed arcs centered at
+\(0\) and \(1/4-t_0/P\) modulo \(1\), respectively.
+All retained products have \(ab/P\bmod1\in[1/8,3/8]\).
+On every residue class of either factor modulo \(Q\)
+the phase has step \(\asymp Q\sqrt X/P=o(1)\) and
+sweeps a length \(\asymp H/P\) tending to infinity.
+Counting complete phase turns gives
+\(\gg H/(Q\sqrt X)\) selected integers in each such class.
+Sum over the \(\varphi(Q)\) strict pairs of classes
+\((r,r^{-1})\) and the \(\asymp X/H\) rectangles.
+This gives total mass \(\gg H/Q\).
+
+The selectors are fixed before any harmonic is tested.
+They give the matrix of \cite[Theorem 1]{cycles} by using
+only \(d=1\) and including the selectors in its
+coefficient. Here \(UV\asymp H^2/X\) in its notation,
+and \(P/(KUV)\ll X^{-.002}\).
+All the other terms of its discrete fourth moment also
+save a power. Every aligned word in the upper half
+of the radix period still has zero mass.
+\end{proof}
+
+The proposition concerns the fixed-matrix envelope of the
+four-cycle theorem. Its selectors are freely chosen
+factor weights. In the Chen count the weights are the
+actual prime and ordered product weights, and
+\eqref{eq:result} uses their relative pointwise bounds as
+input. A separate estimate is needed for \(Q\) beyond the
+low-class range of \cite{sparse}. Both results keep one
+fixed sieve expression during Fourier comparison. Allowing
+the coefficients of the outer sieve sum to vary with the
+Fourier mode yields a different error quantity.
+
+Cai and Lu \cite{CL} treat a short physical interval
+without digital conditions. Bourgain \cite{Bourgain}
+treats prescribed binary digits of a single prime.
+The present transfer starts from the three relative
+short-window sieve expressions and takes the Fourier
+mean square over actual aligned words of the fixed target.
+The finite replay \texttt{v214\_typical\_high\_words\_replay.py}
+checks the sharp masks, the two true borrow branches,
+the alias identity and the strict exponent budgets.
+
+\begin{thebibliography}{9}
+\bibitem{sparse} Z. Shen, \emph{Sparse low and separated high words
+ in short Chen windows}, Article IV research note, v212.
+\bibitem{middle} Z. Shen, \emph{Additive middle-digit conditions
+ in short Chen windows}, Article IV research note, v204.
+\bibitem{cycles} Z. Shen, \emph{Cross-modulus four cycles in short
+ Chen windows}, Article IV research note, v213.
+\bibitem{CL} Y. Cai and M. Lu, \emph{Chen's theorem in short intervals},
+ Acta Arith. \textbf{91} (1999), 311--323.
+ \href{https://doi.org/10.4064/aa-91-4-311-323}{Publisher version}.
+\bibitem{Bourgain} J. Bourgain, \emph{Prescribing the binary digits
+ of the primes, II}, \href{https://arxiv.org/abs/1307.0398}{arXiv:1307.0398}.
+\end{thebibliography}
+\end{document}

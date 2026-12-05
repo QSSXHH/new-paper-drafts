@@ -1,0 +1,465 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{The prime input for a two-base Chen theorem}
+\author{Research continuation for Article 13}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For separate binary and ternary digit conditions on the
+two summands of a fixed even target, the prime input of
+the original Chen sieve has a power-saving signed error
+at its level \(N^{.495}\). The short-row argument for the
+two switches also covers the prime Type II blocks, including
+balanced blocks and singleton moduli. In Type I, combine
+the short factor with the modulus and complete only the
+nonnegative bounds for the resulting rows. An auxiliary
+residue partition gives the same estimate at small steps.
+With the companion switched estimate at \(N^{.49}\), the
+two inputs give \(p+P_2\) representations with one chosen
+binary digit-sum parity and one compatible ternary digit-sum
+class, uniformly for sufficiently large even targets.
+\end{abstract}
+
+\section{Statements and conventions}
+
+Use \(\e(t)=\exp(2\pi i t)\) and \(s_q(n)\) for the sum
+of base-\(q\) digits. Let \(N\) be a fixed even integer.
+For \(0<m<N\), let \(u_i(m)\) be either \(m\) or \(N-m\),
+independently for \(i=2,3\). Write
+\[
+ F(m)=\e\bigl(\alpha s_2(u_2(m))/2+\theta s_3(u_3(m))\bigr),
+ \qquad \alpha\in\{0,1\}.
+\]
+Frequencies in the theorem are fixed. They are called active
+if \(\alpha=1\) or if \(2\theta\notin\Z\). In the other cases
+\(F\) is constant within each fixed mod \(6\) class.
+For the two-summand application the two arguments are
+opposite, and the estimates also allow the direct-direct
+and reflected-reflected cases. Put
+\[
+ \delta=.005,\qquad
+ \vartheta_A=\tfrac12-\delta,\qquad
+ Y_0=N^{1/3-\delta},\qquad
+ \varepsilon=\delta/100 .
+\]
+Use the definition of \((D,Y_0)\)-factorability in
+Article 04 \cite{article04}: for every \(D_{\rm in}D_{\rm out}=D\)
+with \(D_{\rm in}\ge1\) and \(D_{\rm out}\ge Y_0\) there is
+an arbitrary joint coefficient \(c(m_i,m_o)\), bounded by a
+divisor power and supported on coprime pairs
+\(m_i\le D_{\rm in},m_o\le D_{\rm out}\), such that
+\(\lambda(d)=\sum_{m_i m_o=d}c(m_i,m_o)\).
+Restricting the support to products that are squarefree and
+prime to \(6N\) preserves the identity.
+
+\begin{theorem}[Prime input]\label{prime}
+Fix an active \((\alpha,\theta)\), a bounded divisor
+exponent, and \(c\) a unit class modulo \(6\).
+For all original \((N^{\vartheta_A},Y_0)\)-factorable
+weights \(\lambda\), supported on squarefree \(d\) prime
+to \(6N\), one has
+\[
+ \sup_{y\le N}
+ \left|\sum_d\lambda(d)
+      \sum_{\substack{p<y,\ p\equiv N\pmod d\\p\equiv c\pmod6}}F(p)\right|
+        \ll N^{1-\eta}
+\]
+with \(\eta>0\) depending on the fixed data. This is the
+mixed-base version of \((L_a^N)\) in the abstract Chen
+input of Article 13 \cite{article13}.
+\end{theorem}
+
+\begin{theorem}[Two-base Chen application]\label{chen}
+Fix \(m_3\ge1\), a binary parity class \(b_2\pmod2\) and
+a ternary digit-sum class \(b_3\pmod{m_3}\) with
+\(b_3\equiv1\pmod{\gcd(2,m_3)}\).
+Every sufficiently large even \(N\) has
+\(\gg_{m_3}N/\log^2 N\) representations \(N=p+m\),
+where \(p\) is a prime, \(m\) has at most two prime
+factors counted with multiplicity, and
+\[
+       s_2(p)\equiv b_2\pmod2,\qquad
+       s_3(m)\equiv b_3\pmod{m_3}.
+\]
+The conclusion also holds when the two digit conditions
+are exchanged between the summands.
+\end{theorem}
+
+\section{Averaged one-step rows and Type I}
+
+We use the scale selection and ordered shift-list argument
+of the preceding short-row proof \cite{short}, in which
+each retained high word has one independently prescribed
+direction. The active track is the binary one when
+\(\alpha=1\), and may otherwise be the ternary one.
+The required cyclic power bound comes from the
+Thue--Morse and strongly digit-additive uniformity
+estimates used there \cite{sp,fan}.
+The following specialization has one track in each radix.
+
+\begin{lemma}[Averaged affine rows]\label{rows}
+For \(1\le H\le N^{1-\varepsilon}\), each \(h\asymp H\)
+prime to \(6\) is a candidate row step. Let \(T=N/H\).
+Choose arbitrary integers \(c_i\) and signs \(\tau_i\in\{-1,1\}\),
+and a real twist \(\omega\). On any integer interval \(I\)
+of length \(O(T)\), assume the two arguments
+\(c_i+\tau_i(6/i)hn\) are nonnegative. For fixed active
+angles \(\theta_2=\alpha/2,\theta_3=\theta\), let
+\(B(h;H)\) be the supremum of
+\[
+  \frac1T\left|\sum_{n\in I}
+   \e\bigl(\theta_2s_2(c_2+3\tau_2hn)+
+              \theta_3s_3(c_3+2\tau_3hn)+\omega n\bigr)\right|
+\]
+over such starts, signs, intervals, and twists. Then \(\sum_{h\asymp H,(h,6)=1}B(h;H)
+\ll H N^{-\eta_1}\), for some fixed \(\eta_1>0\).
+\end{lemma}
+
+\begin{proof}
+First let \(H\ge N^{3\varepsilon}\).
+Use \(W=N^{\varepsilon/4}\) as shift search length and
+initial low cut \(D_0\asymp N^{\ell_0}\) with
+\(\ell_0=\varepsilon/10\). Choose top powers
+\(Q_2,Q_3\asymp Q_*\in[HN^{\sigma_0},HN^{\sigma_1}]\),
+where \(\sigma_0=\varepsilon/100\), \(\sigma_1=\varepsilon/50\).
+The scale selection of \cite{short} gives
+\[
+ |h_2/Q_2+h_3/Q_3|\gg (Q_*N^{15\mu})^{-1}
+ \quad(0<\max_i|h_i|\ll N^{5\mu})
+\]
+for \(\mu>0\) sufficiently small compared to \(\sigma_1-\sigma_0\).
+The fixed multipliers \(3,2\) and signs in the row slopes
+are absorbed in the integer harmonic heights.
+The constants in the heights can be fixed
+at the start, since the proof of scale selection applies
+to any fixed bound times \(N^{5\mu}\).
+
+Any nonconstant bump harmonic in the specialized shift
+search has phase \(h\xi\). For a pure high harmonic
+\[
+ 0<|\xi|\ll N^{\ell_0+5\mu}/H,\qquad
+ H|\xi|\gg N^{-\sigma_1-15\mu}.
+\]
+The factor comparable to \(N^{\ell_0}\) applies only to
+the common initial shift multiple \(D_0\). For a harmonic
+with a low term \(j/M\), the selected low cut \(M\)
+satisfies \(M\gg N^{\ell_0}\) and \(M\le Q_i N^{-2\mu}\).
+A nonzero \(j\) has \(|j|\ll N^{2\mu}\) and dominates
+the high part, which is \(O(N^\mu/Q_*)\). Thus
+\[
+    |\xi|\ll N^{-\ell_0+2\mu},\qquad
+             H|\xi|\gg N^{-\sigma_1}
+\]
+in this case. The final single-axis harmonics for the
+discrepancy tests are included in the high family.
+
+In each case, as \(h\) runs over a full dyadic interval,
+the step is \(|\xi|\) and the full width is
+\(\asymp H|\xi|\). The sweep estimate from \cite{short}
+proves
+\[
+  \E_{h\asymp H}\min(1,(W\|h\xi\|)^{-1})\ll N^{-\eta_0}
+\]
+for a fixed small \(\eta_0>0\). Indeed the errors are
+\(O(H^{-1}+|\xi|+W^{-1}\log N+
+(W H|\xi|)^{-1}\log N)\).
+It is legitimate to complete this nonnegative average
+to all \(h\). Take \(200\mu<\eta_0\).
+Apply the associated Markov exclusions for the finite
+set of low and high harmonics and use the two-track
+version of the bump argument in \cite[Sections 3--4]{short}.
+The same searches work with two positions rather than
+four, with the inactive high update prescribed as zero.
+They have fewer real constraints, and the original
+bump mass, Fourier tail and exceptional-set estimates
+are still sufficient. The one-dimensional row discrepancy
+holds uniformly in both initial phases and every sharp
+interval, since \(T\ge N^\varepsilon>W\).
+
+For clarity, after the initial van der Corput difference
+\(h_0\le (Q_*/H)N^{-\zeta}\), the digits beyond \(Q_i\)
+have no effect except at the cut boundary. For each lower
+digit block one of the masked directions cancels the block.
+The top word in the active radix has uniform prescribed
+updates, while the inactive word has zero updates and
+cancels. The active top-word width is a power
+\(P\asymp N^{\mu/20}\) of its radix. For
+\(h_0\) exceeding \(N^{-\zeta}\) times the initial
+difference range, sweep \(h\). The two roundings of the
+active high displacement have normalized multiplicity
+\(O(N^{2\zeta}/P)\), since the displacement grows
+linearly with \(h\) and its spread is
+\(\gg P N^{-2\zeta}\). The first difference kills the
+real twist, and the cyclic Gowers estimate for the active
+word gives the power bound after the fixed number of
+Cauchy--Schwarz steps, choosing \(\zeta>0\) sufficiently
+small at the end. The argument is uniform in the
+starting offsets, as cut-error tests and top-word cell
+counts are uniform in their translated initial phases.
+All shifts are \(O(N^{\ell_0+\varepsilon/4})=o(T)\);
+the actual positivity constraints are handled by taking
+only the common intersections of the shifted intervals.
+This proves the assertion in the initial range.
+
+For \(H<N^{3\varepsilon}\), choose a dyadic range of
+integers \(j\asymp J_0\), prime to \(6\), with
+\(J_0\asymp N^{4\varepsilon}/H\).
+For every \(j\) split an original row into its actual
+subrows \(n\equiv b\pmod j\), \(0\le b<j\). Their new
+steps are \(hj\), intervals have length \(O(N/(HJ_0))\),
+and phases and twists remain admissible. Thus for each
+\(j\), the original normalized supremum is
+\(O(B(hj;HJ_0))\), using the supremum over subrow starts
+and the triangle inequality. Average over these \(j\)'s.
+A fixed product \(hj\) is represented at most
+\(N^{o(1)}\) times. It follows that
+\[
+ \sum_{h\asymp H,(h,6)=1} B(h;H)
+ \ll \frac{N^{o(1)}}{J_0}
+       \sum_{h'\asymp HJ_0,(h',6)=1}B(h';HJ_0)
+ \ll H N^{-\eta_1},
+\]
+decreasing the positive exponent. Absolute comparison
+constants for steps within a dyad only change the
+fixed constants in the large-step proof. This includes
+a singleton original step.
+\end{proof}
+
+\paragraph{Application to strict Type I.}
+In the original Heath--Brown grouping, a smooth factor
+\(n\sim L_0\) in Type I satisfies
+\(L_0\ge N^{\vartheta_A+3\varepsilon}\). The remaining
+factor \(m\) has \(m\ll N/L_0\). For a given modulus
+\(d\le N^{\vartheta_A}\) and \(m\), the condition
+\(mn\equiv N\pmod d\) forces \(m\) to be a unit modulo
+\(d\). The guard \(mn\equiv c\pmod6\) makes both \(m,n\)
+units there and selects a single class of \(n\bmod6d\).
+After removing the fixed units digit in each radix,
+the slopes are exactly \(\pm3md,\pm2md\).
+The smooth \(n\)-interval and the condition \(mn<y\le N\)
+give an actual interval, with all reflected arguments
+nonnegative. A smooth \(\log n\) factor is handled
+by partial summation on this interval.
+
+In dyads \(m\sim M_0,\ d\sim D_0'\), let \(H=M_0D_0'\).
+Then \(H\ll N^{1-3\varepsilon}\). Apply Lemma~\ref{rows}
+after grouping the nonnegative bounds by the actual
+integer \(h=md\). The number of factorizations and the
+divisor-bounded coefficients can all be majorized by
+\(N^{o(1)}\). The total contribution of such a dyad is
+\(N^{o(1)}(N/H)\sum_h B(h;H)\ll N^{1-\eta_1/2}\).
+This step uses no factorability assumption on the Type I
+modulus weights. It also keeps the physical cutoff in
+every row.
+
+\section{The original prime Type II blocks}
+
+In the prime decomposition of Article 04 \cite{article04},
+\(\tau_0=1/3-\delta/2\) and the Type II factors satisfy
+\[
+       N^{\tau_0-3\varepsilon}\le A\le N^{1/2},
+       \qquad x=AB>N^{1-3\varepsilon}.
+\]
+The other dyads with smaller \(AB\) have a trivial
+power bound by summing divisor weights of \(N-ab\).
+Let \(D=N^{\vartheta_A}\) and take
+\[
+  D_{\rm out}=\min(Ax^{-2\varepsilon},D),\qquad
+            D_{\rm in}=D/D_{\rm out}.
+\]
+Then \(D_{\rm out}\ge Y_0\), \(D_{\rm in},D_{\rm out}
+\le Ax^{-2\varepsilon}\), and
+\(D_{\rm in}^2D_{\rm out}\ll Bx^{-\varepsilon}\).
+If \(D_{\rm out}<D\) the last bound follows from
+\(D^2=N^{.99}<x^{1-3\varepsilon}\), with fixed margin.
+If \(D_{\rm out}=D\), then \(B\gg N^{1/2-3\varepsilon}\)
+and \(D_{\rm in}=1\) give the same conclusion.
+These scales are admissible for the original factorability.
+
+Split the two factors of the deconvolution into actual
+dyads and put the larger one outside Cauchy; name its
+size \(O\). The inside size \(D_i\) then satisfies
+\(D_i^2 O\ll Bx^{-\varepsilon}\) and
+\(O\le Ax^{-2\varepsilon}\). After Cauchy the short
+legs are \(a,a'\), with moduli \(re,re'\) for
+\(r=g m_o\), \(g=(m_i,m_i')\), and
+\(L=g m_o ee'\). All retained \(a,a'\) are units modulo
+their own moduli because \((N,L)=1\); both are units at
+2 and 3 on the split guards. The common congruence
+requires and is compatible with \(a'=a+rs\).
+No inverse of \(a\bmod e'\) or of \(a'\bmod e\) is used.
+As in the two switched estimates \cite{switch}, the
+physical ranges \(ab<y\), \(a'b<y\) remain inside
+Cauchy, making an intersection of sharp intervals
+in each actual common CRT row. The coefficients
+before completion retain their original signs.
+
+The diagonal costs \(O(ABx^{o(1)})\) against the
+squared norm budget \(A^2 B/O\) after removing the
+outer factor \(OBx^{o(1)}\). The sum over
+\(g>x^\gamma\), for \(\gamma=\varepsilon/200\), costs
+\(O((A^2B/O)x^{-\gamma+o(1)})\) by \(g^{-2}\).
+For the remaining boxes let
+\[
+ U=A/(gO),\quad T=UEE',\quad
+        Y=A(gOEE'),\quad V=x/Y.
+\]
+Here \(E,E'\) may equal \(1\).
+We have \(U,T,V\gg x^\varepsilon\) and
+\(OT=AEE'/g\gg x^{.328-\gamma}\).
+These are the large-outer analytic inequalities of
+\cite{switch}. In particular for \(O\ge x^{3\varepsilon}\)
+the geometric estimates there supply power cancellation
+of the true four-track row. Their completion is of
+nonnegative geometry tests and is independent of the
+arithmetical form of the short factors.
+
+\paragraph{Small outer dyads, including \(O=1\).}
+For \(O<x^{3\varepsilon}\) the same short-row proof applies
+with a direct geometry estimate. We have
+\(L\ll O^3/g\ll x^{9\varepsilon}\) and
+\(T\gg x^{.327}\). Its harmonics have slope
+\(Z=L(a\xi+rs\xi_2)\).
+The pure high cases are the same sweeps in \(a\) or \(s\)
+as in the larger boxes. Let \(\xi=h/M+\xi_H\ne0\)
+contain a nonzero low term. For \(M\le x^{.05}\),
+at test frequencies \(1\le k\le J=x^\nu\) of the
+short-row argument, \(k|h|<M\), and \((L,M)=1\).
+Therefore
+\(\|khL/M\|\ge1/M\).
+The perturbation \(kL\xi_H\ll x^{\nu+\mu}/A=o(1/M)\).
+The complete \(a\)-sum at this test frequency is
+\(O(M/A)\) relative to its length. Use Erd\H{o}s--Tur\'an
+on a translated arc and the bounded nonnegative arc test,
+not on the original signed weights. For \(M>x^{.05}\),
+the step \(L|\xi|\ll x^{9\varepsilon-.05+2\mu}\) is small
+and the swept width \(Y|\xi|\gg x^{-\sigma_1}\);
+the direct sweep suffices.
+
+If \(\xi=0\) and \(\xi_2\) has a low term, use the
+nonnegative completion in \(v=see'\) as in \cite{switch}.
+For \(M\le x^{.05}\), \(T\) is the long completion
+variable, with \(m_o\) fixed and unit at the radix.
+For \(M>x^{.05}\), the step of the completed \(v\)-sum
+is \(\asymp\Theta=O^2|g^2\xi_2|\),
+and \(\Theta\ll x^{6\varepsilon-.049}\).
+Its swept width \(T\Theta=Y|\xi_2|\gg x^{-\sigma_1}\)
+allows the direct sweep, the first of the three
+large-\(M\) cases in \cite{switch}. In all these tests
+a completed nonnegative quantity has at most the
+usual divisor multiplicity. These cases include \(d=1\);
+the nonzero \(s\) range and the smooth completion remain
+long for this case.
+
+This proves the same short-row cancellation throughout
+the prime Type II domain. The weighted Cauchy
+normalization is as in \cite{switch}: each
+\((g,E,E')\) contributes
+\(O((A^2B/(g^2O))x^{-\eta_2})\) to the expanded norm.
+Summing these dyads and taking the square root
+gives a power saving for the original complex coefficient.
+
+\section{Prime and sieve assembly}
+
+Prime powers, the part below \(N^{1-3\varepsilon}\) and
+the small product dyads are negligible by divisor bounds
+and the fixed powers of \(N\). The original
+Heath--Brown identity and grouping of Article 04 now
+apply: the Type I and Type II estimates just proved
+cover every grouped dyad. Partial summation removes the
+prime \(\log p\) weights, with the cut \(y\) uniform.
+This proves Theorem~\ref{prime}.
+The same proof includes the separate active one-sided
+phases by setting the other angle to zero.
+
+For the application choose the arithmetic guard \(q=3\)
+and \(g=2\), \(b=1\bmod2\) in the abstract sieve input
+of Article 13 \cite{article13}. On \(n\) odd use
+\(\psi_N(n)=1\) precisely when the two prescribed digit
+classes of \(N-n,n\) hold, and use \(\psi_N(n)=0\)
+on even \(n\). The discrete Fourier expansion in the
+two digit classes has local term
+\(\sigma\,\mathbf1_{n\equiv1\pmod2}\) with
+\(\sigma=\gcd(2,m_3)/(2m_3)>0\).
+In fact \(s_3(n)\equiv n\bmod2\), and all characters
+with \(\alpha=0,\,2k/m_3\in\Z\) give this local term
+on the odd class because \(b_3\) is compatible. Every
+other character in the finite expansion is active.
+It is multiplied by the same odd-class indicator,
+as required by the decomposition.
+
+For \(N\) fixed even, the odd restriction splits every
+unit class modulo \(3\) into one unit class modulo \(6\).
+Thus Theorem~\ref{prime} supplies \((L_a^N)\), and
+\cite{switch} supplies \((L_b^N)\) at \(N^{.49}\) for
+each of the two actual switched sequences. The unweighted
+local term uses the same guard classes as in the abstract
+sieve. Since \(N\) is even there is always a unit class
+\(r\bmod3\) such that \(N-r\) is also a unit: for
+\(N\bmod3=0,1,2\) one may choose \(r=1,2,1\)
+respectively. The original ordinary part of the Chen
+sieve with \(v_0=10.5\) and levels \(.495,.49\) has the
+positive bracket \(\Phi_2>.049\) of Article 04.
+The lower bound of the abstract input gives
+\((\Phi_2-o(1)) X V(z)\), with
+\(X=\sigma\,\mathrm{li}(N)/2\) in each such class.
+The ordinary product \(V(z)\) is bounded below by a
+constant times \(1/\log N\). This proves
+Theorem~\ref{chen}. Interchanging the two digit
+conditions uses the same active frequencies and the
+reverse placement of the genuine reflected argument.
+
+\paragraph{Relation to earlier two-base estimates.}
+Theorem 1 of Drmota, Mauduit and Rivat \cite{dmr}
+controls two strongly digit-multiplicative phases on
+the same prime argument. Here the complementary
+argument depends on the fixed target, and the
+arithmetic weights and switches are retained at
+the specified factorable sieve levels.
+Menon's one-base prime uniformity result gives
+finite-complexity patterns with pairwise linearly independent
+linear parts \cite[Theorems 1.4 and 1.8]{menon}.
+The two complementary forms here have linear parts \(1,-1\)
+at a fixed target, so that pattern theorem does not supply
+this input.
+
+\begin{thebibliography}{9}
+\bibitem{article04} Article 04, v2.0.2,
+\emph{The Goldbach problem for automatic sequences II},
+factorable levels and the Chen sieve, in particular the proof
+of the prime input in Section 8.
+\bibitem{article13} Article 13, v1.5.0,
+\emph{The Goldbach problem for automatic sequences IV},
+the proposition with the two inputs and the abstract
+two-sided switching proposition, source lines 1318--1435.
+\bibitem{short} Article 13 research continuation,
+\emph{Signed mixed-base digit sums on the original short CRT
+rows}, 5 December 2026, Sections 2--4.
+\bibitem{switch} Article 13 research continuation,
+\emph{Signed mixed-base digit estimates for both Chen switches},
+5 December 2026.
+\bibitem{dmr} M. Drmota, C. Mauduit and J. Rivat,
+\emph{Prime numbers in two bases},
+\href{https://www.dmg.tuwien.ac.at/drmota/base2and3v19.pdf}{author's manuscript}.
+\bibitem{menon} S. Menon,
+\emph{Gowers uniformity of primes with sum-of-digits restrictions},
+\href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}.
+\bibitem{fan} A. Fan and J. Konieczny,
+\emph{On uniformity of \(q\)-multiplicative sequences},
+\href{https://arxiv.org/abs/1806.04267}{arXiv:1806.04267}.
+\bibitem{sp} L. Spiegelhofer,
+\emph{The level of distribution of the Thue--Morse sequence},
+\href{https://arxiv.org/abs/1803.01689}{arXiv:1803.01689}.
+\end{thebibliography}
+\end{document}

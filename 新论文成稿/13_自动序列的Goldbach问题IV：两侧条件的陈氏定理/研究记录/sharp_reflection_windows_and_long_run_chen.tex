@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\om}{\Omega}
+\newcommand{\U}{\mathrm U}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{Sharp resonant reflection windows and Chen representations at long-run targets}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For two finite-memory digit phases whose complemented
+sum is linear up to the word ends, the two-track cyclic
+Gowers norm is bounded below exponentially in the number
+of mixing digits of the target, uniformly in their
+positions. This matches the known upper bound in its
+exponential dependence. We use fixed digits to
+synchronize the addition carry on each long extreme run
+and construct a positive smooth test of bounded Fourier
+cost per fixed block. For Chen's theorem, a long extreme
+run allows a separate approach. In a true arithmetic
+residue and a physical interval, the two statistics
+become a single finite-memory statistic plus a constant.
+The two original signed switch estimates combined with
+relative short-interval distribution prove Chen
+representations for all supported classes in those
+cells. In particular both adjacent-product parities
+can be prescribed at every sufficiently large even
+target \(Aq^k\) or \(Aq^k-2\) with \(q^k\ge N^{1-\xi}\),
+for some fixed \(\xi>0\).
+\end{abstract}
+
+\section{A matching lower bound at resonant windows}
+
+Let \(q,m\ge2\), \(J\ge0\), \(M=q^L\), and let
+\(\phi,\psi\) be tables of memory at most \(J\), with values
+in \(\Z/m\Z\). The digits \(w_j\) of \(0\le w<M\) are
+ordered from the lowest digit. For a table \(\phi\)
+write
+\[
+ A_\phi(w)=\sum_{0\le j<L-J}\phi(w_j,\ldots,w_{j+J}).
+\]
+Shorter tables may be put at the same memory with
+bounded end corrections. Put \(e_m(t)=\exp(2\pi i t/m)\)
+and
+\[
+ F_C(w)=e_m\bigl(A_\phi(w)+A_\psi((C-w)\bmod M)\bigr).
+\]
+Define \(\psi^c(a_0,\ldots,a_J)
+=\psi(q-1-a_0,\ldots,q-1-a_J)\) and \(D=\phi+\psi^c\).
+We call \(D\) linear up to the ends when
+\(A_D(w)=\lambda w+E_L(w)\pmod m\), where
+\((q-1)\lambda=0\bmod m\) and \(E_L\) depends on
+bounded end words and on \(L\).
+This is the finite table condition in
+\cite[Theorem~1]{reflection}. Equivalently, subtract
+the value on the all-zero block and use the graph test
+of \cite[Lemma~2]{memory} on the padded table.
+The padded and internal counts differ by end terms
+and a length constant. Conversely, insert any word
+between sufficiently many zeros at both ends and
+compare with the all-zero word of the same length.
+The end terms then agree, and multiplication of the
+word value by a power of \(q\) preserves its linear
+phase since \((q-1)\lambda=0\bmod m\).
+Write \(\operatorname{mix}(C)\) for the number of
+interior digits in \([1,q-2]\) plus the number of
+changes directly between \(0\) and \(q-1\).
+Here an interior digit means its value lies strictly
+between the two extremes, regardless of its position.
+
+\begin{theorem}\label{t:lower}
+Suppose \(D\) is linear up to the ends. There is
+\(K>0\), depending only on the two tables and \(q,m\),
+such that for every \(L,C\) and every \(s\ge2\),
+\[
+ \|F_C\|_{\U^s(\Z/M\Z)}
+       \ \ge\ q^{-K(1+\operatorname{mix}(C))}.        \tag{1}
+\]
+If at least one table is individually nonlinear up to
+the ends, then for a family of length-\(L\) target words
+the unweighted norm has uniform power decay in \(q^L\)
+if and only if \(\operatorname{mix}(C)\gg L\).
+This equivalence holds separately at every fixed
+order \(s\ge2\). For a nonlinear \(D\), the upper bound
+at each order holds for every target word by
+\cite[Theorem~1]{reflection}.
+\end{theorem}
+
+\begin{proof}
+After replacing \(C\) by its representative in
+\([0,M)\), let \(H=M-1-C\) and \(y=(w+H)\bmod M\).
+Then \((C-w)\bmod M=M-1-y\), and complementation
+preserves the mixing count. We first choose a digit
+cylinder on which \(y_j=w_j\) off a controlled set.
+
+Mark every position of \(H\) with digit in \([1,q-2]\)
+and the first position of each maximal run of either
+extreme digit. There are at most
+\(1+2\operatorname{mix}(C)\) marks.
+At a first zero digit in a run, set \(w_j=0\).
+In addition to zero, either incoming carry then
+leaves carry zero, which is preserved and gives
+\(y_j=w_j\) at all later positions in that run.
+At a first \(q-1\) digit in a run, set \(w_j=q-1\).
+This forces outgoing carry one, which is preserved
+and again gives equality at later positions.
+At every marked nonextreme digit fix \(w_j=0\).
+The incoming carry at each mark is now determined:
+at adjacent marks this follows by recursion, and
+otherwise it is the stable carry of the preceding
+run. Thus \(y_j\ne w_j\) can occur only at marked
+positions, and both digits there are fixed.
+
+Fix also every digit within \(J\) positions of a mark.
+This fixes all local terms that can differ between
+\(A_{\psi^c}(y)\) and \(A_{\psi^c}(w)\).
+Fix the end words needed by \(E_L\), and enough of the
+highest digits to put the cylinder inside an interval
+of length at most \(M/4\).
+These steps cost \(O(1+\operatorname{mix}(C))\) fixed
+digits in total. On this cylinder
+\[
+              F_C(w)=\zeta e_m(\lambda w),\qquad |\zeta|=1 .
+                                                               \tag{2}
+\]
+
+We need a positive test on the cylinder with Fourier
+cost that depends on the number of fixed digits.
+Combine adjacent fixed positions into chunks, merging
+two neighboring chunks across a gap of one digit.
+Give any newly merged digits a fixed value. There are
+still \(d=O(1+\operatorname{mix}(C))\) fixed digits,
+in \(v\le d\) chunks. Consider a chunk of length
+\(\ell\) starting at position \(j\), with specified
+word \(a\). It is the interval
+\([a q^j,(a+1)q^j)\) modulo \(q^{j+\ell}\).
+For \(j\ge2\) take a fixed smooth nonnegative
+bump, rescaled to that interval and bounded below
+on its middle half. Its periodic Fourier one-norm
+is \(O(1)\): if the interval has width \(h=q^{-\ell}\)
+on the circle, its coefficients have absolute value
+at most \(C_B h(1+h|n|)^{-B}\).
+Sampling on the integer group only aliases
+coefficients and cannot increase that norm.
+For \(j=0,1\) take the exact interval indicator.
+It has at most \(q\) points in its own cyclic period,
+so its Fourier one-norm is at most \(q\).
+
+For every smoothed chunk fix its two immediately
+preceding free digits so that its remaining fraction
+is in the middle half. A \(q^{-2}\)-cell fits there.
+The two free digits for different chunks are disjoint
+by construction. Thus the product \(G\) of the
+chunk tests is supported on the cylinder, satisfies
+\(\|\widehat G\|_1\le C_q^v\), and has
+\(\E G\ge c_q^v q^{-d-2v}\).
+
+Choose the integer \(h\) nearest \(M\lambda/m\).
+On the support of \(G\), the phase left after
+testing (2) against \(\exp(2\pi i h w/M)\)
+turns through at most \(\pi/4\).
+Hence
+\[
+ \sup_r|\widehat F_C(r)|\ \ge\
+       \frac{|\E_w G(w)F_C(w)\exp(-2\pi i h w/M)|}
+            {\|\widehat G\|_1}
+       \gg \frac{\E G}{\|\widehat G\|_1}
+       \ge q^{-K(1+\operatorname{mix}(C))}
+\]
+after increasing \(K\). Monotonicity of the Gowers
+norms proves (1). The known mixing upper bound
+in \cite[Theorem~1]{reflection} gives sufficiency
+of a positive mixing proportion. Formula (1)
+gives necessity. The finitely many short lengths
+are absorbed into \(K\).
+\end{proof}
+
+If both tables are individually linear up to the
+ends, the same argument gives a fixed positive
+lower bound for all \(C\). Divide the \(w\)-axis
+at the wrap and at the changes of the upper end
+words of \(w,y\). One resulting interval has length
+\(\gg M\). Fix the lower end words by one fixed
+congruence class and take a smooth interval test
+of width comparable to \(M\), shortened to
+length at most \(M/4\). On its support the phase
+is linear, and the test has bounded Fourier one-norm.
+In the resonant case with a nonlinear track,
+a repeated fixed word gives power decay unless
+it is a single repeated extreme digit. Indeed a
+fixed repeated word containing a nonextreme
+digit or both extremes has linearly many marks.
+An arbitrary family with a sublinear number of
+marks cannot have a common power-saving exponent.
+The necessity is for the unweighted norm, which
+is enough to decide any upper bound uniform over
+all bounded end weights.
+
+\paragraph{Evaluation for an individual target.}
+The exact \(s\)-cube is a product of digit matrices
+with entries in \(\Z[e_m(1),1/q]\).
+At each vertex store the carries of the words
+\(x+\omega\cdot h\) and \(x+\omega\cdot h+H\)
+and the last \(J\) digits of each. For each digit
+of \(H\) enumerate the \(q^{s+1}\) possible input
+digits of \(x,h_1,\ldots,h_s\). Update both carries
+and both digit memories at every vertex. Multiply
+each transition by the alternating local phase and
+divide by \(q^{s+1}\). Ignore the first \(J\)
+unfilled windows and discard terminal carries.
+The final output, summed over terminal states,
+is \(\|F_C\|_{\U^s}^{2^s}\). A bounded end weight
+is inserted by recording its fixed lower data
+and weighting the appropriate terminal states.
+The transfer is therefore finite-state for every
+fixed order. Its row-norm contraction on a proposed
+block is also decidable without complex numerical
+comparisons. For each initial and final state
+record the set of cumulative exponents in
+\(\Z/m\Z\). The row contracts exactly when some
+final state has two different exponents.
+In particular maximum-row contraction holds
+when this test holds at every initial state.
+The lower bound above supplies the complementary
+necessity for a target family, independently of
+unreachable states in this test.
+
+\section{A Chen theorem inside a true complement cell}
+
+For the arithmetic application take two tables
+\(\Phi,\Psi\) in the same base \(q\) with memory \(J\),
+valued in fixed finite abelian groups \(G_1,G_2\).
+Use the full statistics \(A_\Phi,A_\Psi\) of
+\cite[formula~(1)]{memory}, summed from the lowest
+digit with zero padding above and with both original
+tables normalized to vanish at the all-zero word.
+Set
+\[
+  \Theta(d)=(\Phi(d),\Psi^c(d))-(\Phi(0),\Psi^c(0)),
+          \qquad G=G_1\times G_2 .
+\]
+Let \(\mathcal H\le\widehat G\) be the periodic
+characters of \(A_\Theta\), given by the finite test
+in \cite[Lemma~2]{memory}.
+
+\begin{theorem}\label{t:cell}
+There are fixed \(\alpha,\xi>0\) depending on the
+tables and \(q\) with the following property.
+Let \(N=AQ+B\) be even, \(Q=q^k\ge N^{1-\xi}\)
+and \(|B+1|<q^e\) for an integer \(e\ge1\).
+Suppose \(k\ge e+J\) and
+\[
+ R=\operatorname{lcm}(2,q^{e+J},q-1)\le N^\alpha .
+\]
+Take a physical prime interval \(I=bQ+I_0\), where
+\(0\le b<A\), \(I_0\subset(0,Q)\), and the top \(J\)
+digits in its length-\(k\) low word are fixed.
+Assume \(|I|\asymp Q\), \(I,N-I\subset[cN,(1-c)N]\)
+for some fixed \(c>0\), and
+\(0\le x-B-1<Q\) for all integral \(x\in I_0\).
+Fix a residue \(p\equiv r\bmod R\) with
+\((r(N-r),R)=1\). If \(r_0=r\bmod q^e\) satisfies
+\[
+                         0\le r_0-B-1<q^e,           \tag{3}
+\]
+then the periodic characters of the pair
+\((A_\Phi(p),A_\Psi(N-p))\) are constant in this cell.
+Every value of the pair in their common support coset
+has at least
+\[
+                    \gg \frac{|I|}{\varphi(R)\log^2 N}          \tag{4}
+\]
+representations by prime \(p\in I\) and
+\(\om(N-p)\le2\). The support coset is obtained by
+evaluating the pair at any integer in
+\(I\cap(r+R\Z)\) and adding \(\mathcal H^\perp\).
+\end{theorem}
+
+\begin{proof}
+Write \(p=bQ+x\) and \(u=x-B-1\).
+The low word of \(N-p\) is \(Q-1-u\) and its high
+word is \(A-b-1\). By (3), \(u\) and \(x\) agree
+in all positions at and above \(e\).
+The positions below \(e\), together with the next
+\(J\) digits, are fixed by \(r\bmod q^{e+J}\).
+The top \(J\) digits of the low word and both high
+words are fixed in the cell. Consequently
+\[
+                (A_\Phi(p),A_\Psi(N-p))=A_\Theta(p)+D_{N,I,r}
+                                                               \tag{5}
+\]
+for one constant \(D_{N,I,r}\in G\).
+Indeed all completely internal length-\(J+1\)
+windows using digits at and above \(e\) are
+complementary, and the remaining terms below or
+across a cut depend only on the stated fixed data.
+Normalization of \(\Theta\) contributes a constant
+times the length of the low word. High words
+contribute constants for both sides of (5).
+
+Given a requested element in the coset, Fourier
+expand its indicator using (5). Every term in
+\(\mathcal H\) gives its compatible periodic
+value on \(r\bmod R\), so the main weight is
+\(\sigma=|\mathcal H|/|G|\).
+The active characters of the one-track statistic
+\(A_\Theta\) satisfy the signed estimates of
+\cite[Proposition~4]{memory}. Use that result
+with the fixed guard
+\(R_0=\operatorname{lcm}(2,q^{\max(1,J)}(q-1))\).
+The squarefree moduli in both signed estimates
+are prime to \(RN\), which is the same condition
+as being prime to \(R_0N\).
+The stronger congruence \(p\equiv r\bmod R\)
+has additive Fourier one-norm one. Expand it
+in real additive twists on the true prime variable
+or on \(N-m\) for either switched product \(m\).
+The original proof is uniform in these twists
+and keeps the sharp physical interval throughout.
+Thus the active errors are \(O(N^{1-\eta})\)
+for some \(\eta>0\) independent of \(R,b,B,r\).
+They are \(o(|I|/(\varphi(R)\log^K N))\) for every
+fixed \(K\) if \(\alpha+\xi<\eta\).
+
+For the periodic main term, apply the relative
+short-interval theorem of \cite[Theorem~1]{short}.
+Its modulus has the required form \(q^{e+J}G_0\)
+with \(G_0\) fixed and coprime to \(q\). Use
+reference length \(H=\min(Q,N)\asymp Q\).
+The actual intervals
+are \(I\) for primes and \(N-I\) for the two
+switches, and their lengths are comparable to
+\(H\). Its levels are \(N^{.495}\) and \(N^{.49}\),
+with the original divisor weights.
+The prime mass is
+\[
+        X=(1+o(1))\sigma |I|/(\varphi(R)\log N).
+\]
+The upper relative masses for the two switches
+are at most \((I_3+o(1))X\) and \((I'_3+o(1))X\),
+with the same constants as in
+\cite[Section~6]{coprime}.
+To see this for the short interval, fix the two
+smaller primes with product \(d_0\).
+The largest prime is in \((N-I)/d_0\) clipped
+below by the larger fixed prime.
+The positive main term is bounded by removing
+the clip and retaining the necessary condition
+\(p_1p_2^2<N\). The unweighted case of
+\cite[formula~(2)]{short}, at scale \(N/d_0\),
+gives its prime mass at most
+\[
+ (1+o(1))\frac{|I|}{d_0\log(N/d_0)}
+        +O_K\!\left(\frac{H}{d_0\log^K N}\right).
+\]
+It applies since \(d_0\le N^{2/3}\) and the
+interval stays a fixed proportion of that scale.
+The \(d_0^{-1}\) sum over these prime pairs
+is \(O(1)\) because all primes exceed
+\(N^{1/10.5}\). Summing the displayed main bound
+gives exactly the original two upper integrals.
+The relative theorem keeps the arithmetic residue
+and the full squarefree modulus average in these
+switches.
+
+Take \(\alpha+\xi<\min(.005,\eta)\).
+The ordinary prime and switched remainders
+and the signed ones just estimated are relatively
+negligible. The four-term Chen bracket of
+\cite[Section~6]{coprime} uses the same main
+ratios and coefficients, with both switched terms
+entering negatively. It gives
+\((\Phi_2-o(1))X V(z)\) with \(\Phi_2>0\).
+The global arithmetic exceptional bounds
+\(O(N/z+\sqrt N+N^{.245})\) are already
+negligible relative to a single such cell.
+Since \(V(z)\gg1/\log N\), this proves (4).
+\end{proof}
+
+\section{Two adjacent-product parities on long extreme runs}
+
+Define \(R_q(n)=\sum_{j\ge0}d_j(n)d_{j+1}(n)\).
+
+\begin{corollary}\label{c:parity}
+For each fixed \(q\ge2\) some \(\xi>0\) has the
+following property. For every sufficiently large even
+\(N=Aq^k\) or \(N=Aq^k-2\) with \(q^k\ge N^{1-\xi}\),
+each prescribed pair of parities of \(R_q(p)\) and
+\(R_q(N-p)\) occurs in \(\gg_q N/\log^2 N\) Chen
+representations. These targets include every sufficiently
+large even power of two when \(q=2\), and form a set of
+size \(\gg_q X^\xi\) in every dyadic range \([X,2X]\).
+\end{corollary}
+
+\begin{proof}
+For \(p=bQ+x\) put \(c_0=A-b-1\) and fix the
+highest digit \(a\) of \(x\). Take a fixed inner
+subinterval of its high-digit cell, with \(x/Q\)
+bounded away from \(0,1\).
+Write \(u=x-B-1\) and \(v=Q-1-u\).
+For a length-\(k\) word,
+\[
+ R_q(v)=R_q(u)+(k-1)(q-1)^2
+       -(q-1)\!\left(2\sum_{j=1}^{k-2}u_j+u_0+a\right).
+                                                               \tag{6}
+\]
+This follows by complementing every digit. The
+two high-word boundary terms of the original
+statistics are \(a b_0\) and \((q-1-a)(c_0)_0\),
+and the high-word interior terms are fixed.
+
+For \(B=0\), put \(x_0=1\). Then \(u_0=0\)
+and \(R_q(x)-R_q(u)=x_1\).
+The residue of \(x_1\) modulo two can be chosen
+freely, making the difference between the
+two prescribed parities correct by (6).
+For \(B=-2\), put \((x_0,x_1)=(q-1,0)\).
+Then \(u=x+1\) has \((u_0,u_1)=(0,1)\),
+and \(R_q(x)-R_q(u)=-x_2\).
+The parity of \(x_2\) now makes the same choice.
+These low words make both legs units modulo \(q\).
+At primes dividing \(2(q-1)\) but not \(q\)
+choose unit residues for both legs by the CRT.
+This is possible since \(N\) is even.
+The resulting guard has bounded size.
+
+Once the relative parity is correct, it suffices
+to prescribe \(R_q(p)\bmod2\) itself in the cell.
+Its nontrivial character is active by
+\cite[Lemma~2]{memory}: the padded statistic
+vanishes at \(1\) and equals one at \(q+1\).
+The localized argument of Theorem~\ref{t:cell}
+therefore gives \(\gg_q Q/\log^2N\) representations
+in each chosen cell. There are \(\gg A\) disjoint
+choices of \(b\) keeping both operands a fixed
+proportion of \(N\). For bounded \(A\), choose a
+central cell. For larger \(A\), take the cells
+with \(b\) in its central half. This gives the
+claimed total since \(AQ=N+O(1)\).
+In \([X,2X]\) choose a power \(Q\) comparable to
+\((2X)^{1-\xi}\) and at least this value.
+There are \(\gg_q X^\xi\) compatible multiples
+or shifted multiples, also imposing even \(A\)
+when \(q\) is odd.
+\end{proof}
+
+The lower norm bound describes the two-track
+window itself. The arithmetic application on long
+runs uses the exact reduction (5) and the
+relative ordinary input, including both switches.
+It also applies to genuinely different finite
+memories at the two ends. Positive arbitrary
+low and high digit lengths are possible in
+Theorem~\ref{t:cell} within its \(\alpha,\xi\)
+budget. The prescribed pair must lie in the
+actual support coset of the selected cell.
+
+Cai and Lu's unrestricted short-interval Chen theorem
+uses the window parameter \(N^{.972}\) \cite{cailu}.
+Here the short-interval exponent is chosen to retain
+two digit constraints and a prescribed growing residue.
+Konieczny's Gowers estimates concern one sequence
+\cite{konieczny}. Our norm threshold concerns two
+complementary words at the same fixed target.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{reflection}
+Z. Shen, \emph{A reflection criterion for finite-memory digit phases
+and simultaneous conditions in Chen representations},
+Article 13 research note,
+\texttt{block\_additive\_reflection\_criterion.tex}.
+\bibitem{memory}
+Z. Shen, \emph{Chen representations with finite-memory digit conditions},
+Article 13 research note, \texttt{finite\_memory\_chen\_representations.tex}.
+\bibitem{coprime}
+Z. Shen, \emph{Chen representations with digit conditions in several
+coprime bases}, Article 13 research note,
+\texttt{coprime\_base\_chen\_representations.tex}.
+\bibitem{short}
+\emph{A fixed growing power factor in short-interval distribution
+and the two-ended Chen sieve}, Research note v1.66, Theorem 1,
+formula (2) and proof of Corollary 2.
+\bibitem{cailu}
+Y. C. Cai and M. G. Lu, \emph{Chen's theorem in short intervals},
+Acta Arith. \textbf{91} (1999), 311--323.
+\href{https://doi.org/10.4064/aa-91-4-311-323}{DOI}.
+\bibitem{konieczny}
+J. Konieczny, \emph{Gowers norms for the Thue--Morse and
+Rudin--Shapiro sequences}, Ann. Inst. Fourier \textbf{69}
+(2019), 1897--1913. \href{https://arxiv.org/abs/1611.09985}{arXiv:1611.09985}.
+\end{thebibliography}
+\end{document}

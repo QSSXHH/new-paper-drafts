@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mix}{\operatorname{mix}}
+\setlength{\emergencystretch}{2em}
+\title{Prescribed parities at every fixed finite set of binary lags in Chen representations}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For any fixed finite set of binary lags, the lag-product parities
+on two complementary words can all be realised in one common
+terminal borrow and memory state. A triangular argument uses the
+first free digits after a noncomplementary position, while
+separated pairs of ones correct the first word. Words without a
+long constant run are covered by a conditional Fourier bound.
+This gives Chen representations with all prescribed lag parities
+on both summands for every sufficiently large even integer.
+Larger moduli are allowed under a coprimality condition on
+their reduced common parts.
+For powers of two we also give the full support criterion for the
+lag counts modulo any fixed modulus, including the failure of
+unrestricted prescriptions beyond parity.
+\end{abstract}
+
+\section{Results}
+
+For a nonnegative integer \(x\) with binary digits \(x_i\) let
+\[
+R_d(x)=\sum_{i\ge0}x_ix_{i+d}\qquad(d\ge1).
+\]
+For a given finite nonempty lag set \(\mathcal J\), write
+\(s=|\mathcal J|\), \(L=\max\mathcal J\), and \(R_{\mathcal J}\)
+for the vector of these counts in increasing order of the lags.
+
+\begin{theorem}[One shared terminal state]\label{t:state}
+For each \(\mathcal J\) there is \(M_0(\mathcal J)\) such that
+for every \(M\ge M_0(\mathcal J)\) and every even residue
+\(C\in[0,2^M)\), one true state
+\[
+\bigl(\one[x>C],\,\lfloor x/2^{M-L}\rfloor,\,
+                   \lfloor y/2^{M-L}\rfloor\bigr),
+\qquad y=(C-x)\bmod 2^M,
+\]
+contains odd \(x\in[0,2^M)\) attaining every pair
+\((R_{\mathcal J}(x),R_{\mathcal J}(y))\bmod2\).
+\end{theorem}
+
+\begin{theorem}\label{t:chen}
+Fix \(\mathcal J\). For every sufficiently large even \(N\) and
+every \(a,b\in\F_2^{\mathcal J}\), there are
+\(\gg_{\mathcal J} N/(\log N)^2\) representations
+\[
+N=p+n,\quad p\text{ prime},\quad \Omega(n)\le2,\qquad
+R_{\mathcal J}(p)\equiv a,\quad R_{\mathcal J}(n)\equiv b\pmod2.
+\]
+The lower bound is uniform over the \(2^{2s}\) choices of values.
+\end{theorem}
+
+For fixed lags, their one-variable distributions at primes and
+their signed estimates are known in the work of Mauduit and Rivat
+and Hanna \cite{MR,Hanna}. Part IV's Corollary 4.9 treats several
+lags in the two-sided Chen problem, with a mixing-window hypothesis
+in the resonant case \cite{IV}. The two-lag note \cite{two} removes
+that hypothesis for \(\{1,2\}\) using a finite certificate.
+Theorem~\ref{t:state} replaces this certificate by a structural
+argument for any fixed lag set, including gaps.
+
+\section{The triangular construction in a long constant run}
+
+Write \(b_i\) for the borrow into position \(i\) in the actual
+subtraction of \(x\) from \(C\). For \(0\le i<M\),
+\begin{equation}\label{eq:borrow}
+b_0=0,\qquad b_{i+1}=\one[x_i+b_i>C_i],\qquad
+y_i=C_i-x_i-b_i+2b_{i+1}.
+\end{equation}
+Put \(z_i=x_i+y_i\pmod2\), using zero digits outside the \(M\)-digit
+words. The identity \(z_i=C_i+b_i\pmod2\) is central. If \(z_i=1\),
+the borrow remains \(b_i\) and \(x_i\) is free. If \(z_i=0\), the
+digits on the two operands are equal and \(b_{i+1}=x_i\).
+In particular \(C_0=0\) and the required oddness \(x_0=1\)
+give \(z_0=0,b_1=1\).
+
+Let \(T=(s+1)(2L+1)\). Suppose that some maximal constant run
+\([a,b)\) of \(C\) has length at least \(T+1\). Fix any odd
+input prefix up to the start of that run. For a run of digit
+\(d_0\), the stable borrow is \(1-d_0\). If the entry borrow is
+unstable, use \(x_a=1-d_0\) and let \(j=a\); this switches to
+the stable borrow. If the entry is stable and \(a>0\), then
+\(z_{a-1}=0\). Indeed \(C_{a-1}=1-d_0\) by maximality, and
+\(z_{a-1}=1\) would force \(b_a=b_{a-1}=d_0\). In this case
+let \(j=a-1\). If \(a=0\), the initial odd digit switches on
+the zero run and we again have \(j=a\). We thus have
+\begin{equation}\label{eq:site}
+z_j=0,\qquad z_i=1\quad (j+1\le i\le j+T).
+\end{equation}
+The latter \(T\) positions of \(x\) are free with the whole
+borrow path fixed. Fix the remainder of the input word outside
+this block. The exit state after the block is unaffected by
+its free choices.
+
+For each lag \(e\) the diagonal parity vector can be calculated
+in \(\F_2\) by writing \(y=x+z\) digitwise:
+\begin{equation}\label{eq:tri}
+R_e(x)+R_e(y)=R_e(z)+\sum_{i=0}^{M-1}x_i(z_{i-e}+z_{i+e}).
+\end{equation}
+Start with zeros in the free block. For \(d\in\mathcal J\)
+allow a variable at \(j+d\). In row \(e<d\) of the linear
+system \eqref{eq:tri}, its coefficient is \(1+1=0\); in row
+\(e=d\) it is \(z_j+z_{j+2d}=1\). With increasing order of the
+lags the system is lower triangular with diagonal one. Assign
+these \(s\) variables so that the diagonal pair has any desired
+value.
+
+Order the lags \(d_1,\ldots,d_s\). For each \(k\) reserve the
+two positions
+\[
+j+k(2L+1),\qquad j+k(2L+1)+d_k.
+\]
+Choose both zero or both one there. These pairs are separated
+from the triangular variables and from each other by more than
+\(L\) positions in distance between any two available vertices
+of different types. Each pair lies at distance at least \(L+1\)
+from the ends of the free block. All other digits of the block
+stay zero. The \(\F_2^{\mathcal J}\) change in \(R_{\mathcal J}(x)\)
+from choosing the pair of ones is exactly the \(k\)-th basis
+vector. It gives zero change to \eqref{eq:tri} since both
+neighbours at any lag in question have \(z=1\). These choices
+therefore prescribe \(R_{\mathcal J}(x)\) independently of the
+already fixed diagonal, and hence prescribe both vectors.
+
+All varying positions are more than \(L\) places below the end
+of the chosen block. The last \(L\) digits of the complete
+\(M\)-digit words, their outgoing borrow and the original odd
+digits are identical for all choices. This proves
+Theorem~\ref{t:state} for the long-run case, without any
+assumption on the digits preceding or following the run.
+
+\section{The case of many changes}
+
+Assume that the \(M\)-digit word of \(C\) has no constant run
+longer than \(T\). Its number of mixing positions in the
+binary sense is then at least \(M/T-1\). Take any nonzero
+pair \((\alpha,\beta)\in(\F_2^{\mathcal J})^2\) and put
+\[
+F_{\alpha,\beta,C}(x)
+=(-1)^{\alpha\cdot R_{\mathcal J}(x)+
+                  \beta\cdot R_{\mathcal J}((C-x)\bmod 2^M)} .
+\]
+For a nonzero vector \(\alpha\), the phase of the table
+\(\frac12\sum_d\alpha_d a_0a_d\) is not linear up to boundary.
+In a sufficiently long otherwise zero word, place two isolated
+ones in the interior at a distance with \(\alpha_d=1\); this
+changes the phase with both boundary words held fixed. In
+base two the possible linear character in the definition of
+linearity up to boundary is trivial. The same assertion holds
+for \(\beta\ne0\). Consequently the \(U^2\) estimate of
+\cite[Theorem 4.28(ii)]{IV}, with the endpoint passage in
+\cite[Lemma 3]{dense}, gives
+\begin{equation}\label{eq:U}
+\|F_{\alpha,\beta,C}\|_{U^2(\Z/2^M)}
+ \le C_{\mathcal J}(1+M)^{C_{\mathcal J}}
+                    2^{-c_{\mathcal J}\mix(C)} .
+\end{equation}
+The polynomial also accounts for the \(L\) terminal digits,
+so that the full lag counts of the words are used. The
+constants can be fixed for all the finitely many characters.
+
+For a given terminal state \(u\), let \(W_u\) be the indicator
+of odd \(x\) and that state. The odd-class indicator has cyclic
+Fourier algebra norm one. Each top-word condition is the
+indicator of a cyclic interval, with the second one reflected
+and translated by \(C\). The borrow condition is exactly
+\(x\le C\) or \(x>C\). The Fourier norm of an interval on
+\(\Z/2^M\) is \(O(1+M)\), by summing its geometric bound.
+It follows that \(\|\widehat W_u\|_1\ll (1+M)^3\).
+Using the Fourier bound by \(U^2\) in \eqref{eq:U} shows
+uniformly in \(u\) that
+\begin{equation}\label{eq:conditional}
+\left|\E_x W_u(x)F_{\alpha,\beta,C}(x)\right|
+\le C'_{\mathcal J}(1+M)^{C'_{\mathcal J}}
+                  2^{-c_{\mathcal J}\mix(C)}.
+\end{equation}
+All averages here are normalised on the entire cyclic word
+space, with the oddness and real borrow imposed inside the
+average.
+
+There are at most \(2^{L+1}\) feasible states. When dividing off
+the top \(L\) digits, the first top word and the borrow entering
+it determine the second top word and the terminal borrow.
+Choose a state with \(\E W_u\ge2^{-L-2}\) by the partition
+of all odd words.
+The character expansion of each output-pair indicator has
+constant term \(2^{-2s}\). For \(M\) sufficiently large,
+\(\mix(C)\ge M/T-1\) makes the sum of all other terms, before
+the same normalisation, smaller than \(2^{-L-3}\) by
+\eqref{eq:conditional}. Hence every output pair has positive
+mass in this same state. This proves Theorem~\ref{t:state}.
+
+The universal length is also effectively searchable without
+knowing the decay constant of \eqref{eq:U}. Read target words
+from the low end, retaining for each real borrow and pair of
+\(L\)-bit histories the set of realised parity labels in
+\(\F_2^{2s}\). A newly read pair of digits adds the contributions
+whose higher index is the new position. With \(x_0=1\), stop
+branching a target prefix as soon as one state contains all
+labels: any extension is then supported in a single state
+using a fixed next input digit. The theorem guarantees
+termination of this search at some finite depth for every
+fixed set \(\mathcal J\).
+
+\section{Transfer to the two signed Chen inputs}
+
+Fix a universal length \(M=M(\mathcal J)\) as above. For an
+even \(N=2^M A+C\), choose the state of Theorem~\ref{t:state}.
+If the high part of \(x\) is \(a'\), the high part of
+\(N-x\) is \(A-a'-b'\) with the same exit borrow \(b'\) for
+all choices of low words. For \(a'\) in a fixed bulk interval
+such as \([A/3,A/2]\), both operands lie in a fixed physical
+bulk interval for large \(A\). All across-cut contributions
+are fixed by the shared histories and these high words. Thus
+for each \(a'\) every desired full pair is attained by some
+low choice, giving strict odd integer mass \(\gg_{\mathcal J}N\)
+for each pair.
+
+For a target with few binary changes, this mass supplies
+\cite[Theorem 1]{sparse}, with no nonextreme positions and
+with run count at most one more than the number of changes.
+If that theorem permits at most \(\rho_{\rm sp} K\) runs
+for the chosen tables, set \(s_0=\rho_{\rm sp}/2\). All
+targets with at most \(s_0K\) changes are covered for large
+\(K\). Above that threshold use the following character
+expansion, retaining the original levels \(N^{.495}\) and
+\(N^{.49}\).
+
+The zero pair of frequencies gives the constant \(2^{-2s}\).
+The \(2(2^s-1)\) single phases are treated by
+\cite[Proposition 4]{one}. Their fixed guard \(2^L\) splits
+the odd class into finitely many unit classes and both
+operands are odd. The isolated-pair test excludes the
+periodic characters of \cite[Lemma 2]{one}. For the
+\(2^s-1\) equal nonzero pairs,
+the diagonal table is linear up to boundary: modulo two
+the pair of complementary lag terms at \(d\) is \(1+a_0+a_d\),
+whose nonconstant sum uses only the end digits. The dense
+finite-memory estimate \cite[Theorem 1]{dense} gives the
+two signed inputs in this case.
+
+For distinct nonzero frequencies the diagonal reduces,
+up to boundary terms and a constant, to the table of their
+nonzero sum in \(\F_2^{\mathcal J}\). Its separated-pair
+test in Section~3 rules out linearity up to boundary.
+Part IV's Theorem 4.28(i), Lemma 4.55(i) and
+Proposition 4.59 give the corresponding uniform-window
+signed inputs \cite{IV}. In all cases apply the two
+orientations \((p,N-p)\) and \((N-m,m)\) on the actual
+prime sum and both switched products, respectively. The
+positive sieve of \cite[Proposition 3.24]{IV} with
+\(\sigma=2^{-2s}\) now proves Theorem~\ref{t:chen}
+in the dense range and hence in both ranges together.
+
+\section{Two lists of modular conditions}
+
+\begin{corollary}\label{c:moduli}
+For each \(d\in\mathcal J\), prescribe \(R_d(x)\bmod A_d\)
+and \(R_d(y)\bmod B_d\), with fixed moduli. Put
+\(g_d=(A_d,B_d)\) and \(r_d=g_d/(g_d,2)\).
+If the \(r_d\) are pairwise coprime, all prescriptions occur
+in a single true terminal state of every sufficiently long
+even low word. Every sufficiently large even \(N\) has
+\(\gg_{\mathcal J,(A_d),(B_d)}N/(\log N)^2\) Chen
+representations in each prescribed pair of residue vectors.
+\end{corollary}
+
+\begin{proof}
+In the long-run construction keep the same borrow and enlarge
+the free block by a constant depending on the moduli. Use the
+triangular variables only for even \(g_d\), to prescribe
+\(\Delta_d=R_d(x)-R_d(y)\equiv a_d-b_d\pmod2\) there.
+After this step let \(D_d^0\) be the baseline difference.
+For fixed \(z\), switching a free bit at \(i\) from \(0\) to
+\(1\) changes the integer difference \(\Delta_e\) by
+\((x_{i-e}+y_{i-e})+(x_{i+e}+y_{i+e})\). This is \(2\) for
+all lags in question deep in the complementary run, independently
+of the other free bits.
+
+Let \(Q=\operatorname{lcm}_d B_d\). The equations
+\(2S_*\equiv a_d-b_d-D_d^0\pmod{g_d}\) prescribe one class
+of \(S_*\) modulo each \(r_d\) by the parity step. By the
+coprimality condition they have a solution modulo \(Q\).
+For each \(d\) choose a residue \(X_d\) modulo
+\(\operatorname{lcm}(A_d,B_d)\) satisfying
+\[
+ X_d\equiv a_d\pmod{A_d},\qquad
+ X_d\equiv b_d+D_d^0+2S_*\pmod{B_d}.
+\]
+The congruence just solved is precisely their compatibility
+condition. Reserve \(\operatorname{lcm}(A_d,B_d)-1\) isolated
+pair gadgets at lag \(d\), and \(Q-1\) isolated singletons,
+all in the deep complementary stretch. Set the first-leg
+lag counts to \(X_d\) using the pair gadgets. Then add
+singletons until the total number of added ones is \(S_*\bmod Q\).
+The singletons leave every lag count on the first leg unchanged.
+Thus the final differences are \(D_d^0+2S_*\bmod B_d\),
+and both lists of requirements hold. The common end memory
+is retained.
+
+Without a run of the enlarged length, use Section~3 over
+the groups of both lists. Each nontrivial one-track table
+has an isolated pair at some active lag. The conditional
+Fourier bound therefore applies to all nonzero frequency pairs,
+and every prescription has positive mass in one terminal state.
+Releasing the high words again gives bulk integer mass
+\(\gg N\) for each pair and the sparse range uses \cite{sparse}.
+For the dense sieve the single-track estimates apply as above.
+For a pair of nonzero frequencies the actual diagonal table
+is tested by \cite[Theorem 4.28]{IV}. A diagonal table linear
+up to boundary uses the dense estimate of \cite{dense}, and
+the other tables give the uniform windows and signed inputs
+of IV. The constant coefficient of the indicator is
+\(\prod_d(A_dB_d)^{-1}\), so the same positive sieve applies.
+\end{proof}
+
+\section{Complete modular support at powers of two}
+
+There is a wider modulus criterion for the fully
+complementary family. It also isolates the limitation of
+unrestricted prescriptions on general output groups.
+
+\begin{theorem}\label{t:power}
+Fix \(m\ge2\) and \(\mathcal J\), and let \(K\) be sufficiently
+large in terms of them. Put \(N=2^K\). The pair of values
+\((a,b)\in(\Z/m)^{\mathcal J}\times(\Z/m)^{\mathcal J}\)
+is attained by odd complementary integers if and only if
+there are \(u,v\in\{0,1\}^L\) and \(S_0\in\Z/m\) with
+\begin{equation}\label{eq:support}
+a_d-b_d\equiv
+2S_0+2u_d-\sum_{i=1}^d(u_i+v_i)-(K-d)\pmod m
+\quad(d\in\mathcal J).
+\end{equation}
+Every attained pair has \(\gg_{m,\mathcal J}N\) integer
+witnesses in a fixed bulk interval and
+\(\gg_{m,\mathcal J}N/(\log N)^2\) Chen representations.
+\end{theorem}
+
+\begin{proof}
+For odd \(x\) in \(0<x<2^K\), the word of
+\(y=2^K-x\) has \(y_0=x_0=1\) and \(y_i=1-x_i\) for
+\(1\le i<K\). This follows by subtracting the first odd
+digit, which starts a borrow that stays stable on the
+remaining zero digits. Put \(u_i=x_i,\ v_i=x_{K-i}\)
+for \(1\le i\le L\) and \(S=\sum_{i=1}^{K-1}x_i\).
+As an integer identity, the difference
+\(\Delta_d=R_d(x)-R_d(y)\) is
+\begin{align*}
+\Delta_d
+ &=2x_d-1+\sum_{i=1}^{K-1-d}(x_i+x_{i+d}-1)\\
+ &=2S+2u_d-\sum_{i=1}^d(u_i+v_i)-(K-d).
+\end{align*}
+This gives necessity in \eqref{eq:support}.
+
+For sufficiency fix the prescribed low and high words, and
+use one more high digit to keep \(x\) away from both ends.
+If all \(v_i=0\) choose that digit to be \(1\), and if all
+\(v_i=1\) choose it to be \(0\). Then \(x\) and \(y\) stay
+in a fixed bulk proportional to \(N\).
+In the middle of the word reserve \(m-1\) disjoint
+two-one gadgets for each lag, and \(m-1\) singleton gadgets.
+Surround each by \(L\) fixed zeros at both ends; fix all
+unneeded digits of that gadget to zero. Allow the two ones
+of a lag gadget together, or allow its all-zero version.
+Now assign every digit outside the fixed words and these
+gadgets arbitrarily. A lag gadget contributes only one to
+its own lag and contributes two to \(S\); its interactions
+with the rest of the word vanish at every lag in question.
+For each \(d\) separately choose the number of active copies
+to correct \(R_d(x)\) to \(a_d\pmod m\). Correct the remaining
+residue of \(S\) to \(S_0\) with the singletons, which
+contribute nothing to the lag counts. By \eqref{eq:support}
+all \(R_d(y)\) are now correct. As only a bounded number
+of positions were reserved, this gives the stated integer
+mass. The target \(2^K\) has two extreme runs in its
+actual word. Apply \cite[Theorem 1]{sparse} to this integer
+mass with the finite-memory lag tables of modulus \(m\).
+\end{proof}
+
+Two consequences show the scope of Theorem~\ref{t:state}.
+First, for consecutive lags \(1,\ldots,L\) and a fixed terminal
+word \(v\), the adjacent differences
+\[
+\Delta_{d+1}-\Delta_d
+   =1+x_{d+1}-2x_d-x_{K-d-1},\qquad 1\le d<L,
+\]
+give at most \(2^L\) vectors as the low word \(u\) varies.
+At \(C=0\) this is also the finite-word reflection, with
+terminal borrow \(1\) on all odd words. For \(m\ge3,L\ge3\)
+there are \(m^{L-1}>2^L\) prescribed difference vectors,
+so the common-state full-support assertion fails modulo \(m\)
+in this range.
+
+Second, the adjacent difference is always in \([-2,2]\).
+For \(m\ge6\), a prescribed difference of \(3\bmod m\)
+at lags \(1,2\) has no odd integer representation even
+without fixing any state. For \(m=5\) use lags \(1,2,3\)
+and prescribe both adjacent differences to be \(2\).
+The integer value must be \(2\) in each case. This forces
+\((x_d,x_{d+1})=(0,1)\) twice in succession, which is
+impossible. The one-leg classes in these examples can be
+realised by separated lag gadgets. The obstruction comes
+from the relation between the two true complementary legs.
+
+\begin{corollary}[The modulus threshold at powers of two]
+For each \(m=2,3,4\) and each finite lag set, all pairs of
+residue vectors in Theorem~\ref{t:power} are attained.
+For \(m\ge5\) and consecutive lags \(1,\ldots,L\), the number
+of feasible vectors \((a_d-b_d)_{d=1}^L\bmod m\) is exactly
+\(m(4^L-1)/3\). In particular, some fixed lag set has
+forbidden pairs for each \(m\ge5\).
+\end{corollary}
+
+\begin{proof}
+It suffices to prescribe all relative differences at the
+consecutive lags \(1,\ldots,L\), then project to the chosen
+set. For \(m=2\), the prefix sums in \eqref{eq:support}
+give a triangular system in \(u\).
+For \(m=3\) and each starting bit \(u_d\), the expression
+\(1+u_{d+1}-2u_d-v_{d+1}\) attains every residue by choices
+of its two new bits. The term \(2S_0\) can tune \(\Delta_1\)
+arbitrarily once these choices are fixed. For \(m=4\),
+the allowed transitions for a specified adjacent difference
+are retention of either bit for \(0\), interchange for \(2\),
+and either output from the input \(0\) for \(1\), or from
+the input \(1\) for \(3\). Both initial \(u_1\) are possible:
+\(v_1\) fixes the parity of \(\Delta_1\) and \(2S_0\) fixes
+its remaining part. Thus after each prescribed adjacent
+difference both current bits are still reachable and the
+prescription is possible.
+
+For \(m\ge5\), the five adjacent differences in \([-2,2]\)
+are distinct residues. From the set of both current bits,
+three symbols \(0,\pm1\) leave both bits reachable, and two
+symbols \(\pm2\) leave one bit. From either single current
+bit, one symbol returns to both bits and two symbols give
+one bit. If \(A_j,B_j\) count the length-\(j\) adjacent
+difference strings leaving respectively two or one possible
+bits, then
+\((A_{j+1},B_{j+1})=(3A_j+B_j,2A_j+2B_j)\)
+with \((A_0,B_0)=(1,0)\). This gives
+\(A_j+B_j=(4^{j+1}-1)/3\). Each choice of \(\Delta_1\bmod m\)
+permits both initial bits, by \(2S_0\) alone for odd \(m\)
+and by \(v_1\) and \(2S_0\) for even \(m\). Multiply the
+count for \(j=L-1\) by \(m\).
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{IV} Z. Shen, \emph{The Goldbach problem for automatic
+sequences IV: Chen's theorem with conditions on both summands},
+version 1.5.0, 2026.
+\bibitem{two} Z. Shen, \emph{Finite-memory support across extreme
+runs and four prescribed lag parities}, research note v1.95, 2026.
+\bibitem{sparse} Z. Shen, \emph{Finite-memory Chen representations
+across several extreme runs}, research note v1.93, 2026.
+\bibitem{dense} Z. Shen, \emph{Dense finite-memory windows in the
+two-sided Chen sieve}, research note v1.94, 2026.
+\bibitem{one} Z. Shen, \emph{Chen representations with finite-memory
+digit conditions}, research note v1.91, 2026.
+\bibitem{MR} C. Mauduit and J. Rivat, \emph{Prime numbers along
+Rudin--Shapiro sequences},
+\href{https://doi.org/10.4171/JEMS/566}{J. Eur. Math. Soc. 17 (2015)}.
+\bibitem{Hanna} G. Hanna, \emph{Sur les occurrences des mots
+dans les nombres premiers},
+\href{https://doi.org/10.4064/aa8337-8-2016}{Acta Arith. 178 (2017), 15--42}.
+\end{thebibliography}
+\end{document}

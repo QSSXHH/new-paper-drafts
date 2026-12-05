@@ -1,0 +1,506 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Rtwo}{\mathcal R_2}
+\newcommand{\A}{\mathcal A}
+\title{Multiplicative Fourier weights in short Chen windows}
+\author{Zihao Shen}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a relative Bombieri--Vinogradov estimate for complex
+weights of growing binary period on the prime arm and on the
+two original ordered Chen switches. The error depends on the
+multiplicative Fourier one-norm relative to the mean absolute
+weight. In fixed interior windows of length \(X^{.979}\) the
+original level \(X^{.477}\) accommodates arbitrary dense
+binary-periodic labels of period below \(X^{.004}\) and
+selected labels of greater period. Applications include fixing
+a growing low word and an additional ordinary digit at almost
+twice its depth, and prescribing either sign of the two-sided
+Rudin--Shapiro product on a family of near-power targets.
+\end{abstract}
+
+\section{Relative distribution with a growing binary-periodic weight}
+
+Fix \(0<c<1/2\), and use a reference length \(H\ge X^{.979}\)
+and intervals \(J\subset[cX,(1-c)X]\) of length at most \(H\).
+Write \(D=X^{.477}\), \(v=21/2\), \(z=X^{1/v}\) and
+\(Y_0=X^{1/3-1/200}\). The two switched sets are the
+ordered prime products \(p_1p_2p_3<X\) with
+\[
+ \Rtwo:\ z\le p_1<Y_0\le p_2\le p_3,\qquad
+ \Rtwo':\ Y_0\le p_1\le p_2\le p_3.
+\]
+Denote their indicators by \(f\). Put
+\(\A_f(J)=\sum_{n\in J}f(n)\) for either switch and
+\(\A_f(J)=\int_J dt/\log t\) for the prime indicator.
+
+Let \(M=2^m\), \(G=(\Z/M)^\times\), and let \(w\) be a
+complex function on \(G\), extended by zero to nonunits.
+Use the normalized Fourier coefficients on \(G\):
+\[
+ \rho=\E_{u\in G}|w(u)|,\qquad
+ \overline w=\E_{u\in G} w(u),\qquad
+ w(u)=\sum_{\chi\bmod M}\widehat w(\chi)\chi(u),\qquad
+ L(w)=\sum_{\chi\bmod M}|\widehat w(\chi)|.
+\]
+Here the bar on \(\overline w\) denotes the mean. In particular
+\(|\widehat w(\chi)|\le\rho\) and \(\|w\|_\infty\le L(w)\).
+
+\begin{theorem}\label{thm:main}
+Suppose \(0<\rho\), \(M\le X^\alpha\), \(0\le\lambda<.002\),
+and \(L(w)/\rho\le X^{\lambda+o(1)}\). Set \(\mu=1\)
+for the prime indicator and \(\mu=1/3\) for either
+ordered switched indicator. If
+\begin{equation}\label{eq:params}
+             \alpha+2\lambda<\mu/6-.042 ,
+\end{equation}
+then for each \(A_0,C>0\)
+\begin{equation}\label{eq:main}
+ \sum_{\substack{d\le D\\d\ {\rm odd}}}\tau(d)^C
+ \max_{(a,d)=1}
+ \left|\sum_{\substack{n\in J\\n\equiv a\bmod d}}w(n)f(n)
+             -\overline w\frac{\A_f(J)}{\varphi(d)}\right|
+ \ll \frac{\rho H}{(\log X)^{A_0}} .
+\end{equation}
+The bounds are uniform in all stated intervals, weights and
+reduced residue classes, with fixed power margins in the
+hypotheses and a uniform \(o(1)\) in the norm bound.
+\end{theorem}
+
+\begin{proof}
+Write \(R=X^r\), \(T=X^t\), where
+\(r=.021+\lambda+\eta\), \(t=2r\) and \(\eta>0\) is
+sufficiently small in terms of the margins. In particular
+\begin{equation}\label{eq:cutoffs}
+ r<1/v,\qquad
+ r+\lambda+.021<t,\qquad
+ 3(2(\alpha+r)+t)<\mu.
+\end{equation}
+
+\paragraph{Small new conductors on primes.}
+For the prime input first use \(\Lambda\). At auxiliary
+scale \(x=X/b\gg X^\mu\) and for an actual endpoint pair
+\(y,y+h\asymp_c x\) with \(0\le h\le H/b\), let
+\(w_b(u)=w(bu)\), where \(b\) is odd. Multiplication by a
+unit preserves all of \(\rho,\overline w,L(w)\).
+For each odd \(e\le R\) expand the reduced
+progression in characters modulo \(e\) and expand \(w_b\)
+over \(\chi\bmod M\). A primitive character in this
+expansion has conductor \(sr'\) with \(s\mid M\),
+\(r'\mid e\), and \((r',M)=1\). Its lift to modulus \(Me\)
+is unique. On summing \(e\le R\), the coefficient for
+each such character costs at most
+\[
+          \frac{\rho(\log X)^{O(1)}}{\varphi(r')},
+\]
+by \(|\widehat w_b(\chi)|\le\rho\) and the harmonic
+sum of \(1/\varphi(e)\) over multiples of \(r'\).
+Apply the primitive explicit formula at height \(T\),
+subtracting the endpoints before estimating a zero term.
+Its size per zero is at most \(h\, y^{\beta-1}\).
+The truncation and the prime-power and imprimitive
+corrections summed over \(e\le R\) are at most
+\[
+      L(w) R (x/T+\sqrt x+1)(\log X)^{O(1)} .
+\]
+This is a power smaller than \(\rho H/b\) by
+\eqref{eq:cutoffs} and \(x\gg X^\mu\).
+
+To bound the zero sum use Montgomery's density estimate
+in the form used in \cite[Section 1]{relative}. The
+conductors \(sr'\) are distinct as pairs \((s,r')\) and
+at most \(MR\). For \(1/2\le\beta\le1\) the density
+bound is
+\(\big((MR)^2T\big)^{3(1-\beta)}(\log X)^{13}\).
+Partial summation using \eqref{eq:cutoffs} gives
+\(\sum y^{\beta-1}\ll(\log X)^{13}\) over the whole
+family. Below \(1/2\) the trivial count gives
+\(((MR)^2T)y^{-1/2}(\log X)^{O(1)}\ll1\).
+For \(r'>(\log X)^B\) the factor \(1/\varphi(r')\)
+pays any desired log power upon choosing \(B\).
+For smaller \(r'\), the radical of \(sr'\) is
+\(\ll(\log X)^B\). The Iwaniec zero-free region and the
+small real conductor bound from
+\cite[Section 1]{relative} give
+\(1-\beta\gg(\log X\log\log X)^{-3/4}\) on this family
+up to \(T\), including the exceptional real case
+by Siegel's theorem. This leaves arbitrary log
+savings in the same density summation. The
+joint principal main term is \(\overline w h/\varphi(e)\).
+Partial summation on the same reference length gives
+the corresponding prime result with logarithmic
+integral.
+
+\paragraph{Recovering the original odd moduli.}
+At a fixed \(d\) centre the character expansion on
+the \(d\) side at
+\[
+ A_{w,d}(J)=\sum_{n\in J}w(n)f(n)\one_{(n,d)=1}.
+\]
+The part of the centred discrepancy from primitive
+conductors \(r'\le R\) on that side is exactly
+\[
+ \sum_{\substack{r'\mid d\\r'\le R}}\frac1{\varphi(d)}
+   \sum_{e\mid r'}\mu_{\rm Mob}(r'/e)\varphi(e)
+    \left(S_e^{(d)}(a)-\frac{A_{w,d}(J)}{\varphi(e)}\right),
+\qquad
+ S_e^{(d)}(a)=
+ \sum_{\substack{n\in J\\n\equiv a\bmod e}}
+         w(n)f(n)\one_{(n,d)=1}.
+\]
+The two harmonic sums over multiples of \(r'\) and \(e\)
+absorb \(\varphi(e)\), at a fixed logarithmic cost. For
+switches, exclusion of prime factors of \(d\) costs
+\(L(w)(H/z+R)(\log X)^{O(1)}\) in this step. Indeed for
+each excluded prime \(p\mid d\) the reduced class
+modulo \(e\) contributes \(O(H/(ep)+1)\), and its
+centering contributes \(O((H/p+1)/\varphi(e))\).
+For primes, the omitted factors of \(d\) and their
+powers cost \(L(w)(R+D)(\log X)^{O(1)}\) including the
+centred main term. These are power smaller than
+\(\rho H\).
+
+For each switched sequence fix the two smallest
+primes, writing \(b=p_1p_2\le X^{2/3}\).
+The last prime has the actual interval \(J/b\) clipped
+by its order and the fixed cutoffs. Because \(R<z\),
+\(b\) is coprime to each reduced \(e\)-modulus in use.
+The estimate just proved applies to \(w_b\) and the
+residue \(a\bar b\bmod e\), with reference \(H/b\).
+Taking \(e=1\) with the constant weight also compares
+the integral to the true unrestricted total in the
+clipped interval. The sum over \(b\) costs
+\(\sum_b1/b\ll(\log X)^2\). Thus the low-conductor
+stage, including recovery of \(\overline w\,\A_f(J)\)
+from the centred term, has the desired error.
+
+\paragraph{Large new conductors.}
+Fix each \(\chi\bmod M\) before doing the large sieve
+on the \(d\) side as in \cite[Section 1]{relative} and
+\cite[Section 1]{short}. The current weight is the
+scalar \(\chi(mn)=\chi(m)\chi(n)\) in each bilinear
+box. Both product cutoffs and each original order
+inequality are separated by half-integer Perron, which
+preserves divisor bounds and costs logarithms.
+Summing over the multiples of a primitive conductor
+with the imprimitive restrictions expanded by M\"obius
+inversion gives the same convergent divided-variable
+sums as in \cite[Section 1]{relative}. For each \(\chi\)
+the two true switches therefore cost, up to logarithms,
+\[
+ X/R+D\sqrt X+X/\sqrt z\quad\text{and}\quad
+ X/R+D\sqrt X+X/\sqrt{Y_0},
+\]
+respectively. This uses the first prime and the
+ordered product of the last two as the two
+variables, with the order preserved in the Perron
+step. The prime estimate with Vaughan's
+\(U=V=X^{1/10}\) adds the Type I budget
+\(X^{1/5}\sqrt M D^{3/2}\) and uses \(X^{19/20}\)
+as the Type II small-leg budget. The Type I term
+uses P\'olya--Vinogradov for the nonprincipal product
+of \(\chi\) with the primitive character on the odd
+side. Its conductor divides \(Mr'\), and removing a
+possible imprimitive factor at 2 costs a constant.
+Conversion from \(\Lambda\) leaves at most
+\(D\sqrt X(\log X)^{O(1)}\) per unit upper bound on
+the weight.
+
+In summing the absolute Fourier coefficients the
+aggregate cost is \(L(w)\). Now
+\(D\sqrt X=X^{.977}\), and \(.977+\lambda<.979\).
+The Type I exponent with this last factor included
+is \(.9155+\alpha/2+\lambda<.979\) by
+\eqref{eq:params}. All other exponents have a power
+margin as well. This proves \eqref{eq:main} for \(C=0\).
+For the divisor weight, an individual discrepancy is
+\(\ll \rho H(\log X)/\varphi(d)\), by summing the
+trivial counts in the reduced classes modulo \(Md\).
+Here \(Md\ll H\), so the count in a class is
+\(O(H/(Md))\). Apply Cauchy--Schwarz between the
+unweighted discrepancy sum and
+\(\sum_{d\le D}\tau(d)^{2C}/\varphi(d)\).
+\end{proof}
+
+\section{Exact lower bounds from the same Chen weights}
+
+For even \(N=X\) let \(w_N^\ast(u)=w(N-u)\) on the odd
+classes. The reflection permutes those classes, so it
+preserves \(\rho\) and \(\overline w\). For \(0\le w\le1\)
+these two means coincide.
+
+\begin{corollary}\label{c:weighted}
+Assume Theorem~\ref{thm:main} holds for \(w\) on the
+prime arm and for \(w_N^\ast\) on both switches, with
+\(0\le w\le1\), \(\rho>0\). For every sufficiently large even
+\(N=X\) and physical interval \(I\subset[cN,(1-c)N]\)
+of length \(H\ge N^{.979}\),
+\[
+ \sum_{\substack{p\in I\ {\rm prime}\\\Omega(N-p)\le 2}}
+                           w(p)
+                 \gg_c \frac{\rho H}{(\log N)^2}.
+\]
+The same conclusion holds on a subinterval of length
+at least a fixed fraction of the reference \(H\).
+\end{corollary}
+
+\begin{proof}
+Use the original nonnegative selection on the prime
+arm and its reflection on \(N-I\) in the two switches.
+Apply the proof of Chen's inequality from
+\cite[Section 4]{II} and \cite[Proposition 3.24]{IV}
+with the original coefficients. It is linear in the
+selected mass. The true three main terms are all
+multiplied by \(\rho\), and Theorem~\ref{thm:main}
+controls the divisor-bounded errors. The ordinary
+switch totals have the same relative main terms as
+in \cite[Theorem 1]{short}, with errors \(o(H/\log N)\).
+The global combinatorial exceptions cost at most
+\(\|w\|_\infty O(N/z+X^{49/200})\).
+Since \(\|w\|_\infty/\rho\le L(w)/\rho\ll X^{.002}\)
+up to the fixed margin, this is \(o(\rho H/\log^2 N)\).
+The positive bracket of \cite[Lemma 2]{short}
+therefore gives the stated bound. For a fixed
+fraction of the reference length the same errors
+and lower bound apply.
+\end{proof}
+
+Parseval gives \(L(w)\le\sqrt{\varphi(M)}\|w\|_2\).
+For \(|w|\le1\), \(\|w\|_2\le\sqrt{\rho}\), so a weight
+with \(\rho\gg X^{-\delta}\) is admissible on all
+three arms if \(\alpha+\delta<.004\).
+The other inequality in \eqref{eq:params} is then
+automatic. In particular any positive-density set
+of odd words of length \(m\), with \(M<X^{.004}\)
+by a fixed power margin, may be prescribed. This
+gains over estimating every low residue separately.
+
+\section{Labels of larger period or lower density}
+
+The general bound also permits structure in \(L(w)\).
+For example, set \(M=2^m\) with \(m\ge3\).
+Every odd class has the unique form \(\pm5^j\bmod M\),
+\(0\le j<2^{m-2}\). An indicator of an interval of
+these \(j\)'s has \(L(w)\ll1+\log M\) by the cyclic
+interval Fourier bound. Its mean is the relative
+length of the interval. Choosing the first or
+second half is a genuine period-\(M\) condition:
+translation by \(M/2\) multiplies every odd \(u\)
+by \(1+M/2\equiv5^{2^{m-3}}\bmod M\), interchanging
+the halves. Here the congruence follows from
+\(v_2(5^{2^j}-1)=j+2\). Thus Theorem~\ref{thm:main}
+allows these signed labels through \(M\le X^{.12}\)
+on the prime arm. If \(M\mid N\), reflection is
+multiplication by \(-1\) modulo \(M\), so
+Corollary~\ref{c:weighted} applies through
+\(M\le X^{.012}\) on all three arms.
+
+For targets of smaller 2-adic valuation put
+\(M_1=2^{\max(0,m-v_2(N))}\). For each character,
+\(\chi(N-u)=\chi(-u)\chi(1-N/u)\) on the units.
+The last factor depends only on the unit class of
+\(u\bmod M_1\), whence its Fourier one-norm is
+at most \(\sqrt{\varphi(M_1)}\). This proves
+\(L(w_N^\ast)\le\sqrt{\varphi(M_1)}L(w)\). For
+example \(M\le X^{.009}\) and \(M_1\le X^{.003}\)
+also admit the same interval labels in the
+short Chen conclusion.
+
+\begin{corollary}[A growing low word and an upper bit]\label{c:guard}
+Fix \(\epsilon>0\). Let \(S=2^j\le N^{.002-\epsilon}\),
+\(j\ge2\), and let \(R_1\le S\) be a power of two,
+\(R_1\ge2\). Fix any odd \(a\bmod S\), represented
+in \([0,S)\). For every even target and interval in
+Corollary~\ref{c:weighted} there are
+\(\gg H/(\varphi(S)(\log N)^2)\) representations
+with \(p\equiv a\bmod S\) and with
+\((p-a)/S\bmod R_1\) in any arc of relative fixed
+positive length. One may also prescribe an arc for
+the upper quotient of \(N-p\) if the two arc
+conditions intersect in a fixed positive fraction
+of the circle.
+\end{corollary}
+
+\begin{proof}
+Set \(M=SR_1\). On the fibre \(a\bmod S\),
+the subgroup \(1+S\Z\bmod M\) is additive in its
+quotient coordinate since \(S^2\equiv0\bmod M\).
+Expand the quotient arc in additive characters
+modulo \(R_1\). On this fibre each such character
+is a scalar times a group character of the
+subgroup, and extends to a character of
+\((\Z/M)^\times\). The fibre indicator has
+multiplicative Fourier one-norm one, by character
+orthogonality on the quotient. The resulting mask
+has \(L(w)\ll1+\log R_1\), whereas
+\(\rho\asymp1/\varphi(S)\). For the reflected
+physical variable the fibre is \(N-a\bmod S\), and
+its upper coordinate is the original upper
+coordinate reflected and translated by the true
+carry. Its Fourier one-norm is the same. Two arcs
+give at most two intervals after intersection on
+this circle and satisfy the same bound. Now use
+\(\lambda\le .002-\epsilon\) and \(\alpha\le.004\)
+in Theorem~\ref{thm:main}. The corollary follows
+from the weighted Chen bound.
+\end{proof}
+
+Taking \(R_1=S\) and a half circle in
+Corollary~\ref{c:guard} fixes the ordinary bit
+at position \(2j-1\), together with the whole
+low \(j\)-bit word. The density is measured relative
+to its actual low fibre.
+
+\section{A short-window application to Rudin--Shapiro products}
+
+Write \(\mathrm{RS}(x)=(-1)^{\sum_{i\ge0}x_i x_{i+1}}\)
+for the binary digits of \(x\), padded by zeros.
+Let \(\operatorname{mix}_m(C)\) be the number of
+adjacent digit changes in the \(m\)-bit word of \(C\).
+
+\begin{theorem}\label{t:rs}
+Fix \(0<c<1/2\) and \(0<\epsilon<.004\).
+Let \(N=2^K\pm\delta\) be even, and suppose there
+is \(Q=2^m\le N^{.004-\epsilon}\) with
+\(2\le\delta\le Q/8\) and
+\(\operatorname{mix}_m(\delta-1)\ge C_{\rm RS}\)
+for a sufficiently large absolute constant.
+For either sign \(\nu\), each
+\(I\subset[cN,(1-c)N]\) of length \(H\ge N^{.979}\)
+has \(\gg H/(\log N)^2\) representations
+\[
+ N=p+n,\qquad p\in I,\qquad \Omega(n)\le2,\qquad
+ \mathrm{RS}(p)\mathrm{RS}(n)=\nu .
+\]
+\end{theorem}
+
+\begin{proof}
+Write \(P=2^K\), \(j=K-m\). Both physical numbers in
+a bulk decomposition are \(<P\) for large \(N\).
+Write \(p=u+Qv\). In the minus case restrict \(u\)
+to the two intervals on which
+\(u\bmod(Q/2)\le Q/2-\delta\). In the plus case
+restrict to \(u\bmod(Q/2)>\delta\).
+For odd \(u\) in these sets, the low word of
+\(N-p\) is \(w=Q\pm\delta-u\in[0,Q)\).
+Its top bit is complementary to the top bit of
+\(u\), and the high word of \(N-p\) is exactly
+\(2^j-1-v\). Let \(u_\mathrm{top},w_\mathrm{top}\)
+be the highest low bits. The product of the high
+internal adjacency phases is
+\((-1)^{j-1+v_0+v_{j-1}}\). The true seam between
+the low and high words gives
+\[
+ (-1)^{u_\mathrm{top}v_0+w_\mathrm{top}(1-v_0)}
+                  =(-1)^{w_\mathrm{top}+v_0}.
+\]
+Consequently the product is
+\[
+ (-1)^{j-1+v_{j-1}}\,
+       \mathrm{RS}(u)\mathrm{RS}(w)(-1)^{w_\mathrm{top}}.
+\]
+The first factor is constant on each side of the
+physical point \(P/2\) in the prime variable.
+
+The admissible odd low words occupy at least
+\(3Q/8-O(1)\) values. On each of the two intervals
+\(w_\mathrm{top}\) is fixed. The low product is the
+genuine reflection phase with target
+\(\delta\) or \(Q-\delta\). Apply
+\cite[Theorem 4.28(ii)]{IV} to the binary
+adjacent-bit table \(a_0a_1/2\), which is nonlinear
+up to boundary. Take the true zero padding and sum
+the finitely many terminal classes. It gives a
+\(U^2\) bound \(O(2^{-c_1\operatorname{mix}_m(\delta-1)})\)
+on the low product, for an absolute \(c_1>0\).
+Indeed \(Q-\delta\) is the complement of
+\(\delta-1\), and passing to \(\delta\) changes
+the number of adjacent changes by at most a
+constant. An interval indicator has normalized
+Fourier \(4/3\)-norm \(O(1)\), since the \(k\)-th
+coefficient is bounded by
+\(O(\min(1,1/\min(k,Q-k)))\) for \(k\ne0\).
+Multiplying by the odd class indicator only adds a
+translated Fourier copy. H\"older and
+\(\|\widehat f\|_4=\|f\|_{U^2}\) show that the
+signed imbalance on either admissible interval
+is \(O(Q2^{-c_1\operatorname{mix}_m(\delta-1)})\).
+Both signs thus occupy a positive proportion of the
+odd residues among the admissible values.
+
+Split \(I\) at the true point \(P/2\) and use a
+piece of length at least \(H/2\). Keeping its
+fixed top sign, the desired condition is now a
+dense weight of period \(Q\). The two switches
+use its exact reflection and the reflected physical
+interval. Corollary~\ref{c:weighted} proves the
+claim. Explicit targets of unbounded length are
+obtained with \(\delta-1=(4^\ell-1)/3\) and
+\(\ell\) a fixed positive fraction less than \(m/2\).
+\end{proof}
+
+\paragraph{Relation to existing distribution estimates.}
+Elliott \cite{elliott} and Guo \cite{guo} study individual reduced classes
+modulo \(Md\) with a large power factor. Here the
+periodic weight is expanded before the odd-modulus
+average and transferred to both original ordered
+switches. Matom\"aki's exponential estimate
+\cite{mato} applies to additive twists and
+well-factorable weights over the long interval.
+The short-window results of
+\cite[Theorem 1.2]{mpptw} approximate primes by a
+Cram\'er model against bounded-complexity tests.
+Completion against that theorem alone gives
+logarithmic error per odd modulus test. Summing
+over \(X^{.477}\) such moduli requires the additional
+averaged input used here. For digital phases without
+a useful multiplicative norm or a reduction to the
+short-period labels treated above, a short signed
+prime estimate for the original sieve remains open.
+
+\paragraph{Replay.}
+The script \texttt{v203\_multiplicative\_mask\_replay.py}
+checks the rational exponent margins and the unit-group
+and quotient identities. Its exact Fourier reconstruction
+also uses actual prime points and both ordered switching
+sequences at the same target in reflected intervals.
+
+\begin{thebibliography}{9}
+\bibitem{II} Z. Shen, \emph{Goldbach problems of automatic
+sequences II}, v2.0.2.
+\bibitem{IV} Z. Shen, \emph{Goldbach problems of automatic
+sequences IV}, v1.5.0.
+\bibitem{short} Z. Shen, \emph{Short Chen switches and
+conditional Fourier estimates on the actual rows},
+Article IV research note, 5 December 2026.
+\bibitem{relative} \emph{A fixed growing power factor
+in short-interval distribution and the two-ended
+Chen sieve}, Article IV research note v1.66, 4 December 2026.
+\bibitem{elliott} P. D. T. A. Elliott, Primes in
+progressions to moduli with a large power factor,
+\emph{Ramanujan J.} \textbf{13} (2007), 241--251.
+\bibitem{guo} R. Guo, Primes in arithmetic progressions
+to moduli with a large power factor, \emph{Adv. Pure Math.}
+\textbf{3} (2013), 25--32.
+\bibitem{mato} K. Matom\"aki, A Bombieri--Vinogradov type
+exponential sum result with applications, \emph{J. Number Theory}
+\textbf{129} (2009), 2214--2225.
+\bibitem{mpptw} K. Matom\"aki, M. Pandey, J. Pliego,
+J. Ter\"av\"ainen and M. Wang, \emph{Higher order
+uniformity of the primes and cancellation of the M\"obius
+function in shorter intervals}, arXiv:2610.09567.
+\end{thebibliography}
+\end{document}

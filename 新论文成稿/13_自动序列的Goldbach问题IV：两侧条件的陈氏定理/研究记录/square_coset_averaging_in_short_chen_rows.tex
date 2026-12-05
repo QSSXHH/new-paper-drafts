@@ -1,0 +1,592 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Square-coset averaging in the true short Chen rows},
+ pdfauthor={Zihao Shen}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bits}{\{0,1\}}
+\title{Square-coset averaging in the true short Chen rows}
+\author{Zihao Shen}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We directly estimate a periodic digital weight on the original
+prime arm and both ordered short Chen switches. After completing
+the true CRT progressions the residual step distribution, conditional
+on the ratio of the two products, is uniform on a coset of odd
+squares. This allows an estimate by multiplicative autocorrelation
+energy and the ordinary second moment of the row function.
+For reflected finite-memory phases the requisite multiplicative
+Fourier maximum follows from a square-root binary cut and additive
+uniformity of the actual upper word. In bulk windows of length
+\(N^{.990}\), an unguarded active low word of length
+\(.025\log_2 N\) can carry an entire paired label and independent
+local labels on both lower words in the same Chen representation.
+\end{abstract}
+
+\section{The true short-row estimate}
+
+Let \(X=N\) be even, \(H=X^h\), with
+\(h\in\{.979,.990\}\), and let \(J\) be any interval
+of length at most \(H\) in a fixed bulk
+\([cX,(1-c)X]\), \(0<c<1/2\).
+Use \(D=X^{.477}\), \(Y=X^{.31}\), and \(z=X^{2/21}\).
+The three actual sequences are the prime indicator and the
+two originally ordered switched sequences of \cite{middle}.
+On the prime arm the original sieve weight is
+\((D,Y)\)-factorable. On each switch it is \((D,1)\)-factorable.
+The coefficients on the two factors of the odd modulus may
+be arbitrary joint divisor-bounded coefficients.
+
+For a power of two \(P\ge8\), write
+\(U_P=(\Z/P)^\times\). For a function \(F\) on \(U_P\) write
+\[
+ \mu_F=\E_{x\in U_P} F(x),\qquad
+ \lambda_F=\sup_{\chi\ne1}|\E_{x\in U_P}F(x)\overline{\chi(x)}|,
+ \qquad \e(t)=\exp(2\pi it).
+\]
+Extend this function periodically to odd integers and by
+zero to the even classes.
+
+\begin{theorem}[Direct averaging of a periodic weight]\label{t:main}
+Put \(\kappa=h-.977\) and take \(P\le X^{2\kappa-\epsilon}\)
+with fixed \(\epsilon>0\). In each of the three arms,
+replacing a bounded \(|F|\le1\) on \(U_P\) by its
+mean incurs an additive error bounded by
+\[
+      H X^{o(1)}
+        \left(X^{-\kappa}+\lambda_F+
+             X^{-\kappa}\sqrt P+X^{-1/5}\right)^{1/2}.
+\]
+The mean replacement is on the same actual interval
+and with the same original sieve weights.
+The assertion is uniform over admissible divisor bounds,
+orderings and actual interval endpoints.
+\end{theorem}
+
+\begin{proof}
+Subtract \(\mu_F\) on the odd classes and divide by
+two if needed to reduce to \(|F|\le1\), \(\mu_F=0\).
+All its multiplicative coefficients are then bounded
+by \(\lambda_F\), including the zero principal coefficient.
+The same treatment applies after a physical reflection
+provided its reflected weight also has the specified
+small coefficients.
+
+For Type II use the actual bilinear regrouping of
+\cite[Theorem 2]{middle}, including the half-integer Perron
+separation of the order of \(a\) and the designated prime
+factor of \(b\) in the switches. The true physical cutoff
+\(ab\in J\) is retained. Write \(a\asymp A\), \(b\asymp B\),
+\(AB\asymp X\), \(U=H/B\), and
+\[
+        D_o=\min(D,UX^{-\kappa}),\qquad I_0=D/D_o .
+\]
+The two switches give \(A\gg X^{.31}\), \(A\ll X^{1/2}\).
+In the prime Type II boxes \(A\gg X^{1/3-\epsilon_0}\)
+for sufficiently small fixed \(\epsilon_0>0\).
+Since \(h-2/3-\kappa-.31=1/3000\),
+this is an admissible prime factorization with \(D_o\ge Y\).
+
+In an outer dyad \(m_o\asymp O\ll D_o\) the
+original Cauchy step costs \(OBX^{o(1)}\).
+For \(m_i=ge\), \(m_i'=ge'\), \((e,e')=1\),
+the two real congruences
+\[
+                ab\equiv N\bmod m_i m_o,\qquad
+                a'b\equiv N\bmod m_i'm_o
+\]
+imply \(a'=a+g m_o u\), \(|u|\ll U/(gO)\).
+The off-diagonal variable \(u\) is even and nonzero,
+because both \(a,a'\) are odd.
+The two congruences leave at most one class
+of \(b\) modulo \(d_*=gm_oe e'\).
+On odd \(b\) its stride is \(2d_*\). The intersection of
+the true product intervals is an interval, and the number
+of row points is at most a constant times
+\[
+                L_0=H/(A gOee').
+\]
+The \(+1\) in counting the progression is harmless.
+Indeed \(gOee'\ll D^2/D_o\),
+and the lower bound \(H D_o/(AD^2)\) is a
+positive power of \(X\) in both capped and
+uncapped cases. The diagonal costs \(H^2 X^{-\kappa+o(1)}\).
+The original proof of this diagonal in \cite[Lemma 1]{relative}
+uses each modulus as a divisor of the nonzero \(ab-N\)
+in the physical bulk and needs only \(|F|\le1\).
+
+\paragraph{Complete periods.}
+Define the unit correlation
+\[
+                 C(r)=\E_{x\in U_P}F(x)\overline{F(rx)}.
+\]
+For each fixed actual row let \(r=a'/a\bmod P\).
+In \(x=ab\) the stride is \(2a d_*\), and after
+writing \(x=1+2j\) the stride in \(j\bmod P/2\)
+is the odd unit \(a d_*\).
+Consequently the mean term for the complete periods
+and the remaining points is bounded by
+\(O(L_0|C(r)|)\).
+Multiplicative Parseval gives
+\begin{equation}\label{eq:energy}
+    \E_{r\in U_P}|C(r)|^2
+       =\sum_{\chi\bmod P}|\widehat F(\chi)|^4
+       \le \lambda_F^2 .
+\end{equation}
+At fixed \(g,m_o,u\), averaging all odd \(a\bmod P\)
+sends \(r=1+g m_o u/a\) uniformly onto its valuation
+class. For \(\ell=\min(v_2(u),\log_2 P)\) the class
+has unit density at least \(2^{-\ell}\), also at
+the singleton \(r=1\). Cauchy--Schwarz in
+\eqref{eq:energy} bounds the conditional mean by
+\(2^{\ell/2}\lambda_F\). This average applies as an
+upper bound in the \(a\)-dyad, as \(A\gg P\).
+The nonzero \(u\) at this valuation number
+\(O(U/(gO2^\ell))\). Summing over \(\ell\)
+gives \(O(U\lambda_F/(gO))\).
+Before the Cauchy factor, the subsequent \(a,m_o,e,e',g\)
+sums are at most \(X^{o(1)}H U\lambda_F/O\),
+using \(\sum_g g^{-2}\ll1\) and the
+harmonic sums in \(e,e'\).
+After \(OB\) they give \(H^2X^{o(1)}\lambda_F\).
+
+\paragraph{Incomplete periods.}
+Fix \(u,g,e,e'\) and assume first \(O\ge P\).
+For \(t=m_o/a\bmod P\) the ratio and reduced stride are
+exactly
+\begin{equation}\label{eq:correlated}
+       r=1+g u t,\qquad a d_*=(g e e')t a^2\pmod P .
+\end{equation}
+Extend the sum of nonnegative row bounds over both
+odd \(a,m_o\) in their dyads. This is legitimate only
+after taking the uniform remainder bound below. The
+coefficients already cost \(X^{o(1)}\) under the
+original Cauchy step and envelope. At fixed \(t\)
+the first ratio is fixed and the second variable is
+uniform on a coset of odd squares, of index at most four.
+
+On \(\Z/(P/2)\) expand
+\(K_r(j)=F(1+2j)\overline{F(r(1+2j))}\).
+Its mean is \(C(r)\). Subtract this mean from the
+remainder of the actual progression. If the
+remainder has length at most \(P/2\), its bound, uniformly
+in its true beginning and length, is
+\[
+ \sum_{k\ne0\bmod P/2}|\widehat K_r(k)|
+       \min\!\left(P/2,\frac{1}{2\|k a d_* /(P/2)\|}\right).
+\]
+Folding to \(P/2\) is needed here because the actual
+subrow is odd. For every \(k\ne0\) the argument on
+all odd unit steps has a nonzero primitive odd
+numerator on its reduced power-of-two denominator.
+The average of the displayed geometric cap is
+\(O(\log P)\) on the full odd group, and therefore
+also on each square coset.
+Conditional on \(t\), Parseval and \(|K_r|\le1\)
+now give \(O(\sqrt P\log P)\) for the remainder.
+Completing \(a,m_o\bmod P\) costs only constants
+since both dyadic lengths are at least \(P\).
+The true cutoff determines the number and start of
+the remainder but does not enter this uniform bound.
+
+The \(u,g,e,e'\) counts with this remainder,
+before \(OB\), give \(X^{o(1)}A U I_0^2\sqrt P\).
+Indeed \(|u|\ll U/(gO)\), there are
+\(O((I_0/g)^2)\) choices of \(e,e'\) and
+\(O(O)\) choices of \(m_o\).
+The resulting error in the normalized square
+is \(X^{o(1)} A O I_0^2\sqrt P/H\).
+If \(D_o=D\), \(AO/H\ll X^{-\kappa}\).
+Otherwise
+\[
+         A O I_0^2/H\ll D^2X^{1+\kappa}/H^2
+                            =X^{-\kappa}.
+\]
+If \(O<P\) use instead the trivial remainder
+\(O(P)\) and the same counts, giving
+\(A I_0^2P^2/H\). In the capped case
+this is at most \(X^{.5+4\kappa-h}\).
+In the uncapped case it is at most a constant
+times \(X^{\,2+.954+6\kappa-3h-.31}\),
+since \(A\gg X^{.31}\).
+Both save more than \(X^{-1/5}\) on our two rows.
+This proves the Type II assertion.
+
+For Type I use the actual odd \(t=md\ll X^{.977}\).
+The product on its odd subrow has step \(2t\).
+On \(\Z/(P/2)\) its Fourier coefficient at zero
+vanishes. The sum in a dyad \(t\asymp T\) of the
+geometric bound for any nonzero harmonic is
+\(O((T+P)\log P)\) by completion in the odd
+residue classes of the reduced conductor.
+This bound is uniform in the real starting point and
+length of the subrow. By Parseval the sum over
+the dyad is at most \(O(\sqrt P(T+P)\log P)\).
+Divisor multiplicity and partial summation of the
+long smooth variable give
+\(X^{o(1)}\sqrt P(X^{.977}+P)\).
+Removal of prime powers costs \(X^{1/2+o(1)}\).
+These bounds prove the theorem after the finitely
+many decomposition types and logarithmic size
+partitions are included.
+\end{proof}
+
+\section{Reflected words and multiplicative characters}
+
+For a fixed finite-memory binary table \(f\) with
+values in a finite abelian group and zero value
+on the zero word, write \(A_f\) for its sum over
+all windows of the padded integer word.
+For a binary word of fixed length, internal labels
+can instead sum just the complete windows of that word.
+Its loop group \(H_f\) is the group of labels of
+closed walks from the zero state in the order-\(R\)
+de Bruijn graph, with table labels on the edges.
+We use genuine lower and upper histories in the
+kept-factor input of IV \cite[Definition 4.26 and
+Theorem 4.28(ii)]{IV}. In binary a character of the
+label group is nontrivial on \(H_f\) precisely when
+its scalar table is not linear up to boundary.
+This identification follows from taking differences
+along two paths with a common return path, as in
+\cite[Section 2]{cells}.
+
+\begin{lemma}[A square-root cut for all Dirichlet characters]\label{l:root}
+Let \(P=2^m\), \(S=2^{\lceil m/2\rceil}\), and let
+\(W(x)\) read two actual fixed finite-memory
+phases on \(x,(C-x)\bmod P\), with fixed real
+upper histories. A bounded modifier of \(x\bmod S\)
+and a fixed number of intervals in \(x\bmod P\)
+may also be imposed. Suppose the target word above
+the cut at \(S\) has at least a fixed positive
+proportion of changes and at least one scalar
+table is nontrivial on its loop group.
+Then, for every \(\chi\bmod P\), including the principal
+character,
+\[
+                 |\E_{x\in U_P} W(x)\chi(x)|
+                         \ll P^{-c_0},
+\]
+with \(c_0>0\) depending on the fixed tables and change rate.
+The estimate holds as well for the true reflected
+weight, with its tracks and histories exchanged.
+\end{lemma}
+
+\begin{proof}
+Fix odd \(u\bmod S\) and write \(x=u+Sv\).
+Because \(S^2=0\bmod P\), the subgroup
+\(1+S\Z\bmod P\) is the additive quotient \(\Z/(P/S)\).
+Thus, for an integer \(c_\chi\),
+\[
+             \chi(u+Sv)=\chi(u)\e(c_\chi\overline u\,v/(P/S)).
+\]
+The reflected high word uses reflection
+\(\lfloor C/S\rfloor\) or \(\lfloor C/S\rfloor-1\),
+according to the actual borrow from \(u\).
+This subtraction loses at most two digit changes.
+The lower digits and the two true upper histories
+are parameters in the kept factors.
+Windows crossing the cut read only a bounded number
+of extra boundary bits. One can keep their histories
+by partitioning into the corresponding fixed
+boundary sets, or retain their bounded modifiers
+of additive one-norm \(O_R((\log P)^{O_R(1)})\).
+Likewise, the prescribed intervals cut the
+high quotient into a fixed number of true intervals.
+The two-track \(U^2\) estimate of
+\cite[Theorem 4.28(ii)]{IV} bounds every normalized
+additive coefficient by a fixed negative power
+of \(P\) before these logarithms.
+This bounds the linear twist for each \(u\), and
+averaging over \(u\) proves the assertion.
+For the reflected weight repeat the argument
+with the two roles reversed. No preservation of
+multiplicative characters under reflection is needed.
+\end{proof}
+
+There is also a useful lower-word case. If a bounded
+function \(V(x)\) of period \(P_1\mid S\) satisfies
+the conclusion of Lemma~\ref{l:root} with modulus \(P_1\),
+then \(V(x)\one_{\mathcal I}(x)\) has small
+multiplicative coefficients at modulus \(P\) when
+\(\mathcal I\) is a union of a fixed number
+of intervals and \(P_1\) is comparable to \(\sqrt P\)
+up to fixed factors. For a character of conductor dividing
+\(P_1\), use the small complete-period mean and an
+error \(O(P_1/P)\). For conductor \(q>P_1\), the
+complete \(q\)-periods of \(V\chi\) vanish:
+translation by \(q/2\) fixes \(V\) and negates
+the primitive binary character. For the last partial
+period use additive completion of the primitive
+character, whose normalized Fourier coefficients are
+at most \(q^{-1/2}\) in modulus. On expanding the
+\(P_1\)-periodic \(V\) with one-norm at most
+\(\sqrt{P_1}\), the remainder normalized by \(P\)
+is \(O(\sqrt{P_1/P}\log P)\).
+All these statements hold for nonprincipal
+characters of a branch interval alone. Its
+principal coefficient is its measure, and the
+nonprincipal bound is the usual
+\(O(P^{-1/2}\log P)\) completion, also for lifts
+of smaller conductor.
+
+\section{Simultaneous whole and lower-word labels}
+
+Let \(T=2^K\ge X^h\), let \(\nu\) be a
+positive integer, and take \(N=\nu T+B\) even.
+The active word is \(k\) bits, with
+even \(B\) satisfying
+\[
+               2^k/3\le B\le 2^{k+1}/3 .
+\]
+Let \(R\) bound all the fixed memories and take
+the actual period \(P=2^{k+R}\le X^{2\kappa-\epsilon}\)
+with \(k\asymp\log X\) and \(k+2R<K\).
+The final \(R\) positions of this word are a free
+upper neighbourhood of the active core in the
+variable \(x\), while the target is zero there.
+Set \(P_1=2^{\lfloor k/2\rfloor}\). Assume at least
+a fixed positive fraction of binary changes in
+the upper half of the \(k\)-bit target word and
+in the upper half of its lower \(\lfloor k/2\rfloor\)
+bits. Changing either boundary by \(O_R(1)\)
+does not affect this condition.
+
+For the whole paired label let
+\(\Phi,\Psi:\bits^{R+1}\to G\) obey a complementary
+diagonal of the form
+\[
+       \Phi(b)+\Psi(\one-b)=\eta+
+         U(b_0,\ldots,b_{R-1})-U(b_1,\ldots,b_R)
+\]
+and \(H_\Phi+H_\Psi=G\).
+For the two local labels choose fixed tables
+\(\Phi_{\rm l},\Psi_{\rm l}\) with full loop
+groups \(G_{\rm l},G'_{\rm l}\), separately.
+These tables read the two actual lower
+\(\lfloor k/2\rfloor\)-bit words.
+
+\begin{theorem}[An unguarded active word and simultaneous labels]\label{t:labels}
+In every true bulk interval \(J\) of
+length at least \(X^h\), there are
+\(\gg |J|/(\log X)^2\) Chen
+representations \(N=p+y\), \(\Omega(y)\le2\),
+with any specified whole paired label
+\(A_\Phi(p)+A_\Psi(y)\in G\) and any independent
+specified pair of lower-word labels in
+\(G_{\rm l}\times G'_{\rm l}\).
+We restrict to the true exit-one branch
+\(p\bmod 2^k>B\). The entire word below \(2^k\)
+is otherwise unrestricted before imposing the labels
+and oddness. No intermediate borrow or
+individual digit is prescribed in it.
+On any interval of fixed positive fraction
+of the reference length \(H=X^h\) in a single
+true upper cell, the same count holds with
+that interval's length in the lower bound.
+\end{theorem}
+
+\begin{proof}
+On the stated branch, the borrow into position \(k\)
+is one. The zero target digits until position
+\(K\) give true complementation and retain the
+borrow. Inside any physical cell of width \(T/2^R\)
+the two real high words have quotients
+\(\lfloor x/T\rfloor\) and
+\(\nu-1-\lfloor x/T\rfloor\). They are valid
+throughout any such cell intersecting the bulk,
+since \(B=o(X)\) and \(x\le(1-c)X\).
+The last \(R\) bits below \(K\) are fixed
+on both tracks there.
+The ideal fully complemented low words telescope
+by the displayed boundary identity.
+Only the windows meeting the active core can
+see a defect from ideal complementation. Their
+entire supports are below position \(k+R\).
+The first \(R\) boundary bits also lie below this cut.
+Hence the true full paired label, on the branch
+and physical cell, depends on \(x\bmod P\).
+The upper neighbourhood is read in the mask,
+without being fixed. The local pair depends
+only on \(x\bmod P_1\) and the actual
+reflection modulo \(P_1\).
+
+Use finite group character inversion to impose all
+three labels. For a nontrivial whole-label character,
+at least one of the whole-word tables has a
+nontrivial scalar character on its loop group,
+since \(H_\Phi+H_\Psi=G\).
+The two real upper histories can be read by
+fixing any compatible lift of the upper words
+above \(P\) in the physical cell. By the
+boundary identity this yields the same whole label
+for every actual lift in the cell.
+The branch is a union of at most \(2^R\) intervals
+modulo \(P\), and the lower pair is a bounded
+modifier of a divisor of \(S\).
+Lemma~\ref{l:root} proves small coefficients
+uniformly for every multiplicative character.
+If the whole character is trivial but one lower
+character is not, use Lemma~\ref{l:root} at \(P_1\)
+followed by the conductor split after that lemma.
+The purely principal digit term is the branch
+indicator, with odd mean
+\(1-B/2^k+O(2^{-k})\).
+The same conclusions apply to \(N-x\).
+Indeed the true exit-one branch interchanges its
+words, and only exchanges the two kept-factor
+histories. The reflection is used in the two
+actual switched intervals \(N-J\).
+
+Thus in each cell the indicator of the desired label
+has unit mean
+\[
+       \frac{1-B/2^k}{|G|\,|G_{\rm l}|\,|G'_{\rm l}|}
+                                    +O(P^{-c_1})
+\]
+and its nonprincipal multiplicative coefficients
+are \(O(P^{-c_1})\) for some \(c_1>0\).
+Theorem~\ref{t:main} supplies power savings for
+all three inputs. The unchanged ordinary short
+Chen bracket from \cite{middle,relative}
+is applied at this common positive mean.
+The global original exceptions are
+\(O(X/z+X^{49/200})=o(H/\log^2X)\).
+
+Keep \(H=X^h\) as the reference throughout.
+Partition the actual bulk interval into the
+physical cells. Full cells have width
+\(\ge 2^{-R}H\), and portions of the two boundary
+cells of length less than \(2^{-R-2}H\) may
+be discarded. If a retained interval is longer
+than \(H\), subdivide it into lengths between
+\(H/2\) and \(H\) up to integer endpoints.
+Thus every piece has length between a fixed
+positive fraction of \(H\) and \(H\).
+The original three ordinary and signed estimates
+all use this same \(H\) on each piece.
+Its main term is proportional to its actual length,
+and summing the disjoint counts gives the result.
+\end{proof}
+
+For example, the whole group may consist of the
+paired sum \(s_2(p)+s_2(y)\) modulo a fixed
+integer and a fixed set of distinct positive lags
+for the corrected labels
+labels
+\[
+                    R_d(p)-R_d(y)-s_2(p)+s_2(y)\pmod{m_d},
+          \qquad R_d(x)=\sum_i x_i x_{i+d}.
+\]
+The complementary diagonals are the constant
+one and the telescoping difference \(b_d-b_0\).
+An isolated one and two isolated ones at
+the chosen distance generate the sum
+coordinate and all lag coordinates.
+On each lower word one may independently prescribe
+the ordinary digit sum and ordinary counts at
+distinct positive lags modulo arbitrary fixed integers, since one
+isolated one and two ones at the chosen distance
+generate the local loop groups. There is no
+coprimality restriction on the moduli in these examples.
+
+For \(h=.990\) choose \(k=\lfloor .025\log_2 X\rfloor\)
+up to bounded scale adjustments. On a dyadic
+scale \([2^b,2^{b+1})\), take \(K=\lceil h(b+1)\rceil\)
+and \(k=\lfloor .025b\rfloor\).
+There are \(\asymp 2^{(1-h)b}\) choices of the
+actual high prefix and \(\asymp2^k\) even
+active words in the stated central range with
+the two change conditions. To check the latter
+count, the number of words with a sublinear or
+sufficiently small linear number of changes in
+either specified half is exponentially smaller
+than the unrestricted count, by choosing its
+change positions. This gives a family of size
+\(\asymp2^{.035b}\) on that scale.
+
+\paragraph{Comparison and scope.}
+Mauduit and Rivat \cite{MR} treat digit sums on
+primes, while Spiegelhofer \cite{Sp} treats the
+arithmetic-progression distribution of the single
+Thue--Morse sequence. Maynard \cite{Maynard}
+handles primes with a missing digit.
+The current weight reads two actual complementary
+words at a fixed target and enters both original
+ordered Chen switches. The real slow-frequency
+estimate and the single-row obstruction below
+frequency \(X/H^2\) in \cite{slow} use
+physical phase variation. The present argument
+uses true completion for
+relatively small binary periods. In a separate
+counterexample with balanced factors, \(H=X^{.979}\),
+\(D=X^{.477}\), and binary period \(M\asymp X^{.978}\),
+the top bit has small multiplicative coefficients.
+Nevertheless, common nonnegative indicator
+coefficients on the two factors concentrate every
+genuine reduced progression of odd modulus \(d\le D\)
+into one sign of the bit, with contribution
+\(\gg H\varphi(d)/d^2\).
+This example uses arbitrary factor coefficients
+and bears on extending the small-period estimate
+outside its envelope \cite{obstruction}.
+A direct retuning
+of the relative multiplicative one-norm argument
+of \cite{multiplicative} with only the generic Parseval
+cost \(X^{\alpha/2}\) at \(H=X^{.990}\) would
+require \(\alpha<4/225\) in its low-conductor
+density budget. For this comparison the
+small and large conductor cutoffs have exponents
+\(r>.010+\alpha/2\), \(t>r+.010+\alpha/2\), and
+the exponent \(3(2(\alpha+r)+t)\) must be below
+\(1/3\). Theorem~\ref{t:main} does not use that
+one-norm argument.
+
+\paragraph{Replay.}
+\texttt{v209\_square\_coset\_chen\_replay.py}
+checks the actual odd CRT progressions, the
+conditional square-coset law, multiplicative
+character linearization, the free upper neighbourhood
+and simultaneous paired labels.
+
+\begin{thebibliography}{9}
+\bibitem{middle} Z. Shen, \emph{Additive middle-digit
+ conditions in short Chen windows}, Article IV research note.
+\bibitem{relative} Z. Shen, \emph{Relative short Chen
+ estimates for sparse digit blocks}, Article IV research note.
+\bibitem{multiplicative} Z. Shen, \emph{Multiplicative
+ Fourier weights in short Chen windows}, Article IV research note.
+\bibitem{IV} Z. Shen, \emph{The Goldbach problem for
+ automatic sequences IV}, v1.5.0, Section 4.
+\bibitem{cells} Z. Shen, \emph{Physical-cell support and
+ local Chen bounds for binary block statistics}, Article IV research note.
+\bibitem{slow} Z. Shen, \emph{Slow twists and whole binary
+ labels in short Chen windows}, Article IV research note.
+\bibitem{obstruction} \emph{A true-product phase obstruction},
+ independent v209 audit.\par\noindent
+ \texttt{v209\_true\_product\_phase\_obstruction.md}.
+\bibitem{MR} C. Mauduit and J. Rivat, \emph{Sur un
+ probl\`eme de Gelfond{:} la somme des chiffres des nombres
+ premiers}, Ann. of Math. \textbf{171} (2010), 1591--1646.
+ \href{https://annals.math.princeton.edu/2010/171-3/p04}{Publisher version}.
+\bibitem{Sp} L. Spiegelhofer, \emph{The level of distribution
+ of the Thue--Morse sequence}, Compos. Math. \textbf{156}
+ (2020), 2560--2587.
+ \href{https://doi.org/10.1112/S0010437X20007563}{Publisher version}.
+\bibitem{Maynard} J. Maynard, \emph{Primes with restricted
+ digits}, Invent. Math. \textbf{217} (2019), 127--218.
+ \href{https://doi.org/10.1007/s00222-019-00865-6}{Publisher version}.
+\end{thebibliography}
+\end{document}

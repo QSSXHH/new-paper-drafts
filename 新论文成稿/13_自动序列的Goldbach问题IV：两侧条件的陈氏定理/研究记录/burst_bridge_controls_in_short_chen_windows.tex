@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite-memory labels on clusters of binary borrow changes in short Chen windows},
+ pdfauthor={Zihao Shen}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bits}{\{0,1\}}
+\title{Finite-memory labels on clusters of binary borrow changes\\ in short Chen windows}
+\author{Zihao Shen}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a group-valued support criterion for two finite-memory
+binary tables evaluated on the true complementary arguments
+\(x,N-x\). Along a prescribed borrow path, a filtration by
+the span of the table interactions describes exactly the labels
+controlled from a fixed number of left margins of clusters of
+changes in \(N\). Each cluster may have arbitrarily many
+consecutive changes after its first position. Together with
+a relative short-window Chen estimate this prescribes the full
+supported joint label, long binary words and a growing low
+residue in one representation \(N=p+P_2\).
+\end{abstract}
+
+\section{Borrow paths and the interaction groups}
+
+Fix a finite abelian group \(G\) written additively and
+\(R\ge1\). Let \(\Phi,\Psi:\bits^{R+1}\to G\)
+vanish at the zero word and satisfy
+\begin{equation}\label{eq:diagonal}
+ \Phi(a)+\Psi(\one-a)
+ =\eta+U(a_0,\ldots,a_{R-1})-U(a_1,\ldots,a_R)
+\end{equation}
+for a fixed \(\eta\in G\) and \(U:\bits^R\to G\).
+For nonnegative integers \(x,y\), write
+\[
+ L(x,y)=\sum_{j\ge0}
+       \big[\Phi(x_j,\ldots,x_{j+R})+
+            \Psi(y_j,\ldots,y_{j+R})\big],
+\]
+where the true binary expansions are padded by zeros at the top.
+
+The Boolean expansion \(\Psi(a)=\sum_{S\subseteq[0,R]}
+c_S\prod_{t\in S}a_t\) is valid in any such group, with
+\[
+ c_S=\sum_{T\subseteq S}(-1)^{|S|-|T|}\Psi(\one_T).
+\]
+For \(T\) with \(\min T=0\) put
+\[
+ b_T=\sum_{\substack{S\ne\varnothing\\S-\min S=T}}c_S,\qquad
+ H_d=\langle b_T:\min T=0,\ \max T\ge d\rangle
+ \quad(1\le d\le R),\qquad H_{R+1}=0 .
+\]
+The sum defining \(b_T\) runs over \(S\subseteq[0,R]\).
+This merges translates of an interaction before taking the
+subgroup. The quantity \(\max T\) is its span.
+
+Let \(d_i\) be the target bits of \(N\) and \(\beta_i\) the
+borrow into position \(i\) for \(y=N-x\). They satisfy
+\begin{equation}\label{eq:borrow}
+ x_i+y_i+\beta_i=d_i+2\beta_{i+1}.
+\end{equation}
+On a run of target bit \(d\), the state \(\beta_i=1-d\)
+is stable and \(y_i=1-x_i\). At a change of target bit,
+from a stable preceding state, \(y_i=x_i\).
+Prescribing \(x_i=1-d_i\) gives \(\beta_{i+1}=1-d_i\).
+We call this position a bridge. These identities follow
+from \eqref{eq:borrow} at a single position and hold even
+at consecutive bridges.
+
+We use a central bit interval \([a,K)\) with \(a\ge R\)
+and \(K-a>4R\). Fix all bits below \(a\), including
+the entry borrow, and assume the entry borrow is stable
+for \(d_a\). Prescribe the bridge bit \(x_i=1-d_i\) at
+every \(i\) with \(a<i<K\) and \(d_i\ne d_{i-1}\).
+Fix the first and last \(R\) bits of \(x\) in the interval
+and all bits above it, with any bridges among the fixed
+bits consistent with these prescriptions. The true
+\(y\)-bits outside \([a,K)\) and its first and last
+\(R\) bits inside the interval are then determined.
+We only consider nonempty families of nonnegative \(x,N-x\)
+with these data. Additional ordinary words on either leg
+in the central interval reduce to fixing \(x\)-bits,
+by equality at a bridge and complementation at the other
+positions. Inconsistent prescriptions give an empty family.
+
+\section{Support from the left of a cluster}
+
+A bridge \(i\) is available for control if
+\begin{equation}\label{eq:face}
+ a+2R\le i\le K-2R,\qquad
+ [i-2R,i)\text{ contains no bridge},\qquad
+ [i-R,i)\text{ contains no prescribed bit}.
+\end{equation}
+In the last condition, prescriptions include ordinary
+words on either leg. All digits in this last interval are
+genuinely complementary. Distinct available bridges are
+separated by more than \(2R\). Consecutive changes starting
+at and after \(i\) are allowed.
+
+\begin{theorem}[Exact support from bridge margins]\label{t:support}
+Within any fixed data as above, the realised labels lie in
+one affine coset of \(H_1\). If there are at least
+\[
+                 (|G|-1)(2^R-1)
+\]
+available bridges, every label in that coset is realised.
+Every bit outside the \(R\)-bit left margins of the
+selected bridges can be held at any one compatible
+assignment. The needed number of bridges can be replaced
+by the sum of \(o_d(v)-1\) over \(d=1,\ldots,R\) and
+\(v\in\bits^{d-1}\), where \(o_d(v)\) is the order in
+\(H_d/H_{d+1}\) of the element in \eqref{eq:mixed}.
+\end{theorem}
+
+\begin{proof}
+In each assignment make an auxiliary word \(\widetilde y\)
+that agrees with \(y\) outside \([a,K)\) and has
+\(\widetilde y_i=1-x_i\) inside it. In the expression
+\(L(x,\widetilde y)\) all complete internal windows sum
+to a fixed value by \eqref{eq:diagonal}. The windows
+crossing either endpoint read fixed boundary bits.
+Consequently only
+\[
+ \sum_{j\ge0}
+ \left[\Psi(y_j,\ldots,y_{j+R})
+             -\Psi(\widetilde y_j,\ldots,\widetilde y_{j+R})\right]
+\]
+can affect differences between labels.
+In such a difference, a monomial contributes only if
+it sees a bridge and a varying bit. Constant and
+one-position monomials therefore have fixed contributions.
+The contribution of the remaining monomials is in \(H_1\).
+Indeed, in the sum over all starts every normalised shape
+\(T\) has coefficient \(b_T\) on translates that can see
+a varying bit. A translate omitted under a shift of the
+start at the lower boundary uses only positions below
+\(R\), where the data are fixed. At the top the sum already
+sees all true padded windows.
+
+At an available bridge \(i\), choose \(1\le d\le R\) and
+fix the reflected complementary bits between \(i-d\) and
+\(i\) to a word \(v=(v_1,\dots,v_{d-1})\).
+Change \(x_{i-d}\) from \(0\) to \(1\). Every changed
+monomial of the correction must contain that position
+and a defect \(y_j\ne\widetilde y_j\). No defect is
+closer than \(d\). The only possible span-\(d\)
+translate includes both \(i-d\) and \(i\) as endpoints.
+All subsequent bridges are farther away. Thus the change
+lies in \(H_d\), and modulo \(H_{d+1}\) it equals
+\(-(2x_i-1)\mathcal D_d(v)\), where
+\begin{equation}\label{eq:mixed}
+ \mathcal D_d(v)=
+     \sum_{\substack{T\subseteq[0,d]\\0,d\in T}}
+              b_T\prod_{t\in T\setminus\{0,d\}}v_t .
+\end{equation}
+The sign follows because the complementary bit at the
+pivot changes from \(1\) to \(0\), and
+\(y_i-\widetilde y_i=2x_i-1\).
+Every span-\(d\) coefficient \(b_T\) is an integer
+linear combination of the evaluations \(\mathcal D_d(v)\)
+by Boolean inversion in the \(d-1\) intervening bits.
+These evaluations therefore generate \(H_d/H_{d+1}\).
+
+Allocate \(o_d(v)-1\) different available bridges to
+each pair \((d,v)\). Preset their intermediate contexts
+and start their pivots at zero, taking this assignment
+as the reference for the coset. The pivot choices for
+one \((d,v)\) give all multiples of \(\mathcal D_d(v)\)
+in its cyclic subgroup. With arbitrary signs
+among the \(o_d(v)-1\) copies the possible integer
+multipliers still contain \(o_d(v)\) consecutive
+integers. Different control margins do not affect each
+other's stated congruences. At stage \(d\) the pivot
+effects belong to \(H_d\) and give every class modulo
+\(H_{d+1}\). Successive stages \(d=1,\ldots,R\)
+therefore attain the specified label exactly. The
+sum of the face requirements is at most
+\((|G|-1)\sum_{d=1}^R2^{d-1}\).
+\end{proof}
+
+For instance, the two opposite coefficients in
+\(\Psi(a)=a_0a_1-a_1a_2\) merge to zero and give
+\(H_1=0\). Keeping the coefficients at their original
+locations would give the wrong support criterion.
+
+\section{Transfer to genuine short Chen windows}
+
+We use the relative sparse-block theorem
+\cite[Theorem 2]{relative}. The exponents for the length
+of the physical interval, the low modulus, the permitted
+high density loss, the maximum block period and the
+alignment scale are respectively
+\[
+\begin{array}{c|ccccc}
+ &h&\xi&\delta&\alpha&s\\ \hline
+ {\rm A}&.979&.001&.0004&.288&.004\\
+ {\rm B}&.990&.004&.004 &.290&.020 .
+\end{array}
+\]
+For a fixed odd residue modulo \(Q\le N^\xi\), use a union
+of \(o(\log N/\log\log N)\) disjoint prime-side words on
+bit intervals \([u,v)\) with \(2^u\ge S\) and
+\(2^v\le N^\alpha\), where \(S\asymp N^s\) is the
+aligned power of two in that theorem. If the words fix
+\(F\) distinct bits, their conditional density is exactly
+\(2^{-F}\). When \(F\le\delta\log_2 N\), the lower
+bound on every fixed-fraction true bulk window, with
+reference length \(H\ge N^h\), is
+\begin{equation}\label{eq:Chen}
+                  \gg \frac{H\,2^{-F}}
+                            {\varphi(Q)(\log N)^2}.
+\end{equation}
+That input treats the prime arm and both ordered Chen
+switches with their actual reflected intervals, at sieve
+level \(N^{.477}\) and split \(N^{.31}\). The alignment
+above gives zero trimming loss. Each entire contiguous
+word contributes one cyclic interval even when its length
+grows proportionally to \(\log N\).
+
+\begin{theorem}[Joint labels and long words]\label{t:chen}
+Take either regime, an even \(N\) sufficiently large,
+and a true interval \(J\subset[cN,(1-c)N]\) of length
+\(H\ge N^h\), with fixed \(c>0\). Fix an odd residue
+modulo \(Q=2^{a+R}\le N^\xi\), with \(a\ge R\),
+whose borrow into position \(a\) is stable.
+Choose \(P=2^K\ge N^h\) with \(K-a>4R\).
+
+Choose a collection of disjoint bit intervals as above
+of total width \(F\le\delta\log_2N\). They must contain
+the entire distance-\(R\) neighbourhood of every bridge
+in \([a,K)\) and all the prescribed ordinary words on
+either leg.
+Suppose the ordinary words are consistent with the fixed
+bridge digits and leave the required number of available
+bridges in Theorem~\ref{t:support}. Then in each aligned
+physical cell of length \(P/2^R\) that meets \(J\), the
+labels attainable on the stated borrow path within the
+cell form one affine coset of \(H_1\).
+For each such label, \eqref{eq:Chen} holds on the part
+of that cell in \(J\) whenever its length is a fixed
+positive fraction of a reference length at least \(N^h\)
+and at most \(H\), with that reference length in
+\eqref{eq:Chen}.
+
+In particular, if \(H_1=G\), the number of
+representations satisfying any specified joint label,
+the prescribed words and the low residue is
+\[
+           \gg_{c,R} \frac{H\,2^{-F}}
+                                {\varphi(Q)(\log N)^2}
+\]
+throughout \(J\). Here \(p\in J\) is prime and
+\(\Omega(N-p)\le2\).
+\end{theorem}
+
+\begin{proof}
+The low guard fixes the first \(R\) bits in \([a,K)\).
+Inside an aligned physical cell
+\([mP/2^R,(m+1)P/2^R)\), the top \(R\) bits of the
+central interval and the actual quotient
+\(\lfloor x/P\rfloor\) are fixed. The prescribed path
+gives \(\beta_K=1-d_{K-1}\) and the exact upper word
+\begin{equation}\label{eq:quotient}
+ \left\lfloor\frac{N-x}{P}\right\rfloor
+ =\left\lfloor\frac NP\right\rfloor
+  -\left\lfloor\frac xP\right\rfloor-\beta_K .
+\end{equation}
+The highest recorded position is below the top
+\(R\) bits for large \(N\), because \(\alpha<h\).
+Thus on a cell where the quotient in
+\eqref{eq:quotient} is nonnegative every assignment to
+the low guard and middle words consistent with the
+path is admissible. A cell that meets the bulk interval
+has this property for large \(N\). To see it even
+when the cell touches the upper edge, if
+\(\beta_K=1\) and \(\lfloor x/P\rfloor=\lfloor N/P\rfloor\),
+then a bulk \(x\le (1-c)N\) would imply
+\(N\bmod P\ge cN\) and in particular
+\(x\bmod P<N\bmod P\). Since the last target bit
+is then zero, all target bits between the record
+range and \(K\) are zero. The absence of changes
+there gives \(N\bmod P\le N^\alpha\), a contradiction.
+If \(\beta_K=0\), \(x<N\) suffices.
+
+Apply Theorem~\ref{t:support} with these true ends.
+Choose a compatible assignment attaining the desired
+label and freeze all words on the recorded intervals.
+Every correction monomial that meets a bridge reads
+only bits within the recorded neighbourhoods. The
+central complementary sum is fixed by
+\eqref{eq:diagonal}. Thus every integer
+in the cylinder and physical cell has the desired true
+label and the originally prescribed words. Its conditional
+mass is \(2^{-F}\), so the displayed sieve bound applies
+to the cell portion.
+
+For a full group, every cell that contributes a
+fixed-fraction interval can be used for the same label.
+Put \(H_0=\min(H,P)\). Full cells have length at least
+\(2^{-R}H_0\) and there are at most two partial cells.
+Discard a partial cell portion only when shorter than
+\(2^{-R-2}H_0\). The total kept length is
+\(\gg_R H\). Apply \eqref{eq:Chen} on each kept interval
+with reference length \(H_0\) and sum over disjoint
+physical intervals.
+\end{proof}
+
+\section{Two families of labels and targets}
+
+For a fixed finite set \(\mathcal D\) of positive lags
+and integers \(m_d\ge2\), let
+\[
+ R_d(x)=\sum_{j\ge0}x_j x_{j+d},\qquad
+ C_d(x,y)=R_d(x)-R_d(y)-s_2(x)+s_2(y)\pmod {m_d}.
+\]
+Use \(G=\prod_{d\in\mathcal D}\Z/m_d\Z\),
+\(\Phi_d(a)=a_0a_d-a_0\) and
+\(\Psi_d(a)=a_0-a_0a_d\).
+On complementary words their sum is \(a_d-a_0\),
+a boundary difference as in \eqref{eq:diagonal}.
+The only interaction in component \(d\) is
+the shape \(\{0,d\}\) with coefficient \(-1\).
+Consequently \(H_1=G\) for arbitrary fixed moduli,
+including repeated moduli on different lags.
+
+The same support criterion separates several statistics
+of identical span. For example take
+\(\Psi(a_0,a_1,a_2)=(a_0a_2,a_0a_1a_2)\) in
+\(\Z/m\Z\times\Z/m'\Z\) and
+\(\Phi(a)=\Psi(\one)-\Psi(\one-a)\).
+The complementary sum is the constant \(\Psi(\one)\).
+The span-two evaluations \((1,0)\) and \((1,1)\)
+give \(H_2=H_1=G\), for all fixed \(m,m'\ge2\).
+Both examples yield every joint label in
+Theorem~\ref{t:chen}, under its actual word and
+borrow conditions.
+
+For explicit targets in either regime, fix
+\(b\ge (|G|-1)(2^R-1)\), \(b\ge1\).
+Take \(N=2^K+B+2\), where \(B\) has \(b\) disjoint
+alternating binary blocks starting at distinct fixed
+proportions of \(K\) in \((.06,.22)\), with zero
+digits between them. Read each block from low to high
+as \(10\cdots10\) of even length
+\(2\lfloor\delta K/(64b)\rfloor\).
+The starts can be chosen with separation
+\(\gg K/b\). The \(O(R)\)-enlargements of the blocks
+contain the distance-\(R\) neighbourhoods of all
+bridges. Their total width is less than
+\((\delta/16)K\) for large \(K\). The first
+change in each block has a complementary left margin,
+and every bridge has another bridge at distance one
+inside its own block. Thus the total number of changes
+in the middle is \(\asymp K\).
+Choose the odd low word with \(x\bmod 2^a>2\), so
+the starting borrow equals \(1\) on the initial
+zero run. The modulus \(2^{a+R}\) may grow at
+the permitted exponent \(\xi\). Additional compatible
+ordinary words with total length at most
+\((\delta/2)K\) may be prescribed in disjoint regions
+of the allowed bit band, leaving the reserved margins
+free. All endpoints and period bounds above hold
+for large \(K\).
+Thus even a growing prescribed low word, linearly
+many fixed intervening digits and the active finite-memory
+labels can coexist on the same true short representations.
+
+\paragraph{Relation to other results.}
+The terminal-support criterion in \cite{terminal} classifies
+finite-state support using true endpoints and costs of
+long constant-target runs. The multirun Chen estimate
+\cite{runs} uses a bound on the number of pieces plus
+the total exceptional width and assumes sufficient bulk
+mass for the given label. Prescribed short-window words
+\cite{relative} by themselves leave the active
+finite-memory label unresolved. Here that label is
+determined on a positive relative-mass cylinder using a
+span filtration and one-sided control margins. Hanna's
+block-additive prime theorem \cite{hanna} concerns one
+prime argument. Our application uses fixed complementary
+arguments, both ordered switches and a relative short
+window. The criterion concerns the specified immediate
+return to the stable borrow at each change. Other
+borrow paths can have additional labels.
+
+\paragraph{Replay.}
+The script \texttt{v206\_burst\_bridge\_controls\_replay.py}
+checks the actual borrow pairs, subgroup and pivot
+identities, including overlapping interactions of the
+same span and true upper words.
+
+\begin{thebibliography}{9}
+\bibitem{relative} Z. Shen, \emph{Relative short Chen
+ estimates for sparse digit blocks}, Article IV research
+ note, 5 December 2026.
+\bibitem{terminal} Z. Shen, \emph{A terminal-support
+ criterion for binary finite-memory statistics}, Article IV
+ research note, 5 December 2026.
+\bibitem{runs} Z. Shen, \emph{Finite-memory Chen
+ representations across several extreme runs}, Article IV
+ research note, 5 December 2026.
+\bibitem{hanna} G. Hanna, Sur les occurrences des mots
+ dans les nombres premiers, \emph{Acta Arith.} \textbf{178}
+ (2017), 15--42. \href{https://doi.org/10.4064/aa8337-8-2016}
+ {doi:10.4064/aa8337-8-2016}.
+\end{thebibliography}
+\end{document}

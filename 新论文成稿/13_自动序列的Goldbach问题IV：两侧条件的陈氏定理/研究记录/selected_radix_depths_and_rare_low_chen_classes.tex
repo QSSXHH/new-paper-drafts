@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\title{Selected radix depths and rare low classes in short Chen windows}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two prescribed common-depth choices in two coprime radices
+suffice for effective selection of a power-height frequency gap.
+This gives pointwise high-word transfer with a fixed strict low
+class. A second application reaches rarer low classes by keeping
+the old character signs until averaging over the actual low
+residues. It handles the original short-window prime arm and
+both ordered Chen switches with simultaneous prescribed high
+words. In an explicit regime the same set of almost all strict
+low residues works for every admissible pair of high words.
+\end{abstract}
+
+\section{Two common-depth choices}
+
+Let \(q_1,q_2\ge2\) be fixed coprime radices.
+Fix widths \(w_1,w_2>0\), label the smaller by
+\(w_-=w_1\le w_2=w_*\), and put \(W=w_1+w_2\).
+Let \(\sigma_1=\sigma_0+\nu\), where \(\nu>W\), and choose
+\(\lambda>\nu+w_-\). For \(j=0,1\) set
+\[
+ P_{ij}=q_i^{\lfloor\sigma_j\log_{q_i}X\rfloor}.
+\]
+The two periods at a selected \(j\) are comparable to
+each other. For fixed sufficiently small \(\epsilon>0\),
+write \(K_i=X^{w_i+3\epsilon}\).
+
+\begin{lemma}\label{l:select}
+For every sufficiently large \(X\), at least one of the
+two choices \(j\) satisfies
+\[
+ \left|\frac{k}{P_{1j}}+\frac{l}{P_{2j}}\right|
+       > X^{-\lambda}/P_{2j}
+ \quad(0<|k|+|l|,\ |k|\le2K_1,\ |l|\le2K_2).
+\]
+The choice and the lower threshold on \(X\) are effective.
+\end{lemma}
+
+\begin{proof}
+Set \(U_i=P_{i1}/P_{i0}\asymp X^\nu\) and
+\(r_j=P_{2j}/P_{1j}\). If both trials fail there are
+\(k_j,l_j\) in the doubled box with
+\(\epsilon_j=r_jk_j+l_j\), \(|\epsilon_j|\le X^{-\lambda}\).
+All four integers are nonzero for large \(X\), by
+comparability of the periods. Since \(r_1=r_0 U_2/U_1\),
+\[
+ U_2 k_1l_0-U_1 k_0l_1
+     =U_2 k_1\epsilon_0-U_1 k_0\epsilon_1
+     =O(X^{\nu+w_-+3\epsilon-\lambda}).
+\]
+For small \(\epsilon\) the integer on the left is zero.
+The multipliers \(U_1,U_2\) are coprime, so \(U_1\mid k_1l_0\).
+But \(0<|k_1l_0|\ll X^{W+6\epsilon}=o(U_1)\).
+This contradiction proves the claim with effective constants
+from the radix rounding. To test a candidate enumerate the
+allowed \(k\), taking for each nonzero \(k\) the nearest
+allowed integer \(l\) to \(-r_jk\). The nonzero vertical
+axis is immediate.
+\end{proof}
+
+Write \(P_i=P_{ij}\) at the selected depth and
+\(\omega=k/P_1+l/P_2\). For \(|k|\le K_1\), \(|l|\le K_2\),
+\begin{equation}\label{eq:moments}
+\begin{aligned}
+\sum_{\omega\ne0}|\omega|^{-1/2}
+ &\ll X^{\sigma_j/2}
+       \left(K_1\sqrt{K_2}+X^{\lambda/2}\sqrt{K_1}\right),\\
+\sum_{\omega\ne0}|\omega|^{-1}
+ &\ll X^{\sigma_j+\lambda}\log X .
+\end{aligned}
+\end{equation}
+For each \(k\), the frequencies scaled by \(P_2\) are a
+translate of the integer lattice. Each translate has at most
+one point in \((-1/2,1/2]\). The \(O(K_1)\) near points have
+spacing at least \(X^{-\lambda}\) from each other and zero
+by the doubled box in the lemma. Summing by size gives the
+two near-point contributions. The remaining points on one
+translate contribute \(O(\sqrt{K_2})\) and \(O(\log X)\)
+in the scaled units. The latter sum is absorbed in \eqref{eq:moments}
+since \(\lambda>w_-+3\epsilon\).
+The two-trial argument quantifies the selection mechanism of
+\cite[Section 3]{multibase} for the present short-window
+frequency budgets.
+
+\section{The masks and the fixed-class application}
+
+Let \(X=N\) be even and \(H=X^{.990}\).
+Work on an actual integer interval \(J\) in fixed bulk with
+\(|J|\asymp H\), and a strict low class \(c\bmod Q\) with
+\((c(N-c),Q)=1\). Here \(Q\le X^\alpha\) has fixed even radical.
+Write \(B=H/\varphi(Q)\).
+Put \(b_i=q_i^{\lfloor w_i\log_{q_i}X\rfloor}\) and
+\(s_i=P_i/b_i\).
+At each selected \(P_i\), write \(N\bmod P_i=C_i s_i+R_i\).
+For the first-leg high word \(a_i\), restrict its actual low
+offset to \(I_i=[0,R_i+1)\) or \([R_i+1,s_i)\), with
+length \(\ell_i\ge s_i/(\log X)^C\) for fixed \(C\).
+Then the true second-leg high word is \(C_i-a_i-\beta_i\bmod b_i\),
+where \(\beta_i\) is respectively \(0\) or \(1\).
+Define
+\[
+ G(x)=\prod_i\one_{x\bmod P_i\in a_i s_i+I_i},
+ \qquad \Gamma=\prod_i \ell_i/P_i=X^{-W+o(1)} .
+\]
+On the switches the actual product is \(n\) and \(x=N-n\).
+The stated mask then evaluates at \(N-n\), on the true
+reflected interval \(N-J\).
+
+We use thin-edge smoothing on the real circle of length
+\(P_i\), with the actual half-open integer endpoints of the
+arc. Trimming by \(X^{-\epsilon}\ell_i\) and convolving
+with a fixed number of probability boxes gives a minorant \(g_i\)
+with mean \((1+O(X^{-\epsilon}))\ell_i/P_i\), differing
+from the sharp mask only on two edges of relative
+width \(O(X^{-\epsilon})\). The retained absolute Fourier
+sum is \(O(\log X)\), since each coefficient is bounded
+by the minimum of the arc density and \(O(1/|k_i|)\).
+The indices \(|k_i|\le K_i\) retain all but an arbitrary
+inverse power after enough boxes. The same cutoff works
+for a smooth majorant formed by enlarging an edge to an
+arc of length comparable to \(X^{-\epsilon}\ell_i\) and
+convolving with boxes of that scale. We use the continuous
+masks at their actual integer values in each sieve expression.
+
+Here is a consequence used in both applications. Assume
+\(\sigma_1+\lambda<.990\) and
+\(\alpha+w_*<\sigma_0\).
+The continuous integral of the product of smoothed interval
+masks over any actual subinterval of \(J\) of length \(L\)
+equals its product of means times \(L\) up to
+\begin{equation}\label{eq:prefix}
+ O\!\left(\Gamma X^{\sigma_1+\lambda+o(1)}\right).
+\end{equation}
+Expand the Fourier series and use \eqref{eq:moments} on the nonzero
+integrals. For the positive majorant of a thin edge times
+the other full interval, the same proof on the actual
+progression \(x\equiv c\pmod Q\) bounds its point count
+by \(O((H/Q)\Gamma X^{-\epsilon})\). The product of
+the majorant means is \(O(\Gamma X^{-\epsilon})\).
+Every retained frequency has \(|Q\omega|=o(1)\), so its
+nonzero progression sum is \(O(1/(Q|\omega|))\).
+Consequently smooth mask estimates can be returned to the
+sharp masks at power-small relative cost for any fixed
+sieve expression whose single-point coefficients are
+divisor bounded. The same estimate holds with \(Q=1\)
+for the continuous edge measure, by integration.
+
+\begin{theorem}\label{t:fixed}
+Suppose \(0<\alpha<.013\) and
+\[
+ 2W<.013-\alpha,\qquad
+ .954+2\alpha+2W+w_*<\sigma_0,\qquad
+ \sigma_1+\max(2w_-+w_*,\, w_-+\lambda)<.980.
+\]
+For the selected common depth every specified true high-word
+tuple above gives \(\gg B\Gamma/(\log X)^2\) Chen
+representations in every fixed strict class \(c\bmod Q\).
+The frequency selection is effective.
+\end{theorem}
+
+\begin{proof}
+Use the original three arms with \(D=X^{.477}\),
+\(z=X^{2/21}\) and split point \(Y=X^{.31}\).
+Apply \cite[Lemma 1]{sparse} to the smoothed masks using
+\eqref{eq:moments}. In the absolute Fourier sum normalized by \(\Gamma\)
+the corresponding squared error exponents are at most
+\[
+ \alpha-.013+2W,\qquad
+ \sigma_1-.980+\max(2w_-+w_*,w_-+\lambda),\qquad
+ .954+2\alpha-\sigma_0+2W+w_* ,
+\]
+up to an arbitrarily small fixed loss. For the middle
+exponent use the two terms of the inverse half-moment.
+For the last use \(\sup|\omega|\ll X^{w_*-\sigma_j+
+O(\epsilon)}\) and the number of modes. The remaining
+terms of that lemma are dominated as in \cite{comparable}.
+All retained frequencies lie in its slow range. The
+ordinary main terms come from \cite[Theorem 1]{sparse}.
+The sharp edge bound above and the positive bracket in
+\cite[Section 3]{middle} give the result with both
+true ordered switches.
+\end{proof}
+
+For example \(\alpha=.010\), \(w_1=w_2=.00050\),
+\(\nu=.00105\), \(\lambda=.00160\), \(\sigma_0=.97660\)
+give \(\sigma_1=.97765\). The arithmetic threshold still
+uses the ordinary prime estimate and its Siegel term.
+
+\section{Relative ordinary estimates averaged over the low class}
+
+Fix one divisor-bounded original sieve weight
+\(\lambda_d\) supported on \(d\le D\), \((d,NQ)=1\),
+independent of \(c\). Use \(f\) for one of the three original
+indicators with the split \(Y=X^{.31}\). In a
+switch the ordered triples satisfy \(p_1p_2p_3<X\) and
+\(z\le p_1<Y\le p_2\le p_3\), or \(Y\le p_1\le p_2\le p_3\).
+Each expression on its actual \(n\)-interval has the
+congruences \(n\equiv N\pmod d\) and \(n\equiv c\pmod Q\),
+with \(c\) replaced by \(N-c\) when \(x=N-n\).
+For this section let \(R=X^r\) with \(r=.023\).
+
+\paragraph{Low new conductor.}
+For any reference length at least \(H_0=X^{h_0}\), use
+the true interval projection of \cite[\S1.2, (4)]{twoends}.
+Choose \(T_0=X^t\) so that
+\begin{equation}\label{eq:density}
+ t>r+(1-h_0)+\alpha,\qquad
+ (12/5)(\alpha+2r+t)<1/3,\qquad
+ 2\alpha+r+t<1/6 .
+\end{equation}
+The projection gives the ordinary mean in the principal
+term and an error with arbitrary logarithmic saving relative
+to the reference length divided by \(\varphi(Q)\) for
+new primitive conductors at most \(R\). We give the details
+of the modified density range.
+
+For these conductors lift the primitive sums back to
+moduli \(Qe\), \(e\le R\), via the Möbius identity (4)
+of \cite{twoends}. The original imprimitive corrections
+are \(O((H'/(z\varphi(Q))+R)(\log X)^{O(1)})\)
+on a reference length \(H'\ge H_0\).
+For a switched product fix its two smallest actual primes
+with product \(b\le X^{2/3}\). They are units on \(Qe\)
+since \(R<z\) and the prime support of \(Q\) is fixed.
+Use the truncated prime explicit formula on the actual
+clipped largest-prime interval, of scale \(x\asymp X/b\)
+and length at most \(H'/b\). The prime arm has \(b=1\).
+Subtracting the two endpoints bounds a zero by
+\(O((H'/b)x^{\beta-1})\). Total endpoint and induced
+errors over \(e\le R\) cost at most
+\(R(x/T_0+\sqrt{x}+1)(\log X)^{O(1)}\).
+The first and third inequalities in \eqref{eq:density}
+give power savings at scale \(H'/(b\varphi(Q))\).
+
+Write the actual primitive conductors as \(s u\) with
+\(s\mid Q\) fixed and \(u\) prime to \(Q\). On \(u\asymp U\),
+the induced sums over \(e\) have reciprocal new-conductor
+weight \(1/\varphi(u)\), up to logarithms, exactly as
+in \cite[Section 1]{sparse}. At \(\beta\ge1/2\)
+Ren and Tsang \cite[Lemma 5.2]{RT} bound the zero count
+with base \((2sU)^2 T_0/s\ll sU^2T_0\) and exponent
+at most \((12/5+\epsilon_0)(1-\beta)\).
+The second inequality of \eqref{eq:density} then gives
+a decreasing power in \(X^{1-\beta}\) after multiplying
+by \(x^{\beta-1}\). Summing \(\beta\ge1/2\) costs
+at most a fixed logarithmic factor per dyad, before
+the reciprocal \(1/\varphi(u)\).
+For \(u>(\log X)^{B_1}\) that reciprocal pays for any
+chosen logarithmic saving. For smaller \(u\) use the
+powerful-modulus zero-free region
+\cite[(3.1)]{TZ} and Siegel for the possible exceptional
+real character, whose primitive conductor is at most a
+fixed constant times the squarefree part of \(su\).
+This gives arbitrary logarithmic accuracy. The ordinary
+zeta zero-free region suffices for the principal character.
+For \(\beta<1/2\) the trivial count with conductor
+\(\le2QU\), divided by \(U\), costs at most
+\(X^{2\alpha+r+t-1/6+o(1)}\).
+The fixed prime support of \(Q\) allows summation over
+\(s\mid Q\) at logarithmic cost.
+
+The two harmonic divisor sums in the projection recover
+the fixed sieve weights. As in \cite[\S1.3]{twoends},
+the divisor insertions in the final \(e\) sum are paid
+by Cauchy--Schwarz with the trivial
+\(O(H'/(b\varphi(Qe)))\) interval bound and the fixed
+divisor moments. Summing the actual clipped prime intervals
+over \(b\) costs \(\sum_b1/b\ll(\log X)^2\).
+This proves the low new-conductor assertion uniformly for
+all prefixes of any such interval with its reference length.
+
+\paragraph{High new conductor.}
+Expand over the old characters on \(Q\) and leave their
+signs in the resulting finite Fourier series. For each
+fixed old \(\chi\bmod Q\), the calculation in
+\cite[\S1.3]{twoends} bounds the genuine high sector,
+with the \(1/\varphi(d)\) projection on the new
+characters, by \(X^{.977+o(1)}\). In fact the switch
+upper bounds are \(X/R+X/\sqrt{z}+D\sqrt X\).
+For primes they are
+\[
+ X/R+X^{19/20}+D\sqrt X+X^{1/5}\sqrt Q\,D^{3/2}.
+\]
+These are the estimates before averaging over old
+characters. Divisor-bounded \(\lambda_d\) cost \(X^{o(1)}\)
+in this power estimate. The imprimitive removal here is
+the original two-divisor argument of \cite{twoends} for
+the two true factors and the prime-power removal for primes.
+
+We also need the same estimate with the true twist
+\(\e(\omega n)\) when \(|\omega|H^2/X=O(1)\).
+For an endpoint \(L\asymp X\) of the interval, write
+\[
+ \e(\omega n)=\e(\omega L)(n/L)^{2\pi i\omega L}
+       \e\big(\omega(n-L-L\log(n/L))\big).
+\]
+The last factor has bounded total variation on the
+interval. Partial summation retains the true cutoff.
+The first nonconstant factor enters each factor coefficient
+as an imaginary power in the Perron and large-sieve
+arguments for the switches and prime Type II. In prime
+Type I, partial summation for the long variable costs
+at most \(O(1+|\omega|X)\) against P\'olya--Vinogradov.
+Since \(|\omega|X\ll X^{.020}\) and \(\alpha<.026\),
+this still leaves the Type I exponent below \(.977\).
+Thus the twisted high bound is \(X^{.977+o(1)}\), with
+the same uniformity in prefixes and characters.
+
+For an untwisted mask equal to \(1\), take \(h_0=.990\)
+and \(t=.060\). Conditions \eqref{eq:density} hold
+for every fixed \(\alpha<.026\).
+Parseval in \(c\) applied to the unaveraged old character
+coefficients gives the normalized high mean square
+\(O(X^{\alpha-.026+o(1)})\) at scale \(B\).
+The strict classes have positive proportion among unit
+classes, uniformly in \(N\), because the radical of \(Q\)
+is fixed. Combining the three ordinary arms and the fixed
+positive bracket therefore gives ordinary Chen counts
+in almost every strict low class up to this exponent.
+
+\section{Rare low classes with every high word}
+
+\begin{theorem}\label{t:rare}
+Assume the two-depth selection parameters of
+Lemma~\ref{l:select}, and choose \(h_0,t\) satisfying
+\eqref{eq:density} and
+\begin{equation}\label{eq:rare}
+ \max(.980+w_*,\,h_0+W)<\sigma_0,\qquad
+ \sigma_1+\lambda<.990,\qquad
+ \alpha+2W<.026 .
+\end{equation}
+For each fixed true high-word tuple and borrow branch
+from Section 2 at the selected common depth, there are
+\(\gg B\Gamma/(\log X)^2\) Chen representations in all
+but a power-small fraction of the strict low classes.
+If \(\alpha+3W<.026\), the same set of almost all
+strict low classes works for every high-word tuple and
+every allowed true borrow branch.
+\end{theorem}
+
+\begin{proof}
+Use the product of smoothed masks \(g=g_1g_2\).
+Its support on \(J\) is a union of
+\(O(H/X^{\sigma_0})\) actual intervals. On each of them
+the product of interval smoothings has \(O(1)\) variation.
+This follows from the monotonicity of each interval
+indicator up to its two edge transitions and the use of
+positive probability convolutions of smaller radius.
+The support has total length \(O(H\Gamma)\), by \eqref{eq:prefix} on
+slightly enlarged majorants. On each component take
+reference length equal to the larger of its length and
+\(H_0\). Their sum is \(O(H\Gamma)\), by the first condition
+in \eqref{eq:rare}. Partial summation with the low
+new-conductor estimate on those prefixes gives arbitrary
+logarithmic accuracy relative to \(B\Gamma\).
+Reflection keeps the true intervals and the variation
+bound on each switched product.
+
+The ordinary models in this projection equal the
+unmasked models times \(\Gamma\) to the same accuracy.
+For primes this follows from \eqref{eq:prefix} and partial summation
+against \(1/\log n\). For each switch fix its two smallest
+primes, with product \(b\), and use the actual prime
+model in the clipped remaining interval. In the coordinate
+\(n\) the integral carries weight
+\(1/(b\log(n/b))\) on that actual clipped interval.
+Apply \eqref{eq:prefix} on prefixes before summing over \(b\).
+The \(\log^2 X\) cost of \(\sum_b1/b\) is absorbed by
+the power saving in \eqref{eq:prefix}. Replacing primitive unweighted
+prime counts by these integrals also follows from the low
+estimate at modulus one with the same reference lengths
+and clipped intervals.
+
+For each old \(\chi\), expand the high sector of \(g\)
+in harmonics. The retained frequencies satisfy
+\(|\omega|H^2/X\ll X^{.980+w_*-\sigma_0+O(\epsilon)}=o(1)\).
+The absolute Fourier sum is \(X^{o(1)}\), and the
+discarded tail is harmless by the trivial power bound.
+Thus each old character coefficient of the high sector
+is \(O(X^{.977+o(1)})\). Write it as \(T_\chi(g)\).
+The normalized high error at a unit residue is
+\(H^{-1}\Gamma^{-1}\sum_\chi\overline{\chi(c)}T_\chi(g)\).
+For a switch the index is \(N-c\), which is an injection
+from the strict residues into the units.
+Orthogonality, and the bounded cost of restricting
+to strict residues, gives the mean square bound
+\begin{equation}\label{eq:oldparseval}
+ \ll \frac{1}{H^2\Gamma^2}\sum_\chi |T_\chi(g)|^2
+        \ll X^{\alpha+2W-.026+o(1)}.
+\end{equation}
+Restore the sharp masks using the integer edge estimate
+of Section 2 on each full sieve expression. The error
+is power small pointwise relative to \(B\Gamma\).
+
+For every original lower or upper sieve expression
+fix its coefficients before varying \(c\) or the high
+words. The point-weight inequality and both genuine
+switches then give the same positive bracket as in
+\cite[Section 3]{middle}, now multiplied by \(\Gamma\).
+By \eqref{eq:oldparseval} and Chebyshev, the fraction of strict residues
+where one of the finitely many high errors is larger
+than \(B\Gamma/(\log X)^A\) is
+\(O(X^{\alpha+2W-.026+o(1)})\), for fixed large \(A\).
+The original global exceptions
+\(O(X/z+X^{49/200})\) are smaller by a power than the
+main \(B\Gamma/(\log X)^2\).
+This proves the assertion for one tuple.
+There are \(X^{W+o(1)}\) possible aligned first-leg tuples
+and only four true borrow branches. A union bound gives
+the simultaneous conclusion under \(\alpha+3W<.026\).
+\end{proof}
+
+For a concrete binary and ternary application take
+\(Q=2^{\lfloor .012\log_2X\rfloor}3^{\lfloor .010\log_3X\rfloor}\),
+\(\alpha=.022\), \(w_1=w_2=.00060\),
+\(\nu=.00130,\ \lambda=.00195\),
+\(\sigma_0=.98450,\ \sigma_1=.98580\),
+\(h_0=.982\), \(t=.0645\).
+All inequalities are strict, including \(\alpha+3W=.0256\).
+Thus for each fixed even target and true window the same
+power-density-one set of jointly strict low words allows
+every compatible pair of actual binary and ternary high
+words at one of these two effectively selected common depths.
+The result averages signed errors for fixed sieve
+coefficients across actual low classes. It leaves the
+pointwise large-\(Q\) problem for a preassigned class open.
+The choice of depth uses effective integer arithmetic.
+The ordinary prime inputs still have an ineffective Siegel
+threshold.
+
+The replay \texttt{v216\_selected\_radix\_low\_replay.py}
+checks the selection identity, actual borrow shapes and
+relative power budgets.
+
+\begin{thebibliography}{9}
+\bibitem{multibase} Z. Shen, \emph{Coprime base Chen representations},
+ Article IV research note, v190.
+\bibitem{middle} Z. Shen, \emph{Additive middle-digit conditions
+ in short Chen windows}, Article IV research note, v204.
+\bibitem{twoends} Z. Shen, \emph{A fixed growing power factor in short-interval
+ distribution and the two-ended Chen sieve}, Article IV research note, v166.
+\bibitem{sparse} Z. Shen, \emph{Sparse low and separated high words
+ in short Chen windows}, Article IV research note, v212.
+\bibitem{comparable} Z. Shen, \emph{Comparable radix words in short
+ Chen windows}, Article IV research note, v215.
+\bibitem{RT} X. Ren and K.-M. Tsang, \emph{On Roth's theorem concerning
+ a cube and three cubes of primes}.
+ \href{https://hub.hku.hk/bitstream/10722/75437/1/content.pdf}{Original paper}.
+\bibitem{TZ} J. Thorner and A. Zaman, \emph{Refinements to the prime number
+ theorem for arithmetic progressions}.
+ \href{https://arxiv.org/abs/2108.10878}{Original preprint}.
+\end{thebibliography}
+\end{document}

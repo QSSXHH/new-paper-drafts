@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\title{Comparable radix words in short Chen windows}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prescribe simultaneous high words of positive logarithmic
+length in any fixed number of pairwise coprime radices at one
+common depth, together with a growing strict low class. The
+estimate holds on every true bulk window of the stated size and
+retains the actual borrow and original Chen switching conditions.
+The \(p\)-adic subspace theorem separates the near-cancelling
+radix harmonics up to polynomial height. An inverse-frequency
+sum then gives a relative error for each word and a second
+range of twice the total width for almost every aligned word.
+\end{abstract}
+
+\section{Frequency spacing at a common depth}
+
+Fix \(m\ge1\) and pairwise disjoint finite sets of primes
+\(\mathcal P_1,\ldots,\mathcal P_m\). Let \(P_i\asymp
+Z=X^\sigma\) have all prime factors in \(\mathcal P_i\),
+where \(\sigma>0\) is fixed. For any fixed \(\rho>0\), take
+\(1\le K_i\le X^{\sigma-\rho}\). Write
+\[
+ \xi(\mathbf k)=\sum_i\frac{k_i}{P_i},\qquad
+ K_*=\max_i K_i,\qquad T=\frac{\prod_iK_i}{K_*}.
+\]
+
+\begin{lemma}\label{l:gap}
+For each \(\epsilon>0\), uniformly for sufficiently large \(X\)
+and \(0\ne\mathbf k\) with \(|k_i|\le 2K_i\), we have
+\[
+ |\xi(\mathbf k)|\gg X^{-\epsilon}/(ZT).
+\]
+The dependence of sufficiently large \(X\) is ineffective.
+\end{lemma}
+
+\begin{proof}
+Let \(I=\{i:k_i\ne0\}\). A singleton has the trivial bound
+\(\gg 1/Z\). For \(|I|\ge2\) define
+\[
+ P_I=\prod_{i\in I}P_i,\qquad x_i=k_i P_I/P_i.
+\]
+Fix \(i_0\in I\) with maximal \(K_i\) among these active
+indices. At the real place use the independent forms
+\(\sum_{i\in I}x_i\) and \(x_i\) for \(i\ne i_0\).
+At each prime in \(\bigcup_{i\in I}\mathcal P_i\) use the
+independent coordinate forms. Since \(P_i\) divides every
+\(x_j\) for \(j\ne i\), the product of all the finite-place
+factors is at most \(P_I^{-(|I|-1)}\). Hence the local product
+of the real and finite-place factors is at most
+\[
+ |\xi(\mathbf k)|\,P_{i_0}\prod_{i\in I\setminus\{i_0\}}|k_i|
+       \ll |\xi(\mathbf k)|\,ZT .
+\]
+Here \(\prod_{i\in I\setminus\{i_0\}} K_i\le T\), whether
+or not the maximal index of the full box lies in \(I\).
+The height of \((x_i)\) is bounded by a fixed power of \(X\).
+If \(|\xi(\mathbf k)|\le X^{-\epsilon}/(ZT)\), the
+local product therefore meets the hypothesis of
+Schlickewei's subspace theorem
+\cite[Theorem 4.1 and (4.1)]{schlickewei}, with a smaller
+fixed height exponent. That statement applies directly to
+every nonzero integral vector. It supplies a fixed finite
+union of proper rational subspaces.
+
+Fix an integral linear relation \(\sum_{i\in I} a_i x_i=0\)
+on one of those subspaces, with some \(a_j\ne0\). Reducing
+modulo \(P_j\) gives \(P_j\mid a_j k_j\), by coprimality.
+For all sufficiently large \(X\) this is impossible, since
+\(0<|a_j k_j|\le 2|a_j| X^{\sigma-\rho}=o(P_j)\).
+The finite choices of support, \(i_0\) and subspaces give
+the asserted uniform conclusion.
+\end{proof}
+
+\begin{lemma}\label{l:inverse}
+For \(s=1/2,1\), the inverse moments over the box
+\(|k_i|\le K_i\) obey
+\[
+ \sum_{\mathbf k\ne0}|\xi(\mathbf k)|^{-1/2}
+      \ll_\epsilon X^\epsilon Z^{1/2}TK_*^{1/2},\qquad
+ \sum_{\mathbf k\ne0}|\xi(\mathbf k)|^{-1}
+      \ll_\epsilon X^\epsilon ZT .
+\]
+For \(s\ge0\) fixed the positive moment is
+\(\ll TK_*(K_*/Z)^s\).
+\end{lemma}
+
+\begin{proof}
+Choose a maximal coordinate \(j_*\) of the box. For fixed
+other coordinates the numbers \(P_{j_*}\xi\) run on a
+translate of the integer lattice as \(k_{j_*}\) varies.
+There is at most one number in \((-1/2,1/2]\) and there are
+\(O(T)\) choices of the other coordinates. For the nonzero
+numbers in this interval, Lemma~\ref{l:gap} applies both
+from zero and to the differences of any two such numbers.
+Their distances from zero, sorted on each side, are bounded
+below by \(jX^{-\epsilon}/T\) up to a constant.
+This gives a scaled sum \(O(X^\epsilon T)\) of the inverse
+square roots and \(O(X^\epsilon T\log(2T))\) of the inverses.
+For the remaining numbers, each lattice translate contributes
+\(O(K_*^{1/2})\) or \(O(\log(2K_*))\), respectively.
+Since \(\epsilon\) is arbitrary, the logarithms can be
+absorbed after first taking a smaller exponent in the gap.
+The positive moment follows from the number of terms and
+\(\max|\xi|\ll K_*/Z\).
+\end{proof}
+
+\section{Relative signed transfer}
+
+Set \(X=N\) even and take \(J\subset[c_0X,(1-c_0)X]\)
+with \(c_1H\le |J|\le H\) for fixed \(c_0,c_1>0\). Use
+\[
+ H=X^{.990},\quad D=X^{.477},\quad
+ z=X^{2/21},\quad Y=X^{.31},\quad \kappa=.013,\quad \delta=.980 .
+\]
+Fix \(0<\alpha<\kappa\) and a modulus \(Q\le X^\alpha\)
+of fixed even radical. Work on a strict class
+\(c\bmod Q\), meaning \((c(N-c),Q)=1\), and let
+\(\mathcal H=H/\varphi(Q)\).
+The three actual arms are the prime indicator and the two
+ordered switched product indicators with \(p_1p_2p_3<X\)
+and
+\[
+ z\le p_1<Y\le p_2\le p_3,\qquad
+ Y\le p_1\le p_2\le p_3 .
+\]
+Use the original divisor-bounded sieve coefficients at level
+\(D\) in their respective prime and switching classes.
+For each fixed such linear sieve expression write
+\(L(G)=\sum b_x G(x)\), where \(x\) is the prime variable
+or is \(N-n\) on the switched product \(n\).
+Here \(x\in J,\ x\equiv c\pmod Q\), and
+\(\max|b_x|\le X^{o(1)}\). The switches have true interval
+\(N-J\) and strict class \(N-c\). Let
+\(S(\xi)=L(\e(\xi x))\) with \(\e(t)=\exp(2\pi i t)\).
+The following bounds are inputs from \cite{sparse}.
+\begin{itemize}
+\item Its Theorem 1 provides the genuine ordinary
+distribution for all three arms on this class, to any
+logarithmic accuracy.
+\item Its Lemma 1 gives, uniformly for nonzero \(\xi\)
+with \(|\xi|Q^2D^2=o(1)\),
+\begin{equation}\label{eq:slow}
+ \frac{|S(\xi)|}{\mathcal H}\ll X^{o(1)}
+ \left[
+ \left(QX^{-\kappa}+\frac{X}{H^2|\xi|}+|\xi|Q^2D^2\right)^{1/2}
+ +QX^{-\kappa}+\frac{1}{|\xi|H}+Q|\xi|+X^{-1/5}
+ \right].
+\end{equation}
+\end{itemize}
+Reflection changes the sign of the frequency and multiplies
+by a constant phase. The same sieve coefficients remain fixed
+as the frequency varies.
+
+Let \(w_i>0\) be fixed and set \(w_*=\max_iw_i\),
+\(W=\sum_iw_i\), \(b_0=.954+2\alpha\).
+Let \(I_i\) be an integer arc on \(\mathbb Z/P_i\mathbb Z\)
+of length \(\ell_i\ge P_i X^{-w_i}/(\log X)^C\), for some
+fixed \(C\ge0\). Put \(\Gamma=\prod_i\ell_i/P_i\) and
+\(G(x)=\prod_i\one_{\,x\bmod P_i\in I_i}\).
+
+\begin{theorem}\label{t:transfer}
+\leavevmode
+\begin{enumerate}
+\item If \(2W<\kappa-\alpha\) and
+\begin{equation}\label{eq:pointregime}
+ b_0+2W+w_*<\sigma<\delta-2W+w_*,
+\end{equation}
+there is \(\eta>0\) with
+\[
+ |L(G)-\Gamma L(1)|\ll \mathcal H\Gamma X^{-\eta}
+\]
+uniformly for every specified tuple of arcs.
+\item Suppose \(W<\kappa-\alpha\) and
+\begin{equation}\label{eq:secondregime}
+ b_0+W+w_*<\sigma<\delta-W+w_* .
+\end{equation}
+Assume we have divisors \(b_i\asymp X^{w_i}\) of \(P_i\).
+Replace the \(I_i\) by their translates by \(a_iP_i/b_i\)
+and write the product as \(G_{\mathbf a}\).
+Then
+\[
+ \E_{\mathbf a\bmod\mathbf b}
+ \left|\frac{L(G_{\mathbf a})-\Gamma L(1)}
+ {\mathcal H\Gamma}\right|^2\ll X^{-\eta}
+\]
+for some \(\eta>0\). This is an average over the actual
+aligned word shifts.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take a small fixed \(\varepsilon>0\).
+Trim from each end of each \(I_i\) a width of order
+\(X^{-\varepsilon}\ell_i\) and convolve with a fixed number
+of probability boxes of total radius at most the trimming
+width. This gives a minorant \(g_i\) supported inside the
+true arc, equal to \(1\) except at two edge arcs of length
+\(O(X^{-\varepsilon}\ell_i)\) inside it. For a full circle
+one can use the constant \(1\).
+Its mean is \(\gamma_i'=(1+O(X^{-\varepsilon}))\ell_i/P_i\).
+With sufficiently many boxes the Fourier coefficients obey
+\[
+ |c_i(k_i)|\ll_A \gamma_i'
+       (1+\gamma_i'X^{-\varepsilon}|k_i|)^{-A}
+\]
+on the centered representatives for any chosen fixed \(A\).
+This comes from the geometric sums for the boxes.
+We retain \(|k_i|\le K_i=X^{w_i+3\varepsilon}\).
+Upon choosing \(A\) large, the tail contributes an
+arbitrarily small fixed inverse power after division by
+\(\mathcal H\prod_i\gamma_i'\), since
+\(|S(\xi)|\ll\mathcal H X^{o(1)}\).
+
+For each retained nonzero tuple use Lemma~\ref{l:gap}.
+Our conditions give \(|\xi|>X^{-1}\) and
+\(|\xi|Q^2D^2=o(1)\). Indeed the exponent of the reciprocal
+lower bound is \(\sigma+W-w_*+O_m(\varepsilon)<\delta\),
+and the second assertion follows from
+\(b_0-\sigma+w_*+O_m(\varepsilon)<0\).
+The first three terms outside the square root in
+\eqref{eq:slow} are absorbed by the corresponding terms
+inside it after taking square roots.
+
+For the pointwise estimate expand in all retained
+harmonics, remove the all-zero term, and take absolute
+values. The normalized individual coefficient factors are
+\(O(1)\) on the box. The three terms inside the square root
+cost, after summing separately and squaring, at most
+\(X^{O_m(\varepsilon)+o(1)}\) times powers of \(X\)
+with exponents
+\begin{equation}\label{eq:bounds1}
+ \alpha-\kappa+2W,\qquad
+ \sigma-\delta+2W-w_*,\qquad
+ b_0-\sigma+2W+w_* .
+\end{equation}
+For the middle term use the sum of inverse square roots
+in Lemma~\ref{l:inverse} with
+\(T=X^{W-w_*+O_m(\varepsilon)}\).
+For the last term use its positive moment
+with \(s=1/2\). The constant \(X^{-1/5}\) from
+\eqref{eq:slow} is harmless.
+
+For the mean square apply the finite Parseval identity
+in \cite[(7)]{typical} to the actual word shifts.
+Frequencies with the same residues modulo \(b_i\)
+occur in the same Fourier coefficient of the shift
+variable. Only the actual zero tuple is removed.
+In each residue class, the sum of absolute normalized
+coefficients is \(O(X^{m\varepsilon+o(1)})\) by their decay
+and spacing \(b_i\). Cauchy--Schwarz in each coefficient
+thus bounds the relative mean square by
+\[
+ X^{m\varepsilon+o(1)}
+   \sum_{\mathbf k\ne0}\left|\prod_i c_i(k_i)/\gamma_i'\right|
+                  \left|\frac{S(\xi(\mathbf k))}{\mathcal H}\right|^2 .
+\]
+The same tail cutoff applies. In this case the three
+exponents are
+\begin{equation}\label{eq:bounds2}
+ \alpha-\kappa+W,\qquad
+ \sigma-\delta+W-w_*,\qquad
+ b_0-\sigma+W+w_* ,
+\end{equation}
+up to \(O_m(\varepsilon)+o(1)\). Use the inverse first
+moment in Lemma~\ref{l:inverse} for the middle term and
+its positive first moment for the last. Every exponent
+in \eqref{eq:bounds1} or \eqref{eq:bounds2} has a
+fixed negative margin in its own regime.
+
+To restore the sharp arcs use the same frequency lemma
+on the strict integer progression. Consider a boundary
+slice with one thin edge and the other ordinary arcs,
+with product of densities \(\Gamma_\partial\ll
+X^{-\varepsilon}\Gamma\). Bound the slice by a product
+of smooth majorants obtained by enlarging each of its
+arcs by a small fixed fraction of its own length and
+convolving with probability boxes of total radius less
+than the enlargement. Each majorant has mean comparable
+to its arc density. If an enlarged arc covers a full
+circle, use the constant \(1\). The normalized Fourier
+coefficients are again \(O(1)\) up to cutoffs
+\(X^{w_i+O(\varepsilon)}\) with an arbitrary power tail.
+For nonzero retained \(\xi\), we have \(|Q\xi|=o(1)\).
+The geometric sum on \(x\equiv c\pmod Q\) therefore
+has size \(O(1/(Q|\xi|))\), uniformly in the actual end
+points of \(J\). By the inverse first moment bound the
+edge count is at most
+\[
+ O\!\left(\frac{H}{Q}\Gamma_\partial
+     \left[1+X^{\sigma-.990+W-w_*+O_m(\varepsilon)+o(1)}\right]\right).
+\]
+The exponent is negative even under \eqref{eq:secondregime}.
+There are only \(O(m)\) edge slices. Multiply their counts
+by \(\max_x|b_x|\le X^{o(1)}\) to get a power-small
+pointwise relative error in restoring the sharp arcs.
+The restoration applies in both cases, including every
+aligned shift. Replacing the smoothed means by \(\Gamma\)
+costs the same order. This proves the theorem.
+\end{proof}
+
+\section{True words on both Chen summands}
+
+\begin{corollary}\label{c:chen}
+Let \(q_i\) be any fixed pairwise coprime radices, and let
+\(P_i=q_i^{\lfloor\sigma\log_{q_i}X\rfloor}\) and
+\(b_i=q_i^{\lfloor w_i\log_{q_i}X\rfloor}\).
+Put \(s_i=P_i/b_i\) and write \(N\bmod P_i=C_i s_i+R_i\)
+with \(0\le R_i<s_i\). Prescribe the first-leg high word
+\(a_i\) and the second-leg word
+\(C_i-a_i-\beta_i\bmod b_i\), where the true borrow interval
+of \(\beta_i\) has length at least \(s_i/(\log X)^C\).
+There are
+\[
+ \gg |J|\Gamma\big/(\varphi(Q)(\log X)^2)
+\]
+Chen representations \(N=p+y\) with \(p\in J\) prime,
+\(y\) having at most two prime factors counted with
+multiplicity, the specified high words, and \(p\equiv c\pmod Q\).
+In the pointwise regime this holds for every such word tuple.
+In the mean square regime it holds off a power-small
+proportion of aligned first-leg word tuples.
+\end{corollary}
+
+\begin{proof}
+Writing \(p\bmod P_i=a_i s_i+u_i\), the exact subtraction
+rule gives \(\beta_i=\one_{u_i>R_i}\).
+The two borrow intervals are \([0,R_i+1)\) and
+\([R_i+1,s_i)\) in the true integer lower word.
+These are exactly the arc masks of Theorem~\ref{t:transfer}.
+Each original lower or upper sieve expression is chosen
+before the digit masks. The same point-weight inequality
+on the genuine prime variable can be multiplied by these
+nonnegative masks. The reflected mask on each switched
+product is then its evaluation at \(N-n\), with the true
+ordering and product cutoff unchanged.
+
+In the pointwise case the fixed sieve expressions have
+their ordinary values times \(\Gamma\) with a power-small
+relative error. In the mean square case the same holds
+off a power-small fraction by Chebyshev and a finite union.
+The ordinary distribution of \cite[Theorem 1]{sparse}
+and the positive bracket of \cite[Section 3]{middle}
+give the combined ordinary lower bound
+\(\gg \mathcal H/(\log X)^2\) in the strict class.
+The discarded original \(O(X/z+X^{49/200})\) is
+smaller by a power than the relative final mass
+because \(\alpha+W<.013\).
+This proves the count. The exceptional sets in the
+mean square case may be combined over all finitely many
+borrow vectors meeting the length condition.
+\end{proof}
+
+For example take
+\[
+ Q=2^{\lfloor .006\log_2X\rfloor}
+   3^{\lfloor .004\log_3X\rfloor},\qquad (q_1,q_2)=(2,3).
+\]
+All strict low words in these two bases are available.
+Take \(w_1=w_2=.00070,\ \sigma=.97770\) for the pointwise
+regime, or \(w_1=w_2=.00140,\ \sigma=.97840\) for the mean
+square range. The same cap depth is used in both radices
+within each regime. More generally the common choice
+\(\sigma=(b_0+\delta)/2+w_*\) realizes the depth condition
+for either range when its total-width condition holds.
+
+The earlier comparable-depth transfer in \cite{old} used
+Matveev's estimate with subpower Fourier cutoffs.
+Here the fixed prime supports and the \(p\)-adic subspace
+theorem permit power-size cutoffs. The latter step provides
+an asymptotic result with an ineffective threshold.
+The two previously available power-width theorems
+\cite{sparse,typical} used separated depths. The present
+proof replaces that separation by a frequency spacing
+estimate and uses a strict progression count to restore
+sharp edges at common depth.
+
+The finite replay \texttt{v215\_comparable\_radix\_replay.py}
+checks the integer reduction of the local product,
+nearest-frequency grouping, all exact exponents in the
+examples and true high-word pairs and low classes.
+
+\begin{thebibliography}{6}
+\bibitem{schlickewei} H. P. Schlickewei,
+ \emph{On products of special linear forms with algebraic coefficients},
+ Acta Arith. \textbf{31} (1976), 389--398.
+ \href{https://doi.org/10.4064/aa-31-4-389-398}{Publisher version}.
+\bibitem{middle} Z. Shen, \emph{Additive middle-digit conditions in short
+ Chen windows}, Article IV research note, v204.
+\bibitem{old} Z. Shen, \emph{Coprime low and high digit conditions in
+ short Chen windows}, Article IV research note, v211.
+\bibitem{sparse} Z. Shen, \emph{Sparse low and separated high words in
+ short Chen windows}, Article IV research note, v212.
+\bibitem{typical} Z. Shen, \emph{Typical high words in sparse short
+ Chen windows}, Article IV research note, v214.
+\end{thebibliography}
+\end{document}

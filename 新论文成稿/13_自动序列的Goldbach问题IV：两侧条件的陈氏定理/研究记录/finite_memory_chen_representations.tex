@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathrm U}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{2em}
+\title{Chen representations with finite-memory digit conditions}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prescribe finite-alphabet sliding digit-block statistics on
+the two physical summands in Chen's theorem, in any fixed
+collection of pairwise coprime bases. A finite potential test
+on a digit graph identifies the periodic characters and the
+exact local compatibility conditions. The other characters
+have power-decaying cyclic Gowers norms. We preserve the
+digits needed across each moving cut and retain the two
+original signed Chen sieve levels. For example, in three
+coprime bases one can prescribe the numbers of \(11\), \(101\)
+and \(22\) blocks modulo \(3,4,5\) respectively, with two of
+these statistics on the prime and one on the almost prime.
+\end{abstract}
+
+\section{Block statistics and the local condition}
+
+For a base \(q\ge2\), write \(n=\sum_{j\ge0}d_j(n)q^j\)
+and set \(d_j(n)=0\) for \(j<0\) and beyond the last digit.
+Let \(G\) be a finite abelian group, \(J\ge0\), and
+\(\Phi:\{0,\ldots,q-1\}^{J+1}\to G\) with \(\Phi(0,\ldots,0)=0\).
+Our statistic and its version padded at the lower end are
+\[
+ A(n)=\sum_{j\ge0}\Phi(d_j(n),\ldots,d_{j+J}(n)),
+ \qquad
+ A^*(n)=\sum_{j\in\Z}\Phi(d_j(n),\ldots,d_{j+J}(n)).
+ \tag{1}\label{def:A}
+\]
+Both sums are finite. We use the convention in the first sum
+for the reported statistics. Thus a block may meet the zero
+padding above the last nonzero digit.
+The difference \(A^*-A\) depends only on \(n\bmod q^J\).
+For a character \(\chi\) of \(G\), let \(F_\chi=\chi\circ A\),
+and let \(\mathcal H\le\widehat G\) consist of the periodic
+characters, meaning those for which \(F_\chi(n)\) is periodic.
+Write \(\mathcal H^\perp=\{g\in G:\chi(g)=1\ \text{for all }
+\chi\in\mathcal H\}\).
+The test in Section~\ref{sec:periodic} computes \(\mathcal H\)
+and all its periods from the digit table.
+
+\begin{theorem}\label{thm:chen}
+Fix pairwise coprime bases \(q_1,\ldots,q_k\), with one set of
+data \(G_i,J_i,\Phi_i\) as in \eqref{def:A} in each base.
+Assign each statistic to the prime or the other summand.
+Write \(u_i(n)=N-n\) in the first case and \(u_i(n)=n\) in
+the second.
+Fix any arithmetic modulus \(R\) divisible by \(2\) and every
+\(q_i^{\max(1,J_i)}(q_i-1)\). It may also include moduli of
+finitely many prescribed windows of fixed digit positions.
+For an even \(N\), suppose a class \(r\bmod R\) satisfies
+\[
+ (r(N-r),R)=1,\qquad
+ b_i-A_i(u_i(r))\in\mathcal H_i^\perp
+       \quad(1\le i\le k),                       \tag{2}\label{eq:local}
+\]
+and any prescribed fixed windows. Here a nonnegative
+representative can be used in each periodic test in
+\eqref{eq:local}. Then for every sufficiently large such
+\(N\) the number of representations
+\[
+ N=p+n,\quad p\text{ prime},\quad \Omega(n)\le2,\quad
+ n\equiv r\pmod R,\quad A_i(u_i(n))=b_i\ (1\le i\le k)
+\]
+is \(\gg N/(\log N)^2\). The constant and threshold are
+uniform in \(N\) and \(r\) for the fixed data.
+The periodic tests in \eqref{eq:local} are necessary within
+the strictly unit class. The local weight in the Chen main
+term equals \(\prod_i|\mathcal H_i|/|G_i|\).
+\end{theorem}
+
+A tuple of statistics in the same base on the same operand
+can be encoded in a product group by increasing \(J\).
+The main theorem permits any such tuple. Across the two
+operands each base is assigned to just one full statistic.
+Fixed-position windows on either operand can be absorbed
+into \(r\bmod R\) without that restriction. Periodic positions
+in a local weight table are also possible by first grouping
+digits into a suitable fixed power of the base.
+
+\section{A finite periodicity test}\label{sec:periodic}
+
+Fix \(\chi\), write its values as \(\e(a/m)\) for exponents
+in \(\Z/m\Z\), where \(\e(t)=\exp(2\pi i t)\), and write
+\(f^*=\chi\circ A^*\). Multiplying by a \(q^J\)-periodic
+factor changes \(f^*\) into \(F_\chi\).
+One has \(f^*(q^L n)=f^*(n)\) and
+\[
+ f^*(q^L a+b)=f^*(a)f^*(b)\qquad(0\le b<q^{L-J},\ L\ge J).
+ \tag{3}\label{eq:gap}
+\]
+Indeed no window meets two nonzero words separated by
+at least \(J\) zero places.
+
+\begin{lemma}\label{lem:periodic}
+If \(c\in\Z/m\Z\) is the exponent of \(f^*(1)\), then
+\(\chi\in\mathcal H\) if and only if
+\[
+ (q-1)c=0\pmod m,\qquad f^*(n)=\e(c n/m)\quad(n\ge0).
+ \tag{4}\label{eq:lin}
+\]
+The second condition, under the first, is a finite graph
+test with \(q^J\) vertices and \(q^{J+1}\) edges.
+In particular \(F_\chi\) has a period dividing
+\(q^J(q-1)\) whenever \(\chi\in\mathcal H\).
+\end{lemma}
+
+\begin{proof}
+If \(f^*\) has a period, remove its factors supported on the
+prime divisors of \(q\) by the identity \(f^*(q^L n)=f^*(n)\),
+using a sufficiently large \(L\). The remaining period \(d\)
+is coprime to \(q\). For given \(a,b\), choose \(L\) so that
+\(q^L\equiv1\bmod d\) and \(b<q^{L-J}\).
+Then \eqref{eq:gap} gives \(f^*(a+b)=f^*(a)f^*(b)\).
+This proves the linear formula in \eqref{eq:lin}, and invariance
+under multiplication by \(q\) gives \((q-1)c=0\bmod m\).
+The converse and the period bound follow from the fixed
+lower padding.
+
+Write digits from the least significant end. Keep the last
+\(J\) digits in a state \(s\), with initial state \(0^J\).
+Append a digit \(a\), move to the next state \(s'\), and
+label the edge by the exponent of \(\chi(\Phi(s,a))\)
+minus \(ca\), modulo \(m\). If \(J=0\) there is one
+state. Any finite word with \(J\) terminal zeros gives
+\(A^*\) in this procedure, and the sum of the edge labels
+is its exponent minus \(c\,s_q(n)\).
+Since \((q-1)c=0\), the latter equals the exponent minus
+\(cn\). The graph is strongly connected. All loops through
+\(0^J\) have zero label exactly when the labels equal
+\(B(s')-B(s)\) for a potential \(B\) on the vertices.
+To see necessity, concatenate paths to a vertex with a
+common return path to \(0^J\); their sums must agree.
+Conversely, edge differences telescope around every loop.
+Thus one can assign potentials by traversal and check every edge.
+\end{proof}
+
+\section{Cyclic decay with endpoint states}
+
+\begin{lemma}\label{lem:gowers}
+If \(\chi\notin\mathcal H\), for each fixed \(s\ge2\) there is
+\(\kappa_s>0\) such that the cyclic restriction to
+\(\Z/q^L\Z\) of \(F_\chi\) has norm \(\U^s\) at most
+\(O(q^{-\kappa_s L})\). The same holds after multiplication
+by a bounded function of any fixed number of first and last
+digits of the length-\(L\) word. All constants are uniform
+over these boundary functions with absolute value at most one.
+\end{lemma}
+
+\begin{proof}
+Let \(a^*\) be the exponent of \(f^*\) in \(\Z/m\Z\).
+For every fixed \(s\) there is \(w\ge0\) with
+\(\Delta_1^s a^*(w)\ne0\). Otherwise the sequence would
+be a sum of \(\binom{n}{j}\), \(0\le j<s\), with coefficients
+in \(\Z/m\Z\). It would have period \(m(s-1)!\), since
+\(\binom{m(s-1)!}{j}\equiv0\bmod m\) for
+\(1\le j<s\). This contradicts Lemma~\ref{lem:periodic}.
+
+Compute the cyclic \(s\)-cube by reading \(L\) digits of the
+base point and the increments independently and uniformly.
+At each vertex keep the bounded addition carry and the
+last \(J\) output digits. A transfer matrix sums the new
+weighted transitions and has absolute row sum at most one.
+After a fixed block of zero inputs all carries and memories
+are zero, regardless of the incoming state. Compare two
+subsequent input blocks, the all-zero block and the block
+with base point \(w\) and all increments \(1\).
+Make the block long enough to include all the digits of
+\(w+s\) and a further \(J\) zeros. At every vertex the
+two paths then have the same outgoing state, while the
+ratio of their cube phases is
+\(\e(\pm\Delta_1^s a^*(w)/m)\ne1\).
+The common reset prefix makes this comparison valid for
+every incoming state. If the entire reset and witness use
+\(B\) digit places, the absolute row sum of its matrix is
+at most \(1-2q^{-(s+1)B}(1-\cos(\pi/m))\).
+The terminal map simply appends \(J\) zero output digits
+to each cyclic vertex, after discarding its cyclic carry.
+It has absolute value one, which proves the estimate.
+
+An upper terminal weight is included in that terminal map.
+For a weight also depending on a fixed number of lower
+digits, first fix the corresponding input digits of the
+base point and all increments. Their vertex digits are
+then fixed, and the same block contraction applies to
+the remaining independent inputs. Increase the retained
+terminal memory if the upper weight needs more than
+\(J\) digits, and append correspondingly more zeros
+in the witness. Finally multiplication by the fixed
+lower padding factor passes from \(f^*\) to \(F_\chi\).
+\end{proof}
+
+The character test is finite. For an active character, a
+nonzero order-\(s\) difference can be found by direct
+search with guaranteed termination. The proof then gives
+an explicit positive norm exponent. All the digit bases
+here may be composite.
+
+\section{Transfer on the original signed rows}
+
+We use the row scales and joint modulus weights of
+\cite[Sections 3--6]{coprime}. The following modification
+concerns the analytic transfer from those rows to a
+cyclic norm. It applies to one track per base in Type I
+and two tracks per base in Type II. In Type II the phases
+on the two tracks of one radix are conjugates.
+
+\begin{proposition}\label{prop:analytic}
+In the notation of \cite[Theorem 2]{coprime}, replace the
+digit-sum factors by \(F_{\chi_i}\) on the assigned operands.
+Suppose some \(\chi_i\notin\mathcal H_i\).
+Then the same power-saving bounds hold at the prime
+level \(D_A=N^{.495}\) with \((D_A,N^{1/3-.005})\)-factorable
+weights and at the two switched levels \(D_B=N^{.49}\)
+with \((D_B,1)\)-factorable weights. One can multiply by
+an arbitrary real additive phase of the physical variable.
+The remainder bounds are uniform over that phase and
+retain the genuinely joint coefficients on the
+two modulus factors.
+\end{proposition}
+
+\begin{proof}
+In a row at scale \(x\), the integer arguments of the
+tracks are \(x_{i\ell}(n)=c_{i\ell}+u_{i\ell}n\), with
+\(|u_{i\ell}|\asymp Y\) and row length \(O(V)\), \(YV=x\).
+Choose an active track. Keep the original high periods
+\(Q_i\), cut ratios and power-size search windows, subject
+to the fixed-factor adjustments below. Put \(D_i=q_i^{J_i}\).
+The last upper cut is \(M_i^*=Q_i/P_i\), with
+\(P_i\asymp x^{\mu/20}\), a power of \(q_i\).
+Write \(\epsilon_1=x^{-\mu/20}\).
+
+\paragraph{The first difference and the low cuts.}
+At the first difference use the original
+\(H_0=\lfloor(Q_*/Y)x^{-\zeta}\rfloor\) with
+\(Q_*\asymp Q_i\). Discard the boundary strips where the
+quotient by \(Q_i/D_i\) changes. Their relative mass is
+\(O_{\Phi_i}(x^{-\zeta}+x^{-\mu}+H_0/V)\).
+The single-coordinate harmonics for \(Q_i/D_i\) are
+just bounded multiples of the original top harmonics.
+On the complement, all digits at and above that
+adjusted cut agree at the two endpoints. Every term
+straddling \(Q_i\), and every term above it, has the
+same value at the two endpoints. Hence the derivative
+may use the truncated length-\(\log_{q_i}Q_i\) words
+with zero upper padding. A real row twist has become
+a constant in the derivative.
+
+Assign a block statistic term to the interval of
+positions containing its lowest digit. For a cut
+from \(M_{\rm old}\) to \(M_{\rm new}\) in radix \(i\),
+require the shift approximation modulo
+\(D_i M_{\rm new}\) with error \(O(\epsilon_1 M_{\rm old})\)
+in physical digits. This preserves the entire block
+and its \(J_i\) digits of upper overlap, outside the
+same fractional strip at \(M_{\rm old}\).
+At the initial cut use exact multiples of \(D_i M_{\rm new}\)
+and there is no boundary error for that block.
+At every stage, prescribe the high increment to be zero
+for passive tracks, and \(D_{i_*}v\bmod P_{i_*}\) for
+the active track, with \(v\bmod P_{i_*}/D_{i_*}\).
+Here \(i_*\) is its radix. At the common terminal
+stage the target high centers thus correspond to
+multiples of \(D_i M_i^*\) at every track.
+Use the same narrow terminal radii
+\(\epsilon_1 M_{i,\mathrm{last}}/(10Q_i)\) as in
+\cite{coprime}. This preserves the upper overlap of
+all the last discarded blocks.
+
+In the harmonic tests the intermediate denominator
+is now \(D_i M_{\rm new}\), still a power of a single
+radix. It is \(\ll Q_i x^{-2\mu}\), since the ordinary
+cuts lie below \(M_i^*x^{-2\mu}\) and \(D_i<P_i\).
+The other modification is a fixed multiplier in each
+initial search length. All bump widths and masses
+change at most by fixed factors. The allowed harmonic
+lists and scale separation of \cite[Sections 3--4]{coprime}
+therefore suffice. This includes the small rational
+mesh and the quadratic completion cases.
+The actual shifts have the original bound
+\(O(x^{\ell_0+\varepsilon/4})=o(V)\).
+All discarded fractional strips are tested at the
+actual translated row start and after each initial
+difference, using the original one-coordinate discrepancy.
+
+\paragraph{The surviving upper cell.}
+Perform the shift-list Cauchy--Schwarz steps as in
+\cite[Proposition~4, Section~3]{coprime}. The discarded block
+factors cancel edge by edge with their upper overlaps.
+The remaining words at passive coordinates have zero
+increments and cancel. Write \(P=P_{i_*}\),
+\(D=D_{i_*}\), \(P'=P/D\), and \(F=F_{\chi_{i_*}}\).
+The upper word on the active track has the form
+\(a+D y\), with \(a\bmod D\) the retained lower state
+and \(y\bmod P'\). Its increment is uniform in
+\(\Z/P'\Z\) independently at every shift-list step.
+For each state \(a\) put
+\[
+ f_a(y)=F(a+D y)=B_a(y\bmod D)F(y).
+ \tag{5}\label{eq:state}
+\]
+Only the \(J_{i_*}\) lowest start positions of
+\(F(a+Dy)\) can meet the seam, so \(|B_a|=1\)
+and the equality follows directly from (1).
+Lemma~\ref{lem:gowers} gives a uniform power bound
+for the norms of the \(f_a\) on \(\Z/P'\Z\).
+
+For the first difference let \(d\) be either rounding
+of \(h_0u_{i_*1}/M_{i_*}^*\).
+At an initial state \(a\), write \(a+d=a'+Dt\) with
+\(0\le a'<D\). The derivative in the retained word is
+\[
+ J_{t,a,a'}(y)=f_{a'}(y+t)\overline{f_a(y)} .
+ \tag{6}\label{eq:cross}
+\]
+The split between the two roundings has one common
+proportion in each of the \(P\) cells, with total
+discrepancy error \(O(Px^{-\mu})\).
+For each rounding the original active slope sweep
+has mass \(O(x^{2\zeta}/P)\) per residue \(d\bmod P\)
+after discarding its short \(h_0\) range. For fixed
+\(a,a'\) this is \(O(x^{2\zeta}/P')\) per \(t\bmod P'\).
+There are only finitely many state pairs.
+
+For any two functions \(g,f\) on this cyclic group,
+the cube identity and Cauchy--Schwarz give
+\[
+ \E_t\|g(\cdot+t)\overline f\|_{\U^u}^{2^u}
+ =\E_{\boldsymbol h}
+     (\E_y\Delta_{\boldsymbol h}g(y))
+     \overline{(\E_y\Delta_{\boldsymbol h}f(y))}
+ \le \|g\|_{\U^{u+1}}^{2^u}\|f\|_{\U^{u+1}}^{2^u}.
+ \tag{7}\label{eq:cross-gowers}
+\]
+Here \(\Delta_h f(y)=f(y+h)\overline{f(y)}\)
+and \(\Delta_{\boldsymbol h}\) is the iterated difference.
+Indeed averaging over \(t\) makes the two base points
+independent, and a second Cauchy--Schwarz adds one
+uniform cube direction. With \(u\) one more than
+the number of shift-list steps, this is the original
+last Cauchy--Schwarz argument with the mixed derivative.
+The cost \(x^\zeta\) after the slope average is paid
+by Lemma~\ref{lem:gowers} on \(P'\).
+Taking \(\zeta\) sufficiently small and then taking the
+finitely many roots gives a fixed power saving.
+
+\paragraph{Arithmetic ranges.}
+The row proof uses actual intervals, initial phases
+and slopes. We use the original entire digit word,
+so the Type I steps are \(\pm Rh\).
+The short steps are padded by actual unit residue
+subrows and averaged as in \cite{coprime}.
+In Type II the two original conditions are
+\(ab\equiv N\pmod{re}\) and \(a'b\equiv N\pmod{re'}\),
+with \(r=g m_o\), common step \(L=r ee'\), and
+\(a'=a+rs\). The slopes are
+\(\pm RaL,\ \pm Ra'L\).
+The fixed multiplier \(R\) is absorbed into harmonic
+numerators. This allows the identical rational tests
+with \(L\) a unit in the low radix power. It also
+keeps all blocks meeting the lowest digit.
+The potentially rank-one nonnegative arc test still
+has its original phase \(g^2m_o^2see'\xi'\).
+Thus the small-outer, large-outer and singleton
+inner-factor estimates all have the same inputs as
+before. In the two switched sums the two product
+splittings are \((p_2,p_1p_3)\) and \((p_1,p_2p_3)\);
+their order restrictions remain in the original
+sharp product truncation. Each modulus level and
+the original divisor-bounded joint coefficients
+are preserved. This proves the asserted estimates.
+An additional factor \(\e(\alpha m)\) gives a real
+linear row twist in Type I. After the true Cauchy
+expansion it is \(\e(\alpha(a-a')b)\) in Type II,
+also a linear row twist.
+\end{proof}
+
+\section{Assembly and example}
+
+For each residue \(c\bmod R\), choose a target \(b_i(c)\)
+satisfying the periodic tests of \eqref{eq:local}, with
+the requested value at the selected admissible class \(r\).
+Such a value always exists, by taking the statistic
+of a representative of the local class.
+Define the global \(0/1\) weight \(\psi_N(n)\) by these
+targets on each residue class. On each class the sum of
+the wholly periodic Fourier terms is the constant
+\[
+ \sigma=\prod_i|\mathcal H_i|/|G_i|.
+\]
+All other terms have an active character. Their extra
+phase from the targets is constant on a fixed residue
+class modulo \(R\). Thus Proposition~\ref{prop:analytic}
+provides the two signed inputs for the original
+fixed-guard Chen assembly \cite[Section 6]{coprime}.
+That proof uses the ordinary prime and switched
+remainders and the same linear sieve coefficient.
+On the selected class the prime main mass is
+\(\sigma\,\mathrm{li}(N)/\varphi(R)\), and the resulting
+positive lower bound is of order \(N/(\log N)^2\).
+All the requested fixed-position constraints hold on
+that class. This proves Theorem~\ref{thm:chen}.
+
+As an example, take radices \(2,9,25\).
+On the prime impose the number of \(11\) blocks in
+base \(2\bmod3\) and of \(22\) blocks in base \(25\bmod5\).
+On the almost prime impose the number of \(101\)
+blocks in base \(9\bmod4\) and the parity of
+\(s_9(n)-d_0(n)\).
+Each pattern has nonzero first and last digits.
+The padded phase of a single pattern count at \(1\)
+is zero, while a word consisting of exactly that
+pattern has count one. Thus every nontrivial count
+character is active. In radix \(9\), the parity
+component is periodic, as \(s_9(n)-d_0(n)\equiv
+n-d_0(n)\bmod2\). In a product with a nontrivial count
+character, the parity has the same exponent at that
+word as the linear candidate from \(n=1\), and count
+one contradicts the candidate. The local density is
+\(1/60\), with only the requested parity subject to
+the exact compatibility test.
+With the fixed extra windows \(p\equiv7\bmod8\) and
+\(n\equiv29\bmod81\), one can select a strictly unit
+class modulo \(16200\) for every even \(N\not\equiv2\bmod3\).
+The forced parity is one. As a finite check,
+\(18598=11927+7\cdot953\) has the three counts \(4,1,1\)
+and the required fixed windows.
+
+For a fixed number of moving digit windows the active
+signed estimates also have a direct extension.
+Each exact window is the indicator of an interval
+modulo \(q^{j+\ell}\) and has normalized Fourier
+one-norm \(O(1+\log(q^{j+\ell}))\).
+For moduli at most a fixed power of \(N\), expand all
+these intervals into real row twists and absorb their
+polylogarithmic cost in Proposition~\ref{prop:analytic}.
+For the full Chen assertion with such moving windows,
+one also needs bounds and a positive main term in
+the now masked wholly periodic contribution. Theorem
+\ref{thm:chen} treats fixed positions by the exact guard.
+
+\section{Relation to digital estimates}
+
+The one-operand literature includes the Gowers estimate
+for the binary Rudin--Shapiro sequence \cite{konieczny},
+the general automatic-sequence criterion of \cite[Theorem A]{bkm},
+and prime number theorems for block weights
+\cite{mauduit,hanna}. The cyclic calculation here pairs
+two paths with exactly the same end carry and memory.
+It supplies an explicit boundary-uniform input when
+the digits across a cut are retained.
+The complementing operands and the two actual CRT rows
+are used together at the original signed sieve levels.
+The same-base two-track problems have additional shared
+structure. Particular binary cases have separate
+window estimates in \cite{two-track}.
+
+\begin{thebibliography}{99}
+\bibitem{coprime}
+Z. Shen, \emph{Chen representations with digit conditions in
+several coprime bases}, 2026. Companion to Article 13,
+Sections 3--6, source \texttt{coprime\_base\_chen\_representations.tex}.
+\bibitem{konieczny}
+J. Konieczny, \emph{Gowers norms for the Thue--Morse and
+Rudin--Shapiro sequences}, Ann. Inst. Fourier \textbf{69}
+(2019), 1897--1913. \href{https://doi.org/10.5802/aif.3285}{DOI}.
+\bibitem{bkm}
+J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences}, Discrete Analysis
+2023:4. \href{https://arxiv.org/abs/2002.09509}{arXiv:2002.09509}.
+\bibitem{mauduit}
+C. Mauduit and J. Rivat, \emph{Prime numbers along
+Rudin--Shapiro sequences}, J. Eur. Math. Soc. \textbf{17} (2015),
+2595--2642. \href{https://doi.org/10.4171/JEMS/566}{DOI}.
+\bibitem{hanna}
+G. Hanna, \emph{Sur les occurrences des mots dans les nombres
+premiers}, Acta Arith. \textbf{178} (2017), 15--42.
+\href{https://arxiv.org/abs/1511.02068}{arXiv:1511.02068}.
+\bibitem{two-track}
+Z. Shen, \emph{Two-track Rudin--Shapiro windows and a
+two-sided Chen application}, companion research note to
+Article 13, source \texttt{rudin\_shapiro\_two\_track\_windows.tex}.
+\end{thebibliography}
+\end{document}

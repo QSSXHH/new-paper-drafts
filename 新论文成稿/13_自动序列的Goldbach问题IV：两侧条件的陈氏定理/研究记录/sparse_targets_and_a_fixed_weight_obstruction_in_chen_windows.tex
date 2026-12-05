@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\title{Sparse targets and a fixed-weight obstruction in Chen windows}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate the genuine Chen sieve on arbitrary sparse sets of
+target integers with both growing low words fixed. The target
+Gram matrix of the reduced-denominator remainder has Ramanujan
+sums as entries, and gives an absolute exceptional-set bound
+independent of the number of unused targets in the interval.
+The conclusion includes moving quadratic target families and
+every compatible high word in two bases on both summands.
+At a single target, we give an obstruction for bounded point
+weights with an unchanged small-modulus profile, using the
+fixed linear lower-sieve coefficients themselves.
+\end{abstract}
+
+\section{Statement}
+
+Use \(H=X^{.990}\), \(D=X^{.477}\), \(z=X^{2/21}\),
+\(Y=X^{.31}\), and \(w=X^{49/200}\) as in \cite{fixed}.
+Let \(J\) be a fixed bulk interval of length \(\asymp H\).
+Let \(\mathcal T\subset[X,X+H]\) be any fixed target interval.
+Let \(Q\le X^{.055}\) have a fixed even radical, and choose
+unit classes \(c,c'\bmod Q\). Restrict the targets \(N\)
+to \(N\equiv c+c'\pmod Q\), and require both true
+summands to have these respective low classes.
+
+The binary and ternary periods \(P_i\) are at the common
+depth selected from \(.98450,.98580\) by \cite[Lemma 1]{selected}.
+In each radix \(q_i\) put \(b_i=q_i^{\lfloor .00060
+\log_{q_i}X\rfloor}\), \(s_i=P_i/b_i\) and \(W=.00120\).
+If \(N\bmod P_i=C_i s_i+R_i\), the high-word pair
+\((a_i,a'_i)\) is admissible when
+\[
+ a'_i=C_i-a_i-\beta_i\bmod b_i
+\]
+for an actual borrow branch \(\beta_i\in\{0,1\}\),
+with interval \([0,R_i+1)\) or \([R_i+1,s_i)\) of
+length \(\ell_{i,N}\ge s_i/(\log X)^C\).
+Here \(C\) is fixed and \(\Gamma_N=\prod_i\ell_{i,N}/P_i\).
+Let \(\mathcal A(\mathcal T)\) be the number of four-word
+tuples admitting a branch somewhere in \(\mathcal T\).
+
+\begin{theorem}\label{t:main}
+For each fixed \(\epsilon>0\), the number of targets in
+\(\mathcal T\) in the prescribed progression for which
+some admissible high-word tuple fails the lower bound
+\[
+ \gg \frac{|J|\Gamma_N}{\varphi(Q)(\log X)^2}
+\]
+for \(N=p+y\), \(p\in J\) prime and
+\(\Omega(y)\le2\), with the prescribed words on both legs,
+is
+\begin{equation}\label{eq:exceptions}
+ O_\epsilon\!\left(
+ X^{2W+\epsilon}\mathcal A(\mathcal T)
+       (1+QD^2/H)\right).
+\end{equation}
+In particular this is \(O_\epsilon(X^{.0238+\epsilon})\)
+for the whole \(H\)-window and \(O_\epsilon(X^{.0226+\epsilon})\)
+when \(|\mathcal T|<\min_i s_i\).
+\end{theorem}
+
+The low residues are fixed before choosing targets.
+For example, take the first integer \(N_0\ge X\) in the
+prescribed progression and retain only targets
+\(N=N_0+Qj^2\) with \(1\le j\le \lfloor X^{.025}\rfloor\).
+Their span is \(O(X^{.105})\), and the second exceptional
+bound shows that almost all of them realize every
+admissible four-word tuple. The same assertion holds for
+any target subset of this cardinality in a window shorter
+than both \(s_i\).
+
+\section{A target Gram bound without a sampling-density condition}
+
+We use the exact reduction of \cite[(1)]{fixed}. For a
+fixed divisor-bounded sequence \(\lambda_d\) on \(d\le D\),
+\((d,Q)=1\), set \(\beta_r=\sum_{r\mid d}\lambda_d/d\).
+The original gate \((d,N)=1\) is retained in the main
+term. In the numerator its removal costs
+\(X^{o(1)}(H/(Qz)+D/z)\) on the switches, by counting
+the primes \(\ge z\) which divide \(N\) and the true
+product. The prime numerator already enforces this gate.
+The analogous replacement in the ordinary total costs
+\(X^{o(1)}(H/z+1)/\varphi(Q)\).
+These are power small at scale
+\(B\Gamma_N,\ B=H/\varphi(Q)\).
+For the three genuine arms and corresponding fixed unit
+class \(a\bmod Q\), the reduced expression is
+\begin{equation}\label{eq:add}
+ \sum_{r\le D}\beta_r\sum_{u\bmod r}^{*}\e(-uN/r)
+ \left[
+   \sum_{\substack{n\in I_N\\n\equiv a\ (Q)}}
+     f(n)g(n)h(N-n)\e(un/r)
+   -\frac{A(N)}{\varphi(Q)}\frac{\mu(r)}{\varphi(r)}
+ \right].
+\end{equation}
+Here \(I_N=J\) or \(N-J\), \(f\) is the prime indicator
+or either of the original two ordered product indicators,
+and \(A(N)\) is the unweighted-in-classes ordinary total
+over its actual interval with the same mask.
+The two fixed masks \(g,h\) have size at most one and
+Fourier one-norm \(X^{o(1)}\).
+The true interval \(N-J\) already enforces \(n<N\)
+on the products, and the cut \(z\le p_1<Y\le p_2\le p_3\)
+or \(Y\le p_1\le p_2\le p_3\) is fixed.
+
+\begin{lemma}\label{l:sparse}
+Let \(\mathcal S\) be any subset of the target progression
+in \(\mathcal T\), and let \(T=|\mathcal S|\).
+For \(R_0\ge2\), the part \(E_{\rm hi}(N)\) of
+\eqref{eq:add} with \(r>R_0\) obeys
+\begin{equation}\label{eq:energy}
+ \frac1{B^2}\sum_{N\in\mathcal S}|E_{\rm hi}(N)|^2
+ \ll X^{o(1)}
+   \left[1+\frac{QD^2}{H}
+         +T\left(\frac1{R_0}+\frac{QD}{H}\right)\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a dyadic denominator block \(L<r\le2L\), \(r\le D\).
+On the rows \(N\in\mathcal S\) use the matrix
+\(M_{N,(r,u)}=\beta_r\e(-uN/r)\), for reduced \(u/r\)
+in that block. Its Gram matrix is
+\[
+ (MM^*)_{N,N'}=\sum_r|\beta_r|^2 c_r(N-N').
+\]
+Since \(|\beta_r|\ll X^{o(1)}/L\), the diagonal is
+\(X^{o(1)}\). At a nonzero difference \(t\), use
+\[
+ |c_r(t)|\le(r,t),\qquad
+ \sum_{r\asymp L}(r,t)
+ \le \sum_{\substack{d\mid t\\d\le2L}}
+       \varphi(d)\left\lfloor\frac{2L}{d}\right\rfloor
+ \ll L\tau(|t|).
+\]
+Thus every off-diagonal entry is \(O(X^{o(1)}/L)\),
+and the row-sum bound gives
+\(\|M\|_{\mathrm{op}}^2\ll X^{o(1)}(1+T/L)\).
+
+Expand \(h(N-n)\) as in \cite{fixed}. Each retained
+Fourier term gives a scalar unit phase on the target and a
+fixed twist of the coefficient in \(n\).
+On the true switched progression \(n\equiv a\bmod Q\),
+use the dyadic interval cover of the actual \(N-J\).
+All nodes are in a fixed ambient progression of
+length \(O(H/Q)\), and each \(N-J\) uses at most
+two nodes per scale. For each node, apply the Gram
+bound and the direct additive large sieve
+\cite[Theorem 1]{MV} to the inner Fourier transform.
+The frequencies \(uQ/r\) are distinct and
+\(\gg L^{-2}\)-spaced, because \((Q,r)=1\).
+The latter estimate costs \(O(H/Q+L^2)\) times the
+coefficient square mass. That mass, summed over
+disjoint nodes of any scale, is \(O(X^{o(1)}H/Q)\).
+The fixed prime interval is included as a single moving-window
+case. The number of scales and the Fourier
+one-norms cost \(X^{o(1)}\).
+
+The second term in brackets in \eqref{eq:add}
+contributes by the same Gram bound with coefficient
+vector \(\mu(r)/\varphi(r)\).
+Its square norm on a dyadic block is \(X^{o(1)}\)
+and the outside scalar \(A(N)/\varphi(Q)\) is \(O(BX^{o(1)})\).
+Thus the relative square bound for the block is
+\(X^{o(1)}(1+T/L)(1+QL^2/H)\).
+Summing over all high blocks gives \eqref{eq:energy}.
+\end{proof}
+
+\section{Small denominators and the absolute exception bound}
+
+We raise the small-denominator cutoff of \cite{fixed}
+to \(R_0=X^{.006}\) and keep the same reference
+length \(H_0=X^{.982}\) on the genuine mask components.
+Use explicit-formula height \(X^{.0795}\).
+The endpoint exponent still has margin
+\(.006+.018+.055<.0795\).
+Here are the details of the zero budget which permit
+the larger cutoff. As in \cite[Section 4]{fixed},
+first fix the old primitive conductor \(s\mid Q\).
+Write \(V=X^u\) for the size of the new conductor and set
+\[
+ a=\log_X s+.0795+2u,\qquad \xi=1-\beta .
+\]
+For \(\beta\ge1/2\), the largest prime has scale at least
+\(cX^{1/3}\), and the density factor of
+\cite[Lemma 5.2]{RT} must be multiplied by \(X^{-\xi/3}\).
+For \(0\le\xi\le1/4\) the exponent is at most
+\(\bigl((12/5+\epsilon_0)a-1/3\bigr)\xi\).
+For \(1/4\le\xi\le1/2\) it is
+\(3a\xi/(1+\xi)-\xi/3\).
+The latter function is decreasing there, since
+\(a\le.1465\). Therefore the maximal exponent is
+\[
+ \max(0,(.6+\epsilon_0)a-1/12).
+\]
+Subtract \(u\) from the retained reciprocal conductor
+weight. The second branch is negative with fixed margin
+since
+\(.6(.055+.0795)+.2(.006)=.0819<1/12\).
+The first branch costs \(X^{-u}\).
+For \(V>(\log X)^B\) this pays any prescribed log saving
+after choosing \(B\). Below it the zero-free region and
+exceptional real-zero treatment of \cite{fixed} apply
+with the same small-radical condition and a decreasing
+\(\beta\)-budget near \(\beta=1\).
+For \(\beta<1/2\) the fixed-\(s\) trivial count gives
+\(.055+.006+.0795<1/6\).
+The other endpoint, imprimitive and divisor terms remain
+within the bounds of \cite[Section 4]{fixed}.
+
+The additive low-\(r\) recovery into the true \(Qe\)
+classes, weighted by the fixed \(\beta_r\), is precisely
+the Möbius identity of that section.
+The real high masks on both legs are smoothed in their
+respective radix cells independently of \(N\), then
+combined on the true borrow intervals.
+Their support has \(O(H/P_i)\) physical components
+and total length \(O(H\Gamma_N)\).
+The sum of component reference lengths is \(O(H\Gamma_N)\),
+because the product of their count and \(H_0\) is
+smaller by a power. The inverse first moment at the
+effectively selected periods of \cite{selected} gives
+both the sharp-edge restoration and the ordinary
+model \(\Gamma_N\) times the original bulk model.
+For the switched model this is applied on actual clipped
+largest-prime intervals, after fixing the two smallest
+factors. Consequently the small denominators and the
+sharp restoration have arbitrary logarithmic accuracy
+relative to \(B\Gamma_N\), uniformly on the admissible
+targets.
+
+Apply this to the fixed lower and upper linear
+\(\beta=2\) coefficients of \cite{fixed}, including the
+combined half-sum over \(z\le p<Y\) and the two actual
+ordered switches. Their only target-dependent support
+is the true gate in \eqref{eq:add}.
+The original masked principal bracket remains positive
+\cite[Section 3]{middle}. Its finite v204 certificate is the
+one for \(Y=X^{.31}\).
+
+Let \(\mathcal S\) consist of all the bad targets in
+Theorem~\ref{t:main}. At each such target one of the
+finitely many fixed sieve expressions and one admissible
+four-word tuple must have high error
+\(\gg B\Gamma_N/(\log X)^A\) for a fixed large \(A\).
+The original nonsquarefree and small-prime exceptions
+are power small at scale \(B\Gamma_N/(\log X)^2\).
+For each fixed tuple separately apply \eqref{eq:energy}
+on the whole set \(\mathcal S\), and then sum over tuples.
+Writing \(T=|\mathcal S|\), Chebyshev gives
+\[
+ T\ll X^{2W+o(1)}\mathcal A(\mathcal T)
+ \left[1+\frac{QD^2}{H}
+         +T\left(\frac1{R_0}+\frac{QD}{H}\right)\right].
+\]
+There are at most \(X^{2W+o(1)}\) tuples in all.
+Since \(4W=.0048<.006\), the last term is absorbed.
+This proves \eqref{eq:exceptions}.
+If \(|\mathcal T|<\min_i s_i\), each \(C_i\) assumes
+at most two values, so the second-leg word has at most
+four choices for each first-leg word and radix.
+Then \(\mathcal A(\mathcal T)=O(X^W)\).
+
+\section{A pointwise obstruction for the actual fixed lower weight}
+
+The target bound controls the high sector in mean square.
+The following construction concerns the information
+available from bounded physical coefficients and
+small-modulus progression profiles at a single target.
+It uses the same fixed linear lower-sieve coefficients
+as the prime arm in the positive result.
+
+\begin{proposition}\label{p:negative}
+Along \(X=N_0=2^j\), fix \(Q\) an admissible power of \(2\)
+and a unit \(c\bmod Q\). In a true bulk interval \(J\)
+as above there is a sequence \(0\le a_n\le1\) on
+\(n\equiv c\pmod Q\) which agrees with the constant
+\(1/2\) on every subinterval and residue modulo
+\(Qe,\ e\le X^{.006}\), up to an absolute error
+\(O(z)\). With the actual fixed prime lower-sieve
+coefficients of level \(D\) and sifting limit \(z\),
+its high portion at \(N_0\) is at most
+\[
+ -c_1\,\frac{H}{Q(\log X)^2}
+\]
+for a fixed \(c_1>0\). The second term in brackets
+in \eqref{eq:add} can be included with any ordinary
+mass of size \(O(H)\).
+\end{proposition}
+
+\begin{proof}
+Take the fixed lower \(\beta=2\) Rosser--Iwaniec
+coefficients \(\lambda_d^-(D,z)\) and the associated
+\(\beta_r\). Since \(N_0\) is a power of two, the gate
+on odd sieve divisors is identically satisfied here.
+For primes \(p\in[z/2,z)\), group \(d\) containing \(p\)
+by the number of its prime factors larger than \(p\).
+Three such factors are impossible because the fourth
+even prefix test would exceed \(D\).
+If \(p\) is largest the tests below it are exactly those
+of the upper linear sieve at level \(D/p\) and prime
+cutoff \(p\). This gives
+\[
+ -\frac1p\sum_{e\mid P(p)}\frac{\lambda_e^+(D/p,p)}e .
+\]
+The upper sieve main term for density \(1/\ell\) at
+prime \(\ell\), with the fixed excluded prime \(2\),
+is between positive multiples of \(1/\log X\) by
+\cite[Theorem 11.12]{FI} and the elementary upper
+sieve inequality. With one or two larger primes, the
+remaining tests are respectively lower or upper at
+level \(D/(p\prod q)\). Their linear sieve parameters
+are uniformly above \(3\) or \(2\), respectively,
+so their ordinary sums are \(O(1/\log X)\).
+The larger primes lie in \([z/2,z)\), with reciprocal
+sum \(O(1/\log X)\). These contributions are therefore
+\(O(1/(p\log^2 X))\), and
+\begin{equation}\label{eq:beta}
+       -\beta_p\asymp 1/(p\log X).
+\end{equation}
+
+Put
+\[
+ K(t)=\sum_{r>R_0}\beta_r c_r(t),\qquad
+ G(t)=\sum_{z/2\le p<z}\beta_p c_p(t)
+\]
+with prime \(p\) in the second sum and \(R_0=X^{.006}\).
+For the true displacement \(t=n-N_0\), with
+\(|t|\asymp X\), the number of such
+\(p\mid t\) is bounded, and \eqref{eq:beta} gives
+\(|G(t)|\ll1/\log X\).
+On the actual progression in \(J\) the correlation
+\(\sum_n K(t)G(t)\) has diagonal
+\[
+ \#\{n\in J:n\equiv c\ (Q)\}
+   \sum_{z/2\le p<z}\varphi(p)\beta_p^2
+       \asymp \frac{H}{Q(\log X)^3}.
+\]
+For each denominator pair \(r,p\), the nonzero
+differences of its two frequency grids lie on the
+grid with denominator \([r,p]\) and have multiplicity
+at most \((r,p)\). Multiplication by \(Q\) preserves
+this property. The total geometric-sum bound for the
+nonzero differences is \(O(rp\log X)\).
+After multiplication by \(|\beta_r\beta_p|\) and
+summation the cross error is
+\(O(DzX^{o(1)})=o(H/(Q\log^3 X))\).
+Also \(\sum_n K(t)\ll DX^{o(1)}\) by the same
+one-grid geometric sum.
+
+Now set \(a_n=(1-\delta_0(\log X)G(n-N_0))/2\)
+for a sufficiently small fixed \(\delta_0>0\).
+The bounds above ensure \(0\le a_n\le1\) and give
+the negative high error, before its unit-center
+subtraction. That subtraction is \(O((H/Q)
+ X^{o(1)}/R_0)\), since \(c_r(N_0)=\mu(r)\) and
+\(\sum_{r>R_0}|\beta_r|/\varphi(r)\ll X^{o(1)}/R_0\).
+Finally on any subinterval of a progression modulo
+\(Qe\), \(e\le R_0\), a complete \(p\)-cycle of
+\(c_p(t)\) cancels. An incomplete cycle sums to
+\(O(p)\). Summing with \eqref{eq:beta} gives the
+asserted \(O(z)\) change in every small progression.
+\end{proof}
+
+Proposition~\ref{p:negative} concerns bounded point
+weights on the prime arm's true physical support.
+Its low-modulus profiles are those of its constant
+comparison weight. The prime indicator supplies
+additional structure beyond these data.
+Theorem~\ref{t:main} uses the genuine prime and
+ordered-product coefficients for its positive conclusion.
+
+Perelli \cite{Perelli} and the recent work of Alth\"ofer,
+Chen, Perelli and Pintz \cite[Theorem 1]{ACPP} treat
+Goldbach on fixed polynomial value sequences. The
+present result keeps the low words, actual short
+physical window and both high words prescribed while
+allowing an arbitrary sparse subset of the compatible
+target progression. Its conclusion is the Chen
+\(p+P_2\) bound. The finite replay
+\texttt{v218\_sparse\_targets\_replay.py} checks the sparse
+target Gram, moving intervals, fixed coefficient
+obstruction identities and relative budgets.
+
+\begin{thebibliography}{9}
+\bibitem{fixed} Z. Shen, \emph{Fixed low words over short target
+ windows in Chen's theorem}, Article IV research note, v217.
+\bibitem{selected} Z. Shen, \emph{Selected radix depths and rare low
+ classes in short Chen windows}, Article IV research note, v216.
+\bibitem{middle} Z. Shen, \emph{Additive middle-digit conditions in
+ short Chen windows}, Article IV research note, v204.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+ \emph{The large sieve}, Mathematika \textbf{20} (1973), 119--134.
+ \href{https://doi.org/10.1112/S0025579300004708}{Publisher version}.
+\bibitem{RT} X. Ren and K.-M. Tsang, \emph{On Roth's theorem concerning
+ a cube and three cubes of primes}.
+ \href{https://hub.hku.hk/bitstream/10722/75437/1/content.pdf}{Original paper}.
+\bibitem{FI} J. B. Friedlander and H. Iwaniec, \emph{Opera de cribro},
+ American Mathematical Society, 2010.
+\bibitem{Perelli} A. Perelli, \emph{Goldbach numbers represented by
+ polynomials}, Rev. Mat. Iberoam. \textbf{12} (1996), 477--490.
+ \href{https://doi.org/10.4171/RMI/205}{Publisher version}.
+\bibitem{ACPP} I. Alth\"ofer, D. Chen, A. Perelli and J. Pintz,
+ \emph{The exceptional set of Goldbach numbers among polynomial
+ values}, \href{https://arxiv.org/abs/2611.09386}{arXiv:2611.09386}.
+\end{thebibliography}
+\end{document}

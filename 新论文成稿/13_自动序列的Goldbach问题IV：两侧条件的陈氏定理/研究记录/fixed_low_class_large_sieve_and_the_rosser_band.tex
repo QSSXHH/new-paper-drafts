@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\title{A fixed-class large sieve for short Chen windows and the Rosser prime band}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At a fixed even target we control the primitive-conductor contribution
+from \(X^{.006}<r\le X^{.430}\) in the prime arm and both genuine
+ordered Chen switches. The low class is prescribed modulo
+\(Q\le X^{.055}\), and the four high words may be prescribed in binary
+and ternary. The key is to impose the product class before applying
+the character large sieve and to localize both factors to the true
+short product window. We also bound the reduced additive prime
+denominators in this range, including the band where the fixed
+Rosser-weight model with arbitrary point coefficients has a counterexample.
+\end{abstract}
+
+\section{Three true arms and the fixed-class estimate}
+
+Write \(\e(t)=\exp(2\pi i t)\), \(H=X^{.990}\), \(D=X^{.477}\),
+\(z=X^{2/21}\), and \(Y=X^{.31}\). Take a bulk interval
+\(J\subset[c_0X,(1-c_0)X]\) of length at most \(H\), with fixed
+\(0<c_0<1/2\), and fix an even \(N\in[X,X+H]\). Let \(Q\le X^{.055}\)
+have fixed even radical, and take \(c,N-c\) both to be units modulo \(Q\).
+The prime arm uses \(I=J\), \(a=c\), and \(f=\one_{\rm prime}\).
+The two switches use \(I=N-J\), \(a=N-c\), and the indicators of the
+respective products \(n=p_1p_2p_3\) with
+\[
+ z\le p_1<Y\le p_2\le p_3,\qquad Y\le p_1\le p_2\le p_3.
+\]
+The true interval enforces \(n<N\). Let \(|\lambda_d|\le\tau(d)^C\)
+for fixed \(C\), supported on \(d\le D\) with \((d,NQ)=1\).
+The choice includes the original fixed signed coefficients after their
+target gate. In estimates with \(X^{o(1)}\), the constants may depend
+on \(C,c_0\), and the fixed radical.
+
+For a set \(\mathcal R\subset(L,2L]\) of new conductors, \(L\ge1\), put
+\begin{equation}\label{eq:E}
+ E_{\mathcal R}(F)=
+ \sum_d\frac{\lambda_d}{\varphi(d)}
+ \sum_{\substack{r\mid d\\r\in\mathcal R,\ r>1}}
+ \sum_{\psi\bmod r}^{*}\overline{\psi(N)}
+ \sum_{\substack{n\in I\\n\equiv a\ (Q)\\(n,d)=1}}
+       f(n)F(n)\psi(n).
+\end{equation}
+The sum is over primitive characters. Formula \eqref{eq:E} is the exact
+induced-character piece of the original fixed-target sieve expression.
+An old character is a character modulo \(Q\). The true class modulo \(Q\)
+is imposed directly in \eqref{eq:E}, which is equivalent to taking their
+full orthogonality average. The joint principal term lies outside this piece.
+
+\begin{theorem}\label{t:estimate}
+Uniformly for \(|\omega|\le X^{-.980}\) and for the true interval or
+any of its prefixes, the switched values of \eqref{eq:E} for
+\(F(n)=\e(\omega n)\) satisfy
+\begin{equation}\label{eq:switch}
+ |E_{\mathcal R}(F)|\ll X^{o(1)}
+ \left(\frac{H}{QL}+\frac{\sqrt{XH}}{\sqrt{Qz}}+L\sqrt X\right).
+\end{equation}
+For primes the same estimate holds with \(z\) in the middle term
+replaced by \(X^{1/10}\), and with the additional term
+\(X^{1/5}L^{3/2}\) on the right. For prime Type~I alone that last
+bound suffices up to the usual divisor and logarithmic factors.
+\end{theorem}
+
+\begin{lemma}[Primitive quadratic bound in one fixed class]\label{l:ap}
+Let \(b_n\) be supported in an interval of width \(W\ge1\) and fix
+\(u\bmod Q\). Then
+\[
+ \sum_{\substack{L<r\le2L\\(r,Q)=1}}\frac r{\varphi(r)}
+       \sum_{\psi\bmod r}^{*}
+       \left|\sum_{n\equiv u\ (Q)}b_n\psi(n)\right|^2
+ \ll (W/Q+L^2)\sum_{n\equiv u\ (Q)}|b_n|^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Expand the primitive character by its Gauss sum of modulus \(r^{1/2}\).
+Completion of the square sum to all characters on the unit group gives
+the factor \(\varphi(r)/r\) times the additive square sum at all reduced
+frequencies \(h/r\). This factor cancels the prefactor on the left.
+Write \(n=u+Qj\). The shift on the coefficients contributes a unit
+scalar and \((Q,r)=1\) permutes the reduced numerators. On the
+\(j\)-interval of width at most \(W/Q\), the frequencies for all \(r\)
+are separated by at least \(1/(4L^2)\) on the circle. Apply the
+additive large sieve \cite[Theorem 1]{MV}.
+\end{proof}
+
+\paragraph{A product in a fixed unit class.}
+Consider a rectangle with factor widths \(W_1,W_2\ge1\), and
+divisor-bounded coefficients \(b_m,d_n\). In the congruence
+\(mn\equiv a\pmod Q\), write \(m\equiv u\),
+\(n\equiv au^{-1}\pmod Q\). Apply Cauchy--Schwarz and
+Lemma~\ref{l:ap} to this pair of classes on each side, retaining
+\(1/\varphi(r)\) from \eqref{eq:E} and thus gaining \(1/L\).
+Now sum over \(u\), using Cauchy--Schwarz in the residue and the
+bijection \(u\mapsto au^{-1}\). The square masses become the two
+unrestricted rectangular masses, \(\ll X^{o(1)}W_1\) and
+\(\ll X^{o(1)}W_2\). The bound for the primitive absolute mean is
+\begin{equation}\label{eq:rect}
+ X^{o(1)}\left(
+ \frac{W_1W_2}{QL}+
+ \frac{W_1\sqrt{W_2}+W_2\sqrt{W_1}}{\sqrt Q}
+     +L\sqrt{W_1W_2}\right).
+\end{equation}
+The residue pairing uses just the two rectangular square masses.
+The \(L^2\) in each factor of Lemma~\ref{l:ap} is the actual Farey
+separation cost.
+
+\paragraph{The true short product cut.}
+In a dyadic product box \(m\asymp A\), \(n\asymp B\), \(AB\asymp X\),
+partition the \(m\)-interval into at most \(O(X/H)\) disjoint pieces
+of width at most \(H/B\). On one piece the possible \(n\) with
+\(mn\in I\) lie in a single interval of width \(O(H/A)\). Indeed
+\(n\) ranges between the two endpoints of \(I\) divided by \(m\),
+and as \(m\) moves the extra width is \(O(B(H/B)/A)\).
+Apply \eqref{eq:rect} with \(W_1\asymp H/B\), \(W_2\asymp H/A\).
+The exact product cut within each rectangle can be separated with
+Perron's formula at half-integer endpoints, as in \cite[\S1.3]{twoends}.
+For the switches \(m=p_1\), \(n=p_2p_3\). The factor \(p_2\) of \(n\)
+is uniquely distinguished by \(p_2\le p_3\), and the extra true ordering
+\(m\le p_2\) is separated by comparing \(m\) with \(p_2+1/2\).
+The fixed threshold \(Y\) stays in the corresponding coefficient.
+A Perron abscissa \(1/\log X\) and truncation height \(X^8\) give a
+power-small total error, since every boundary ratio is a relative
+distance \(\gg 1/X\) from one. More explicitly the two
+truncations contribute \(O(X^{-7}\log X)\) per admitted coefficient pair
+or excluded pair in the rectangles, and the total counted with all
+characters and modulus weights is \(O(X^{3+o(1)})\).
+The Perron integrals have logarithmic absolute mass and add only
+imaginary powers to the coefficient factors. This procedure also covers
+all physical prefixes with the same reference length \(H\).
+
+For a true twist, take \(x_0\asymp X\) in the reference interval and use
+\[
+ \e(\omega x)=\e(\omega x_0)(x/x_0)^{2\pi i\omega x_0}
+        \e\bigl(\omega(x-x_0-x_0\log(x/x_0))\bigr).
+\]
+The last factor has variation \(O(|\omega|H^2/X)=O(1)\) on that
+interval. Partial summation preserves the true cutoff and order.
+The first factor involving \(x\) separates on the product \(x=mn\).
+
+\paragraph{The imprimitive lifts on the switches.}
+For \(d=rj\) the condition \((mn,d)=1\) adds just \((mn,j)=1\)
+to the primitive character. Expand the latter by the two Möbius
+sums over \(u\mid m\), \(v\mid n\) with \(u,v\mid j\). When the
+weights are summed in \(j\), the coefficient on this pair is bounded by
+\begin{equation}\label{eq:lift}
+ \sum_{[u,v]\mid j}\frac{\tau(rj)^C}{\varphi(rj)}
+ \ll \frac{X^{o(1)}}{\varphi(r)[u,v]},
+\end{equation}
+where \(rj\le D\) throughout. After factoring out \(u,v\), the new
+product class is \(a(uv)^{-1}\bmod Q\), since \((uv,Q)=1\).
+The physical rectangle widths are bounded by \(1+W_1/u\)
+and \(1+W_2/v\). All imaginary powers and the original ordering
+have already been separated on the true variables. The \(+1\) terms
+in \eqref{eq:rect} can be retained even when a divided interval
+has width less than one. In fact both widths are at most twice the
+original widths, and
+\[
+ \sum_{u,v\le X}\frac{1}{[u,v]}\ll (\log(2X))^3
+\]
+by extracting their gcd. These bounds and \eqref{eq:lift} give the
+original \eqref{eq:rect} at a subpower cost. Multiplying by
+\(O(X/H)\) gives the first and last terms in \eqref{eq:switch}.
+The two mixed terms become
+\(\ll(\sqrt{AH}+\sqrt{BH})/\sqrt Q\), which gives the claimed middle
+term because both original factors are \(\gg z\).
+
+\paragraph{The prime arm.}
+For \(n\in I\) the lift from primitive conductor \(r\) to \(d\) does
+not affect a prime, since \(n\gg X>D\). For \(\Lambda\), it affects
+only powers of primes dividing \(d\), costing \(O(X^{o(1)}L)\) in
+\eqref{eq:E}. Replacing the log-weighted prime sequence by \(\Lambda\)
+before removing that lift costs \(O(X^{1/2+o(1)})\), by the
+pointwise kernel bound in Lemma~\ref{l:kernel} below and the number
+of proper prime powers. Prefix partial summation removes \(\log n\).
+Use Vaughan's identity \cite{Vaughan} with parameters \(U=V=X^{1/10}\),
+as in \cite[\S1.3]{twoends}. Its Type~II variables have sizes
+\(\gg X^{1/10}\), so the preceding product calculation applies with
+that minimum. The isolated \(\Lambda_{\le V}\) is outside \(I\).
+
+For Type~I fix the first variable \(m\le X^{1/5}\). If \((m,Q)>1\)
+it gives no contribution. Otherwise the long variable is \(u+Qk\)
+for one fixed \(u\). Every frequency in the primitive Gauss expansion
+then has the form \(hQ/r+\omega mQ\), with \((h,r)=1\). Since
+\(|\omega|mQr=o(1)\) uniformly up to \(r\le D\), its distance to an
+integer is at least half that of \(hQ/r\). The geometric sums over
+any true clipped interval, divided by the Gauss modulus \(\sqrt r\),
+are \(O(\sqrt r\log(2r))\) altogether. The possible \(\log n\) on the
+long variable is removed by partial summation on its prefixes.
+Since the average weight in \eqref{eq:E} is \(\ll X^{o(1)}/\varphi(r)\)
+after summing multiples of \(r\), this gives \(X^{1/5+o(1)}L^{3/2}\).
+This proves Theorem~\ref{t:estimate}.
+
+\section{Sharp high words and reduced prime denominators}
+
+\begin{lemma}[Pointwise kernel for restoring edges]\label{l:kernel}
+The coefficient of \(f(n)F(n)\) in \eqref{eq:E} has size \(X^{o(1)}\)
+uniformly in any subset of the primitive conductors and for \(n\ne N\).
+\end{lemma}
+
+\begin{proof}
+For a unit pair \(n,N\) the primitive character sum equals
+\[\sum_{e\mid r}\mu(r/e)\varphi(e)\one_{n\equiv N\ (e)}.\]
+This is Möbius inversion of the character sums on the unit groups.
+Taking absolute values in the resulting divisor sum for a fixed \(n\)
+only leaves \(e\mid n-N\). For each such \(e\), sum over \(e\mid d\),
+using \(\sum_{e\mid d\le D}\tau(d)^{C+1}/\varphi(d)
+\ll X^{o(1)}/\varphi(e)\), which pays the factor \(\varphi(e)\).
+The number of remaining \(e\) is \(\tau(|n-N|)=X^{o(1)}\).
+The unit requirement is enforced by the indicator in \eqref{eq:E}.
+\end{proof}
+
+Use the true high-word construction of \cite[\S\S1--2]{depths},
+with radix widths \(w_1=w_2=.00060\) at one of the common
+depths \(.98450,.98580\) selected there. In radix \(q_i\),
+write \(P_i=q_i^{k_i}\), \(b_i=q_i^{\lfloor w_i\log_{q_i}X\rfloor}\),
+\(s_i=P_i/b_i\). For \(N\bmod P_i=C_i s_i+R_i\), fix the first
+high word \(a_i\) and the second word \(C_i-a_i-\beta_i\bmod b_i\),
+with a true borrow choice \(\beta_i=0,1\). The corresponding first-leg
+offset is in \([0,R_i+1)\) or \([R_i+1,s_i)\) respectively.
+Require both true arc lengths \(\ell_i\ge s_i/(\log X)^C\).
+Let \(G(x)\) denote their joint sharp mask on the actual first leg
+and apply \(F(n)=G(n)\) in the prime arm and \(F(n)=G(N-n)\) in
+the switches. Put \(\Gamma=\prod_i\ell_i/P_i\), so
+\(\Gamma=X^{-.00120+o(1)}\).
+
+The elementary selection and smoothing estimates of \cite{depths}
+give smoothed masks with Fourier one-norm \(X^{o(1)}\) and retained
+frequencies \(|\omega|\le X^{-.980}\). Their discarded tails give an
+arbitrarily large power saving. For the smoothed edge majorants,
+the inverse first-moment estimate on the actual progression bounds
+the number of points in the two edge strips by
+\(O((H/Q)\Gamma X^{-\epsilon})\) with fixed small \(\epsilon>0\).
+In this application \(|Q\omega|=o(1)\),
+and \(.98580+.00195<.990\), as required for the progression sums.
+Reflection through \(N\) only changes the sign of the frequencies
+and contributes a constant phase. Lemma~\ref{l:kernel} restores the
+sharp masks at power-small relative cost in each selected sector.
+
+\begin{corollary}\label{c:medium}
+For every fixed strict low class and every admissible sharp high-word
+tuple, both the primitive-conductor piece \(X^{.006}<r\le X^{.430}\)
+of the genuine three arms and the reduced additive prime-denominator
+piece in the same range are \(O((H/\varphi(Q))\Gamma X^{-\eta})\)
+for some fixed \(\eta>0\). The latter includes the whole prime band
+\([z/2,z)\) from the fixed Rosser-weight construction in
+\cite[\S4]{sparse}. Each result also holds with \(G=1\), \(\Gamma=1\).
+\end{corollary}
+
+\begin{proof}
+For the primitive sector sum the dyads in Theorem~\ref{t:estimate}.
+The respective exponents relative to \(H/\varphi(Q)\), with the
+worst \(Q\le X^{.055}\), are bounded by
+\[
+ -.006,\quad .005+.055/2-1/21,\quad
+ .430+.500-.935,\quad .200+3(.430)/2-.935 .
+\]
+Each is below \(-.00120\). The prime middle term is smaller than
+the switched middle term. Combine with smoothing and Lemma~\ref{l:kernel}.
+
+For the additive sector write \(A_F=\sum_{n\in I}f(n)F(n)\),
+\(S=\sum_{n\in I,n\equiv a\ (Q)}f(n)F(n)\), and \(S_0(p)\) for this
+last sum with the extra condition \(p\mid n\). Let
+\(S_\psi=\sum_{n\in I,n\equiv a\ (Q)}f(n)F(n)\psi(n)\).
+At a reduced prime denominator \(p\), the exact contribution before
+multiplication by \(\beta_p=\sum_{p\mid d}\lambda_d/d\) in
+\cite[(1)]{fixed} is
+\begin{equation}\label{eq:addprime}
+ \begin{cases}
+ \dfrac{p}{p-1}\displaystyle\sum_{\psi\bmod p,\ \psi\ne\psi_0}
+      \overline{\psi(N)}S_\psi
+ +\dfrac{S-A_F/\varphi(Q)}{p-1}-\dfrac{p}{p-1}S_0(p),&p\nmid N,\\[5pt]
+ pS_0(p)-(S-A_F/\varphi(Q)),&p\mid N.
+ \end{cases}
+\end{equation}
+This follows from \(c_p(n-N)=p\one_{n\equiv N\ (p)}-1\)
+and character orthogonality on the units. The second line also covers
+the ungated additive coefficient when that convention is used.
+
+For \(p\asymp L\), \(|\beta_p|\ll X^{o(1)}/p\). All nonprincipal
+characters modulo \(p\) are primitive. Their coefficients are bounded
+by \(X^{o(1)}/\varphi(p)\) and the proof of Theorem~\ref{t:estimate},
+with no imprimitive lifts, applies to their sum. The remaining terms
+cost \(X^{o(1)}(H/(QL)+1)\) per dyad because
+\(|S_0(p)|\ll H/(Qp)+1\) and only \(O(1)\) primes in any such dyad
+divide \(N\). These statements apply to the smoothed or the sharp mask
+of modulus at most one. To restore the nonprincipal part, its complete
+weighted prime kernel is \(X^{o(1)}\) pointwise. Indeed the
+nonprincipal character sum is \((p-1)\one_{n\equiv N\ (p)}-1\)
+on units. There are at most \(\tau(|n-N|)\) relevant divisors and
+the residual reciprocal-prime sum is logarithmic. The ordinary term in
+\eqref{eq:addprime} has the same harmless edge cost with \(Q=1\) for
+\(A_F\). This proves the additive assertion.
+\end{proof}
+
+\section{What remains in the fixed-target proof}
+
+The small primitive conductors \(r\le X^{.006}\), including the
+old-class principal comparison, have the ordinary small-modulus input
+of \cite[\S3]{sparse}. To see its application, use the same
+induced-character Möbius formula \cite[(4)]{twoends}. Center each true
+\(Qe\)-progression at its ordinary total divided by \(\varphi(Qe)\).
+For \(r>1\) the centered scalar cancels by \(\sum_{e\mid r}\mu(r/e)=0\).
+The two harmonic divisor sums pay the factor \(\varphi(e)\), reducing
+to the already controlled \(e\le X^{.006}\) ordinary errors. The
+imprimitive corrections have the same bounds as in \cite[\S1.2]{twoends}.
+The high-mask intervals and their reference lengths are precisely those
+in \cite[\S3]{sparse}. This yields arbitrary logarithmic accuracy at
+scale \((H/\varphi(Q))\Gamma\).
+
+The medium result therefore leaves a residual primitive-conductor
+sum above \(X^{.430}\). In particular the bilinear term \(L\sqrt X\)
+at \(L\asymp D\) is \(X^{.977}\) before normalization, while
+\((H/\varphi(Q))\Gamma=X^{.9338+o(1)}\) when \(Q\asymp X^{.055}\).
+Prime Type~I by itself already saves throughout this range, since
+\(.200+3(.477)/2=.9155\). The genuine remaining estimates are prime
+Type~II and the two ordered switched sums at large new conductor.
+Corollary~\ref{c:medium} removes the specific prime band that supports
+the arbitrary-coefficient obstruction in \cite{sparse}. A fixed-target
+Chen lower bound at this \(Q\) still requires those remaining estimates.
+The uniform short-interval
+linear prime twists in \cite[Theorem 1.2]{short} concern a different
+approximation problem. The bounds here keep both the prescribed growing
+class and the original ordered switch weights.
+
+The finite checks in \texttt{v219\_fixed\_class\_large\_sieve\_replay.py}
+cover the true product cuts and ordering, the unit residue pairing,
+the additive prime conversion and primitive pointwise kernel, and the
+strict exponent budgets.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, The large sieve,
+  \emph{Mathematika} 20 (1973), 119--134.
+  \href{https://doi.org/10.1112/S0025579300004708}{DOI}.
+\bibitem{Vaughan} R. C. Vaughan, An elementary method in prime number
+  theory, \emph{Acta Arithmetica} 37 (1980), 111--115.
+  \href{https://bibliotekanauki.pl/articles/1393102.pdf}{Original article}.
+\bibitem{short} K. Matomäki, M. Pandey, J. Pliego, J. Teräväinen and
+  M. Wang, Higher order uniformity of the primes and cancellation of
+  the Möbius function in shorter intervals, 2026.
+  \href{https://arxiv.org/abs/2610.09567}{arXiv:2610.09567}.
+\bibitem{twoends} A fixed growing power factor in short-interval
+  distribution and the two-ended Chen sieve, Article IV research
+  record v1.66, \texttt{b3\_two\_ends\_short\_power.tex}.
+\bibitem{depths} Z. Shen, Selected radix depths and rare low Chen
+  classes, \texttt{selected\_radix\_depths\_and\_rare\_low\_chen\_classes.tex},
+  Article IV research record.
+\bibitem{fixed} Z. Shen, Fixed low words over short target windows in
+  Chen's theorem, \texttt{fixed\_low\_words\_over\_short\_target\_windows.tex},
+  Article IV research record.
+\bibitem{sparse} Z. Shen, Sparse targets and a fixed-weight obstruction
+  in Chen windows, \texttt{sparse\_targets\_and\_a\_fixed\_weight\_obstruction\_in\_chen\_windows.tex},
+  Article IV research record.
+\end{thebibliography}
+\end{document}

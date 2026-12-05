@@ -1,0 +1,496 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\TM}{\operatorname{TM}}
+\title{Common-frequency projections on the true short Chen rows}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On the actual short factorable Chen rows we control two
+families of nonzero common frequencies. One is an arbitrary
+contiguous frequency interval, and the other is a consecutive
+part of an arbitrary coset of a binary conductor subgroup.
+With a \(U^3\) input the frequency selections may vary from
+row to row or point to point. The proof combines exact
+low-word cuts, maximal correlation energy and the true CRT
+difference multiplicity. A Thue--Morse example exhibits a
+large individual coefficient of high absolute frequency and
+high conductor on an actual short CRT row. We also obtain
+Chen representations of both Thue--Morse product signs on
+an offset-power family in bulk windows of length \(N^{.979}\).
+\end{abstract}
+
+\section{The shared spatial coordinate}
+
+Write \(\e(t)=\exp(2\pi i t)\), \(\e_P(t)=\e(t/P)\), and
+normalize all Fourier transforms by the cardinality of
+their group. Let \(P=2^k\). A reflected phase on
+\(\Z/P\) reads one fixed binary finite-memory table on \(x\)
+and a second on \((C-x)\bmod P\), with a fixed true high
+padding on each track. We allow a bounded modifier
+depending on a fixed number of lowest digits. Such
+modifiers arise when a true cut transfers a finite
+memory to the next word. Write \(F_P,G_P\) for two
+phases of this kind, which may have different reflection
+targets and boundary data. Put
+\[
+        W_h(x)=F_P(x)\overline{G_P(x+h)} .
+\]
+For the original expansion of \(F_P(x)\overline{G_P(y)}\)
+with frequencies \((k_1,k_2)\), the change \(y=x+h\)
+gives frequencies \((u,l)=(k_1+k_2,k_2)\) in \((x,h)\).
+The \(u=0\) projection is the conditional Haar term of
+\cite[Section 3]{v200}. We work directly with the
+remaining shared coordinate \(u\).
+
+For a set \(\mathcal B\subset\Z/P\), let \(\Pi_{\mathcal B}\)
+denote Fourier projection in \(x\), with \(h\) fixed.
+Likewise \(\Pi_{\mathcal D}^{h}\) acts on the difference
+frequency \(l\). All statements below concern the
+pointwise summand before taking the actual row sum.
+The projections in \cite{physical} use the Fourier index
+of the physical row variable for mixed bases. Here the
+projected index belongs to the first argument with the
+exact difference held fixed.
+
+\section{Exact low cuts and a maximal correlation bound}
+
+Let \(Q\mid P\) be a binary power, larger than the fixed
+memory width. Let \(F_Q,G_Q\) be the corresponding lower
+phases with targets reduced modulo \(Q\) and zero high
+padding. Their fixed lowest-word modifiers, if present,
+are retained at this cut. For a real \(\vartheta\), set
+\[
+ {\cal M}_Q(d;\vartheta)
+=\max_{J\subset[0,Q)\ {\rm interval}}
+  \left|\sum_{w\in J}
+       F_Q(w)\overline{G_Q(w+d)}\,\e(\vartheta w)\right| .
+\]
+The argument of \(G_Q\) is taken modulo \(Q\). Let
+\({\cal M}_Q^*(d)=\sup_\vartheta{\cal M}_Q(d;\vartheta)\).
+
+\begin{lemma}[True short spatial intervals]\label{l:cut}
+Every circular interval \(I\subset\Z/P\) of length at
+most \(Q\), and every integer shift \(h\), satisfy
+\[
+ \left|\sum_{x\in I}
+       W_h(x)\e(\vartheta x)\right|
+       \ll_R {\cal M}_Q(h\bmod Q;\vartheta).
+\]
+Here \(x\) is represented in \([0,P)\) in the real
+twist. The same bound holds for the normalized sum on
+the entire \(P\)-period, with the right side divided
+by \(Q\).
+\end{lemma}
+
+\begin{proof}
+Write \(h=Qz+d\), \(0\le d<Q\), and \(x=u+Qv\).
+Each short interval meets at most two complete aligned
+\(Q\)-cells, or a bounded number after separating a
+circular endpoint. Within a cell \(v\) is fixed. The
+first high argument of \(G_P\) is \(v+z+\one[u+d\ge Q]\)
+in \(\Z/(P/Q)\), and its low argument is \(u'=(u+d)\bmod Q\).
+For a target \(C_F=Q C_F^{\rm hi}+C_F^{\rm lo}\), the
+second high argument of \(F_P\) is
+\[
+    C_F^{\rm hi}-v-\one[u>C_F^{\rm lo}]
+                        \pmod {P/Q} .
+\]
+The formula for the second high argument of \(G_P\)
+uses its own target and \(u'\) with the shifted high
+argument. Partition \(u\) at these true carry and borrow
+boundaries and at the highest memory words of the four
+low arguments. There are \(O_R(1)\) ordinary intervals.
+On each, all wholly high windows and every correction
+for a window crossing the low cut are constant in \(u\).
+Thus the summand is a constant of modulus at most one
+times the corresponding low product with its linear
+twist. This proves the local bound. For the normalized
+complete sum apply that bound in the \(P/Q\) cells and
+divide by \(P\). All carries in this argument use the
+actual shift \(h\).
+\end{proof}
+
+\begin{lemma}[Two forms of maximal energy]\label{l:max}
+Uniformly in fixed \(\vartheta\),
+\begin{equation}\label{eq:m2}
+ \sum_{d\bmod Q}{\cal M}_Q(d;\vartheta)^2
+ \ll Q^3(1+\log Q)^2\|\widehat G_Q\|_\infty^2 .
+\end{equation}
+For the maximum over arbitrary real twists,
+\begin{equation}\label{eq:m3}
+ \sum_{d\bmod Q}{\cal M}_Q^*(d)^2
+ \ll Q^3(1+\log Q)^2\|F_Q\|_{U^3}^2\|G_Q\|_{U^3}^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:m2}, express an interval as a disjoint
+union of at most two aligned cells of each size.
+Apply Cauchy--Schwarz to its \(O(1+\log Q)\) sums, then
+majorize by the sum over all aligned cells \(D\).
+Parseval in \(d\), for one such \(D\), gives
+\[
+ \sum_d \left|\sum_{u\in D} F_Q(u)\e(\vartheta u)
+                          \overline{G_Q(u+d)}\right|^2
+ \le Q^2 |D|\,\|\widehat G_Q\|_\infty^2 .
+\]
+At each depth the lengths total \(Q\), proving
+\eqref{eq:m2}.
+
+For \eqref{eq:m3}, the Fourier algebra norm of an
+interval times a real linear phase on \(\Z/Q\) is
+\(O(1+\log Q)\), uniformly in the phase, by the
+geometric-sum bound. Therefore
+\({\cal M}_Q^*(d)\ll Q(1+\log Q)
+\|F_Q\overline{G_Q(\cdot+d)}\|_{U^2}\).
+The fourth-power mean of the last \(U^2\) expression
+over \(d\) is at most
+\(\|F_Q\|_{U^3}^4\|G_Q\|_{U^3}^4\).
+In fact the mean is the pairing over \(r,s\) of
+\(\mathbb E_u\Delta_r\Delta_s F_Q(u)\) with the
+conjugate of \(\mathbb E_u\Delta_r\Delta_s G_Q(u)\).
+Cauchy--Schwarz in \((r,s)\) gives the asserted bound.
+Another Cauchy--Schwarz in \(d\) gives \eqref{eq:m3}.
+\end{proof}
+
+\section{Two nonzero common-frequency projections}
+
+\begin{theorem}[A contiguous common-frequency interval]\label{t:band}
+Let \(\mathcal B\) be a circular interval of at most
+\(P/Q\) consecutive common frequencies. For any
+integer interval \(J_H\) of length \(H\),
+\[
+ \sum_{h\in J_H}\sup_x|\Pi_{\mathcal B}W_h(x)|^2
+ \ll_R (H+Q)(1+\log P)^4\,\|\widehat G_Q\|_\infty^2 .
+\]
+If the interval \(\mathcal B\), including its center
+and length, may be chosen separately at each \((x,h)\),
+the same bound holds for the pointwise supremum, with
+\(\|\widehat G_Q\|_\infty^2\) replaced by
+\(\|F_Q\|_{U^3}^2\|G_Q\|_{U^3}^2\).
+\end{theorem}
+
+\begin{proof}
+Write \(\mathcal B=u_0+[0,M-1]\) modulo \(P\), with
+\(M\le P/Q\). Its normalized convolution kernel is
+\(\e_P(u_0 t)D_M(t)\), where
+\(D_M(t)=P^{-1}\sum_{v<M}\e_P(vt)\).
+Near \(t=0\) we have \(|D_M(t)|\ll Q^{-1}\) and
+\(|D_M'(t)|\ll Q^{-2}\).
+On a \(Q\)-block at distance \(\asymp jQ\), \(j\ge1\),
+from zero in centered representatives, the geometric
+sum formula gives
+\[
+       |D_M(t)|\ll(jQ)^{-1},
+       \qquad |D_M'(t)|\ll(jQ^2)^{-1}.
+\]
+The derivative bounds follow by differentiating
+\(\e^{\pi i(M-1)t/P}\sin(\pi Mt/P)/(P\sin(\pi t/P))\).
+Thus the sum, over \(Q\)-blocks, of the endpoint bounds
+and the total variations is \(\ll (1+\log P)/Q\).
+On each block summation by parts absorbs the center
+factor into the real twist \(-u_0/P\) on the original
+spatial variable. Lemma~\ref{l:cut} gives
+\[
+ |\Pi_{\mathcal B}W_h(x)|\ll_R
+       (1+\log P){\cal M}_Q(h\bmod Q;-u_0/P)/Q .
+\]
+Each residue occurs in \(J_H\) at most \(1+H/Q\) times.
+Use \eqref{eq:m2}, or take the pointwise maximum and
+use \eqref{eq:m3}. Both kernel and carry bounds were
+uniform in \(M\) and \(u_0\).
+\end{proof}
+
+For binary \(S\mid P\), put \(L=P/S\). The frequencies
+of conductor dividing \(S\) are exactly \(u\equiv0\bmod L\).
+We also consider every translated coset \(u\equiv u_0\bmod L\).
+For such a coset the exact projection is
+\begin{equation}\label{eq:modulated}
+       \E_{t\bmod L}\e_L(-u_0t)W_h(x+St).
+\end{equation}
+This simultaneous translation preserves the physical
+difference \(h\). A subset of the coset of the form
+\(u_0+L\,\mathcal J\), with \(\mathcal J\) a circular
+interval in \(\Z/S\), has the same structure after
+demodulating at \(u_0\) and making a one-dimensional
+Fourier cut on \(\Z/S\).
+
+\begin{theorem}[Modulated conductor projections]\label{t:coset}
+Fix \(Q\mid L\), again larger than the fixed memory, and
+let \(\Lambda_Q\) bound the maximum Fourier coefficient
+of the lower \(Q\)-phase of the second high word in
+\eqref{eq:modulated}. Take the maximum over the finite
+possible true endpoint and borrow states. Then for a
+fixed \(u_0+L\,\mathcal J\) and any \(J_H\),
+\[
+ \sum_{h\in J_H}\sup_x
+       |\Pi_{u_0+L\,\mathcal J}W_h(x)|^2
+        \ll_R (H+SQ)(1+\log P)^4\,\Lambda_Q^2 .
+\]
+If the coset or its consecutive part is selected
+pointwise, replace \(\Lambda_Q^2\) by an upper bound
+for the products of the squared \(U^3\) norms of the
+two true lower \(Q\)-phases in the high word. The
+same estimate holds. In either case the relevant
+target words at this lower cut are the true words
+beginning above the \(S\)-cut, with their actual
+borrow subtractions.
+\end{theorem}
+
+\begin{proof}
+Write \(x=u+Sv\), \(h=Sz+d\), \(0\le u,d<S\).
+Under the translations in \eqref{eq:modulated} the
+two low words are fixed. Its high phase is consequently
+a correlation at \(z+\kappa\), \(\kappa=\one[u+d\ge S]\),
+of two genuine reflected phases on \(\Z/L\) with the
+linear twist \(-u_0/L\). The high reflection target
+for each is the actual quotient of the target minus
+the borrow of its own fixed low word. The only
+functions from the crossing memory windows are
+multipliers depending on the first \(R\) digits of
+the high words. The remaining high padding is
+preserved. These multipliers produce only finitely
+many phase templates. On the \(Q\)-cut they have
+Fourier \(\ell^1\) cost bounded in terms of \(R\).
+
+By Lemma~\ref{l:cut} the complete high correlation
+with its twist is at most \(C_R {\cal M}_Q/Q\) for
+one of these templates, at \((z+\kappa)\bmod Q\).
+Any \(z\) has at most \(S\) corresponding integers \(h\).
+Both choices of \(\kappa\) may be included, as may the
+finitely many endpoint templates. Summing
+\eqref{eq:m2} or \eqref{eq:m3} gives a factor \(H+SQ\)
+after dividing by \(Q^2\). Finally projecting onto the
+consecutive part of the coset costs only the
+\(O(1+\log S)\) norm of the Dirichlet kernel on
+\(\Z/S\) against the already obtained pointwise
+majorant. This cost is uniform in \(\mathcal J\).
+\end{proof}
+
+\paragraph{A difference-frequency cut.}
+Either projection can also be combined with
+\(\Pi_{\mathcal D}^{h}\) for a contiguous interval
+\(\mathcal D\subset\Z/P\), at an additional
+\((1+\log P)^2\) in the squared bound. In fact the
+absolute normalized convolution kernels in \(h\)
+are all bounded by \(C/(1+|t|_P)\), whose total is
+\(O(1+\log P)\). Apply Minkowski to the preceding
+bounds on all translates \(J_H-t\). In the adaptive
+\(U^3\) statements this works even if both projections
+are selected at the point where they are evaluated,
+since the common-frequency estimate is a pointwise
+supremum and the kernel majorant is independent of
+\(\mathcal D\).
+
+\section{Bounds on the actual switched sums}
+
+For the original factorable rows let \(A_{\rm loc}=H/B\)
+and \(m_o\asymp D_o\), as in \cite[Section 5]{v200}.
+The two products keep their physical cutoffs and
+their two reduced congruences. For any nonzero
+physical difference \(h=(a'-a)b\) the multiplicity
+with the original divisor-bounded weights is at most
+\[
+                    X^{o(1)}(1+A_{\rm loc}/D_o).
+\]
+This follows by enumerating \(b\mid h\), the common
+modulus \(r=gm_o\mid(a'-a)\), then
+\(a\equiv N\overline b\pmod r\) in its physical
+interval of length \(O(H/B)\). The two remaining
+inner factors are divisors of the true nonzero
+integers \(ab-N,a'b-N\).
+
+Combine this bound with Cauchy--Schwarz in \(h\),
+using that the rows have \(|h|\le H\) and that
+the theorems control the supremum over the actual
+first argument. If \(D_o\le A_{\rm loc}\), either
+projected component contributes at most
+\[
+ \frac{H^2}{D_oB}\,X^{o(1)}
+ \begin{cases}
+   \|\widehat G_Q\|_\infty
+       \text{ or }\|F_Q\|_{U^3}\|G_Q\|_{U^3},
+                     & Q\le H \text{ in Theorem~\ref{t:band}},\\
+   \Lambda_Q
+       \text{ or the maximum product of high-cut }U^3\text{ norms},
+                     & SQ\le H \text{ in Theorem~\ref{t:coset}} .
+ \end{cases}
+\]
+The divisor bound absorbs all fixed logarithmic
+losses. The same is true after the difference-frequency
+cut. One may retain any unit-modulus twist on each
+actual row point. The \(a=a'\) rows cost \(HX^{o(1)}\),
+as in v200, which is power smaller than the budget
+when \(D_o\le A_{\rm loc}X^{-\eta}\).
+
+For both true switches at \(D=X^{.477}\) and
+\(H\ge X^{.977+\varepsilon}\), the factorizations in
+\cite[Section 5]{v200} allow the latter outer range.
+For example, let \(P=2^{\operatorname{bitlen}(N)}\).
+One can take \(Q\asymp X^{1/4}\) for a consecutive
+common band of width comparable to \(X^{3/4}\).
+For a binary conductor coset take \(S\asymp X^{1/2}\)
+and \(Q\asymp H/S\), rounded down to binary powers.
+These are positive powers in the permissible ranges.
+For a non-boundary-linear complemented diagonal
+table, the \(U^2\) and \(U^3\) inputs at these true cuts
+are supplied by \cite[Theorem 4.28(i)]{IV}. For example,
+put one character on \(R_1(x)\bmod2\) and the other on
+\(R_2(N-x)\bmod2\). The highest mixed difference does
+not cancel under complementation. The change-count
+alternative of Theorem 4.28(ii) requires a fixed
+positive change rate in the actual low or high-cut
+window used in each estimate. For a bounded number
+of projections, their union is treated by subtraction
+on overlaps. An interval intersected with a coset is
+again a consecutive part of that coset, up to a
+circular endpoint. The estimates also permit a power
+of \(X\) many components when their count is below
+the savings in the displayed bound.
+
+Thus these common-frequency components can be
+subtracted in the actual short Type II expansion.
+The sum over the remaining joint spectrum and the
+active short prime inputs are separate requirements.
+
+\paragraph{A high coefficient on a true row.}
+Write \(t_P(x)=(-1)^{s_2(x)}\) and choose binary powers
+\(M\mid P\) with \(M,P/M\to\infty\). Take \(h=M+2\).
+On writing \(x=u+Mv\), the function
+\(t_P(x)t_P(x+h)\) equals
+\[
+ R_{M/2}(\lfloor u/2\rfloor)\,R_{P/M}(v),
+ \qquad R_T(j)=t_T(j)t_T(j+1),
+\]
+with cyclic arguments, except at two low words
+\(u=M-2,M-1\). At
+\(u_*=P/4+P/(2M)\) its Fourier coefficient therefore has
+limiting modulus \(8/(9\pi\sqrt2)>0\).
+Indeed \(R_T(j)=(-1)^{1-\nu_2(j+1)}\) away from one
+cyclic endpoint, so \(R_T(j)(-1)^j\) has mean tending
+to \(-2/3\). Against a fixed continuous test in \(j/T\)
+the same mean multiplies its integral: fix a
+valuation cutoff, apply Riemann sums on its residue
+classes, then let the cutoff grow. Separating \(u\)
+into \(2j+b\), \(b=0,1\), gives a factor tending to
+\((1-i)/2\), the integral of \(\e(-t/2)\) multiplied
+by \(-2/3\), and the high factor tending to \(-2/3\).
+This gives the stated value. The conductor of \(u_*\)
+is exactly \(2M\). With the strict odd guard in both
+arguments, only \(b=1\) remains in the two-term average
+over the lowest bit. The resulting limiting modulus
+is \(4/(9\pi)\).
+
+For an actual row take \(s=3r+1,\ M=2^s,\ r\equiv2\bmod4\).
+Let \(N=2^{k-1}\), \(P=2^k\), with \(k=s/.979+O(1)\).
+Then \(h=2(2^r+1)(2^{2r}-2^r+1)\). Set
+\(b=2^{2r}-2^r+1\) and \(a'-a=2(2^r+1)\).
+We have \(b\equiv3\bmod5\). Choose \(a\) odd in the
+class \(N\bar b\bmod5\) immediately above \(N/(2b)\).
+Both odd products satisfy the true reduced congruence
+modulo \(5\) and lie in \([N/2,N/2+2M]\) for large \(r\).
+This is a real short Type II row with integer factor
+supports and a true digital phase. The classical Thue--Morse autocorrelation
+recursions are discussed in \cite[Equation (4)]{BG}.
+The translated high-frequency coefficient here exhibits failure of a small
+pointwise bound for every high common coefficient.
+It is consistent with the power savings above,
+which average over the realized differences.
+
+\section{A true short-window result for the product sign}
+
+The ordinary estimates of \cite[Theorem 1]{v200}
+also allow a binary power modulus \(M\le X^{.001}\)
+with \(H\ge X^{.979}\) and \(D=X^{.477}\).
+To retain the normalization \(H/\varphi(M)\), in
+the same proof take \(R=X^{.024},T=X^{.051}\).
+The small-conductor density budget is
+\(3(2(.001+.024)+.051)=.303<1/3\).
+The endpoint truncation has exponent comparison
+\(.024+.001+.021<.051\). Imprimitive projection
+and removal keep the same factor \(1/\varphi(M)\),
+as in \cite[Section 1]{v166}. The large-conductor
+terms \(X/R\) and \(D\sqrt X\) are below
+\(H/\varphi(M)\gg X^{.978}\). The prime Type I
+term now has \(\sqrt M\) and exponent at most
+\(.2+.0005+3(.477)/2=.916\), also with room.
+The prime factors of \(M\) stay fixed. The ordinary estimates hold
+through both original switches on the actual
+reflected interval and with uniform reduced-class errors.
+
+\begin{corollary}\label{c:product}
+Fix \(c\in(0,1/2)\). Let \(N=2^K+C\) be sufficiently
+large and even, with \(0<C<M/2\) and \(M=2^s\le N^{.001}\).
+Suppose the \(s\)-bit word of \(C\) has at least a
+fixed sufficiently large number of changes.
+Every interval \(I\subset[cN,(1-c)N]\) of length
+\(H\ge N^{.979}\) contains
+\(\gg H/\log^2 N\) Chen representations of each product
+sign
+\(\TM(p)\TM(N-p)\in\{1,-1\}\), where \(p\in I\) and
+\(\TM(n)=(-1)^{s_2(n)}\).
+\end{corollary}
+
+\begin{proof}
+For \(p=u+Ma\), \(u\) odd and \(u>C\), the other
+operand is
+\[
+     N-p=(2^{K-s}-1-a)M+(C+M-u).
+\]
+Thus its true outgoing borrow at the cut is one,
+and the high words are complementary. Both operands
+are positive in the stated bulk. Their product sign is
+\[
+      (-1)^{K-s}t_M(u)t_M(C+M-u),
+\]
+independent of \(a\). Each sign occurs in \(\gg M\)
+of the strict odd low residues \(u>C\) by
+\cite[Theorem 1]{v199}. Its two one-track loop groups
+for binary digit-sum parity are full and the actual
+borrow branch has length \(\asymp M\).
+
+For a sign keep this set of reduced classes for
+\(p\bmod M\). Keep their actual reflections for the
+two switched products in \(N-I\). Add the relative
+ordinary estimates above over these classes. Each
+error is \(O(H/(\varphi(M)(\log N)^A))\) and there
+are at most \(\varphi(M)\) classes. The main prime mass
+is \(\gg H/\log N\) since a positive fraction was
+kept. The two switching ratios remain \(I_3,I'_3\).
+The original positive .477 bracket of
+\cite[Lemma 2]{v200} applies. Even with the global
+sieve exceptions summed over all the low classes,
+\(M(N/z+w)=o(H/\log^2N)\). This gives the count for
+each sign.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{IV} Z. Shen, \emph{Goldbach problems of automatic sequences IV},
+v1.5.0.
+\bibitem{v166} \emph{A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve}, v1.66 research note.
+\bibitem{v199} Z. Shen, \emph{Physical-cell support and local Chen
+bounds for binary block statistics}, Article 13 research note.
+\bibitem{v200} Z. Shen, \emph{Short Chen switches and conditional
+Fourier estimates on the actual rows}, Article 13 research note.
+\bibitem{physical} \emph{A digital conductor projection on the original short
+sieve row} and \emph{High-conductor Fourier classes on the original short
+sieve rows}, Article 13 research notes v1.85--1.86.
+\bibitem{BG} M. Baake and U. Grimm, \emph{The singular continuous diffraction
+measure of the Thue--Morse chain}, J. Phys. A \textbf{41} (2008), 422001.
+\href{https://arxiv.org/abs/0809.0580}{Author preprint}.
+\end{thebibliography}
+\end{document}

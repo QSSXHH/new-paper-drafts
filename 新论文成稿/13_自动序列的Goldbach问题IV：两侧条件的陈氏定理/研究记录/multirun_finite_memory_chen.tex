@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{Finite-memory Chen representations across several extreme runs}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A sparse collection of physical digit constraints can
+record the actual borrow path across many extreme
+runs. Within the resulting box, two finite-memory
+statistics of complementary integers reduce to one
+finite-memory statistic and a constant. We combine
+this identity with the ordinary digit-box sieve and
+the signed one-track block estimates at the two
+original Chen levels. An exponential bound for the
+number of forced digits transfers a positive
+proportion of the true integer mass, even when that
+mass is power-smaller than the target. For binary
+Rudin--Shapiro parities, a seven-digit calculation
+gives positive integer density for all four pairs.
+It follows that every sufficiently large even target
+with a small fixed proportion of binary changes has
+the Chen lower bound in all four parity pairs. This
+includes families with arbitrarily many runs and
+with all run lengths bounded.
+\end{abstract}
+
+\section{Statement}
+
+Fix \(q\ge2\), two finite abelian groups \(G_1,G_2\),
+and tables \(\Phi,\Psi\) on \(q\)-ary words of length
+\(J+1\), with values in these groups respectively.
+The tables vanish on the all-zero word.
+Use the full statistics
+\[
+ A_\Phi(x)=\sum_{j\ge0}\Phi(x_j,\ldots,x_{j+J}),
+ \qquad
+ A_\Psi(y)=\sum_{j\ge0}\Psi(y_j,\ldots,y_{j+J}),
+ \tag{1}
+\]
+where the digits above the word are zero. A shorter
+table may be padded by ignoring the extra digits.
+Write \(W=q(q-1)\).
+For an even target \(N\) with \(K\) base-\(q\) digits,
+partition its word into extreme runs, consisting
+wholly of zeros or wholly of \(q-1\)'s, and arbitrary
+blocks. Let \(r\) be the number of pieces and \(B\)
+the total length of the arbitrary blocks.
+
+For a fixed \(0<c<1/2\) and a proposed pair
+\(\boldsymbol a\in G_1\times G_2\), put
+\[
+ \mathcal D_c(N,\boldsymbol a)=
+ \#\left\{cN\le x\le(1-c)N:
+     (x(N-x),W)=1,\ 
+     (A_\Phi(x),A_\Psi(N-x))=\boldsymbol a\right\}.
+ \tag{2}
+\]
+
+\begin{theorem}\label{thm:main}
+For fixed tables and fixed \(c\), there are
+\(\rho,\gamma>0\) such that the following holds
+for all sufficiently large even \(N\).
+Suppose \(B+r\le\rho K\) and
+\(\mathcal D_c(N,\boldsymbol a)\ge N^{1-\gamma}\).
+Then the number of representations
+\[
+ N=p+n,\qquad p\ \text{prime},\quad\Omega(n)\le2,
+ \quad (p n,W)=1,\quad
+ (A_\Phi(p),A_\Psi(n))=\boldsymbol a
+\]
+is \(\gg\mathcal D_c(N,\boldsymbol a)/(\log N)^2\).
+The bound and its threshold are uniform over
+the partition, \(N\) and the specified values.
+The prime and the two signed switching levels
+are \(N^{.495}\) and \(N^{.49}\), respectively.
+\end{theorem}
+
+An exact box of at most the required proportion
+of fixed digits, if it carries a supported class
+in a strict unit residue, gives a lower bound
+proportional to that box mass without the
+hypothesis on \(\mathcal D_c\). Theorem~\ref{thm:main}
+counts a union of disjoint exact boxes. Its hypothesis
+can be evaluated by a finite-state count using the
+fixed target, borrow, end memories and phase labels.
+We first prove the reduction and the sieve input
+for a single such box.
+
+\section{Actual borrow paths and their digit boxes}
+
+For \(y=N-x\) let \(\beta_i\in\{0,1\}\) be the
+borrow entering digit \(i\). It obeys
+\[
+ \beta_0=0,\qquad
+ \beta_{i+1}=\one_{x_i+\beta_i>N_i},\qquad
+ y_i=N_i-x_i-\beta_i+q\beta_{i+1}.
+ \tag{3}\label{eq:borrow}
+\]
+For an extreme run of zeros, the stable borrow
+is one, and for a run of \(q-1\)'s it is zero.
+Once in the stable state, every subsequent
+digit in that run is complementary,
+\(y_i=q-1-x_i\), and the state persists.
+With unstable entry, an initial string of
+digits \(x_i=N_i\) leaves the borrow unstable.
+The first different \(x_i\) forces the
+stable state at the next position.
+The transition digit itself is recorded below.
+
+For each strict bulk witness \(x\) record all
+the digits in the arbitrary blocks.
+In a run with unstable entry, record the full
+initial delay and the first transition digit,
+or the entire run if there is no transition.
+In a run with stable entry no digits need be
+recorded at this stage. The recorded positions
+and values determine every transition of the
+borrow and all complementary regions.
+On every exceptional position they determine
+the actual digits of both operands.
+The digit assignments with a given record form
+a box: induction through (3) verifies that
+any \(x'\) with those assignments has the
+same borrow path. Two different realizable
+records are therefore disjoint.
+
+Now fix the first \(\max(J,1)\) digits,
+and fix a constant number of highest digits
+of \(x\), so the resulting box is contained in
+\([cN/2,(1-c/2)N]\).
+Fix every digit within distance \(J\) of every
+exceptional position, and the highest \(J\)
+digits if still needed. These further choices
+subdivide each box. The same sets of positions
+are used for every refinement of a given record.
+In particular the refinements remain disjoint.
+The lowest digit and (3) make both legs units
+modulo \(q\) throughout the refined box.
+Finally split into the finitely many residue
+classes \(x\equiv a\pmod{q-1}\) that keep both
+legs units.
+
+Let \(G=G_1\times G_2\), let
+\(\Psi^c(d_0,\ldots,d_J)=\Psi(q-1-d_0,\ldots,q-1-d_J)\),
+and define the normalized table
+\[
+ \Theta(d)=(\Phi(d),\Psi^c(d))-(\Phi(0),\Psi^c(0)).
+\]
+On each refined box \(w\) every totally
+complementary window gives the corresponding
+term of \(\Theta\), plus its normalization constant.
+All remaining windows have at least one
+exceptional digit or cross the upper endpoint
+of the \(K\)-digit word. Their relevant digits
+are fixed by the recorded neighbor digits and
+the highest boundary word. It follows that
+\[
+            (A_\Phi(x'),A_\Psi(N-x'))=A_\Theta(x')+C_w
+                   \qquad(w(x')=1) .                  \tag{4}\label{eq:reduction}
+\]
+This is the actual integer subtraction for the
+fixed target, including the terminal borrow.
+No frequency bound for a two-track phase is
+required in (4).
+
+For a specified value one can search for a
+low-cost record by a finite-state computation.
+Process the target from low to high, trying each
+input digit and applying (3). Store the borrow,
+the last \(J\) digits of each operand and the two
+accumulated group values. The fixed unit
+congruences and the comparisons with the two
+bulk endpoints require only finitely many
+additional residue and comparison states.
+A new comparison digit overrides that from
+less significant digits when they differ.
+Use cost one at every recorded exception and
+zero otherwise. Minimize cost on paths ending
+in the specified group and residue states,
+with terminal borrow zero and the terminal
+padding included. The number of states is
+fixed in \(K\). Any resulting record short
+enough to satisfy the box budget below is a
+checkable sufficient certificate, even when a
+global integer density estimate is unavailable.
+
+\section{The sieve on a refined box}
+
+\begin{lemma}\label{lem:box}
+Fix a normalized finite-memory table \(\Theta\)
+with values in a finite abelian group \(G\).
+Take a digit box \(w\) contained in
+\([cN/2,(1-c/2)N]\), with at most \(\rho_0K\)
+fixed digits, including \(\max(J,1)\) lowest
+digits and with both operands units modulo \(q\).
+Fix a class \(x\equiv a\bmod (q-1)\) with
+\((a(N-a),q-1)=1\).
+Then every supported value \(g\) of \(A_\Theta\)
+on this class gives
+\(\gg D_w/(\log N)^2\) prime--\(P_2\)
+representations in this class and box, where
+\[
+ D_w=\#\{x:w(x)=1,\ x\equiv a\bmod(q-1),\
+                            A_\Theta(x)=g\}.
+\]
+Here \(\rho_0>0\) is small in terms of the fixed data.
+The estimate is uniform in the box and its positions.
+\end{lemma}
+
+\begin{proof}
+Let \(\mathcal H\) be the periodic character
+group of \(A_\Theta\), and put
+\(\sigma=|\mathcal H|/|G|\).
+By \cite[Lemma~2]{memory} its characters have
+period dividing \(q^J(q-1)\).
+Thus they have one common value on the fixed
+low word and the specified \(a\bmod(q-1)\).
+In the Fourier expansion of a supported value
+their total coefficient is \(\sigma\).
+Every other character is a power-saving phase
+in the sense of \cite[Proposition~4]{memory},
+uniform under any real additive twist on \(x\).
+We apply that result to the original prime arm
+and to the two switched products, with the
+phase evaluated at \(N-m\) in the latter arms.
+The original joint sieve coefficients and
+factorability are used at both levels.
+
+Write \(M_w=\#w\). The continuous Fourier
+one-norm of this box, seen as a trigonometric
+polynomial on the unit circle, satisfies
+\[
+ \int\left|\sum_x w(x)\e(-x\theta)\right|d\theta
+ \ \ll\ \frac{M_w}{q^K}\,
+ \exp\!\left(C_q(F+1)\log(2+K/(F+1))\right)K ,       \tag{5}
+\]
+where \(F\) is the number of fixed positions and
+\(\e(t)=\exp(2\pi i t)\).
+This is the free-run bound of
+\cite[formulas~(2), (3)]{boxes}, based on
+\cite[Lemma~1]{bourgain}.
+Here \(q^K\asymp N\).
+Use continuous inversion in all active signed
+sums, with the specified class modulo \(q-1\)
+in the fixed guard. Taking \(\rho_0\) sufficiently
+small gives \(o(M_w/(\log N)^A)\) for each fixed
+\(A\). A fixed guard and endpoint truncations
+change only constants. The same estimate for
+ordinary integer sums follows by the cyclic
+\(U^2\) bound in \cite[Lemma~3]{memory}.
+In that application take the discrete one-norm
+instead of (5). The extra linear character for
+the fixed congruence has discrete one-norm
+\(O(K)\) by interval completion.
+
+The free digits also give
+\[
+       \#\{x:w(x)=1,\ x\equiv a\bmod(q-1)\}
+                     =(1+o(1))M_w/(q-1)
+\]
+by the finite Fourier expansion modulo \(q-1\).
+Every nonzero character has average modulus
+strictly below one in each free digit.
+Together these estimates give
+\[
+                    D_w=(\sigma+o(1))M_w/(q-1) .     \tag{6}
+\]
+A value outside the periodic coset has no
+integer mass. Thus the errors can be compared
+uniformly with the true mass in (6).
+
+\paragraph{Ordinary weighted counts on the same box.}
+Use the ordinary digit-box remainder estimates in
+\cite[Sections~3--5]{boxes}, with its residue
+condition \(G_0=q-1\).
+This is precisely the specialization of its
+proof to digit-sum modulus \(q-1\), since
+\(s_q(x)\equiv x\bmod(q-1)\).
+We recall the main term and the point where
+both switches are needed. That proof projects
+the base-power part of all major arcs onto
+true residues modulo \(Q_0=q^\ell\).
+The ordinary coprime denominators are estimated
+using the reduced-class Gauss bound and the
+local Fourier mass of the same box, after
+partial summation in the actual switched
+intervals. The matching character is computed
+on the full units. For the prime it selects
+the residue \(a\), and for either switched
+product it selects the residue \(N-a\) after
+reflection. Both are units by hypothesis.
+It therefore gives the prime main mass
+\[
+      X_0=(1+o(1))\frac{q}{\varphi(q)}
+                          \frac{M_w}{\varphi(q-1)\log N}
+\]
+and the two original relative switch masses
+\((I_3+o(1))X_0,(I'_3+o(1))X_0\).
+The weighted ordinary errors are
+\(o(M_w/(\log N)^A)\) at the same levels.
+This is the ordinary part of the proof
+of \cite[Theorem~1]{boxes}, before multiplying
+by any active digit phase. In particular it
+applies to the lower prime sieve weight, the
+half-summed prime correction and both upper
+switch weights. The latter phases remain the
+true phases on sorted three-prime products,
+with the original product and order cutoffs.
+Its intermediate Fourier range uses Nath's
+signed Type I and II estimates \cite{nath}.
+
+Multiply these ordinary main terms by
+\(\sigma\) and add the signed active errors
+just established. By (6) the prime mass is
+\((1+o(1))W D_w/(\varphi(W)\log N)\).
+The two upper switch ratios are unchanged.
+Thus the original Chen bracket gives
+\((\Phi_2-o(1))\,\sigma X_0V(z)\), with
+\(\Phi_2>0\) and \(V(z)\gg1/\log N\).
+The global exceptional bounds such as \(O(N/z)\)
+are negligible relative to a single box if
+\(\rho_0\) is sufficiently small.
+This proves the lemma.
+\end{proof}
+
+\section{Summing the real carry boxes}
+
+Give the entire \(K\)-digit cube the uniform
+measure. In an extreme run of length \(\ell_i\)
+let \(L_i\) be the length of its initial string
+of digits equal to its target extreme, capped
+at \(\ell_i\), regardless of its entry borrow.
+Then \(\mathbb P(L_i\ge t)\le q^{-t}\).
+The \(L_i\) are independent since they use
+disjoint runs of independent input digits.
+Every actual record and its neighbor digits
+fix at most
+\[
+                      C(B+r+1+\textstyle\sum_i L_i) \tag{7}
+\]
+positions, with \(C\) fixed by \(J,q,c\).
+For \(a_0=\sqrt q\), the variables satisfy
+\(\E a_0^{L_i}\le C_q\).
+Choose \(\tau>0\) and then \(\rho>0\) small
+so that (7) gives at most \(\rho_0K\) positions
+when \(\sum_i L_i\le\tau K\) and \(B+r\le\rho K\).
+Shrinking \(\rho\) once more yields
+\[
+   \mathbb P(\textstyle\sum_i L_i>\tau K)
+           \le q^{-\tau K/2} C_q^r
+           \le q^{-\tau K/4}.                         \tag{8}
+\]
+In particular the number of discarded full
+digit words is \(O(N^{1-\tau/4})\).
+Choose \(\gamma<\tau/4\).
+Up to \(o(\mathcal D_c)\) the bulk witnesses
+in (2) are therefore contained in disjoint
+refined boxes eligible for Lemma~\ref{lem:box}.
+The assigned value in each is the true
+single-track value in (4), with its local
+support obtained at a real integer.
+Summing their separate lower bounds proves
+Theorem~\ref{thm:main}.
+
+\section{A seven-digit input for two Rudin--Shapiro signs}
+
+Let \(q=2\) and \(R(x)=\sum_{j\ge0}x_jx_{j+1}\pmod2\).
+
+\begin{corollary}\label{cor:binary}
+There is a fixed \(\rho>0\) such that every
+sufficiently large even \(N\) whose binary
+word has at most \(\rho\log_2 N\) changes has
+\(\gg N/(\log N)^2\) Chen representations
+in each of the four pairs \((R(p),R(N-p))\).
+These targets contain a family of size
+\(\gg X^\kappa\) in each binary scale
+\([X,2X)\), \(X=2^j\), with all run
+lengths bounded by an absolute constant,
+for some \(\kappa>0\).
+\end{corollary}
+
+\begin{proof}
+For every even \(C\in[0,128)\) there is one
+state \((b,x_6,y_6)\) in which the four
+low parity pairs all occur for odd \(x\in[0,128)\),
+with \(y=(C-x)\bmod128\) and \(b=\one_{x>C}\).
+Here the parity in a seven-digit word is
+\(\operatorname{popcount}(x\mathbin{\&}(x\gg1))\bmod2\).
+The following complete integer check verifies
+the finite assertion. Each mask has one bit
+for every attained parity pair.
+\begin{verbatim}
+for C in range(0, 128, 2):
+    masks = {}
+    for x in range(1, 128, 2):
+        y = (C-x) % 128
+        s = (x > C, x >> 6, y >> 6)
+        a = (x & (x >> 1)).bit_count() % 2
+        d = (y & (y >> 1)).bit_count() % 2
+        masks[s] = masks.get(s, 0) | (1 << (2*a+d))
+    assert 15 in masks.values()
+\end{verbatim}
+
+Now \(N=128A+C\). For any chosen high word
+\(u\) in the central third of \([0,A]\), use
+\(x+128u\) and \(y+128(A-u-b)\) as the true
+operands. Their two high-word parities and
+their two boundary contributions are the
+same across the four low choices because
+the state is the same. Thus all four full
+pairs have \(\gg N\) strict integer witnesses
+in \([N/4,3N/4]\). For the assumed targets
+take only extreme runs as the partition.
+Then \(B=0\) and \(r\) is one plus the
+number of changes. Theorem~\ref{thm:main}
+applies after reducing \(\rho\).
+
+For an explicit family take a fixed large
+integer \(L\) with \(1/L<\rho/2\).
+From low to high, concatenate blocks of
+length \(2L\), each independently
+\(0^L1^L\) or \(0^{L-1}1^{L+1}\).
+Fill at most \(2L-1\) remaining high digits
+with ones. The word has even value and
+highest digit one. The proportion of
+changes is at most \(1/L\), and every
+run is at most \(3L\).
+There are \(2^{\lfloor K/(2L)\rfloor}\)
+different length-\(K\) targets, proving
+the stated power thickness.
+\end{proof}
+
+The anchored mixing theorem \cite{anchor}
+uses a common nondegenerate window, and the
+central carry treatment \cite{central} gives
+the digital-sum result with controlled ends.
+The high-block theorem \cite{high} allows a
+free high weight and needs mixing below it.
+The reduction (4) instead uses sparse actual
+carry exceptions wherever they occur.
+No run has to serve as a distinguished
+macroscopic active window. For arbitrary
+finite-memory tables the theorem uses the
+actual bulk mass condition in (2). A
+single integer witness alone does not
+provide the relative mass used in (8).
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{memory}
+\emph{Chen representations with finite-memory digit conditions},
+Article 13 research note, Lemmas 2, 3 and Proposition 4.
+\bibitem{boxes}
+\emph{Prescribed digits at the two Chen switching levels},
+Research note v1.69, Theorem 1 and Sections 2--5.
+\bibitem{bourgain}
+J. Bourgain, \emph{Prescribing the binary digits of primes, II},
+Israel J. Math. \textbf{206} (2015), 165--182.
+\href{https://arxiv.org/abs/1307.0398}{Author manuscript}.
+\bibitem{nath}
+K. Nath, \emph{Primes with a missing digit: distribution in
+arithmetic progressions and an application in sieve theory},
+J. London Math. Soc. \textbf{109} (2024), e12837.
+\href{https://doi.org/10.1112/jlms.12837}{DOI}.
+\bibitem{anchor}
+\emph{Anchored windows for the separated multiple-run mask},
+Article 13 research note v1.60.
+\bibitem{central}
+\emph{Chen's sieve through sparse central carry changes},
+Article 13 research note v1.62.
+\bibitem{high}
+Z. Shen, \emph{Arbitrary high blocks in the two-track Chen sieve},
+Article 13 research note.
+\end{thebibliography}
+\end{document}

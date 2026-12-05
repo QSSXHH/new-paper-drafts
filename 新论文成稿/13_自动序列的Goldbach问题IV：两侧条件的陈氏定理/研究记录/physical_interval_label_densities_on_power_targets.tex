@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{Physical-interval densities for binary block statistics at offset powers}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For \(N=A2^K+B\) with fixed integers \(A>0\) and \(B\) even, we
+compute the density of any pair of finite-memory statistics of
+the odd summands \(x,N-x\) on every physical interval. The main
+term is a periodic weighted sum of its intersections with a
+fixed dyadic grid. The weights are rational and computable from
+a complementary carry graph. Cells of weight zero exclude all
+regular witnesses, and the remaining late-borrow witnesses have
+a bounded exact enumeration. Positive mass in a fixed relative
+bulk interval yields a local Chen lower bound. For two lag
+counts modulo six, one joint class is impossible at \(2^K\)
+but has the Chen lower bound in a fixed relative interval at
+\(2^K-2\), for \(K\equiv1\bmod6\).
+\end{abstract}
+
+\section{The true top cells}
+
+Let \(\Phi,\Psi\) be binary tables on words of length \(R+1\),
+with values in fixed finite abelian groups \(G_1,G_2\). Both
+tables vanish on the zero word. Write \(G=G_1\times G_2\) and
+use additive notation. The statistic \(A_\Phi(n)\) sums \(\Phi\)
+over consecutive words starting at positions \(i\ge0\) of \(n\),
+where positions are numbered from the least significant digit.
+Zeros fill all positions beyond its last digit. Define
+\(A_\Psi\) in the same way.
+
+Fix integers \(A\ge1\) and \(B\in2\Z\). Let \(Q=2^K\) and
+\(N=AQ+B\). Only \(K\) varies. Choose fixed integers
+\(r,s\ge\max(1,R)\) with \(2^r>|B|\). An arbitrary fixed low
+guard selects pairs of words for \((x\bmod2^r,y\bmod2^r)\);
+we also require \(x,y\) odd. The true top guard selects any
+of the finitely many tuples
+\[
+ \left(\lfloor x/Q\rfloor,\ \lfloor (x\bmod Q)/2^{K-s}\rfloor,\
+       \lfloor y/Q\rfloor,\ \lfloor (y\bmod Q)/2^{K-s}\rfloor\right).
+\]
+This accommodates additional fixed digits at either end by
+enlarging \(r,s\). Fix a label \(\boldsymbol a\in G\). Let
+\(D_K(I,\boldsymbol a)\) count positive integer pairs \(x+y=N\)
+with \(x\) in the integer interval \(I\), satisfying both
+guards and \((A_\Phi(x),A_\Psi(y))=\boldsymbol a\). We always
+clip \(I\) to \([1,N-1]\).
+
+Put \(d=\one[B<0]\) and \(c=B\bmod2^r\) in the standard
+nonnegative interval. The low \(K\) digits of \(N\) consist
+of the \(r\)-bit word of \(c\) followed by \(K-r\) copies of
+\(d\). Its quotient above position \(K-1\) is \(A-d\).
+At a target digit \(d\), an input digit \(a\) with incoming
+borrow \(b\) gives
+\begin{equation}\label{eq:borrow}
+ b'=\one[a+b>d],\qquad a'=d-a-b+2b' .
+\end{equation}
+The borrow \(1-d\) is stable, with \(a'=1-a\). At the
+unstable borrow \(d\) the digit \(a=d\) keeps the borrow
+unchanged and gives \(a'=d\). The other digit switches it.
+
+Call an input regular if the borrow at position \(K-s\) is
+stable. With \(x=hQ+w\) and \(v=\lfloor w/2^{K-s}\rfloor\),
+a regular input has the true top tuple
+\begin{equation}\label{eq:tuple}
+            (h,v,A-1-h,2^s-1-v).
+\end{equation}
+Indeed, the actual high quotient of \(y\) is
+\((A-d)-h-(1-d)\), and its top \(s\) low-block bits are the
+complement of those of \(x\). Thus the regular grid consists
+of
+\begin{equation}\label{eq:cells}
+ \mathcal C_{h,v}=[hQ+v2^{K-s},hQ+(v+1)2^{K-s})\cap\Z,
+ \quad 0\le h<A,\quad 0\le v<2^s .
+\end{equation}
+Use the guard on \eqref{eq:tuple} to retain cells. When the
+borrow entering the top \(s\) bits is unstable, all bits of
+\(x\) from \(r\) to \(K-s-1\) equal \(d\).
+For these exceptional inputs enumerate \(h\), the low \(r\)
+bits and the upper \(s\) bits of \(w\), with the central word
+fixed to \(d\). Here \(0\le h\le A\) for large \(K\).
+Test the actual borrow at \(K-s\), the exact integers \(x,y\),
+the two guards, \(I\), and the full labels. The resulting
+exceptional count \(E_K(I,\boldsymbol a)\) is exact and is at
+most \((A+1)2^{r+s}\). For \(B=0\), the first odd digit moves
+the borrow to the stable state, so the exceptional count is
+zero for \(K>s\).
+
+\section{The rational weights}
+
+On the de Bruijn graph of length-\(R\) words use the
+complementary paired edge label
+\[
+ \Theta(u,a)=(\Phi(u,a),\Psi(\bar u,1-a)),\qquad
+ \zeta=\Theta(0^R,0).
+\]
+The edge \(u\to u'\) appends \(a\) and drops the oldest
+digit. Let \(\mathcal K\subseteq G\) be the subgroup of
+closed-walk labels based at \(0^R\) after subtracting \(\zeta\)
+on every edge. Let \(\pi(u)\in G/\mathcal K\) be the
+normalised label of a path from \(0^R\) to \(u\). Closing
+two paths by the same return path verifies that \(\pi\) is
+well defined and that
+\(\Theta(u,a)-\zeta=\pi(u')-\pi(u)\) in the quotient.
+
+Read all allowed low \(r\)-bit inputs with their true outputs
+using \eqref{eq:borrow}, starting at borrow zero and reading
+the target word of \(c\). Emit no labels before the first
+complete window. Give each allowed word mass \(2^{-r}\).
+From each resulting low state, continue with independent fair
+input digits on the constant target tail. From stable borrow
+allow \(R\) warm-up digits. From unstable borrow first wait
+for the switch, and then allow \(R\) warm-up digits. If the
+result at time \(n_0\) after the low cut has first history
+\(u\) and raw group label \(g\), record the index
+\(g-n_0\zeta-\pi(u)\) in \(G/\mathcal K\).
+Let \(p_\gamma\) denote the mass of index \(\gamma\).
+
+The constant-tail graph and this entrance index are as in
+\cite[Section 3]{terminal}. An unstable delay
+\(j\ge0\), followed by its switch and a specified warm word,
+has probability \(2^{-j-1-R}\) from its low state. For
+\(j\ge R\), the next delay step adds
+\(\eta_d-\zeta\) to the index, where
+\(\eta_d=(\Phi(d^{R+1}),\Psi(d^{R+1}))\). Thus each residue of
+\(j\) modulo \(e_d=\operatorname{ord}_{G/\mathcal K}
+(\eta_d-\zeta)\), after the initial \(R\) delays, is summed
+by a geometric series. Every positive \(p_\gamma\) has a
+representative entrance with delay less than \(R+e_d\).
+
+For a cell \(\mathcal C_{h,v}\), let \(u_v\) be the last
+\(R\) digits read in the low block, given by the most
+significant \(R\) bits of \(v\) in reading order. After
+these bits the paired history is \((u_v,\bar u_v)\).
+Let \(\tau_{h,v}\) be the label added by reading the actual
+high quotients \(h,A-1-h\), and then appending \(R\) zeros
+to each track. Read the high quotients with one common
+fixed length sufficient for \(0,\ldots,A-1\).
+For a retained cell define
+\begin{equation}\label{eq:lambda}
+ \lambda_{K,h,v}(\boldsymbol a)=\frac{1}{|\mathcal K|}
+ p_{\boldsymbol a-\tau_{h,v}-(K-r)\zeta-\pi(u_v)}
+\end{equation}
+with the index taken modulo \(\mathcal K\). Set the weight
+to zero when the top guard rejects \eqref{eq:tuple}. This is
+a density per input integer, with the low-unit and guard
+probabilities already included.
+
+\begin{theorem}[Uniform physical-interval count]\label{t:interval}
+With the data above fixed there is an effective
+\(\kappa\in(0,1)\) such that, for every integer interval \(I\)
+and every label, writing \(L_{h,v}=\#(I\cap\mathcal C_{h,v})\)
+after clipping, one has
+\begin{equation}\label{eq:main}
+ D_K(I,\boldsymbol a)
+ = E_K(I,\boldsymbol a)
+   +\sum_{h,v}\lambda_{K,h,v}(\boldsymbol a)L_{h,v}
+   +O\left(\sum_{\lambda_{K,h,v}>0,\ L_{h,v}>0}
+                    L_{h,v}^{1-\kappa}\right).
+\end{equation}
+All constants depend only on the fixed data. A cell of
+weight zero has exactly zero regular witnesses. The
+weights are periodic in \(K\) with period dividing the
+order of \(\zeta\) in \(G/\mathcal K\). Consequently support
+in any moving physical interval can be decided by its
+cell overlaps and the exceptional enumeration, with a
+bounded individual check on the overlaps of bounded size.
+\end{theorem}
+
+\begin{proof}
+After the warm-up the normalised graph on \((u,g)\) has
+components of size \(2^R|\mathcal K|\), indexed by
+\(g-\pi(u)\). These are doubly stochastic components for
+independent fair digits. Each has a zero-labelled loop at
+a vertex with history \(0^R\). Any two vertices in a
+component can be connected in exactly \(2S\) steps, where
+\(S=2^R|G|\), by taking paths through such a vertex and
+padding with its loop. Indeed the closed walks based at
+the zero history realise all labels in \(\mathcal K\)
+and the transport by a path potential describes the
+component. Hence every entry of the \(2S\)-step transition
+matrix on a component is at least \(2^{-2S}\).
+The matrix is a mixture of the uniform transition and
+another doubly stochastic transition. Iteration gives
+uniform exponential convergence to uniform mass on the
+component.
+
+First take a dyadic subcell of \(\mathcal C_{h,v}\) with
+\(m\) free low digits and fixed digits above \(m-1\).
+For large \(m\), split the entrances at half of the free
+constant tail after the low cut. All delayed entrances
+beyond that time have total probability exponentially
+small in \(m\). For the others the component bound just
+proved gives the joint weight at the cut, for each first
+history \(u\) and raw label \(g\), as
+\[
+ \frac{p_{g-(m-r)\zeta-\pi(u)}}{2^R|\mathcal K|}
+        + O(2^{-\kappa m}).
+\]
+This formula refers to states which have entered and
+warmed up on the complementary graph. The mass of the
+remaining states is also \(O(2^{-\kappa m})\), since an
+initial unstable delay must then have length
+\(m-r-O(R)\).
+
+For every complementary state at the cut, reading the
+fixed digits from \(m\) to \(K-1\) ends at history \(u_v\).
+For each \(u\) this fixed word translates the raw group
+label by one exact element of \(G\). Its quotient is
+\((K-m)\zeta+\pi(u_v)-\pi(u)\). Including the high correction,
+the unique incoming raw label reaching \(\boldsymbol a\)
+therefore has index
+\(\boldsymbol a-\tau_{h,v}-(K-r)\zeta-\pi(u_v)\).
+All \(2^R\) incoming histories give this same numerator,
+so their contributions add to \eqref{eq:lambda}.
+The regular count in the subcell is thus
+\(2^m\lambda_{K,h,v}+O(2^{(1-\kappa)m})\).
+Bounded \(m\), including \(m<r\), obey the same estimate
+by increasing the constant.
+
+For exact exclusion, every regular input has at least
+\(s\ge R\) stable digits by position \(K\) after its
+switch, or began stable at the low cut. Its entrance
+index was counted by \(p_\gamma\) and remains invariant
+through the normalised steps. Equation \eqref{eq:lambda}
+then rules out every regular input of the prescribed label
+when its cell weight is zero. The same conclusion holds
+in a rejected cell because its true tuple is
+\eqref{eq:tuple}.
+
+Partition each \(I\cap\mathcal C_{h,v}\) into maximal
+dyadic subcells. There are at most two at each size.
+Summing their geometric errors gives \(O(L_{h,v}^{1-\kappa})\)
+on a positive-weight cell. Add the exact exceptional count.
+Periodicity follows from \eqref{eq:lambda}. There are
+finitely many positive weights, bounded away from zero.
+Thus beyond an effective length \(L_0\) each positive
+overlap contains a witness. Direct checking when its
+length is less than \(L_0\) decides the remaining cases.
+\end{proof}
+
+\section{Fixed relative windows and the sieve}
+
+\begin{corollary}\label{c:relative}
+Let \(0\le\alpha<\beta\le1\) be fixed rational numbers and
+\(I_K=[\alpha N,\beta N]\cap[1,N-1]\cap\Z\). In each residue
+class of \(K\) for the period in Theorem~\ref{t:interval},
+\[
+ \frac{D_K(I_K,\boldsymbol a)}{Q}
+ =\sum_{h,v}\lambda_{K,h,v}(\boldsymbol a)
+   \left|[\alpha A,\beta A]\cap
+       [h+v/2^s,h+(v+1)/2^s]\right|+O(Q^{-\kappa}).
+\]
+A positive coefficient is equivalent to a positive-weight
+cell with a nonempty open overlap. Otherwise the count
+is bounded, with an exact test. For \(B=0\) the latter
+count is zero for large \(K\).
+
+In the positive case, the window contains
+\(\gg N/(\log N)^2\) representations
+\(N=p+y\), where \(p\in I_K\) is prime and \(y\) has at
+most two prime factors counted with multiplicity, with
+the same guards and labels. For a moving \(I\) in a fixed
+bulk \([c_0N,(1-c_0)N]\), there is a \(\delta_0>0\) such
+that each positive-weight cell with \(L_{h,v}\ge
+N^{1-\delta_0}\) contributes \(\gg L_{h,v}/(\log N)^2\)
+such representations within its overlap. The constants
+may depend on the fixed bulk and the fixed table data.
+\end{corollary}
+
+\begin{proof}
+Divide \eqref{eq:main} by \(Q\). Each overlap length divided
+by \(Q\) differs from its displayed limit by \(O(Q^{-1})\).
+If there is no open overlap of a positive-weight cell, its
+integer intersection can have only \(O(1)\) points, and
+the exceptional contribution is bounded as well. Those
+short intersections are precisely the finite checks in
+Theorem~\ref{t:interval}. At \(B=0\) they contain at most
+a grid endpoint, which is even, and there are no
+exceptional witnesses.
+
+For the sieve in a fixed positive window, choose one
+fixed-depth dyadic subcell in the open overlap strictly
+between \(0\) and \(N\), so both operands are bounded
+below by a fixed multiple of \(N\). Choose one bounded
+entrance representing the positive index in
+\eqref{eq:lambda}; freeze its whole low word, delay,
+switch and warm-up. The actual borrow is now fixed
+throughout the free middle, and the high quotients and
+true endpoint words are fixed. For every sufficiently
+large remaining free length there is positive target
+mass in this box by the component bound. Its mass is
+\(\gg N\).
+
+On this single box the pair of statistics is the
+one-track statistic of \(\Theta-\zeta\) plus a fixed
+constant. All wholly complementary windows give this
+table plus their normalisation, and the windows at
+noncomplementary digits and at the top are fixed by the
+guards and warm-up. This is the actual carry-box
+reduction of \cite[equation (4)]{matrixchen}. Apply its
+Lemma 2 to the supported label, with the binary unit
+condition already enforced. In a moving interval a
+dyadic subcell of length at least \(L_{h,v}/4\) fits in
+each such overlap. Its high fixings number at most
+\(K-\log_2 L_{h,v}+O(1)\); the chosen entrance and the
+fixed high quotients add only \(O(1)\) positions.
+Taking \(\delta_0\) below the permitted fixed-digit
+fraction in that lemma gives the asserted bound in
+that same subcell. Distinct retained cells have
+disjoint prime ranges.
+\end{proof}
+
+For a physical example of the exceptional case, take
+\(N=2Q+2\) and insist that the true high quotients of both
+summands equal \(1\). The only odd pair is
+\((Q+1,Q+1)\) in the bulk. For odd \(K>1\), \(Q+1\) is
+a composite multiple of three, so the integer witness
+alone supplies no prime--\(P_2\) representation.
+
+\section{A fixed-resolution criterion for boundedly many runs}
+
+The weighted formula at offset powers uses one long run
+with fixed endpoint words. For general boundedly many
+runs, there is a uniform test of whether a physical
+population stays a positive fraction of \(N\).
+
+\begin{theorem}\label{t:bounded}
+Fix a binary table pair, fixed widths of the two end guards,
+a bulk constant \(c_0>0\), and a run bound \(J\). Take any
+sequence of even targets of bit length \(k\to\infty\), with
+at most \(J\) binary runs, and intervals
+\(I\subset[c_0N,(1-c_0)N]\). The labels may vary.
+The guarded populations have positive lower limit after
+division by \(N\) if and only if there exist fixed
+integers \(u,C\) with the following property for all
+sufficiently large targets. Some complete cell of length
+\(2^{k-u}\) inside \(I\), with its \(u\) high digits fixed,
+has an admissible path of total charged run length at
+most \(C\). Here the path keeps the true borrow, both
+histories and raw labels at each free-run boundary.
+A transition entering unstable borrow is charged its
+clipped run length precisely when its exit is unstable
+or its exit histories are not complementary. Free cuts
+at fixed endpoint positions are allowed.
+
+The forward implication is quantitative. If the population
+is \(\ge\delta N\), one may take
+\(u\ge \lceil\log_2(16/\delta)\rceil\), enlarged by the high
+guard width, and
+\(C=\lceil\log_2(8P/\delta)\rceil\), where \(P\) is a
+fixed upper bound for the number of boundary state paths
+in one cell. With such a bounded-depth, bounded-charge
+path the same interval has a Chen lower bound
+\(\gg N/(\log N)^2\).
+\end{theorem}
+
+\begin{proof}
+Use the exact extreme-run matrix of
+\cite[Lemma 2]{mass}. Read the fixed-width low guard, then
+the free runs clipped to positions below the high cut, then
+the deterministic high word with its actual borrow and
+zero padding. A fixed number of boundary states suffices.
+The normalized mass of a supported path inside the cell
+is between \(c_J2^{-\ell}\) and \(2^{-\ell}\), where
+\(\ell\) is the total charged run length. The constant
+\(c_J>0\) pays the finite initial low word and the lower
+weight bounds of the uncharged transitions. The high
+word has no probability cost in this normalization. The
+two guards keep just the admissible paths.
+
+At depth \(u\), at most two partial cells of total size
+\(\le 2\cdot2^{k-u}\le4N2^{-u}\) meet the interval ends.
+If all complete cells have no path of charge at most
+\(C\), their total mass is at most \(2^kP2^{-C}\le
+2NP2^{-C}\). The displayed choices make these two
+quantities sum to less than \(\delta N\).
+Conversely the indicated path alone gives at least
+\(c_J2^{k-u-C}\) witnesses.
+
+For the analytic assertion, charge and high width are
+bounded. Freeze one attaining word on each charged run.
+For uncharged runs, the short-delay construction of
+\cite[Lemma 2]{mass} gives a bounded initial word
+and a complementary continuation of positive normalized
+mass for each prescribed exit state and label. In a
+bounded-length run one can freeze the full word.
+In the long runs freeze the attaining initial word and
+the last \(R\) digits of the first track. Include the
+fixed-width halo at each exceptional position as in
+\cite[Section 2]{matrixchen}; some halo choice retains
+a fixed fraction of that mass. The resulting box has a
+constant number of fixed bits. Both actual borrow and
+the desired pair of labels have a witness in it, and the
+supported pair has \(\gg N\) witnesses by the same run
+weight bound. The single-table reduction and
+\cite[Lemma 2]{matrixchen} apply in this box within \(I\).
+\end{proof}
+
+\section{Restoring a lag class at \texorpdfstring{\(2^K-2\)}{2\string^K - 2}}
+
+For \(d=2,3\) set \(R_d(x)=\sum_{i\ge0}x_ix_{i+d}\).
+For \(K\equiv1\bmod6\) sufficiently large, put \(N=Q-2\).
+There are \(\gg N/(\log N)^2\) Chen representations with
+\begin{equation}\label{eq:lagclasses}
+ p\in[9N/32,11N/32],\qquad
+ (R_2(p),R_3(p);R_2(y),R_3(y))\equiv (0,0;0,3)\pmod6 .
+\end{equation}
+At \(N=Q\) these four congruences have no positive odd
+integer witnesses anywhere.
+
+In fact fix \((x_0,\ldots,x_4)=(1,0,0,1,0)\) and take
+\(x/Q\in[9/32,10/32)\), so the first track has top three
+bits \(010\) in descending order. This cell is inside the
+required physical interval for large \(K\).
+The actual first two digits of \(y=Q-2-x\) are \(1,0\),
+and all paired digits from \(2\) to \(K-1\) are
+complementary. Let \(S=\sum_{i=2}^{K-1}x_i\).
+For each lag the differences in the complementary block
+are the sums of \(x_i+x_{i+d}-1\). At \(d=2\) these sum
+to \(2S-2-(K-4)\), and the low crossing pair contributes
+\(-1\). At \(d=3\) the corresponding expressions are
+\(2S-2-(K-5)\) and \(+1\). Thus
+\[
+ R_2(x)-R_2(y)=2S-K+1,\qquad
+ R_3(x)-R_3(y)=2S-K+4 .
+\]
+After arbitrarily assigning the ordinary free digits,
+use five disjoint isolated two-one gadgets for each
+lag, each with three zeros on both sides. These tune
+both counts on the first track to zero modulo six.
+Two further isolated singletons tune \(S\) to zero
+modulo three without affecting either count. This
+uses only a bounded number of positions, so the aligned
+cell has \(\gg Q\) integers with \eqref{eq:lagclasses}.
+Corollary~\ref{c:relative} now gives the representations.
+
+At \(N=Q\) the true complement starts at position \(1\)
+for an odd split. Subtracting the two lag differences
+gives the identity of \cite[Section 5]{lags},
+\[
+ (R_3(x)-R_3(y))-(R_2(x)-R_2(y))
+       =1+x_3-2x_2-x_{K-3}\in[-2,2].
+\]
+The four requested residues would put this difference
+in the class \(3\bmod6\), which proves the exclusion.
+
+\begin{thebibliography}{9}
+\bibitem{matrixchen}
+Z. Shen, \emph{Finite-memory Chen representations on
+multirun targets}, Article 13 research note,
+\texttt{multirun\_finite\_memory\_chen.tex}, Sections 2--4.
+\bibitem{mass}
+Z. Shen, \emph{Finite-memory carry support and lag
+statistics}, Article 13 research note,
+\texttt{finite\_memory\_carry\_support\_and\_lags.tex},
+Sections 2--3.
+\bibitem{terminal}
+Z. Shen, \emph{A terminal-support criterion for binary finite-memory
+statistics}, Article 13 research note,
+\texttt{binary\_finite\_memory\_terminal\_support.tex},
+Section 3.
+\bibitem{lags}
+Z. Shen, \emph{All binary lag parities in Chen representations},
+Article 13 research note,
+\texttt{all\_binary\_lag\_parities\_chen.tex}, Section 5.
+\end{thebibliography}
+\end{document}

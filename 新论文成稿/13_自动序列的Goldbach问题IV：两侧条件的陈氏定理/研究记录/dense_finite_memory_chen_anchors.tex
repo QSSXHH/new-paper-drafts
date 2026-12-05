@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\mix}{\operatorname{mix}}
+\newcommand{\low}{\operatorname{lo}}
+\newcommand{\high}{\operatorname{hi}}
+\setlength{\emergencystretch}{2em}
+\title{Dense finite-memory windows in the two-sided Chen sieve}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer the dense-target argument of Part IV from digit sums to
+finite-memory phases. The transfer keeps the two original residue rows,
+allows their distinct adjacent borrow shifts after moving a window,
+and retains the finite words at the two boundaries of a sparse upper
+stretch. For double Rudin--Shapiro this supplies the complementary
+range to a small-change theorem. Together they give, for every
+sufficiently large even target, Chen representations in all four
+sign pairs.
+\end{abstract}
+
+\section{Results and notation}
+
+Write \(\e(t)=\exp(2\pi i t)\) and let \(q\ge2\) be fixed. A table
+\(\phi:[0,q)^{R+1}\to\mathbb Q/\Z\) with \(\phi(0,\ldots,0)=0\) gives
+\(F_\phi(n)=\e(\sum_{j\ge0}\phi(n_j,\ldots,n_{j+R}))\), using zero
+padding above the most significant digit. We take a common memory
+\(R\) for the two tables. Put \(\psi^c(a_0,\ldots,a_R)=
+\psi(q-1-a_0,\ldots,q-1-a_R)\). The term \emph{linear up to boundary}
+has the meaning of \cite[Definition 4.26]{IV}: on a word \(w\) of
+length \(l\), the internal block sum has the form
+\(\lambda w+C_l(\low_b(w),\high_b(w))\) for \(l\ge2b\), with
+\((q-1)\lambda=0\) in \(\mathbb Q/\Z\) and some fixed \(b\ge R\).
+A target position \(j\ge1\) is mixing if \(1\le N_j\le q-2\) or
+\(\{N_{j-1},N_j\}=\{0,q-1\}\). Write \(K\) for the number of digits.
+
+\begin{theorem}\label{t:dense}
+Fix \(s_0>0\) and two tables \(\phi,\psi\), at least one of which is
+not linear up to boundary. Suppose that \(\phi+\psi^c\) is linear up
+to boundary. On every sufficiently large even \(K\)-digit target
+with at least \(s_0K\) mixing positions, the weight
+\[
+F(n)=F_\phi(n)F_\psi(N-n)\qquad(0\le n\le N)
+\]
+satisfies the signed inputs \( (L_a^N),(L_b^N) \) of
+\cite[Proposition 3.24]{IV}, with \(g=1\), in every required fixed
+unit class modulo \(q\). The levels are \(N^{.495}\) for the prime
+sum and \(N^{.49}\) for each of the two switched sums. The savings
+can be taken to be a fixed power of \(N\) on these targets, with
+exponent and threshold depending on the fixed data and \(s_0\).
+\end{theorem}
+
+\begin{theorem}\label{t:RS}
+Let \(r(n)=(-1)^{\sum_{j\ge0} n_j n_{j+1}}\) in base two.
+For each \((\epsilon_1,\epsilon_2)\in\{1,-1\}^2\) and every
+sufficiently large even \(N\),
+\[
+\#\{p<N:\ p\text{ prime},\ \Omega(N-p)\le2,\
+        r(p)=\epsilon_1,\ r(N-p)=\epsilon_2\}
+\gg \frac{N}{\log^2 N}.
+\]
+The four pairs may use the same lower-bound constant and threshold.
+\end{theorem}
+
+We use the arithmetic estimates and the sieve of Parts II and IV
+at their stated levels. The new points are the finite-memory
+versions of the window and mask inputs. We give the changes to the
+paired-row and single-row arguments explicitly, including the case
+where a window ends at a truncated period.
+
+\section{Endpoint data in the true window}\label{s:windows}
+
+For a word of length \(m\), let \(F_{\phi,m;p}\) be its reading with a
+fixed word \(p\) of \(R\) digits supplied immediately above it.
+As a function of an integer it is periodic modulo \(q^m\). A periodic
+reflected pair at shift \(h\) is
+\begin{equation}\label{eq:G}
+G_h(X)=F_{\phi,m;p}(X\bmod q^m)\,
+ F_{\psi,m;p'}\bigl(q^m-1-((X+h)\bmod q^m)\bigr).
+\end{equation}
+The endpoint data may be fixed separately in the two rows. To read
+the original finite phase, take \(m=K+R+2\), \(p=p'=0\),
+and \(h_N=q^m-1-N\). This agrees with \(F\) on \([0,N]\) and gives
+a periodic reading at every nonnegative argument used in a row
+estimate. The low \(K\) digits of \(h_N\) are the complement of
+the digits of \(N\).
+
+\begin{lemma}[Finite-memory cuts]\label{l:cut}
+At any fixed list of cuts, a padded word reading is an exact sum
+of products of unimodular functions, one per block, with coefficient
+norm \(q^{O_R(t+1)}\) for \(t\) cuts. On each block the factor is the
+internal phase times functions of its first and last \(R\) digits.
+Suppose at least one of the tables is not linear up to boundary.
+If an active window \([a,a+\rho)\) of their reflected pair has target
+\(c\equiv -1-\lfloor h/q^a\rfloor-\kappa\pmod{q^\rho}\),
+\(\kappa\in\{0,1\}\), all these window factors satisfy
+\begin{equation}\label{eq:window}
+\|\Psi_c\|_{U^k(\Z/q^\rho)}^{2^k}
+ \le C_{q,R,k}(1+\rho)^{C_{q,R,k}}q^{-c_{\phi,\psi,k}\mix(c)}
+ \qquad(k\ge2).
+\end{equation}
+The constants are uniform in the fixed boundary data and the cut
+positions. If the physical window ends at the end of the word
+before the analytic cutoff, its function on the original group is
+the pullback from the shorter window group.
+\end{lemma}
+
+\begin{proof}
+Sum the table over blocks, initially keeping only the terms wholly
+internal to each block. Each omitted term uses only the endpoint
+words of the blocks it meets or the fixed padding. The exponential
+of all omitted terms is a unimodular function on the product of
+these finite endpoint sets. Extend it to the product of the
+corresponding cyclic groups and expand in characters. The number
+of variables is at most \(2t+2\), each with at most \(q^R\) possible
+values. Parseval and Cauchy--Schwarz give the asserted coefficient
+bound. These characters leave every block factor unimodular even
+when two cuts are close. In particular, using hard state indicators
+for blocks to be removed is unnecessary.
+
+The reflected word in the kept block is \((c-u)\bmod q^\rho\).
+For the underlying internal pair use the Gowers estimate of
+\cite[Theorem 4.28(ii)]{IV}. To pass from its kept factors to the
+internal pair, use starting state zero, sum over all \(q^R\)
+possible terminal states on each track, and remove the two
+top-padding phases using
+\cite[Lemma 4.27]{IV}. More generally, any bounded functions of the
+first and last \(R\) digits on both tracks can be inserted at a
+cost polynomial in \(1+\rho\). A low-word indicator has Fourier
+norm one. A high-word indicator is an interval on the cyclic group
+of length \(q^\rho\), so its Fourier norm is \(O(1+\rho\log q)\).
+Translations and reflection preserve these bounds. Expand the
+finitely many indicators and use the triangle inequality and
+invariance of \(U^k\) under multiplication by a group character
+for \(k\ge2\). This proves \eqref{eq:window}. The same reasoning
+works for short words, with constants enlarged. In a physically
+truncated window no table terms are read from the omitted digits.
+The external state at the true top is fixed. Reduction to the
+shorter cyclic group commutes with all cube variables and preserves
+the Gowers norm of its pullback.
+\end{proof}
+
+\begin{lemma}[Two fixed shifts on the original rows]\label{l:T}
+In the settings of \cite[Proposition 3.31]{IV}, let each row use
+\eqref{eq:G} with a separately fixed shift \(h_i\) and endpoint data.
+The word length reaches the cutoff \(\lambda\) of every piece.
+Allow an arbitrary factor \(\e(\xi n)\) in the row correlation.
+The bounds of that proposition hold if, for each actual family
+window, the kept factors of each row, over both Beatty carries and
+all endpoints of Lemma~\ref{l:cut}, satisfy its Gowers hypothesis.
+In particular, the two shifts can be distinct consecutive integers.
+The original families \(\mathcal F\), \(\mathcal G\) and their
+common moduli and lengths are retained. The ordinary and factorable
+upper bounds are \(C A^2(B/D)x^{-\eta}\) and
+\(C|\mathcal G|N_0x^{-\eta}\), respectively, with the original
+length supremum \(N_0\le L\le 2N_0\) in the second case.
+\end{lemma}
+
+\begin{proof}
+In one summand write \(X=\alpha n+\beta\),
+\(Y=\gamma n+\delta'\). For \(\mathcal F\) the slopes are
+\(\alpha=a_1d,\gamma=a_2d\) with \(a_1\equiv a_2\pmod d\).
+For \(\mathcal G\) they are \(a_1\mathfrak m,a_2\mathfrak m\) with
+\(\mathfrak m=gd_oee'\), \(a_1\equiv a_2\pmod {gd_o}\).
+The CRT fixes one starting class of the common inner variable;
+the four linear arguments are \(X,X+h_1,Y,Y+h_2\). Use the cuts of
+the given family piece, and expand the four readings independently
+by Lemma~\ref{l:cut}. This is the scalar block expansion in
+\cite[Proposition 4.56 and Appendix A.1]{IV}, with loss constant
+in the row and bounded in terms of the memory and the number of
+cuts. The additive factor contributes only \(\e(\xi r_0)\) to
+the first van der Corput step.
+
+The top factors of the four terms cancel outside the union of
+their four original carry sets, of the same total order as in
+\cite[Proposition 3.31, change (i)]{IV}. They are unimodular and
+each depends on the digits above the cut of its own argument.
+The subsequent exact digit removals use the common shifts of
+the arithmetic proof. The two arguments of slope \(\alpha\) share
+their approximation data, and so do those of slope \(\gamma\).
+The error counts of \cite[Lemma 18.10]{II} are uniform in the
+individual intercepts. The locators for the two slopes, including
+the joint discrepancy boxes, are unchanged.
+
+For the two faces of the first cube, on the \(\alpha\)-row one has
+\(h_{1,1}+\kappa^\alpha_{\epsilon_0}\) in the second word, with
+\(h_{1,1}=\lfloor h_1/q^{m_*}\rfloor\). Here the Beatty carries
+are determined using \(\{h_1/q^{m_*}\}\). Use \(h_{2,1}\) and
+\(\{h_2/q^{m_*}\}\) separately on the \(\gamma\)-row.
+Part II's Lemma 22.8 bounds the exceptional boxes for each of
+these two operations. In equations (51)--(52) of Part II the
+two cube sums are consequently \(\Gamma^{(1)}_{\boldsymbol\kappa^\alpha}\)
+and \(\overline{\Gamma^{(2)}_{\boldsymbol\kappa^\gamma}}\).
+Taking the positive envelope by summing over both pairs of
+carry values on each row drops the dependence of the envelope
+on the two fractional cut points. Cauchy--Schwarz in Part II's
+Lemma 22.9 and the Gowers inner-product inequality use each
+row's separate window bound. The counting inputs there do not
+involve either shift. This proves the stated family sum bounds,
+including the factorable form by the changes (F1)--(F5) of
+\cite[Proposition 3.20]{IV}. The fixed choices can be summed over
+a finite set. No simultaneous maximum over an interval of shifts
+is needed.
+\end{proof}
+
+In a move of length \(t\), split the common progression index
+as \(n=q^t n_2+n_1\), \(0\le n_1<q^t\). On one row put
+\(\alpha n_1+\beta=q^t\beta'+u\), \(0\le u<q^t\), and write
+\(h=q^t h_t+h_0\). Exact division gives
+\begin{equation}\label{eq:move}
+\Bigl\lfloor\frac{\alpha n+\beta+h}{q^t}\Bigr\rfloor
+   =\alpha n_2+\beta'+h_t+\mathbf1[u+h_0\ge q^t].
+\end{equation}
+The low block on each track is fixed. The blocks crossing the cut
+are functions only of the first \(R\) digits of the two remaining
+words. Expand these factors into additive characters modulo
+\(q^R\), bounding the coefficient norm by a fixed constant. Each
+term is a linear twist of the remaining correlation within the
+same two slopes. The carry on the other row is computed with its
+own low remainder, giving the four fixed pairs
+\((h_t+c,h_t+c')\) to which Lemma~\ref{l:T} applies. This also
+gives the single-row split with the extra real twist in the
+Type I sum. The moved window of the target is at \(t+m_*\) and
+its value is the actual target word there minus \(0,1\) or \(2\),
+as in \cite[Lemma 3.30(b)]{IV}. The arithmetic lengths and
+rounding losses of \cite[Proposition 3.35]{IV} are unchanged.
+Indeed \(B_t=B/q^t\), \(x_t=AB_t\ge A\ge N^{1/4}\).
+In the ordinary case the relevant reference \(B_t/D>x_t^e\)
+pays the rounding loss and \(q^t(B_t/D)=B/D\).
+For the factorable case \(B_t/M>x_t^e\) and
+\(N_{0,t}=\lfloor B_t/(16M)\rfloor\), so
+\(q^t N_{0,t}\le2N_0\) and \(q^t\ll N_0x_t^{-e}\).
+In both cases the original \(x\)-scale bound retains a fixed power.
+
+\section{Finite-memory mask of a sparse stretch}\label{s:mask}
+
+Let \(H=q^{k_1}\), \(H'=q^{k_2}\) with \(k_2-k_1\ge R\), and
+write \(h_N=a+Hw+H'h_2\), \(0\le a<H\), \(0\le w<H'/H\).
+Break \([k_1,k_2)\) into constant extreme-digit runs and singleton
+nonextreme digits, and let \(r\) be their number.
+
+\begin{lemma}[Exact stretch decomposition]\label{l:mask}
+Suppose \(\phi+\psi^c\) is linear up to boundary. The function
+\(G_{h_N}\) in \eqref{eq:G} is a sum of functions
+\begin{equation}\label{eq:WL}
+ \e(\xi n) W(\lfloor n/H'\rfloor)L(n\bmod H),\qquad |W|\le1,
+\end{equation}
+with total coefficient norm
+\begin{equation}\label{eq:gamma}
+\Gamma\le C(1+K)^C\exp\!\left(Cr\log(2+K/r)\right).
+\end{equation}
+Each \(L\) is a padded pair \eqref{eq:G} of length \(k_1\), with
+shift \(a\) and fixed actual upper states, one for each track.
+The number of distinct states of \(L\) depends only on \(q,R\).
+\end{lemma}
+
+\begin{proof}
+Write \(n=u+Hy+H'B\). In the addition of \(n+h_N\) let
+\(\beta=\mathbf1[u+a\ge H]\) and \(\beta'\) be the carry out of
+the middle word \(y+w+\beta\). The three words on the second
+track are the complements of the corresponding words of
+\(n+h_N\) modulo \(q^m\). In particular the low word is
+\(H-1-((u+a)\bmod H)\) and the top word is the complement of
+\(B+h_2+\beta'\) modulo \(q^{m-k_2}\). Condition on \(\beta,\beta'\),
+the first \(R\) middle digits of both tracks, and the first \(R\)
+high digits of both tracks. The last two pairs are the external
+states of the blocks immediately below them. The low factor is
+then exactly \(L\) as stated, while the high state indicators and
+the high phases go in \(W\). The low carry indicator stays in the
+mask, as a threshold on \(u\). This assigns every crossing table
+term to the block containing its lowest position.
+
+For each segment of length \(l\) in the middle word, specify its
+incoming and outgoing carries and its two endpoint words on each
+track. For a singleton this gives a finite table. For an extreme
+run there are at most \(l+1\) possibilities for the number of
+delaying digits before the carry stabilises. The delaying prefix
+is constant at its required extreme. If it ends inside the run,
+fix the first different digit. After that digit the two tracks
+are complementary for the rest of the run. This follows from
+adding \(0\) with stable carry \(0\), or \(q-1\) with stable carry
+\(1\), in the word of \(h_N\). At most \(q-1\) values are possible
+for the first different digit. On the stable suffix the internal
+phase is \(\e(\lambda V)\) times a phase depending on the suffix
+length and its first and last \(b\) digits. Freeze these digits.
+If the suffix has length below \(2b\), freeze it in full. All
+blocks meeting the beginning of the suffix or a segment edge have
+their crossing terms determined by the recorded endpoint words.
+If a window crosses more than one segment, the intervening short
+segments are recorded in full by their endpoint words.
+
+If \(x=x_0+q^j V\) is the word of a segment with stable suffix
+\(V\), then \(\e(\lambda V)=\e(\lambda x)\e(-\lambda x_0)\)
+since \((q-1)\lambda=0\). The second factor is fixed in its
+branch. For an entirely frozen segment the same extraction
+\(\e(\lambda x)\) is possible by adjusting its constant phase.
+After removing that factor, the mask of the segment is a sum over
+at most \(C(l+1)\) branches. Each is a constant phase on one
+digit cylinder, namely a fixed prefix and a bounded number of
+additional fixed digit intervals. A fixed interval of digits is
+a periodic lift of an ordinary interval in a cyclic group of
+length at most \(q^l\), and its Fourier norm is \(O_q(1+l)\).
+Products use the Fourier algebra inequality. With
+\(T(f)=\sup_{\vartheta\in\mathbb R}\|\widehat{f\,\e(\vartheta\cdot)}\|_1\)
+on the word, the segment cost is therefore \(T(f)\le C(1+l)^C\).
+
+Sum over the intermediate states, at most a fixed factor per
+segment. Across the segments \(\prod\e(\lambda x)=\e(\lambda Hy)\).
+Extract \(\e(\lambda n)\), placing \(\e(-\lambda H'B)\) in \(W\)
+and \(\e(-\lambda u)\) with the threshold indicator of the
+chosen incoming carry in
+the Fourier mask. The latter has \(T\)-norm \(O_q((1+K)^2)\).
+Repeated peeling, \cite[Lemma 3.60]{IV}, now gives the total cost
+\(C^r(1+K)^C\prod_{i=1}^r(1+l_i)^C\), where \(\sum l_i\le K\).
+Arithmetic--geometric mean proves \eqref{eq:gamma} and Fourier
+inversion gives \eqref{eq:WL}. All identities use actual carry
+states and hold for every \(n\ge0\) in the periodic reading.
+\end{proof}
+
+\section{The masked estimates and the two anchors}\label{s:inputs}
+
+For above-mask Type II use \cite[Proposition 3.42(a)--(c)]{IV}
+with two possibly different padded pairs \(L,L'\) from
+Lemma~\ref{l:mask}. We specify its only change. In Step~0 the
+two upper functions \(W,W'\) may be averaged over two choices
+of unimodular functions each. They cancel outside their original
+carry sets across the block length \(H'\), at the same cost
+\(O(R_0Y/H')\) for the maximum slope \(Y\) in the family,
+which is \(O(x^{-e+e/400})\) because \(Y\le16H'x^{-e}\)
+and \(R_0\le x^{e/400}\). Keep
+the cut \(\lambda=k_1\), so the low pair is already periodic
+and the top of its Gowers window is exactly \(k_1\). Within the
+low period expand the four words by Lemma~\ref{l:cut}; their
+digit removal uses Part II's Lemma 18.10 and the two Beatty
+operations of Lemma~\ref{l:T}. The kept windows are those of
+\(L\) and \(L'\), respectively, with the real outgoing states
+fixed and each Beatty carry allowed. The positive envelopes
+still depend only on the slopes modulo \(H\). Consequently all
+four arithmetic counting inputs at resolution \(H\), in
+particular Part IV's middle range \cite[Section 3.9]{IV}, are
+the same. This proves the stated use of all three ranges of
+Proposition 3.42 for \eqref{eq:WL}. The same-level bound is
+uniform in the two real frequencies.
+
+In this calculation the squared envelope on one row uses the
+same two kept functions \(w_0,w_1\) on the two faces as before.
+Writing \(\mathcal C\) for conjugation and normalising the cube
+sum, one has the exact identity
+\begin{align*}
+&\mathbb E_{c,\mathbf v}
+ \left|\mathbb E_b
+ \prod_{\epsilon\in\{0,1\}^{J+1}}
+ \mathcal C^{|\epsilon|}w_{\epsilon_0}
+    (b+\epsilon_0c+\textstyle\sum_{i=1}^{J}\epsilon_iv_i)
+ \right|^2\\
+&\qquad=\mathbb E_{b,c,\mathbf v,z}
+ \prod_{\epsilon\in\{0,1\}^{J+2}}
+ \mathcal C^{|\epsilon|}w_{\epsilon_0}
+    (b+\epsilon_0c+\textstyle\sum_{i=1}^{J}\epsilon_iv_i+\epsilon_{J+1}z).
+\end{align*}
+All variables are in \(\Z/q^\rho\). This follows by writing
+the second copy of \(b\) as \(b+z\). Thus Gowers--Cauchy--Schwarz
+uses exactly \(J+2\) directions and separate windows on the two
+rows. The \(\Gamma^2\) cost from \eqref{eq:gamma} instead comes
+from taking one mask expansion for each row of the correlation.
+
+For Type I with a kept window, use the proof of
+\cite[Proposition 4.57]{IV} and of Part II's Proposition 22.14,
+with the fixed top states, the scalar cut expansion and both
+Beatty carries. When the period of \(L\) ends before the analytic
+cutoff \(\lambda=\nu+\omega\), keep the original arithmetic
+parameters (53) of Part II. There is no top factor to remove in
+Step~0. The kept function on \(\Z/q^\rho\) is the pullback from
+\(\Z/q^{\rho_0}\), where \(\rho_0=k_1-m_*\ge\tilde\rho\ge\rho/2\)
+when \(\nu\le k_1\). In a shell reduced modulo \(H\) the latter
+inequality follows from \(D'<H\) and the definition of \(\nu\).
+After a move use \(k_1-t\) in place of \(k_1\), where
+\(t=j_A-\nu>0\) implies \(\nu\le k_1-t\).
+For a carry \(\kappa\) at the left edge let
+\(u_0=u\bmod q^{\rho_0}\), \(h_1=\lfloor h/q^{m_*}\rfloor\).
+The second short word is exactly
+\[
+\bigl(q^\rho-1-((u+h_1+\kappa)\bmod q^\rho)\bigr)\bmod q^{\rho_0}
+=q^{\rho_0}-1-((u_0+h_1+\kappa)\bmod q^{\rho_0}).
+\]
+Its top state, like the first word's, is the true external
+state at the physical truncation. Thus a Gowers exponent for the
+clipped word
+gives half that exponent in the prescribed group. All other
+errors and the averaging over moduli are as in
+\cite[Appendix A.2]{IV}. The right side after the first difference
+is uniform in the real twist, so the supremum in that frequency
+can stand inside the sum over moduli. This includes the exact
+truncation at equality \(\lambda=k_1\).
+
+For the small moduli of the lower anchor, split \(u\bmod H\)
+at \(k_1-\rho\) in the Fourier coefficient of \(L\). For each
+fixed low remainder both boundary states into the top word and
+the entering carry are fixed or supplied as endpoint factors.
+The inner Fourier coefficient on \(\Z/q^\rho\) is bounded by
+the \(U^2\) estimate of Lemma~\ref{l:cut}. The average over the
+low remainders thus gives the same bound for \(\|\widehat L\|_\infty\).
+The rest of \cite[Lemma 3.93]{IV} is unchanged, since the average
+over the true step \(Q\) uses
+\(\sum_{Q\sim D}\gcd(Q,H)\ll D\tau(H)\).
+For the small moduli of the high anchor one uses the whole band
+and \cite[Proposition 4.57(i)]{IV}. These estimates permit the
+same completions in the original progressions, with arbitrary
+physical cutoffs.
+
+We check the physical ranges used to select the inputs. Use
+\(\delta=.005\), \(0<e\le\min(\delta/100,s_0/40)\),
+\(\xi_0=8e\), \(c_0=4e\), and the upper band with endpoints
+\((1-\delta/2)K,(1-5e)K\), as in \cite[Section 3.14]{IV}
+and \cite[Section 2]{dense}. On the high-band branch the move
+is to the actual \(j_N\) of Proposition 3.91, with an actual
+left width at least \(e^2K/3300\) in Type II and the upper
+extension at most \(eK/1500+O(1)\). The moved references exceed
+\(q^{2eK-O(1)}\) for Type II. The Type I threshold is
+\(Q_I=2^{20}qN^{1-3\delta/4}\); the long-modulus moved reference
+is between constant multiples of \(N^{5e}\) and \(N^{\delta/2}\).
+Each chosen window has a fixed positive proportion of \(K\)
+mixing positions. Minus at most two in its value loses only
+\(O(1)\) mixing positions. Thus \eqref{eq:window} gives the
+same form of exponential hypothesis, with new constants but
+with the same anchor and left widths. In the Type I and Type II
+parameter choices the Gowers exponent affects only the right
+extension of the window. Equations \eqref{eq:move} and the
+fixed-shift estimate apply at these references.
+
+On the lower anchored branch take the \(r_*\), \(u_*\), and
+\(J_*\) of \cite[Proposition 3.94]{IV}, with
+\[
+u_*=\min(c_0,\xi_0)/16,\quad J_*=\lceil12/u_*+5\rceil,
+\quad r_*=\min(c_0/8,e^2/40000,u_*/[64(J_*+2)]).
+\]
+An anchor with mass \(sK\) in the last \(\lfloor r_*K/2\rfloor\)
+positions below \(k_1\) uses the actual moved pair at
+\(j_A=k_1-\lfloor sK/4\rfloor\), or its natural windows when
+the slope is already in range. By Lemma 3.92 of Part IV these
+contain at least \(3sK/4-O(1)\) mixing positions. The natural
+above-mask windows, clipped at \(k_1\), contain the same anchor
+block. In Type I use \(Q_I=2^{20}qN^{1-\delta+\xi_0/2}\).
+For the large ordinary shells the moved reference is at least
+\(q^{\xi_0K-O(1)}\); for shells reduced modulo \(H\) it is at
+least \(q^{(\xi_0/2-u_*)K-O(1)}\) after excluding the original
+small-residue tail of relative size \(O(q^{-u_*K})\). For
+\(D\le q^{4u_*K}\) the ratio \(H/(H'/D)\) is at most
+\(q^{-(\xi_0-4u_*)K}\), which is the small-shell estimate just
+proved. Throughout, \(k_2-k_1\ge\xi_0K\),
+\(k_2\ge(1-\delta+\xi_0)K\), and the same slopes and factorizations
+are used as in the three ranges of Proposition 3.42. In particular
+their slopes have size at most \(16\max(AD,D^2x^{2e})\) on the
+factorable families and obey the original separation from \(H'\).
+
+For clarity on the power budget, take the minimum of the
+constants \(c_{\phi,\psi,k}\) in \eqref{eq:window} over
+\(2\le k\le\max(1300e^{-2}+2,J_*+2)\).
+After halving to absorb the polynomial endpoint costs, use a
+Gowers exponent at most a fixed positive multiple of \(s\),
+and halve again for a clipped window when needed. The Type I
+and above-mask Type II estimates then give positive power
+exponents \(c_I,\eta_T\) before the sparsity of the stretch is
+chosen. If the stretch has at most \(\sigma K\) mixing positions,
+it has at most \(2\sigma K+2\) segments. By \eqref{eq:gamma},
+\(\Gamma\le q^{(O_{q,R,b}(\sigma\log(2/\sigma))+o(1))K}\).
+Choose \(\sigma\) small enough that
+\(\Gamma\le N^{c_I/2}\) and
+\(\Gamma^2\le N^{(1-3e)\eta_T/2}\) for large \(N\).
+Type I uses one mask coefficient sum and Type II uses two.
+Thus both keep a positive power saving. The cutoff expansions,
+exceptional divisor bounds and Perron factors of the signed
+sieve still cost only their original powers or logarithms.
+
+Finally apply the finite threshold selection of
+\cite[Lemma 3.95]{IV}. It takes the sparsity function just
+obtained as input and supplies either the high band or a
+single lower anchor with its sparse upper stretch. The discarded
+end strips contain at most \(9eK+O(1)\) positions. The analytic
+estimates just proved therefore apply uniformly whenever the
+global mixing mass is at least \(s_0K\). Interchanging the
+roles of \(\phi\) and \(\psi\) gives the other physical orientation.
+The swapped diagonal is the complement of the original one,
+so its slope is \(-\lambda\) and the same hypothesis holds.
+The reduction of \cite[Lemma 3.90]{IV} to Part II's Theorems
+8.4 and 8.5 uses only the Type I and II bounds, the original
+weights and the fixed margins verified there. For the prime
+sum \(D=N^{1/2-\delta}\), the permitted nontrivial split uses
+\(D^2\le x^{1-3e}/q\) and \(D\le A^2x^{-4e}\) at
+\(x>N^{1-3e}\), \(A\ge N^{1/3-\delta/2-3e}\).
+Furthermore
+\(D_{\rm out}=\min(Ax^{-2e},D)\ge N^{1/3-\delta}\).
+For the switched sums, \(A\ge N^{1/3-\delta}/2\) and
+\(N^{1/2-2\delta}\le x^{1/2-3e/2}q^{-1/2}\).
+These inequalities are consequences of \(e\le\delta/100\),
+with fixed margins for large \(N\). Hence the reduction gives
+\((L_a^N),(L_b^N)\) with the original prime and switched levels.
+This proves Theorem~\ref{t:dense}.
+
+\section{Application to the two Rudin--Shapiro signs}
+
+The table is \(\phi(a,b)=ab/2\) in base two. It is not linear
+up to boundary, and
+\[
+\phi(a,b)+\phi(1-a,1-b)\equiv \tfrac12+\tfrac{b-a}2\pmod1.
+\]
+Consequently the dense signed theorem applies to \(r(n)r(N-n)\).
+The two single phases have their signed bounds by
+\cite[Proposition 4]{memory}. In the expansion of
+\(\mathbf1[r(p)=\epsilon_1]\mathbf1[r(N-p)=\epsilon_2]\)
+the constant coefficient is \(1/4\). Use
+\cite[Proposition 3.24]{IV} with \(g=1,\sigma=1/4\), and its
+odd unit class, to get the positive lower bound on all targets
+of fixed positive change rate. In the complementary range use
+the small-change theorem of \cite[Corollary 3]{sparse}. Its
+threshold is \(\nu\log_2 N\) changes for some fixed \(\nu>0\),
+and its seven-bit support calculation gives a fixed positive bulk
+integer mass for each sign pair. Choose \(s_0=\nu/2\) in the
+dense result, since \(K\le2\log_2N\) for \(N\ge2\).
+Every sufficiently large even target falls in one
+of the two ranges, proving Theorem~\ref{t:RS}.
+
+\begin{thebibliography}{9}
+\bibitem{II} Z. Shen, \emph{The Goldbach problem for automatic
+sequences II: Chen's theorem}, version 2.0.2, 2026.
+\bibitem{IV} Z. Shen, \emph{The Goldbach problem for automatic
+sequences IV: Chen's theorem with conditions on both summands},
+version 1.5.0, 2026.
+\bibitem{dense} \emph{Dense mixing at arbitrary positions in the
+two-sided Chen estimate}, research note v1.67, 2026.
+\bibitem{memory} Z. Shen, \emph{Chen representations with
+finite-memory digit conditions}, research note v1.91, 2026.
+\bibitem{sparse} Z. Shen, \emph{Finite-memory Chen representations
+across several extreme runs}, research note v1.93, 2026.
+\end{thebibliography}
+\end{document}

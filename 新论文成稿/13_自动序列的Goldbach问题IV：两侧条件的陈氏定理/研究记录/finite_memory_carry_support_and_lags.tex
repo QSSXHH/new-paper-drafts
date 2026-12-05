@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{2em}
+\title{Finite-memory support across extreme runs and four prescribed lag parities}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For finite-memory statistics of two complementary integers, the
+normalised transfer across a constant extreme-digit run has an
+explicit dichotomy. A supported transition has uniformly positive
+weight or is realised by one forced word. An exact minimum cost
+computed on the true carry states consequently determines the
+exponential size of any supported class, with physical interval
+and unit restrictions. Conditioning on the real endpoint states
+also lets the sparse Chen sieve use the mass with small total
+cost. As an application, simultaneous binary lag-one and lag-two
+parities can be prescribed on both summands of a Chen
+representation of every sufficiently large even integer.
+\end{abstract}
+
+\section{The support criterion}
+
+Fix a base \(q\ge2\), finite abelian groups \(G_1,G_2\), and
+tables \(\Phi,\Psi\) of common memory \(R\), with values in
+these groups, normalised to vanish on the all-zero word. Use
+\(A_\Phi(x)=\sum_{j\ge0}\Phi(x_j,\ldots,x_{j+R})\) and
+\(A_\Psi(y)\) with zero padding above. Put \(W=q(q-1)\). For a
+target \(N<q^K\) of length \(K\), a physical integer interval
+\(I\subseteq[0,N]\) and a group value \(\boldsymbol a\), let
+\[
+D(I,\boldsymbol a)=
+\#\{x\in I:(x(N-x),W)=1,\ 
+ (A_\Phi(x),A_\Psi(N-x))=\boldsymbol a\}.
+\]
+Partition the target word into \(r\) pieces, either runs of
+zeros or of \(q-1\)'s, or arbitrary words of total length \(B\).
+The statistic is evaluated on the true digits in \(y=N-x\).
+
+To describe the cost, cover \(I\) disjointly by maximal
+base-\(q\) prefix cells. There are at most \(2q(K+1)\) of
+them, as at each depth one keeps the at most two partial cells
+meeting an endpoint and collects their complete children.
+A cell with \(u\) prescribed high digits
+costs \(u\). Read its free low digits in the order from least to
+most significant, retaining the true borrow, the last \(R\)
+digits of each summand, the group labels and \(x\bmod(q-1)\).
+Read the first \(\max(1,R)\) free digits individually, and
+enforce the unit condition at the lowest digit. Use separate
+steps for the arbitrary word digits. At each remaining complete
+or clipped extreme run of length \(\ell\), allow precisely the
+positive transitions of its exact transfer matrix.
+
+The stable borrow is \(1\) on a zero run and \(0\) on a run of
+\(q-1\)'s. A transition from an unstable input costs \(\ell\)
+if its exit is unstable, or if its exit is stable and its last
+\(R\) digits on the two summands are not complementary.
+Every other run transition has zero cost. The forced high word
+is read with its actual borrow. An admissible path ends with
+zero borrow and the desired labels and units. Let \(L_*\) be
+the least total cost among these paths and all prefix cells.
+If there is no admissible path put \(L_*=\infty\).
+
+\begin{theorem}\label{t:mass}
+For constants \(C\) depending only on the fixed tables and base,
+one has \(D=0\) exactly when \(L_*=\infty\). Otherwise
+\begin{equation}\label{eq:sand}
+q^{K-L_*-C(B+r+1)}\ \le\ D(I,\boldsymbol a)\
+\le\ 2q(K+1)q^{K-L_*+C(B+r+1)} .
+\end{equation}
+The entries and their support can be calculated using integer
+matrix powers and the minimum using addition of costs along the
+path. More precisely, an admissible path of total cost \(L\)
+has probability \(q^{-L}\) times a coefficient in
+\([q^{-C(B+r+1)},1]\) under a uniform \(K\)-digit input.
+\end{theorem}
+
+The bound identifies the exponential size when \(B+r=o(K)\).
+The terminal memory, including on a run that has just switched
+to its stable borrow, is part of the test.
+
+\section{The extreme-run matrices}
+
+Write \(y=N-x\) with borrows \(b_i\) entering position \(i\).
+For target digit \(d\) and input digit \(a\), the next borrow
+and the second digit are
+\begin{equation}\label{eq:carry}
+b'=\one[a+b>d],\qquad a'=d-a-b+qb'.
+\end{equation}
+Once at least \(R\) digits have been read, write the state as
+\((b,v,w,g)\), with \(v,w\) the last \(R\) digits (in increasing
+position order) and \(g\in\widetilde G=G_1\times G_2\times
+\Z/(q-1)\). Append \(a,a'\) and add the corresponding table
+labels. Since \(q\equiv1\bmod(q-1)\), the last group coordinate
+increments by \(a\). For the first \(R\) digits add no table
+label before the first complete window. At the actual top,
+enforce \(b_K=0\) and add the last \(R\) labels using fixed zero
+padding. Lowest-digit units and the final residue check imply
+the \(W\)-unit condition. A forced word is a deterministic map
+with probability \(q^{-u}\).
+
+\begin{lemma}\label{l:run}
+For an extreme run of length \(\ell\), every supported charged
+transition has weight exactly \(q^{-\ell}\). Every supported
+transition of zero cost has weight at least \(q^{-C_*}\), where
+\(C_*\) depends only on \(q,R,\widetilde G\).
+\end{lemma}
+
+\begin{proof}
+On entering the stable borrow one has \(a'=q-1-a\) and this
+borrow persists. After \(R\) such digits the two histories are
+complementary. On that set the pair is determined by one
+history \(v\) and a group element \(g\). The increment for
+appending \(a\) is
+\[
+A(v,a)=(\Phi(v,a),\Psi(\overline v,q-1-a),a).
+\]
+Put \(\zeta=A(0^R,0)\) and first subtract \(\zeta\) per step.
+The resulting graph on \((v,g)\) is a labelled de Bruijn
+graph lifted to the finite group. It is doubly stochastic
+after normalising by \(q\). Indeed, for each prescribed new
+history there are \(q\) choices of the deleted digit and the old
+group element is then uniquely determined. For \(R=0\) the
+same claim follows by counting one predecessor per digit.
+
+There are no edges between distinct strongly connected
+components. To see this, a source component in the condensation
+graph has total incoming flow equal to its outgoing flow by
+double stochasticity, and then remove it and iterate. Each
+component has a state with history \(0^R\), reached by appending
+zeros, and there is a loop there after subtracting \(\zeta\).
+Let \(S=q^R|\widetilde G|\). Every pair of vertices in the same
+component can be connected in exactly \(2S\) steps by going
+through such a loop and padding the path there. Hence that
+entry of the \(2S\)-step matrix is at least \(q^{-2S}\).
+For a longer time the same lower bound follows by writing the
+matrix power as the \(2S\)-step power times the remaining
+power, whose column sums within the component are one.
+Undoing the drift means testing the end label after subtracting
+\(j\zeta\) for \(j\) steps. These are exact support and weight
+statements. In particular the normalised chain mixes
+exponentially to uniform measure within each component, by
+splitting its \(2S\)-step matrix into a positive multiple of
+the uniform transition and a doubly stochastic remainder.
+
+For an unstable entry on target digit \(d=0\) or \(q-1\), exactly
+one choice, \(a=d\), leaves the borrow unstable. Then \(a'=d\).
+The first different digit switches to the stable borrow.
+That switch digit is itself noncomplementary, since the sum of
+the two digits is \(q\) or \(q-2\). Thus at an unstable exit the
+whole run was forced. At a stable exit with noncomplementary
+final histories the switch occurred in the last \(R\) digits.
+All earlier digits were forced, and the final history \(v\)
+specifies every remaining input digit. In both cases there
+is one input word for a supported transition. This also holds
+when the run length is at most \(R\), since the history then
+contains the entire run.
+
+It remains to consider an unstable entry and a stable exit
+with complementary final histories. Fix one supporting word,
+let \(j\) denote its delay before switching, and retain its
+switch digit and the first \(R\) subsequent digits of that word.
+Those \(R\) digits exist because the switch digit is
+noncomplementary. After \(R\) delayed digits the unstable
+histories are \(d^R,d^R\), with per-step group increment
+\(\eta_d=(\Phi(d^{R+1}),\Psi(d^{R+1}),d)\).
+If \(j\ge R\), replace \(j\) by its representative
+\(j'\in[R,R+E-1]\) modulo \(E\), where \(E\) is the exponent
+of \(\widetilde G\). When \(j<R\), keep \(j\). This does not
+change the histories and changes the group argument by
+\(-(j-j')\eta_d\). The new stable suffix is longer by \(j-j'\)
+and its drift change is \((j-j')\zeta\). The two changes
+cancel in the group because \(E(\eta_d-\zeta)=0\). The
+normalised starting and ending states of the shortened-delay
+construction are obtained from the original pair by the
+same group translation. They lie in the same component of
+the normalised graph. If \(\ell\ge 2R+E+2S+2\), the remaining stable suffix
+has length at least \(2S\), so its matching probability is at
+least \(q^{-2S}\). The chosen prefix has bounded length. Shorter
+runs are covered by the weight of one supporting word. An
+initially stable entry uses only the warm-up of \(R\) digits
+followed by the same component argument. This proves the lemma
+with, for example, \(C_*=2R+E+2S+2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:mass}]
+The input digit at each step is uniform and independent before
+conditioning. Read the initial low digits, and read every
+nonextreme word digit separately. These steps have positive
+entry weights between \(q^{-1}\) and \(1\), including a unit
+restriction if it is imposed there. Process the frozen high
+suffix deterministically, with weight \(q^{-u}\). If a cell
+freezes the lowest digit or part of the initial memory, perform
+those same restrictions during its deterministic reading.
+Clipping the target runs at the first and last free positions
+changes the count of pieces by a bounded amount. Multiplying
+the exact weights on the path and using Lemma~\ref{l:run} gives
+the coefficient assertion. In each cell, the number of choices
+of boundary states is at most \(q^{C(B+r+1)}\), since the state
+space is fixed and the entire high word is deterministic.
+Sum over the admissible paths and over the prefix cells, and use
+one path of minimum cost for the lower bound. All support
+decisions are exact: for a run use the support of \(P_d^\ell\)
+from \eqref{eq:carry}, for example by squaring its Boolean
+matrix. For the full count the same calculation uses the
+integer matrices \(qP_d\).
+\end{proof}
+
+The forced entry occurs inside the physical bulk. For instance
+in base two let \(U=2^L\) and \(N=4U+2\). Prescribe the low two
+digits of \(x\) to be \(01\) in most-significant-first notation
+and its high word above position \(L-1\) to be \(2\). The long
+zero run starts at position \(2\) with unstable borrow. Requiring
+stable exit with the last digits \(x_{L-1}=y_{L-1}=1\) forces
+the switch to occur at its last position. Its entry weight
+is exactly \(2^{-(L-2)}\) and is realised by
+\((x,y)=(5U/2+1,3U/2+1)\), both odd. The whole high cell for
+\(x\) lies inside \([N/4,3N/4]\). This shows the necessity
+of the memory test in the run transfer even when the borrow
+exits stable. The sharp example conditions on these real
+interior endpoint data.
+
+\section{Relative mass in the sparse Chen sieve}
+
+Let \(D_{\le\alpha K}\) denote the contribution to the exact
+count from admissible paths whose cost is at most \(\alpha K\).
+The paths include their physical prefix cell, and are counted
+with their actual probabilities, so each integer occurs once.
+
+\begin{theorem}\label{t:rel}
+Fix \(c\in(0,1/2)\). There exist \(\rho,\alpha>0\) such that
+if \(N\) is sufficiently large and even, \(I\subseteq
+[cN,(1-c)N]\) is a physical interval and \(B+r\le\rho K\),
+then the number of representations
+\[
+ N=p+n,\quad p\in I,\quad p\ {\rm prime},\quad
+ \Omega(n)\le2,\quad (pn,W)=1,\quad
+ (A_\Phi(p),A_\Psi(n))=\boldsymbol a
+\]
+is \(\gg D_{\le\alpha K}/(\log N)^2\).
+The constants are uniform in the target, interval, partition
+and output. In particular, if \(L_*\le \alpha K/2\), then after
+reducing \(\rho\) once the lower bound is
+\(\gg D(I,\boldsymbol a)/(\log N)^2\).
+\end{theorem}
+
+\begin{proof}
+Condition on a full admissible path through the boundary states,
+including the group labels. The choices in the disjoint runs
+are independent under this conditioning. On every uncharged
+run the conditional probability that an unstable-entry delay
+lasts at least \(j\) is at most
+\(\min(1,q^{C_*-j})\), by the required prefix of \(j\) extreme
+digits and Lemma~\ref{l:run}. The delay on a stable entry is
+zero. Therefore \(\E(q^{\mathrm{delay}/2})\le C'\) uniformly.
+The sum of the delays of uncharged runs exceeds \(\tau K\)
+with conditional probability at most \((C')^{r+O(1)}
+q^{-\tau K/2}\), hence at most \(q^{-\tau K/4}\) once \(\rho\)
+is sufficiently small in terms of a fixed \(\tau>0\).
+This estimate applies to each individual conditioned path,
+including those of small probability.
+
+For the remaining inputs use the true carry boxes of
+\cite[Section 2]{sparse}. Record the prescribed high prefix,
+all arbitrary positions, each entire charged run, the delays
+and first transition digits in the uncharged runs, and the
+fixed-width neighbours needed for memory. Freeze also the
+last \(R\) digits at each run and arbitrary-word boundary,
+and the first \(\max(1,R)\) low digits. The refinements are
+disjoint and determine the carry paths and the two endpoint
+histories at each boundary. The charge is constant on a
+refinement. Group labels at intermediate boundaries may vary
+as free digits vary, since they are not used in the charge.
+The total number of fixed digits is at most
+\(C_0(B+r+1+\alpha K+\tau K)\) with \(C_0\) depending only on
+the fixed data. Thus these genuine boxes retain at least a
+fraction \(1-q^{-\tau K/4}\) of \(D_{\le\alpha K}\).
+
+Choose \(\alpha,\tau,\rho\) small enough for the box budget
+of \cite[Lemma 2]{sparse}. On each box the full pair of output
+statistics is the single finite-memory statistic of its
+complemented joint table, plus a fixed constant, as in
+\cite[equation (4)]{sparse}. Split into the strictly eligible
+classes modulo \(q-1\). The box lemma gives the stated lower
+bound relative to the actual supported mass in each such box.
+Their physical disjointness permits addition. This proves the
+first assertion. The weight of all paths above \(\alpha K\)
+is at most
+\(2q(K+1)q^{-\alpha K+C(B+r+1)}\) by the same upper bound as
+in \eqref{eq:sand}. When \(L_*\le\alpha K/2\), comparison to
+the lower bound in \eqref{eq:sand} shows that this is
+\(o(D/q^K)\) for sufficiently small \(\rho\).
+\end{proof}
+
+\section{Two lags on both summands}
+
+Put \(R_j(x)=\sum_{i\ge0}x_ix_{i+j}\pmod2\) for binary digits
+and \(j=1,2\).
+
+\begin{theorem}\label{t:lags}
+Every sufficiently large even \(N\) has
+\(\gg N/(\log N)^2\) Chen representations in each prescribed
+value of
+\[
+(R_1(p),R_2(p),R_1(N-p),R_2(N-p))\in\mathbb F_2^4.
+\]
+\end{theorem}
+
+We first give the exact integer certificate. An odd input has
+first bit \(x_0=1\). On an even target, for each prefix of its
+11 lowest bits there is one common terminal state
+\((b,x_9x_{10},y_9y_{10})\) with all 16 low output vectors.
+The recurrence of the certificate uses a support set
+\(S_{b,v,w}\subseteq\mathbb F_2^4\) for each of the 32 states.
+Start with zero histories and the singleton zero vector. At
+target bit \(d\), for each input bit \(a\), compute \(a',b'\)
+by \eqref{eq:carry}. For
+\(v=(v_0,v_1)\), \(w=(w_0,w_1)\) ordered from older to newer,
+add the vector \((av_1,av_0,a'w_1,a'w_0)\) and replace
+\(v,w\) by \((v_1,a),(w_1,a')\). Use only \(a=1\) at the
+first bit. The recurrence counts the lag terms whose higher
+index has already been read, with no spurious contribution
+from its initial zero history. Once one state supports every
+vector, extending by any one target bit preserves that
+property, by taking a fixed next input digit for that state.
+Tracking the remaining target prefixes by length gives
+\[
+\begin{array}{c|rrrrrrrrrrr}
+\text{length}&1&2&3&4&5&6&7&8&9&10&11\\ \hline
+\text{still without a full state}&1&2&4&8&16&32&64&119&99&5&0 .
+\end{array}
+\]
+For completeness, the recurrence can be run as follows, with
+group elements indexed by four-bit integers.
+\begin{verbatim}
+def push(S, d, choices):
+    T = {}
+    for (b, v, w), values in S.items():
+        for a in choices:
+            k = int(a+b > d)
+            z = d-a-b+2*k
+            h = a*(v>>1) + 2*a*(v&1) + 4*z*(w>>1) + 8*z*(w&1)
+            state = k, (v>>1)+2*a, (w>>1)+2*z
+            T.setdefault(state, set()).update(g^h for g in values)
+    return T
+bad = [push({(0,0,0): {0}}, 0, (1,))]
+counts = []
+for width in range(1, 12):
+    counts.append(len(bad))
+    if width < 11:
+        next_bad = []
+        for S in bad:
+            for d in (0,1):
+                T = push(S,d,(0,1))
+                if all(len(v)<16 for v in T.values()):
+                    next_bad.append(T)
+        bad = next_bad
+assert counts == [1,2,4,8,16,32,64,119,99,5,0]
+\end{verbatim}
+The two end histories and the borrow are shared for the 16
+choices. Thus for any fixed high part of \(x\) in a fixed
+central interval, its \(y\) high part and all cross-cut lag
+contributions are the same across the choices. All 16 full
+outputs have strictly unit integer mass \(\gg N\) in a fixed
+physical bulk interval.
+
+\begin{proof}[Proof of Theorem~\ref{t:lags}]
+The preceding integer mass and \cite[Theorem 1]{sparse} give
+the conclusion for all targets with sufficiently small fixed
+proportion of binary changes. If \(\rho_{\rm sp}K\) is its
+permitted run count, take \(s_0=\rho_{\rm sp}/2\). A target
+with at most \(s_0K\) changes has at most \(s_0K+1\) runs,
+and the dense argument applies above \(s_0K\).
+Expand the four parity constraints in characters, with
+constant coefficient \(1/16\).
+
+The six nontrivial one-track phases are covered by
+\cite[Proposition 4]{one}, in the two leg assignments. For its
+fixed guard \(2^2=4\), split the odd class into its two classes
+modulo \(4\). Since \(N\) is even, both operands are units in
+each resulting guard and the two switched supports are
+unchanged. For both tracks write the two frequency vectors
+\(t,s\in\mathbb F_2^2\). For the three \(t=s\ne0\),
+the diagonal table is linear up to boundary. For each lag \(j\),
+the sum of the two complementary terms in \(\mathbb F_2\) is
+\[
+a_0a_j+(1-a_0)(1-a_j)=1+a_0+a_j.
+\]
+The internal sum of the last two terms telescopes to boundary
+digits. The individual phase is non-linear up to boundary
+by the mixed difference at its largest active lag.
+Apply the dense finite-memory estimate \cite[Theorem 1]{dense}
+to this character.
+
+For the six ordered pairs with \(t,s\) nonzero and different, the largest nonzero lag
+in \(t+s\) gives a nonzero mixed difference in the diagonal
+table, so the pair satisfies the uniform window bound
+\cite[Theorem 4.28(i), Corollary 4.9]{IV}. By the uniform case
+of \cite[Lemma 4.55(i)]{IV}, this gives its hypothesis
+\(\mathrm H_N\), so the signed cross-term inputs of
+\cite[Proposition 4.59]{IV} apply with \(M=1\) and the odd class.
+The orientation is \((p,N-p)\) in the prime sum and \((N-m,m)\)
+in each of the two switched sums. Apply
+\cite[Proposition 3.24]{IV} with \(\sigma=1/16\) to get the
+positive lower bound at these densities. The two ranges
+together cover every sufficiently large even target.
+\end{proof}
+
+For context, Mauduit and Rivat \cite[Theorem 3]{MR} treat fixed
+lag products on one integer in prime and M\"obius sums, and
+Hanna \cite{Hanna} treats more general block-additive patterns
+on one prime. The use here of the finite-memory criterion in
+Part IV concerns two complementary integers and the two signed
+Chen switchings. Part IV's Corollary 4.9 allows overlapping
+binary parity lags under its mixing-window hypothesis. The
+fixed-prefix support and the two covering estimates above give
+the all-target claim for the common lags \(1,2\).
+
+\begin{thebibliography}{9}
+\bibitem{IV} Z. Shen, \emph{The Goldbach problem for automatic
+sequences IV: Chen's theorem with conditions on both summands},
+version 1.5.0, 2026.
+\bibitem{sparse} Z. Shen, \emph{Finite-memory Chen representations
+across several extreme runs}, research note v1.93, 2026.
+\bibitem{dense} Z. Shen, \emph{Dense finite-memory windows in the
+two-sided Chen sieve}, research note v1.94, 2026.
+\bibitem{one} Z. Shen, \emph{Chen representations with
+finite-memory digit conditions}, research note v1.91, 2026.
+\bibitem{MR} C. Mauduit and J. Rivat, \emph{Prime numbers along
+Rudin--Shapiro sequences},
+\href{https://doi.org/10.4171/JEMS/566}{J. Eur. Math. Soc. 17 (2015)}.
+\bibitem{Hanna} G. Hanna, \emph{Sur les occurrences des mots
+dans les nombres premiers},
+\href{https://doi.org/10.4064/aa8337-8-2016}{Acta Arith. 178 (2017)}.
+\end{thebibliography}
+\end{document}

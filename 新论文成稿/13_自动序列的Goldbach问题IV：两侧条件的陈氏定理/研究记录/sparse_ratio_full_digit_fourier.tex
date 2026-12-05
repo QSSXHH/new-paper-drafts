@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\env}{\mathrm{env}}
+\title{Fourier cancellation of full digit words from sparse ratios}
+\author{Research continuation for Article 13}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The ratio of the two short factors in the fixed-target mixed-base
+sieve need not be uniform over the full digital period.
+A bound for its short initial residues suffices to prove a
+power-saving bound for the average largest Fourier coefficient
+of the full digital word. The argument takes a true pair of
+high lifts in each fixed low residue and uses a prescribed
+difference in the digit carry matrix. At the sieve parameters
+considered here it covers the full active period \(X^{.982}\).
+\end{abstract}
+
+\paragraph{Setting.}
+Let \(q,\widetilde q\ge2\) be fixed coprime bases,
+\(C=q\widetilde q\), and \(\e(t)=\exp(2\pi i t)\).
+Keep a fixed even integer \(N\), the original boxes
+\(a,a'=a+rs\asymp A=X^{.330}\), \(r\asymp R=X^{.328}\),
+with \(s\) on an interval of length \(O(U)\), \(U=X^{.002}\).
+The unit conditions include \((a,r)=1\) and
+\((raa',q\widetilde q)=1\).
+On a fixed unit guard \(b=\beta+Cy\), the two arguments of
+the active digit word are \(w_a=c+\varepsilon ab\)
+and \(w_{a'}=c+\varepsilon a'b\), with either
+\((c,\varepsilon)=(0,1)\) or \((N,-1)\).
+Both original sieve congruences \(ab\equiv N\bmod re\)
+and \(a'b\equiv N\bmod re'\) remain available.
+The average denoted by \(\E^\env\) is normalized by the
+original dyadic box sizes. It allows restriction to the
+actual sieve support and multiplication by bounded weights.
+
+Let \(Q=q^j=Q_0Q_1\) with
+\(Q_0=q^{\lceil j/2\rceil}\) and \(Q_1=q^{\lfloor j/2\rfloor}\).
+Write \(f_Q(x)=\e(\vartheta s_q(x\bmod Q))\) with
+\(\operatorname{dist}((q-1)\vartheta,\Z)>0\) fixed.
+Set \(d_0=w_a\bmod q\), \(d_*=d_0-c\) and
+\(\rho=a'/a\bmod qQ\). In the coordinate
+\(x=\lfloor w_a/q\rfloor\bmod Q\), the active two-line word is
+\[
+  \Omega(x)=f_Q(x)\overline{f_Q(\rho x+
+                      \lfloor(\rho d_*+c)/q\rfloor)} .
+\]
+This identity retains the actual least digit and carry.
+The factor from the other base can be any bounded
+word of period \(P\) a power of \(\widetilde q\).
+Let \(F(y)\) denote the resulting product word, with Fourier
+coefficients normalized on the complete cycle of length \(QP\).
+
+\begin{theorem}\label{thm:digit}
+Let \(H=q^h\mid Q_1\), \(qQ_0H\ll AR\), and
+\(H,Q_0\ge X^{\eta_0}\) for some fixed \(\eta_0>0\).
+For each fixed \(k\ge2\) there is \(\kappa>0\) with
+\[
+  \E^\env_{r,a,s}\|\Omega\|_{U^k(\Z/Q)}^{2^k}
+  \ll H^{-\kappa}+U^{-1}
+       +\sum_{p\mid q}p^{-v_p(Q_0)}.
+\]
+In particular \(\E^\env\|\widehat F\|_\infty\ll X^{-\eta}\)
+for some fixed \(\eta>0\).
+One can take \(Q\asymp X^{.982}\) and \(H\asymp X^{.12}\).
+The lower \(Q_0\) word may also be any fixed bounded word.
+Fixed digit-by-digit factors of modulus at most one are
+allowed in the upper word if its first \(h\) positions contain a consecutive active
+block of length \(\gg\log X\).
+\end{theorem}
+
+\paragraph{Initial ratio classes.}
+For a unit \(\tau=r/a\bmod M\), fix one primitive pair
+\((a_*,r_*)\) realizing it. Every pair with the same ratio
+has \(a_*r-r_*a\in M\Z\), of magnitude \(O(AR)\).
+For each determinant value the solutions are on a line
+with primitive step \((a_*,r_*)\), so at most \(O(1)\)
+are in the box. This proves the fiber bound \(O(1+AR/M)\).
+In particular each ratio class has mass \(O(M^{-1})\)
+in the normalized box when \(M\ll AR\).
+Fixing \(a\bmod q\) further only reduces the mass and
+fixes \(d_0\). There are at most \(q\) such classes.
+
+Let \(L_0=qQ_0\) and \(M=L_0H\).
+Discard \(s=0\) and \(v_p(s)>v_p(Q_0)\) for any \(p\mid q\),
+at the cost of the last two terms in Theorem~\ref{thm:digit}.
+Write \(g=\gcd(s,M)=\gcd(s,L_0)\).
+In a fixed low residue \(\rho_0\bmod L_0\), write
+\(\rho=\rho_0+L_0 u\), \(u\bmod Q_1\).
+Let \(\nu_{\rho_0}(u)\) be the nonnegative original mass
+of this high lift and \(m_{\rho_0}\) its sum.
+Since \(\rho=1+s\tau\), every residue in the image
+modulo \(M\) has at most \(g\) preimages. Thus
+\begin{equation}
+ \max_{b\bmod H}\sum_{u\equiv b\bmod H}\nu_{\rho_0}(u)
+       \ll\frac{g}{L_0 H},
+ \qquad
+ \#\{\rho_0:m_{\rho_0}>0\}\le L_0/g.
+ \label{eq:mass}
+\end{equation}
+No distribution assumption modulo \(Q_1\) is used.
+
+\paragraph{Pairing the actual high lifts.}
+In the \(U^k\) cube, fix the low parts
+\(x_0,h_{i,0}\bmod Q_0\).
+Let \(l_\omega=x_0+\omega\cdot h_0\),
+\(z_\omega=x_1+\omega\cdot h_1\) be the low integer
+and high variable at a vertex.
+Retaining the true carries in the two lines, their
+high parts are
+\[
+ z_\omega+c_\omega,\qquad
+ \rho_0 z_\omega+u(q l_\omega+d_*)+c'_\omega \pmod{Q_1}.
+\]
+The constants depend on the low data. This formula
+uses \(Q_1\mid Q_0\) to eliminate the high--high product.
+Let \(z=(x_1,h_{1,1},\ldots,h_{k,1})\) and
+\(v=\rho_0^{-1}(q x_0+d_*,q h_{1,0},\ldots,q h_{k,0})\).
+The high product has form \(A(z)B(z+uv)\) with
+\(|A|,|B|\le1\) and \(A,B\) independent of \(u\).
+The first coordinate \(v_0\) is a unit.
+Translate \(z\) separately for each \(u\).
+Cauchy--Schwarz in uniform \(z\), followed by the Gowers
+Cauchy--Schwarz inequality on the first-line cube, gives
+\begin{align}
+ \left|\sum_u\nu_{\rho_0}(u)\E_z A(z)B(z+uv)\right|^2
+ &\le \E_z\left|\sum_u\nu_{\rho_0}(u)A(z-uv)\right|^2 \notag\\
+ &\le \sum_{u,u'}\nu_{\rho_0}(u)\nu_{\rho_0}(u')
+       \|\Delta_{\pm v_0(u-u')} f_{\rm hi}\|_{U^k}.
+ \label{eq:cs}
+\end{align}
+In each pair the other vertices have their own difference
+directions fixed and their norms are at most one.
+The origin has the displayed difference. The shifts by
+\(c_\omega\) do not affect this inequality.
+The pair uses two original high lifts from the same low
+class, with their original nonnegative masses.
+
+\begin{lemma}[Fixed differences]\label{lem:fixed}
+There is a nonnegative function \(\Phi\bmod H\) satisfying
+\[
+         \|\Delta_d f_{\rm hi}\|_{U^k}\le\Phi(d\bmod H),
+           \quad d\bmod Q_1,
+        \qquad \E\Phi\ll H^{-\kappa_1}
+\]
+for some fixed \(\kappa_1>0\).
+\end{lemma}
+\begin{proof}
+The \(2^k\)-th power of the norm is the \(k+1\) dimensional
+cyclic cube with one fixed direction \(d\).
+The other \(k\) directions and the initial point contribute
+independent uniform digits. The carries of the vertices
+are bounded by \(k+1\). Each digit transfer has absolute
+row sums at most one. The final vector of carries is free
+because the norm uses the cyclic group.
+
+Choose \(r_0\) with \(q^{r_0}>k+1\).
+In a block of \(r_0+k+2\) prescribed difference digits,
+take \(r_0\) zeros followed by one and then zeros.
+Two free-input paths start with zero free digits in the
+prefix. Every incoming carry vector then reaches zero.
+For the remaining block, one path has the zero initial point
+and all \(k\) free directions zero. In the other use
+\[
+  h_i=q^i\ (1\le i\le k),\qquad
+  x=q^{k+1}-1-\sum_{i=1}^k q^i .
+\]
+Both paths have fixed difference one, the same incoming
+state and no outgoing carry.
+For a nonempty missing set \(D\subset\{0,\ldots,k\}\),
+the second path's corresponding vertex has digit sum
+\((k+1)(q-1)+1-|D|-(q-1)\min D\).
+For the full vertex it has digit sum one.
+Their alternating sum is \(\pm(q-1)\), since the sum at
+each fixed minimum below \(k\) cancels.
+The first path has alternating sum zero.
+Each of these paths has weight
+\(p_0=q^{-(k+1)(r_0+k+2)}\).
+Combining their contributions to the same final state makes
+the row sum at most \(1-p_0(2-|1+\e((q-1)\vartheta)|)<1\).
+
+Apply these blocks within the active initial \(h\) digits
+of the upper word. For every occurrence of the prescribed
+difference block the same contraction applies, regardless
+of the earlier carries and the subsequent digits.
+For a uniform difference residue modulo \(H\), independent
+blocks have a fixed positive probability of the pattern.
+Averaging the resulting geometric majorant, including the
+\(2^k\)-th root for the norm, proves the lemma.
+\end{proof}
+
+\paragraph{Relation to single-word estimates.}
+The Gowers uniformity theory for \(q\)-multiplicative
+sequences controls the full single word from its linear
+Fourier cancellation \cite{fankonieczny}. The argument
+above addresses the two-line word when the ratio of its
+two arguments ranges over a sparse measure. It uses
+only the short residues of the fixed difference that
+arises from the pairing.
+
+\paragraph{Conclusion.}
+For each \(u\), the mass for a prescribed low residue of
+\(\pm v_0(u-u')\) is at most \(C g/(L_0H)\)
+by \eqref{eq:mass}, since \(v_0\) is a unit.
+Using Lemma~\ref{lem:fixed} in \eqref{eq:cs} gives
+\(C H^{-\kappa_1} m_{\rho_0}g/L_0\).
+Take square roots and sum over the low fibers by
+Cauchy--Schwarz and \eqref{eq:mass}.
+The resulting bound is \(O(H^{-\kappa_1/2})\),
+uniform in the low cube data. Averaging these data
+and adding the discarded \(s\)'s proves the \(U^k\) estimate.
+For \(k=2\), \(\sup_\ell|\widehat\Omega(\ell)|\le
+\|\Omega\|_{U^2}\).
+The active affine coordinate is a permutation modulo \(Q\),
+and the other base tensors by the Chinese remainder theorem.
+This proves Theorem~\ref{thm:digit}.
+
+\paragraph{Use on the sieve row.}
+The estimate is uniform in the fixed target and in the
+original \(e,e'\) choices. It controls individual full-cycle
+coefficients. The actual common mod-\(r\) row has length
+\(T\asymp X^{.342}\). Taking absolute values of all
+coefficients in its geometric Fourier expansion pays
+\(1+dQP\log X/T\) on a true class modulo \(d\mid e'\).
+Even for one base this can cost \(X^{.640}\).
+A signed estimate combining the resonant coefficients is
+still required to control that complete short-row word.
+
+\begin{thebibliography}{1}
+\bibitem{fankonieczny} A. Fan and J. Konieczny,
+\href{https://doi.org/10.1112/blms.12245}{On uniformity of
+\(q\)-multiplicative sequences}, Bull. London Math. Soc. 51
+(2019), 466--488.
+\end{thebibliography}
+
+\end{document}

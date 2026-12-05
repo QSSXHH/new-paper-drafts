@@ -1,0 +1,1022 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{2em}
+\title{Chen representations with digit conditions in several coprime bases}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let finitely many pairwise coprime bases be fixed, and
+assign one digit-sum residue condition in each base to either
+summand. For every sufficiently large locally compatible even
+integer, Chen's representation contains the expected order
+of magnitude of pairs meeting all the assigned conditions.
+An elementary selection lemma gives comparable powers of
+all the bases with uniform separation of short linear
+combinations of their reciprocals. This lets us discard
+lower digit blocks on the actual doubly constrained CRT
+rows while prescribing high-word increments at one active
+coordinate. The method gives signed estimates at the original
+prime and switched sieve levels \(N^{.495}\) and \(N^{.49}\),
+including singleton inner factors and short Type I steps.
+\end{abstract}
+
+\section{Statements}
+
+Write \(\e(t)=e^{2\pi i t}\), \(s_q(n)\) for the base-\(q\)
+digit sum, and \(\Omega(n)\) for the number of prime factors
+counted with multiplicity. The bases \(q_1,\dots,q_k\ge2\)
+are fixed and pairwise coprime, with \(k\ge1\).
+
+\begin{theorem}\label{thm:chen}
+For each \(i\) fix a modulus \(m_i\ge1\), a digit-sum class
+\(b_i\bmod m_i\), and an assignment of that class to the
+prime summand or the other summand. Put
+\[
+  g_i=(q_i-1,m_i),\qquad
+  R=\operatorname{lcm}(2,q_1\cdots q_k,g_1,\dots,g_k).
+\]
+Suppose the even integer \(N\) has a class \(r\bmod R\) with
+\((r(N-r),R)=1\) such that
+\[
+ \begin{cases}
+  N-r\equiv b_i\pmod{g_i}&\text{for a prime-side condition},\\
+  r\equiv b_i\pmod{g_i}&\text{for the other side}.
+ \end{cases}
+\]
+For every sufficiently large such \(N\), the number of
+representations \(N=p+n\) in that class \(n\equiv r\pmod R\),
+with \(p\) prime, \(\Omega(n)\le2\), and all assigned
+digit-sum conditions, is \(\gg N/\log^2 N\).
+The constant is uniform in \(N,r\) for these fixed data.
+\end{theorem}
+
+For instance one can prescribe a binary parity on the prime
+and a compatible ternary residue on the other summand.
+The theorem also permits several bases on either side. For
+\(q_1=15,q_2=22\), \(m_1=28,m_2=42\), and \(b_1=b_2=1\)
+in this order, the guard is \(R=2310\).
+The compatible even targets are precisely those with
+\(N\equiv2\pmod7\) and \(N\not\equiv1\pmod3\). This follows
+by solving the fixed congruences modulo \(2,3,5,7,11\).
+As a finite check, \(500012=1093+61\cdot8179\), with
+\(s_{15}(1093)=29\) and \(s_{22}(61\cdot8179)=43\).
+One may additionally prescribe \(s_{49}(p)\equiv5\bmod32\),
+for which \(s_{49}(1093)=37\) and both legs still lie in
+compatible unit classes of the enlarged guard.
+
+We prove the following analytic inputs. Set
+\[
+ \delta=.005,\quad \varepsilon=\delta/100,\quad
+ v_0=10.5,\quad z=N^{1/v_0},\quad Y_0=N^{1/3-\delta},
+ \quad D_A=N^{.495},\quad D_B=N^{.49}.
+\]
+The two switched sets are
+\[
+ \mathcal R_2=\{p_1p_2p_3<N:z\le p_1<Y_0\le p_2\le p_3\},
+ \qquad
+ \mathcal R'_2=\{p_1p_2p_3<N:Y_0\le p_1\le p_2\le p_3\}.
+\]
+A weight \(\lambda\) on squarefree \(d\le D\) prime to \(RN\)
+is \((D,Y)\)-factorable if for every
+\(D_{\rm in}D_{\rm out}=D\), \(D_{\rm in}\ge1\) and
+\(D_{\rm out}\ge Y\), it has the expansion
+\[
+ \lambda(d)=\sum_{m_i m_o=d} c(m_i,m_o),\qquad
+ |c(m_i,m_o)|\ll\tau(m_i m_o)^C
+\]
+with \(m_i\le D_{\rm in},m_o\le D_{\rm out}\) and
+\((m_i,m_o)=1\). The coefficients may be complex. The exponent \(C\) is fixed. One may restrict the
+products to the support conditions on \(d\). The original
+joint factorability in \cite[Definition~4.1]{article04}
+uses \(C=1\). The proof below allows every fixed \(C\).
+
+Given fixed real angles \(\theta_i\), and \(u_i(m)=m\)
+or \(u_i(m)=N-m\) independently, let
+\[
+ F(m)=\prod_{i=1}^k\e(\theta_i s_{q_i}(u_i(m))),\qquad 0<m<N.
+\]
+An index is active if \((q_i-1)\theta_i\notin\Z\). In this
+terminology a product with no active index is constant on
+each fixed class of \(m\) modulo a guard containing its
+resonance denominators.
+
+\begin{theorem}\label{thm:inputs}
+Fix the bases, and a positive lower bound for the distance
+\(\norm{(q_i-1)\theta_i}\) to \(\Z\) at one active index.
+Let \(R\) be any fixed multiple of the product of the bases
+and let \(c_0\bmod R\) be a unit class. Then for some
+\(\eta>0\) the two estimates
+\begin{align}
+ \sup_{y\le N}\left|
+  \sum_d\lambda(d)\!
+   \sum_{\substack{p<y,\ p\equiv N\ (d)\\p\equiv c_0\ (R)}} F(p)
+ \right|&\ll N^{1-\eta},\label{eq:la}\\
+ \left|\sum_d\lambda(d)\!
+   \sum_{\substack{m\in\mathcal R,\ m\equiv N\ (d)\\m\equiv c_0\ (R)}} F(m)
+ \right|&\ll N^{1-\eta}\label{eq:lb}
+\end{align}
+hold for \((D_A,Y_0)\)-factorable and \((D_B,1)\)-factorable
+weights respectively, with \(\mathcal R=\mathcal R_2\) or
+\(\mathcal R'_2\). The bounds keep the signs of the joint
+coefficient \(c\) and are uniform in \(N\), the physical
+orientations and the unit guard.
+\end{theorem}
+
+\section{A selection lemma for several bases}
+
+\begin{lemma}\label{lem:levels}
+There are constants \(C_*,D_*>0\) depending only on the
+bases such that for all \(Z\ge1\) and all sufficiently
+large \(H\), some \(Z'\in[Z,ZH^{C_*}]\) has powers
+\(Q_i\) of \(q_i\) with \(Q_i\asymp Z'\) and
+\[
+   \left|\sum_{i=1}^k h_i/Q_i\right|
+      \gg (Z'H^{D_*})^{-1}
+   \qquad(0<\max_i|h_i|\le H).
+\]
+\end{lemma}
+
+\begin{proof}
+Take \(k\) successive trial scales \(Z_j=ZH^{C_j}\),
+\(0\le j<k\), \(C_0=0\), and let \(Q_i(j)\) be the
+first power of \(q_i\) at least \(Z_j\).
+Choose the increasing constants \(C_j\) below.
+Write \(R_{ij}=Q_i(j)/Q_i(0)\), an integer power of \(q_i\)
+of size \(\asymp H^{C_j}\) for each \(i\).
+If trial \(j\) fails at tolerance \(H^{-D_*}/Z_j\),
+choose a nonzero vector \(h^{(j)}\) of height at most \(H\).
+Let \(u_i=Z/Q_i(0)\asymp1\) and put
+\[
+ w^{(j)}=\left(\prod_i R_{ij}\right)
+             \left(h_i^{(j)}/R_{ij}\right)_{i=1}^k .
+\]
+This is an integer vector of height \(O(H^{1+kC_j})\),
+with \(|u\cdot w^{(j)}|\ll H^{kC_j-D_*}\).
+Choose \(D_*\) after all \(C_j\), sufficiently large that
+the span of any subset of such vectors cannot contain a
+coordinate vector. Indeed a basis of at most \(k\) vectors
+and an invertible minor express such a coordinate vector
+with coefficients at most \(O(H^{k(1+kC_{k-1})})\) by
+Cramer's rule. Its dot product with \(u\) would then be
+\(o(1)\), which is impossible.
+
+Assume all trials fail and let \(V\) be the span of the
+vectors before trial \(j\). If \(j>0\), a basis obtained
+from a nonzero minor for \(V\) gives an integer basis
+of \(V^\perp\) over \(\R\) with vectors of height
+\(O(H^{k(1+kC_{j-1})})\), after denominators are cleared
+row by row. Since \(V\) contains no coordinate vector,
+for each coordinate some basis vector of \(V^\perp\)
+is nonzero there. A bounded integer linear combination
+of this basis gives \(a\in V^\perp\) with all coordinates
+nonzero. For example choose the coefficients from
+\(\{0,\ldots,k\}\), since each of the \(k\) excluded
+coordinate equations hits at most a \(1/(k+1)\) fraction
+of that grid. The height has the same power bound.
+If \(w^{(j)}\in V\), then
+\(\sum_i a_i h_i^{(j)}/R_{ij}=0\).
+The denominators \(R_{ij}\) are pairwise coprime.
+Clearing them and reducing modulo \(R_{ij}\) shows that
+\(R_{ij}\mid a_i h_i^{(j)}\) for every \(i\).
+Take \(C_j>k(1+kC_{j-1})+2\). This forces every
+\(h_i^{(j)}=0\), a contradiction. Thus the \(k\)
+vectors are independent, contrary to the absence of
+coordinate vectors in their span. Some trial succeeds.
+\end{proof}
+
+\section{From discrepancy to cancellation of full words}
+\label{sec:transfer}
+
+Here \(x\) is a large scale, \(YV=x\), and
+\(Y\ge x^{3\varepsilon}\), \(V\gg x^\varepsilon\).
+We use \(t=1\) track in each base for Type I and \(t=2\)
+tracks for Type II. Each row has integer arguments
+\(x_{i\ell}(n)=c_{i\ell}+u_{i\ell}n\) for
+\(1\le i\le k\), \(1\le\ell\le t\), on a sharp interval \(I\)
+of length \(O(V)\) where these arguments are nonnegative.
+The slopes have \(|u_{i\ell}|\asymp Y\). All translations,
+intervals and real row twists may depend on the row.
+The product on the row is a sum of digits on every track
+with coefficients \(\theta_i\) and, if \(t=2\), \(-\theta_i\).
+Choose an active index \(i_*\) and its first track.
+
+Set
+\[
+ \ell_0=\varepsilon/10,\quad W=x^{\varepsilon/4},\quad
+ \sigma_0=\varepsilon/100,\quad \sigma_1=\varepsilon/50.
+\]
+Apply Lemma~\ref{lem:levels} with \(H\) a sufficiently large
+constant times \(x^{5\mu}\) to get top scales
+\(Q_i\asymp Q_*\in[Yx^{\sigma_0},Yx^{\sigma_1}]\)
+and separation \(\gg (Q_*x^{K\mu})^{-1}\).
+Here \(K\) depends only on the bases. Fix \(\mu>0\)
+sufficiently small compared with all the fixed margins
+and the row discrepancy exponent below.
+The constants multiplying the slopes may be absorbed
+in the integer harmonic heights. Let
+\(G_W(v)=\min(1,(W\norm v)^{-1})\).
+The required discrepancy bound for an enclosing row family is
+\begin{equation}\label{eq:disc-hyp}
+ \E G_W\left(\sum_{i,\ell}
+                    (\text{cut coefficient})_{i\ell} u_{i\ell}\right)
+       \ll x^{-\eta_0}
+\end{equation}
+for all nonzero integer harmonic lists in either of these families:
+\begin{itemize}
+\item all top moduli \(Q_i\) at height \(O(x^{5\mu})\),
+  with common multiplier \(1\) or an initial cut
+  \(D_0\asymp x^{\ell_0}\);
+\item all top moduli at height \(O(x^\mu)\), plus a single
+  low scale \(M\) in one radix \(q_i\), applied to its
+  \(t\) tracks at height \(O(x^{2\mu})\), where \(M\)
+  is a power of \(q_i\) between \(\asymp x^{\ell_0}\)
+  and \(Q_i x^{-2\mu}\).
+\end{itemize}
+For example the coefficient of a top harmonic is \(h/Q_i\).
+Single-coordinate tests are included. We also use the
+following counting property of the active slope. At fixed
+other outer parameters it is a fixed real multiple of a
+consecutive integer variable of dyadic size \(A_*\gg x^\varepsilon\),
+with slope size \(\asymp Y\), measured in its enclosing
+interval. In applications \(A_*=A\) or \(H\), and is
+\(\gg x^{3\varepsilon}\) after auxiliary splitting.
+
+\begin{proposition}\label{prop:transfer}
+Under these two hypotheses, the enclosing row average of
+the absolute sum of the full product with any linear row
+twist, divided by \(V\), is \(O(x^{-\eta_1})\).
+The count and all discrepancy estimates may majorize
+nonnegative quantities on an arithmetic subset of the box.
+\end{proposition}
+
+\begin{proof}
+Choose retained powers \(P_i\asymp x^\rho\), \(\rho=\mu/20\),
+and final cuts \(M_i^*=Q_i/P_i\).
+Write \(\epsilon_1=x^{-\rho}\).
+Start at a power comparable to \(x^{\ell_0}\) in each
+radix and increase its cut by factors comparable to
+\(x^\mu\), up to its last cut at most \(M_i^*x^{-2\mu}\).
+The last ratio \(M_i^*/M_{i,\rm last}\) is between
+fixed multiples of \(x^{2\mu}\) and \(x^{3\mu}\).
+Each initial or intermediate stage belongs to a single
+radix. The terminal stage treats all remaining cuts together.
+The number \(m_*\) of stages is bounded in terms of the
+fixed data and \(\mu\).
+
+At each stage, for every target residue \(v\bmod P_{i_*}\)
+in the active track, seek an integer shift \(K_v\).
+The top coordinates \(K_v u_{i\ell}/Q_i\bmod1\) have
+centers zero except for \(v/P_{i_*}\) at the active coordinate.
+At the initial stage of a radix, search multiples
+\(K_v=D_0 j\), \(1\le j\le W\); at other stages search
+\(1\le K_v\le W\).
+For ordinary top coordinates require error at most
+\(\epsilon_1/(10P_i)\).
+At an intermediate cut \(M_{\rm old}\) to \(M_{\rm new}\)
+in one radix require additionally
+\[
+ \norm{K_v u_{i\ell}/M_{\rm new}}
+          \le \epsilon_1 M_{\rm old}/(10M_{\rm new})
+\]
+on its tracks. For the terminal stage replace each top
+radius by \(\epsilon_1 M_{i,\rm last}/(10Q_i)\);
+the centers respect every last cut because the latter
+divides \(M_i^*\).
+
+To find these shifts, use products of smooth nonnegative
+bumps supported in the stated windows. Their Fourier
+one-norms are bounded, and at a height \(H'\) the tail
+is \(O_B((H'\,\mathrm{width})^{-B})\) for any fixed
+\(B\), by integration by parts and summation. Use the
+heights \(x^{2\mu}\) at the low windows, \(x^\mu\) at
+ordinary top windows and \(x^{5\mu}\) at the terminal ones.
+The bump masses are \(\gg x^{-C_1\mu}\) and the number of
+tested nonzero frequencies is \(O(x^{C_2\mu})\), with
+constants depending only on the number of tracks and
+radices. Markov's inequality applied to \eqref{eq:disc-hyp}
+makes the geometric sum for every retained frequency
+at most \(x^{-\eta_0/2}\) off a power-small exceptional
+part of the row family. Taking
+\((C_1+C_2+10)\mu<\eta_0/4\) gives positive bump
+averages there for all choices of centers.
+Thus the real shifts exist, with
+\(|K_v|\ll x^{\ell_0+\varepsilon/4}=o(V)\).
+Erd\H{o}s--Tur\'an at height \(x^\mu\), with the same
+geometric bound and \(V\gg W\), also gives
+\begin{equation}\label{eq:one}
+ \frac1V\#\{n\in I:x_{i\ell}(n)/D\bmod1\in J\}
+      =\frac{|I|}{V}|J|+O(x^{-\mu})
+\end{equation}
+for any arc \(J\) and every cut \(D\), uniformly in the
+true translated initial phase and sharp \(I\).
+At \(D=M_i^*\) the harmonics are \(hP_i/Q_i\)
+and are in the pure top family.
+
+Start the cancellation by the ordinary van der Corput
+inequality with
+\(H_0=\lfloor(Q_*/Y)x^{-\zeta}\rfloor\), for a
+small fixed \(\zeta>0\) to be chosen.
+A real linear row twist contributes a constant to the
+first derivative. Tracks change by \(O(Q_i x^{-\zeta})\)
+in this derivative. All digits above the top cuts therefore
+cancel off boundary strips with relative mass
+\(O(x^{-\zeta}+x^{-\mu}+H_0/V)\) by \eqref{eq:one}.
+The initial digits here are full words on both sides.
+
+Now use one Cauchy--Schwarz step for each shift list:
+for a function of finite interval support, average its
+translates \(K_v\), then use Cauchy--Schwarz and introduce
+independent \(v,v'\). After iteration the \(m_*\)
+correlation directions are \(K_v-K_{v'}\) with independent
+pairs. The total domain error from shifted endpoints is
+\(O_{m_*}(x^{\ell_0+\varepsilon/4}/V)\).
+On any cube edge assigned to a digit block, the two
+arguments differ by a multiple of the new cut plus an
+error \(O(\epsilon_1 M_{\rm old})\). Their relevant
+integer quotients agree modulo
+\(M_{\rm new}/M_{\rm old}\) off a fractional strip.
+Initial blocks cancel exactly, and for the last blocks
+the reduced top radii give the same argument.
+The total mass of all such strips is
+\(O_{m_*}(\epsilon_1+x^{-\mu})\) by \eqref{eq:one};
+the other directions and the initial difference only
+translate the starting phases. The statement is used at
+both first-derivative base points \(n,n+h_0\).
+In the retained upper words the actual shifts in units
+of \(M_i^*\) have integer part the prescribed difference
+\(v-v'\) modulo \(P_{i_*}\), or zero at each passive
+track, outside the same type of strip. Hence all passive
+words cancel, and the active word has independent
+uniform increment residues, one per stage.
+
+The step of the first derivative of the active upper word
+is either the floor of \(h_0u_{i_*1}/M_{i_*}^*\) or
+its successor. In \(x_{i_*1}/Q_{i_*}\bmod1\) the two
+possibilities split each of the \(P_{i_*}\) cells in the
+same proportion. Thus by \eqref{eq:one} the normalized
+correlation is \((|I|/V)\) times a convex combination of
+two cyclic correlations, up to \(O(P_{i_*}x^{-\mu})\).
+The error is absolute in units of \(V\), also for very
+short \(I\).
+Remove \(h_0<H_0x^{-\zeta}\) at negligible cost.
+For the remaining \(h_0\), sweep the enclosing active
+integer slope variable. The displacement has width
+between fixed multiples of \(P_{i_*}x^{-2\zeta}\) and
+\(P_{i_*}x^{-\zeta}\). Counting consecutive integers
+in a unit segment shows that each residue for either
+rounding has mass \(O(x^{2\zeta}/P_{i_*})\).
+All these comparisons apply to nonnegative bounds.
+
+Write \(P=P_{i_*}\), \(f(w)=\e(\theta_{i_*}s_{q_{i_*}}(w\bmod P))\)
+and \(J_d=\Delta_d f\). Cauchy--Schwarz in the independent
+upper residues and the cyclic cube identity give
+\[
+ \E_{\mathbf h}\left|\E_w\Delta_{h_1}\cdots
+                      \Delta_{h_{m_*}}J_d(w)\right|
+       \le \norm{J_d}_{U^{m_*+1}(\Z/P\Z)}^{2^{m_*}} .
+\]
+Another Cauchy--Schwarz, the displacement fiber bound and
+the derivative identity yield the average bound
+\(O(x^\zeta\norm{f}_{U^{m_*+2}}^{2^{m_*+1}})\).
+
+For completeness, at each fixed order \(t_0\ge2\)
+this cyclic norm saves a fixed power in an active base.
+Compute its cube average by propagating the finitely
+many carries at every digit, using independent uniform
+digits of all the directions and base point. Each
+transfer matrix has absolute row sum at most one.
+A fixed run of zero input digits resets every incoming
+carry. After the reset, the all-zero input and the
+input with directions \(q^0,\ldots,q^{t_0-1}\)
+and base point \(q^{t_0}-\sum_{i<t_0}q^i\) use
+\(t_0+1\) digits and have the same outgoing carries.
+A vertex missing a nonempty subset \(B\) of the
+directions has digit sum \(t_0(q-1)+1-|B|-(q-1)\min B\);
+the full vertex has sum 1. Grouping missing subsets by
+their least element gives the alternating digit sum
+\((-1)^{t_0+1}(q-1)\). The two inputs therefore give
+strict cancellation within one matrix entry, with a
+uniform loss when the active angle stays separated
+from resonance. Iterating fixed blocks gives exponential
+decay in the number of digits. The final carries
+are all allowed since the average is cyclic.
+This is the familiar single-base carry mechanism
+behind the cyclic estimates of \cite{spiegelhofer,fan}.
+
+Fix \(\zeta\) sufficiently small relative to this power
+saving and the margins in the cuts. All omitted sets
+and the displayed cyclic bound then save a fixed power.
+The successive Cauchy--Schwarz and van der Corput roots
+are finite in number and preserve a positive saving.
+\end{proof}
+
+\section{Discrepancy on the two kinds of CRT rows}
+
+We use two elementary estimates for the geometry of
+\eqref{eq:disc-hyp}. If \(D_1\) monotone points have steps
+comparable to \(\Delta>0\), with \(\Delta\ll1\) and widths
+bounded by fixed powers of \(x\), then
+\begin{equation}\label{eq:spacing}
+ \E G_H\ll D_1^{-1}+\Delta+H^{-1}\log x
+                    +(HD_1\Delta)^{-1}\log x .
+\end{equation}
+There are \(O(1+D_1\Delta)\) unit arcs. Remove the nearest
+points to their edges and sum reciprocals for the others
+using the spacing. Alternatively \(G_H\) is bounded by the
+near-integer arc \(\norm{v}\le J^{-1}\) plus \(J/H\).
+On this arc use Erd\H{o}s--Tur\'an with \(k'\le J\).
+We take \(J=x^\nu\), \(\nu=\ell_0/100\), where needed.
+
+\paragraph{One affine slope in each base.}
+Let \(h\asymp H\) with \((h,R)=1\), with
+\(x^{3\varepsilon}\le H\le x^{1-\varepsilon}\).
+In Type I the slopes are
+\[
+   u_{i1}=\pm (R/q_i)h,\qquad Y=H,\qquad V=x/H .
+\]
+For either frequency family the phase in
+\eqref{eq:disc-hyp} has the form \(h\,\xi\).
+In the pure top family, Lemma~\ref{lem:levels} gives
+\[
+ |\xi|\ll x^{\ell_0+5\mu}/H,\qquad
+ H|\xi|\gg x^{-\sigma_1-K\mu}.
+\]
+If there is a nonzero low coefficient \(j/M\), it
+dominates the smaller top terms. Thus
+\[
+ |\xi|\ll x^{-\ell_0+3\mu},\qquad
+ H|\xi|\gg x^{-\sigma_1}.
+\]
+Indeed \(M\le Q_i x^{-2\mu}\) and the top coefficients in
+this case have height \(O(x^\mu)\).
+The steps are small, and the widths suffice for
+\eqref{eq:spacing} at \(H=W\) there. The average can
+be completed to all consecutive \(h\) since the test is
+nonnegative. This proves \eqref{eq:disc-hyp} and the
+active slope survey also ranges over \(h\). In
+particular, the row estimate holds uniformly in
+all initial phases, orientations, sharp intervals
+and twists before averaging the absolute bound.
+
+\paragraph{Two coupled CRT slopes.}
+For Type II take a dyad \(a\asymp A,b\asymp B\),
+\(x=AB\), with \(A\gg x^{.328}\).
+The coefficient table is split into an outside factor
+\(m_o\asymp O\) and inside factors \(m_i=ge,m_i'=ge'\)
+of dyadic sizes at most \(I_0\), with \((e,e')=1\),
+\(e\asymp E,e'\asymp E'\), and \(g\le x^\gamma\),
+\(\gamma=\ell_0/20\).
+All these modulus factors are units relative to \(R\).
+Set
+\[
+ \begin{gathered}
+ r=g m_o,\quad a'=a+rs,\quad L=g m_o ee',\quad U=A/(gO),\\
+ T=UEE',\quad {\cal L}=gOEE',\quad Y=A{\cal L},\quad V=x/Y .
+ \end{gathered}
+\]
+We need only
+\begin{equation}\label{eq:box}
+ \begin{gathered}
+ O\le A x^{-2\varepsilon},\qquad U,T,V\gg x^\varepsilon,\\
+ OT=AEE'/g\gg x^{.328-\gamma},\qquad E,E'\ll I_0/g\le O/g .
+ \end{gathered}
+\end{equation}
+Take \(s\ne0\) and \(|s|\ll U\), and actual slopes
+\[
+      u_{i1}=\pm(R/q_i)aL,\qquad
+      u_{i2}=\pm(R/q_i)a'L
+\]
+with the same sign on both tracks of a given radix.
+The \(2k\) harmonics have phase
+\begin{equation}\label{eq:z}
+ Z=L(a\xi+rs\xi'),\qquad \xi=\xi_1+\xi',\qquad \xi'=\xi_2 .
+\end{equation}
+The subscript on these coefficients specifies the short
+leg, and the fixed factors \(R/q_i\) are included in the
+integer numerators. These fixed factors need no unit
+condition. The variables \(m_o,e,e',g\) are units at
+every prime of the base of a low modulus.
+
+For clarity the following bounds are all on the
+nonnegative test. Both top-only coefficients in
+\eqref{eq:z} and their sum satisfy the separation of
+Lemma~\ref{lem:levels} when nonzero. When low terms are
+present, a nonzero low coefficient dominates the high
+part and has size \(\asymp |h|/M\ll x^{-\ell_0+3\mu}\).
+The two leg coefficients cannot both vanish unless the
+harmonic is zero. In particular if the sum is purely
+high, the low parts of the two leg coefficients may
+cancel, which only affects the initial phase in the
+\(a\) sweep.
+
+If \(\xi\ne0\) is purely high, sweep \(a\).
+If \(\xi=0\) and \(\xi'\ne0\) is purely high, sweep \(s\).
+The steps are \(\ll D_0x^{5\mu}/A\) or
+\(\ll D_0x^{5\mu}/U\) respectively, and the full widths
+are \(\gg x^{-\sigma_1-K\mu}\).
+Thus \eqref{eq:spacing} applies. If \(\xi\ne0\)
+contains a lower part and
+\({\cal L}|\xi|\le x^{-\ell_0/4}\), sweep \(a\) with
+full width \(Y|\xi|\gg x^{-\sigma_1}\).
+In the other case first take the near-integer arc in
+\(a\), fixing \(m_o,e,e',s\).
+Its \(k'\)-th character is bounded by \(G_A(k'L\xi)\).
+For \(O\ge x^{3\varepsilon}\), complete \(m_o ee'\)
+in this nonnegative bound, with divisor multiplicity
+\(x^{o(1)}\) and \(g\) fixed. Its consecutive step
+\(k'g|\xi|\ll x^{-\ell_0/2}\) and total width
+\(\gg x^{-\ell_0/4}\) give the bound by \eqref{eq:spacing}.
+
+For \(O<x^{3\varepsilon}\), retain each genuine
+\(L=g m_o ee'\) in the near-integer arc estimate.
+In that case \(L\ll O^3/g\ll x^{9\varepsilon}\)
+and \(T\gg x^{.327}\).
+For \(M\le x^{.05}\), write \(\xi=h/M+\xi_H\).
+Since \(k'|h|<M\) and \((L,M)=1\),
+\(\norm{k'h L/M}\ge1/M\), and
+\(k'L|\xi_H|\ll x^{\nu+\mu}/A=o(1/M)\).
+Thus \(G_A(k'L\xi)\ll M/A\). For \(M>x^{.05}\)
+the step \(L|\xi|\ll x^{9\varepsilon-.05+3\mu}\)
+is small and the full width is still
+\(\gg x^{-\sigma_1}\). This includes the unit modulus
+case \(O=g=E=E'=1\).
+
+It remains to handle \(\xi=0\) and a nonzero low term in
+\(\xi'=h/M+\xi_H\). Use the actual combination
+\begin{equation}\label{eq:rank-one}
+       v=see',\qquad Z=g^2 m_o^2 v\,\xi' .
+\end{equation}
+A nonzero \(v\) has divisor multiplicity \(x^{o(1)}\)
+and lies in \(|v|\ll T\). Thus the nonnegative test can
+be completed in \(v\), or in \(m_o\) at fixed genuine
+\(s,e,e'\). An added zero \(v\) costs \(O(1/T)\).
+If there are \(t_0\) distinct primes dividing the product
+of the bases, trim \(p^{v_p(s)}>x^{\ell_0/(10t_0)}\)
+for each of them. The total proportion removed has a
+fixed power saving by elementary divisibility counting
+in the \(s\)-interval.
+
+For \(M\le x^{.05}\), choose the longer of \(O,T\),
+at least a constant times \(x^{.16}\), and divide its
+completion into intervals of relative length
+\(\asymp x^{-.01}\). The high part in \eqref{eq:rank-one}
+varies by \(O(x^{\mu-.01})=o(1/J)\) in each interval,
+since \(g^2O^2T\asymp Y\).
+If completing \(v\), the low mesh has denominator
+\(d=M/(M,g^2m_o^2h)\gg M/|h|\), with \(m_o,g\)
+kept units. If completing \(m_o\), the denominator is
+\(d=M/(M,g^2vh)\gg M/(|h| x^{\ell_0/10})\).
+Keep \(m_o\) unit in the completed count.
+For any prescribed unit square, its number of unit
+roots modulo \(d\) is at most
+\(2^{\omega(d)+1}\). For odd prime powers this
+follows by dividing by one root and applying the
+coprimality of \(u-1,u+1\) at that prime.
+At powers of 2 at most four roots occur since
+\(v_2(u-1),v_2(u+1)\) have minimum at most 1.
+Combine by CRT. The number of distinct primes in
+\(d\) is bounded in terms of the bases. Thus in either
+case the completed normalized translated arc count is
+\[
+         O\bigl(J^{-1}+d^{-1}
+                            +Mx^{.01}/\max(O,T)\bigr).
+\]
+Here \(d\gg x^{\ell_0/2}\), and the chosen subintervals
+are at least a constant multiple of \(x^{.15}\).
+No individual length assumption on \(E,E'\) is used.
+
+For \(M>x^{.05}\), put
+\(\Theta=O^2|g^2\xi'|\), \(d_0=\ell_0/4\).
+Then \(|g^2\xi'|\ll x^{-.049}\) and
+\(T\Theta=Y|\xi'|\gg x^{-\sigma_1}\).
+If \(\Theta<x^{-d_0}\), complete and sweep \(v\)
+directly in \(G_W\) with step \(\asymp\Theta\).
+In particular this case applies when \(O<x^{3\varepsilon}\).
+Otherwise complete \(v\) in the near-integer arc test.
+Its \(k'\)-th character is bounded by
+\(G_T(k'g^2\xi' m_o^2)\).
+If \(\Theta\le x^{d_0}\), sweep \(m_o\) with steps
+\(\asymp k'\Theta/O\), of total width
+\(\asymp k'\Theta\). Here \(O\ge x^{3\varepsilon}\)
+and the upper step is small. If \(\Theta>x^{d_0}\),
+complete the second near-integer arc test before using
+Erd\H{o}s--Tur\'an again. The quadratic second derivative
+bound \cite[Theorem~2.2]{gk} gives the normalized
+exponential sum over \(m_o\asymp O\) the bound
+\[
+     \ll (l k' |g^2\xi'|)^{1/2}
+                  +(l k'\Theta)^{-1/2},\qquad 1\le l,k'\le J .
+\]
+Both terms save a fixed power. The complements of the arcs
+cost \(J/W,J/T\), and harmonic sums cost logarithms.
+In particular the signed quadratic sum is only taken after
+completion of the nonnegative tests.
+
+These cases prove \eqref{eq:disc-hyp} throughout
+\eqref{eq:box}, with some fixed \(\eta_0>0\).
+The choices may be made in the order \(\eta_0\) small
+relative to \(\nu\) and the fixed prime trimming exponent,
+then \(\mu\) sufficiently small relative to \(\eta_0\)
+and the constants in Lemma~\ref{lem:levels}.
+All \(x^{o(1)}\) divisor losses can be absorbed by
+shrinking the positive power. For the active slope
+count in Proposition~\ref{prop:transfer}, complete
+\(a\) on the enclosing dyad only inside the nonnegative
+cyclic norm bound.
+
+\section{The prime and the two switched sums}
+
+\paragraph{Strict Type I, including the shortest steps.}
+Use the Heath--Brown identity with parameter 10
+\cite{heathbrown} for the prime input, with dyadic
+factors and the actual product bound \(mn<y\).
+The grouping used in \cite[proof of Theorem~8.5(a)]{article04}
+gives either a smooth factor \(n\sim L_0\),
+\(L_0\ge N^{.495+3\varepsilon}\), or a Type II grouping
+with
+\[
+  N^{1/3-\delta/2-3\varepsilon}\le A\le N^{1/2}.
+\]
+For reference, the exponent-sum argument is as follows.
+The small M\"obius factors have exponent at most .1.
+Let \(\tau_0=1/3-\delta/2\).
+If a factor is already in
+\([\tau_0-3\varepsilon,1-\tau_0]\), use it or its
+complement. Beyond the upper end it would give the
+smooth Type I factor. Otherwise add small factors until
+their sum enters that interval, using
+\(2\tau_0\le1-\tau_0\). Nontrivial product dyads
+have total exponent in \([1-3\varepsilon,1]\) up to
+dyadic constants. These constants do not affect the
+strict exponent gaps. A product grouping has
+divisor-bounded coefficients.
+
+In Type I put \(x=N\). For every \(m,d\) in a dyad,
+\(mn\equiv N\pmod d\) forces \((m,d)=1\).
+The guard \(mn\equiv c_0\pmod R\) forces \((m,R)=1\).
+Thus \(n\) lies in a single class modulo \(Rd\).
+Upon omitting the fixed lowest digit in each base, the
+slopes are exactly \(\pm(R/q_i)md\). The actual
+\(n\)-interval and \(mn<y\le N\) preserve the sharp row
+and the nonnegativity of the reflected arguments.
+Partial summation permits the smooth \(\log n\).
+Put \(h=md\) in the nonnegative row bound. The divisor
+multiplicity is \(N^{o(1)}\), and in a step dyad
+\(h\asymp H\) one has \(H\ll N^{1-3\varepsilon}\).
+For \(H\ge N^{3\varepsilon}\) the preceding
+one-step geometry suffices.
+
+For smaller \(H\), choose \(j\asymp J_0\) with \((j,R)=1\)
+and \(J_0\asymp N^{4\varepsilon}/H\).
+Split each original row into the exact residue
+subrows \(n'\equiv b\pmod j\) of its row parameter \(n'\).
+Their steps are \(hj\asymp HJ_0\), and the normalization
+per subrow is \(N/(HJ_0)\).
+If \(B(h;H)\) denotes the normalized supremum over
+translations, orientations, short intervals and twists,
+the triangle inequality gives
+\(B(h;H)\ll (j/J_0)B(hj;HJ_0)\).
+Average over \(j\), and use the divisor multiplicity of
+\(hj\) in the nonnegative upper bound. Hence
+\[
+  \sum_{h\asymp H} B(h;H)
+   \ll \frac{N^{o(1)}}{J_0}
+          \sum_{h'\asymp HJ_0}B(h';HJ_0)
+   \ll H N^{-c}.
+\]
+This includes \(h=1\). Multiplied by \(N/H\) and
+the divisor-bounded weights, the result is an
+\(O(N^{1-c'})\) bound for the strict Type I contribution.
+
+\paragraph{Type II with the original joint weight.}
+For the prime use the Type II boxes just described.
+For \(\mathcal R_2\) use \(a=p_2,b=p_1p_3\)
+with the test \(a\le P^+(b)\), and for
+\(\mathcal R'_2\) use \(a=p_1,b=p_2p_3\) with
+\(a\le P^-(b)\). In either case \(a\ge Y_0\);
+the respective upper limits are
+\(N^{(1-1/v_0)/2}\) and \(N^{1/3}\).
+This parametrization and the designated test count
+each admissible product once.
+Separate the test by truncated Perron for the ratio
+\(P^\pm(b)/(a-1/2)>1\), with height \(N^3\) and
+real part \(1/\log N\). The logarithmic separation
+from zero is \(\gg N^{-1}\), so the total pointwise
+error \(O(N^{-2})\) per term is harmless and the
+integral costs \(O(\log N)\). Retain the actual
+product bound inside Cauchy--Schwarz in all three
+applications. The remaining coefficients on \(a,b\)
+are divisor-bounded.
+
+Discard products in dyads \(x=AB\le N^{1-3\varepsilon}\)
+by the divisor sum over \(d\mid N-ab\).
+For the others choose
+\[
+        D_{\rm out}=\min(Ax^{-2\varepsilon},D),
+                \qquad D_{\rm in}=D/D_{\rm out},
+\]
+where \(D=D_A\) for the prime and \(D=D_B\) for the
+switches. For the prime \(D_{\rm out}\ge Y_0\),
+as follows from the lower bound on \(A\).
+Both caps are at most \(Ax^{-2\varepsilon}\) and
+\(D_{\rm in}^2D_{\rm out}\ll Bx^{-\varepsilon}\).
+If \(D_{\rm out}<D\), use \(D^2\le N^{.99}<x^{1-3\varepsilon}\)
+with fixed margin. If \(D_{\rm out}=D\), then
+\(D_{\rm in}=1\) and \(B\gg N^{1/2-3\varepsilon}\)
+give the inequality. These factorizations are admissible.
+Split the caps into dyads, and choose the larger actual
+dyad \(O\) as the outside factor, the smaller \(I_0\) inside.
+This preserves \(I_0^2O\ll Bx^{-\varepsilon}\).
+The coupled coefficients \(c(m_i,m_o)\) remain arbitrary.
+
+Write the sum as \(\sum_{m_o,b}\beta_b U(m_o,b)\),
+where \(U\) sees \(m_i,a\) and the exact conditions.
+The outside Cauchy factor is \(OBx^{o(1)}\).
+After expanding the square, write \(g=(m_i,m_i')\),
+\(m_i=ge,m_i'=ge'\), and \(r=g m_o\).
+The two congruences are \(ab\equiv N\pmod{re}\) and
+\(a'b\equiv N\pmod{re'}\).
+Because \((N,d)=1\), each short leg is a unit modulo
+its corresponding modulus. Comparing the inverse
+classes modulo \(r\) gives \(a'=a+rs\);
+the two congruences then give one CRT class modulo
+\(L=g m_o ee'\). This never inverts a short leg
+modulo the other inner factor.
+In the fixed guard for \(b\pmod R\), it gives a
+single progression of step \(RL\).
+After omitting the lowest digit in each base the
+slopes are precisely \(\pm(R/q_i)aL,\pm(R/q_i)a'L\).
+The two exact cutoffs form an intersection of
+intervals, so the resulting sum is on a real sharp row.
+
+All completions now bound only absolute values after
+the actual signed coefficients have been expanded.
+The diagonal contributes \(O(ABx^{o(1)})\) to the
+inner square, since \(B/L\gg x^\varepsilon\)
+and \(\sum 1/(g m_o ee')\ll x^{o(1)}\).
+This saves \(O/A\) versus \(A^2B/O\).
+For \(a'\ne a\) and fixed \(r\) there are
+\(O(A^2/r)\) pairs; the contribution with
+\(g>x^\gamma\) is
+\((A^2B/O)O(x^{-\gamma+o(1)})\) by summing \(g^{-2}\).
+For each remaining \(g,E,E'\) the available domain is
+exactly \eqref{eq:box}.
+The averaged absolute row bound of
+Proposition~\ref{prop:transfer} in the enclosing box
+of size \(\asymp OEE' A U\), multiplied by \(V\),
+is \(O((A^2B/(g^2O))x^{-c})\).
+Sum over \(g,E,E'\), add the diagonal and large gcd
+tail, and undo Cauchy--Schwarz. This gives
+\(O(x^{1-c'})\) for each weighted Type II sum.
+All dyadic and Perron losses are absorbed.
+The Type I argument and the usual removal of prime
+powers and partial summation for \(\Lambda\) now give
+\eqref{eq:la}. Indeed the prime-power error is
+\(N^{1/2+o(1)}\) by the divisor bound on \(N-p^j\).
+Restoring the separated order tests gives \eqref{eq:lb}.
+
+\section{The lower bound for the prescribed residue classes}
+
+Fix an allowed class \(r\bmod R\) in Theorem~\ref{thm:chen}.
+For \(n\equiv r\pmod R\) let \(\psi_N(n)\) be the
+indicator of the specified digit conditions of \(N-n,n\).
+It is convenient to extend it to a \(0,1\) weight on the
+other classes. In every class \(c\bmod R\), choose
+\(b_i(c)\bmod m_i\) compatible modulo \(g_i\) with \(N-c\)
+or \(c\), according to the assignment. For \(c=r\)
+use the prescribed \(b_i\). Use these conditions to
+define \(\psi_N\) on all \(0\le n\le N\).
+
+In the Fourier expansion over the \(m_i\), the resonant
+frequencies have \((q_i-1)t_i/m_i\in\Z\).
+By \(s_{q_i}(u)\equiv u\pmod{q_i-1}\) and our choice of
+the class \(b_i(c)\), every entirely resonant term
+contributes 1. Thus
+\[
+      \psi_N(n)=\sigma+\sum_j c_j F_{N,j}(n),
+           \qquad \sigma=\prod_i\frac{g_i}{m_i}>0.
+\]
+Every term in the sum has an active digit phase and an
+extra coefficient constant on each class modulo \(R\).
+There are only finitely many of them and their sizes
+are bounded. This gives the two estimates in
+Theorem~\ref{thm:inputs} wherever each separate term
+is evaluated at \(N-p\) or at \(m\). The digit bases
+and the extra congruences have all been retained in
+the common guard \(R\). The compatibility assumption
+specifies the unit classes counted by this sieve.
+
+Here are the ordinary sieve details and the signed
+remainder interface. Let \(\mathcal P\) be the primes
+not dividing \(RN\), \(P(v)=\prod_{\ell\in\mathcal P,\ell<v}\ell\),
+and \(S(\mathcal E,v)=\#\{n\in\mathcal E:(n,P(v))=1\}\).
+For the fixed \(r\) put
+\[
+ \begin{split}
+ \mathcal A&=\{N-p:p<N\text{ prime},\ N-p\equiv r\ (R),
+                                      \ \psi_N(N-p)=1\},\\
+ \mathcal B&=\{N-m:m\in\mathcal R_2,\ m\equiv r\ (R),
+                                      \ \psi_N(m)=1\},
+ \end{split}
+\]
+and \(\mathcal B'\) from \(\mathcal R'_2\).
+Use \(X=\sigma\,\operatorname{li}(N)/\varphi(R)\),
+\(X_{\mathcal B}=\sigma|\mathcal R_2|/\varphi(R)\)
+and the analogous \(X_{\mathcal B'}\).
+The ordinary densities for the sets with divisor \(d\)
+are these masses divided by \(\varphi(d)\).
+The prime remainder is the reduced-class
+Bombieri--Vinogradov error for modulus \(Rd\).
+The switched ordinary error is the reduced-class bilinear
+Bombieri--Vinogradov error for its ordered prime products
+against the number coprime to \(d\); use the ordinary
+short-interval decomposition of
+\cite[Supplement, Section S12.2]{article04}. The fixed
+guard just changes the reduced class and multiplies the
+modulus by \(R\). The standard estimates apply below
+\(N^{1/2}(\log N)^{-C}\), so the two fixed gaps at
+\(.495,.49\) suffice. Any difference between the total
+and the count coprime to \(d\) in the switched main term
+has negligible weighted sum. Indeed a prime \(\ell\mid d\)
+dividing a switched \(m\) is at least \(z\), and
+\[
+ \sum_{d\le D_B}\frac{\tau(d)^C}{\varphi(d)}
+          \#\{m\in\mathcal R:(m,d)>1\}
+          \ll N^{1+o(1)}\sum_{\ell\ge z}\ell^{-2}.
+\]
+The digit remainders are precisely the signed sums in
+\eqref{eq:la} and \eqref{eq:lb}, with classes
+\(c_0=N-r,r\) respectively.
+
+Let \(w=N^{.49/2}\) and
+\(V(z)=\prod_{\ell\in\mathcal P,\ell<z}(1-1/(\ell-1))\).
+Write \(\mathcal A_\varpi=\{n\in\mathcal A:\varpi\mid n\}\).
+The ordinary dimension-one sieve with Iwaniec's
+well-factorable remainder \cite{iwaniec} is used on the
+four terms
+\begin{equation}\label{eq:chen-expression}
+ S(\mathcal A,z)-\frac12\sum_{\substack{\varpi\in\mathcal P\\
+                                  z\le\varpi<Y_0}}S(\mathcal A_\varpi,z)
+              -\frac12 S(\mathcal B,w)-S(\mathcal B',w).
+\end{equation}
+For the prime sieve use level \(D_A\), and for
+\(\mathcal A_\varpi\) level \(D_A/\varpi\). The latter
+remainder sums regroup into \((D_A,Y_0)\)-factorable
+weights: at a split \(D_{\rm in}D_{\rm out}=D_A\) with
+\(D_{\rm out}\ge Y_0\), put the marked \(\varpi\) in
+the outer factor and split the remaining sieve weight at
+\(D_{\rm in},D_{\rm out}/\varpi\).
+Its multiplicity is bounded by a divisor power.
+For the two switched upper bounds use \(D_B\) at \(w\).
+Here \(w\) is the square root of the level.
+These are the ordinary remainder manipulations in
+\cite[Proposition~4.5]{article04}.
+
+For completeness, the coefficient of \(XV(z)\) in the
+main terms of \eqref{eq:chen-expression} is
+\[
+ \Phi_2=f(.495v_0)-
+     \frac12\int_{1/v_0}^{\beta} F((.495-\alpha)v_0)
+                                    \frac{d\alpha}{\alpha}
+     -\frac{e^{\gamma_0}}{.49v_0}
+               \big(I_3+2I'_3\big),
+   \qquad \beta=\tfrac13-\delta ,
+\]
+where \(f,F\) are the lower and upper linear sieve functions,
+\(\gamma_0\) is Euler's constant, and
+\[
+ I_3=\int_{1/v_0}^{\beta}
+       \frac{\log((1-\alpha-\beta)/\beta)}{\alpha(1-\alpha)}\,d\alpha,
+ \qquad
+ I_3'=\int_\beta^{1/3}
+       \frac{\log((1-2\alpha)/\alpha)}{\alpha(1-\alpha)}\,d\alpha .
+\]
+The latter integrals are from the prime number theorem
+on the two ordered triple products. The main terms for
+the two switches use \(F(2)=e^{\gamma_0}\) and
+\(V(w)/V(z)\sim 2/(.49v_0)\).
+The bound \(0.04929<\Phi_2<0.04944\) follows by interval
+quadrature. To specify the calculation, set
+\(G(u)=1+\int_3^u \log(t-2)/(t-1)\,dt\) for \(u>3\)
+and \(G(u)=1\) below 3. Over the range used here,
+\[
+ F(u)=\frac{2e^{\gamma_0}}u G(u),\qquad
+ f(s)=\frac{2e^{\gamma_0}}s\int_1^{s-1}\frac{G(u)}u\,du
+               \quad(s=.495v_0).
+\]
+These formulas are the delay-integral equations up
+to \(F(4.1975)\), using \(f(t)=2e^{\gamma_0}\log(t-1)/t\)
+for \(2\le t\le4\). Integrating each bounded subinterval
+outward and using harmonic-sum bounds on \(\gamma_0\)
+gives the quoted interval. A reproducible certificate is
+included with the proof.
+
+For a fixed sufficiently small accuracy of the linear
+sieve the main coefficient remains positive. The
+ordinary remainders and \eqref{eq:la}--\eqref{eq:lb}
+are \(o(XV(z))\); the latter are used with their signs.
+To relate \eqref{eq:chen-expression} to the count, discard
+\(n\in\mathcal A\) with a squared prime factor
+\(\ge z\), or with a prime factor of \(RN\).
+The squared-factor error is \(O(N/z+\sqrt N)\), and
+the finite guard excludes its own primes while primes
+dividing \(N\) give at most \(O(\log N)\) choices of \(p\).
+The remaining comparison is arithmetic. If the remaining \(n\) has at least two
+factors in \([z,Y_0)\), the two half weights make its
+coefficient nonpositive. If it has exactly one and
+\(\Omega(n)\ge3\), then \(n\in\mathcal R_2\), using
+\(zY_0^3>N\). With none, \(\Omega(n)\ge3\)
+forces \(n\in\mathcal R'_2\), using \(Y_0^4>N\).
+The switched sieve terms bound these two exceptional
+sets, since \(p=N-n\) prime contributes to the
+corresponding sieve on \(N-m\) unless \(p<w\).
+The latter error is \(O(w)\).
+This proves a positive constant times \(XV(z)\)
+representations. Finally \(V(z)\gg 1/\log N\)
+uniformly, by Mertens' theorem, the convergence of the
+ratio to the prime product away from 2, and removal of
+the primes dividing \(RN\). This proves
+Theorem~\ref{thm:chen}.
+
+\section{Relation to existing digit estimates}
+
+Drmota, Mauduit and Rivat \cite{dmr} estimate two
+strongly digit-multiplicative factors on the same
+prime operand. The multi-base one-prime result announced
+by M\"ullner and Shubin \cite[pp.~21,27--28]{shubin}
+gives a power saving, with base-by-base shift selection and
+cyclic uniformity. Toumi's Theorem 1.6 controls the
+corresponding one-base affine rows with arbitrary starts
+and a real twist, and Theorem 1.7 gives the cyclic norm
+bound \cite{toumi}. The use of consecutive digit scales
+and weighted differencing in the present proof has
+this methodological overlap. In our setting the
+summands are complementary at a fixed target.
+The two congruences retained after the true weight
+Cauchy expansion lead to the phase \(g^2m_o^2see'\xi'\)
+in \eqref{eq:rank-one}. The small rational mesh in that
+phase and the large quadratic range are needed even
+for bounded inner factors of the original weights.
+This supplies both signed Chen inputs at the displayed
+levels. Menon's digit-prime result
+\cite[Theorems~1.4 and 1.8]{menon} concerns single-base
+uniformity and patterns with pairwise independent
+linear parts, while the complementary forms here have
+dependent linear parts at fixed \(N\).
+
+\begin{thebibliography}{99}
+\bibitem{article04} Article 04,
+\emph{The Goldbach problem along automatic sequences II},
+v2.0.2, Definition 4.1, Proposition 4.5, and
+Theorem 8.5(a); Supplement S12.2 for ordinary switched
+remainders. The sieve source labels are \texttt{s3:fact},
+\texttt{s3:chen}, and \texttt{thm:levels}.
+\bibitem{dmr} M. Drmota, C. Mauduit and J. Rivat,
+\emph{Prime numbers in two bases},
+Duke Math. J. \textbf{169} (2020), 1809--1876.
+\href{https://doi.org/10.1215/00127094-2019-0083}{DOI}.
+\bibitem{fan} A. Fan and J. Konieczny,
+\emph{On uniformity of \(q\)-multiplicative sequences}.
+\href{https://arxiv.org/abs/1806.04267}{arXiv:1806.04267}.
+\bibitem{gk} S. W. Graham and G. Kolesnik,
+\emph{Van der Corput's Method of Exponential Sums},
+Cambridge University Press, 1991.
+\bibitem{heathbrown} D. R. Heath-Brown,
+\emph{Prime numbers in short intervals and a generalized
+Vaughan identity}, Canad. J. Math. \textbf{34} (1982),
+1365--1377.
+\href{https://doi.org/10.4153/CJM-1982-095-9}{DOI}.
+\bibitem{iwaniec} H. Iwaniec,
+\emph{A new form of the error term in the linear sieve},
+Acta Arith. \textbf{37} (1980), 307--320.
+\href{https://doi.org/10.4064/aa-37-1-307-320}{DOI}.
+\bibitem{menon} S. Menon,
+\emph{Gowers uniformity of primes with sum-of-digits restrictions}.
+\href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}.
+\bibitem{shubin} A. Shubin,
+\emph{Primes in several bases} (joint work with C. M\"ullner),
+CIRM slides, 24 June 2025.
+\href{https://www.cirm-math.fr/RepOrga/3213/Slides/Shubin-slides_8.pdf}{Slides}.
+\bibitem{spiegelhofer} L. Spiegelhofer,
+\emph{The level of distribution of the Thue--Morse sequence}.
+\href{https://arxiv.org/abs/1803.01689}{arXiv:1803.01689}.
+\bibitem{toumi} N. Toumi,
+\emph{The level of distribution of the sum-of-digits function
+in arithmetic progressions}.
+\href{https://arxiv.org/abs/2504.02784}{arXiv:2504.02784}.
+\end{thebibliography}
+\end{document}

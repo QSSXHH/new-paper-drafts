@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Unrestricted binary borrow bands in short Chen windows},
+ pdfauthor={Zihao Shen}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bits}{\{0,1\}}
+\title{Unrestricted binary borrow bands in short Chen windows}
+\author{Zihao Shen}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer joint masks on several separated bands of binary
+digits to a relative short-window Chen sieve. The additive
+Fourier cost depends on the total number of bits read, independently
+of the gaps between the bands. The masks may retain every borrow
+path inside a band with densely changing target bits.
+For a density-one set of even targets this gives independent
+finite-memory labels on both actual summands in a window of length
+at least \(N^{.979}\), simultaneously with long prescribed words
+and a growing low residue. A second application gives full-word
+labels when the bands are separated by constant target runs.
+\end{abstract}
+
+\section{Fourier lifting for separated bit bands}
+
+For a periodic function on \(\Z/P\Z\) use normalized
+additive Fourier coefficients and write
+\(\|f\|_{A_+}=\sum_{k\bmod P}|\widehat f(k)|\).
+The norm is independent of the choice of period.
+The bit at position zero is the least significant.
+For a bit interval \(I=[u,u+m)\), put
+\[
+                    z_I(n)=\left\lfloor n/2^u\right\rfloor\bmod 2^m .
+\]
+
+\begin{lemma}[Tensor lift]\label{l:tensor}
+Let \(I_1,\ldots,I_b\) be disjoint bit intervals, of
+total width \(W\) and ending at positions at most
+\(\log_2 P\) for a binary \(P\). Let \(g\) be a
+function of their \(W\) bits. Then
+\begin{equation}\label{eq:tensor}
+ \|g(z_{I_1}(n),\ldots,z_{I_b}(n))\|_{A_+}
+      \le (C\log(2P))^b\,2^{W/2}
+               \big(\E |g|^2\big)^{1/2},
+\end{equation}
+with independent uniform words in the expectation.
+\end{lemma}
+
+\begin{proof}
+For one band write \(V=2^u\), \(T=2^m\).
+The lift of the character \(\e_T(kz)\) has
+period \(VT\) and its Fourier coefficient at \(j\) is
+\[
+ \one[j\equiv k\bmod T]\,
+                V^{-1}\sum_{v<V}\e_{VT}(-jv),
+ \qquad \e_D(t)=\exp(2\pi i t/D).
+\]
+Over \(j=k+T\ell\) the normalized geometric
+sum has total absolute value \(O(\log(2V))\).
+Indeed the arguments are equally spaced at
+distance \(1/V\) modulo one, and the bound
+\(\min(1,(2V\|j/(VT)\|)^{-1})\) gives a harmonic sum.
+Expand \(g\) on the product of the \(b\) word groups,
+lift each product character and take the product
+of the one-band bounds. Its coefficients have
+\(\ell^1\) norm at most \(2^{W/2}(\E |g|^2)^{1/2}\)
+by Cauchy--Schwarz and Parseval.
+\end{proof}
+
+Let \(B(n)\) be the product of indicators of
+specified ordinary binary words on disjoint intervals
+disjoint also from the \(I_j\), fixing \(F\) bits.
+Each word indicator is a single interval on its
+binary period, of additive one-norm \(O(\log(2P))\).
+When \(0\le g\le1\) has mean \(\beta>0\), the mask
+\begin{equation}\label{eq:mask}
+                G(n)=B(n)g(z_{I_1}(n),\ldots,z_{I_b}(n))
+\end{equation}
+has mean \(\gamma=2^{-F}\beta\), exactly. The individual
+words in the mean are independent because the bit
+intervals are disjoint. If the total number of intervals is
+\(o(\log N/\log\log N)\) and \(P\le N\), then
+\begin{equation}\label{eq:relative}
+                     \frac{\|G\|_{A_+}^2}{\gamma^2}
+                  \le N^{o(1)} \frac{2^{W+2F}}{\beta}.
+\end{equation}
+If all read or fixed bits have position at least \(s_0\),
+the lift is constant on aligned cells of length \(S=2^{s_0}\).
+Its nonconstant frequencies all have primitive denominators
+greater than \(S\), by summing separately over each cell.
+The mask \(G(N-n)\) has precisely the same spectral properties
+and mean.
+
+\section{A relative sieve for joint band masks}
+
+We use \(X=N\), an even target, and keep the actual
+prime sequence and the two switched sequences of
+\cite{middle,relative}. The sieve level is \(D=X^{.477}\).
+The two switches have the original ordered factors with
+split \(Y=X^{.31}\) and cut \(z=X^{2/21}\).
+The reference parameters are
+\[
+\begin{array}{c|ccccc|c}
+ &h&\xi&s&\alpha&\kappa&\mu\\ \hline
+ {\rm A}&.979&.001&.004&.287&.002&.001\\
+ {\rm B}&.990&.004&.020&.290&.013&.009 .
+\end{array}
+\]
+
+\begin{theorem}[Short Chen transfer]\label{t:transfer}
+Take either regime and a fixed positive slack in
+\begin{equation}\label{eq:budget}
+  W+2F+\log_2(1/\beta)\le(\mu-\epsilon)\log_2 X,
+                           \qquad\epsilon>0.
+\end{equation}
+Let \(H\ge X^h\) be a reference length and let \(J\)
+be an interval in a fixed bulk \([cX,(1-c)X]\) of length
+between \(c_1H\) and \(H\), with \(c,c_1>0\) fixed.
+Let \(w_Q\) be a \(Q\)-periodic weight on odd classes
+with \(0\le w_Q\le1\),
+\(2\le Q\le X^\xi\) a power of two, and odd mean
+\(\rho_0\ge X^{-\xi}\). Take the mask \eqref{eq:mask} from
+\(o(\log X/\log\log X)\) intervals. All read and fixed
+bits must be at positions at least \(\log_2S\) for an
+aligned power \(S\asymp X^s\). All their periods are
+at most \(X^\alpha\). Uniformly in these data,
+\[
+  \sum_{\substack{p\in J\ {\rm prime}\\\Omega(N-p)\le2}}
+              w_Q(p)G(p)
+       \gg_{c,c_1,\epsilon}\frac{\rho_0\,2^{-F}\beta\,H}{(\log X)^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+The constant additive term gives \(\gamma w_Q(p)\).
+In both switches it is \(\gamma w_Q(N-n)\), on the
+actual reflected interval \(N-J\). The low-period
+ordinary estimates and the positive bracket are exactly
+those of \cite[proof of Theorem 2]{relative}, as the
+prime and switched inputs have the same \(Y,z,D,\xi,h\).
+In regime B the lower order calculation there uses
+conductor split \(X^{.018}\) and formula height \(X^{.040}\).
+Their margins do not use \(\kappa\).
+
+Every other additive term has a binary primitive
+denominator \(M\) with \(S<M\le X^\alpha\).
+The actual bilinear boxes of \cite[Theorem 2]{middle}
+have scales \(AB\asymp X\), \(U=H/B\) and
+\(X^{.31}\ll A\ll X^{1/2}\). In the prime Type II
+boxes one has \(A\gg X^{1/3-\epsilon_0}\)
+for arbitrarily small fixed \(\epsilon_0>0\).
+Choose the original factorization at
+\(D_o=\min(D,UX^{-\kappa})\), \(I_0=D/D_o\).
+In regime B the exponent of \(UX^{-\kappa}\)
+in a prime Type II box is at least
+\(.990-2/3-.013-\epsilon_0>.31\), and in regime A
+it is at least \(.979-2/3-.002-\epsilon_0>.31\).
+Thus it is an allowed prime factorization.
+The two switches permit this factorization for all \(D_o\).
+
+For either arm use the support-sensitive row estimate
+\cite[Lemma 1]{relative} with the actual weight
+\(w_Q(n)\) or \(w_Q(N-n)\). The square of the
+error divided by \(\rho_0^2 H^2\) is at most \(X^{o(1)}\)
+times
+\[
+ \rho_0^{-1}O/U
+       +\frac{A I_0^2(Q O+M)}H+\rho_0^{-1}Q/M.
+\]
+Here \(O\ll D_o\) is the outer dyadic scale and
+\(\E |w_Q|^2\le\rho_0\) was used.
+If \(D_o=UX^{-\kappa}\), the two middle terms are
+\[
+ O\!\left(\frac{QD^2X^{1+\kappa}}{H^2}\right),
+ \qquad
+ O\!\left(\frac{MD^2X^{2+2\kappa}}{AH^3}\right).
+\]
+If \(D_o=D\) they are at most \(O(AQD/H)\)
+and \(O(AM/H)\). The corresponding six exponent
+margins, including diagonal and final resonance, are
+\[
+ \begin{gathered}
+ \kappa-\xi,\quad 2h-1-.954-\kappa-\xi,\quad
+ 3h-2-.954+.31-2\kappa-\alpha,\\
+ h-.5-.477-\xi,\quad h-.5-\alpha,\quad s-2\xi .
+ \end{gathered}
+\]
+They are all at least \(\mu\), which also verifies
+the smallness condition in the row lemma.
+The two Type I margins \(h-.977-\xi\) and
+\(h-\alpha\) are at least \(\mu\) by
+\cite[formula (3)]{relative}. All physical product cutoffs
+are retained. Prime powers cost \(X^{1/2+o(1)}\)
+per harmonic by divisor counting, which is
+also smaller than \(\rho_0 H X^{-\mu/2}\).
+Summation over the additive coefficients
+now costs at most \(\|G\|_{A_+}\), with the same cost
+after reflection. By \eqref{eq:relative} and
+\eqref{eq:budget} the total error is a power smaller
+than \(\rho_0\gamma H\).
+
+The original sieve exceptions are
+\(O(X/z+X^{49/200})\) as in \cite{relative}.
+The main term \(\rho_0\gamma H\) has exponent
+at least \(h-\xi-\mu=.977\). The ordinary positive
+bracket of \cite[Theorem 3]{middle} therefore gives
+the lower bound with the two genuine switched weights.
+\end{proof}
+
+\section{True labels on a free band}
+
+We record the required integer counting interface.
+For a fixed binary table \(f:\bits^{R+1}\to G_f\)
+in a finite abelian group, vanishing at the zero word,
+let \(A_f\) be the sum over all window starts, with
+zero padding for a finite integer. Let \(H_f\) be
+the group of labels of zero-based closed walks on
+the order-\(R\) binary de Bruijn graph, with edge
+label \(f\). These are the loop groups of \cite{cells}.
+Write \(m(C)\) for the number of changes within a
+fixed-length target word \(C\).
+
+\begin{lemma}[Relative mass on each true branch]\label{l:mass}
+Fix all bits of \(x\) outside a band \([\ell,\ell+w)\),
+and put \(y=N-x\). The entry borrow \(b\) is fixed.
+For an actual exit borrow branch, fix the first
+\(R\) internal bits of \(x\). Consider the true
+full-word label pair, with optional prescribed terminal
+histories. For the label pair that sums only windows
+entirely inside the band, prescribe both actual last
+\(R\) histories. The count on the branch, of raw width
+\(L\) before the first-\(R\) residue condition, is
+the exact count of that residue divided by
+\(|H_\Phi|\,|H_\Psi|\), with error
+\(O(L\,2^{-c_0 m(C)})\), for each label in the
+corresponding coset of \(H_\Phi\times H_\Psi\).
+An ineligible label has zero count. Here \(C\) is the
+original \(w\)-bit target word on the band, and
+\(c_0>0\) and the error constant depend on the tables.
+The statement applies to nonnegative actual integers
+on the stated branch, with the true upper quotients.
+\end{lemma}
+
+\begin{proof}
+Subtract the known entry \(b\), so the target on
+the band is \(C-b\). For \(m(C)>2\) it lies in
+\([0,2^w-1]\) and its \(w\)-bit word has at least
+\(m(C)-2\) changes. Subtracting one flips a
+constant initial run and its first following one.
+For bounded \(m(C)\), including \(w<2R\),
+the estimate follows by
+enlarging the error constant, with the exact
+arithmetic coset still valid.
+If \(v=z_{[\ell,\ell+w)}(x)\), the reflected
+word is \((C-b-v)\bmod 2^w\) and its true exit
+is \(\one[v>C-b]\). Each exit branch is precisely
+the appropriate anchored interval in \(v\).
+The upper quotients of \(x,y\) above the band
+are fixed separately on that branch.
+
+Use \cite[Theorem 1]{cells} in these shifted coordinates.
+Fixing the local low \(R\) bits fixes both low histories.
+The proof there works with any residue at that cut.
+Its Fourier one-norm is one and no parity restriction is
+used in the kept-factor or branch estimates.
+The full-word labels only add a constant depending
+on the actual lower exterior and these histories.
+For the internal-window labels, use the two fixed
+actual terminal histories. The terminal
+clause of \cite[Theorem 1]{cells} uses their actual
+compatible branch at width \(w-R\). Omitted windows
+then give fixed shifts, with at most \(R\) further
+changes lost. One can use any compatible true upper
+words for this internal-window assertion. In particular,
+if the upper exterior of \(y\) is left free, it suffices
+to take synthetic quotients \(1,1-\one[v>C-b]\) and
+subtract their fixed contributions. This does not change
+either of the two internal words.
+\end{proof}
+
+If both loop groups are full, summing over the finite
+number of end histories and low residues shows that
+each internal pair label has probability
+\(|G_\Phi|^{-1}|G_\Psi|^{-1}+O(2^{-c_0m(C)})\)
+on a wholly free band with known entry, under uniform
+first-leg bits. All actual exit branches are included.
+If the tables take values in a common group \(G\)
+and \(H_\Phi+H_\Psi=G\), the same argument gives
+probability \(|G|^{-1}+O(2^{-c_0m(C)})\) for
+each full combined label, on each fixed exterior
+after summing its actual local residues and exit
+branches.
+
+\section{Density-one local labels and prescribed words}
+
+In binary subtraction one can force the borrow
+after position \(i\) to \(1-d_i\), where \(d_i\)
+is the true target bit, by requiring \(x_i=1-d_i\).
+This works for either incoming borrow.
+In particular, one bit immediately below a band
+determines its entry independently of all lower gaps.
+For a prescribed word on either leg, this rule at
+the previous position makes the two words translate
+to each other by actual subtraction modulo the word
+length. If both words are prescribed on the same
+block, we require this compatibility.
+
+\begin{theorem}[Independent labels on both local words]\label{t:local}
+Use the reference regimes and widths of
+Theorem~\ref{t:transfer}. Take disjoint free bands,
+and disjoint ordinary word blocks outside them.
+Keep their respective preceding reset bits outside
+all these intervals and record them as fixed bits.
+At each band the table pair has full loop groups,
+and the actual target word on that band has at least
+a fixed sufficiently large number of changes.
+The tables range over a fixed finite family.
+One may prescribe the two internal-window labels
+independently on each band and long compatible binary
+words on either leg, while also fixing an arbitrary odd
+residue modulo \(Q\le X^\xi\).
+If, with fixed slack, \(W+2F<\mu\log_2 X\),
+then every permitted bulk interval \(J\) contains
+\[
+                    \gg \frac{|J|\,2^{-F}\,c_2^b}
+                                   {\varphi(Q)(\log X)^2}
+\]
+such Chen representations, with \(c_2>0\) depending
+only on the fixed tables and \(b\) the number of
+labelled bands. The original target digits outside
+these bands need no restriction.
+\end{theorem}
+
+\begin{proof}
+Use the guard at each left edge.
+Each prescribed ordinary block is now one word
+condition on the first leg. In particular \(F\)
+counts all their fixed bits and the reset bits once.
+The true label mask on a free band depends only on
+the first-leg word on that band and its forced entry.
+Lemma~\ref{l:mass} gives a fixed positive fraction
+for each pair of labels in this band. The different
+bands are independent in the integer mean on the
+common period, with fixed first-leg ordinary bits,
+so the active mask has mean at least \(c_2^b\).
+Since \(b=o(\log X/\log\log X)\) the loss
+\(\log_2(1/\beta)=o(\log X)\)
+fits the strict slack. Apply Theorem~\ref{t:transfer}.
+\end{proof}
+
+For example, on either leg take the digit sum and
+any fixed finite set of distinct positive lag counts
+\(\sum_j a_j a_{j+d}\), with windows kept entirely
+in the band and arbitrary fixed moduli.
+For a table implementation choose \(R\) the maximum
+lag, use the vector of \(a_0\) and \(a_0a_d\), and
+sum over starts of complete length-\(R+1\) windows.
+A single internal one in a closed walk gives the
+digit-sum generator. Two internal ones at distance \(d\)
+give twice this generator plus precisely the generator
+of lag \(d\). The two loop groups are therefore full.
+One may also read the entire band for the digit sum
+and use each lag's own natural endpoint. Those
+differences are fixed on each actual terminal history
+in the proof of Lemma~\ref{l:mass}.
+
+In regime A write \(K\) for the number of bits of
+\(N\). Put one free band of width \(\lfloor .00055K\rfloor\)
+at position \(\lfloor .12K\rfloor\), and reserve
+at most \(.0002\log_2N\) fixed bits for the ordinary
+words and guards. The sum in \eqref{eq:budget}
+has a fixed margin since \(.00055+2(.0002)<.001\).
+On the dyadic scale of \(K\)-bit even targets,
+the number whose chosen band has fewer than any
+fixed \(J_*\) changes is
+\[
+ O_{J_*}\bigl(K^{J_*} 2^{K-\lfloor .00055K\rfloor}\bigr).
+\]
+Indeed the first bit and the change positions specify
+the entire target word in that band. This gives
+the density-one assertion with a power-sparse
+exceptional set on each scale. Regime B allows a
+band of width \(\lfloor .00455K\rfloor\) together
+with up to \(.002\log_2N\) fixed bits.
+
+\section{Whole-word labels with constant exterior runs}
+
+For a second application suppose \(\Phi,\Psi\) take
+values in the same group \(G\), their loop groups satisfy
+\(H_\Phi+H_\Psi=G\), and for a fixed function \(V\)
+\[
+ \Phi(a)+\Psi(\one-a)
+  =\eta+V(a_0,\ldots,a_{R-1})-V(a_1,\ldots,a_R).
+\]
+Choose a central range \([a,K)\) with \(a\ge R\),
+\(P=2^K\ge X^h\), and fix the first-leg odd low
+word modulo \(Q=2^{a+R}\le X^\xi\).
+The entry at \(a\) must be stable for the initial
+constant target run.
+Inside the range let the target be arbitrary in
+several cores \([\ell_j,r_j)\), and constant in
+each gap between cores and through the top of the
+central range. At each \(r_j\) use the reset bit
+\(x_{r_j}=1-d_{r_j}\) and record it as a fixed bit.
+Assume that the expanded bands
+\([\ell_j-R,r_j+R+1)\) are disjoint, away from
+the first and last \(R\) bits of the central range.
+Ordinary compatible word blocks can lie outside
+these expanded bands in the constant runs.
+Count only the unfixed bits of the expanded bands in
+\(W\), splitting a band into two intervals at a
+fixed reset bit when needed. The expanded bands
+and ordinary words obey the placement and number of
+intervals in Theorem~\ref{t:transfer}.
+
+\begin{theorem}[Whole-word joint labels]\label{t:global}
+Under these conditions, if one core is entirely free
+and its target word has at least a sufficiently large
+fixed number of changes, then each whole-word label
+\(A_\Phi(p)+A_\Psi(N-p)\in G\) occurs with the
+ordinary words and low residue in
+\[
+                         \gg_{c,R}
+                \frac{H\,2^{-F}}{\varphi(Q)(\log X)^2}
+\]
+Chen representations in every true bulk window of
+length \(H\ge X^h\), provided
+\(W+2F<\mu\log_2 X\) with fixed slack.
+\end{theorem}
+
+\begin{proof}
+All bits outside the cores and resets in the central
+range are truly complementary. Their stable borrow
+is fixed by the respective constant target run.
+Inside an aligned physical cell of length \(P/2^R\)
+the true top quotients and terminal memories are
+fixed. In fact the borrow at \(K\) is \(1-d_{K-1}\).
+On a cell intersecting the fixed bulk the
+resulting upper quotient for \(y\) is nonnegative.
+If the exit is one and the two upper quotients of
+\(N,x\) coincide, then \(N\bmod P\ge cN\), which
+is impossible because the final target run is zero
+above all expanded bands and \(N\bmod P\le X^\alpha\).
+
+Replace the central part of \(y\) by the ideal
+complement. The paired label of this word and \(x\)
+is constant on the cell once the low word is fixed,
+by the displayed boundary identity. The correction
+uses only windows meeting a core or reset, all
+contained in the expanded bands. The entry into
+each core is known, so the full label is exactly a
+function of the read words and the fixed data.
+The ordinary words are imposed on the first leg by
+complementation, with no extra density cost if both
+legs are prescribed consistently.
+Fix all the remaining outside bits of any one
+entirely free mixed core. On each true exit branch
+from the core the upper exterior of \(y\) is fixed
+by its borrow. A reset after the core prevents the
+exit from affecting any ordinary word outside the
+expanded band. Lemma~\ref{l:mass}, pushed forward
+under addition in \(G\), gives \(\beta\gg 1\)
+for each full label uniformly in those exterior
+bits. All genuine histories in that free core are kept.
+
+Apply Theorem~\ref{t:transfer} in each retained
+cell of the bulk interval, with reference
+\(H_0=\min(P,H)\ge X^h\). All full cells have
+length at least \(2^{-R}H_0\). At most two portions
+are partial, and one may discard those shorter than
+\(2^{-R-2}H_0\) while retaining a fixed fraction
+of the original window. Sum the disjoint counts.
+\end{proof}
+
+In \(G=\Z/m_0\Z\times\prod_d\Z/m_d\Z\)
+one may take the total digit sum \(s_2(x)+s_2(y)\)
+in component zero and the corrected lag statistics
+\[
+       R_d(x)-R_d(y)-s_2(x)+s_2(y)\pmod {m_d}
+\]
+in the other components. The tables in the latter
+components are \(a_0a_d-a_0\) and \(a_0-a_0a_d\).
+They give a complementary diagonal \(a_d-a_0\),
+which telescopes, while the sum component has constant
+diagonal \(1\). The genuine single-track loop group
+is full, by the single-one and two-one walks.
+The sum component is fixed on the immediate-return
+path with fixed ends from \cite{bridges}. Allowing
+the true carry law of a mixed free core is what lets
+Theorem~\ref{t:global} realize all these labels together.
+A core whose entire target word alternates is allowed.
+For instance, take \(N=2^K+2^\ell C+2\) with
+\(\ell=\lfloor .12K\rfloor\) and \(C\) an alternating
+word of length \(\lfloor .00055K\rfloor\).
+Choose the low word with \(x\bmod 2^a>2\), and
+reset into the long zero run at the end of the core.
+The buffer widths add only \(O(R)\) bits to
+the budget in regime A.
+
+\paragraph{Scope and previous results.}
+Bourgain and Swaenepoel \cite{bourgain,swa}
+give prime counts with fixed digit positions, and
+Hanna \cite{hanna} gives block-additive prime results.
+Here the two finite-memory variables are true
+complementary arguments at a fixed target and the
+mask is used in both ordered Chen switches.
+The relative integer branch law is taken from
+\cite{cells}. The additional sieve input is the
+separated-band lift, which replaces a sum over
+individual borrow records and retains the
+relative error for masks of genuinely growing
+local dimension.
+The amount of target variation matters. In an
+all-zero freely read band entered with borrow one,
+the two words are exact complements and their
+total digit sum equals the band width.
+The \(2^{W/2}\) factor has the correct order
+for arbitrary masks on one band. For independent
+random signs on \(\Z/2^W\), each unnormalized
+Fourier coefficient has second moment \(2^W\)
+and fourth moment at most \(3\cdot 2^{2W}\).
+Its expected modulus is therefore
+\(\gg 2^{W/2}\). Turning the signs into
+indicators proves that some masks have norm
+\(\gg 2^{W/2}\). The band lift cannot decrease
+this norm, since restriction to multiples of the
+lower bit-place power recovers the original mask
+and folds its Fourier coefficients.
+
+\paragraph{Replay.}
+\texttt{v207\_unrestricted\_borrow\_bands\_replay.py}
+checks the exact exponent budgets, tensor lift, true
+local entry and exit, and several actual full
+labels with prescribed exterior words.
+
+\begin{thebibliography}{9}
+\bibitem{middle} Z. Shen, \emph{Additive middle-digit
+ conditions in short Chen windows}, Article IV research note.
+\bibitem{relative} Z. Shen, \emph{Relative short Chen estimates
+ for sparse digit blocks}, Article IV research note.
+\bibitem{cells} Z. Shen, \emph{Physical-cell support and
+ local Chen bounds for binary block statistics}, Article IV research note.
+\bibitem{bridges} Z. Shen, \emph{Finite-memory labels on clusters
+ of binary borrow changes in short Chen windows}, Article IV research note.
+\bibitem{bourgain} J. Bourgain, \emph{Prescribing the binary
+ digits of the primes, II}, Israel J. Math. \textbf{206}
+ (2015), 165--182. \href{https://arxiv.org/abs/1307.0398}{Author manuscript}.
+\bibitem{swa} C. Swaenepoel, \emph{Prime numbers with a positive
+ proportion of preassigned digits}, Proc. London Math. Soc.
+ \textbf{121} (2020), 83--151.
+ \href{https://doi.org/10.1112/plms.12314}{doi:10.1112/plms.12314}.
+\bibitem{hanna} G. Hanna, \emph{Sur les occurrences des mots
+ dans les nombres premiers}, Acta Arith. \textbf{178} (2017),
+ 15--42. \href{https://doi.org/10.4064/aa8337-8-2016}{doi:10.4064/aa8337-8-2016}.
+\end{thebibliography}
+\end{document}

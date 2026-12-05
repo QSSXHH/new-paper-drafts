@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\title{Relative short Chen estimates for sparse digit blocks}
+\author{Zihao Shen}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a pointwise short-window Chen lower bound for
+polynomially sparse binary labels made from long blocks of
+specified digits, on either or both legs. The relative
+estimate has two ingredients. In the genuine double
+congruence one can average the support of a low-word
+weight over the unit ratios with a specified 2-adic
+valuation, retaining the square of its mean away from
+exact resonance. For the higher blocks, an inner
+approximation by aligned intervals separates the whole
+low-frequency mean from the nonzero additive spectrum.
+Heuristics about carry independence are unnecessary:
+a two-state product computes the exact compatibility
+and density of a pair of prescribed words.
+\end{abstract}
+
+\section{A support-sensitive signed estimate}
+
+Use \(N=X\) even, a fixed bulk constant \(0<c<1/2\),
+and an interval \(J\subset[cX,(1-c)X]\) of length at
+most \(H\le X\). We keep the sieve level \(D=X^{.477}\)
+and the cut \(Y=X^{.31}\) from \cite{middle}.
+The two original switching patterns are the ordered
+triples \(p_1p_2p_3<X\) with
+\(z\le p_1<Y\le p_2\le p_3\) and
+\(Y\le p_1\le p_2\le p_3\), respectively, where
+\(z=X^{2/21}\).
+
+In a true bilinear box write \(a\asymp A\), \(b\asymp B\),
+\(AB\asymp_c X\), \(U=H/B\), and retain the original
+joint factorable coefficient on \(m_i\ll I_0\),
+\(m_o\asymp O\). The actual congruence is
+\(ab\equiv N\bmod m_i m_o\) with \((m_i m_o,2N)=1\)
+and \(ab\) odd. Put \(\e_L(t)=\exp(2\pi i t/L)\).
+Let \(Q\ge2\) and \(M>Q\) be powers of two, \(k\)
+odd, and let \(|w_Q|\le1\) on the odd classes of
+\(\Z/Q\). Write
+\[
+ \rho_0=\E_{x\ {\rm odd}\bmod Q}|w_Q(x)|,\qquad
+ \rho_2=\E_{x\ {\rm odd}\bmod Q}|w_Q(x)|^2 .
+\]
+The arithmetic weight is \(w_Q(ab)\e_M(kab)\).
+
+\begin{lemma}[Support in the quadratic row estimate]\label{l:rel}
+Suppose \(Q\ll A\) and \(A I_0^2 Q O/H\ll1\).
+The absolute square of the signed bilinear sum is
+\begin{equation}\label{eq:bil}
+ \ll X^{o(1)}H^2
+ \left(\rho_2\frac{O}{U}
+     +\rho_0^2\frac{A I_0^2(Q O+M)}{H}
+     +\rho_2\frac{Q}{M}\right).
+\end{equation}
+Both physical product cutoffs remain sharp.
+\end{lemma}
+
+\begin{proof}
+Follow the genuine Cauchy step of \cite[Lemma 1]{middle}.
+The outer factor is \(OBX^{o(1)}\). Set
+\(m_i=ge,\ m_i'=ge',\ (e,e')=1\). The two congruences
+require \(a'-a=g m_o u\), \(|u|\ll U/(gO)\), and give
+one progression of \(b\) of step \(g m_oee'\).
+The diagonal costs \(O(X^{o(1)}\rho_2 H)\) before
+Cauchy. For each actual \(ab=n\) the modulus
+choices divide the nonzero \(n-N\), and the odd
+point count with \(|w_Q|^2\) in a true interval of
+reference length \(H\) is \(O(\rho_2 H)\).
+
+For \(u\ne0\), split \(b\) by its actual odd class
+modulo \(Q\). The weight on each resulting progression
+is constant in modulus. The geometric phase has
+slope, up to sign, \(k g^2 e e' u m_o^2/M'\) with
+\(M'=M/Q\). The length is bounded by
+\(L\ll H/(A Q g Oee')\).
+Writing \(v(x)=|w_Q(x)|\), the sum of the weight
+moduli over the subrows equals
+\[
+ \varphi(Q)\E_{x\ {\rm odd}\bmod Q} v(x)v\bigl((a'/a)x\bigr).
+\]
+We use this expression as an upper bound when some
+subrows are empty.
+
+Let \(Q=2^m\). For \(1\le l<m\), let \(B_l\) be the
+mean of \(\E_xv(x)v(rx)\) over odd ratios \(r\) with
+\(v_2(r-1)=l\). Put \(B_m=\rho_2\) for the ratio \(1\).
+At fixed odd \(m_o,g\) and fixed nonzero even \(u\),
+the map \(a\mapsto 1+g m_o u/a\bmod Q\) is uniform
+on the ratios with \(l=\min(v_2(u),m)\) when \(a\)
+is uniform on the units. Averaging the nonnegative
+weights over actual \(a\asymp A\) gives
+\(O(AQB_l)\) after summing the subrow weights, by
+completion modulo \(Q\) and \(Q\ll A\). Enlarging
+to all odd \(a\) is legitimate for this envelope.
+The number \(B_l\) is independent of the outer
+factor. Uniform unit ratios give the exact identity
+\begin{equation}\label{eq:mixture}
+       \sum_{1\le l<m}2^{-l}B_l+2^{1-m}B_m=\rho_0^2 .
+\end{equation}
+For \(1\le l\le m\), the number of nonzero
+\(|u|\ll U/(gO)\) with valuation at least \(l\) is
+\(O(U/(gO\,2^l))\). Thus summing \(B_l\) over these
+\(u\)'s costs \(O(\rho_0^2 U/(gO))\).
+
+At \(M'\nmid u\) the reduced odd square map modulo
+\(M'/\gcd(M',u)\) gives the same bound
+\(O((O+M')\log(2M'))\) as in \cite[Lemma 1]{middle}.
+Use the \(B_l\) average above and sum over \(g,e,e'\).
+The resulting off-diagonal bound before the Cauchy
+factor is
+\[
+       X^{o(1)}\rho_0^2 A U I_0^2(Q+M/O).
+\]
+At \(M'\mid u\), each \(B_l\le\rho_2\) by
+Cauchy--Schwarz. There are \(O(U/(gOM'))\) nonzero
+such \(u\). The actual subrow lengths give
+\(X^{o(1)}\rho_2 HU/(O M')\) after the two harmonic
+sums in \(e,e'\). These estimates and the diagonal
+give \eqref{eq:bil}.
+\end{proof}
+
+For a strict Type I term as in \cite[Theorem 2]{middle},
+the two actual variables are \(mn\) with \(n\) smooth
+and \(m\ll X^{1/2}\). Dividing the progression in
+\(n\) by \(n\bmod Q\), its additive slope is the same
+on every subrow. Since \(m\) is odd, the absolute
+weights summed over all odd subrows are exactly
+\(\varphi(Q)\rho_0\). The calculation grouping by
+the actual odd \(md\) therefore gives
+\begin{equation}\label{eq:typei}
+      X^{o(1)}\rho_0(QX^{.977}+M).
+\end{equation}
+
+\section{Separating the low weight from sparse higher blocks}
+
+Use the following parameter regimes. Here \(h\) is the
+reference window exponent, \(\xi\) the low-period
+exponent, \(\delta\) the exponent allowed for the
+conditional high density, \(\alpha\) the largest
+middle period exponent, and \(s\) the alignment
+exponent.
+\[
+\begin{array}{c|ccccc|c}
+ &h&\xi&\delta&\alpha&s&\kappa\\ \hline
+ {\rm A}&.979&.001&.0004&.288&.004&.002\\
+ {\rm B}&.990&.004&.004 &.290&.020&.0125
+\end{array}
+\]
+The final column is the parameter for the
+factorization \(D_o=\min(D,UX^{-\kappa})\),
+\(I_0=D/D_o\).
+
+\begin{theorem}[Sparse block labels on either leg]\label{t:label}
+Fix either regime and a fixed \(\epsilon>0\).
+Take \(H\ge X^h\), \(Q=2^q\le X^\xi\), \(Q\ge2\),
+and \(0\le w_Q\le1\) on the odd classes, with
+\(\rho_0\ge X^{-\xi}\).
+Let \(G\) be the indicator of simultaneous prescribed
+contiguous binary block words on \(p\) or \(N-p\).
+There may be any \(o(\log X/\log\log X)\) such
+conditions, and a block ending just below bit \(j\)
+has period \(M_i=2^j\) in the prime variable.
+Suppose \(X^{s+\delta+\epsilon}\le M_i\le X^\alpha\)
+for every period, and define the true conditional
+density by
+\[
+      \gamma=\frac{\E_{x\ {\rm odd}}w_Q(x)G(x)}{\rho_0}.
+\]
+The mean is over a common binary period and uses
+the actual target in the reflected words.
+If \(\gamma\ge X^{-\delta}\), then uniformly for
+each true bulk interval \(J\) of length \(H\),
+\[
+ \sum_{\substack{p\in J\ {\rm prime}\\\Omega(N-p)\le2}}
+          w_Q(p)G(p)
+           \gg_c \frac{\rho_0\gamma H}{(\log X)^2}.
+\]
+The same estimate holds when \(J\) occupies a fixed
+positive fraction of the reference \(H\). The
+lower bound on an individual \(M_i\) is unnecessary
+for a condition that is already constant on every
+aligned \(S\)-cell at the scale \(S\asymp X^s\)
+used in the proof.
+\end{theorem}
+
+\begin{proof}
+Choose \(S\asymp X^s\) a power of two divisible by
+\(Q\). A specified word on a contiguous block is
+one circular interval in \(\Z/M_i\), regardless of
+its number of digits. For a word \(v\) of width
+\(\ell\) starting at position \(a\) on the reflected
+leg, this interval is exactly
+\[
+ [\,N-(v+1)2^a+1,\ N-v2^a+1\,)\pmod {2^{a+\ell}} .
+\]
+On each circle keep only the complete aligned
+\(S\)-cells within the interval, and let \(G^-\)
+be the product of the resulting indicators.
+Every interval loses at most two \(S\)-cells.
+In each fixed residue class modulo \(Q\) its
+relative ambient mass loss is \(O(S/M_i)\),
+since \(Q\mid S\mid M_i\). It follows that
+\[
+ \E_{x\ {\rm odd}}w_Q(x)(G(x)-G^-(x))
+       \ll \rho_0\sum_i S/M_i=o(\rho_0\gamma).
+\]
+An already aligned condition loses no mass.
+Each shortened circular interval has additive
+Fourier one-norm \(O(1+\log X)\). Multiplying
+the stated number of intervals therefore gives
+\(\|G^-\|_{A_+}=X^{o(1)}\).
+
+Write \(\gamma^-\) for the mean of \(G^-\) over
+the common period. Every member of an \(S\)-cell
+has the same value of \(G^-\). Thus the actual
+odd joint mean of \(w_QG^-\) is
+\(\rho_0\gamma^-\), where \(\gamma^-\sim\gamma\).
+The additive expansion of \(G^-\) has exactly
+one frequency of conductor at most \(S\), its
+constant \(\gamma^-\). This follows by summing
+the other such phases over the whole
+length-\(S\) cell. The same assertion survives
+reflection by \(N-n\), because reflection only
+conjugates and rephases the Fourier coefficients.
+The switch arms read this reflected mask on the
+actual reflected interval \(N-J\).
+
+Consequently the lower spectrum is the single
+weight \(\gamma^- w_Q\). Apply the relative
+ordinary theorem of \cite{mask} to \(w_Q\) and its
+true reflection. Its multiplicative Fourier
+one-norm divided by its mean is at most
+\(\sqrt{\varphi(Q)/\rho_0}\le X^\xi\). For regime
+A the hypotheses of \cite[Theorem 1]{mask} hold.
+For regime B the same proof uses the cutoff
+\(R=X^{.018}\) and height \(T=X^{.040}\).
+Relative truncation has margin since
+\(.018+.004+(1-.990)<.040\).
+The density exponent
+\(3(2(.004+.018)+.040)=.252\) is below \(1/3\)
+on the actual largest prime after fixing the
+two smallest factors in a switch. The large
+conductor exponents are power small relative to
+the window, since \(X/R\) and \(D\sqrt X\)
+pay at most \(X^{.004}\). The prime Type I
+exponent is bounded by \(.9155+.004/2+.004\).
+The changed \(Y\) remains admissible for the
+switches, as checked in \cite{middle}.
+Thus the lower spectrum supplies the required
+three main terms with relative log saving.
+
+Every other additive frequency has primitive
+denominator \(M>S\) and \(M\le X^\alpha\).
+Apply Lemma~\ref{l:rel} and \eqref{eq:typei} in
+the three-arm decomposition of \cite[Theorem 2]{middle}.
+The prime Type II small factor obeys
+\(A\gg X^{1/3-\epsilon_0}\) for sufficiently small
+fixed \(\epsilon_0>0\). In both regimes
+\(D_o=\min(D,UX^{-\kappa})\ge Y\) on this arm.
+The two switched boxes retain the lower threshold
+\(A\gg X^{.31}\). The original sorting is separated
+as in \cite{middle}, leaving all physical cutoffs
+in the actual rows.
+
+Divide the squared bound \eqref{eq:bil} by
+\((\rho_0\gamma)^2H^2\), using
+\(\rho_2\le\rho_0\). The exponent margins for
+the diagonal, the uncapped two terms, the capped
+two terms and the resonance are respectively
+\[
+ \begin{gathered}
+ \kappa-\xi-2\delta,\quad
+ 2h-1-2(.477)-\kappa-\xi-2\delta,\quad
+ 3h-2-2(.477)+.31-2\kappa-\alpha-2\delta,\\
+ h-.5-.477-\xi-2\delta,\quad
+ h-.5-\alpha-2\delta,\quad s-2\xi-2\delta .
+ \end{gathered}
+\]
+They are strictly positive in both regimes.
+The Type I margins are \(h-.977-\xi-\delta\)
+and \(h-\alpha-\delta\). Removal of prime powers
+has a power margin as well.
+Consequently every high-frequency error has a
+relative power saving, and summation costs
+only the additive one-norm \(X^{o(1)}\).
+
+Both reflected main terms carry the same
+\(\rho_0\gamma^-\) as the prime arm. Apply
+the positive bracket with \(Y=X^{.31}\)
+from \cite[Theorem 3]{middle}, including the
+original squareful and switching exceptions.
+These cost \(O(X/z+X^{49/200})\), which is
+\(o(\rho_0\gamma H/\log^2 X)\).
+If the actual interval has fixed positive
+relative length, the same reference errors are
+small compared with its positive main term.
+Finally \(0\le w_QG^-\le w_QG\), giving the
+stated count for the original label.
+\end{proof}
+
+\section{Exact compatibility of paired long words}
+
+\begin{corollary}\label{c:carry}
+Fix an odd low residue \(a\bmod Q\), and use disjoint
+ordered blocks above the low word. On each block of
+length \(\ell_i\) prescribe its word \(x_i\) on the
+prime leg and a word \(y_i\) on the other leg.
+Let \(c_i\) be its true target word read from \(N\).
+A paired block is compatible precisely when
+\[
+                  x_i+y_i+\beta_i
+                    =c_i+2^{\ell_i}\beta_i'
+\]
+for incoming and outgoing borrow bits
+\(\beta_i,\beta_i'\in\{0,1\}\). Such bits are unique
+whenever they exist. Between paired blocks, and
+between the fixed low word and the first block,
+let a free gap have length \(g\), target value \(C\),
+incoming bit \(b\), and required outgoing bit \(b'\).
+Its number of free input words is
+\[
+ F_g(C,b,b')=
+ \begin{cases}
+            C+1-b,&b'=0,\\
+            2^g-C-1+b,&b'=1.
+ \end{cases}
+\]
+Hence the true conditional density is zero if
+a paired block is incompatible, and otherwise is
+\begin{equation}\label{eq:carry}
+       \gamma=2^{-\sum_i\ell_i}
+          \prod_{\text{required gaps}}
+                 \frac{F_g(C,b,b')}{2^g}.
+\end{equation}
+The initial borrow into the first gap is
+\(\one[a>N\bmod Q]\). Theorem~\ref{t:label}
+applies to every tuple for which this explicit
+density is at least \(X^{-\delta}\) and the period
+requirements hold.
+\end{corollary}
+
+\begin{proof}
+Subtraction in a \(g\)-bit gap sends the input
+word \(u\) to \((C-b-u)\bmod 2^g\), with outgoing
+bit \(\one[u+b>C]\). Counting these two branches
+gives the displayed formula, also when \(g=0\).
+On a prescribed block the addition identity has
+at most one allowed entry and exit. Thus successive
+free gaps have fixed entry and exit, and their
+counts multiply. The remaining free upper digits
+impose no condition on the lower blocks.
+\end{proof}
+
+For example, if every required gap gives its
+chosen transition probability at least a fixed
+positive constant, then for any fixed
+\(\epsilon_1>0\), total prescribed block length
+at most \((\delta-\epsilon_1)\log_2 X\) is
+allowed with the stated number of blocks.
+An all-zero gap can instead force a singleton
+on one of its two transitions, which
+\eqref{eq:carry} records exactly. For every
+even target, prescribing the prime-side words
+alone also permits at least one simultaneous
+tuple of words on the other leg of conditional
+density at least \(2^{-\sum_i\ell_i-B}\), where
+\(B\) is the number of prescribed blocks. Indeed
+the incoming bit gives at most two words on
+that block of the second leg, so there are at
+most \(2^B\) tuples. Thus for each target in regime B,
+one can fix an odd low word of length
+\(\lfloor .004\log_2 X\rfloor\) and prescribe
+\(\lfloor(.004-\epsilon_1)\log_2 X\rfloor\)
+middle digits on the prime leg, in the allowed
+blocks. At least one paired assignment then has
+the required density. The same construction in
+regime A uses a low word of length
+\(\lfloor .001\log_2 X\rfloor\) and middle
+blocks of total length
+\(\lfloor(.0004-\epsilon_1)\log_2 X\rfloor\).
+
+\paragraph{Limits and prior results.}
+For a singleton low class \(w_Q\), each supported
+double row has \(Q\mid u\). At \(M=Q^2\) the phase
+is then an exact resonance. For fixed
+\(a=a_0+Qj\) and \(b=b_0+Ql\) in the supported
+fibres, \(\e_{Q^2}(kab)\) separates as a fixed phase
+times \(\e_Q(kb_0j)\e_Q(ka_0l)\). Arbitrary
+divisor-bounded bilinear coefficients can absorb
+these factors. This is a boundary for the
+high-frequency estimate and motivates the
+separate lower-spectrum calculation.
+Bourgain \cite{bourgain} and Swaenepoel \cite{swa}
+give prime asymptotics with a positive proportion
+of individual digits prescribed. Our result is
+at a fixed even target and uses the true
+two switched sequences and their relative
+short-window sieve budgets. Menon \cite{menon}
+studies digit-restricted primes and patterns of
+finite complexity. The exact carry restriction
+between the two complementary legs remains
+in \eqref{eq:carry}.
+
+\paragraph{Replay.}
+\texttt{v205\_relative\_sparse\_blocks\_replay.py}
+checks the exact exponent margins, the conditional
+carry product and the reflected aligned masks.
+
+\begin{thebibliography}{9}
+\bibitem{middle} Z. Shen, \emph{Additive middle-digit
+conditions in short Chen windows}, Article IV
+research note, 5 December 2026.
+\bibitem{mask} Z. Shen, \emph{Multiplicative Fourier
+weights in short Chen windows}, Article IV
+research note, 5 December 2026.
+\bibitem{bourgain} J. Bourgain, Prescribing the
+binary digits of the primes, II,
+\emph{Israel J. Math.} \textbf{206} (2015), 165--182.
+\bibitem{swa} C. Swaenepoel, Prime numbers with a
+positive proportion of preassigned digits,
+\emph{Proc. London Math. Soc.} \textbf{121}
+(2020), 83--151.
+\bibitem{menon} S. Menon, \emph{Gowers uniformity of
+primes with sum-of-digits restrictions},
+arXiv:2611.37382.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mix}{\operatorname{mix}}
+\setlength{\emergencystretch}{2em}
+\title{Physical-cell support and local Chen bounds for binary block statistics}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a support and mass criterion for arbitrary even targets
+in arbitrary physical intervals. On either true outgoing-borrow
+branch of a dyadic cell, sufficiently many changes in its free
+target word give all locally eligible pairs of finite-memory
+labels, with an error relative to that branch's own length.
+This remains true on a short branch with specified terminal
+histories. A bounded number of changes is handled by exact
+weighted carry transitions. The combination gives a minimum-cost
+description of the integer mass. For an arbitrary even target,
+an integer mass at least \(N^{1-\eta}\) in a bulk interval implies
+a Chen lower bound relative to that mass, for some fixed
+\(\eta>0\) depending on the tables and the bulk.
+\end{abstract}
+
+\section{Arithmetic classes and actual borrow branches}
+
+Let \(\Phi,\Psi\) be binary tables of common memory \(R\)
+with values in fixed finite abelian groups \(G_1,G_2\).
+Assume they vanish on the zero word. Write \(A_\Phi(x)\)
+for the sum of \(\Phi\) over all consecutive windows of
+length \(R+1\) starting at nonnegative bit positions of
+\(x\), with zero padding at the top. Define \(A_\Psi\)
+similarly and put \(G=G_1\times G_2\).
+
+On each length-\(R\) de Bruijn graph, let \(H_i\) be the group
+of labels of closed walks based at the zero word, where an
+edge emits the corresponding table value on appending a bit.
+Let \(\pi_i\) be the path-label potential modulo \(H_i\) and
+put \(H=H_1\times H_2\). Closing paths with the same return
+path gives the identity of an edge label with the potential
+difference in \(G_i/H_i\). Reading from the low \(R\) bits
+to the final zero state therefore gives
+\[
+ A_\Phi(x)=-\pi_1(x\bmod2^R)\pmod{H_1},\qquad
+ A_\Psi(y)=-\pi_2(y\bmod2^R)\pmod{H_2}.
+\]
+Fix a low depth \(r\ge\max(1,R)\) and a set of allowed pairs
+of odd classes modulo \(2^r\). For each allowed first class
+\(u\) with \((u,(N-u)\bmod2^r)\) allowed, the output pair is
+eligible precisely in the quotient coset given by these two
+potentials. Here eligibility is an algebraic condition.
+Throughout, \(y=N-x\) as a positive integer.
+
+A character of \(G_i\) is trivial on \(H_i\) if and only
+if its scalar table is linear up to boundary as in
+\cite[Definition 4.26]{IV}. In base two the linear term in
+that definition is zero. The forward implication is the
+potential identity. For the reverse implication insert an
+arbitrary zero-based closed walk in a word with long zero
+ends and compare with the all-zero word of the same length.
+The difference of their internal labels is the loop label.
+
+Take a complete physical cell \(x=U2^m+w\) with
+\(0\le w<2^m\) inside \([1,N-1]\), and write \(N=T2^m+c\)
+with \(0\le c<2^m\). Its two true branches are
+\begin{align*}
+ J_0&=[0,c]\cap\Z, &J_1&=[c+1,2^m-1]\cap\Z,\\
+ y&=(T-U-b)2^m+(c-w+b2^m) && (w\in J_b).
+\end{align*}
+The first quotient is \(U\) and the second is \(T-U-b\).
+Define \(L_b=\#J_b\) and let \(M_m(c)\) count digit changes
+within the \(m\)-bit word of \(c\), including its leading
+zeros. Put \(M_0=0\).
+
+\begin{theorem}[Relative law on either branch]\label{t:branch}
+There are \(\gamma>0\) and \(C_0\) depending only on the
+fixed tables and low depth. Suppose \(m\ge r\), fix an
+allowed low class \(u\), and let \(D_{b,u}(\boldsymbol a)\)
+count the inputs on the actual branch \(b\) of the cell
+with \(x\equiv u\bmod2^r\) and output \(\boldsymbol a\in G\).
+For every eligible \(\boldsymbol a\),
+\begin{equation}\label{eq:relative}
+ D_{b,u}(\boldsymbol a)
+   =\frac{\#\{w\in J_b:w\equiv u\bmod2^r\}}{|H|}
+       +O(C_0L_b2^{-\gamma M_m(c)}).
+\end{equation}
+An ineligible label has zero count. In particular, above
+one fixed change threshold every nonempty branch gives
+\(\gg L_b\) witnesses for every eligible label and low class.
+
+One can also prescribe the actual two terminal histories
+of length \(R\) at the original cut \(m\), together with
+the actual outgoing borrow. Their compatible physical
+range is an exact borrow branch of a cell with \(m-R\)
+free bits. The conclusion there is relative to that
+range's own length, with \(M_m(c)\) in the error and
+adjusted constants and threshold.
+\end{theorem}
+
+\begin{proof}
+For a character \(\chi\) nontrivial on \(H\), at least one
+track is nonlinear up to boundary. We first bound its sum
+on an arbitrary dyadic subcell of \(J_b\) with \(j\) free
+low bits, kept in physical coordinates \(x=V2^j+w'\).
+Let \(c_j=N\bmod2^j\), and split this subcell according to
+its own true outgoing borrow at \(j\). Each branch is a
+single interval in \(w'\) and fixes the full high quotients
+of both operands. Take the least significant \(R\) bits of
+each of these actual quotients as the input states for
+the top-to-bottom kept factors of \cite[Lemma 4.27]{IV}.
+The two lower histories are the residues of \(u\) and
+\((N-u)\bmod2^r\) modulo \(2^R\).
+After multiplying by a constant from the two high
+quotients, the character on this branch and low class is
+exactly the kept pair at reflection \(c_j\). All crossings
+of the real cut are included by the true input states.
+
+On \(\Z/2^j\), the normalized Fourier coefficients of an
+interval indicator are bounded in absolute value by \(1\)
+at zero and by \(1/(2\min(k,2^j-k))\) at nonzero \(k\).
+Its Fourier \(\ell^{4/3}\) norm is therefore \(O(1)\).
+Multiplying by a low class has the same bound, by Young's
+inequality, because the Fourier \(\ell^1\) norm of the
+class indicator is one. By Fourier H\"older, the
+identity \(\|\widehat F\|_4=\|F\|_{U^2}\) in normalized
+measure, and \cite[Theorem 4.28(ii)]{IV}, the subcell's
+character sum is
+\begin{equation}\label{eq:subcell}
+             O(2^j2^{-\gamma M_j(c_j)}).
+\end{equation}
+The two true branches at \(j\) contribute separately.
+For \(j<r\) the same bound follows from the trivial estimate
+with an enlarged fixed constant. We may take \(0<\gamma<1\),
+uniformly over the finite character set.
+
+For \(L_b>0\), put \(j_0=\lfloor\log_2 L_b\rfloor\).
+On the left branch \(c=L_b-1\), so the bits from position
+\(j_0+1\) upwards are all zero. On the right branch
+\(2^m-1-c=L_b\), so these bits in \(c\) are all one.
+In either case, for \(j\le j_0\),
+\begin{equation}\label{eq:loss}
+                M_j(c_j)\ge M_m(c)-(j_0-j+2).
+\end{equation}
+The branch is anchored at a dyadic endpoint and decomposes
+into maximal subcells with at most one at each size \(2^j\).
+Applying \eqref{eq:subcell} and \eqref{eq:loss} gives
+\[
+ \left|\sum_{w\in J_b,\ w\equiv u\ (2^r)}
+           \chi(A_\Phi(x),A_\Psi(y))\right|
+ \ll 2^{j_0}2^{-\gamma M_m(c)}
+                   \sum_{d\ge0}2^{-(1-\gamma)d}
+ \ll L_b2^{-\gamma M_m(c)}.
+\]
+The zero-length case has zero sum. Inversion on \(G\) gives
+\eqref{eq:relative}, since the characters trivial on \(H\)
+sum to the coset main term. The arithmetic quotient rules
+out ineligible labels exactly. Also \(M_m(c)\le j_0+2\),
+so if the change threshold is large enough the branch
+contains \(\gg L_b/2^r\) points of every low class.
+
+For prescribed end histories \(v_x,v_y\in[0,2^R)\) and
+borrow \(b\), the actual high quotients at \(m-R\) must be
+\(2^RU+v_x\) and \(2^R(T-U-b)+v_y\).
+Their required new borrow is
+\[
+      b'=2^Rb+\lfloor c/2^{m-R}\rfloor-v_x-v_y .
+\]
+An admissible \(b'\) belongs to \(\{0,1\}\), and the exact
+low interval is its corresponding branch at that cut.
+These quotients and that branch are sufficient, by the
+displayed subtraction formula, to preserve both original
+words and the original borrow. The cut discards at most
+\(R\) changes. Apply the same relative bound at the lower
+cut. If its width is less than \(r\), the whole word has
+bounded length for this assertion and direct enumeration
+gives the error estimate.
+\end{proof}
+
+\section{Mass on an arbitrary physical interval}
+
+Let \(I\subseteq[1,N-1]\cap\Z\) be any interval and let
+\(D(I,\boldsymbol a)\) be the number of integers in it
+meeting the two low guards and the full pair of labels.
+Additional actual high-word constraints can be imposed by
+intersecting \(I\) with the first high-word interval and the
+reflection of the second. Unions of finitely many such
+constraints can be made disjoint first. Partition \(I\)
+into maximal aligned binary cells. Each size occurs at
+most twice.
+
+Choose a fixed threshold \(J_*\) for
+Theorem~\ref{t:branch}. For a cell \(\mathcal C\) with \(m\)
+free bits and at least \(J_*\) changes of the low target
+word, set its cost \(\ell_\mathcal C=0\) if any allowed
+low class supplies the desired coset, and \(\infty\)
+otherwise. For fewer changes, cut into the at most \(J_*\)
+constant runs after reading the low guard. Keep the actual
+borrow, the two histories and the raw group labels at each
+boundary. Use exact positive transitions of the run
+matrices of \cite[Lemma 2]{cost}; in particular a transition
+starting unstable is charged its run length if it ends
+unstable or with noncomplementary histories. The actual
+high suffix is read deterministically, with both its
+correct quotients and zero padding. Define
+\(\ell_\mathcal C\) as the minimum charged length of an
+admissible path, or \(\infty\) when there is none. When
+\(m<r\), direct enumeration gives cost zero or infinity.
+
+\begin{theorem}[Minimum-cost scale]\label{t:cost}
+The count is zero if every cell has infinite cost.
+Otherwise, if \(k\) is the bit length of \(N\) and
+\[
+       D_*=\min_{\mathcal C}
+                   \bigl(k-m(\mathcal C)+\ell_\mathcal C\bigr),
+\]
+then, uniformly in the target, interval and labels,
+\begin{equation}\label{eq:cost}
+ D(I,\boldsymbol a)\asymp
+      \sum_{\mathcal C} 2^{m(\mathcal C)-\ell_\mathcal C},
+ \qquad
+ 2^{k-D_*}\ll D(I,\boldsymbol a)\ll (1+D_*)2^{k-D_*}.
+\end{equation}
+All tests use finite graphs, true endpoint words and
+computable constants. For example, a sequence of such
+populations has a positive lower limit after division by
+\(N\) exactly when \(D_*\) is eventually bounded.
+\end{theorem}
+
+\begin{proof}
+For a cell with at least \(J_*\) changes, use
+Theorem~\ref{t:branch} on its larger true branch. For a
+cell below the threshold there are only a fixed number
+of boundary states and paths. On each supported path the
+normalized weight lies in
+\([c_*2^{-\ell},2^{-\ell}]\), with \(c_*>0\) fixed, by
+\cite[Lemma 2]{cost}. Each charged transition fixes its
+whole free run, and each uncharged transition has weight
+bounded below. Reading the low guard costs only a fixed
+factor. The high word is fixed within the cell, so its
+deterministic reading does not reduce the path
+probability in this normalization. Sum the finitely many
+paths for an upper bound and take a least-cost path for
+a lower bound. For the finitely short free widths the same
+comparison follows from direct counting.
+
+Add the disjoint cell counts. If \(u=k-m\) is the depth,
+there are at most two cells there, and each summand is
+at most \(2^{k-D_*}\). For \(u>D_*\) the stronger bound
+\(2^{k-u}\) follows from nonnegative charging. Summing
+this tail geometrically proves the last inequality.
+\end{proof}
+
+\section{Relative Chen bounds in true bulk intervals}
+
+\begin{lemma}[Localizing signed finite-memory inputs]\label{l:signed}
+Fix \(s_0>0\) and the table pair and low depth. Suppose
+the full binary word of \(N\) has at least \(s_0k\)
+changes. For each eligible fixed low class, the active
+characters of the label indicator retain a power saving
+\(O(N^{1-\epsilon_0})\) in the original prime input and
+both original ordered three-prime switching inputs, at
+the levels of \cite[Proposition 3.24]{IV}, when restricted
+to any interval of the prime variable and its actual
+reflection for the products. The exponent is uniform
+over the interval positions and endpoints. The same
+holds for every even \(N\) if each doubly active
+character pair has a diagonal table nonlinear up to
+boundary.
+\end{lemma}
+
+\begin{proof}
+For a fixed low class the inclusion of a congruence is a
+finite additive-character expansion. A character
+\(\exp(2\pi i tx/2^r)\) can be absorbed as a binary table
+coboundary: subtract the value of the \(r\)-bit low-word
+potential on the shifted window from its value on the
+current window, and then sum over all positions. This
+leaves the individual and diagonal linearity tests
+unchanged. The expansion and any enlargement of memory
+are fixed. In the prime orientation use the low class of
+\(p\), in the switched orientation the corresponding
+class of \(m=N-p\).
+
+A single active track uses \cite[Proposition 4]{one}.
+For two active tracks with nonlinear diagonal table, use
+the uniform windows of \cite[Theorem 4.28(i)]{IV} and the
+original signed reductions in its Proposition 4.59.
+For a boundary-linear diagonal use
+\cite[Theorem 1]{dense}, whose proof gives a fixed power
+at the true anchored windows in both orientations. The
+interval is inserted by the same cutoff steps as in
+\cite[proof of Proposition 4.59]{IV}. In Type I take a
+difference of two progression cutoffs before the
+completion; the estimates are uniform in these cutoffs
+and their resulting linear phases. In Type II use
+Perron on the product interval \([P_1,P_2]\) at its two
+ends. Its powers of the two factors enter the existing
+coefficients separately and do not change their modulus.
+This adds only the logarithmic losses of product
+separation. The dyadic scale for the estimate remains
+the original scale \(x=AB\), the target remains \(N\),
+and all product and order conditions of both switches
+are retained. Periodic extension of the true padded
+phase, as in \cite[equation (1)]{dense}, supplies the
+values used in the completed sums. Thus there is no
+need to use a window or anchor from a different target.
+The small product scales and exceptions are bounded at
+the original fixed power as before. Absorbing the
+logarithms gives the claimed \(\epsilon_0>0\).
+\end{proof}
+
+\begin{theorem}[True local transfer]\label{t:chen}
+Fix \(c_0\in(0,1/2)\), the tables and the low guards.
+There is an \(\eta>0\) such that for every sufficiently
+large even \(N\) and every integer interval
+\(I\subset[c_0N,(1-c_0)N]\), if
+\[
+                   D(I,\boldsymbol a)\ge N^{1-\eta},
+\]
+then the number of Chen representations with prime in
+\(I\), with \(\Omega(N-p)\le2\), and with the specified
+guards and labels is
+\(\gg D(I,\boldsymbol a)/(\log N)^2\).
+Under either hypothesis of Lemma~\ref{l:signed}, every
+eligible label in an interval of length at least
+\(N^{1-\eta}\) has instead the lower bound
+\(\gg |I|/(\log N)^2\). In particular, the first
+assertion applies whenever the effective cost in
+Theorem~\ref{t:cost} is at most \(\eta k/2\).
+\end{theorem}
+
+\begin{proof}
+First assume Lemma~\ref{l:signed} is applicable, and choose
+one allowed low class \(u\) furnishing the eligible label.
+The constant part of digit inversion in this class is
+\(\sigma=1/|H|\). All others have the signed bound of the
+lemma. Use the prime variable \(p\in I\) in its class
+\(u\bmod M\) and the two products \(m\in N-I\) in their
+class \(N-u\bmod M\), with \(M=2^r\) fixed. The moduli
+at both levels are \(Md\), with \(d\) odd and coprime to
+\(N\), so the required classes are units. The ordinary
+weighted remainders in these three intervals are
+\(O(|I|/\log^A N)\) for any fixed \(A\) by
+\cite[Theorem 1]{ordinary}. Here the reference length is
+\(|I|\), the two interval positions stay in the same
+fixed bulk, and \(\eta\) and the harmless exponent for
+the fixed \(M\) can be taken with sum below \(1/200\).
+Prime main mass is
+\[
+          X=(1+o(1))\frac{\sigma |I|}{\varphi(M)\log N}.
+\]
+The two ordinary switched masses are at most
+\((I_3+o(1))X\) and \((I_3'+o(1))X\), respectively,
+with the same switching integrals as in
+\cite[Proposition 3.24]{IV}. This uses the local upper
+integral argument of \cite[Section 3]{ordinary}: after
+fixing the two smaller primes, the largest prime is in
+the actual reflected interval divided by their product.
+Its logarithm differs from \(\log(N/(p_1p_2))\) by a
+bounded quantity, uniformly in the bulk. Dropping clipped
+lengths for an upper bound keeps the original necessary
+ordering inequality \(p_1p_2^2<N\) and hence the same upper
+integrals. In particular neither signed sum nor ordinary
+model uses a changed switch.
+
+Choose \(\eta<\epsilon_0/2\), and below the fixed saving
+in the global exceptional counts of the original sieve.
+The absolute signed errors are then
+\(o(|I|/\log^A N)\) for each fixed \(A\). The same linear
+sieve inequality on these three actual intervals gives
+\((\Phi_2-o(1))XV(z)\), with \(\Phi_2>0\) and
+\(V(z)\gg1/\log N\). This proves the second assertion.
+The ordinary term was computed directly in one unit
+class modulo \(M\); no coprime-to-base assumption on this
+fixed low modulus is needed.
+
+For arbitrary targets choose the sparse parameters
+\(\rho,\alpha>0\) of \cite[Theorem 3]{cost} for the fixed
+bulk and tables. That theorem permits the finite low
+guard by reading its bits of \(x\) and \(N-x\) at the
+initial cut and keeping only admissible paths. Shrink
+\(\rho\) so that \(C\rho<\alpha/8\), with \(C\) the
+constant of \cite[Theorem 1]{cost}. If the target has at
+most \(\rho k\) extreme runs, its least cost \(L_*\) in
+that theorem, including the high depth, satisfies
+\[
+ D(I,\boldsymbol a)
+     \ll (k+1)2^{k-L_*+C\rho k+O(1)}.
+\]
+If \(D\ge N^{1-\eta}\), this implies
+\(L_*\le \eta k+C\rho k+O(\log k)\le\alpha k/2\) when
+\(\eta\) is sufficiently small. Apply the relative
+conclusion of \cite[Theorem 3]{cost} to this same
+physical interval and guard. If there are more than
+\(\rho k\) runs there are at least \((\rho/2)k\) changes
+for large \(k\). Use the dense argument with
+\(s_0=\rho/2\), taking the final \(\eta\) below its
+requirements. The inequality \(|I|\ge D\) and one
+eligible low class suffice. Finally
+Theorem~\ref{t:cost} gives \(D\ge N^{1-\eta}\) from
+the stated cost bound for large \(N\).
+\end{proof}
+
+\section{An example and a scale limitation}
+
+For any two disjoint fixed finite sets \(\mathcal L_1,\mathcal L_2\)
+of positive lags, prescribe arbitrary fixed-modulus values of
+\(R_d(p)=\sum_i p_i p_{i+d}\) for \(d\in\mathcal L_1\), and of
+\(R_d(N-p)\) for \(d\in\mathcal L_2\), in any fixed strictly
+odd low class. Every sufficiently large even \(N\) has
+\(\gg |I|/\log^2N\) such Chen representations in every
+fixed bulk interval of length \(\ge N^{1-\eta}\).
+An isolated pair of ones with zeros on both sides gives
+the unit vector for its own lag, so the one-track loop
+groups are full. In an active pair of characters, the
+largest active lag occurs in exactly one table. Its
+mixed difference between positions zero and that lag is
+nonzero, and complementation preserves this mixed
+difference. By the table reduction in
+\cite[Lemma 4.30]{IV}, the diagonal is nonlinear up to
+boundary. Thus the second assertion of
+Theorem~\ref{t:chen} applies without a change condition.
+
+The location of the changes matters for counts in
+smaller cells. For example take \(N=T2^m\) with many
+changes in the high word \(T\), and a true bulk cell
+\([U2^m,(U+1)2^m)\). For binary digit sums modulo two,
+the only odd splits in the cell have outgoing borrow
+one and
+\[
+ s_2(x)+s_2(y)
+    =s_2(U)+s_2(T-U-1)+m+1 .
+\]
+Both single-track loop groups are full, yet half of
+the pairs of labels are absent in this cell. A fixed
+high change rate alone therefore does not imply local
+support after an arbitrary deep cut. In the other
+direction, a fixed absolute number of free changes
+suffices for the integer law of Theorem~\ref{t:branch},
+whereas the signed dense input uses a fixed positive
+global proportion to produce a power of \(N\).
+
+Cai and Lu's central interval result has length of
+order \(N^{.972}\) for the unweighted Chen problem
+\cite{cailu}. Li discusses the unweighted one-sided
+central and endpoint lengths \(N^{.97}\) and
+\(N^{.9409}\), respectively \cite{li}. The interval
+bound here controls the two finite-memory labels
+throughout a fixed bulk, using an exponent near one
+set by the available signed and ordinary estimates.
+
+\begin{thebibliography}{9}
+\bibitem{IV} Z. Shen, \emph{Goldbach problems of automatic
+sequences IV}, v1.5.0.
+\bibitem{one} Z. Shen, \emph{Finite-memory Chen representations},
+Article 13 research note,
+\texttt{finite\_memory\_chen\_representations.tex}.
+\bibitem{dense} Z. Shen, \emph{Dense finite-memory Chen anchors},
+Article 13 research note,
+\texttt{dense\_finite\_memory\_chen\_anchors.tex}.
+\bibitem{cost} Z. Shen, \emph{Finite-memory carry support and lag
+statistics}, Article 13 research note,
+\texttt{finite\_memory\_carry\_support\_and\_lags.tex}.
+\bibitem{ordinary} \emph{A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve}, v1.66 research note,
+\texttt{b3\_two\_ends\_short\_power.tex}.
+\bibitem{cailu} Y. C. Cai and M. G. Lu, \emph{Chen's theorem in
+short intervals}, Acta Arith. \textbf{91} (1999), 311--323,
+\href{https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/91/4/110811/chen-s-theorem-in-short-intervals}{journal article}.
+\bibitem{li} R. Li, \emph{On Chen's theorem, Goldbach's conjecture
+and almost prime twins III}, Section 1,
+\href{https://runbolicarey.com/assets/downloads/On_Chen_s_theorem__Goldbach_s_conjecture_and_almost_prime_twins_III.pdf}{author's preprint}.
+\end{thebibliography}
+\end{document}
