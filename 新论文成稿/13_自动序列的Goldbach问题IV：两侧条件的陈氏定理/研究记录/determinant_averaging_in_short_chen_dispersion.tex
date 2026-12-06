@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\title{Determinant averaging in short-window Chen dispersion}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We average the exact short-prime ratio energy over the actual outer
+sieve modulus in fixed-target Chen dispersion. The harmonic integrality
+condition forces two left primes in a collision to share a class
+modulo the rational denominator. Each nonzero determinant then fixes
+a divisor of the effective modulus, even when the local centering and
+zero-correction terms are present. This removes the worst-fibre loss
+in the signed rational harmonic estimate and permits simultaneous
+deletion of \(X^{.079+o(1)}\) deep residue classes on each side.
+\end{abstract}
+
+\section{True scales and the averaged ratio bound}
+
+Take the original strict low class \(c\bmod Q\) with
+\(Q\asymp X^{.055}\) of fixed even radical and \((c(N-c),Q)=1\)
+at an even target \(N\asymp X\).
+We use the exact cut separation of \cite[\S1]{fixed}
+and the original dispersion square of \cite[\S2]{disp}.
+On a true rectangle of either ordered switch,
+the short primes \(b,b'\asymp B\) are in the same progression
+\(b_0\bmod Q\) in an interval of physical width \(O(QV)\).
+Take \(X^{.31}\ll B\ll X^{1/3}\), and write
+\[
+ H=X^{.990},\quad D=X^{.477},\quad U\asymp H/(QB),\quad
+ V\asymp HB/(XQ),\quad A_*=D^2/U,\quad K=A_*/B.
+\]
+The actual moduli \(d,d'\asymp D\) are coprime, squarefree and
+fully primitive, with all prime factors \(<z=X^{2/21}\)
+and \((d d',NQ)=1\).
+Write \(E(q,s)\) for the contribution to the signed dispersion square
+of the selection
+\begin{equation}\label{eq:selection}
+ qh=bk+sd,\qquad h\ne0,\quad k\in\mathbb Z,\quad
+ (q,Qbb'dd')=1 ,
+\end{equation}
+retaining the original Rosser weights and genuine short coefficients.
+Here \(1\le q\le X^{.100}\), \(0<|s|\le X^{.040}\), \((q,s)=1\).
+We use the Fourier conventions of \cite{rational}. Normalize the
+dispersion square by \(UV^2\).
+
+\begin{theorem}[Averaged single-label estimate]\label{thm:one}
+For every such reduced label, uniformly in the original cuts,
+\[
+  \frac{|E(q,s)|}{UV^2}
+       \ll X^{o(1)} |s|\frac{D\sqrt Q}{B^{3/2}\sqrt V}.
+\]
+The same bound holds with \(b,d\) and \(b',d'\) exchanged.
+The full primitive Fourier kernel is included.
+\end{theorem}
+
+The starting point is to keep the actual collision energy in the
+residue completion. Fix \(q,s,k\ne0\), a physical \(b\)-block with
+at most \(O(L_y)\) original progression indices, and a corresponding
+\(d\)-interval of upper length \(L_d\). In the applications
+\(L_y\gg q\) and \(L_d/q\ll D\).
+The right local terms are indexed by
+\[
+ d'=m C Z,\qquad v=(k,m),\quad m_1=m/v,\quad
+ Z_0=(Z,k,s),\quad Z_1=Z/Z_0 ,
+\]
+where \(m,C,Z\) partition the primes of \(d'\).
+For a fixed term let \(\mathcal E(d',C,Z)\) be the number of ordered
+collisions of two genuine pairs \((b_1,b'_1),(b_2,b'_2)\), with
+\(b_i\ne b'_i\), in the two coordinates
+\begin{equation}\label{eq:coordinates}
+       b\bmod qZ_1,\qquad b\overline{b'}\bmod m_1 .
+\end{equation}
+The first short factor is in the block, and the second has the
+original full short support. These counts also bound the square
+energies of all shorter prefixes and of divisor-size coefficients
+with additional unit phases, up to \(X^{o(1)}\).
+
+\begin{lemma}[Outer-modulus average of true collisions]\label{lem:avg}
+If \(L_y\gg q\) and \(L_d/q\ll D\), then
+\begin{equation}\label{eq:energy}
+ \sum_{d'\asymp D}\ \sum_{m C Z=d'}
+ \frac{m_1+L_d/(qZ_1)}{\varphi(C)}\,\mathcal E(d',C,Z)
+ \ll X^{o(1)}\left(D^2 L_y V+\frac{D L_y^2 V^2}{q}\right).
+\end{equation}
+The sum is over the original squarefree support and the disjoint
+factor partitions. Arbitrary subsets of these choices are allowed.
+\end{lemma}
+
+\begin{proof}
+For two pairs put
+\(\Delta=b_1 b'_2-b_2 b'_1\). If \(\Delta=0\), they are the same
+ordered pair because each ratio of different primes is reduced.
+There are \(O(L_yV)\) of these collisions. The total weight in
+\eqref{eq:energy} per such pair is at most \(D^2 X^{o(1)}\):
+indeed \(m_1\le d'\asymp D\), \(L_d/q\ll D\), and the number of
+factor partitions of each \(d'\) is \(X^{o(1)}\).
+
+If \(\Delta\ne0\), the collision implies \(m_1\mid\Delta\).
+Its size is polynomial in \(X\), so \(m_1\) has \(X^{o(1)}\)
+possibilities. The disjoint factors \(v,Z_0\) have product dividing
+\(k\), giving the same bound for their choices.
+Freeze \(C,m_1,v,Z_0\). The relation
+\(d'=C m_1 v Z_0 Z_1\asymp D\) puts \(Z_1\) on one dyad.
+Summing the weight on this dyad costs at most
+\[
+ O\!\left(\frac{D}{C v Z_0\varphi(C)}
+                  +\frac{L_d}{q\varphi(C)}\right).
+\]
+The first term counts the \(Z_1\)'s and the second uses
+\(\sum 1/Z_1=O(1)\) on a fixed dyad.
+Sum over \(C\) with
+\(\sum_{C\le O(D)}1/\varphi(C)\ll X^{o(1)}\).
+Thus each fixed nonzero determinant collision has total weight
+\(\ll D X^{o(1)}\), including the singleton \(m_1=1\).
+
+The first coordinate in \eqref{eq:coordinates} requires
+\(b_1\equiv b_2\pmod q\). For fixed \(b_1\), there are
+\(O(1+L_y/q)=O(L_y/q)\) possible \(b_2\), since the actual
+progression has step \(Q\) coprime to \(q\).
+The two second legs each have \(O(V)\) possibilities.
+This bounds the number of different-pair collisions to be charged
+by \(O(L_y^2V^2/q)\). The weighted bound follows.
+\end{proof}
+
+\section{Completion on the actual harmonics}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Use the smooth cutoff \(A=X^\varepsilon A_*\) for arbitrarily small
+fixed \(\varepsilon>0\). The Poisson tail has arbitrary power decay.
+On its support \(qA=o(D)\), so \(|k|\asymp |s|D/B\).
+For fixed \(k\), split the actual first short interval into blocks
+of physical length \(L_b\asymp qA/|k|\).
+The corresponding \(d\)-interval has upper length
+\(L_d\asymp qA/|s|\). Put \(L_y=L_b/Q\).
+Here \(L_y\gg q\), \(L_y\ll V\), and \(L_d/q\ll D\).
+
+Let \(a_x=a_0+Qx\), \(0\le a_0<Q\), and
+\(W(x)=w((x-x_*)/U)\) be the actual smooth outer bump.
+Set \(x_c=x_*+a_0/Q\). As in \cite[\S2]{rational}, reciprocal
+translation of the old origin leaves the finite factor
+\(\e_Q(-a_0\overline q(b_0k+sd)\overline{dd'})\), independent of \(b\).
+The real factor \(\e(hx_c/(dd'))\) is recentered at a \(d_*\)
+in the true \(d\)-interval, using the exact split
+\[
+ \frac{hx_c}{dd'}=\frac{s x_c}{q d'}
+   +\frac{bkx_c}{q d_*d'}
+   +\frac{bkx_c}{q d'}\left(\frac1d-\frac1{d_*}\right).
+\]
+Here \(\e(t)=\exp(2\pi i t)\) and \(\e_m(t)=\e(t/m)\).
+The second term goes into the original short coefficient for each
+fixed \(d'\). The last term has integrated \(b\)-derivative
+\(O(A|x_c|L_d/D^3)=o(1)\). The remaining Schwartz and cutoff
+derivatives cost \(X^{O(\varepsilon)}\).
+Partial summation thus asks for the same estimate uniformly on
+ordinary prefixes of the original block.
+
+On primes dividing \(d\), the active local labels have
+\(h\overline b\equiv k\overline q\pmod d\). The left factors
+are independent of the prime pair after the origin scalar.
+On \(p\mid d'\), write the exact local factor as
+\[
+ \e_p(-j_p N\overline{b'})+\frac1{p-1}
+      -\frac{p}{p-1}\one_{j_p=0},
+ \qquad j_p=h\overline{Qd(d'/p)} .
+\]
+Expanding over \(p\mid d'\) gives the \(m C Z\) partition above,
+with coefficient bounded by \(X^{o(1)}/\varphi(C)\).
+The two zero conditions are \(bk+sd=0\bmod q\) from integrality
+and \(bk+sd=0\bmod Z\) from the active zero terms.
+If a prime of \(Z\) divides exactly one of \(k,s\), this contribution
+vanishes. Otherwise these conditions give a bijection between
+\(d\bmod qZ_1\) and \(b\bmod qZ_1\) among the permitted units.
+The surviving phase is
+\[
+ \e_m(-kN\overline{qQ C Z d}\,b\overline{b'})
+       \e_m(-sN\overline{qQ C Z b'}).
+\]
+For fixed \(d'\), the last term gives an actual short-leg twist.
+For \(d\) in a fixed class modulo \(qZ_1\), the effective \(m_1\)
+frequency in the first term is sampled at most
+\(O(1+L_d/(qZ_1 m_1))\) times by the original \(d\)-interval.
+Use additive Parseval and sum over the distinct \(b\)-groups from
+the \(qZ_1\)-bijection. The completed square norm is bounded by
+\[
+  X^{o(1)}(m_1+L_d/(qZ_1))\mathcal E(d',C,Z).
+\]
+This inequality is uniform for all prefixes and the unit twists
+whose coefficients may depend on \(d'\). In particular one can
+use the full-block counts \(\mathcal E(d',C,Z)\) for every prefix
+under the real-phase derivative integral.
+
+Apply Cauchy--Schwarz over \(O(L_d)\) values of \(d\) and then over the
+actual outer modulus and factor partitions with their positive price
+\(1/\varphi(C)\). The latter total price is \(\ll D X^{o(1)}\).
+By Lemma~\ref{lem:avg}, the resulting bound per \(k\) and block
+before the common factor \(U/D^2\) is
+\[
+ X^{O(\varepsilon)+o(1)}
+ D\sqrt{L_d D L_y V}\,\sqrt{1+L_yV/(qD)} .
+\]
+Here \(L_yV/(qD)\ll ABV/(|s|D^2Q)\).
+For \(B=X^\alpha\) its exponent is at most
+\(-.055+\varepsilon+o(1)\), since \(3\alpha-1.055\le -.055+o(1)\).
+Sum the \(O(V/L_y)\) short blocks and divide by \(UV^2\).
+This gives \(X^{O(\varepsilon)+o(1)}\sqrt{Q/(BV)}\) per \(k\).
+There are \(O(|s|D/B)\) choices of \(k\).
+Coincident short primes cost at most \(X^{o(1)}(1+A/B)/V\) directly,
+which is smaller. Let \(\varepsilon\) be arbitrarily small.
+\end{proof}
+
+\section{Unions of original signed packets}
+
+\begin{corollary}\label{cor:union}
+Let each orientation include the labels \((1,s)\) with
+\(|s|\le X^{.0395}\), together with \(s=\pm1\) for any
+\(\lfloor X^{.079}\rfloor\) primes \(q\in[X^{.100}/2,X^{.100}]\).
+The signed union of the two selections in the original square has
+normalized bound \(X^{-.004+o(1)}\).
+On \(B\gg X^{.320}\) the same assertion with bound \(X^{-.003+o(1)}\)
+allows all primes in the stated \(q\)-interval.
+\end{corollary}
+
+\begin{proof}
+Every prescribed prime denominator is a unit at \(Qbb'dd'\) for
+large \(X\), since \(q>z\), \(q<B\), and \(Q\) has fixed radical.
+The distinct reduced fractions give different classes at each true
+\(b\); their cross determinant is \(O(X^{.140})=o(B)\).
+Thus single-label estimates may be added within an orientation.
+The zero label \((1,0)\) is covered by \cite[Theorem 2]{short}.
+The exponent of Theorem~\ref{thm:one} before \(|s|\) is
+\(.537-2\alpha\). The sum of \(|s|\) is \(O(X^{.079})\) in
+the first case and \(O(X^{.100})\) in the second.
+
+For completeness the intersection count is the one in
+\cite[Lemma 2]{rational} with the enlarged label sizes.
+At fixed labels, \(h\), and different \(b,b'\), the two nonzero
+numerators fix \(d\bmod b\) and \(d'\bmod b'\).
+If one numerator is zero its short prime must divide \(h\),
+and both zero numerators force \(bb'\mid h\).
+At the effective cutoff \(A\) this gives
+\(O(AD^2/B^2)\) entries per pair and pair of labels.
+For \(b=b'\), either orientation alone allows
+\(O((1+A/B)\min(F_L,F_R))\) harmonics per pair of moduli,
+where \(F_L,F_R\) are the numbers of labels.
+The full intersection therefore costs
+\[
+ X^{o(1)}\left(K F_LF_R/B+K\min(F_L,F_R)/V\right).
+\]
+In the first application the exponents are at most \(-.133,-.147\),
+and in the second are at most \(-.101,-.136\).
+Signed inclusion--exclusion finishes the proof.
+\end{proof}
+
+Each prime-denominator class has least signed representative of
+absolute size \(\gg B/X^{.100}\).
+The original kernel has nonzero unit harmonics in each such class
+by the initial-window count in \cite[Corollary 3]{rational}.
+Both estimates in Corollary~\ref{cor:union} pay the squared
+sharp-word loss .0024. The dense complementary harmonics still
+contain the fixed-column problem in \cite[\S3]{old}.
+
+Cochrane and Shi \cite[Theorems 1--2]{cs} estimate product-congruence
+energy for boxes at a fixed modulus. The average used here keeps
+the actual integrality class \(q\) and the sieve factor partition.
+The effective modulus \(m_1\) is summed as a divisor of a nonzero
+determinant, while the centered and zero terms consume different
+parts of the outer sieve modulus.
+The exact replay \texttt{v226\_weighted\_determinant\_average\_replay.py}
+checks these true collision conditions and the two signed budgets.
+
+\begin{thebibliography}{9}
+\raggedright
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{fixed} Z. Shen, A fixed-class large sieve for short Chen windows
+  and the Rosser prime band, Article IV research record, v219.
+\bibitem{disp} Z. Shen, Rosser support and primitive dispersion in short
+  Chen windows, Article IV research record, v220.
+\bibitem{old} Z. Shen, One-sided reciprocity in short-window Chen
+  dispersion, Article IV research record, v223.
+\bibitem{short} Z. Shen, Short-factor ratios in fixed-target Chen
+  dispersion, Article IV research record, v224.
+\bibitem{rational} Z. Shen, Rational residue packets in fixed-target
+  Chen dispersion, Article IV research record, v225.
+\bibitem{cs} T. Cochrane and S. Shi, The congruence
+  \(x_1x_2\equiv x_3x_4\pmod m\) and mean values of character sums,
+  \href{https://www.math.ksu.edu/~cochrane/research/xyequvmodm.pdf}{author PDF}.
+\end{thebibliography}
+\end{document}

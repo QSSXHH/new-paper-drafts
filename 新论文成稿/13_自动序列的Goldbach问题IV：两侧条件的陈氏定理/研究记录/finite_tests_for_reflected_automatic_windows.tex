@@ -1,0 +1,632 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\chg}{\operatorname{chg}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Change bounds for reflected automatic sequences}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For two finite automata and a fixed Gowers order, we give a
+finite test for exponential decay of reflected windows in the
+number of changes in the target word. Failure gives true windows
+with unboundedly many changes and norms bounded away from zero.
+The admissible exponents for grouping digits into a larger base
+form an effectively ultimately periodic set. The test uses a
+stochastic representation of the reflected cube and the faces of
+a quotient polytope. We also construct two individually uniform
+synchronizing components for which change decay fails in base
+\(11\), on alternating targets with a positive, power-thin
+integer representation class.
+\end{abstract}
+
+\section{Reflected windows}
+
+Fix \(q\ge2\) and two finite automata reading from the most
+significant digit. They may carry finite-group labels. For each
+fixed pair of states and matrix coefficient in a finite-group
+representation, a kept factor on \(K\)-digit words is the
+coefficient of the traversed label times the indicator of the
+chosen final state. We take the coefficients in algebraic bases.
+More generally, each factor may be any algebraic-valued terminal
+function on a finite automaton. Leading zeros are part of the
+word in these definitions. A basis change uses a fixed
+finite linear combination of kept factors, so the
+existence of a uniform estimate for all kept
+coefficients is independent of the chosen basis.
+
+For fixed kept factors define
+\[
+ \Psi_c(x)=\varphi_1(x)\varphi_2((c-x)\bmod q^K),
+ \qquad x,c\in\Z/q^K\Z.
+\]
+For \(K=tL\), let \(\chg_t(c)\) count unequal neighboring
+length-\(t\) blocks of the padded \(K\)-digit word of \(c\).
+This is the digit change count in base \(q^t\). For one fixed
+order \(k\ge2\) say that \(t\) has change decay if there are
+\(C\ge1\) and \(0<\theta<1\) with
+\[
+   \|\Psi_c\|_{U^k(\Z/q^K\Z)}^{2^k}
+       \le C\theta^{\chg_t(c)}
+       \qquad (t\mid K,\ c\in\Z/q^K\Z).
+   \tag{CW$_k$}\label{eq:cw}
+\]
+For kept data there are finitely many such inequalities.
+
+\begin{theorem}\label{thm:decision}
+For any fixed order \(k\), change decay at a specified \(t\)
+is decidable. The test either yields effective exponential
+decay or produces target words with arbitrarily many changes
+whose \(U^k\) norms have a uniform positive lower bound.
+The set of admissible \(t\) is effectively ultimately periodic.
+In particular one can decide whether there is an admissible
+base power. These conclusions hold for any finite list of
+kept data, automata, and fixed orders.
+\end{theorem}
+
+There is also an effective test for decay in the full length
+\(K\), by using single blocks and charging repeated blocks
+as well. A restriction to a regular language of target words
+can be incorporated by adjoining its recognizing automaton and
+setting the terminal value to zero outside the language.
+
+The one-track cube recursions in Byszewski, Konieczny and
+M\"ullner \cite{BKM} and polytope stability for switched
+systems \cite{CHJ,CHJ17} supply precedents for the two constructions
+used below. Here the digit of the target is an external input.
+Unbounded runs of any input symbol are treated by taking the
+closure of its powers. The test over all base powers also
+requires the observable space at lengths divisible by the
+grouping exponent.
+
+\section{A stochastic representation of the reflected cube}
+
+Write the target word \(w=d_0\cdots d_{K-1}\) in
+least-significant-digit order. Draw \(x,h_1,\ldots,h_k\)
+uniformly modulo \(q^K\), by independent digits. At each level
+and each vertex \(\eta\in\{0,1\}^k\), keep the addition carry
+for \(x+\eta\cdot h\) and the borrow for subtracting this
+sum from \(c\). The next sampled digits and the target digit
+give one output digit on each of the two legs at that vertex.
+Both carries are initially zero. The carries past position
+\(K-1\) are discarded, as required for cyclic arithmetic.
+
+For each leg keep the transformation of the finite automaton
+induced by the suffix already read, including accumulated
+group labels in the state. When a new higher digit induces
+map \(D\), the stored map \(F\) becomes \(F\circ D\).
+Thus all the kept readouts at all vertices are exact once
+the \(K\) digits have been read.
+
+There are finitely many states for this process. For each
+target digit \(a\), let \(M_a\) be the transition matrix
+obtained by averaging over the \(q^{k+1}\) choices of
+sampled digits. These matrices are rational and row
+stochastic. At the terminal state take the real part of
+the product of the two readouts at each vertex, conjugating
+at the odd vertices. There is a real algebraic column \(v\)
+of these terminal values and an initial row \(u\) such that
+\[
+   f(w):=\|\Psi_c\|_{U^k}^{2^k}
+         =u M_{d_0}\cdots M_{d_{K-1}}v.
+   \tag{1}\label{eq:linear}
+\]
+In particular, the norm identity involves the actual
+cyclic reflection and its boundary states.
+
+\section{Exponential decay with a charge for changes}
+
+We first use a fixed finite alphabet of matrices, for example
+the \(M_a\) themselves or all products of length \(t\). In this
+section word length counts letters of that alphabet. Reduce
+the linear representation to the observable quotient
+\[
+ W=\operatorname{span}_{\R}\{M_wv:w\text{ a word}\},
+ \qquad
+ N=\{z\in W:u M_bz=0\text{ for every word }b\},
+ \qquad E=W/N .
+\]
+Empty words are allowed. Both subspace computations can
+be made by linear span iteration. The matrices preserve
+\(W,N\) and act on \(E\). The case \(E=0\) gives \(f=0\).
+Otherwise
+\[
+ P=\{z+N:z\in W\cap[-1,1]^D\}
+\]
+is a full-dimensional, centrally symmetric polytope in \(E\),
+where \(D\) is the number of original stochastic states.
+Every induced matrix preserves \(P\) in the sense of mapping
+it into itself. Write \(\|A\|_P\) for its induced operator norm.
+
+Choose words \(b_i,e_j\) for which \(uM_{b_i}\) give a dual
+basis on \(E\) and \(M_{e_j}v+N\) give a basis. By equivalence
+of matrix norms there are positive constants, depending on
+these bases, such that
+\[
+     \|\overline M_w\|_P
+        \asymp \max_{i,j}|f(b_i w e_j)|.
+    \tag{2}\label{eq:contexts}
+\]
+Adding these whole-letter contexts preserves every internal
+change of \(w\). Thus exponential decay of all scalar words
+in the number of changes is equivalent to that of the induced
+operator products.
+
+A matrix preserving \(P\) sends the relative interior of
+each face \(F\) into the relative interior of a single face.
+That face is the smallest one containing the image of \(F\).
+Indeed every relative interior point of \(F\) is a convex
+combination of its vertices with strictly positive
+coefficients. A supporting hyperplane contains the image
+of the point precisely when it contains all the vertex
+images. The interior of \(P\) maps into the interior.
+Consequently a product has norm one exactly when some
+proper face survives all its steps as a proper face.
+
+For each letter \(a\), use the possible maps on faces induced
+by the compact set
+\[
+      {\cal C}_a=\overline{\{\,\overline M_a^{\,j}:j\ge1\,\}} .
+\]
+There are finitely many such maps and they can be computed.
+For finite powers, iterate the face map of \(M_a\) on the
+finite face set. For limit powers work in the original
+stochastic space. Choose a period \(h\) divisible by the periods
+of all closed communicating classes of \(M_a\). The limit
+\(Q=\lim_{j\to\infty}M_a^{hj}\) exists. It is the projection
+onto \(\ker(I-M_a^h)\) along \(\operatorname{im}(I-M_a^h)\).
+The only additional matrices in the closure of the powers
+are \(QM_a^r\) for \(0\le r<h\). Their induced maps on
+\(P\) are computed by exact linear algebra.
+
+Make a finite directed graph on proper faces and previous
+letters. From \((F,a)\) one may apply a map in \({\cal C}_b\)
+for \(b\ne a\) if the image lies in a proper face \(F'\).
+The new vertex is \((F',b)\). Products act on columns so
+runs are read from right to left in this graph. The change
+count is the same in either direction. If the graph has no
+cycle, there is a fixed \(J\) such that every product of
+\(J\) runs has norm less than one, including all the limit
+choices. The set of these products is compact. Its maximum
+norm \(\beta\) is strictly below one. Cutting any word
+into groups of \(J\) complete runs gives exponential
+decay in its run count, hence in its change count.
+
+A bound strictly between \(\beta\) and one can be computed.
+Indeed \(M_a^{h}-Q\) has spectral radius below one, so
+successive exact powers eventually have sup norm below
+\(1/2\). This gives a geometric bound on how far a power
+can be from its corresponding limit. A finite list of powers
+and limits then approximates each \({\cal C}_a\) to a known
+error. The approximation error in a product of \(J\)
+nonexpansive factors is at most the sum of their errors.
+The norm of the finitely many approximate products is
+computed on the vertices and facets of \(P\).
+
+If the graph has a cycle, take one realizing matrix from
+the indicated run closure on each edge. Repeating the
+cycle gives arbitrary long run products of norm one.
+For any such product choose actual positive finite powers
+so close that the total error is at most \(1/4\).
+The letters of consecutive runs remain different.
+Equation~\eqref{eq:contexts} then gives actual words with
+unboundedly many changes and a positive lower bound for
+\(|f|\). This proves the fixed-alphabet test. Charging
+every letter instead amounts to using single-step maps
+and allowing repetitions in the face graph.
+
+The closures are essential. For a scalar example, take two
+live states \(s,t\) and a cemetery state. On \(a\), move from
+\(s\) to \(t\) with probability \(1/2\) and otherwise stay
+put, and leave \(t\) fixed. On \(b\), send \(s\) to the
+cemetery and \(t\) to \(s\). Start at \(s\) and measure
+survival. A run pair \(a^j b\) has survival \(1-2^{-j}\)
+and restarts at \(s\) on survival. No fixed repetition
+of such a pair gives a positive limit, while a sequence
+of run lengths \(j_i\) with \(\sum_i 2^{-j_i}<\infty\)
+and \(j_i\ge1\) does. The graph records the limiting
+\(a\)-run explicitly.
+
+\section{All powers of the base}
+
+For grouping length \(t\), the alphabet consists of
+all \(t\)-digit words in the original alphabet. Its
+observable spaces may depend on \(t\), so denote them
+by \(W_t,N_t\). The following two observations reduce
+all \(t\) to a finite list.
+
+\paragraph{The observable spaces are ultimately periodic.}
+In the original \(D\)-dimensional stochastic space set
+\[
+ H_n=\sum_{|w|=n}(M_wv)(M_wv)^T,\qquad
+ {\cal A}(H)=\sum_a M_a H M_a^T.
+\]
+Then \(H_n={\cal A}^n(vv^T)\), and its range is the span
+of the columns of exact word length \(n\).
+It follows that the algebra generated by \({\cal A}^t\)
+determines \(\sum_{j\ge0}\operatorname{range}(H_{jt})=W_t\).
+The row span at lengths divisible by \(t\) follows
+by the same argument, starting from \(u^Tu\) and
+using the adjoint of \({\cal A}\). Its annihilator
+intersected with \(W_t\) gives \(N_t\).
+
+For a fixed finite-dimensional algebraic operator \(B\),
+the algebras generated by \(B^t\) are effectively
+ultimately periodic as subspaces of the algebra of
+operators. To see this, take \(t\ge\dim B\). The zero
+generalized eigenspace is killed by \(B^t\).
+The nonzero eigenvalues are partitioned by
+\(\lambda^t=\mu^t\). This partition depends only on \(t\)
+modulo the least common multiple of the orders of
+root-of-unity ratios \(\lambda/\mu\). On the block of
+eigenvalue \(\lambda\) write \(B=\lambda(I+Z_\lambda)\)
+with \(Z_\lambda\) nilpotent. Within any one cluster
+the normalized matrices \(B^t/\lambda^t\) are
+\((I+Z_\lambda)^t\). Their increment has linear
+coefficient \(t\), so the truncated inverse binomial
+series expresses the direct sum of the \(Z_\lambda\)'s
+as a polynomial in this increment, uniformly in the
+cluster. The spectral projection onto that cluster
+is a polynomial in \(B^t\). It follows that the
+generated algebra is determined by the partition and
+these fixed nilpotent operators. The conclusion over
+\(\R\) follows by complexification. Root-of-unity
+ratios of algebraic numbers and their orders can be
+determined exactly, for instance by testing whether
+the minimal polynomial is cyclotomic. This establishes
+the effective periodicity of \(W_t,N_t\) and the
+associated polytope.
+
+\paragraph{On a fixed quotient the face map uses only Boolean support.}
+Fix \(W_t,N_t\) and let \(\ell\le1\) be the inequality
+of one facet of \(P\), normalized to attain equality.
+Pull \(\ell\) back to \(W_t\). Its dual norm there for
+the sup norm is one, and it extends to a functional
+\(z^T\) on \(\R^D\) with \(\|z\|_1=1\). Take a lift \(y\in W_t\cap[-1,1]^D\) and let \(M\)
+be row stochastic and preserve the two subspaces.
+\[
+       \ell(\overline M[y])
+          =z^T M y
+          =\sum_{i,j} z_i M_{ij}y_j \le1.
+\]
+Equality holds precisely when every pair with
+\(z_i\ne0\) and \(M_{ij}>0\) has
+\(y_j=\operatorname{sgn}(z_i)\).
+Thus the incident facets of the image of any point, and
+hence the induced face maps, depend only on \(\supp M\).
+
+Finite-power supports are Boolean powers. The supports
+of limiting powers also depend only on Boolean support
+of the original matrix. They are obtained by taking the
+eventual Boolean powers in each residue of a common
+period and retaining the columns in closed
+communicating classes. Transient columns vanish. If
+there is a path to a closed-class vertex in the given
+time residue, a return to the same vertex along a
+multiple of the common period has a positive limiting
+probability, so the indicated limiting entry is positive.
+
+Let \(\tau\) range over the finite Boolean monoid
+generated by the digit supports. For each \(t\) count
+length-\(t\) words of type \(\tau\), capping the count
+at two. These capped counts satisfy the deterministic
+recursion of appending one digit, multiplying its
+Boolean matrix, summing incoming counts and capping
+again. The count vector is eventually periodic.
+For the run graph it is enough to retain the previous
+type instead of the previous exact letter. A transition
+to another type is a change. A transition within the
+same type is possible exactly when two distinct letters
+of that type exist. In that case one can alternate the
+two letters within any consecutive visit to the type.
+All legal compressed paths can therefore be realized
+as genuine runs. The cycle test depends only on the
+observable spaces and this capped count vector.
+Their combined eventual periodicity proves
+Theorem~\ref{thm:decision}. Finite collections use
+the intersection of the resulting periodic sets.
+
+For any \(m\ge1\), change decay at \(t\) implies it at
+\(mt\). Indeed an unequal neighboring pair of \(m\)-blocks
+contains a change at the \(t\)-letter scale. Each change
+can be charged to at most two such pairs, so
+\(\chg_{mt}\le2\chg_t\). In particular, once each of a
+finite set of tests has an admissible power, a common
+multiple gives a simultaneous one.
+
+\section{An alternating obstruction at an efficient base}
+\label{sec:alternating}
+
+\begin{theorem}\label{thm:example}
+There are two strongly connected and synchronizing
+efficient base \(11\) group extensions with group
+\(\Z/3\Z\). Their nontrivial one-dimensional characters
+have single-track Gowers power savings. For \(6\mid K\)
+put \(N_K=(11^K-1)/3\). The word of \(N_K\) is
+\((37)^{K/2}\) in most-significant-digit order. Some true
+two-track kept factors on these targets have
+\(\|\Psi_{N_K}\|_{U^2}\gg1\). There is a designated joint
+label with exactly \(4\cdot6^{K-1}/9\) strict unit
+decompositions. Its power size persists in the central
+interval and with any fixed further coprimality test
+along a subsequence of \(K\).
+\end{theorem}
+
+\begin{proof}
+Let \(S=\{0,1,2,8,9,10\}\). On two states \(A,B\) let
+a digit in \(S\) fix the state, a digit in \([3,6]\)
+reset to \(A\), and digit \(7\) reset to \(B\). Put
+\(\kappa_B=0\) and set \(\kappa_A\) to \(0,1,2\) on
+these three cases respectively. The first old track
+reads digit \(a\) with label \(a+\kappa_h(a)\) at
+state \(h\) and starts at \(A\). The second starts
+at \(B\), uses the transition for \(10-b\) on its
+own digit \(b\), and adds label \(b-\kappa_h(10-b)\).
+Labels are modulo 3. Write \(f_0,g_0\) for the old
+readouts and \(F(x)=f_0(3x)\), \(G(y)=g_0(3y)\).
+
+For a true split \(x+y=N_K\) the words of \(3x,3y\)
+are complementary. The two states become equal at
+the first digit of \(3x\) outside \(S\). There the
+sum of the extra labels is 1 or 2 and it is zero
+elsewhere. If every digit lies in \(S\), the sum is
+zero throughout. Since \(3\mid K\), the target
+label \((F,G)=(1,2)\) is equivalent to selecting
+\(X=3x\) with all digits in \(S\), digit sum 1 modulo 3,
+and alternating digit sum 0 modulo 3. The strict
+unit test modulo 11 requires the last digit in
+\(\{1,2,8,9\}\). Each mod 3 residue has two
+representatives in \(S\). The two required sums
+therefore impose one mod 3 condition on each of the
+odd and even positions. This gives exactly
+\(4\cdot6^{K-1}/9\) choices.
+For an additional fixed guard \(W=11^v C\) with
+\((C,11)=1\), use \(K\) divisible by
+\(6\operatorname{ord}_{3C}(11)\), increase \(v\) to
+at least 1, prescribe the low \(v\) digits of \(X\)
+to be the word of 1 and the highest digit to be 1.
+Impose \(X\equiv3\pmod{3C}\). This puts \(x,y\) in
+unit classes modulo \(11W\) and both lie in the
+fixed bulk, with \(N_K/11<x<N_K/5\) for large \(K\).
+The vectors \((11^j,1)\) generate
+\(\Z/(3C)\Z\times\Z/3\Z\), since an annihilating
+character \((\lambda,\mu)\) would have
+\(\lambda+\mu=11\lambda+\mu=3\mu=0\), implying
+\(\lambda=\mu=0\). In each period every nontrivial
+character has a digit factor strictly less than one
+in modulus, using \(0,1\in S\).
+Finite Fourier expansion gives a positive
+proportion of the remaining \(S\)-words.
+
+Here are efficiency certificates in the original base.
+After input prefix \(u\), retain the old states of
+\(3u+\nu\) for \(\nu=0,1,2\) and their labels
+relative to \(\nu=0\). On appending digit \(d\)
+the \(\nu\)-channel reads \((3d+\nu)\bmod11\)
+from channel \(\lfloor(3d+\nu)/11\rfloor\).
+The change in the absolute label in channel 0
+gives the new edge label. This follows from
+\(3(11u+d)+\nu=11(3u+\lfloor(3d+\nu)/11\rfloor)
+ +(3d+\nu)\bmod11\).
+Input 0 is an idempotent zero-label map.
+Input word \(10\) sends all states to the initial
+tuple since the old channels read \(30,31,32\)
+from the old channel 0. On the reachable state
+set this gives strong connectivity. The word
+\(z=0(10)^3\) resets both bases and has zero
+root-to-root label. Replacing the labels by a
+state potential makes every reset along \(z\)
+have zero label. This preserves the zero digit
+property since \(z\) begins with 0.
+There are root loops of label 1, namely \(10\)
+on the first track and \(210\) on the second.
+Equal-length root loops of label 0 are
+\(\{410,710,910\}\) and \(\{010,110\}\)
+respectively. The gcd of the differences of their
+word values is \(11^2\) on each track. Appending
+common paths and padding with zero verifies the
+same prime-to-11 gcd of 1 for all prescribed
+state endpoints and labels at sufficiently
+large lengths. The BKM conditions give \(G_0=\Z/3\Z\)
+and the asserted uniformity of the nontrivial
+characters \cite[Theorem 5.8]{BKM}. The cyclic kept
+form is Article II, Lemma 18.9 \cite{II}.
+
+Let \(M=11^K\), \(J=[0,N_K]\) and \(\omega=e^{2\pi i/3}\).
+On \(J\) the real part of
+\(H(x)=\omega^{F(x)+G((N_K-x)\bmod M)}\) is
+1 for the \(6^K/3\) waiting words and \(-1/2\) elsewhere.
+Thus \(\operatorname{Re}\E_x1_J(x)H(x)\to-1/6\).
+The interval has
+\(\|\widehat{1_J}\|_{\ell^{4/3}}=O(1)\) under
+normalized Fourier coefficients.
+H\"older and \(\|H\|_{U^2}=\|\widehat H\|_{\ell^4}\)
+give a constant lower bound. Expanding by
+the two final states writes \(H\) as a bounded sum
+of true kept products with unit-modulus coefficients,
+including the terminal state potential. One product
+has the same order of lower bound.
+\end{proof}
+
+All adjacent digits change in these targets.
+For each fixed odd \(t\) they also alternate in
+base \(11^t\) when \(t\mid K\). For each fixed even
+\(t\) the target used here becomes a middle repdigit
+in that base, and still violates decay in the
+mixing-position count. This example refutes a
+universal change bound at the given eligible base
+in Article IV, Problem 6.1(i) \cite{IV}. The general
+test in Theorem~\ref{thm:decision} evaluates
+whether a different grouping does give change decay
+at the given order.
+
+\section{Quantitative support on nonperiodic targets}
+
+The signed window test and the size of an accepted
+integer class are distinct quantities. For the latter
+one may read true addition with a finite nonnegative
+count matrix \(A(u)\) on each target block \(u\).
+Include the actual addition carries and both boundary
+conditions, the automata states, and any fixed residue
+or interval guard. Given both end states, the first
+track word determines the second track and all
+intermediate carries. Thus \(A(u)_{ij}\le q^{|u|}\).
+For a cut into \(J_0\) blocks, let \(B\) be the minimum
+over legal boundary paths of the cost
+\[
+     \sum_u (|u|-\lfloor\log_q A(u)_{ij}\rfloor),
+\]
+with a zero entry excluded. For the true count \(D_N>0\)
+and \(d\) boundary states,
+\[
+     0\le B+\log_q(D_N/q^K)\le J_0(1+\log_q d).
+ \tag{3}\label{eq:minplus}
+\]
+The minimum path alone gives the lower bound on the
+mass, and there are at most \(d^{J_0}\) paths, each
+with the cost rounded by less than \(J_0\).
+Thus a fixed block length \(h\) computes the integer
+loss exponent to error at most
+\((1+\log_q d)/h+O_d(K^{-1})\), with arbitrary
+nonperiodic digits.
+
+The following construction has genuinely thin mass
+and admits an application of the digit-box Chen sieve.
+In base 5, use two state coordinates \(i,j\in\{0,1\}\).
+Digits 0 and 1 preserve the state. Digits 2, 3 and 4
+send \((i,j)\) to \((\ell_a,i)\) with
+\(\ell_2=\ell_3=0,\ell_4=1\). Start the first leg
+at \((0,0)\), and start the second at \((1,1)\)
+using complementary digits for its transitions.
+Each leg outputs its final \(j\) and the digit
+sum of its own integer modulo 3. Two resets can
+reach any state and two identical resets
+synchronize. Fix output pairs \((0,1),(1,2)\)
+and the joint unit condition modulo 10.
+
+Write \(\tau_m\) for the first \(m\) Thue--Morse digits,
+with \(4\mid m\). In most-significant-digit order take
+\[
+        N=[\,4\tau_m\,4^J\,10\,10\,22\,4^L\,]_5,
+        \qquad K=m+7+J+L .
+\]
+It is even, and at least \(m/2\) adjacent digits change.
+The two low \(L\)-digit words necessarily add to
+\(5^L-1\), since their sum is below \(2\cdot5^L-1\).
+They are complementary. Two resets there would
+force the two terminal \(j\)'s to coincide. It follows
+that the total number of accepted integer pairs is
+\(O(5^{K-L}L2^L)\).
+
+For a matching family, prescribe any top \(m+1\)
+first-leg word with first digit 2, and take its
+second-leg complement relative to \(4\tau_m\)
+by exact subtraction. The \(J\)-position central
+block is free, with complementary digits.
+Use either \((0,5)\) or \((1,4)\) as the split
+of each \(10\) block, with two-digit padding.
+The two possible total digit sums differ by 4.
+Using the two blocks independently makes the
+sum of the two full digit sums \(0\bmod3\),
+irrespective of the choices in the complementary
+blocks. On \(22\) use \(x=22\) and \(y=00\);
+these fix the incoming states for the low block
+to \((0,0),(1,1)\). Prescribe any low word with
+last digit 1 and at most one digit outside
+\(\{0,1\}\). It preserves the specified final
+\(j\)'s and both numbers are units modulo 5.
+Prescribing \(s_5(x)\equiv1\bmod6\) yields
+the two required phases and both numbers odd.
+The boxes for distinct high and low choices
+are disjoint, and their \(J\) free digits give
+\(\asymp5^J\) points satisfying the digit-sum
+constraint for large \(J\), by character
+orthogonality. There are \(\asymp5^m L2^L\)
+choices of the specified digits. The first digit
+2 of \(x\) puts both tracks in \([N/4,3N/4]\).
+
+If \(m+7+L\le \rho_0 K\), the digit-box estimate
+of Article IV applies with modulus 6, bulk cutoff
+\(1/4\) and the uniform box constant \(\rho_0\).
+It gives, uniformly in each box, \(\gg5^J/\log^2 N\)
+prime--almost-prime pairs. The complement box
+permits the exchanged orientation, using digit
+sum \(5\bmod6\) on the other prime.
+In either orientation, their sum over boxes is
+\[
+       \gg \frac{5^{K-L}L2^L}{(\log N)^2}
+            \asymp \frac{D_N}{(\log N)^2}.
+\]
+In particular \(m,L\) may both be fixed small
+positive proportions of \(K\); the targets then
+have a growing nonperiodic top and a growing
+constant bottom, and the class is power-thin.
+
+A pathwise Boolean test would miss the same loss.
+Choose a witness with no low reset. Except in a
+bounded number of positions, each next digit
+along it permits a completion. In the high
+and central blocks this follows from the free
+choices and the two correction blocks. In the
+low block there is still one permitted reset
+available and the remaining binary digits can
+supply the required phase and parity when at
+least five are free. The resulting bounded
+pathwise defect coexists with the exponential
+mass loss in the low block. The count
+criterion \eqref{eq:minplus} uses all viable
+boundary masses.
+
+\section{Use in the window estimates}
+
+Article IV uses the all-order formulation of (CW) to
+state its change-band result. Its proof uses finitely
+many orders, as in the definition of
+\(\mathrm H_N(c_0,C_*,\eta_*)\) and Proposition T4.
+When a fixed list of uniform components passes
+the corresponding finite tests, the window
+hypotheses at those orders can be supplied by
+the graph certificate. The sieve and the structured
+main term stay as in the original argument. A
+failure witness tests that window method directly,
+and by itself gives an arithmetic obstruction
+only when the actual representation count is
+also controlled.
+
+\begin{thebibliography}{9}
+\bibitem{BKM}
+J. Byszewski, J. Konieczny and C. M\"ullner,
+Gowers norms for automatic sequences,
+\emph{Discrete Analysis} 2023:4,
+\href{https://doi.org/10.19086/da.75201}{doi:10.19086/da.75201}.
+\bibitem{CHJ}
+P.-Y. Chevalier, J. M. Hendrickx and R. M. Jungers,
+A switched system approach to the decidability of consensus,
+\emph{MTNS}, 2014, 103--110.
+\bibitem{CHJ17}
+P.-Y. Chevalier, J. M. Hendrickx and R. M. Jungers,
+Tight bound for deciding convergence of consensus systems,
+\emph{Systems \& Control Letters} 105 (2017), 78--83,
+\href{https://doi.org/10.1016/j.sysconle.2017.05.001}{doi:10.1016/j.sysconle.2017.05.001}.
+\bibitem{II}
+Z. Shen, Goldbach problems with automatic sequences II,
+research manuscript v2.0.2.
+\bibitem{IV}
+Z. Shen, Goldbach problems with automatic sequences IV,
+research manuscript v1.6.1.
+\end{thebibliography}
+
+\end{document}

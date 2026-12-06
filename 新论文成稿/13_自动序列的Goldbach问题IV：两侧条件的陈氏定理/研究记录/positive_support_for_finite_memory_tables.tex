@@ -1,0 +1,440 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\linespread{.96}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supprecord}{\href{../goldbach_automatic_IV_v1.6.1.pdf}{Article IV, v1.6.1}}
+
+\title{A uniform support gap for pairs of finite-memory digit tables}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For two fixed finite-memory digit tables with values in finite
+abelian groups in a common base, each prescribed pair of output
+classes has either zero integer representations of a given target
+or at least a fixed positive proportion of all representations.
+The assertion holds in every fixed residue class of the first
+summand. The proof replaces long stretches of the unstable carry
+by stable complementary digits while preserving both table values.
+A finite signature controls the entire upper part affected by the
+carry. A fixed number of mixing positions suffices for the other
+case, by pairing the two-track reflection bound with the
+Fourier transform of a progression. This answers the integer
+support question in Problem 6.1(iv) of Article IV. With that
+article's analytic inputs it yields Chen's lower bound for
+all sufficiently large even targets with nonempty local support.
+\end{abstract}
+
+\section{Statement}
+
+Fix \(q\ge2\), finite abelian groups \(A_1,A_2\), and a common
+memory bound \(R\ge0\). A table \(\theta\) is a function on
+\(\{0,\dots,q-1\}^{R+1}\) with values in its specified group.
+Suppose that both tables \(\phi,\psi\) vanish on the all-zero word.
+For \(n\ge0\) put
+\[
+ f_\theta(n)=\sum_{j\ge0}\theta(n_j,\dots,n_{j+R}),
+\]
+where \(n_j\) are the digits of \(n\) and the high end is padded
+with zero digits. A table of shorter memory is extended by
+ignoring the extra coordinates. For \(L\ge1\) set
+\[
+ S_{N,L}(r;\alpha,\beta)=
+ \#\{0<x<N:\ x\equiv r\bmod L,\ 
+      f_\phi(x)=\alpha,\ f_\psi(N-x)=\beta\}.
+\]
+
+\begin{theorem}[Uniform support gap]\label{thm:main}
+For each fixed \(L\) there are \(c>0\) and \(N_0\) depending only
+on \(q,\phi,\psi,L\) such that for every \(N\ge N_0\), every
+\(r\bmod L\), and every \((\alpha,\beta)\in A_1\times A_2\),
+\[
+ S_{N,L}(r;\alpha,\beta)=0
+ \qquad\text{or}\qquad
+ S_{N,L}(r;\alpha,\beta)\ge cN.
+\]
+\end{theorem}
+
+In the notation of \supprecord, take
+\(G=\gcd(q-1,\operatorname{lcm}(\exp A_1,\exp A_2))\).
+The count \(\#^G_N(\alpha,\beta)\) is the sum of the counts with
+\(L=qG\) over the residues satisfying
+\((r(N-r),qG)=1\). Thus the same gap holds with that exact
+local restriction, including for every sufficiently large even
+\(N\) as in Problem 6.1(iv).
+
+\section{Filling a complementary block}
+
+Write \(d=q-1\) and \(H=A_1\times A_2\times\Z/(q-1)\Z\).
+On a block with \(x_j+y_j=d\) the digit \(a\) of the first track
+determines \(d-a\) on the second. The finite graph of histories
+of \(R\) digits on the first track has an edge for each next
+digit \(a\). Give the edge the labels of the two new windows and
+\(a\bmod q-1\). The second window is the complement of the first.
+An empty history is used when \(R=0\).
+
+Choose the root \(s=d^R\) and subtract the label of its constant
+digit self-loop from every edge. The normalized labels of all
+root-to-root paths form a subgroup \(\mathcal H\) of \(H\).
+Indeed, they contain zero and are closed under concatenation
+and hence under inverses in the finite group. For each pair of
+histories \(u,v\), all normalized \(u\)-to-\(v\) labels form
+one coset of \(\mathcal H\). To see containment, prepend and
+append fixed walks from the root to \(u\) and from \(v\) to the
+root. To see surjectivity, use fixed walks from \(u\) to the root
+and from the root to \(v\), with a root loop giving any desired
+difference. The same subgroup is obtained at any root, by
+adjoining fixed walks between the two roots to a loop and
+subtracting the corresponding concatenation without that loop.
+
+There is a common bound \(C_0\) on the length of a walk attaining
+any prescribed label in any such coset. Allowing the zero
+normalized root loop to pad the length, every coset label has
+a realization of length exactly \(C_0\). The label cosets
+compose under concatenation. Consequently, for a block of
+length \(m\ge C_0\) with fixed incoming and outgoing histories,
+and a specified true total already realized by a word in the
+block, at least \(q^{m-C_0}\) words give the same total and
+outgoing history. Choose the first \(m-C_0\) digits freely and
+then complete the label and history in \(C_0\) steps. A fixed
+halo of at most \(2R\) digits may be kept around the block,
+so the initial histories on both tracks and the windows
+leaving the block are respected. The last coordinate gives
+the actual residue of the changes in the first summand since
+\(q\equiv1\bmod (q-1)\).
+
+\section{Removing a long unstable carry}
+
+For a table \(\theta\), a digit \(b\), and \(Z\ge0\), let
+\(T_\theta^b(Z)\) be the sum starting at \(-R\) on the digits
+of \(Z\) with the \(R\) digits below its start equal to \(b\)
+and true zero padding at the high end. Set
+\[
+ D_\theta=\theta(d,\dots,d),\qquad
+ \sigma_\theta(Z)=T_\theta^d(Z-1)-T_\theta^0(Z)\quad (Z\ge1).
+\]
+For \(U\ge0\) also define
+\[
+ C_\theta^b(U)=
+ \sum_{j\ge-R}\bigl[\theta(w_j,\dots,w_{j+R})-D_\theta\bigr],
+\]
+where \(w_j=b\) for \(j<0\) and for \(j\ge0\) the digits of \(U\)
+are complemented, so \(w_j=d\) once \(j\) is high enough.
+All sums are finite. For every value attained by \(\sigma_\psi\)
+choose a positive representative, and do the same for
+\(\sigma_\phi\) if the tracks are interchanged. These representatives
+have bounded length because the groups are fixed. Only
+\(\sigma_\theta(Z)\), a value in a fixed finite group, is used
+when \(Z\) depends on the entire upper part of the target.
+The attainable signatures and representatives can be found on a
+finite graph. Read the digits of \(Z\) from the low end, retain
+the single borrow for constructing \(Z-1\), the two length-\(R\)
+histories and the accumulated difference in the group. A terminal
+word of \(R\) zeros evaluates the high boundary. Starting only
+with positive \(Z\) and a resolved borrow gives exactly the
+signatures used here.
+
+\begin{lemma}[Uniform replacement of a common extreme run]\label{lem:replace}
+Suppose \(x,y>0\), \(x+y=N\), and both tracks have the same
+constant extreme digit on \([h,t)\). If \(t-h\) is larger than
+a constant depending only on the tables, a new positive
+splitting can be chosen with the same two labels and the same
+first residue modulo \(q-1\), and with unchanged digits below
+\(h\). The tracks are complementary from \(h+O(1)\) through
+\(t-1\). In the common-zero case assume that at least one track
+has a nonzero quotient at \(q^t\). If the common run is the
+unstable prefix of a longer extreme run of \(N\), the
+complementary suffix of that longer run can be retained.
+\end{lemma}
+
+\begin{proof}
+First let the common digit be \(d\). Write
+\(y=Eq^t-q^h+y_{\rm low}\) with \(0\le y_{\rm low}<q^h\) and
+\(E\ge1\). Choose a bounded positive \(F\) such that
+\(\sigma_\psi(F)=\sigma_\psi(E)\). Choose \(a\ge h+R\)
+at bounded distance from \(h\) such that
+\((t-a)D_\psi=0\) in \(A_2\).
+The operation \((x,y)\mapsto (x-Fq^a,y+Fq^a)\) changes no digit
+below \(a\). The first track subtracts \(F\) from an all-\(d\)
+word. The second now has the word for \(F-1\) at \(a\), zero
+digits above that word up to \(t\), and upper quotient \(E\).
+Both numbers remain positive. The old upper quotient was
+\(E-1\).
+
+The first label changes by \(C_\phi^d(F)\). On the second
+track split the window starts at \(a-R\) and \(t-R\).
+The first affected segment changes by
+\(T_\psi^d(F-1)-(t-a)D_\psi\). The second changes by
+\(T_\psi^0(E)-T_\psi^d(E-1)\). Thus the new minus old
+three-coordinate label is
+\begin{equation}\label{eq:ones}
+ \bigl(C_\phi^d(F),\,T_\psi^0(F),\,-F\bmod(q-1)\bigr).
+\end{equation}
+The condition \((t-a)D_\psi=0\) and the choice
+of \(F\) give the displayed second coordinate. This vector
+is in \(\mathcal H\). It is realized as the difference of
+two equal-length root loops, by inserting \(F\) on the
+second track of a pure \((d,0)\) complementary block and
+its complement on the first.
+
+Now suppose both digits were zero. Interchange tracks if
+needed so that \(y=Eq^t+y_{\rm low}\) with \(E\ge1\).
+Choose a bounded \(V\ge1\) with \(\sigma_\psi(V)=\sigma_\psi(E)\).
+Take a fixed \(P\) large enough to leave at least \(R+1\)
+top zero digits in both \(V\) and \(V-1\) as \(P\)-digit
+words. Put \(F=q^P-V\) and choose \(a\) as before.
+The operation \((x,y)\mapsto (x+Fq^a,y-Fq^a)\) inserts \(F\)
+in the all-zero first track. On the second it inserts the
+complement of \(F-1\) with its high digits equal to \(d\) up to
+\(t-1\), and changes the upper quotient from \(E\) to \(E-1\).
+The new minus old second label is
+\[
+ C_\psi^0(F-1)+(t-a)D_\psi+\sigma_\psi(E).
+\]
+In \(P\) digits, the complements of \(F\) and \(F-1\)
+are \(V-1\) and \(V\), respectively. In the difference
+\(C_\psi^d(F)-C_\psi^0(F-1)\) the transition from their common
+top zero digits to the high \(d\) padding cancels. By the
+definition of the two \(T\)'s this difference is
+\(\sigma_\psi(V)=\sigma_\psi(E)\). The full change is therefore
+\begin{equation}\label{eq:zeros}
+ \bigl(T_\phi^0(F),\,C_\psi^d(F),\,F\bmod(q-1)\bigr).
+\end{equation}
+This is the increment of inserting the corresponding block
+on the pure \((0,d)\) background, so is in the same
+finite group of root increments. Choosing the axis temporarily
+in this case preserves the original first residue too,
+because the sum is fixed.
+
+In either case the new constant complementary part before
+\(t\) has room for a fixed length compensating root loop of
+the opposite group increment. Use the root for its constant
+first digit, with enough room for both halos. This restores
+the original labels and residue without affecting the
+digits below \(a\) or the digits at and above \(t\). Leave
+one digit of the constant background outside the compensator.
+Then in the first case the first summand retains a nonzero digit
+and the second retains its positive upper quotient. In the second
+case the inserted \(F\) and a retained \(d\) digit keep the two
+summands positive.
+If the initial run switched to the stable carry at position
+\(t\) and the target run continues, then in the common \(d\)
+case the old sum of the two digits at \(t\) was \(q-2\).
+The increment of the second quotient increases its digit
+there by one without a further carry. In the common-zero
+case their old sum was \(q\), so the chosen digit at \(t\)
+is at least one. It may be decreased without further borrow.
+The position \(t\) becomes complementary and the rest of
+the original suffix is unchanged.
+\end{proof}
+
+\section{Targets with a bounded number of mixing positions}
+
+Let \(K\) be the number of digits of \(N\). Call \(j\) mixing
+if \(1\le j<K\) and either \(1\le N_j\le q-2\) or
+\(\{N_{j-1},N_j\}=\{0,q-1\}\). This is the convention in Article IV.
+If there are at most \(J\) such positions, there are \(O(J+1)\)
+maximal constant extreme runs and \(O(J+1)\) other digits.
+
+For any fixed \(b\ge1\), lock the lowest \(b\) digits of the
+first summand and its residue modulo \(q-1\). Begin with any
+valid witness. The second summand then has a determined
+low word. Cut runs below \(b\), and visit the remaining
+extreme runs from low to high. For the target digit \(d\)
+carry zero is stable and the only way to stay in the other
+carry is for both digits to be \(d\). For target digit zero
+carry one is stable and the only way to stay in the other
+carry is for both digits to be zero. Thus each run begins
+with a possibly empty common extreme prefix, followed by
+the moment of entering the stable carry and its complementary
+suffix. Apply Lemma~\ref{lem:replace} whenever this prefix is
+long. A common-zero prefix of a zero target run must end
+below the top nonzero digit. If both high quotients were
+zero, then \(N=x+y<2q^h\le q^t\le N\). This is impossible,
+so the high quotient assumption is satisfied.
+
+When a run has been processed, the stable portion is its
+complementary suffix apart from a bounded number of positions
+at the left end. Later replacements start at higher positions
+and leave this suffix intact. The proofs of
+\eqref{eq:ones} and \eqref{eq:zeros} use the exact current
+upper quotient each time and preserve both global labels.
+In the resulting splitting, fix the low word, the intervening
+digits, and the boundary histories on each complementary
+suffix. The graph argument gives \(q^{K-O_{q,\phi,\psi,J,b}(1)}\)
+different fillings with the same two labels and residue.
+They give positive summands in the same integer range, since
+the digit-wise sums on the freely modified portions stay equal
+to \(d\) and the fixed low words are kept. In case the original
+low word is zero on an entire track, the count of fillings
+with a zero summand is at most two, which may be discarded.
+For sufficiently large \(N\) the lower bound is a fixed
+positive multiple of \(N\).
+
+\section{Targets above a fixed mixing threshold}
+
+We use the finite-memory reflection criterion
+of \supprecord\ (Theorem 4.28(ii), source label
+\texttt{tg:thm:fm}). It gives the following \(U^2\) bound.
+For a pair of scalar character tables, if at least one table
+is nonlinear up to boundary, the cyclic reflected character
+product on \(\Z/q^K\Z\), with arbitrary initial and terminal
+histories, has \(U^2\) norm at most
+\(C q^{-\eta\,\mathrm{mix}(N)}\).
+Using zero initial histories and summing over their fixed
+number of terminal histories gives the same bound for
+\[
+ F_{\chi,\omega}(x)
+   =\chi(f_\phi(x))\,
+      \omega\bigl(f_\psi((N-x)\bmod q^K)\bigr),
+ \qquad 0\le x<q^K,
+\]
+when at least one of the two tables in the characters is
+nonlinear. This gives the genuine phases on \(0<x<N\).
+
+For a scalar character table linear up to boundary, its
+true phase on \(0\le n<q^K\) depends only on \(K\),
+\(n\bmod q^B\), and \(n\bmod(q-1)\), for some fixed \(B\).
+Indeed, linearity up to boundary means that the phase in
+additive notation is \(\lambda n\) plus a function of fixed
+low and high end words and length, with \((q-1)\lambda=0\).
+The high word can be taken to be all zero by evaluating the
+true phase with sufficiently many leading zeros and using
+the same padded length for all the arguments. In fact the
+order of \(\lambda\) also divides the exponent of the table's
+value group. Compare arguments differing by \(q^j\), with
+\(j\) above the fixed low digits and with top padding fixed.
+The character table takes values of order dividing the exponent,
+and multiplication by \(q^j\) is invertible on slopes of order
+dividing \(q-1\). Choose \(B\)
+large enough for every scalar character table and with
+\(B\ge b\).
+
+Given a witness \(x_0\), restrict to
+\(I=(0,N)\cap(x_0+q^B(q-1)\Z)\).
+Every contribution with two linear tables equals its value
+at the witness throughout \(I\). For the other characters
+the normalized pairing with \(1_I\) is
+\[
+ \left|\frac1{q^K}\sum_{x\in I}F_{\chi,\omega}(x)\right|
+ \ \le\ \|F_{\chi,\omega}\|_{U^2}\,
+            \|\widehat{1_I}\|_{\ell^{4/3}}
+ \ \ll_{q,B}\ q^{-\eta\,\mathrm{mix}(N)}.
+\]
+Here the Fourier transform on a cyclic group of order \(M=q^K\)
+is normalized by \(1/M\) in the coefficient. To bound the
+second norm, let \(D=q^B(q-1)\), \(g=\gcd(D,M)\) and \(m=M/g\).
+The geometric progression formula gives the zero-frequency
+bound \(|I|/M\) for \(g\) frequencies, and a bound
+\(C/(g j)\) for at most \(2g\) frequencies at each nonzero
+distance \(j\) on the projected frequency grid modulo \(m\).
+Summing the \(4/3\) powers gives a bound depending only on \(D\).
+Also \(|I|/M\gg_{q,B}1\) for all sufficiently large \(N\).
+
+By character orthogonality, the contribution from the
+two-linear terms to the count of the witness's label pair
+is real and positive. It includes the trivial character's
+contribution \(|I|/(|A_1||A_2|)\). For a fixed threshold
+\(J_*\), chosen in terms of the tables and \(b\), all other
+terms combined have absolute value at most half that trivial
+contribution as soon as \(\mathrm{mix}(N)\ge J_*\).
+The bounded-mixing argument applies when
+\(\mathrm{mix}(N)<J_*\). This proves the theorem for a
+prescribed low word and a prescribed residue modulo \(q-1\).
+
+For general \(L\), write \(L=L_sL_c\) with all prime factors of
+\(L_s\) dividing \(q\) and \((L_c,q)=1\). Choose \(p\) large enough
+that \(L_s\mid q^p\) and \(L_c\mid q^p-1\).
+Grouping \(p\) base-\(q\) digits in one digit in base \(q^p\)
+gives two fixed finite-memory tables in the grouped base.
+The table on a block and its prescribed number of upper
+blocks sums the original contributions from its \(p\) starting
+positions. This preserves the exact statistic, including its
+zero padding. From a witness in the \(L\)-class, fix its new
+lowest digit and its residue modulo \(q^p-1\).
+The result just proved in base \(q^p\) supplies at least \(cN\)
+witnesses in this refinement of the \(L\)-class.
+This finishes the proof of Theorem~\ref{thm:main}.
+
+\section{All-target Chen lower bound relative to local support}
+
+\begin{corollary}\label{cor:chen}
+Assume the analytic inputs of Article IV, in particular Dirichlet
+GRH for the sparse-range major arcs. For every sufficiently large
+even \(N\) with \(\#^G_N(\alpha,\beta)>0\) there are
+\[
+ \gg_{q,\phi,\psi} \frac{N}{(\log N)^2}
+\]
+representations \(N=p+P_2\) with
+\(f_\phi(p)=\alpha\), \(f_\psi(P_2)=\beta\). The same lower bound
+holds with the prescribed table classes on the opposite summands.
+\end{corollary}
+
+\begin{proof}
+Apply the sparse-mixing theorem of Article IV
+(source label \texttt{tg:thm:sparse}), part (b), with
+\(\kappa=c\) from Theorem~\ref{thm:main}. This supplies a fixed
+\(\rho>0\) and the stated bound whenever
+\(\mathrm{mix}(N)\le\rho K(N)\). In the complementary range use
+the dense-mixing theorem (source label \texttt{tg:thm:denseB}).
+We check that its two assumptions and its local count apply
+to the general tables here.
+
+For each single-track indicator use its finite character
+expansion. The characters whose scalar tables are linear up
+to boundary form a subgroup \(\Lambda\) of the character group.
+Their sum, with the original character coefficients, gives
+\[
+ h_{\mathrm{str}}(n)=\frac{|\Lambda|}{|A|}
+        1_{\{ f_\theta(n)-\gamma\in\Lambda^\perp\}}
+ \qquad(\gamma\ \text{the prescribed value}).
+\]
+Each such character phase is a function of the low \(B\) digits
+times the linear phase of slope \(\lambda\). The padded high
+boundary gives a fixed constant, by comparing any two
+arguments in a common sufficiently long zero-padded word.
+Consequently the structured part is exactly periodic of
+period dividing \(q^B M_\theta\) with
+\(M_\theta=\operatorname{lcm}_{\chi\in\Lambda}
+                         \operatorname{ord}(\lambda_\chi)\).
+Every slope order divides both \(q-1\) and \(\exp(A)\),
+as shown above, so the two periods have their parts coprime to
+\(q\) dividing \(G\). This gives the structured input (S) with
+\(W=\operatorname{rad}(qM_\phi M_\psi)\) supported on primes
+dividing \(qG\). The dense theorem's local integer count
+\(\#^{(2)}_N\) is consequently at least \(\#^G_N(\alpha,\beta)\).
+
+The remaining scalar characters are the uniform components.
+The single-track kept bounds follow from the
+finite-memory reflection criterion (i), with zero as
+the other table. A reflection of a kept factor preserves its
+Gowers norm. For every two uniform components, part (ii)
+gives the mixing window bound (MW). If the combined
+complementary table is nonlinear, part (i) gives (UW). If it
+is linear up to boundary, the run condition (RD) follows
+from the finite-memory (RD) proposition
+(source label \texttt{tg:prp:RD}). These checks use the explicit
+character decomposition in the same way as the proof of the
+lag-count example in Article IV
+(source labels \texttt{tg:cor:lags} and \texttt{tg:cor:lagsall}).
+They remain valid with \(q\) replaced by the common grouped
+base \(q^t\) of the analytic theorem. Its kept factors are those
+on the corresponding ungrouped words, and its dense-mixing
+theorem permits mixing positions to be measured in the original
+base. For \(\mathrm{mix}(N)>\rho K(N)\) it gives the desired
+bound since its main-term count is at least \(cN\) and the
+local singular factor is bounded below on the
+compatible even targets. Both cited analytic inputs allow
+the conditions to be exchanged.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,390 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\linespread{.97}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{tr}}
+\title{Off-diagonal Fourier compression in short Chen cycles}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Removing the physical diagonal improves cross-color Fourier
+compression for the two unresolved edges of a short Chen cycle.
+The short reference denominators are handled by balancing their
+Hilbert--Schmidt and operator norms across the two colors. This
+gives explicit main terms for \(228\,141\) ordered high-degree
+profiles, with a negative total coefficient of the original
+top-incidence variance. A lower bound on the true crossed
+Hilbert--Schmidt norms explains why taking the two outer norms
+separately leaves the profile with one zero degree and three top
+degrees open.
+\end{abstract}
+
+\section{The original profile and the new range}
+
+We use the true rectangle and target degree profiles of
+\cite{frames,clean}. Thus \(N=X\) and \(Q\asymp X^{.055}\) are
+powers of two, \(a_x=a_0+Qx\), and \(\B\) is the original short
+prime set in one unit class modulo \(Q\), with progression
+indices in an interval of length \(O(V)\). The smooth nonnegative
+\(W\) has support of length \(O(U)\), integral \(W_0\asymp U\),
+and \(W^{(k)}\ll_k U^{-k}\). On this window
+\(N-a_xc\asymp X>0\) for all \(c\in\B\). Put
+\[
+\begin{gathered}
+ U\asymp X^u,\quad u=.935-\alpha,\qquad
+ V\asymp X^v,\quad v=\alpha-.065,\qquad .302\le\alpha\le.320,\\
+ P=X^\xi,\quad \xi=.01982,\qquad D=P^{22}=X^{.43604},
+     \qquad R=U/D,\qquad \Lambda_0=RV .
+\end{gathered}
+\]
+The set \(\D_j\) consists of products of \(j\) distinct
+members of the fixed-ratio pool \(p\asymp P\).
+All \(p\) are coprime to \(N,Q\) and less than the actual primes
+in \(\B\). Write \(\D=\D_{22}\), \(I_{m,c}(x)=\one_{m\mid N-a_xc}\),
+and \(B_0=|\B|\).
+
+For a profile \(\boldsymbol j=(j_0,\ldots,j_3)\) let
+\(C_{\boldsymbol j}\) be the original four-open sum with
+\(q_i\in\D\), \(m_i\mid q_i\) of degree \(j_i\), and summand
+\[
+  D^{-4}\prod_{i=0}^3 W(x_i)m_i I_{m_i,c_i}(x_i)
+                       \one_{q_i\mid x_{i+1}-x_i}.
+\]
+The indices are cyclic. The original gates require distinct
+positions, distinct primes \(c_i\in\B\), and pairwise coprime
+\(q_i\). They exclude the two opposite strips and the
+parallelogram strip of width \(L=VX^{-.01}\).
+The sign of this profile is \((-1)^{\sum_i j_i}\).
+Write \(\lambda_{\rm r}=(W_0/D)\sum_{q\in\D}q^{-1}\),
+\((B_0)_4=B_0(B_0-1)(B_0-2)(B_0-3)\), and
+\[
+ \mathcal V=\sum_x W(x)(S(x)-\mu)^2,\qquad
+ S(x)=\sum_{q\in\D,c\in\B} I_{q,c}(x),\qquad
+ \mu=B_0\sum_{q\in\D}1/q .
+\]
+This is the true top-incidence variance of
+\cite[Corollary 3]{top}.
+
+Order the four degrees as \(d_0\le d_1\le d_2\le d_3\).
+Designate the slots of \(d_0,d_1\), resolving ties arbitrarily.
+For \(t=0,\ldots,22\) set \(a_t=1+P^t/V\).
+Define
+\begin{equation}\label{eq:exponent}
+ \beta_\alpha=-2(u-.43604)+(d_0\xi-v)_++(d_1\xi-v)_+
+                    +\tfrac12(d_2\xi-v)_++\tfrac12(d_3\xi-v)_+,
+ \qquad \beta=\max(\beta_{.302},\beta_{.320}).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+If \(\beta<0\), then
+\begin{equation}\label{eq:result}
+ \begin{split}
+ C_{\boldsymbol j}={}&(B_0)_4\lambda_{\rm r}^4
+                      \prod_i\binom{22}{j_i}\\
+ &+\mathbf 1_{\mathsf T}\binom{22}{d_0}\binom{22}{d_1}
+              B_0^2\lambda_{\rm r}^2\frac{W_0}{D^2}\mathcal V
+       +O\left(\Lambda_0^4 X^{\max(\beta,-.00783)+o(1)}\right).
+ \end{split}
+\end{equation}
+Here \(\mathsf T\) means that the two undesignated slots both
+have degree \(22\) and are adjacent. The result is uniform on
+the given interval of \(\alpha\) and holds after the absolute
+affine deletions of \cite{clean}.
+\end{theorem}
+
+\section{Fourier frames after deletion of the physical diagonal}
+
+Color the pool primes independently with four colors and let
+\(\mathcal Q_i\) be the full moduli of color \(i\). In this
+section each color realization is fixed. For each color and
+degree put
+\[
+\begin{split}
+ L_i(x,y)&=\frac{\sqrt{W(x)W(y)}}D
+                       \sum_{q\in\mathcal Q_i}\one_{q\mid x-y},\\
+ K_{t,i}(x,y)&=\frac{\sqrt{W(x)W(y)}}D
+                \sum_{q\in\mathcal Q_i}\one_{q\mid x-y}
+                  \sum_{\substack{m\mid q\\\deg m=t}}
+                       m\sum_{c\in\B}I_{m,c}(x),\\
+ \Delta_{t,i}&=\operatorname{diag}K_{t,i},
+        \qquad H_{t,i}=K_{t,i}-\Delta_{t,i}.
+\end{split}
+\]
+In a true \(q\)-class each \(m\mid q\) fixes a single short
+prime class modulo \(m\) if \(a_x\) is a unit, and gives an empty
+class otherwise. Thus \(0\le K_{t,i}\ll (V+P^t)L_i\) in Loewner
+order. Pointwise target divisor counting gives
+\(\|\Delta_{t,i}\|\ll V\) and row sums \(O(\Lambda_0)\) for both
+\(K_{t,i}\) and \(H_{t,i}\). A nonzero difference \(x-y\) leaves
+\(O(1)\) moduli, so \(H_{t,i}(x,y)\ll(V+P^t)/D\). With
+\(\|\cdot\|_2\) the Hilbert--Schmidt norm on operators,
+\begin{equation}\label{eq:rawhs}
+ \|H_{t,i}\|\ll\Lambda_0,\qquad
+ \|H_{t,i}\|_2^2\ll U\Lambda_0 (V+P^t)/D=\Lambda_0^2 a_t.
+\end{equation}
+The row bound uses only \(O(D/m)\) completions of a marked
+divisor and \(O(R)\) successors in its true \(q\)-class.
+
+Let \(w=\sqrt W/\|\sqrt W\|_2\), \(P_0=ww^*\) and \(\Pi=I-P_0\).
+In the notation of \cite[\S2]{frames}, write \(\Pi L_i\Pi=F_iF_i^*\).
+Its columns are \(\sqrt{\gamma_i(r)}\Pi\sqrt W\,\mathrm e(ax/r)\)
+at reduced \(a/r\) with \(r>1\) and
+\(\gamma_i(r)=D^{-1}\sum_{q\in\mathcal Q_i:r\mid q}q^{-1}\ll (Dr)^{-1}\).
+On a denominator dyad \(M\),
+\begin{equation}\label{eq:shell}
+  \|F_{i,M}\|^2\ll R/M+M/D,\qquad
+  \|F_{i,M}\|_2^2\ll RM .
+\end{equation}
+The first bound is the additive large sieve
+\cite[Theorem 1]{mv}, using \(M^{-2}\) separation. The second
+counts \(O(M^2)\) frequencies of norm square \(O(U/(DM))\).
+Also \(\|F_i^*F_j\|\ll1\) for distinct colors by
+\cite[Lemma 2]{frames}. For the short denominators of degree
+at most \(9\), the true action \(K_{t,i}F_{j,\mathrm{short}}\)
+has arbitrary power saving for \(i\ne j\).
+Indeed on \(y\equiv x\bmod q\) Poisson sees
+\(\|aq/r\|_{\mathbb R/\mathbb Z}\ge1/r\) and \(R/r\gg
+X^{.00058}\). On the other shells, the full long part of
+\(F_j\) has bounded operator norm, as \(r\gg P^{10}\gg R\).
+
+\begin{lemma}\label{lem:off}
+For distinct colors \(i,j\), the off-diagonal operator satisfies
+\[
+ \|F_j^*H_{t,i}\|_2\ll\Lambda_0\sqrt{a_t},
+ \qquad
+ \|F_j^*H_{t,i}w\|_2\ll\Lambda_0 .
+\]
+If \(k\ne i\), it also satisfies
+\(\|F_j^*H_{t,i}F_k\|_2\ll\Lambda_0\sqrt{a_t}\).
+\end{lemma}
+
+\begin{proof}
+For long pieces use their bounded operator norms and
+\eqref{eq:rawhs}. For a short factor the original \(K_{t,i}\)
+action is negligible, leaving only \(-\Delta_{t,i}\).
+By \eqref{eq:shell} the short-sided Hilbert--Schmidt cost is
+\(O(V\sqrt{RP^9})\ll\Lambda_0\). This also works with a long
+factor on the other side. If both factors are short, dyadically
+fix \(M\le M'\), using adjunction if necessary. Put the smaller
+shell in Hilbert--Schmidt norm, the larger in operator norm, and
+use \(M'\ll P^9\ll\sqrt U\). The bound is
+\[
+       \|F_{j,M}^*\Delta_{t,i}F_{k,M'}\|_2
+           \ll \sqrt{RM}\,V\sqrt{R/M'}
+           \le \Lambda_0 .
+\]
+The number of dyads is bounded independently of \(X\), since
+the degree and ratio of the prime pool are fixed.
+For the vector bound use the original \(K_{t,i}\) action,
+which gives \(O(\Lambda_0)\) by \cite[Lemma 2]{frames}.
+The subtracted diagonal incurs
+\(O(V\|F_j\|)\ll V\sqrt{R/P}\ll\Lambda_0\).
+\end{proof}
+
+\section{Two compressions and the genuine cycle gates}
+
+We first explain the permissible physical diagonal deletions.
+One has \(d_1\le21\) whenever \(\beta<0\). Indeed \(d_1=22\)
+would give \(\beta_\alpha\ge 2(.43604-v)-2(u-.43604)=.00416\).
+At any single zero displacement a surviving designated edge
+can close the resulting triangle. The diagonal costs \(O(V)\),
+the two open sides cost \(O(\Lambda_0)\) each, and the closing
+edge has mass \(O((V+P^{21})/D)\). This costs
+\(O(\Lambda_0^4 R^{-1}a_{21})=O(\Lambda_0^4X^{-.01774})\).
+Two zero displacements or an opposite coincidence force
+all four positions equal by coprimality and \(D^2\gg U\).
+Their cost is \(O(UV^4)=O(\Lambda_0^4 X^{-.10084})\).
+These bounds hold for the original nonnegative individual
+profile. Thus we may replace the two undesignated edges by
+their off-diagonal \(H\) in the colored trace.
+
+On each designated slot use \(B_i=\Pi K_{j_i,i}\Pi\).
+The Loewner inequality and a singular value decomposition of
+\(F_i\) give \(B_i=M_iF_iT_iF_i^*\), where
+\(0\le T_i\le I\) and \(M_i\ll V+P^{j_i}\).
+With designated opposite slots \(0,2\) the trace involving
+both compressions is at most
+\[
+ M_0M_2\|F_0^*H_{j_1,1}F_2\|_2
+                \|F_2^*H_{j_3,3}F_0\|_2.
+\]
+For adjacent slots \(0,1\) its bound is
+\[
+ M_0M_1\|F_0^*F_1\|\ \|F_1^*H_{j_2,2}\|_2\
+                                     \|H_{j_3,3}F_0\|_2.
+\]
+Lemma \ref{lem:off} gives in both cases the normalized cost
+\begin{equation}\label{eq:budget}
+            R^{-2}a_{d_0}a_{d_1}\sqrt{a_{d_2}a_{d_3}} .
+\end{equation}
+The exponent of \eqref{eq:budget} is \(\beta_\alpha\) from
+\eqref{eq:exponent}. It is convex in \(\alpha\), so the
+uniform exponent is bounded by \(\beta\). Using the two
+smallest degrees minimizes this cost.
+
+For the other terms write \(b_{t,i}=\Pi K_{t,i}w\) and
+\(\lambda_{t,i}=B_0\binom{22}t(W_0/D)\sum_{q\in\mathcal Q_i}1/q\).
+The exact centered-row approximation of \cite[Equation (8)]{frames}
+holds for every \(t\). In particular
+\(\langle w,K_{t,i}w\rangle=\lambda_{t,i}+O_A(X^{-A})\).
+For \(t\le21\) its genuine row square gives
+\(\|b_{t,i}\|_2\ll\Lambda_0P^{-1/2}X^{o(1)}\). To see the
+range of this extension from degree \(17\), use the proof
+of \cite[Theorem 1]{top} in the coprime \((t,t)\) moment.
+For \(2t>31\) its normalized error exponent is
+\(2t\xi-.870\le-.03756\). For \(2t\le31\) it is
+arbitrarily power-small by Poisson. Equal \(c\) costs \(O(UV)\)
+in this unnormalized physical moment. A shared \(p\) costs
+\(O(UV^2/P)\) because the two marked true centered rows at
+each \(x\) have absolute masses \(O(V/P)\). The class in \(c\)
+is either unique or impossible, and the reciprocal centers
+also sum to \(O(V/P)\).
+
+Expanding \(K_{t,i}\) on the two designated slots therefore
+makes any cross vector an \(O(\Lambda_0^4 P^{-1/2+o(1)})\)
+error, using its bounded rank. A scalar \(P_0\) and a compression
+are zero when adjacent. When opposite, the vector bound of
+Lemma \ref{lem:off} costs at most \(O(\Lambda_0^3(V+P^{21}))\).
+Its normalized exponent is at most \(-.01774\).
+
+When both designated slots are scalar, restore the original
+two \(K\)'s in this term. The operator cost of each diagonal is
+\(O(V)\) and the rank term makes the normalized error \(O(R^{-1})\).
+The two opposite scalar slots now give only the product of
+the four scalar means. The two adjacent scalar slots also
+give \(\lambda_{d_0}\lambda_{d_1}\langle b_{d_2},b_{d_3}\rangle\),
+with the appropriate color at each slot.
+For \(d_2+d_3\le43\) its normalized exponent is \(-.00783\)
+by the same genuine short-prime mixed moment
+\cite[Theorem 1]{top}, using the two coprime colors.
+
+Multiply the color average by \(4^{88}\) to recover the
+pairwise coprime modulus condition exactly. Scalar reference
+products can be extended to the full pool at relative cost
+\(O(P^{-1})\) by marking a shared prime in both reciprocal
+sums. When \(\mathsf T\) holds, the same marks on the real
+top-row covariance cost \(O(\Lambda_0^4/P)\).
+At each marked top row the absolute physical sum at a fixed
+\(x\) is \(O(V/P)\), as above. This permits replacing the
+colored covariance by the square of the whole-pool centered
+top row. Its square is \((W_0/D^2)\mathcal V\) up to
+arbitrarily small power error by the row formula.
+
+On distinct positions the repeated-short-prime gate costs
+\(O(\Lambda_0^4D/V^2)\), by the actual fixed-prime operator
+argument of \cite[\S4]{frames}. The three thin strips cost
+\(O(\Lambda_0^4 X^{-.00792+o(1)})\) by the true moving
+displacement count there. These are absolute estimates at
+each profile. The change from \(B_0^4\) to \((B_0)_4\) in
+the scalar reference costs \(O(\Lambda_0^4/V)\).
+The further affine gates in \cite{clean} cost
+\(O(\Lambda_0^4 X^{-.01898+o(1)})\) per profile. All of these
+costs fit the error in \eqref{eq:result}.
+
+\section{Signed coefficients and the scope of the remaining term}
+
+There are \(228\,141\) ordered profiles meeting \(\beta<0\)
+among the \(229\,461\) with \(J=\sum_i j_i\ge32\).
+This includes every profile from \cite{frames}.
+Exactly \(226\,385\) have only a scalar main term and \(1\,756\)
+also have the variance term. The largest admissible \(\beta\)
+is \(-.00491\), attained in \(220\) profiles with only a scalar
+main term. Every other covered profile has \(\beta\le-.00783\).
+The \(1\,320\) uncovered profiles all have \(J\ge66\).
+These counts use the two endpoint evaluations in \eqref{eq:exponent}.
+
+Combining the covered scalar coefficient with the known
+degree-\(\le31\) coefficient of \cite{clean}, and summing
+the variance coefficients with their original signs, gives
+\[
+ \begin{split}
+ -\binom{87}{31}{}+
+  \sum_{\substack{J\ge32\\\beta<0}}(-1)^J
+                       \prod_i\binom{22}{j_i}
+        &=-6128271083536,\\
+  \sum_{\substack{J\ge32\\\beta<0,\ \mathsf T}}(-1)^J
+                   \binom{22}{d_0}\binom{22}{d_1}
+        &=-7666517404 .
+ \end{split}
+\]
+The two coefficients multiply their respective nonnegative
+factors in \eqref{eq:result}. In particular they do not
+increase the one-sided upper bound for the signed four-open
+form after the low-degree term is included.
+The other terms of the centered trace retain their original
+form, including the separate pure top triangle.
+This gives a signed reduction and leaves the full variance
+upper bound as a separate question.
+
+\section{The separate crossed norms at the remaining top profile}
+
+Suppose the genuine short set has \(B_0\ge VX^{-o(1)}\)
+and each of four fixed disjoint subpools supplies
+\(|\mathcal Q_i|\ge DX^{-o(1)}\) moduli. Such fixed pools are
+available by taking four disjoint fixed-ratio subintervals
+of the original prime pool. Use \(H_h=H_{22,h}\).
+The off-diagonal upper bound of Lemma \ref{lem:off} is
+sharp to subpower accuracy on a single crossed arm:
+\begin{equation}\label{eq:sharp}
+   \|F_i^*H_h\|_2^2\gg \Lambda_0^2(D/V)X^{-o(1)}
+                             \qquad(i\ne h).
+\end{equation}
+Indeed the left side is \(\Tr(H_h\Pi L_i\Pi H_h)\).
+Smooth Poisson on the genuine \(q\)-classes gives
+\(\Pi L_i\Pi=L_i-\ell_iP_0+O_A(X^{-A})\), with
+\(\ell_i=(W_0/D)\sum_{q\in\mathcal Q_i}1/q=O(R)\).
+The rank correction in this trace is therefore
+\(O(R\Lambda_0^2)\).
+
+Before subtracting this correction the trace has nonnegative
+entries in its physical expansion. Restrict its \(L_i\) to
+the diagonal, which gives \((|\mathcal Q_i|/D)W(x)\).
+In \(H_h(x,y)^2\) keep two copies of the same true \((q,c)\)
+with \(x\ne y\). The term is \((q/D)^2 W(x)W(y)\) on the
+single class in \(x,y\) where \(I_{q,c}=1\).
+The additional \(W(x)\) from the reference diagonal gives
+\(\sum W(x)^2W(y)\) there. By Poisson on \(W\) and \(W^2\)
+this sum is \(\gg R^2\), with cost \(O(R)\) for removing
+\(x=y\). Thus the retained trace is at least
+\[
+            \gg (|\mathcal Q_i|/D)|\mathcal Q_h| B_0 R^2
+               \gg \Lambda_0^2(D/V)X^{-o(1)} .
+\]
+The rank correction is smaller by a power since
+\(RV/D\asymp X^{-.00208}\). This proves \eqref{eq:sharp}.
+Also \(\|H_h\|\gg\Lambda_0X^{-o(1)}\) by its scalar
+mean at \(w\), even after deleting its diagonal.
+
+In the profile \((0,22,22,22)\) the sole degree-zero
+compression is exactly \(B_0F_0F_0^*\).
+The separate-norm bound for its trace with three actual
+off-diagonal top operators uses
+\[
+     B_0\|F_0^*H_1\|_2\,\|H_2\|\,\|H_3F_0\|_2 .
+\]
+By \eqref{eq:sharp} this product itself is at least
+\(\Lambda_0^4 X^{.00208-o(1)}\).
+The calculation is a lower bound for the product of norms.
+It leaves open cancellation in the signed joint trace with
+the same true window and the same primes.
+
+\begin{thebibliography}{9}
+\bibitem{clean} Z. Shen, \emph{Clean affine packets in full Chen
+cycles}, research note, 2026.
+\bibitem{frames} Z. Shen, \emph{Cross-color Fourier frames in short
+Chen cycles}, research note, 2026.
+\bibitem{top} Z. Shen, \emph{A single top incidence moment in
+short-window Chen dispersion}, research note, 2026.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan,
+\emph{The large sieve}, Mathematika \textbf{20} (1973), 119--134.
+\href{https://doi.org/10.1112/S0025579300004708}{DOI}.
+\end{thebibliography}
+\end{document}

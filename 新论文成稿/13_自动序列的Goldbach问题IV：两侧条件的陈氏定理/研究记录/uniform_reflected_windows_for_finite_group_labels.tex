@@ -1,0 +1,396 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\title{Uniform reflected windows for finite-group digit labels}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A certificate involving a fixed number of word reads
+gives uniform reflected Gowers bounds of every order
+for finite-group extensions of digit automata.
+It keeps the actual carry, borrow and automaton
+end states. Given two finite groups with generating
+sets of bounded size, we construct digit labels that
+pass the certificate in a base depending only on the
+numbers of generators. Each label has unbounded
+digit memory. Applying the two-sided Chen sieve of
+Article IV yields every pair of prescribed group
+values in both prime orientations at every sufficiently
+large even target.
+\end{abstract}
+
+\section{A finite-group application}
+
+For a finite group \(G_i\) let \(S_i\) be a generating
+set containing the identity, and put \(s_i=|S_i|\).
+We read base-\(q\) words from the most significant
+end. All labels are ordered products of edge labels.
+An extension is said to have finite digit memory if
+its label can be expressed as an ordered product of
+factors depending on bounded-length consecutive digit
+words, with bounded end corrections.
+
+\begin{theorem}\label{t:main}
+Let \(G_1,G_2\) be nontrivial finite groups. For every
+\(q\ge 2s_1(s_2+1)+6\) one can choose explicit
+\(q\)-automatic output maps \(F_i:\Z_{\ge0}\to G_i\)
+such that:
+\begin{enumerate}
+\item For every pair of nontrivial irreducible unitary
+representations of \(G_i\), the two reflected kept
+factors of \(F_i\) satisfy (UW) of Article IV \cite{IV}.
+In particular, at every fixed order \(k\ge2\) the norm
+decays exponentially in window length, uniformly in
+the reflected target and the kept states and vectors.
+\item Both labels have unbounded digit memory,
+including after a fixed grouping of the digits.
+\item For every \(a_i\in G_i\), and every sufficiently
+large even \(N\), there are \(\gg N/\log^2N\)
+representations \(x+y=N\) with \(F_1(x)=a_1\),
+\(F_2(y)=a_2\), with \(x\) prime and \(y\) having
+at most two prime factors, counted with multiplicity.
+The same holds with the prime on the second leg.
+\end{enumerate}
+Constants may depend on the digit labels. In particular,
+the base \(30\) works for every pair of two-generated
+groups, regardless of their orders.
+\end{theorem}
+
+Only the two-sided sieve interface is used for the last
+part. The reflected estimate is new even in the
+case of nonabelian nilpotent groups. The commutator
+test \texttt{tg:def:NR} of \cite{IV} uses the terminal
+lower-central-series group of a two-track label group,
+which is trivial if both ambient groups are nilpotent.
+The single-vertex construction below uses carry
+across a short test block, then averages a set of
+values at the resulting exceptional vertex.
+It uses the test layout of
+\cite[Lemma \texttt{tg:lmm:test}]{IV}.
+Article IV also gives a quaternion construction at
+a fixed base and a forward test for finite-memory
+extensions. Here the finite-group order is arbitrary
+and the required window estimate holds on every
+target and for all its nontrivial representations.
+
+\section{The short-word contraction}
+
+For an input word \(w\) write \(\delta_i(s,w)\)
+for its final state and \(\ell_i(s,w)\) for its
+label, starting at \(s\). A kept factor is
+a matrix coefficient of \(\ell_i(s,w)\)
+multiplied by the indicator of a prescribed
+final state. The reflected product on a word
+of length \(K\) uses \(x\) on track 1 and
+\((c-x)\bmod q^K\) on track 2.
+Both transition automata are assumed to have
+synchronizing words.
+
+Fix \(r\ge1\) and \(Q=q^r\). For each target
+word \(C\) of width \(r\) choose a borrow side
+\(b\in\{0,1\}\) in advance, before choosing
+the entering state tuple. For any pair \(s,t\)
+of entering automaton states, let \(u\) range
+over words \(0\le u<Q-1\) with
+\(\one_{\{u\ge C\}}=b\), putting
+\(w=(C-1-u)\bmod Q\). Group them by
+\[
+   \big(\delta_1(s,u),\delta_1(s,u+1),
+                 \delta_2(t,w),\ell_1(s,u),\ell_2(t,w)\big).
+   \tag{1}\label{e:bin}
+\]
+A useful group of words has one representative
+for each value in a nonempty set \(E\) of
+\(\ell_1(s,u+1)\), with
+\[
+                \left\|\sum_{g\in E}\pi_1(g)\right\|<|E|.
+   \tag{2}\label{e:gap}
+\]
+In a constant extreme run, instead use
+\(w=Q-1-u\) and \(w'=w-1\).
+Group by the four final states of \(u,u+1,w,w'\)
+and by the three labels of \(u,w,w'\). Again use
+\(E\) of the remaining labels of \(u+1\).
+One can test the two constant extreme possibilities
+with the same complement rule.
+
+\begin{lemma}\label{l:certificate}
+If for the first test every \(C\) has a choice of
+borrow side and a useful group of words for every
+entering pair, then at every fixed order the
+reflected window has exponential decay in the
+number of changes of \(c\). If the complement
+test also succeeds for every entering pair,
+it has exponential decay in the total window length.
+The proof applies to arbitrary specified kept data.
+\end{lemma}
+\begin{proof}
+Use the genuine arithmetic cube and mass transfer
+of \cite[Lemmas \texttt{tg:lmm:mass} and
+\texttt{tg:lmm:window}]{IV}.
+Let \(k\ge2\). From low to high, use
+zones \(Z,T,F,Y_2,Y_1\) as follows.
+The first \(\lceil\log_q(k+1)\rceil\) places
+of \(Z\) have all cube variables zero,
+clearing all carries (which are at most \(k\)).
+At its top take all shifts zero and cube base
+digit 0 if the target digit is nonzero, or 1
+if it is zero. This makes all outgoing
+reflection borrows equal to one common bit \(\beta\).
+
+Give \(T\) width
+\(J=\lceil\log_q(k+1)\rceil+2\),
+write \(B=q^J\), and set \(C'=C_T-\beta\),
+where \(C_T\) is the target on \(T\).
+Each shift \(h_i\) on \(T\) equals 1,
+and the base on \(T\) is \(B-k\).
+Zone \(F\) has target \(C\), cube base \(u\),
+and zero shifts. At vertex \(\omega\), the
+two words on \(F\) are
+\[
+  u+\left\lfloor\frac{B-k+|\omega|}{B}\right\rfloor,\qquad
+  C-u+\left\lfloor\frac{C'-(B-k)-|\omega|}{B}\right\rfloor
+                  \pmod Q .
+  \tag{3}\label{e:carry}
+\]
+If the top of \(T\) is an interior digit
+or the top two digits differ, then
+\(k-1\le C'\le B-k-1\).
+So the two words are
+\(u+\one_{\{\omega=1^k\}}\) and \(w\).
+The outgoing borrow of \(F\) is \(b\) on every
+vertex. There is no first-track carry out of \(F\).
+For the complement test put the whole window
+in a run of \(q-1\)'s or 0's. In the two cases
+\((\beta,C',C)=(0,B-1,Q-1)\) or \((1,-1,0)\),
+so \eqref{e:carry} gives \(u+\one_{\{\omega=1^k\}}\)
+and its complement. The outgoing borrow is
+constant, respectively 0 or 1.
+
+In \(Y_1\) put a first-track synchronizing word.
+In \(Y_2\) choose the first-track digits that give
+a second-track synchronizing word with the
+fixed bottom borrow. No shift digits occur above
+\(F\). Thus, reading from the top, the pair of
+states entering \(F\) is the same on all vertices
+and independent of the top state tuple.
+The borrow side was fixed before making this
+state computation. For the selected paths the
+top arithmetic state is identical; their
+end states out of \(F\) agree vertex by vertex.
+Above and below \(F\) all labels therefore
+act through the same operators.
+
+Within \(F\) the two tracks have common
+labels at every ordinary vertex. Their labels
+on the exceptional vertex \(1^k\) vary only
+by the first-track factor \(g\in E\).
+In the alternating cube tensor, the path sum
+has norm at most the quantity in \eqref{e:gap},
+since every other tensor factor is a common
+unitary matrix. Complex conjugation at
+odd-order vertices leaves the operator norm
+unchanged. This gives a uniform mass
+contraction in this window, using the positive
+gap in \eqref{e:gap} times the probability
+\(q^{-(k+1)\ell}\) of a digit path of width \(\ell\).
+There are finitely many selected word groups and
+entering pairs. The least positive gap suffices.
+
+One may center \(T\) at a digit change and
+greedily choose disjoint windows, losing only a
+fixed factor and end losses. For full decay,
+divide the word into blocks of width \(3\ell\).
+In each middle third an interior digit or
+a change supplies the ordinary layout;
+otherwise the whole middle third is an
+extreme run and contains the complement layout.
+Mass is nonincreasing between the contracting
+windows.
+\end{proof}
+
+The matrix test \eqref{e:gap} is equivalent to
+the absence of fixed vectors for
+\(\langle g_0^{-1}g:g\in E\rangle\) in \(V_1\),
+where \(g_0\in E\). Indeed equality in the
+triangle inequality for a maximizing unit
+vector forces all \(\pi_1(g)\) to agree there.
+This also makes the existence of a usable
+width \(r\) decidable for a given pair of finite
+extensions. Enumerate candidate state and label
+groups and candidate finite subsets \(E\)
+with zero fixed space. Construct the regular
+language of simultaneous word arithmetic
+\(u+1,w\) (and \(w-1\) in the extreme case),
+one witness word per label in \(E\), together
+with the state and label constraints.
+Projection leaves the \(C\)'s with a witness.
+Intersect over entering pairs, then take the
+union over choices of borrow side. Map the
+complement to a unary language of failing
+widths. For the extreme test use the analogous
+intersection of unary successful width languages.
+A language difference and an emptiness test
+decide existence. No part of this decision
+takes the Gowers order as input.
+
+\section{A construction in three free digits}
+
+Put \(d=q-1\) and \(h=s_1(s_2+1)\).
+Use \(S_i\) as the state set, initially the
+identity. On each track, a digit below \(d\)
+resets the state as specified below and has
+identity label. The digit \(d\) preserves the
+current state \(g\) and has label \(g\).
+Digits \(0,1,d-1\) reset to the identity on
+both tracks.
+
+On track 1 reserve a low interval of \(h\)
+digits starting at 2 and a high interval of
+\(h\) digits ending at \(q-4\). Each interval
+contains \(s_2+1\) distinct reset letters to
+each state \(g\in S_1\). All unassigned
+reset letters take the state to the identity.
+On track 2 use just one letter below \(d-1\)
+other than \(0,1\) for each nonidentity state
+and send other reset letters to the identity.
+Including \(d\), at most \(s_2\) digits on
+track 2 are not an identity reset.
+
+For every target \(C\) of width 3, one of the
+two intervals on track 1 lies wholly on a
+single side of its leading digit. In that
+interval seek, for each \(g\in S_1\), a letter
+\(a\) that resets to \(g\).
+Use \(u=a(d-1)d\) and \(u+1=ad0\), as words.
+The two final states on track 1 are the identity;
+their labels are respectively the identity and \(g\).
+As \(a\) varies, the leading digit of
+\(w=(C-1-u)\bmod q^3\) is a bijective affine
+function of \(a\) modulo \(q\), with the two
+low digits fixed. Of the \(s_2+1\) letters
+for each \(g\) at least one gives an identity
+reset at the top of \(w\). After that reset
+the common two low digits give an identical
+label and last state on track 2.
+Thus all the resulting \(u\)'s are in one group
+in \eqref{e:bin}, with \(E=S_1\).
+For the extreme test the leading digit of
+both complement words is \(d-a\), also bijective.
+The two low digits in each word are fixed.
+Again use one identity-reset choice for each
+\(g\), giving the same \(E\). Since \(S_1\)
+contains the identity and generates \(G_1\),
+equation \eqref{e:gap} holds in every nontrivial
+irreducible representation. Lemma~\ref{l:certificate}
+proves (UW) for all the claimed pairs.
+
+For the memory assertion, place two independently
+variable letters with a common \(d^M\) between
+them and common zero padding before and after.
+The first letter sets the state to either the
+identity or some fixed \(g\ne1\). The second letter
+is either 0 or \(d\). Choose \(M\) a multiple of
+the order of \(g\), arbitrarily large. The four
+group outputs are \(1,1,1,g\): only the last
+choice contributes a possible extra \(g\).
+A bounded digit memory factorization, even
+with noncommuting ordered factors, would give
+\(A(a)B(b)\) up to common outer factors when
+the two variable positions are far enough
+apart. Three equal outputs would force the
+fourth to agree. The common padding can
+be arbitrarily long, so fixed end corrections
+and fixed grouping do not alter the argument.
+In a nontrivial irreducible representation one
+can choose \(g\in S_i\) with \(\pi_i(g)\ne I\).
+Even a single nonzero kept matrix coefficient
+of that representation has the same obstruction
+to a scalar product of bounded-word factors.
+Use common prefix and suffix labels \(A,B\)
+and the prescribed last state. By Schur
+orthogonality one can select \(A,B\in G_i\)
+so the coefficient at \(AB\) is nonzero and
+differs at \(AgB\). Otherwise the equality
+on its nonzero support, together with the equal
+square sums over \(A\) at fixed \(B\), would force
+equality everywhere. Irreducibility in \(A\)
+and in \(B\) would then force \(\pi_i(g)=I\).
+The four coefficients now violate the
+multiplicative rectangle identity.
+
+\section{The Chen application}
+
+The group extensions satisfy the conditions
+of \cite[Section 5.2]{BKM} in the chosen base.
+The base state transition is strongly connected,
+and 0 is idempotent with identity label and is a
+synchronizing letter. Starting with a reset,
+use words \(ad\) to realize generators,
+then use a final reset letter to prescribe the
+last state. Products of positive words suffice
+since the groups are finite. Common leading
+zeros fill all sufficiently large word lengths
+for each state transition and group label.
+The two equal-state equal-label words 0 and 1
+differ in value by 1; append a common
+correction word to prescribe label and state.
+The difference only gains a power of \(q\)
+and the prime-to-\(q\) gcd is therefore 1.
+This verifies T1--T3 with \(d'=1\) and
+full uniform group \(G_i\).
+
+Expanding the indicator of a prescribed label
+in irreducible characters gives structured part
+\(1/|G_i|\). All other components, with their
+terminal states kept, are uniform by
+\cite[Theorem 5.8]{BKM}. Lemma~\ref{l:certificate}
+supplies the window condition of
+\cite[Theorem \(G_{\rm aut}\)(b)]{IV} at all
+orders, lengths and borrow shifts. The structured
+joint local count for a fixed pair of colors equals
+\[
+ \frac{N}{|G_1||G_2|}
+ \prod_{\substack{\ell\mid q\\\ell\ {\rm prime}}}
+       \left(1-\frac{1+\one_{\{\ell\nmid N\}}}{\ell}\right)
+       +O_q(1).
+\]
+For even \(N\) it is uniformly of linear size.
+Article IV's integer count lemma and its sieve
+inequality give both representations in
+Theorem~\ref{t:main}. The prime leg can be interchanged
+because \(x\mapsto (c-x)\bmod q^K\) preserves
+Gowers norms of the kept reflected products.
+
+A choice \(q=b^a\) makes the labels available as
+\(b\)-automatic sequences, for each prescribed
+integer native base \(b\ge2\). For example the
+dihedral group of order eight and the quaternion
+group of order eight work together in base \(30\).
+Both are nilpotent and both have a two-dimensional
+irreducible representation, so this example uses
+the matrix criterion at both legs and does not
+satisfy the terminal commutator criterion.
+
+\begin{thebibliography}{9}
+\bibitem{BKM}
+J. Byszewski, J. Konieczny and C. M\"ullner,
+Gowers norms for automatic sequences,
+\emph{Discrete Analysis} 2023:4,
+\href{https://doi.org/10.19086/da.75201}{doi:10.19086/da.75201}.
+\bibitem{IV}
+Z. Shen, Goldbach problems with automatic sequences IV,
+research manuscript v1.6.1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,419 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.81in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\linespread{.97}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+
+\title{Sparse reflected classes for synchronizing digit automata}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two synchronizing digit automata can have uniform single-track
+classes and a positive two-track reflected class of size
+\(N^\gamma\), with \(\gamma\) from a dense subset of \((0,1)\).
+The same power persists inside a fixed central interval and
+under every fixed coprimality guard. The two label rules have
+genuinely unbounded digit memory. The thin class is selected
+by whether two states have synchronized during a complementary
+reading. For general finite-state labels on targets formed by
+repeating a fixed digit block, a matrix criterion decides
+whether the accepted paths have full entropy.
+\end{abstract}
+
+\section{A power-thin class with no fixed coprimality obstruction}
+
+For \(K\ge1\), all digits of \(N_K=q^K-1\) are \(q-1\).
+Write \(s_q(n)\) for the sum of the base-\(q\) digits of \(n\).
+
+\begin{theorem}\label{thm:example}
+Fix an odd integer \(q\equiv2\bmod3\) and an integer
+\(s\) with \(2\le s\le q-2\). There are two
+\(\Z/3\Z\)-valued sequences \(f,g\), read by strongly
+connected synchronizing two-state group automata in base \(q\),
+with the following properties.
+
+\begin{enumerate}
+\item Each nonconstant character of either sequence is highly
+Gowers uniform in the sense of Byszewski, Konieczny and
+M\"ullner \cite{BKM}. Each output class has density \(1/3\).
+The endpoint-filtered character sequences obey the same
+interval bounds, and their cyclic \(U^2\) norms on digit blocks
+also decay exponentially in the block length.
+\item Neither \(f\) nor \(g\) is expressible as a fixed
+finite-memory table sum, even up to fixed local boundary terms.
+Their state labels cannot be made digit-only by adding a
+state coboundary.
+\item Put \(\gamma=\log_q s\). For every fixed \(W\ge1\)
+there is \(P_W\ge1\) such that for all sufficiently large
+multiples \(K\) of \(P_W\),
+\[
+ \#\left\{x\in
+ \left[\frac{N_K}{2q},\,\left(1-\frac{1}{2q}\right)N_K\right]:
+ \begin{array}{l}
+ f(x)=1,\ g(N_K-x)=2,\\
+ (x(N_K-x),qW)=1
+ \end{array}
+ \right\}\asymp_{q,s,W} N_K^\gamma .
+\]
+The upper bound holds on the full integer interval
+\(0<x<N_K\), with every coprimality restriction dropped.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set \(d=q-1\) and \(S=\{0,\ldots,s-1\}\). For a digit \(a\)
+let \(\delta_a\) be the following map on the states \(A,B\):
+it is the identity for \(a\in S\), the constant map to
+\(A\) for \(s\le a<d\), and the constant map to \(B\) for
+\(a=d\). Set
+\[
+ \kappa_B(a)=0,\qquad
+ \kappa_A(a)=
+ \begin{cases}
+ 0 & a\in S,\\
+ 1 & s\le a<d,\\
+ 2 & a=d.
+ \end{cases}
+\]
+The first automaton starts at \(A\), reads the most significant
+digit first, uses the transition \(\delta_a\), and adds the
+label \(a+\kappa_h(a)\) at state \(h\). The second starts
+at \(B\), uses the transition \(\delta_{d-b}\) at digit \(b\),
+and adds \(b-\kappa_h(d-b)\). All labels are modulo \(3\).
+The constant maps provide synchronization and strong
+connectivity of the state transitions. A change of state
+potential also gives a synchronizing word with label zero
+from either state for each track. For the first use the potential
+\(b(A)=0,\ b(B)=1\), add \(b(h)-b(\delta_a(h))\) to the edge
+label and follow a reset to \(A\) by a suitable short run
+of ones. For the second take \(b(A)=2,\ b(B)=0\) in the same
+convention and use a zero digit. The original leading zero
+digits at the start states leave state and label unchanged.
+
+\emph{Reflection.}
+On \(x+y=N_K\) the two words of length \(K\) are
+digitwise complements. Thus the automata run the same
+state transitions on the underlying digits of \(x\),
+starting at different states. While they remain apart,
+every digit in \(S\) gives zero extra label.
+At the first digit outside \(S\) the extra label in the
+sum is \(1\) or \(2\). The states then coincide and
+the extra labels cancel thereafter. In particular, when
+\(3\mid K\), the condition \(f(x)+g(y)=0\) is exactly
+the condition that every digit of \(x\) belongs to \(S\).
+On this branch \(f(x)=s_q(x)\) and \(g(y)=Kd-s_q(x)\).
+Consequently the pair of labels \((1,2)\) gives precisely
+\[
+ x_j\in S\ \ (0\le j<K),\qquad s_q(x)\equiv1\bmod3.
+ \tag{1}\label{eq:rare}
+\]
+This gives the upper bound \(s^K\) before imposing any
+arithmetic guard.
+
+\emph{Fixed guards.}
+Write \(W=W_s C\) with all prime divisors of \(W_s\)
+dividing \(q\), and \((q,C)=1\). Choose \(j_0\ge1\)
+with \(W_s\mid q^{j_0}\). Fix \(x\) to have low word
+\(1\bmod q^{j_0}\) and highest digit \(1\).
+Then \(x,y\) both lie in the indicated bulk for
+\(K\) large. Put \(t=\operatorname{ord}_C(q)\), with
+\(t=1\) if \(C=1\), and take \(K\) a multiple of \(3t\).
+Impose \(x\equiv1\bmod C\), so \(y\equiv-1\bmod C\).
+Also \(x\equiv1\) and \(y\equiv-2\bmod q\), both units
+since \(q\) is odd.
+
+The unconstrained middle digits in \(S\) contribute
+\((a q^j,a)\) to \(\Z/C\Z\times\Z/3\Z\).
+The elements \((q^j,1)\) for \(j\) over a period
+generate this product. An annihilating character
+can be written \((\lambda,\mu)\in\mathbb Q^2/\Z^2\)
+with \(C\lambda=3\mu=0\).
+The equations \(\lambda+\mu=q\lambda+\mu=0\)
+give \((q-1)\lambda=3\lambda=0\), hence both entries vanish.
+For a nontrivial character, some position in each
+period has a phase on \(a=1\) different from that on \(a=0\).
+Its average over \(S\) has modulus strictly less than one.
+Character expansion therefore gives
+\[
+ \frac{s^{K-j_0-1}}{3C}\bigl(1+O_{q,s,W}(\theta^K)\bigr),
+ \qquad 0<\theta<1 ,
+\]
+for the number satisfying both desired residues, including
+the fixed contributions of the top and bottom digits.
+This proves the lower bound.
+
+\emph{Dependence on the remote digits.}
+For the first automaton, compare the four inputs
+\(1^L s\,0^\ell a\,1^L\) and \(1^L d\,0^\ell a\,1^L\),
+with \(a=s,d\). The common padding leaves the relevant
+states unchanged. The mixed difference in the two varied
+digits is \(1-2\ne0\bmod3\). An arbitrary fixed finite-memory
+sum gives zero once \(\ell\) is large, since no window meets
+both varied digits. For \(L\) larger than the boundary widths
+the common boundary words also give zero. The second
+automaton has the same test with digitwise complemented
+inputs, with the opposite sign.
+If the edge labels were changed to digit-only labels
+by a coboundary, the sum on each word would have a
+digit-only term and two endpoint state terms. The
+terminal reset fixes the end state for each chosen
+terminal digit, independently of the initial prefix.
+Those terms give zero in the same four-word difference.
+
+\emph{Single-track uniformity.}
+Let \(a_\ell(n)\) denote a phase of one of the sequences
+with character \(h\mapsto\ee(\ell h/3)\), \(\ell=1,2\),
+where \(\ee(z)=\exp(2\pi i z)\). We may fix an
+incoming and an outgoing state. The normalized sum of
+\(a_\ell(n)\ee(\xi n)\) over a word of \(k\) digits is
+an entry of a product of \(2\)-by-\(2\) transfer matrices.
+At the digit of place \(q^j\), the two adjacent digits
+\(0,1\) in the first track give the same state, with
+phase ratio \(\ee(\ell/3+\xi q^j)\).
+For the second track the adjacent digits \(d-1,d\) do so.
+The maximum absolute row sum is at most
+\[
+ \frac{q-2+\bigl|1+\ee(\ell/3+\xi q^j)\bigr|}{q}.
+\]
+If \(z_j=\ell/3+\xi q^j\), then
+\(z_{j+1}-qz_j=(1-q)\ell/3\) has distance \(1/3\)
+to an integer. In every two adjacent positions some
+\(z_j\) has distance at least \(1/(6(q+1))\) to an
+integer. Thus the product contracts exponentially in
+\(k\), uniformly in the real frequency, incoming state
+and outgoing state. A fixed prefix affects only the
+incoming state and an overall phase.
+
+Every \([0,X)\) is a union of at most \(q-1\) aligned
+\(q\)-adic intervals of each length. For the canonical
+digit reading with any fixed initial state we may
+first cut at the powers of \(q\) and use the same
+decomposition on each length band. Thus the sum on
+\([0,X)\) is \(O(X^{1-\eta})\) for some \(\eta>0\),
+uniformly in the real frequency. Character
+orthogonality proves the single-track density, and
+taking the finitely many frequencies of any periodic
+sequence gives orthogonality to it. Each endpoint-filtered
+sequence is automatic, so Theorem A of \cite{BKM}
+gives power decay of every fixed Gowers interval norm.
+For the fixed-width cyclic \(U^2\) bound, the transfer
+estimate bounds every normalized Fourier coefficient.
+The endpoint-filtered function has \(L^2\) norm at most one,
+so the \(U^2\) norm is at most the square root of the
+Fourier maximum.
+\end{proof}
+
+The exponents \(\log_q s\) above are dense in \((0,1)\):
+take \(q\equiv5\bmod6\) arbitrarily large and
+\(s=\lfloor q^\gamma\rfloor\) for a prescribed
+\(0<\gamma<1\). Therefore single-track uniformity and
+synchronization do not extend the full-support lower
+bound for finite-memory tables to general states. The
+targets in this construction have a single constant
+digit run. The construction does not test the change
+bound of Problem 6.1(i) on words with a growing number
+of changes.
+
+For fixed finite-memory tables the integer support theorem in
+\href{positive_support_for_finite_memory_tables.pdf}{the previous note}
+gives positive linear mass on every genuinely supported class.
+The same note's Chen corollary uses the sparse and dense parts of
+Article IV. The former invokes square-root estimates for Dirichlet
+character sums through the theorem proved by Alp\"oge and Claude.
+The \href{https://math.mit.edu/~drew/grh/\#what-was-verified}
+{independent verification} includes the full right-half-plane
+nonvanishing statement for every Dirichlet character, with
+the principal pole excepted. These are precisely the characters
+required by the product-modulus steps of the sieve. In the
+short-interval input the normalizing mass satisfies
+\(H/\varphi(Q)\ge N^{.9975}\), against errors
+\(N^{.995625+o(1)}\) for primes and \(N^{.990+o(1)}\) for
+the two switched sets. In the Perron truncation for the
+switched sets, the single product \(m=N\) must be counted
+separately if it occurs in the outer dyadic box. All the
+sieve moduli then divide \(N-m=0\), and the cost is at most
+\(N^{.490+o(1)}\). This is absorbed by the original error
+budget. The low-conductor twisted prime sum in that
+truncation uses the explicit formula for the logarithmic
+derivative of \(L(s+it,\chi)\). Its zeros have real part
+\(1/2\), and their heights are translated by \(-t\). For
+\(|t|\le N^{.02}\) this changes only logarithmic factors
+in the square-root bound. This supplies the cited Dirichlet
+input in the existing proof of the fixed-memory corollary.
+
+\section{A matrix criterion on periodic target words}
+
+Any fixed pair of finite-state digit-output sequences,
+with a fixed modulus and prescribed output values, can
+be used in the following construction. Allowing a finite
+additional state to track a congruence does not affect the
+argument. Bell, Hare and Shallit \cite[Remark 5.1]{BHS}
+use regular sequences for the exact representation counts.
+Here the repeated-block matrix identifies their possible mass
+scale on a given family of periodic target words.
+
+\begin{theorem}\label{thm:periodic}
+Let \(N_K\) have canonical base-\(q\) word \(u v^K w\),
+with fixed words \(u,v,w\) and \(|v|=p\ge1\). Fix the
+two output classes and a fixed arithmetic guard.
+Let \(D_K\) count all retained integer representations
+\(0<x<N_K\). There is an effectively determined period \(T\)
+such that on each progression of \(K\bmod T\) one of the
+following holds:
+\[
+ D_K\asymp N_K,\qquad\text{or}\qquad D_K=O(N_K^{1-\eta})
+ \quad\text{for some }\eta>0.
+\]
+The first case occurs exactly when the accepted paths for
+that progression can visit a component of the repeated-block
+counting matrix with Perron root \(q^{pT}\).
+\end{theorem}
+
+\begin{proof}
+We use automata that ignore leading zeros at the start.
+An extra initial padding state provides this convention if
+necessary. For a true target digit \(d_0\), read from high to low
+with current carry \(c\) toward the next higher place.
+For two chosen digits \(a,b\) the carry from the lower
+place is \(c'=d_0+q c-a-b\). Accept the transition
+only if \(c'\in\{0,1\}\). Track the automata, their
+accumulated group outputs when relevant, the fixed
+residue guard, and whether each track has read a
+nonzero digit. Start and finish with carry zero.
+This gives a nonnegative integer matrix for each digit.
+Let \(M\) be the product for \(v\). With the fixed
+words absorbed into nonnegative row and column vectors
+\(l,r\), the representation count is \(l M^K r\).
+
+For a block of \(Kp\) digits and fixed upper and lower
+carries \(c_{\rm hi},c_{\rm lo}\), the two integer words
+satisfy a specified sum
+\[
+ x+y=[v^K]_q+c_{\rm hi}q^{Kp}-c_{\rm lo}.
+\]
+For each first word there is at most one second word.
+In particular the row sums of \(M^K\) are at most
+\(2q^{Kp}\), and the spectral radius of \(M\) is at most
+\(q^p\). Let \(T\) be a common multiple of the periods
+of its cyclic strongly connected components.
+The nontrivial recurrent blocks of \(M^T\) on their cyclic
+classes are primitive. On \(K=a+Tj\) the count is
+\((l M^a)(M^T)^j r\).
+
+Retain just the vertices accessible from \(l M^a\) and
+able to reach \(r\) in the graph of \(M^T\). If this
+graph contains a primitive block with radius \(q^{pT}\),
+fixed entrance and exit paths and Perron--Frobenius give
+a lower bound of order \(q^{pTj}\) for all sufficiently
+large \(j\). The elementary total upper bound gives the
+same scale. Otherwise the retained matrix has spectral
+radius strictly below \(q^{pT}\), so its powers are
+\(O((q^{pT-\delta})^j)\) for some \(\delta>0\).
+Since \(N_K\asymp q^{pK}\), these are the two cases claimed.
+The graph, periods, accessibility, and the comparison of
+algebraic spectral radii are finite computations.
+\end{proof}
+
+\section{Additional coprimality tests for fixed-memory tables}
+
+Write \(G=\gcd(q-1,\operatorname{lcm}(\exp A_1,\exp A_2))\)
+for the two fixed tables in the previous note.
+Their integer support can be made compatible with all further
+fixed local tests. The following uses their true digit conventions.
+
+\begin{proposition}\label{prop:guard}
+Fix \(W\ge1\) with \((W,qG)=1\). For all sufficiently large
+\(N\), every nonempty fiber of a label pair in a unit
+class \(r_0\bmod qG\) has at least \(c_W N\) representatives
+in every further class \(r\bmod W\).
+\end{proposition}
+
+\begin{proof}
+Start with a genuine witness \(x_*\) in the fiber. For
+a target above a sufficiently large fixed mixing threshold,
+use the Fourier argument of the preceding finite-memory
+theorem on the progression
+\[
+ x\equiv x_*\pmod{q^B G},\qquad x\equiv r\pmod W .
+\]
+Choose \(B\ge1\) to fix the low boundary words of all linear
+characters. Their slopes have order dividing \(G\), and hence
+give the same phases as on the original witness. The
+progression has fixed modulus \(q^B G W\), so its Fourier
+\(\ell^{4/3}\) bound is uniform. All remaining characters
+have the same \(U^2\) decay in the number of mixing positions.
+This gives \(\gg_W N\) true representatives after increasing
+the fixed threshold if necessary.
+
+Below that threshold the target has a bounded number of
+extreme runs. The repair and finite-group completion argument
+of the finite-memory theorem gives an arbitrarily long
+complementary block, with both end histories and the labels
+preserved. Its freely assignable prefix can in particular
+contain a long interior block of first-track zeros. The
+second track there consists entirely of \(q-1\)'s. Keep a
+halo of \(R\) digits at the ends of this interior block.
+
+An isolated digit \(1\) inserted at position \(j\) on the
+first track, with its complementary change on the second,
+has a fixed increment \(h\) in
+\(H=A_1\times A_2\times\Z/G\Z\), independent of \(j\).
+The windows reaching distinct inserted digits are disjoint
+when the positions differ by more than \(R\).
+The increment in \(x\bmod W\) is \(q^j\).
+Place enough available isolated positions in each residue
+class of \(j\) modulo the multiplicative order of \(q\bmod W\)
+(the case \(W=1\) needs no change). By choosing their digits
+as \(0\) or \(1\) we can achieve all sums in the subgroup of
+\(H\times\Z/W\Z\) generated by the vectors
+\((h,q^j\bmod W)\). The number of positions needed is fixed,
+since the ambient group is finite. Differences of these
+vectors give \((0,q-1)\), and multiplying \((h,1)\) by
+\(\operatorname{ord}(h)\) gives \((0,\operatorname{ord}(h))\).
+As
+\[
+ \gcd\bigl(W,q-1,\operatorname{ord}(h)\bigr)=1,
+\]
+the subgroup contains \(\{0\}\times\Z/W\Z\). The gcd follows
+from \(\operatorname{ord}(h)\mid\exp H=\operatorname{lcm}
+(\exp A_1,\exp A_2)\) and \((W,G)=1\).
+Thus we obtain a genuine witness with the desired extra
+residue, retaining both labels and the original residue
+modulo \(qG\). Positivity of both summands follows from the
+unchanged unit low digits, and the total is unchanged by
+digitwise complementation in the edited block. The support
+theorem with modulus \(qGW\) now supplies the claimed density.
+\end{proof}
+
+For even \(N\) the residue \(r\) can be chosen so that
+\(r(N-r)\) is a unit modulo every additional prime in \(W\).
+For a prime \(p>2\) there are at most two forbidden classes.
+For \(p=2\) the even target forbids only the zero class.
+Consequently the emptiness of the fixed-memory support is
+already decided with the local primes dividing \(qG\).
+Any further finite set of primes keeps positive mass on
+every nonempty label pair.
+
+\begin{thebibliography}{9}
+\bibitem{BKM}
+J.~Byszewski, J.~Konieczny and C.~M\"ullner,
+Gowers norms for automatic sequences,
+\emph{Discrete Analysis} 2023:4,
+\href{https://doi.org/10.19086/da.75201}{doi:10.19086/da.75201}.
+\bibitem{BHS}
+J.~P. Bell, K.~G. Hare and J.~Shallit,
+When is an automatic set an additive basis?,
+\emph{Proc. Amer. Math. Soc. Ser. B} 5 (2018), 50--63,
+\href{https://doi.org/10.1090/bproc/37}{doi:10.1090/bproc/37}.
+\end{thebibliography}
+
+\end{document}

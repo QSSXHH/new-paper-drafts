@@ -1,0 +1,582 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{P_2}
+\newcommand{\Tnorm}{\mathcal T}
+\title{Ordered carry decompositions in the two-sided Chen sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give three applications of finite-group digit tables to
+two-sided Chen representations. The first works for arbitrary fixed
+memory and groups when the target has a single long constant extreme
+run with two polylogarithmic end blocks. The other two allow either
+bounded genuine middle defects with a normal stable subgroup or
+a positive density of mixing positions for a family of cyclic
+extensions of abelian groups, including generalized dihedral groups. A decimal \(S_3\) table shows that the
+existing split-run transport condition fails for an entire carry edge,
+even after any fixed blocking of the base.
+\end{abstract}
+
+\section{Notation and the sieve inputs}
+
+Fix a base \(q\) and write \(K=K_q(N)\) for the true number
+of digits of \(N\). The digit tables take values in finite groups.
+In the finite-memory case the output is an ordered product of
+labels of consecutive \(R+1\) digit windows, with true high-zero
+padding and the all-zero window labelled by the identity.
+In Section~\ref{s:one} products are written from low to high.
+Inverting every local label and inverting the output converts
+the opposite convention to this one.
+Write \(F,H\) for the two group values evaluated at actual
+integers and \(d=q-1\). A run with digit \(0\) or \(d\) is extreme.
+In subtracting \(x\) from \(N\), call the borrow stable on an
+extreme run when the resulting two digits are complementary
+with sum \(d\). On the other branch the borrow stays unchanged
+only at one fixed lock digit, and can switch to stable at most once.
+
+We use three inputs from Articles II and IV. The integer
+support theorem \cite{Support} gives \(0\) or at least \(cN\)
+true splittings at a fixed pair of colours and any fixed
+congruence conditions. The one-sided decomposition and
+twisted sieve estimates of \cite[\S9]{II} allow any interval
+and polylogarithmic moduli. The two-sided sieve estimates of
+\cite[\S4]{IV} include the ordinary digit-box calculation,
+the twisted prime and ordered switched sums, and the
+split-run theorem for dense mixing. For the ordinary digit-box
+calculation we use the Dirichlet zero theorem employed in
+Article IV, with its checked all-modulus scope \cite{Alp}.
+All decompositions below use \(y=N-x\) as an equality of
+integers. Here \(\Omega(y)\le2\) includes both a prime and a
+product of two primes counted with multiplicity.
+
+\section{A single long run, with arbitrary finite memory}\label{s:one}
+
+\begin{theorem}\label{t:one}
+Fix two finite-group tables of memory \(R\), a congruence
+modulus \(L\), and \(C>0\). There is a fixed \(W\), divisible by
+the primes dividing \(qL\), with the following property. Let
+\(N\) be sufficiently large and even. Suppose its
+digits on \([u,K-v)\) are constantly \(0\) or constantly \(d\),
+where \(u+v\le C\log\log N\). If for some \(x+y=N\) with
+\(x,y>0\) one has
+\[
+ (xy,W)=1,\qquad x\equiv b\pmod L,\qquad
+ F(x)=g_1,\quad H(y)=g_2 ,
+\]
+then there are \(\gg N/\log^2N\) splittings with these
+conditions and \(x\) prime, \(\Omega(y)\le2\). There are
+as many with the prime on the other side.
+\end{theorem}
+
+\begin{proof}
+Choose \(W\) to contain the fixed structural bad primes of
+the one-sided sequence constructed below, as well as all
+primes of \(qL\). The integer support dichotomy gives
+at least \(c_0N\) splittings. Discard the end intervals
+where either leg is below \(cN\), for fixed \(c<c_0/8\).
+Let \(S=\lceil\log_q\log N\rceil+2R+2\). If the borrow
+on the long run has failed to stabilize by position
+\(u+S\), then one whole \(S\)-digit word of \(x\) is forced.
+The total such mass is at most \(q^{K-S}=o(N)\).
+
+Freeze the bottom \(u+S+R\) and the top \(v+R\) digits
+of \(x\), and split by its residue modulo
+\(\operatorname{lcm}(L,W)\). Intersect with the real
+interval \([cN,(1-c)N]\). There are at most a fixed
+power of \(\log N\) disjoint pieces. On a piece with
+stable entry, the borrow remains stable until \(K-v\).
+All digits outside the free stretch of windows are
+fixed on both sides, including the high-zero windows.
+In \(G=G_1\times G_2\) put
+\[
+ \Theta(a_0,\ldots,a_R)
+   =\bigl(F_{\rm tab}(a_0,\ldots,a_R),
+          H_{\rm tab}(d-a_0,\ldots,d-a_R)\bigr).
+\]
+The ordered two-sided label equals \(A U(x)B\), with
+\(A,B\) fixed on the piece and \(U(x)\) the product of
+\(\Theta\)-labels for the consecutive free windows.
+The full length-\(K\) product of \(\Theta\) on \(x\) has
+the same middle factor, with possibly different fixed
+end factors. This also follows at windows overlapping a
+boundary, since the \(R\) adjacent digits were fixed.
+
+The full product gives one fixed automatic sequence
+after a normalization. If \(g=\Theta(0,\ldots,0)\), replace
+the label of the window at position \(j\) by
+\(\Xi_j(w)=g^j\Theta(w)g^{-j-1}\).
+The product telescopes to the full product times \(g^{-K}\).
+The new labels have fixed period \(\operatorname{ord}(g)\)
+in \(j\), and an all-zero window gives the identity.
+Grouping a period gives a fixed finite-memory group table
+in base \(q^{\operatorname{ord}(g)}\). Hence on each
+piece the original event is one colour of one fixed
+one-sided sequence evaluated at the true integer \(x\).
+
+Apply the counting form (S) of \cite{II} to these
+finitely many colours. Further refine each piece by
+the top and bottom cells of depth \(C'\log\log N\).
+On each refined piece the structured part is a
+nonnegative constant. The modulus is polylogarithmic,
+with all its primes dividing \(W\). The size of the
+bad set in (S) can be made \(O(N\log^{-B'}N)\) for
+arbitrary fixed \(B'\), including after the divisor-weight
+Cauchy--Schwarz estimate of Article II.
+Discard the intervals shorter than \(N\log^{-B''}N\)
+for a fixed \(B''\) larger than the piece-count exponent.
+Using the uniform one-modulus counting estimate of Article II
+on the remaining interval/class pieces, their structured
+constants times their integer sizes sum to \(\gg N\).
+Use its short-progression Chen bracket on these constants.
+The signed errors for the prime and the two ordered switched
+sums satisfy \((U_Q)\) and \((U'_Q)\), with reflection in
+the real \(N-x\) variable. The modulus is merged into
+the Type~I progression; on Type~II the unit class is
+removed by characters. Arbitrary powers of \(\log N\)
+in the errors absorb the number of pieces. The local
+factors of the structured terms are uniformly comparable
+to the ordinary ones because the allowed prime divisors
+of the moduli are fixed and both legs are units. Their
+sum is \(\gg N/\log^2N\) in either prime orientation.
+\end{proof}
+
+\section{Middle defects and a normal stable subgroup}
+
+For stateless tables put
+\(\Theta(a)=(F_{\rm tab}(a),H_{\rm tab}(d-a))\).
+The theorem below keeps the ordered product of each
+successive stable segment and the matrix at each exceptional
+site. Let \(J\) bound the total number of non-extreme digits
+and maximal extreme runs of the target.
+
+\begin{theorem}\label{t:normal}
+Suppose both zero digits have identity label,
+\(\Theta(0)=\Theta(1)=1\), and the group \(D=\langle
+\Theta(0),\ldots,\Theta(d)\rangle\) is normal in \(G\).
+For each fixed \(J\) and sufficiently large even \(N\)
+with that bound on its target digits, every colour pair
+with a true splitting into two units modulo \(q\) has
+\(\gg N/\log^2 N\) Chen splittings in either prime orientation.
+The constants are uniform in the locations of the defects.
+\end{theorem}
+
+\begin{lemma}\label{l:window}
+Take a stateless weighted word product whose digit labels
+are a fixed table except at at most \(D_0\) positions.
+The exceptional factors may be arbitrary fixed matrices
+of norm at most one. Suppose every matrix coefficient
+of the clean table has cyclic \(U^k\) norm
+\(O(q^{-\eta_k m})\) on words of length \(m\), for
+every fixed \(k\ge2\). Then every matrix coefficient of
+every length-\(m\) retained window of the altered product
+has cyclic \(U^k\) norm \(O(q^{-\eta'_k m})\) with
+\(\eta'_k>0\) uniform in the locations.
+\end{lemma}
+
+\begin{proof}
+A retained window has a clean substring of length
+\(\ell\ge(m-D_0)/(D_0+1)\). Expanding at its two endpoints
+gives boundedly many products of a lower factor, a clean
+middle matrix coefficient \(B\), and an upper factor.
+In the Gowers cube, split the base point and each increment
+at the same two positions. Fix their lower and upper
+parts and then all vertex overflows from the middle part.
+The middle integer at vertex \(\epsilon\) is
+\(z_0+\epsilon\cdot z+\delta_\epsilon\) with a fixed low carry
+\(\delta_\epsilon\in\{0,\ldots,k\}\). Its reduction modulo
+\(q^\ell\) gives the argument of \(B\); all the outer
+factors are now fixed. The middle variables and the
+chosen overflows are cut out by finitely many interval
+indicators in a cyclic group of size \(C_kq^\ell\)
+with \(C_k>2k+4\). This group has enough room to encode
+the integer ranges without ambiguity. Fourier expansion
+of the interval indicators costs \((1+\ell)^{O_k(1)}\).
+The resulting linear characters of the middle base and
+increments can be placed at the empty and single
+vertices. Gowers--Cauchy--Schwarz applies to the periodic
+lifts of the coefficients, with vertex translations and
+linear phases. Each operation preserves their \(U^k\)
+norms for \(k\ge2\). The enlargement of the normalized
+cube domain costs only a fixed factor. Taking the \(2^k\)-th
+root gives the claimed power saving.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:normal}]
+Use the integer support theorem and discard near-end
+intervals. On each extreme run discard the points taking
+more than \(S\) positions to stabilize, where \(S\) is a
+sufficiently large constant depending on \(J,q\) and the
+integer mass lower bound. Shorter runs can be frozen
+completely. The discarded points number \(O(Jq^{K-S})\).
+Freeze the actual delayed words, the exceptional sites,
+the low unit digits and sufficiently many high digits to
+put each resulting box inside the true central interval.
+There are boundedly many disjoint boxes, and they retain
+linear mass of the requested label. On each one the
+true group product is an ordered product of clean
+\(\Theta\)-segments separated by fixed insertions.
+
+By finite-group Fourier inversion all representations
+trivial on \(D\) contribute the single nonnegative
+constant \(|D|^{-1}\) for a colour in the fixed
+\(D\)-coset, and zero outside it. Normality makes the
+\(D\)-invariant space of an irreducible \(G\)-representation
+either the whole space or zero. In the latter case
+every clean factor has the Gowers estimates required by
+Lemma~\ref{l:window}. For this assertion the one-state
+automatic extension over \(D\) has exact effective group
+\(D\): all its labels are obtained at sufficiently large
+length by padding with zeros, and appending either
+of the equal-labelled digits \(0,1\) to the same prefix
+gives differences one. These are the effective-group
+conditions of \cite[\S5.2]{BKM}. The nontrivial clean
+coefficients have vanishing conditional expectation
+on the trivial structure and satisfy the cyclic
+estimates of Article II. The same holds after finite
+representation decomposition of a restriction to \(D\).
+A clean segment of length \(\gg K\) also gives the
+integer density \(|D|^{-1}+O(N^{-\eta})\) in the coset:
+the average of the generating labels in every
+nontrivial unitary representation strictly contracts,
+by equality in the triangle inequality and the
+presence of the identity.
+
+Here are the substitutions into the analytic inputs
+of Articles II and IV. Fix the true box and the absolute
+schedule of exceptional sites before summing over the
+arithmetic family, so all kept coefficients use that schedule. At every predetermined
+arithmetic cut, the block expansion still separates
+removed and retained factors, since each altered
+label depends only on its own position and digit.
+In the removed words the same factors cancel after
+the first difference. For Type~I, small moduli use
+the whole-word cyclic \(U^2\) bound from
+Lemma~\ref{l:window} with interval and frequency
+completion. The large-modulus argument uses the original
+higher retained-window Gowers order at its arithmetic cuts.
+At most three appended high positions can be assigned neutral
+transition labels in the completion, without changing the true
+word.
+A linear twist gives a unit scalar in the first
+difference, uniformly even if chosen separately for
+each modulus. For Type~II, use Lemma~\ref{l:window}
+at the original two retained windows in the two
+arithmetic forms. Cauchy--Schwarz still separates the
+two retained functions and the final averaged cube
+is their original cyclic Gowers sum. Both sets of
+arithmetic cuts and the progression-class
+conditions are unchanged. The exponent from the
+lemma is uniform in the kept width and position, so
+the small shift-length parameter can be chosen
+after that exponent and before the sieve cuts.
+For reflection, replace \(N-y\) by
+\(q^K-1-(y+q^K-1-N)\) and use the fixed periodic
+digit complement within the real \(0\le x\le N\) cutoff.
+This gives a fixed power saving in the three twisted
+sums: the prime sum at the original level, and both
+original ordered switched sums with their original
+product cutoffs. The box masks use the Fourier
+completion bound for digit boxes of Article IV,
+at a polylogarithmic cost since the number of fixed
+positions is bounded.
+
+Finally use the ordinary digit-box main term of
+Article IV with multiplier \(|D|^{-1}\) or zero.
+The positive part is proportional to the surviving
+integer mass, while the power errors and the final
+prime-power exclusions are smaller. Interchanging
+the two tables reflects the clean digit function and
+swaps the group coordinates. This preserves the
+cyclic estimates and the normal-coset calculation,
+giving the reverse orientation.
+\end{proof}
+
+\paragraph{An actual middle insertion.}
+Take \(q=11\), \(a=(12), r=(123)\in S_3\), and
+\(\Theta(2)=(a,a)\), \(\Theta(3)=(r,1)\),
+\(\Theta(4)=(1,r)\), with all other labels trivial.
+Use the first coordinate directly and the complement of
+the second for the two tables. The stable group in
+\(S_3^2\) is the equal-sign subgroup. For
+\(N=11^K-1-8\cdot11^j\), \(K/3\le j\le2K/3\),
+freeze the bottom pair \(1,9\) and the top pair \(5,5\).
+The middle digit \(2\) gives insertion \(1\) from
+the pair \(0,2\) and insertion \(C=(a,1)\) from \(2,0\).
+The two boxes give both cosets of the equal-sign
+subgroup, so the theorem supplies all 36 two-sided
+colours. In the second box ordinary complementation
+would give the insertion \(D'=(a,a)\). An identity
+\(U C V=A U D' V B\) with fixed end factors and all stable
+\(U,V\) would force \(A,B\) to centralize the stable
+group, whereas \(C(D')^{-1}=(1,a)\) fails to commute with
+\((1,r)\). Thus the genuine insertion is used by the sieve.
+
+\section{Dense mixing for cyclic extensions of abelian groups}
+
+Let \(A\) be a finite abelian group generated by \(a_1,\ldots,a_r\),
+\(r\ge1\). Let \(G=A\rtimes\langle s\rangle\), where \(s\) has
+order \(M\ge2\) and acts by \(\alpha\). Suppose the abelian
+group has an involution \(J\) with \(J\alpha J=\alpha^{-1}\).
+Take \(q=2(r+1)M+1\), \(d=q-1\). Define
+\[
+ f(jM+1)=a_j,\qquad f(d-jM-1)=Ja_j\quad(1\le j\le r),
+ \qquad f=0\ \text{elsewhere}.
+\]
+On both legs use the stateless table
+\(\lambda(u)=f(u)s^u\) in high-to-low order.
+
+\begin{theorem}\label{t:dihedral}
+Fix \(s_0>0\). For each sufficiently large even target
+with at least \(s_0K\) mixing positions in this base,
+write \(g_i\) for colours with exponents
+\(b_i=g_i\bmod A\) in \(\Z/M\Z\). If \(b_1+b_2=N\bmod M\)
+and \(b_1,b_2\) are units modulo \(M\), the colours have
+\(\gg N/\log^2N\) Chen representations in both orientations.
+The generalized dihedral case is \(M=2,\alpha=J=-1\).
+The hypotheses also include \(A=(\Z/7\Z)^2\),
+\(\alpha=\operatorname{diag}(2,4)\), \(M=3\), with \(J\)
+interchanging the two factors, in base \(19\).
+\end{theorem}
+
+\begin{proof}
+The loops \(1,jM+1\) generate \(G\) and can be padded
+with zeros to any sufficiently large common length.
+The quotient \(G/A\) reads the number modulo \(M\)
+since \(q\equiv1\bmod M\). The equal-labelled digits \(0,M\)
+give root differences \(M\) and exclude every further
+prime-to-\(q\) periodic obstruction in the same-length
+fibres. Thus the pure equal-length group is \(G\),
+and the effective uniform group is \(A\).
+The single-track kept-factor estimate (K) and
+carry-forward criterion of Article IV give (MW)
+for every pair of uniform components. For any colour
+the characters that are trivial on \(A\) give the exact
+structured term \(|A|^{-1}\one_{\{n\equiv b_i\bmod M\}}\).
+
+The automorphism \(\iota(a s^i)=Ja\,s^{-i}\) gives the
+stable digit pair \((\lambda(u),\iota(\lambda(u)))\).
+In any tensor representation \(\Pi=\pi_1\otimes\pi_2\)
+of uniform components, use
+\[
+ \mathcal D_A=\{(a,Ja):a\in A\},\qquad
+ S_D=V^{\mathcal D_A},\qquad U_D=S_D^\perp
+\]
+in the stable state. Each pair of rotations in \(A\times A\)
+commutes with \(\mathcal D_A\).
+The elements \((s^u,s^{-u})\) normalize \(\mathcal D_A\),
+so preserve both subspaces. On a stable digit the
+\(A\)-part acts trivially on \(S_D\).
+At an unlocking step the actual digit sum is \(q\)
+or \(q-2\), so \(u+y\equiv c\bmod M\) with \(c=1\)
+or \(-1\), fixed by the locked state.
+The transport is the product of \(\Pi(f(u),f(y))\),
+\(\Pi(s^u,s^{-u})\) and \(I\otimes\pi_2(s^c)\), in
+that order. Its first two factors preserve \(S_D\);
+thus the corresponding locked space is
+\[
+ S_O=(I\otimes\pi_2(s^{-c}))S_D.
+\]
+Locked-to-locked steps are identities, since both read
+the same extreme digit. This verifies the transport
+condition on every true edge of a run.
+
+On a stable word the structured coefficient depends
+only on \(x\bmod M\): the remaining product is a
+representation of the total exponent in \(\Z/M\Z\).
+Split at the first unlocked position and its digit.
+The fixed locked prefix and digit give a low-word
+selector, and the suffix contributes a function of
+its residue modulo \(M\). The Fourier completion
+cost is \(O_M(1+m\log q)\) on an \(m\)-digit run
+per piece, by the interval and progression
+geometric sums; there are \(O_q(1+m)\) pieces.
+The pure same-length blocks impose no further
+compatibility condition.
+
+In layout (I) of the genuine run test, use
+\(u=0\) and \(u'=jM\). Their paired labels are both
+identities. At the apex adding one gives paired
+labels whose ratio is
+\((\alpha^{-1}a_j,J\alpha^{-1}a_j)\), up to inversion.
+Hence the apex kernel contains \(\mathcal D_A\),
+which has no invariant vector in \(U_D\).
+If \(S_D=0\) this proves (UW), and if \(U_D=0\)
+the polynomial estimate is (RD). All other pairs
+satisfy \(\mathrm{RD}^{\mathrm{iso}}\). There are
+genuine mixed cases when \(G\) has a higher-dimensional
+irreducible representation nontrivial on \(A\):
+pair it with its dual pulled back by \(\iota^{-1}\).
+The identity tensor is stable-invariant, while
+off-diagonal tensors between distinct \(A\)-characters
+give a nonzero uniform part whenever such characters
+occur. Even a single nonzero stable invariant tensor
+precludes (UW), by expanding it in product basis
+vectors and using the triangle inequality for \(U^k\).
+The tests on fixed larger blocks use
+the same witnesses padded with complementary stable
+digits. Grouping preserves the quotient residue and the
+two unlocking exponent sums.
+
+The hypotheses of the split-run theorem of Article IV
+are thus satisfied. The structural residue and parity
+conditions have positive local mass: use the specified
+units modulo \(M\), both legs odd, and a unit on each leg
+at each prime of \(q\). The latter primes are odd and
+coprime to \(M\), so these choices coexist.
+The structured weights on those residue classes are
+\(|A|^{-1}\) on each leg. This proves the lower bound,
+and symmetry gives the reverse orientation.
+\end{proof}
+
+
+\begin{corollary}\label{c:metacyclic}
+Allow the two tables to differ. The same conclusion holds
+for any finite group \(G\) with an abelian normal subgroup
+\(A\) and cyclic quotient \(G/A\) of order \(M\ge2\),
+including nonsplit extensions. Choose a lift \(s\) of a
+quotient generator, of order \(L\), and take
+\(q=2(r+1)L+1\). The compatible colour condition is now
+\(b_1-b_2=N\bmod M\), again with both residues units.
+\end{corollary}
+
+\begin{proof}
+Define \(f(jL+1)=a_j\) for the generators of \(A\),
+\(f(M)=s^{-M}\), \(f(d-M)=s^M\), and give all other
+digits identity rotation. These assignments lie in \(A\)
+and are at distinct sites. Use
+\(\lambda_1(u)=f(u)s^u\), \(\lambda_2(v)=\lambda_1(d-v)\).
+Both zero digits and both digits \(M\) have identity
+label. The quotient reads \(n,-n\) respectively, and
+the same generation and equal-length argument gives
+effective group \(A\) on both tracks. On stable carry
+the pairs lie in the actual diagonal of \(G\); use
+\(S_D=V^{\operatorname{diag} A}\).
+The unlocking pair factors into rotations,
+\((s^u,s^u)\), and \((1,s^{-c})\), with \(c=\pm1\bmod L\)
+fixed by the locked state. Thus use
+\(S_O=(I\otimes\pi_2(s^c))S_D\).
+The stable action on \(S_D\) reads \(x\bmod L\),
+while the true apex witness \(0,jL\) generates
+\(\operatorname{diag} A\) in the kernel.
+This verifies the same polynomial-cost, transport,
+and contraction conditions. The local mass follows
+with the stated quotient residues. Interchanging the
+tables preserves the diagonal graph and reverses the
+unlocking exponent. In the swapped table take
+\(u=d-1,d-jL-1\): the ordinary pair ratios are the
+original apex ratios, while the incremented labels
+are both identities. This is the layout (II) witness
+for the same diagonal kernel. For example, the quaternion group
+with its order-four cyclic subgroup and a lift of
+order four uses base \(17\).
+\end{proof}
+
+\section{An obstruction to transport at a genuine borrow}
+
+\begin{proposition}\label{p:obstruction}
+In base ten take \(S_3=\langle r,s:r^3=s^2=1,\ srs=r^{-1}\rangle\)
+and set
+\[
+ \lambda(1)=\lambda(8)=s,\qquad
+ \lambda(3)=rs,\quad \lambda(6)=r^{-1}s,\qquad
+ \lambda(u)=1\quad\text{otherwise}.
+\]
+The standard two-dimensional coefficient pair with the same
+table on both tracks satisfies (MW). It fails (UW), (RD),
+and the transport version of \(\mathrm{RD}^{\mathrm{iso}}\)
+of Article IV, in base ten and in every fixed power of ten.
+\end{proposition}
+
+\begin{proof}
+On stable words the diagonal label group is the graph
+of \(\iota\), which is all of \(S_3\) in the first coordinate.
+For the tensor of the standard representation with
+itself, the graph decomposes into a trivial line
+\(L=\langle e_+\otimes e_+ +e_-\otimes e_-\rangle\),
+a sign line, and the irreducible two-dimensional
+opposite-sign plane. These three components have
+multiplicity one. The single-track and diagonal clean
+effective groups are their entire respective label groups:
+there are identity digits 0 and 2, and the difference 2
+has no part coprime to ten. Hence the single-track kept
+estimate gives (MW), and on either nontrivial diagonal
+component the stable coefficients have a cyclic \(U^2\)
+power saving. The invariant stable coefficient gives
+failure of (UW).
+
+Transport in the stable regime makes its structured
+space \(S_D\) invariant under the graph. If \(S_D\)
+contains a nontrivial component, take an input unit
+vector there and an output vector in an orthonormal
+basis for which the normalized \(L^2\) mass of the
+stable coefficient \(b\) is at least \(1/4\). All
+stable words act unitarily, so such a vector exists.
+Since
+\[
+ \|\widehat b\|_\infty\le\|b\|_{U^2}\ll 10^{-cm},
+ \qquad
+ \|\widehat b\|_1\ge \|b\|_2^2/\|\widehat b\|_\infty ,
+\]
+the run Fourier cost grows exponentially. This violates
+the polynomial structured-cost axiom and also disproves
+(RD) for the full pair. The run test groups fix \(L\),
+so the no-invariants condition on the uniform space
+forces \(S_D=L\).
+
+On a true \(9\)-run with incoming borrow one, both
+digit pairs \((4,4)\) and \((0,8)\) unlock to the same
+stable state. Their transfer matrices are \(I\) and
+\(I\otimes\pi(s)\), respectively. The inverse images
+of \(L\) are distinct, so a single structured space
+in the locked state cannot transport to \(L\) along
+both edges. For base \(10^t\), use these digits at
+the bottom of the large digit and append stable
+digit pairs \((0,9)\) above them, whose labels are
+identities. This gives the same two transfers.
+The stable clean graph and its three components are
+unchanged by blocking, so the contradiction persists.
+\end{proof}
+
+The obstruction is to a fixed projection for all borrow
+edges. A decomposition based on the actual exit position
+would retain the corresponding ordered transition.
+For a linear number of separated defects the kept-window
+argument of Lemma~\ref{l:window} provides no power saving
+from a single clean substring. These two issues delimit
+the present sieve inputs.
+
+\begin{thebibliography}{10}
+\bibitem{II} Z. Shen, \emph{Goldbach's problem for automatic
+sequences II: Chen's theorem}, v2.0.2, manuscript.
+See the counting form (S), the reflection lemma, the
+\((U_Q)\) and \((U'_Q)\) propositions, Type~I (31U),
+and the fixed-cut Type~II proposition Tbs.
+\bibitem{IV} Z. Shen, \emph{Goldbach's problem for automatic
+sequences IV: Chen's theorem with two-sided conditions},
+v1.6.1, manuscript. See the digit-box theorem, weighted
+twist lemma, and split-run theorem \(B_{\mathrm{iso}}\).
+\bibitem{Support} Z. Shen, \emph{Joint arithmetic support for
+noncommutative finite-memory tables}, research manuscript, 2026.
+\bibitem{BKM} J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences}, Discrete
+Analysis (2023), paper 4.
+\bibitem{Alp} L. Alp\"oge, \emph{The Riemann hypothesis
+and Dirichlet GRH}, Lean formalization, 2026.
+\href{https://math.mit.edu/~drew/grh/\#what-was-verified}{Independent verification
+and statements for all Dirichlet characters}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,455 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\title{Reflected support of noncommutative digit tables}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider two fixed finite-memory tables of digits with
+values in arbitrary finite groups. In any fixed residue
+class, the number of real decompositions of a given
+target into integers with prescribed ordered table
+products is zero or at least a fixed positive proportion
+of the target. The proof replaces long locked carry
+prefixes without moving the terminal histories or changing
+either ordered product. Between complete carry blocks,
+the support of a label distribution can grow only a
+bounded number of times. The same construction gives an
+eventual length residue test for long extreme-digit runs.
+\end{abstract}
+
+\section{Statement and the arithmetic automaton}
+
+Fix \(q\ge2\), \(d=q-1\), a memory \(R\ge0\),
+and tables \(\Theta_i:\{0,\ldots,d\}^{R+1}\to G_i\)
+into finite groups. Assume \(\Theta_i(0^{R+1})=1\).
+For \(x\ge0\) put
+\[
+     F_i(x)=\prod_{j\ge0}^{\longrightarrow}
+                    \Theta_i(x_j,\ldots,x_{j+R}),
+\]
+in increasing order of the least significant digit
+index, with high zero padding. The reverse product
+convention is equivalent by using opposite groups.
+
+\begin{theorem}\label{t:main}
+Fix an integer modulus \(M\).
+There are \(c>0\) and \(N_0\), depending only on the
+tables, the base and \(M\), such that for each
+\(N\ge N_0\), every \(r\bmod M\), and every
+\((g_1,g_2)\in G_1\times G_2\),
+\[
+ \#\{0<x<N:\ x\equiv r\bmod M,\,
+                  F_1(x)=g_1,\ F_2(N-x)=g_2\}
+                       \quad\text{is either }0\text{ or }\ge cN .
+  \tag{1}\label{e:main}
+\]
+The same conclusion holds if the two endpoints are
+included.
+\end{theorem}
+
+This is the integer support problem of
+\cite[Problem 6.1(iv)]{IV}, extended to ordered
+noncommuting products and arbitrary fixed congruences.
+The abelian argument in \cite{Ab}
+used a separate analytic treatment for targets with many
+mixing positions. The proof here is combinatorial for all
+targets. The automatic representation-counting
+formalism of \cite{BHS,AS} provides finite-state
+recursions for exact counts. A uniform gap above zero
+needs the carry and history structure of these table
+conditions. General automatic sets can have only a
+single representation \cite[Example 6.4]{BHS}.
+
+Write \(M=M_qM'\) with \(M_q\mid q^B\) for a fixed
+\(B\ge R\), and \((M',q)=1\). Fix the lowest \(B\)
+digits of a witness, preserving its class modulo
+\(M_q\). The remaining modular coordinate is encoded
+by the finite group
+\[
+     H=G_1\times G_2\times
+                       ((\Z/M')\rtimes\langle q\rangle).
+\]
+A first-leg digit \(a\) has modular label \((a,q)\);
+multiplication is \((z,p)(z',p')=(z+pz',pp')\).
+Thus the product reads the true integer residue, with
+its position factor, from low to high.
+
+Choose a common word length \(K+R+1\), where \(K\) is
+the true length of \(N\). Fill the first leg's free
+digits uniformly, and compute \(y=N-x\) modulo this
+word length by subtraction. At digit \(i\), given
+borrow \(\beta\), the second digit is
+\(y_i=(N_i-x_i-\beta)\bmod q\); the outgoing borrow
+is 1 if and only if \(x_i+\beta>N_i\).
+Final borrow 0 is exactly the true domain \(0\le x\le N\).
+The physical state keeps both last \(R\) digit words
+and the borrow. Read the local label as soon as its
+last digit is read. For the first \(R\) positions
+there is no completed window label. With the high
+padding above, every accepted word has its actual two
+table values.
+
+\section{Repairing a long locked carry run}
+
+In a constant target run of digit \(d\), the borrow-0
+pair reads complementary digits and its borrow remains
+0. Under borrow 1, the only way to stay there is
+\((x_i,y_i)=(d,d)\). In a zero target run the roles
+are reversed: borrow 1 is the stable complementary
+state, and the only delayed pair is \((0,0)\).
+
+\begin{lemma}\label{l:repair}
+Suppose a constant extreme run is followed by a
+different target digit, and that there are \(R\)
+more positions after that digit in the current word.
+For any path through this segment, one can
+replace its first-leg and second-leg digits so that
+the run is stably complementary except for a bounded
+initial length. Both incoming and outgoing physical
+states and the block's ordered \(H\)-label are
+preserved. The bound is uniform in the run length
+and the words above it.
+\end{lemma}
+
+Here and below group labels of a block are products
+over the positions just read, with its incoming
+history. For a table \(\Psi\) and an integer \(Z\ge0\)
+let \(T^a_\Psi(Z)\) be the label of \(Z\) with low
+history \(a^R\) and sufficient high zero padding,
+where \(a\) is 0 or \(d\). When two finite upper
+words end with the same \(R\) digits, appending zeros
+multiplies their labels by the same right factor,
+so their right quotient is unchanged.
+
+\begin{proof}[Proof of Lemma~\ref{l:repair}]
+It suffices to handle a long delayed prefix. Let \(t\)
+be the first position where the two digits are not
+both the locked extreme digit. It occurs within the
+run or at the first different target digit. For a
+\(d\)-run choose a leg, denoted \(y\), whose digit at
+\(t\) is \(<d\), so incrementing its higher part
+changes only that digit. For a zero run choose its
+digit at \(t\) to be \(>0\), so decrementing it
+changes only that digit. This relabeling of the legs
+in the proof changes only the sign of the first-leg
+modular adjustment.
+
+Write \(\Phi,\Psi\) for the two ordered tables for
+\(x,y\), and \(\phi_d,\psi_d\) for their pure \(d\)
+window labels. Choose the position \(p\) of the
+first edit within a bounded distance of the run
+start, preceded by \(R\) unedited digits from the
+locked pair, with \(p\equiv t\bmod\operatorname{ord}(\psi_d)\).
+Each insert has width \(m\), a multiple of the
+orders of \(\phi_d,\psi_d\) and of \(q\) modulo
+\(M'\). It is padded at the high end by at least
+\(R\) unchanged background digits. These widths and
+the number of copies below are bounded independently
+of the run length. We arrange that they all fit
+below \(t\). Runs for which they would not fit
+already have a bounded delayed prefix.
+
+\emph{The \(d\)-run.} Write the upper part of \(y\)
+at \(t\) as \(E-1\), \(E\ge1\). For each realized
+right quotient
+\[
+         T^d_\Psi(E-1)\,T^0_\Psi(E)^{-1}
+\]
+choose one positive representative \(F\) with
+the same quotient. This finite choice has bounded
+digit length. Initially subtract \(Fq^p\) from \(x\)
+and add it to \(y\). In its first \(m\)-digit package
+\(x\) reads \(q^m-1-F\) from history \(d^R\);
+call its label \(U\). The nominal label
+\(\phi_d^m\) is 1. The new \(y\) reads \(F-1\)
+from history \(d^R\), giving
+\(A_F=T^d_\Psi(F-1)\).
+Between this package and \(t\), \(x\) has \(d\)'s
+and \(y\) has zeros. The new upper part of \(y\)
+is \(E\) at \(t\). In a later stable package
+shift the same \(Fq^{p+im}\) again, subtracting
+from \(x\) and adding to \(y\). Its two labels are
+\(U,B_F=T^0_\Psi(F)\); both final histories
+remain the stable ones.
+
+Take \(o\) a common multiple of the orders of
+\(U,B_F\) and of \(M'\), and use \(o-1\) later
+packages. The local first-leg labels multiply
+to \(U^o=1\). On the second leg the old pure
+\(d\) factor from \(p\) to \(t\) equals 1 by the
+choice of \(p\). The new higher product, up to
+the common padding convention for the final
+history, is
+\[
+        A_F B_F^{o-1} T^0_\Psi(E)
+               = A_F B_F^{-1} T^0_\Psi(E)
+               = T^d_\Psi(E-1).
+\]
+The equalities use only right quotients.
+Above \(t\) the digits are unchanged; at \(t\)
+there is just the claimed unit increment.
+As \(q^m\equiv1\bmod M'\), the total integer
+adjustment is zero modulo \(M'\).
+
+\emph{The zero run.} Write the upper part of \(y\)
+as \(E\ge1\). We now add copies of \(F\) to
+\(x\) and subtract them from \(y\). In the first
+package \(y\) reads \(q^m-F\) from history \(0^R\);
+call its label \(A_F\). In a later package begun
+in the stable state it reads \(q^m-1-F\) from
+history \(d^R\), with label \(B_F\). Both package
+endings are \(d^R\). There are fixed choices of
+\((F,m)\) for which their right quotient covers
+every required value
+\(T^0_\Psi(E)T^d_\Psi(E-1)^{-1}\).
+Indeed take \(h\) larger than the length of \(E\)
+by at least \(R\), \(F=q^h-E\), and
+\(m\ge h+R\). In the two package words, the
+lowest \(h\) digits are \(E,E-1\) respectively.
+Their high zero histories at the end of these \(h\)
+positions coincide, and the remaining \(d\)'s in the
+package contribute a common right factor. Extending
+these \(d\)'s permits the divisibility requirements
+on \(m\). Finiteness of the target quotient set
+gives fixed representatives.
+
+On the first leg every package now reads \(F\)
+from history \(0^R\) and ends in the same history.
+Let its label be \(U\), and take \(o\) as before.
+The new label on the second leg, after all copies,
+has factor \(A_F B_F^{-1}T^d_\Psi(E-1)=T^0_\Psi(E)\).
+Here the intervening pure \(d\)'s after the packages
+have length a multiple of \(\operatorname{ord}(\psi_d)\)
+and contribute 1. The actual subtraction changes only
+digit \(t\) beyond the delayed prefix. The first-leg
+product and congruence are restored as in the other
+case.
+
+In either surgery the true sum within the block
+is fixed, so the end borrow is fixed. The last
+\(R\) digits on each leg are unchanged since \(t\)
+is no higher than the first different target digit.
+Padding the upper products with zeros has no effect
+on their right comparisons. All witness digits outside
+the described packages, the intervening part of the
+run and digit \(t\) are unchanged. The resulting run
+is stable after its fixed-length initial part.
+\end{proof}
+
+\section{Complete physical blocks and the gap}
+
+From a current position \(a\) take the first position
+\(j\) at which the target prefix from \(a\) is neither
+all zeros nor all \(d\)'s. End this block just after
+the next \(R\) digits. The high padding guarantees
+those digits exist. Any final block with no such
+position is a bounded zero suffix. Each complete
+block has an initial extreme run (possibly empty),
+one marker, and the final \(R\) digits.
+
+For each complete block, every physical state at its
+entrance reaches every allowable state at its exit.
+Before the final \(R\) digits, write the target
+prefix as the integer \(C\) of width \(l\).
+Then \(1\le C\le q^l-2\). For either input borrow,
+selecting the first-leg prefix gives either output
+borrow. Each possible state from the last \(R\)
+digits is therefore available from every entrance.
+The table histories affect the products without
+restricting any digit choices.
+
+\begin{lemma}\label{l:local}
+There is \(\epsilon>0\) such that in every complete
+block each nonzero transition between specified
+physical states, with specified \(H\)-label,
+has probability at least \(\epsilon\).
+\end{lemma}
+\begin{proof}
+For a short block a single witness suffices.
+In a long block choose a witness and use
+Lemma~\ref{l:repair} at its initial run if needed.
+Now all but boundedly many positions can be filled
+inside the complementary run. Freeze the first
+\(R\) digits of the stable portion to align the two
+histories, and freeze the marker and suffix.
+In the variable portion the physical history is
+just the last \(R\) first-leg digits.
+On that history times \(H\), each new digit shifts
+the history and right multiplies the label by a
+permutation. Averaging uniform digits is doubly
+stochastic: for any terminal history and group
+value each of the \(q\) incoming first digits
+determines exactly one previous group value.
+This holds for \(R=0\) as well, with digit
+multiplicity counted.
+
+For such a matrix on \(V\) states the least positive
+entry of any power is at least \(q^{-(V-1)}\).
+For a row distribution, double stochasticity makes
+its support cardinality nondecreasing. If the
+cardinality holds, the sum of columns out of the
+support is one at each supported destination,
+so the smallest positive mass does not decrease.
+Each strict growth costs at most a factor \(q^{-1}\),
+and there are at most \(V-1\) such growth steps.
+Apply this with the fixed start and with the end
+and label of the repaired path. The frozen digits
+cost only a bounded additional power of \(q^{-1}\).
+\end{proof}
+
+Consider a sequence of complete blocks with the
+common lower bound \(\epsilon\).
+Let \(A_v\subset H\) be the support of the label
+conditional on the physical state \(v\) in a layer.
+Every outgoing support contains a right translate
+of every nonempty incoming support. Its cardinality
+is therefore at least the previous maximum. The
+maximum can grow at most \(|H|-1\) times. If all
+source and target cardinalities equal this maximum,
+every allowed right translation is a bijection
+between those supports. For each outgoing physical
+state, its conditional distribution is then a
+mixture of permuted incoming distributions. The
+smallest positive conditional mass cannot decrease.
+
+The other steps are growth steps and at most one
+equalizing step following each growth or the initial
+layer. Each physical state after a complete block
+has mass at least \(\epsilon\), because it was
+accessible with that probability from every incoming
+physical state. With the single fixed initial state
+the same lower bound holds on its support. Thus at
+an exceptional step the least positive conditional
+mass loses at most \(\epsilon^2\).
+There are at most \(2|H|+1\) such steps. A final
+bounded suffix can lose only a bounded digit factor.
+It follows that every positive terminal joint atom
+has probability bounded below uniformly. Impose
+final borrow 0, the two group values and the
+required modular coordinate. Including the fixed
+low digits costs \(q^{-B}\), a constant, and
+\(q^K\asymp N\). Removing the endpoints loses at
+most two solutions, proving Theorem~\ref{t:main}.
+
+\section{Long runs and finite-memory Chen examples}
+
+For an extreme run, fix its stable complementary
+background (first leg \(d\) or 0). The diagonal
+history graph has a pure background self-loop at
+the corresponding constant history. Let \(P\)
+be a multiple of the order of that loop's label
+in \(H\). For sufficiently long stable portions,
+attainable pairs of end history and label for
+each start depend only on length modulo \(P\).
+One way to see this is to record length modulo
+\(P\) as a further group coordinate. Any path
+can be supplemented at its start by a loop through
+the constant history, repeated until its combined
+label is the identity. This is possible because
+the history graph is strongly connected and the
+group is finite. Choose one representative for
+every resulting finite datum and pad at the constant
+history with \(P\)-step identity loops.
+
+Consequently the exact support of a true target
+is unchanged by increasing or decreasing the length
+of a sufficiently long extreme run by a multiple
+of its corresponding \(P\), as long as both lengths
+exceed a fixed threshold. Preserve the lower guarded
+digits, use Lemma~\ref{l:repair} to keep the delayed
+prefix bounded, and replace just the long stable
+portion with the same two end histories and product.
+The fixed upper word has the same position factor
+modulo \(M'\) because the \(P\)-step semidirect label
+is the identity. At least one representation is
+therefore carried in each direction. The gap
+argument deals with endpoints. For sparse targets
+this gives finite shortened representatives for
+their exact supported colors.
+
+The gap is on the scale of the true target. For
+instance take base 3 and a memory-zero table into
+\(S_3\) with labels \(1,(12),(123)\) at \(0,1,2\).
+On a cyclic window modulo \(3^K\) with reflection
+target 2, the group pair \(((12),(12))\) has just
+the solution \(x=y=1\). The label's sign is integer
+parity, so it excludes the wrapped target
+\(2+3^K\); the real target 2 leaves only this pair.
+This explains why a uniform gap on the larger
+cyclic scale is a different statement.
+
+There are finite-memory examples where the actual
+prime sieve follows. Use the reset digit sets of
+\cite{FG}, with the modification that the largest
+digit \(d\) emits the current group state and resets
+the state to the identity. All other digits
+reset as in that proof and emit the identity.
+This is an adjacent-digit table. In the three-digit
+test, for a setter \(a\) of \(g\), the ordinary
+word \(a(d-1)d\) and the exceptional word \(ad0\)
+still emit \(1,g\) and end at the identity.
+The second-track free-word avoidance and the
+complement version use the same choices.
+Thus all the nontrivial irreducible pairs are
+uniform in the true reflected windows, and
+the efficiency check with \(ad\), 0 and 1 is
+unchanged in \cite{FG}. For arbitrary pairs of
+finite groups these explicit memory-one tables
+give the two-sided Chen bound at every large even
+target by \cite[Theorem \(G_{\rm aut}\)(b)]{IV}.
+The integer gap for a general pair provides its
+local mass; an additional prime-weighted window
+or sparse-box input is needed for that pair.
+
+
+A difficulty in the sparse-box reduction already
+appears in base 5. Take the even target with digits
+\(44244\), and freeze \(x_0=x_4=1,\ x_2=2\),
+allowing \(x_1,x_3\in\{0,4\}\).
+All borrows are zero and both legs are units at the
+base prime. On the second leg give digit 2 the
+label \(a=(12)\), digit 4 the label \(b=(23)\),
+and the other digits the identity.
+The actual second-leg product has form \(b^i b^j\),
+whereas the digit complement of \(x\) has product
+\(b^i a b^j\), for \(i,j\in\{0,1\}\).
+There are no fixed \(K,L\in S_3\) with
+\(K b^i a b^j L=b^i b^j\) on the box.
+The choices \((0,0),(1,0),(0,1)\) would force
+\(KaL=1\) and \(K,L\) both to centralize \(b\),
+which is impossible. Thus the fixed-side correction
+used for an abelian box does not transport to these
+ordered labels.
+
+\begin{thebibliography}{9}
+\bibitem{AS}
+J.-P. Allouche and J. Shallit,
+Additive properties of the evil and odious numbers and similar sequences,
+\href{https://arxiv.org/abs/2112.13627}{arXiv:2112.13627}.
+\bibitem{BHS}
+J. Bell, K. Hare and J. Shallit,
+When is an automatic set an additive basis?,
+\emph{Proc. Amer. Math. Soc. Ser. B} 5 (2018), 50--63.
+\bibitem{Ab}
+Z. Shen, A uniform support gap for pairs of finite-memory digit tables,
+research manuscript, December 2026.
+\bibitem{FG}
+Z. Shen, Uniform reflected windows for finite-group
+digit labels, research manuscript, December 2026.
+\bibitem{IV}
+Z. Shen, Goldbach problems with automatic sequences IV,
+research manuscript v1.6.1.
+\end{thebibliography}
+\end{document}

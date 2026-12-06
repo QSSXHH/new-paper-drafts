@@ -1,7 +1,4 @@
 \documentclass[11pt]{amsart}
-%%% >>> begin preamble
-% preamble.tex -- shared by main.tex and the test wrappers test_secNN.tex (V9, big paper assembly)
-\newif\ifinternal\internaltrue
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs,array,longtable}
@@ -9,7 +6,6 @@
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{tcolorbox}
 \definecolor{resultshade}{gray}{0.93}
-% main results of the introduction: borderless shaded box, one statement per box (v1.8)
 \newtcolorbox{mainresult}{colback=resultshade,colframe=resultshade,boxrule=0pt,arc=0pt,outer arc=0pt,
   left=6pt,right=6pt,top=0pt,bottom=5pt,boxsep=2pt,before skip=9pt plus 8pt minus 2pt,after skip=9pt plus 8pt minus 2pt}
 
@@ -26,8 +22,6 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\newcommand{\REVIEW}{\ifinternal\textbf{[REVIEW]}\fi}
-\newcommand{\SRC}[1]{\ifinternal\par\noindent{\footnotesize\textsf{Source: #1}}\par\smallskip\fi}
 \newcommand{\e}{\operatorname{e}}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
@@ -42,28 +36,13 @@
 \newcommand{\sff}{\mathsf f}
 \newcommand{\sfF}{\mathsf F}
 \newcommand{\rd}{\operatorname{rd}}
-\newcommand{\PLACEHOLDER}[1]{\par\noindent\fbox{\parbox{0.95\textwidth}{\small\emph{To be assembled.} #1}}\par}
 \newcommand{\U}{\mathrm{U}(1)}
 \newcommand{\G}{\mathfrak G}
 \newcommand{\Fb}{{F^{\vee}}}
-\newcommand{\NOTSEEN}{\ifinternal\textbf{[original not seen]}\fi}
-\newcommand{\NEW}{\ifinternal\textup{[new]}\fi}
-\newcommand{\QUOTED}{\ifinternal\textup{[quoted]}\fi}
-\newcommand{\CHECK}{\ifinternal\textbf{[CHECK]}\fi}
-\newcommand{\GAP}{\ifinternal\textbf{[GAP]}\fi}
 \newcommand{\F}{\mathcal F}
 \newcommand{\T}{\mathbb T}
-\newcommand{\DEP}[1]{\ifinternal\textbf{[dep.\ on \cite{ACb}:~#1]}\fi}
-\newcommand{\INT}[1]{\ifinternal#1\fi}% internal notes: hidden in the submission version
-\newcommand{\INTELSE}[2]{\ifinternal#1\else#2\fi}% internal wording / submission wording
-\newcommand{\GONE}{\ifinternal\textbf{[G1]}\fi}
 \setlength{\emergencystretch}{3em}
-%%% <<< end preamble
 
-\internalfalse
-% [II] = no. 04.  Cross-references into [II] and its supplement go through xr, with the prefixes II- and IIS-.  They point at
-% the v2.0.2 build of no. 04 (copied and compiled in II_v202/); the lead re-points them and freezes the numbers before submission.
-% statements recalled from [II] in Section 2: unnumbered, headed by their place in [II]
 \newcommand{\importedname}{}
 \newtheorem*{importedthmx}{\importedname}
 \newenvironment{importedthm}[1]{\renewcommand{\importedname}{#1}\begin{importedthmx}}{\end{importedthmx}}
@@ -82,26 +61,8 @@ conditions on both summands}
 
 \begin{document}
 
-\ifinternal
-\begin{center}
-\fbox{\parbox{0.93\textwidth}{\centering\large\bfseries INTERNAL DRAFT --- not for distribution\\[2pt]
-\normalfont\footnotesize\raggedright
-Draft v1.6.1 (2026-12-05, seat D14; not installed) = v1.6.0 with the corrections of its cold reads E13--E19 (no mathematical error found) carried out;
-list in \texttt{patchlist.txt} of seat D14. v1.6.0 (seat D13C) = v1.5.0 (seats D11, D12) + \S\S\ref{tg:sec:dense}--\ref{tg:sec:iso} (dense mixing for general automatic
-sequences: Theorems~\ref{tg:thm:denseA}, \ref{tg:thm:denseB}, \ref{tg:thm:Biso}, Corollary~\ref{tg:cor:D4}; seat D13A1 after GA3, GA4, GA5, cold reads GV1, GV3, GV5),
-\S\S\ref{tg:sec:sparse}--\ref{tg:sec:everyN} (sparse mixing, the support of lag conditions, every even target: Theorem~\ref{tg:thm:sparse}, Corollary~\ref{tg:cor:lagsall};
-seat D13A2 after GA2, GV2 and the GPT-side lag record, cold reads GV2, GV4, GC2) and \S\ref{sec:cb} (several coprime bases: Theorem~\ref{cb:thm:main}; seat D13B after
-the GPT-side record, cold read GC1); merged by seat D13C, who rewrote the abstract, the introduction and \S\ref{sec:open} and wrote the coordinating sentences
-in \S\S\ref{sec:two}--\ref{sec:twogen}; sources and corrections in the notes of the new subsections; list in \texttt{changes.txt}. Earlier steps: v1.5.0 (D11, D12) Theorems~\ref{ts:thm:B3}, \ref{ts:thm:D}, \ref{ts:thm:dense}, \ref{ts:thm:boxes}, Proposition~\ref{ts:prp:sharp};
-v1.4.0 (D10) Theorems~\ref{ts:thm:M},
-\ref{ts:thm:NL}; v1.3.0 (D8) Proposition~\ref{ts:prp:Tmask}(c); v1.2.0 (D7) Theorem~\ref{ts:thm:run}, \S\S\ref{tg:sec:fwd}, \ref{tg:sec:um}; v1.1.0 (D4)
-\S\S\ref{ts:sec:up}, \ref{tg:sec:fm}; v1.0 (SP1) the split of no.~04; their notes are in the subsections and in the \texttt{changes} files of those drafts.}}
-\end{center}
-\vspace{1em}
-\fi
-
 \begin{abstract}
-We prove Chen's theorem with digital conditions on both summands. For digit sums in a base $q$, every sufficiently large even $N$ has at least $(\Phi_2-o(1))$ times Chen's main term, in counting form, of representations $N=p+P_2$ with $s_q(p)\equiv a\pmod{m_1}$ and $s_q(N-p)\equiv b\pmod{m_2}$, for all classes $a,b$; this main term is either $0$ or of the expected order, and it vanishes exactly on an explicit local obstruction set. The proof combines the window method, for $N$ with a fixed proportion of mixing digits, with digit boxes fed into Chen's sieve, using the generalized Riemann hypothesis for Dirichlet $L$-functions, now a theorem. For two automatic sequences in multiplicatively dependent bases the lower bound, with the main term in counting form, holds for all even $N$ outside a power-sparse set; for every large even $N$ under a uniform window bound; and for every large even $N$ with a fixed proportion of mixing digits under a mixing window bound and a condition on runs, which hold for all one-dimensional components of finite memory, such as the Rudin--Shapiro sequence. Examples include sequences with values in $S_3$, $Q_8$ and the dihedral group of order~$8$. In base~$2$ the lower bound holds for every large even $N$ for joint conditions on the digit correlations $\sum_in_in_{i+j}$ of $p$ and $N-p$ under a coprimality condition on the moduli, for instance for any parities; for two correlations modulo~$7$ the large powers of $2$ miss exactly the classes excluded by a support criterion. For digit sums in several pairwise coprime bases, one condition in each base, the lower bound holds for every large even $N$, and its main term is $0$ exactly when an explicit congruence condition fails; for instance every large even $N$ is $p+P_2$ with $s_2(p)\equiv a\pmod3$ and $s_3(N-p)\equiv b\pmod4$, for every $a$ and every odd $b$.
+We prove Chen's theorem with digital conditions on both summands. For digit sums in a base $q$, every sufficiently large even $N$ has at least $(\Phi_2-o(1))$ times Chen's main term, in counting form, of representations $N=p+P_2$ with $s_q(p)\equiv a\pmod{m_1}$ and $s_q(N-p)\equiv b\pmod{m_2}$, for all classes $a,b$; this main term is either $0$ or of the expected order, and it vanishes exactly on an explicit local obstruction set. The proof combines the window method, for $N$ with a fixed proportion of mixing digits, with digit boxes fed into Chen's sieve, using the generalized Riemann hypothesis for Dirichlet $L$-functions, now a theorem. For two automatic sequences in multiplicatively dependent bases the lower bound, with the main term in counting form, holds for all even $N$ outside a power-sparse set; for every large even $N$ under a uniform window bound; and for every large even $N$ with a fixed proportion of mixing digits under a mixing window bound and a condition on runs, which hold for all one-dimensional components of finite memory, such as the Rudin--Shapiro sequence; for conditions given by tables of finite memory with values in finite abelian groups, in one base, it holds for every large even $N$, its main term being $0$ or of the expected order. Examples include sequences with values in $S_3$, $Q_8$ and the dihedral group of order~$8$. In base~$2$, for joint conditions on the digit correlations $\sum_in_in_{i+j}$ of $p$ and $N-p$ under a coprimality condition on the moduli, for instance for any parities, the main term is of the expected order for every large even $N$; for two correlations modulo~$7$ the large powers of $2$ miss exactly the classes excluded by a support criterion. For digit sums in several pairwise coprime bases, one condition in each base, the lower bound holds for every large even $N$, and its main term is $0$ exactly when an explicit congruence condition fails; for instance every large even $N$ is $p+P_2$ with $s_2(p)\equiv a\pmod3$ and $s_3(N-p)\equiv b\pmod4$, for every $a$ and every odd $b$.
 \end{abstract}
 
 \maketitle
@@ -109,14 +70,7 @@ We prove Chen's theorem with digital conditions on both summands. For digit sums
 \setcounter{tocdepth}{1}
 \tableofcontents
 
-
-%%% >>> begin intro (new text, SP1, 2026-12-04; the boxed statements are copied verbatim from the body)
 \section{Introduction}\label{sec:intro}
-
-\SRC{New text (seat SP1, 2026-12-04). The statements in the shaded boxes are those of the body, copied verbatim; the surrounding
-text follows the paragraphs on two summands of the introduction of no.~04 v1.9.1 (\S1, ``Conditions on both summands'', ``General
-automatic sequences'', the method items ``Two-track functions'' and ``Non-abelian two-track windows'', and items~6--7 of ``What is new
-in the method''), which no.~04 v2.0 no longer contains.}
 
 Chen proved that every large even $N$ is $p+P_2$, a prime plus an integer with at most two prime factors \cite{Chen}. This is the
 fourth paper of a series on the Goldbach problem for automatic sequences. In Part~I \cite{Root} we introduced the problem, the
@@ -133,7 +87,8 @@ base (\S\ref{sec:cb}). For digit sums the lower bound with Chen's main term in c
 for every large even $N$ and every pair of classes, and this main term is either $0$ or of the expected order; it is $0$ exactly on an explicit local obstruction set. For automatic sequences it holds for all $N$ outside a power-sparse set, and for every $N$,
 resp.\ every $N$ outside a power-sparse set defined by the digits of $N$, under window conditions on the pairs of uniform
 components; under a further condition on runs, which holds for one-dimensional components of finite memory, it holds for every large even $N$ with a fixed
-proportion of mixing digits, and in base~$2$, for joint conditions on digit correlations under a coprimality condition on the moduli, for every large even $N$. For digit sums in several pairwise
+proportion of mixing digits; and for conditions given by tables of finite memory with values in finite abelian groups, such as digit correlations, it holds
+for every large even $N$, and its main term is either $0$ or of the expected order. For digit sums in several pairwise
 coprime bases it holds for every large even $N$, and its main term is $0$ exactly when an explicit congruence condition fails.
 
 \subsection{Digit sums}
@@ -533,7 +488,8 @@ adjacent digits $1$ of $p$ and of $N-p$ in prescribed classes modulo~$3$. The pa
 $1$ and $2$ and the modulus $7$ everywhere, the powers of $2$ have no representation for $686$ of the $7^4$ quadruples of classes,
 although each lag alone satisfies~(i) (Remark~\ref{tg:rmk:runs}); these are the only quadruples missed at the large powers of~$2$ (Remark~\ref{tg:rmk:686}). In
 base~$2$ the coprimality can be weakened, and then the lower bound, with the main term in counting form, holds for every large even $N$
-(Corollary~\ref{tg:cor:lagsall} below).
+(Corollary~\ref{tg:cor:lagsall} below); without any condition on the moduli it holds for every large even $N$ at which an odd $x$ attains the classes
+(Corollary~\ref{tg:cor:fmall} below).
 
 \emph{A carry forward test.} An extension has \emph{finite memory} $R$ if its state is the word of the last $R$ digits read, and it is \emph{stateless}
 if $R=0$; its labels may lie in any finite group. For such extensions the carries themselves give single-vertex cubes, for every group: in a test zone
@@ -628,17 +584,53 @@ sufficiently large even $N$ satisfies
 \mathcal N(N)\ \ge\ (\Phi_2-\varepsilon)\,2v\,\e^{-\gamma}\,\mathfrak S(N)\,\frac{D_c(N)}{\log^2N}\ \gg\ \mathfrak S(N)\frac N{\log^2N};
 \]
 the same holds with the two lists exchanged. In particular, for every finite set $\mathcal J$ and all prescribed parities of $R_d(p)$ and of $R_d(N-p)$,
-$d\in\mathcal J$ ($m_{1,d}=m_{2,d}=2$, $r_d=1$), every large even $N$ is $p+P_2$ with these parities.
+$d\in\mathcal J$ ($m_{1,d}=m_{2,d}=2$, $r_d=1$), every large even $N$ is $p+P_2$ with these parities. Without a condition on the $r_d$, every sufficiently
+large even $N$ for which some odd $x\in(0,N)$ has $R_d(x)\equiv u_d$ and $R_d(N-x)\equiv v_d$ for all $d$ satisfies
+$\mathcal N(N)\gg_{\mathcal J,(m_{i,d})}\mathfrak S(N)N/\log^2N$, and likewise with the two lists exchanged.
 \end{corollary}
 \end{mainresult}
 
-For the single lag $1$ these are the four sign pairs of the Rudin--Shapiro sequence at $p$ and at $N-p$, so Corollary~\ref{tg:cor:RSrr} gives
-a lower bound of the same order as Corollary~\ref{tg:cor:RSchen}(iii) for every large even $N$, without its exceptional set, with the main term in counting
-form. At the large powers of $2$ the attained
-classes are known for every modulus (Theorem~\ref{tg:thm:suppow}): all of them for the moduli $2,3,4$, and for $m\ge5$ and the lags $1,\dots,L$ exactly
-$m(4^L-1)/3$ of the $m^L$ difference vectors (Corollary~\ref{tg:cor:supthr}). For general tables, Theorem~\ref{tg:thm:sparse} reduces the targets with few
+\emph{The support of table conditions.} For general tables, Theorem~\ref{tg:thm:sparse} reduces the targets with few
 mixing positions to the integer count, which for such targets is governed by a locked functional with values in a fixed finite group
-(Theorem~\ref{tg:thm:splocked}); when this group is trivial, every class is attained (Corollary~\ref{tg:cor:sptriv}).
+(Theorem~\ref{tg:thm:splocked}); when this group is trivial, every class is attained (Corollary~\ref{tg:cor:sptriv}). Whatever this group, the integer count
+is either $0$ or of the order of $N$. Let $\vartheta_1,\vartheta_2$ be tables
+of memory at most $R$ in the base $q$ with values in finite abelian groups $A_1,A_2$ and $\vartheta_i(0,\dots,0)=0$, so that the table sequences
+$f_{\vartheta_i}(n)=\sum_{j\ge0}\vartheta_i(n_j,\dots,n_{j+R})$, with the digits $0$ above the top, are defined; let $a=f_{\vartheta_1}$, $b=f_{\vartheta_2}$,
+$G=\gcd(q-1,\operatorname{lcm}(\exp A_1,\exp A_2))$, and for even $N$ and $\alpha=(\alpha_1,\alpha_2)\in A_1\times A_2$ let $\#^G_N(\alpha)$ be the number of $0<x<N$
+with $(x(N-x),qG)=1$, $a(x)=\alpha_1$ and $b(N-x)=\alpha_2$, and $\mathcal N_\alpha(N)$ the number of $p<N$ with $\Omega(N-p)\le2$, $a(p)=\alpha_1$ and
+$b(N-p)=\alpha_2$. For every modulus $L$ and every large $N$, the number of $0<x<N$ in a class modulo $L$ with $a(x)=\alpha_1$ and $b(N-x)=\alpha_2$ is either
+$0$ or $\gg N$ (Theorem~\ref{tg:thm:fmsupp}). In a run of $N$ the two summands may share the digit of the run over a long stretch, where the carry stays
+unstable; such a stretch is replaced by a bounded word followed by complementary digits, with both table values kept, as these values see the effect of
+the carry on the upper part only through a signature in a fixed finite group, and the complementary blocks are then refilled in many ways. With
+Theorems~\ref{tg:thm:sparse} and~\ref{tg:thm:denseB} this gives the following.
+
+\begin{mainresult}
+\begin{corollary}[every even target for tables; Corollary~\ref{tg:cor:fmall}]
+Let $\vartheta_1,\vartheta_2$ be tables of memory at most $R$ in a base $q$ with values in finite abelian groups $A_1,A_2$ and $\vartheta_i(0,\dots,0)=0$,
+let $a=f_{\vartheta_1}$, $b=f_{\vartheta_2}$, and let $G$, $\#^G_N(\alpha)$ and $\mathcal N_\alpha(N)$ be as in \S\ref{tg:sec:sparse}. There are
+$\kappa_*,c_*>0$, depending only on $q,\vartheta_1,\vartheta_2$, such that every sufficiently large even $N$ satisfies, for every $\alpha\in A_1\times A_2$,
+either $\#^G_N(\alpha)=0$, or $\#^G_N(\alpha)\ge\kappa_*N$ and
+\[
+\mathcal N_\alpha(N)\ \ge\ c_*\,\mathfrak S_{qG}(N)\,\frac N{\log^2N}.
+\]
+The same holds with the two conditions exchanged, $a(N-p)=\alpha_1$ and $b(p)=\alpha_2$. The threshold for $N$ depends only on $q,\vartheta_1,\vartheta_2$,
+and it is ineffective. No window hypothesis enters.
+\end{corollary}
+\end{mainresult}
+
+For instance, for the lags $1,2$ and the modulus $4$ in base~$2$, where the construction in one terminal state fails
+(Remark~\ref{tg:rmk:supmod}(iii)), every large even $N$ at which an odd $x$ attains the four classes is $p+P_2$ in these classes. In the form of
+\cite[Conjecture~B]{Root} this is grade (B3) for every pair of such conditions, with a constant depending on the tables and on $w$, and the local obstruction set,
+the set of the even $N$ with $\#^G_N(\alpha)=0$, is $q$-automatic (Remark~\ref{tg:rmk:fmroot}); unlike Theorem~\ref{ts:thm:D}(c) for digit sums,
+Theorem~\ref{tg:thm:fmsupp} does not describe it. Finite memory cannot be replaced by single-track uniformity: for $q\equiv5\pmod6$ there are two
+highly uniform conditions with values in $\Z/3$, read by extensions with two states, for which at $N=q^K-1$ with $3\mid K$ a pair of classes has a positive
+integer count of the order of $N^\gamma$, $\gamma<1$, also under any fixed coprimality condition for infinitely many $K$ (Remark~\ref{tg:rmk:fmthin}).
+
+For the single lag $1$ the parities of Corollary~\ref{tg:cor:lagsall} are the four sign pairs of the Rudin--Shapiro sequence at $p$ and at $N-p$, so
+Corollary~\ref{tg:cor:RSrr} gives a lower bound of the same order as Corollary~\ref{tg:cor:RSchen}(iii) for every large even $N$, without its exceptional set,
+with the main term in counting form. At the large powers of $2$ the attained
+classes are known for every modulus (Theorem~\ref{tg:thm:suppow}): all of them for the moduli $2,3,4$, and for $m\ge5$ and the lags $1,\dots,L$ exactly
+$m(4^L-1)/3$ of the $m^L$ difference vectors (Corollary~\ref{tg:cor:supthr}).
 
 \subsection{Digit sums in several coprime bases}\label{sec:intro:cb}
 
@@ -814,13 +806,18 @@ Theorem~\ref{tg:thm:denseB}). If (RD) fails, a weaker norm of
 the Fourier coefficients does not help (Proposition~\ref{tg:prp:nolp}); instead the long runs of the stretch are split by orthogonal projections into
 structured and uniform parts. The structured parts have polynomial cost, and the projected kept functions contract along the uniform runs as along
 mixing positions (Lemma~\ref{tg:lmm:P}), which pays for their cost (Theorems~\ref{tg:thm:AU} and~\ref{tg:thm:anchU}).
-\item \emph{Sparse mixing and the support} (\S\S\ref{tg:sec:sparse}--\ref{tg:sec:everyN}). The records and digit boxes of \S\ref{ts:sec:B3} carry over to table
+\item \emph{Sparse mixing and the support} (\S\S\ref{tg:sec:sparse}--\ref{tg:sec:everyN}, \ref{tg:sec:fmsupp}). The records and digit boxes of \S\ref{ts:sec:B3} carry over to table
 conditions with values in finite abelian groups (Lemma~\ref{tg:lmm:spbox}): on each box the two conditions are one table condition on the prime; its characters
 are linear phases on the box or equidistributed there (Lemmas~\ref{tg:lmm:spdegen}--\ref{tg:lmm:spequid}), and the non-periodic ones are handled uniformly in a
-linear twist (Lemma~\ref{tg:lmm:sptwist}). An exponential tail for the delays of the runs makes the lower bound relative to the integer mass, which may be a power
+linear twist (Lemma~\ref{tg:lmm:sptwist}). An exponential tail for the delays of the runs makes the lower bound relative to the integer mass, which is allowed to be a power
 smaller than $N$ (Theorem~\ref{tg:thm:sparse}). For the lag conditions in base~$2$ the identity $R_e(x)+R_e(y)\equiv R_e(z)+\sum_ix_i(z_{i-e}+z_{i+e})$, with
 $z\equiv x+y$ digitwise, is linear in $x$ once the borrows are fixed; this gives the triangular construction in a long run, and the mixing bounds of the
-reflection criterion cover the other low words (Theorem~\ref{tg:thm:support}).
+reflection criterion cover the other low words (Theorem~\ref{tg:thm:support}). For tables with values in finite abelian groups the integer count is either
+$0$ or of the order of $N$ (Theorem~\ref{tg:thm:fmsupp}): on complementary digits, $x_j+y_j=q-1$, the two table values and the residue modulo $q-1$ are read
+along one finite graph, whose normalised closed walks at a constant history form a group, so that long complementary blocks are refilled in $\gg q^{\rm length}$
+ways (Lemma~\ref{tg:lmm:fmfill}); a long stretch on which both summands have the digit of a run of $N$, where the carry is unstable, is replaced by a bounded
+word and complementary digits, the effect of the carry on the whole upper part being a signature in a fixed finite group (Lemma~\ref{tg:lmm:fmrep}); and
+for $N$ with many mixing positions the reflection criterion against the Fourier transform of a progression gives the count.
 \item \emph{Several coprime bases} (\S\ref{sec:cb}). The remainder sums are reduced, through Heath-Brown's identity and the Cauchy--Schwarz inequality with the outer
 factor of the weight, to sums along \emph{rows}, arithmetic progressions on which every base reads one or two tracks. A selection of comparable powers $Q_i$ of the bases
 keeps the short combinations $\sum_ih_i/Q_i$ away from $0$ (Lemma~\ref{cb:lmm:levels}). If the slopes of the rows are equidistributed on average at these top scales and at one
@@ -842,22 +839,18 @@ one-dimensional components of finite memory, the carry forward test for componen
 components of unbounded memory), the corollaries and the case of one structured side; then the dense criteria, that is the band criterion for pairs
 with the mixing window bound and with changes, the run condition, dense mixing anywhere and the splitting of the runs for the reducible $D_4$ pair
 (\S\S\ref{tg:sec:dense}--\ref{tg:sec:iso}), and the targets with few mixing positions, by digit boxes for table conditions, with the support of the
-conditions on digit correlations in base~$2$, which give these conditions for every large even $N$ under a coprimality condition on the moduli (\S\S\ref{tg:sec:sparse}--\ref{tg:sec:everyN}).
+conditions on digit correlations in base~$2$, which give these conditions for every large even $N$ under a coprimality condition on the moduli (\S\S\ref{tg:sec:sparse}--\ref{tg:sec:everyN}),
+and the support of two table conditions with values in finite abelian groups, which gives the lower bound for every large even $N$ with a non-zero integer
+count (\S\ref{tg:sec:fmsupp}).
 \S\ref{sec:cb} treats digit sums in several pairwise coprime bases: comparable powers of the bases, the transfer from the distribution of the slopes of
 the rows to cancellation, the distribution of the slopes of the Type~I and Type~II rows, the remainder sums of Chen's sieve, and
 Theorem~\ref{cb:thm:main}. \S\ref{sec:open} states the remaining cases as Problem~\ref{op:two}: components with general states and the change bound,
 the run test in the reducible case, multiplicatively independent bases that are not coprime, general automatic sequences in independent bases, one base
-on both summands together with further bases, and the support of table conditions; for digit sums in one base nothing of the problem remains.
+on both summands together with further bases, and the attained classes and the support of conditions given by non-abelian products along the digits; for
+digit sums in one base nothing of the problem remains.
 Appendix~\ref{sec:app} contains two proofs written as lists of changes.
 
-%%% <<< end intro
-
-%%% >>> begin import (new text, SP1, 2026-12-04; the recalled statements in \S\ref{sec:import:tt} are copied from [II], \S22)
 \section{Setting and results imported from~\texorpdfstring{\cite{II}}{[II]}}\label{sec:import}
-
-\SRC{New text (seat SP1, 2026-12-04). The definitions and statements recalled in \S\ref{sec:import:tt} are those of no.~04 v2.0, \S22 (labels
-ts:def:G, ts:lmm:dict, ts:def:phase, ts:lmm:win, ts:cor:G, ts:hyp:G, ts:prp:T, ts:prp:fourier, ts:cor:small, ts:prp:large, ts:cor:A1), copied
-with their internal references turned into citations of [II]; they stay in no.~04 and are not proved here.}
 
 We use the notation and the conventions of \cite{II} and cite its statements by their numbers there; ``\cite[Supplement]{II}'' is the supplement
 of \cite{II}. This section recalls what is used.
@@ -1014,22 +1007,7 @@ $\sum_{Q\le x^{1-\varepsilon'}}E_{G_h}(Q;x)\ll x^{1-\eta}$, with $E_\Phi$ as in 
 for $\Phi=G_h$.
 \end{importedthm}
 
-%%% <<< end import
-
-%% ===== moved from main lines 6325-7266 =====
-%%% >>> begin sec22_twosided  (v1.8: seat S1 draft of 2026-12-03 with the corrections of S3, inlined)
-% Labels: sec:two; all others start with ts:.  No new macros.  The approximants and the valuation lemma (A4') are in \S s6:A4p.
 \section{Two-sided conditions}\label{sec:two}
-
-\SRC{Seat S1 draft (2026-12-03). Carry identity, resonance criterion, the window lemma and the carry-locked families: Q2
-(\texttt{two\_sided\_p04\_notes}), with the placement of the mixing position corrected after R1 (Remark~2.5 there) and S2; the
-two-track dictionary, the four-form Propositions~T and T$_{\rm wf}$, the switching and (LC): R1 (\texttt{fourform\_notes}); the
-large-moduli level~$1$ for two-track functions, with the one-dimensional valuation count and the full-period floor count: the
-review record of 2026-12-03 on the two-track level~$1$ (hand-over folder, \texttt{er\_du}), re-derived here; independent second
-reading of Q2/R1: S2. Second reading of this section as written: S3 (2026-12-03), for the parts that only S1 had read (Remark~\ref{ts:rmk:II},
-\cite[Lemma~7.4]{II}, \cite[Lemma~22.13]{II}, \cite[Proposition~22.14]{II}, \S\S\ref{ts:sec:assembly} and~\ref{ts:sec:resproof},
-Proposition~\ref{ts:prp:locked}(ii)), and of the write-up of the rest against the checked versions; no error, and S3's minor corrections are
-made in v1.8. The approximants and the one-dimensional valuation lemma (A4$'$) are now in \cite[\S7.3]{II}.}
 
 In this section the digit condition is imposed on both summands, for digit sums. Fix $q\ge2$ and $m_1,m_2\ge1$, and put
 \[
@@ -1321,8 +1299,6 @@ Fourier bounds in the spirit of Bourgain \cite{Bou} and a Gauss-sum saving, with
 non-periodic harmonics of the digit sum are handled uniformly in a linear twist. In the sparse case of Theorem~\ref{ts:thm:B3} the strict-unit splittings in the class are covered, up to
 a small proportion, by disjoint boxes with few prescribed digits on which the carry count is constant, so that the two digit conditions become one condition $s_q(x)\equiv\chi$ on the
 prime alone (\S\ref{ts:sec:B3}).
-\INT{\textsf{[v1.5.0: the numerical table of Conjecture~D of v1.4.0 (B3G7, B3V7a) is superseded by Proposition~\ref{ts:prp:sharp}, which covers each of its
-entries; the conjecture is Theorem~\ref{ts:thm:D}.]}}
 
 \emph{Plan.} The carry identity, the two-track functions, the Gowers norms of two-track windows (\cite[Lemma~22.4]{II}),
 Proposition~T and the level of distribution~$1$ for two-track functions are in \cite[\S22]{II} and are recalled in
@@ -1332,31 +1308,6 @@ inputs, including the switched sums. \S\ref{ts:sec:assembly}: the assembly. \S\S
 with the windows moved into the band in \S\ref{ts:sec:up}, the runs in the band in \S\S\ref{ts:sec:run}--\ref{ts:sec:multi}, the locked families, and the near-locked $N$ in \S\ref{ts:sec:NL}. \S\ref{ts:sec:D}: the carry chain and the
 dichotomy. \S\ref{ts:sec:dense}: dense mixing. \S\S\ref{ts:sec:fourier}--\ref{ts:sec:boxes}: digit boxes. \S\ref{ts:sec:B3}: the proof of Theorem~\ref{ts:thm:B3}.
 
-\INT{\textsf{[status: \cite[Lemma~22.4]{II}: Q2, second readings R1 and S2 (with the placement used here); \cite[Proposition~22.7]{II} and
-Proposition~\ref{ts:prp:Twf}: R1 change list, second-read by S2, written out here; \cite[Proposition~22.14]{II} and \cite[Lemma~7.4]{II}: written
-after the review record of 2026-12-03, second reading S3; assembly \S\ref{ts:sec:assembly} and the resonant bookkeeping \S\ref{ts:sec:resproof}:
-new in the S1 draft, second reading S3 (2026-12-03); Remark~\ref{ts:rmk:II} and Proposition~\ref{ts:prp:locked}(ii): second reading S3.
-v1.1.0: \S\ref{ts:sec:up} (the windows moved to the top; Theorem~\ref{ts:thm:res} with $\cE^{\rm top}_\eta$) is new, written by seat D4 after the
-proposal of seat D1 and the check of seat D2 (2026-12-04, including D2's corrections: Proposition~\ref{ts:prp:T2} stated separately, as
-Proposition~\ref{tg:prp:T4} does not cover the two shifts; $G_0=N^{\varepsilon/400}$; $\delta_1=\eta'_2\varepsilon/2$; $\kappa\le2$); its text was
-verified in the cold reading of seat D5. Third step of v1.1.0 (D4, 2026-12-04): \S\ref{ts:sec:up} rewritten for the central band
-$I_K$ and $\cE^{\rm band}_\sigma$ (Lemmas~\ref{ts:lmm:Eband}, \ref{ts:lmm:mixtop}, \ref{ts:lmm:levA}, Proposition~\ref{ts:prp:Tup},
-Corollary~\ref{ts:cor:A1top}), after the GPT-side record \texttt{central\_mixing\_band\_chen.tex} and the cold reading of seat D5 (which
-verified the first step and found three text fixes, F1--F3, made here); the first-step form is Corollary~\ref{ts:cor:top}. Second reading of
-\S\ref{ts:sec:up} as written by seat D5 (2026-12-04): passed, about 90\%; its two optional wording fixes are made (fifth step).
-v1.2.0 (seat D7, 2026-12-04): Theorem~\ref{ts:thm:run} and \S\ref{ts:sec:run} are new (seats B3G3, B3G4; cold reads B3V3, B3V4);
-Proposition~\ref{ts:prp:locked} has the family $Mq^k+1$ and part~(iii) (seat B3G2; cold read B3V2). The write-up was cold-read as written by seats E1 (\S\ref{ts:sec:run}) and E2
-(Proposition~\ref{ts:prp:locked}) in the v1.2.0 round.
-v1.3.0 (seat D8, 2026-12-04): Proposition~\ref{ts:prp:Tmask}(c) and \S\ref{ts:sec:mid} are new (seat B3G5; cold reads B3V5a, B3V5b), and
-Theorem~\ref{ts:thm:run} holds for every $c_0K\le k_1\le k_2-\xi_0K$; cold-read as written by seats E4, E5, E6 (no error; their small
-corrections made in the patch stage). v1.4.0 (seat D10, 2026-12-04): Theorem~\ref{ts:thm:M}, Example~\ref{ts:ex:two} and \S\ref{ts:sec:multi} are
-new (seat B3G6; cold reads B3V6a, B3V6b); second stage: Theorem~\ref{ts:thm:NL}, Conjecture~D (now Theorem~\ref{ts:thm:D}), \S\ref{ts:sec:NL} and
-the former Remark~5.2 (now Remark~\ref{ts:rmk:Ns}) are new (seat B3G7; cold reads B3V7a, B3V7b); cold-read as written by seats E7 (\S\ref{ts:sec:multi}), E8
-(\S\ref{ts:sec:NL}) and E9 (consistency): no mathematical error; their small corrections made in the patch stage. v1.5.0 (seat D11, 2026-12-05): Conjecture~D became
-Theorem~\ref{ts:thm:D}, with Proposition~\ref{ts:prp:sharp} (seat B3G8; cold reads B3V8a, B3V8b); Theorems~\ref{ts:thm:B3}, \ref{ts:thm:dense}, \ref{ts:thm:boxes} and
-\S\S\ref{ts:sec:D}--\ref{ts:sec:B3} are new, after the GPT-side records of the B3 round (cold reads C1--C4) and L6's completions; cold-read as written by seats E10, E11, E12, whose corrections were made by seat D12.]}}
-
-%% [II v1.9.1 lines 6437-6484 stay in II]
 \subsection{Expansion and resonance}\label{ts:sec:exp}
 
 We use the two-track functions, their windows, the cross phases and the mixing positions of \cite[\S22]{II}, recalled in
@@ -1393,19 +1344,14 @@ element of $\frac1{m_1'}\Z/\Z$ and $\frac1{m_2'}\Z/\Z$, which exists if and only
 Note that $\gcd(m_1',m_2')=\gcd(m_1,m_2)/\gcd(m_1,m_2,q-1)$ (compare $\ell$-adic valuations), and that the same modulus $m\nmid q-1$ on both sides
 is always resonant.
 
-%% [II v1.9.1 lines 6516-6642 stay in II]
 \begin{remark}\label{ts:rmk:win}
-\INT{\textsf{[Q2 placed the mixing position ``at height $\ge2$'' of the block; S2 found counterexamples to that wording by simulation (e.g.\
-$(q,k,J_1)=(2,4,4)$, case~(C) at height~$2$: 47 of 193 windows fail). The placement at height $J_1-2$ is R1's (Remark~2.5 of R1's notes);
-S2: 19413 forward and 3885 run tests, $q\le5$, $k\le8$, no failure. Q2's (c) said ``$\Phi_c$ is constant''; this holds only for
-$\theta_1-\theta_2\in\Z$ (S2: $q=3$, $(\frac14,\frac34)$, $\max_c\|\Phi_c\|^4_{U^2}=0.58$ for all $\rho\ge5$).]} }
+
 The window values $c$ that occur below are, by \cite[Lemma~22.2(iii)]{II}, the windows of $N$ minus $\kappa\in\{0,1\}$, and, after
 the windows are moved up in \S\ref{ts:sec:up}, minus $\tilde\kappa\in\{0,1,2\}$ (Lemma~\ref{ts:lmm:up}(b)). Subtracting $1$ turns
 the trailing zeros of the window into digits $q-1$ and lowers the next digit by one; this changes $\mathrm{mix}$ by at most $1$ (only the
 position just above the lowest non-zero digit can change). So subtracting $\tilde\kappa\le2$ changes $\mathrm{mix}$ by at most $2$.
 \end{remark}
 
-%% [II v1.9.1 lines 6653-6830 stay in II]
 \subsection{Proposition~T$_{\rm wf}$ for two-track functions}\label{ts:sec:Twf}
 
 Proposition~T for $G_h$ is \cite[Proposition~22.7]{II}, recalled in \S\ref{sec:import:tt}; we use its proof, the notation
@@ -1454,7 +1400,6 @@ $Q\le2^{20}qN^{1-(\delta+\Delta_1)/2}$, and \cite[Theorem~8.4]{II} at the same s
 \end{itemize}
 \end{remark}
 
-%% [II v1.9.1 lines 6872-7037 stay in II]
 \subsection{The sieve inputs and the two-sided switching}\label{ts:sec:inputs}
 
 \begin{proposition}[the inputs]\label{ts:prp:inputs}
@@ -1669,29 +1614,7 @@ $\cE^{\rm band}_\sigma$ some of these windows, which may begin at $\frac\varepsi
 position of $N$ (Remark~\ref{ts:rmk:top}(a)).
 \end{remark}
 
-\INT{\textsf{[The exceptional set has the location and length threshold $\eta^2$ and the density threshold $\eta$ because the small-moduli exponent, and hence
-the lower end $\asymp\delta_1\log N$ of the large-moduli windows, is proportional to the density; with one threshold $\eta$ for both, as in Q2's sketch, the
-large-moduli windows for $D$ near $N^{\delta_1}$ could lie below $\eta\log_qN$, where $N\notin\cE_\eta$ says nothing. v1.1.0: up to v1.0.2 the proof of
-Theorem~\ref{ts:thm:res} (for $N\notin\cE_\eta$) stood here; it is now Remark~\ref{ts:rmk:resE}, and the theorem, in the third step of v1.1.0 for
-$N\notin\cE^{\rm band}_\sigma$ (its first step had $\cE^{\rm top}_\eta$, now Corollary~\ref{ts:cor:top}), is proved in \S\ref{ts:sec:up}.
-Lemma~\ref{ts:lmm:Eband} is new in the third step. Lemma~\ref{ts:lmm:mixwin} and Corollary~\ref{ts:cor:A1res} are kept unchanged, as
-\S\ref{sec:twogen} uses them.]}}
-
 \subsection{Moving the windows into the band: proof of Theorem~\ref{ts:thm:res}}\label{ts:sec:up}
-
-\SRC{New in v1.1.0 (seat D4, 2026-12-04), written after the proposal of seat D1 (\texttt{agents/D1\_dead\_window}: the identity of
-Lemma~\ref{ts:lmm:up}(a), the three kinds of windows) and the check of seat D2 (\texttt{agents/D2\_upshift\_check}), with D2's corrections: the
-two-shift Proposition~\ref{ts:prp:T2} stated separately; $G_0=N^{\varepsilon/400}$ in Lemma~\ref{ts:lmm:IIwf}; the carry $\tilde\kappa\le2$.
-Third step of v1.1.0 (seat D4, 2026-12-04): rewritten for the central band, after the GPT-side record \texttt{central\_mixing\_band\_chen.tex}
-(snapshot md5 82ed0db2) and the cold reading of seat D5 (\texttt{agents/D5\_upshift\_central\_coldread}): the band $I_K$ and
-$\cE^{\rm band}_\sigma$; the end point $j_N$ chosen for each $N$ (Lemma~\ref{ts:lmm:mixtop}); $t=j_N-\lfloor\log_q(AD)\rfloor$ in
-Proposition~\ref{ts:prp:Tup}; the higher Type~I threshold (Lemma~\ref{ts:lmm:levA}); the whole band as Fourier window and $t=j_N-\nu$ for the
-large moduli (Corollary~\ref{ts:cor:A1top}); D5's explicit condition on $\zeta$ and the chain of constants; D5's text fix F1 (change~(ii) in the
-proof of Proposition~\ref{ts:prp:T2}). Lemma~\ref{ts:lmm:up}, Proposition~\ref{ts:prp:T2}, Remark~\ref{ts:rmk:T4} and Lemma~\ref{ts:lmm:wloc} are
-those of the first step; in Lemma~\ref{ts:lmm:IIwf} only the hypothesis on $N$ and the bound $N^{1-\delta}$ for $AD'$ and $AM$ changed. The masked
-form of the record (a weight on the high blocks) and its reference to an unseen note are not taken over. Second reading of this subsection as
-written by seat D5 (2026-12-04): passed, about 90\%; fifth step: D5's two optional wording fixes (the conditions on $\zeta$ in the chain of
-constants; a superfluous bound $\nu<K+4$ removed in the proof of Proposition~\ref{ts:prp:Tup}(b)).}
 
 The windows of Remark~\ref{ts:rmk:resE} lie anywhere in $[\eta^2K,K)$, while for $N\notin\cE^{\rm band}_\sigma$ only the band $I_K$ of
 Definition~\ref{ts:def:E}(b) is controlled, and only through the number of its mixing positions, which may lie anywhere in $I_K$. We choose
@@ -2143,25 +2066,6 @@ Theorem~\ref{ts:thm:dense}.
 
 \subsection{Below a run: proof of Theorem~\ref{ts:thm:run}}\label{ts:sec:run}
 
-\SRC{New in v1.2.0 (seat D7, 2026-12-04). Lemma~\ref{ts:lmm:dec}, Step~0 and part~(a) of the proof of Proposition~\ref{ts:prp:Tmask} and the
-Type~II part of the high range: seat B3G3, \texttt{agents/B3G3\_masked\_propT/B3G3\_notes\_v2.tex} (md5 57af09d1; Lemma l:dec, Lemma l:pp,
-Proposition p:T, Theorem t:main), cold-read by seat B3V3 (verified, about 85\%), whose six fixes are in v2 and are carried out here
-($C=1$ region, $0<\alpha,\gamma<4AD$, the bound $2q^\rho Q_1^2Q_2^3\cdot4D^2$, $H\ge x^{3\varepsilon}$, $\sup_\xi$ inside by the proof of
-\cite[Proposition~22.14]{II}, the range of $A$). Lemma~\ref{ts:lmm:cnt}, part~(b) of Proposition~\ref{ts:prp:Tmask}, Lemma~\ref{ts:lmm:FL},
-Proposition~\ref{ts:prp:Imask}, the choice of the Type~I windows and the low range: seat B3G4, \texttt{agents/B3G4\_valuation\_O/B3G4\_notes.tex}
-(md5 eda0e1f5; Lemmas l:dens, l:lin, l:sq, Theorem t:A, Propositions p:floor, p:joint(a), Corollary c:A) and \texttt{B3G4\_addendum.tex} (md5
-95ab5369; Lemma l:FL, Propositions p:I, p:typeI, Theorem t:low), cold-read by seat B3V4 (about 95\% for the counting results, about 85\% for the
-low-band theorem); its fixes are carried out (Lemma~\ref{ts:lmm:levA} is used with $\Delta_1=\delta-\xi_0$, which may be $<\Delta_2$; the bound
-$\eta_{\rm IV}$ of the addendum is dropped, as Theorem~\ref{ts:thm:res} has no such parameter). Not taken over: \S7 of the B3G4 notes (the
-obstruction (Q), the conjecture (Q$'$) and the conditional theorem, which are wrong as stated), Theorem~t:B and Proposition~p:joint(b) of the
-B3G4 notes (one sentence in Remark~\ref{ts:rmk:mid} in v1.2.0, removed in v1.3.0), B3G2's sketch of a theorem for runs above a structured low part. Written differently by
-D7: one statement for the two ranges of $k_1$; one Type~I route for both ranges (B3G4's (P$^*$-I$'$), so B3G3's three Type~I ranges and its
-Proposition~p:I are not used; B3G3's form of the window hypothesis there would need $\eta\ll\xi_0^2$, and the windows actually used are those
-of \cite[(53)]{II}); the three counting tools of B3G4 as one lemma. v1.3.0 (seat D8, 2026-12-04): part~(c) of
-Proposition~\ref{ts:prp:Tmask} (statement here, proof in \S\ref{ts:sec:mid}), the upper range of the proof of Theorem~\ref{ts:thm:run} after B3G5's
-Corollary~c:run, with the threshold $H/(16q^2)$ for $\mathcal G$ (B3V5b), and Remark~\ref{ts:rmk:mid} rewritten; the sentences there on B3G4's Theorem~t:B
-and Proposition~p:joint(b), on the Gauss range and on the exchange of $A$ and $B$ are removed, as part~(c) supersedes them.}
-
 Let $N$ be as in Theorem~\ref{ts:thm:run}. If the run $[k_1,k_2)$ contains the band $I_K$, then $N\in\cE^{\rm band}_\sigma$ for large $K$, and the
 windows of Proposition~T for the slopes above $q^{k_1}$, moved into the band as in \S\ref{ts:sec:up} or not, lie in the run, where the window
 bounds give nothing (\cite[Lemma~22.4(c)]{II}). But below the run the resonant cross term is a two-track function of the digits below $k_1$,
@@ -2204,9 +2108,6 @@ $\{t(b'')\ge v\}$ with the carry piece, and the carry piece itself ($v=0$), and 
 interval of $\Z/q^{k_1+v}$. Expanding these indicators in additive characters of $\Z/q^{k_1+v}$ (Fourier $\ell^1$-norm $\ll\log q^{k_1+v}$), and
 using $\e(k(n\bmod P)/P)=\e(kn/P)$, gives \eqref{ts:eq:dec}.
 \end{proof}
-
-\INT{\textsf{[Lemma~\ref{ts:lmm:dec} was checked exactly by B3G3 (\texttt{check\_decomp.py}: $q=2,\dots,5$, five resonant pairs, both $r$, also
-$n>N$) and independently by B3V3 (\texttt{my\_check\_dec.py}: 42 of 42 cases, the Abel and Fourier expansion to $10^{-10}$).]}}
 
 So the resonant cross term below a run is a diagonal two-track function at the scale $H$, times linear phases and an arbitrary unimodular
 function of the blocks of length $H'$. We now state the bilinear bounds for such functions. Let $H=q^\ell$, $a\in[0,H)$ and
@@ -2370,10 +2271,6 @@ $\ll H_b^3(N_r^{\kappa-1}+H^{-1}+x^{-\varepsilon})$, and no locked set is needed
 expansion over $(m_o,y)$ for fixed $(g,e,e')$, against $\asymp A/g$ pairs. With these three inputs and the mean discrepancy,
 \cite[\S6.13]{II} concludes, \cite[Lemma~6.12]{II} using the averaged last floor.
 \end{proof}
-
-\INT{\textsf{[Numerical checks by B3V4 (own scripts): the counts of Lemma~\ref{ts:lmm:cnt}(iii) on 1044 cases, the sets of (i), (ii) exactly for
-$q=2,6,10$, the averaged last floor (ratio $\le1.065$ against the constant $3$). B3G4's toy count \texttt{toy\_O.py} gave the ratio $1.000$ in the
-regime of~(b).]}}
 
 For the Type~I sums we need a Fourier bound for $L$ itself and the large moduli. In the rest of this subsection $L$ is the function of
 Lemma~\ref{ts:lmm:dec}, $\ell=k_1$, and $g^{(\kappa)}_{k,\rho}$ are the window functions of $G_{a^*}:=G^{\theta_2,\theta_2}_{a^*}$. Let $c_\theta$ be as in
@@ -2541,23 +2438,6 @@ mixing positions (Theorem~\ref{ts:thm:dense}); and the $N$ with few mixing posit
 \end{remark}
 
 \subsection{Slopes above the mask without size conditions: proof of Proposition~\ref{ts:prp:Tmask}(c)}\label{ts:sec:mid}
-
-\SRC{New in v1.3.0 (seat D8, 2026-12-04), after seat B3G5, \texttt{agents/B3G5\_middle\_band/B3G5\_notes.tex} (md5 3c19be65: Lemmas l:maj, l:alias,
-l:height, l:prod, l:few, l:sweep, l:gauss, l:block, l:Q, l:G, Theorems t:OF, t:OG, Propositions p:floor2, p:joint2, Corollaries c:Tmask, c:run),
-cold-read by seat B3V5a (\S\S2--7 of the notes: no error, about 92\%) and seat B3V5b (\S\S8--10: no error, two gaps closed, about 80\%), and the complete
-proof of (3$'$) in \texttt{agents/B3V5b\_mid\_integration\_coldread/B3V5b\_joint2\_completion.tex} (md5 efeb0aa9). Corrections carried out here:
-Proposition~\ref{ts:prp:joint2} is proved as in B3V5b's completion, with the threshold $T_\circ=q^{2\mu}$ in Lemma~\ref{ts:lmm:star} (the sketch's threshold
-$q^{5\mu}$ leaves a term $\tau_{\max}(\log x)^4$ for $\mathcal G$, $h_+=0$) and with the lower bound $R'\ge H/(2T_\circ H_b)$ for the reduced denominators (the
-sketch had ``$R\le H$''; called $R'$ to distinguish it from $R=gD_o$); the threshold for $\mathcal G$ in Proposition~\ref{ts:prp:Tmask}(c) is $AM\ge H/(16q^2)$, and in the proof of
-Theorem~\ref{ts:thm:run} the families $\mathcal G$ with $AM<H/(16q^2)$ go to Proposition~\ref{ts:prp:T2} (B3V5b, item~7); in Lemma~\ref{ts:lmm:Q},
-Case~2a, $\tilde r\le\operatorname{rad}(q)r_\flat$ (B3V5a); in Proposition~\ref{ts:prp:OF}(iii) the power of $\log x$ is~$3$ (B3V5a); in
-Lemma~\ref{ts:lmm:G} the factor $w$ is written out (B3V5b); in Proposition~\ref{ts:prp:OG} the new terms are $\ll\tau_{\max}(\log x)^6q^{-\mu/4}$ (B3V5b).
-Written differently by D8: the powers of $q^\mu$ are written out (the notes write $\Lambda=q^\mu$, while $\Lambda_{k,\rho}$ has another meaning here);
-the four elementary counts form one lemma; the few-wraps terms are bounded by $q^{-2\mu+4}(\log x)^{\omega(q)+4}$ (B3V5a's computation) instead of
-$\Lambda^{-1.9}$; the families are taken with the slope scale $\ge H/(16q^2)$ throughout; the constants of the last floor are recomputed. Cold readings as written:
-E4 (first half, no error, about 95\%), E5 (second half, no error, about 88\%); patch stage: E4's and E5's small corrections (the hypothesis $2D\le A$
-in Lemma~\ref{ts:lmm:prod}; $\ell$ only a prime and $e_\star$ for the exponent; $C_0$ listed; the count of the $\tau$; $\asymp q^{-\rho}$; $Y\le x^2$ in
-Lemma~\ref{ts:lmm:G}; the reason for $\varphi\notin\Z$; $R'$; an unused bracket removed).}
 
 In this subsection we prove part~(c) of Proposition~\ref{ts:prp:Tmask}. By Step~0 of the proof of that proposition it suffices to redo the four
 counting inputs of \cite[\S\S6.9--6.12]{II} at the resolution $H$, for the families $\F(A,D)$ with $D\ge x^{\varepsilon/2}$ and
@@ -3059,14 +2939,6 @@ with $\tau_*=1$ for $\widetilde\F$ and $\tau_*=\tau_{\max}\tau_3^{\max}=x^{o(1)}
 9x^{\varepsilon/100-7\varepsilon/8}$ and $H\ge x^{3\varepsilon}$, the bracket times $C(q)\tau_*q^{0.84\mu}$ is $\le q^{-1.1\mu}$ for large $x$.
 \end{proof}
 
-\INT{\textsf{[Numerical checks. B3G5 (own scripts): \texttt{num\_lemmas.py} (Lemma~\ref{ts:lmm:four}(a)--(d), the product form for one $d$, the count of
-Lemma~\ref{ts:lmm:alias}; maximal ratios $0.63$, $0.33$, $0.24$, $0.24$, $0.14$, $0.9997$), \texttt{toy\_G.py} (exact counts for $\mathcal G$, $q=2$, $W=2^{21}$,
-diagonal excluded: ratios $0.91$--$1.05$, one excess $1.63$ at $(u,u')=(1,1)$, $AM/W=4$, the few-wraps term). B3V5a (own scripts): \texttt{chk\_alias.py}
-($307\,850$ counts, no failure), \texttt{chk\_height.py} ($8.7\cdot10^6$ frequencies, no failure), \texttt{chk\_majprod.py} (true Selberg majorants, $q=2,6$),
-\texttt{chk\_Qshape.py}. B3V5b (own scripts): \texttt{chk\_star.py} (Lemma~\ref{ts:lmm:star}, $4383$ cases, no failure), \texttt{chk\_lG.py} (Lemma~\ref{ts:lmm:G},
-$1500$ cases), \texttt{chk\_lG\_data.py} (the data of Lemma~\ref{ts:lmm:Q} after the multiplication by $g^2n'$, $w'g^2$: $109\,523$ cases, exact arithmetic, no
-failure). The asymptotic statements cannot be seen at the sizes that can be computed.]}}
-
 \begin{proof}[Proof of Proposition~\ref{ts:prp:Tmask}(c)]
 Step~0 is that of the proof of parts~(a) and~(b), for $\F(A,D)$ with $x^{\varepsilon/2}\le D$ and for $\mathcal G$ with $H/(16q^2)\le AM\le H'x^{-\varepsilon}$ (the
 slopes of $\mathcal G$ lie in $[AM,16AM)$, and $Y=16AM$); it reduces the claim to the four counting inputs of
@@ -3092,25 +2964,6 @@ $D_o^2$) and $H$, or between $A$ and $H$, has been used: $\widetilde\F$ needs on
 \end{proof}
 
 \subsection{Several runs: proof of Theorem~\ref{ts:thm:M}}\label{ts:sec:multi}
-
-\SRC{New in v1.4.0 (seat D10, 2026-12-04), after seat B3G6, \texttt{agents/B3G6\_multi\_run/B3G6\_notes.tex} (md5 867a4ffe: Proposition
-prp:uses, Lemmas lmm:carry, lmm:B, lmm:peel, lmm:seg, Proposition prp:l1, Lemmas lmm:zone, lmm:U, Propositions prp:alpha, prp:Imask, Theorem thm:M,
-Remark rmk:rel, Corollaries cor:A, cor:B, Example ex:two), cold-read by seat B3V6a (\S\S1--2 of the notes: no error, about 95\%) and seat
-B3V6b (\S\S3--4: no error, about 85\%). Corrections carried out here: in (U1) of Remark~\ref{ts:rmk:uses} $\rho'\asymp\varepsilon\min(\nu,\log_qN_r)$, and
-the cost of $E_N$ uses also $k_2\ge(1-\delta+\xi_0)K$ (B3V6a); $c_{-1}=0$ for $k_1=0$ (B3V6a); the zone $Z$ is the set of integers in
-$[k_1-\zeta_0K,k_1)$, i.e.\ $\lfloor\zeta_0K\rfloor$ in place of $\lceil\zeta_0K\rceil$, and $C_Z(k)=(1-\varkappa\Delta^2)^{-2-4/(3\mathfrak l)}$ in
-Lemma~\ref{ts:lmm:zone} (B3V6b; with the zone rounded down the loss is $3$ positions, and the constant with $4$ is kept); in $\eta_0$ the factor
-$\frac12$ in front of $\lambda_0^{1/2}$ is dropped (B3V6b); the bound $(1-\delta)K+2+\log_q16$ for the slopes (B3V6b); $\sigma_1K/2$ runs and single
-digits in Remark~\ref{ts:rmk:M}(c) (B3V6b, on Corollary cor:B); the meaning of $\sigma_1$ (B3V6a) in Remark~\ref{ts:rmk:M}(b) and after
-Theorem~\ref{ts:thm:M}; the moved windows of Proposition~\ref{ts:prp:ImaskZ} need no cut at $\ell$ (B3V6b). Written differently by D10:
-Lemma lmm:carry is folded into the proof of Lemma~\ref{ts:lmm:block}, and the carries into and out of the stretch are called $c_{\rm in}$, $c_{\rm out}$;
-Lemma~\ref{ts:lmm:zone} is stated with the length $\rho_Z$ of the part of the window in $Z$, which covers both uses in the notes; the constants $c_\theta(k)$,
-$C_Z(k)$ are taken over both phases; Proposition~\ref{ts:prp:alphaZ}(b) is stated for families all of whose slopes are $<H$ (the notes have $16AM<H$,
-which misses $\F(A,D_o)$ with $H/16\le AD_o<H/q^2$ for $q\le3$); in Step~4 of Proposition~\ref{ts:prp:ImaskZ} the residues $Q'\ge q^{j_*}$ go to
-Step~2 with $\nu\ge j_*$ (the notes: $\nu\ge j_*-1$, no move), and the moved case of Step~2 occurs only in Step~3, where $D'\ge D$; the clause ``a
-bounded number $s_0$ of mixing positions is always allowed'' is not part of the statement, as it follows from (i$_M$) for large $N$. Not taken over:
-Remark rmk:anch of the notes (an anchored variant of (ii$_M$); B3V6b found two gaps), except for one sentence in Remark~\ref{ts:rmk:mid}(b), and the
-numerical part of \S6 of the notes.}
 
 In this subsection we prove Theorem~\ref{ts:thm:M}. We first record where the proof of Theorem~\ref{ts:thm:run} reads the digits of $N$ below $k_1$ and
 the length of the run.
@@ -3182,10 +3035,6 @@ $\e(k(n\bmod H')/H')=\e(kn/H')$; summing the first identity against $\mathbf1[c_
 For a single run, Lemma~\ref{ts:lmm:dec} fixes the carry out of the run off the set $E_N$; here both values of the carry are kept, each with its own function
 $W_c$ of the blocks above $k_2$, so there is no exceptional set and no condition on $k_2-k_1$. The identity holds for all $n\ge0$, also beyond $N$, as the
 Type~II sums require.
-
-\INT{\textsf{[Lemma~\ref{ts:lmm:block} was checked exactly by B3G6 (\texttt{check\_block\_dec.py}: $q=2,\dots,6$, 30 words with several runs and
-defects, $n<2q^K$, error $<2\cdot10^{-15}$) and independently by B3V6a (\texttt{v6a\_block\_dec.py}: exact rational phases, 504 cases with $q=2,\dots,7$,
-both orders of the phases, $k_2=K$, $n$ up to $3q^K$, no failure; the Fourier form \eqref{ts:eq:block}, 234 cases, error $3\cdot10^{-11}$).]}}
 
 \emph{The cost of the stretch.} For $M=q^m$ and $g:\Z/M\to\mathbb C$ let $\hat g(k)=M^{-1}\sum_{0\le z<M}g(z)\e(-kz/M)$, $\|\hat g\|_1=\sum_{k\in\Z/M}|\hat g(k)|$ and
 $T(g)=\sup_{\vartheta\in\R}\|\widehat{g\e_\vartheta}\|_1$, where $(g\e_\vartheta)(z)=g(z)\e(\vartheta z)$ for $0\le z<M$.
@@ -3280,13 +3129,6 @@ much when $s$ grows with $K$; peeling charges a segment of length $m$ only $\tau
 bounded length the bound of Proposition~\ref{ts:prp:cost} is worse than the trivial bound $q^{\ell_b/2}$ for $\|\widehat F_{\beta_1,c}\|_1$; it is useful when
 the segments are few.
 
-\INT{\textsf{[Numerical checks with the constants written here, by B3V6a (\texttt{v6a\_peel.py}): largest ratios $0.857$ ($\ell^1$-norm of a run
-function against $2m$), $0.770$ (single positions, against $\sqrt q$), $0.191$ ($T(G_S)$ against $\tau_q(m)$), $0.563$ ($T(1)$ against $3+m\log q$),
-$0.895$ ($\|\widehat F\|_1$ against $2^{s-1}\prod T(G_{S_i})$), $6.1\cdot10^{-3}$ (the whole first bound, 90 blocks); the count $s\le2\,\mathrm{mix}+2$
-exhaustively for $q=2$ ($\ell_b\le14$), $3$ ($\le9$), $4$ ($\le7$), $5$ ($\le6$), with equality attained. B3G6's \texttt{check\_peel.py} used the constants
-of an earlier draft (ratios $0.59$ and $1.5\cdot10^{-3}$ there). B3G6's \texttt{l1\_growth.py}: for blocks of runs of length $\le4$ ($q=2$, $\theta_2=\frac12$,
-$\ell_b\le22$) the true cost grows like $2^{(0.39\text{--}0.46)\ell_b}$, close to the trivial $2^{\ell_b/2}$; for two runs it grows like $\ell_b^2$.]}}
-
 \emph{The zone below $k_1$.} From now on let $c_0$, $\xi_0$ and $\zeta_0$ be as in Theorem~\ref{ts:thm:M}, let $c_\theta$ be as in \S\ref{ts:sec:up}, and put
 \[
 \lambda_0=\min\Bigl(\frac{\varepsilon^2}{14000},\ \frac{\zeta_0}3\Bigr),\qquad\eta_0=\min\Bigl(\lambda_0^{1/2},\ \frac\varepsilon{200},\ 2\cdot10^{-5}c_\theta\zeta_0\xi_0\min(\xi_0,\zeta_0)\Bigr).
@@ -3349,8 +3191,6 @@ $t+m+\rho\le\ell$ and the digits of $a^*$ below $\ell$ are $q-1-N_j$.
 then $L(kQ+a)=\omega_t(v)L^{(c)}_t(k'Q+y)$ with $c$ depending only on $k_0$, and $\e(k\xi)=\e(k_0\xi)\e(k'q^t\xi)$; for each $k_0$ the range of $k'$ differs from
 $[0,L_{0,t})$ by at most one term.
 \end{proof}
-
-\INT{\textsf{[B3G6's \texttt{check\_upL.py}: $12780$ cases of the identity (a), $7392$ window values (b), no failure.]}}
 
 \begin{proposition}[slopes below $H$, windows in the zone]\label{ts:prp:alphaZ}
 Let $G=G^{\theta_1,\theta_2}_{h_N}$ or $G=G^{\theta_2,\theta_1}_{h_N}$, let $N$ be large, with $c_0K\le k_1\le(1-\xi_0)K$ and (ii$_M$), and let
@@ -3554,15 +3394,6 @@ Example~\ref{ts:ex:two} is the case $s=2$, $\epsilon_1=1$, $\epsilon_2=0$, $N_{\
 
 \subsection{Carry-locked families: proof of Proposition~\ref{ts:prp:locked}}\label{ts:sec:locked}
 
-\SRC{v1.2.0 (seat D7, 2026-12-04): the family $Mq^k+1$, part~(iii) and Lemmas~\ref{ts:lmm:cs}, \ref{ts:lmm:free} are new, after seat B3G2,
-\texttt{agents/B3G2\_resonant\_band/B3G2\_notes\_v2.tex} (md5 d0f10215; Lemmas l:cs, l:free, Proposition p:fam and the remark after it), cold-read
-by seat B3V2 (no error; the proof of Lemma~\ref{ts:lmm:cs}(c) is B3V2's; the exclusions $N-p=q$, $N-p=q^2$ and the condition $q\nmid N-p$ are
-B3V2's). Written differently by D7: in Lemma~\ref{ts:lmm:cs}(b) an explicit construction in place of ``mirror image''; in Lemma~\ref{ts:lmm:free} the
-statement gives the carry count exactly (B3G2's form, with the carry count only modulo $m'$, does not determine $s_q(N-n)$ modulo $m_2$), and
-the free positions are stated as in B3G2's v2 (a non-carrying position is free if $N_i\ne0$, a carrying one if $N_i\ne q-1$; B3V2's wording had
-the two digits exchanged, which does not affect the count); the threshold $K\ge2\operatorname{lcm}(m_1,m_2)+2m'+8$ is recomputed; the
-representations $N-p=q$ are included in the carry count $k-1+[0,L(M)-1]$.}
-
 For $N\ge q$ with digits $N_0,\dots,N_{K-1}$ let $C(N)$ be the set of the values $c_N(n)$, $0<n<N$, $q\nmid n(N-n)$. A \emph{carry vector} is
 $(c_0,\dots,c_K)\in\{0,1\}^{K+1}$ with $c_0=c_K=0$; it is realised by $n$ if $c_{i+1}$ is the carry out of the position $i$ in $n+(N-n)$. With
 $r=N-n$, the position $i$ requires digits $n_i,r_i\in[0,q-1]$ with $n_i+r_i+c_i=N_i+qc_{i+1}$; so $(c_i,c_{i+1})=(0,0)$ allows $n_i\in[0,N_i]$,
@@ -3643,33 +3474,7 @@ $\sigma\equiv s_q(N)+(q-1)c-b\pmod{m_2}$, and $n$ with $c_N(n)=c$ and $s_q(n)\eq
 $s_q(N-n)=s_q(N)+(q-1)c-s_q(n)\equiv b$.
 \end{proof}
 
-\INT{\textsf{[Numerical checks. Lemma~\ref{ts:lmm:cs}: B3G2 (\texttt{carry\_general.py}, all $N<q^{13},q^8,4^6,5^5,6^5,7^4$ for $q=2,\dots,7$) and
-B3V2 (\texttt{carry\_check.c}, brute force and digit DP up to $2^{20}$, $3^{13}$): no mismatch. Prime counts (B3V2, \texttt{f11\_primes.c}, primes up
-to $3\cdot10^7$, $q=3,5$, $m_1=m_2=3$): for $Mq^k+1$ with $p+P_2$ and $q\nmid N-p$ every $L(M)\le m'-1$ is locked; with the count of
-$\mathcal N_{a,b}$, $L(M)=m'-1$ unlocks and $L(M)=m'-2$ stays locked. B3G2's exact counts (all even $N\le8\cdot10^6$; $(q,m)=(2,2),(3,3),(2,4),(5,3)$):
-for $N>40088$ every empty class of $p+p'$, and for $N>2998$ every empty class of $p+P_2$, comes from the three families; the joint local
-count $Z_N(7)$ of \cite{Root} predicts the class proportions within $0.03$.]}}
-
 \subsection{Near-locked $N$: proof of Theorem~\ref{ts:thm:NL}}\label{ts:sec:NL}
-
-\SRC{New in v1.4.0 (seat D10, 2026-12-04), after seat B3G7, \texttt{agents/B3G7\_unmixed/B3G7\_notes.tex} (md5 0375545c: Lemmas lmm:cf, lmm:split,
-lmm:primes, lmm:switch, lmm:pieces, Propositions prp:R1, prp:lockedrel, prp:class, prp:barrier, Theorem thm:NL, Corollary cor:open, Conjecture conj:D,
-Remark rmk:levels), cold-read by seat B3V7a (Lemmas lmm:cf, lmm:split, lmm:primes, lmm:pieces, Propositions prp:R1, prp:barrier, the conjecture: no
-error, one gap) and seat B3V7b (Lemma lmm:switch, Proposition prp:class, the assembly: no fatal error, two gaps). Corrections carried out here:
-Lemma~\ref{ts:lmm:switch} with the truncated Perron formula, $T=N^{4\delta}$, for $\varpi_2\le\varpi_3$, $m<N$ and $m\in J$, without the cut at
-$N^{1-\eta}$, and with $\tau(d)\le N^{o(1)}$ (B3V7b, GAP-1 and small errors 1, 2); Proposition~\ref{ts:prp:classS}: the support hypotheses, $\epsilon_N\le N^{-c}$,
-the positivity used for $X',X'_{\cB},X'_{\cB'}\ge0$, $S_N:=0$ on the classes of $E_t$ and $+\epsilon_N\mathbf1[n\equiv b]$, the first and the last cells cut
-at $T=N(\log N)^{-A}$ (B3V7b, GAP-2 and small errors 3, 4); the pieces are the parts of the cells in $[0,N]$, and every regular piece is complete
-(B3V7a, gap; this also covers $k_2=K$); in Lemma~\ref{ts:lmm:pieces} the constant $2g_{12}$ in place of $2$ (B3V7a); in Remark~\ref{ts:rmk:left}(c) the
-stretch $[k_*+1,K-1)$ and the condition $\zeta_0/2>2\eta^2$ (B3V7a); the result is stated as a lower bound with the main term in counting form, whose
-order $N/\log^2N$ depended on Conjecture~D(b), now Theorem~\ref{ts:thm:D}(b), proved for $q=2$, $m_1=m_2=2$ in \cite[Theorem~I(3)]{III} (B3V7b, small error 5); in the
-conjecture the densities are relative to the admissible $n$, the extremal $L(M)$ is $m$ or $m+1$, and the table has B3V7a's extension; in
-the former Remark~5.2 ``the structured remainder (iv)'' in place of ``IV's input (L$^N_a$)'', the Fourier coefficient is that of $\widetilde W$, the
-barrier range is $2\delta K<s<(1-2\delta)K$, and the correspondence with \cite{III} as B3V7a proposes. Written differently by D10: the borrow into
-$k_2$ is called $\beta_r$ and the two parts of the carry count $\mathfrak a$, $\mathfrak b$ ($b^*$ is the class of Lemma~\ref{ts:lmm:exp}); the cells
-have length $H'=q^{k_2}$; the exceptional part is $\mathcal E_N$, as in Proposition~\ref{tg:prp:class}; Proposition~\ref{ts:prp:classS} has
-$Q\le N^{3\delta}$, which bounds the number of pieces. Not taken over: Remarks rmk:R1par, rmk:exp, rmk:B3, rmk:tiers, rmk:split and rmk:R2 of the
-notes, except for the open problems of the former Problem~5.1(b), now settled by Theorem~\ref{ts:thm:B3}.}
 
 In this subsection $(\theta_1,\theta_2)$ runs over the cross phases of Lemma~\ref{ts:lmm:exp}(ii), $\phi_i=(q-1)\theta_i$, and for $0\le n\le N$ let $c_N(n)$
 be the number of carries in the addition $n+(N-n)$, i.e.\ the number of borrows in the subtraction $N-n$; so $s_q(n)+s_q(N-n)=s_q(N)+(q-1)c_N(n)$
@@ -3732,10 +3537,6 @@ $\mathbf1[n_j\ge1$ or the incoming borrow is $1]$. If $r=q-1$, a borrow entering
 $<e+t$ as $n\notin E_t$, and then no position of $[e+t,k_2)$ borrows. If $r=0$, the borrow is $1$ after the first $j\ge e$ with $n_j\ne0$, which is $<e+t$, and
 then every position of $[e+t,k_2)$ borrows. In both cases the borrow entering $k_2$ is $\beta_r$, whatever happened below $e$.
 \end{proof}
-
-\INT{\textsf{[Lemma~\ref{ts:lmm:split} checked exactly by B3G7 (\texttt{check\_carry\_split.py}: $q=2,\dots,6$, 60 numbers $N$, 726942 values $n$, no
-failure) and by B3V7a with an addition-based carry count (\texttt{v\_split.py}: 486653 values $n$ outside $E_t$, three kinds of digits outside the stretch,
-no failure; inside $E_t$ the formula fails in 6748 of 67449 cases, so the exceptional set is needed).]}}
 
 So, by Lemma~\ref{ts:lmm:cf}, off $E_t$ every resonant cross term is a unimodular constant times $\e(\mp\theta'n)\,\e(\phi_i\mathfrak a(n\bmod q^{e+t}))\,
 \e(\phi_i\mathfrak b(\lfloor n/q^{k_2}\rfloor))$, and on a class of $n$ modulo $g_{12}$ it is a function of $n\bmod g_{12}q^{e+t}$ and of $\lfloor n/q^{k_2}\rfloor$. For
@@ -3928,10 +3729,6 @@ $\sum'_nS_N(n)=\#^{(2)}_{a,b}(N)+O(N\varrho_q^{(1-3\delta)K}+Nq^{-t}+q^e)=\#^{(2
 $W=\operatorname{rad}(qg_{12})$ this is the theorem. The constants depend only on $q,m_1,m_2$ and $\eta$.
 \end{proof}
 
-\INT{\textsf{[B3V7b's \texttt{exponents.py} checks all the exponents of the proof with exact fractions (the only failure was the cut at $N^{1-\eta}$ of the
-notes, removed here); \texttt{toy\_assembly.py} ($q=3$, $m=(4,4)$; $q=4$, $m=(6,6)$; both $r$; $N\approx6\cdot10^4$--$2\cdot10^5$): $\psi_N-U_N$ is constant on every
-regular piece (deviation $\le5\cdot10^{-15}$), its minimum is $\ge0$, $\sum'S_N-\#^{(2)}$ is the part of $E_t$, and the last cell behaves as stated.]}}
-
 \begin{corollary}[runs that reach the top band and begin low]\label{ts:cor:NL}
 Let $4\varepsilon\le\xi_0<\delta$ and $0<\eta\le\varepsilon/2$. The bound of Theorem~\ref{ts:thm:NL} holds for every sufficiently large even $N$ with $N_j=r\in\{0,q-1\}$ for
 $k_1\le j<k_2$, where $k_2\ge(1-\delta+\xi_0)K$ and $k_1\le2(\xi_0-2\eta)K$, whatever the digits below $k_1$ and above $k_2$; in particular for the runs that begin
@@ -3954,21 +3751,6 @@ So for the runs that begin below $4\varepsilon K$, and more generally for the ne
 middle range, such as $N=q^K-q^s$ (Remark~\ref{ts:rmk:Ns}), are covered by Theorem~\ref{ts:thm:B3}.
 
 \subsection{The carry chain: proof of Theorem~\ref{ts:thm:D} and Proposition~\ref{ts:prp:sharp}}\label{ts:sec:D}
-
-\SRC{New in v1.5.0 (seat D11, 2026-12-05), after seat B3G8, \texttt{agents/B3G8\_conjD/B3G8\_notes.tex} (md5 5599ee1f: Lemmas lmm:chain,
-lmm:int, lmm:vals, lmm:free, lmm:four, Definition def:jstar, Theorems thm:A, thm:B, Corollary cor:B, Remarks rmk:A, rmk:comp, Proposition prp:R,
-Lemmas lmm:mono, lmm:aff, Theorem thm:S, Remark rmk:S), cold-read by seat B3V8a (the chain, Theorem~A and the correction for composite $q$: no error) and
-seat B3V8b (Theorem~B, Corollary~B and the certificate: no error). Corrections carried out here: $K\ge m$ in Lemma~\ref{ts:lmm:vals},
-Theorem~\ref{ts:thm:D}(a) and Proposition~\ref{ts:prp:sharp} (B3V8a; B3V8b, item~15); $\ell=1$ treated separately (B3V8b, item~5); $N$ even, so that
-$A_W\ne\emptyset$, in the zero set (B3V8b, item~7); $|\mathcal C_W(N)|\le L(M)$, the zero set in B3V8a's exact form, and the list of $q\le40$ with and
-without further families in place of ``every $q$ with two prime factors'' (B3V8a); the step ``both transitions are allowed at $j^*$'' only for
-$j^*\le K-2$ (B3V8a); the six pairs on which the affine formulas were compared with the recursion (B3V8b, small error~a); \texttt{sharp\_cert\_ext.py}
-is run from its own folder (B3V8b, small error~b). The independent re-implementation of the certificate is B3V8b's \texttt{v\_cert.py} (md5 42aefc80,
-output \texttt{v\_cert\_all.out}, md5 1a751359: $74$ of $74$ pairs, no failure, and every pair fails with $C-1$ in place of $C$). The certificate scripts:
-\texttt{agents/B3G8\_conjD/sharp\_cert.py} (md5 c568a156, output 9d929c5a) and \texttt{sharp\_cert\_ext.py} (md5 1d927fe5, output 7609fe4a). Written
-differently by D11: $\varepsilon_q$ in place of the notes' $\varepsilon$ (which is $\delta/100$ here); bold class vectors $\mathbf G_X,\mathbf H_X$, the
-shift $\mathsf S$ and the set $\mathcal Q$ of prefixes, to avoid clashes with $G$, $H$, $S$ and $\Gamma$; the relation to the GPT-side record
-\texttt{b3\_strict\_unit\_carry\_support.tex} (v1.61, cold read C2) is Remark~\ref{ts:rmk:support}.}
 
 In this subsection $q\ge2$, $N\ge q$, $K=K(N)$, $N=\sum_{i<K}N_iq^i$ with $N_{K-1}\ge1$, and $U_i=\lfloor N/q^i\rfloor$, so that $U_{K-1}=N_{K-1}\ge1$ and $U_K=0$.
 For $0\le n\le N$ let $r=N-n$ and let $c_i\in\{0,1\}$ be the carry into the position $i$ in the addition $n+r$; so $c_0=0$, $c_K=0$ (as $n+r<q^K$),
@@ -4178,11 +3960,6 @@ $\#^{(2)}_{a,b}(N)=0$, although none of these $N$ is of the three forms. Theorem
 it does not count, may still realise the missing pairs.
 \end{remark}
 
-\INT{\textsf{[Remark~\ref{ts:rmk:comp}: the $q=6$ examples by B3G8 (\texttt{verify\_misc.py}) and independently by B3V8a (\texttt{counterex.py}, with a digit DP up to
-$K=41$: every $N=M6^k+4$, $(M+1)6^k-4$, $M\le5$, $k\le8$ has exactly two empty pairs); the list of $q\le40$ is B3V8a's (\texttt{zeroset\_exhaust.py}), confirmed by D11's \texttt{chk\_upper\_lower.py}. B3V8a's DP
-also checked the zero set of Theorem~\ref{ts:thm:D}(c): no mismatch in the direction ``predicted $0$, observed non-zero'', and the converse mismatches only for small
-$K$. B3V8b (\texttt{v\_corB.py}, $18$ cases with $q=6,10,12$): the reduction $\#^{(2)}=\sum_ST_W$ and $S\ne\emptyset\iff$\eqref{ts:LC} hold with no mismatch.]}}
-
 \begin{remark}[two proofs of the support]\label{ts:rmk:support}
 Theorem~\ref{ts:thm:D}(b),(c) is a support theorem with a uniform density: for $K\ge K_B$ a pair of classes is attained by the strict-unit splittings if and only if
 it satisfies \eqref{ts:LC} and the carry congruence has a solution in the interval $\mathcal C_W(N)$, and then it is attained by $\gg_{q,m_1,m_2}N$ of them. The interval
@@ -4194,12 +3971,6 @@ $\operatorname{lcm}(m_1,m_2)$ without changing the carries; the remaining digits
 also allows an additional fixed congruence $n\equiv r\pmod M$; we use the Markov-chain proof, which gives the explicit constant $(2q-1)^{-\ell}/(8q\ell)$ and the
 exact zero set, and which is all that Theorem~\ref{ts:thm:B3} needs.
 \end{remark}
-
-\INT{\textsf{[Remark~\ref{ts:rmk:support}: the constructive proof is that of the GPT-side record \texttt{b3\_\allowbreak strict\_\allowbreak unit\_\allowbreak carry\_\allowbreak support.tex} (v1.61, md5
-84b11682; Theorem t:density, Lemmas l:tune, l:free, Corollary c:sieve), cold-read by seat C2 (verified, about 90\%; exact DP against its criterion: no mismatch for
-$K\ge K_0$; \texttt{check\_tune.py}: 802620 cases, no failure). Its criterion, run per admissible bottom word, is the same interval test; its constants are much
-smaller but positive. We use B3G8's proof, which was cold-read twice (B3V8a, B3V8b) and gives the exact zero set; the extra fixed congruence of v1.61 is not needed
-here.]}}
 
 \emph{The exact constant.} For $X\ge0$ let $\mathbf G_X,\mathbf H_X\in\Z_{\ge0}^{\Z/m}$ be the class vectors
 \begin{gather*}
@@ -4289,32 +4060,12 @@ independently by a second program written from the description above; in each pa
 $(3,2)$), none of them at $x=0$, and with $C-1$ in place of $C$ every pair fails.
 \end{proof}
 
-\INT{\textsf{[The certificate: \texttt{sharp\_cert.py} for the pairs of the first group with $(q-1)q^{m-2}\le60000$, \texttt{sharp\_cert\_ext.py} for the others and
-$(10,6)$, both by B3G8, run with \texttt{/e/Anaconda/python.exe -I}; \texttt{sharp\_cert\_ext.py} imports \texttt{sharp\_cert.py} through
-\texttt{sys.path.insert(0,'.')} and must be run from \texttt{agents/B3G8\_conjD}. The function \texttt{certify} checks exactly (S2)--(S6) (B3V8b, item~14). The affine
-formulas were compared with the recursion for $t\le3m$ on the six pairs $(2,2),(2,3),(3,2),(3,3),(4,2),(5,3)$ (B3G8; B3V8b added $(2,5),(6,3),(4,4)$); they are
-proved in Lemma~\ref{ts:lmm:aff} anyway. Independent check: B3V8b, \texttt{v\_cert.py}, own recursion, own list of checks, the two-point criterion for runs with the
-affine relation asserted at a third point: $74/74$, $0$ failures, the largest pair $(10,6)$ with $1.67\cdot10^8$ checks; mutation $C\to C-1$ fails in every pair at $2$--$3$
-checks. Brute force (\texttt{v\_brute.py}): no non-locked $N$ below $1/C$, and $1/C$ attained in the largest $K$ tested.]}}
-
 \emph{Numerical remarks.} The least density among the $X$ with $L(X)=L$ increases with $L$ to $\frac{q-1}{q^m-1}$, the density of the geometric law along $X=q^t$, which for
 $q\ge3$ exceeds $1/C(q,m)$; the bad prefixes ($\mu<1/C$) of length $\ge m+1$ are exactly the words $Mc^t$, which is what makes the certificate finite. For a proof for all
 $(q,m)$ one needs lower bounds for all classes of $\mathbf G_M,\mathbf H_M$ with $L(M)=m-1$ that are sharp at $M=1(q-1)^{m-2}$; the class $\gamma=m-1$ of (S2) is easy, as
 $\mathbf G_{qM+r}[m-1]=(q-1-r)M_{m-2}\prod_{i<m-2}(q-M_i)$. We expect $1/C(q,m)$ to be the least density for all $q,m\ge2$.
 
 \subsection{Dense mixing at arbitrary positions: proof of Theorem~\ref{ts:thm:dense}}\label{ts:sec:dense}
-
-\SRC{New in v1.5.0 (seat D11, 2026-12-05), after the GPT-side records \texttt{b3\_dense\_global\_anchors.tex} (v1.67, md5 c44be3e2: Theorem t:dense,
-Corollary c:count, Lemma l:cell), \texttt{b3\_anchored\_multirun\_chen.tex} (v1.60, md5 5a2990bf: Theorem t:anchor, Lemmas l:clip, l:full) and
-\texttt{b3\_mixing\_selection\_sparse\_targets.tex} (v1.60, md5 2f5121a5: Lemma l:anchor), in the research-record folder of no.~13; cold-read by seat C4
-(\texttt{agents/C4\_dense\_coldread}: no error, about 85\%; the parameter inequalities checked in exact arithmetic for $e$ down to $10^{-9}$, the selection lemma
-in 180 adversarial tests, the exceptional count by brute force). Corrections carried out here: the citations of IV v1.3.0 and of the B3G6 notes are replaced
-by this paper (Theorem~\ref{ts:thm:M}, Propositions~\ref{ts:prp:Tmask}, \ref{ts:prp:cost}, \ref{ts:prp:alphaZ}, \ref{ts:prp:ImaskZ}, Lemmas~\ref{ts:lmm:block},
-\ref{ts:lmm:upL}), C4 GAP-2; the forms of Theorem~\ref{ts:thm:res} and of the anchored stretch at the exponent $e$ are stated (Propositions~\ref{ts:prp:bandE}
-and~\ref{ts:prp:anchor}), C4 GAP-4; the classes are those of $p$, i.e.\ $r\mapsto N-r$ in Proposition~\ref{ts:prp:class}, C4 GAP-3; the trivial bound is
-$xN^{o(1)}$, not $xN^e$, C4 GAP-5; Lemma~\ref{ts:lmm:cell} assumes $N\equiv a+b\pmod{g_0}$ (C4); in Lemma~\ref{ts:lmm:select} the threshold $\lambda_i$ belongs to the
-$i$-th interval from the left (C4 GAP-1). Written differently by D11: the anchor is called $j_A$ and the block $B_A$; the Type~I bound of the anchored stretch is
-written as three ranges of the moduli; the outgoing carry and the extra progression of l:cell are not used and not stated.}
 
 In this subsection the window exponent $\varepsilon=\delta/100$ of \S\S\ref{ts:sec:up}--\ref{ts:sec:multi} is replaced by a smaller fixed $e$. The window exponent
 enters the arguments of those subsections only through the parameters of the bilinear estimates; the sieve levels $N^{\vartheta_A}$, $N^{\vartheta_B}$, the threshold
@@ -4536,11 +4287,6 @@ or $q-1$. So there are at most $2q\sum_{h<s_0K}\binom{K-1}h(2q)^h\le2q\,q^{K(s_0
 which is $\le2q\,q^{\zeta K/2}$ for $s_0\le s_0(q,\zeta)$; sum over $K\le\log_qX+1$.
 \end{proof}
 
-\INT{\textsf{[C4's checks: \texttt{check\_params\_dp.py} (about 35 inequalities of Lemma~\ref{ts:lmm:levE} and Propositions~\ref{ts:prp:bandE}, \ref{ts:prp:anchor} in exact
-rational arithmetic for $e=\delta/100,\delta/200,\delta/1000,10^{-6},10^{-9}$; the least term of $r_*$ is $e^2/40000$), \texttt{check\_count\_select.py} (the selection lemma:
-180 adversarial configurations, no failure; the count of words: ratio $\le0.40$ against the bound), \texttt{check\_dp\_decay.py} (Lemma~\ref{ts:lmm:cell}: digit DP, error
-decaying exponentially in $K$). C4 did not replay line by line the use of \cite[Proposition~22.14]{II} for $L^{(c)}_t$ (risk noted there).]}}
-
 \begin{lemma}[the integer count]\label{ts:lmm:cell}
 Let $a,b$ be classes with $N\equiv a+b\pmod{g_0}$, let $a^*\bmod g_{12}$ be the class with $a^*\equiv a\ (g_1)$ and $a^*\equiv N-b\ (g_2)$, and let $s>0$. There is
 $\lambda=\lambda(q,m_1,m_2,s)>0$ with the following property. Let $1\le l<u\le K$, $0\le A<q^l$, $B\ge0$, and suppose that at least $sK$ positions in $[l,u)$ are mixing for $N$.
@@ -4568,11 +4314,6 @@ terms and two intervals gives the claim with any $\lambda<c'_\theta s/4$.
 \end{proof}
 
 \subsection{Fourier bounds for digit boxes}\label{ts:sec:fourier}
-
-\SRC{New in v1.5.0 (seat D11, 2026-12-05), after \S2 of the GPT-side record \texttt{b3\_all\_supported\_digit\_sum\_chen.tex} (v1.69, revised 22:51,
-md5 a747c4e1: (2)--(5)), cold-read by seat C1 (VERIFIED, about 90\%; numerical check of (2) for $q=2,3,5$). Written differently by D11: the continuous
-$L^1$ bound is proved directly by the same peeling, without the completion step of the record, which removes its factor $K$; the sampling at separated
-points (the record cites the $L^1$ Bernstein inequality) is done with the de la Vall\'ee Poussin kernel; the constants are explicit.}
 
 For $\beta\in\R$ put $\varphi_q(\beta)=q^{-1}\sum_{0\le u<q}\e(u\beta)$. A \emph{digit box} on $[0,k)$ is a set $w=\{0\le x<q^k:\ x_j=d_j\ (j\in P)\}$, with a set $P\subseteq[0,k)$ of
 $F=|P|$ \emph{fixed positions} and prescribed digits $d_j$; so $\#w=q^{k-F}$. For $S_w(\theta)=\sum_{x\in w}\e(-x\theta)$ the digits factor, and
@@ -4649,15 +4390,6 @@ the factor $R^{-1/2}$ of a Gauss sum, once $\kappa^*_q(\rho)<\frac14$. These are
 
 \subsection{Signed sums with linear phases}\label{ts:sec:phases}
 
-\SRC{New in v1.5.0 (seat D11, 2026-12-05). Lemma~\ref{ts:lmm:nath}: the first case of Lemma l:phases of the GPT-side record
-\texttt{b3\_sparse\_central\_carry\_chen.tex} (v1.62, revised 22:51, md5 d183ad54), in the $\beta\ne0$ form used by \S1 and \S4 of
-\texttt{b3\_all\_supported\_digit\_sum\_chen.tex}; cold-read by seats C1 (GAP-1: cite Nath with $H=1+|\beta|X$) and C3 (VERIFIED, about 90\%: Nath's Lemma 5.5,
-Corollaries 6.3, 6.4(a), Proposition 7.1 read in the arXiv v2 text; the uniformity in the residue $N$; the budget (e:budget) on a grid; the $\beta\ne0$ form, C3
-item~7). Lemma~\ref{ts:lmm:twist}: the second case of Lemma l:phases of the same record, written out completely by seat L6
-(\texttt{agents/L6\_boxes\_completion/L6\_notes.tex}, md5 75672fa5, Lemma~B with Lemmas B.1--B.3; C3 had verified the mechanism, about 85\%, without replaying the
-assembly). Written differently by D11: the trivial range and the two cut-offs of the switched sums are handled before Nath's bounds; the weights $\tau^C$ are removed by
-Cauchy--Schwarz against the trivial bound. The reference ``[short, Section~3]'' of the record (C3, item~4; L6, Remark~r:central) is not used.}
-
 Let $\vartheta_A,\vartheta_B,Y_0,z,\mathcal R_2,\mathcal R_2'$ be as in \cite[(2)]{II}. We use the estimates of Nath \cite{Nat} for exponential sums over integers and primes in
 arithmetic progressions, in the numbering of arXiv:2108.09212v2: the Type~I bound \cite[Lemma~5.5]{Nat}, the Type~II bounds \cite[Corollaries~6.3 and~6.4(a)]{Nat}
 and the Vaughan reduction \cite[Proposition~7.1]{Nat}. They concern a real $\omega=a/r+\beta$ with $(a,r)=1$, $|\beta|<r^{-2}$ and $r<X$, where $X$ is the length of the
@@ -4712,10 +4444,6 @@ the saving above. If $M>X^{1/2}$, factor $\lambda$ with $D_1=\max(1,D\sqrt X/M)$
 \cite[Corollary~6.4(a)]{Nat} as in (a): now $D_1M/X\le D/\sqrt X+M/X\le X^{-3\delta/2}+X^{-1/3+2\delta}$, $D_1D_2^2N'/X\le D/\sqrt X$, $M^{1/9}/X^{1/9}\le X^{-(1/3-2\delta)/9}$ and
 $(D_2M/X)^{1/5}\le(M^2/X^{3/2})^{1/5}\le X^{-(1/6-4\delta)/5}$. Summing over the $O(\log^2N)$ boxes and the Perron integrals gives (b).
 \end{proof}
-
-\INT{\textsf{[The record works at scales $\ge N^{1-\varrho}$ with $\varrho<\varepsilon_0/16$; here the intervals lie in $[c'N,N]$, which is all the application needs, and
-$\varrho\le\delta/2$ keeps $N^{\vartheta_A}\le y^{1/2-\delta/2}$; in the application $\varepsilon_0=\epsilon/2\le5\cdot10^{-6}$. C3's \texttt{check\_budgets.py} checked the three ratios of (e:budget) of
-the record on a grid, all negative.]}}
 
 \emph{A digit-sum phase with an arbitrary linear twist.} Let $\theta\in\R$ with $(q-1)\theta\notin\Z$, $f=f_\theta$, and for $\omega\in\R$ put $\Phi_\omega(n)=f(n)\e(\omega n)$. Let
 $N$ be large and even, $K=K(N)$ and $h_N=q^K-1-N$.
@@ -4808,21 +4536,7 @@ of two cut-offs $y\le X$ with $X\le N$, and the proof of \cite[Theorem~8.5(b)]{I
 The assembly with $\Phi=\overline{\Phi_\omega}$ and the shift $h=h_N$ gives (b).
 \end{proof}
 
-\INT{\textsf{[Lemma~\ref{ts:lmm:twist} is L6's Lemma~B; (T1), (T2), (T3) are L6's Lemmas B.0, B.1, B.2, and the assembly is B.3. L6 verified that the right side of
-\cite[(14)]{II} and the quantities $\mathfrak E_1$, $\mathrm{Err}(d)$, $\mathfrak M(d)$ contain no $\xi$; not checked by L6: the internal proofs of
-\cite[Propositions~6.3, 6.4, 22.14]{II} beyond the displays quoted. Confidence (L6): 90\%.]}}
-
 \subsection{Short intervals with a power of $q$ in the modulus}\label{ts:sec:short}
-
-\SRC{New in v1.5.0 (seat D11, 2026-12-05). Lemma~\ref{ts:lmm:A} is estimate (6) of the GPT-side record \texttt{b3\_all\_supported\_digit\_sum\_chen.tex} (v1.69), whose
-proof there is a sketch (C1, GAP-2); the complete proof is that of seat L6 (\texttt{agents/L6\_boxes\_completion/L6\_notes.tex}, md5 75672fa5, Lemma~A, Steps~1--7, with
-the maximum over subintervals; confidence 92\%; budget and Gauss coefficients checked by \texttt{check\_L6.py}). Proposition~\ref{ts:prp:short} plays the role of
-Theorem t:short of the record \texttt{b3\_two\_ends\_short\_power.tex} (v1.66, md5 4ea4e0d4; cold read C3: VERIFIED, about 90\%), in the form used by the boxes: the
-record proves it without the generalized Riemann hypothesis (Montgomery's density theorem, the zero-free region of Iwaniec in the form of Thorner--Zaman, Siegel's
-theorem, and the bilinear large sieve); here it is derived from Lemmas~\ref{ts:lmm:primes} and~\ref{ts:lmm:switch}, which use the generalized Riemann hypothesis for
-Dirichlet $L$-functions, now a theorem \cite{Alp}, and from the prime number theorem in short intervals, as in the proof of Proposition~\ref{ts:prp:classS}. So Thorner--Zaman
-is not cited. Written differently by D11: in Lemma~\ref{ts:lmm:A} the Gauss-sum bound for imprimitive characters is proved by Parseval, and the large sieve and Perron's
-formula are cited from \cite{Dav}.}
 
 Let $\mathcal P$ be the set of primes, and $\mathcal R_2,\mathcal R_2'$, $\vartheta_A,\vartheta_B$, $z$, $Y_0$ as in \cite[(2)]{II}, the products $<N$. Put
 $\kappa_{\mathcal P}=1$, $\kappa_{\mathcal R_2}=I_3(v)$ and $\kappa_{\mathcal R_2'}=I_3'$, with the integrals of \cite[(3)]{II}.
@@ -4963,16 +4677,6 @@ For the switched sets the generalized Riemann hypothesis alone gives only $N^{5/
 the bilinear structure is needed at the large conductors, as in the Bombieri--Vinogradov theorem. For the primes it suffices at every conductor, as $DN^{1/2}=N^{1-\delta}$.
 
 \subsection{Digit boxes in Chen's sieve: proof of Theorem~\ref{ts:thm:boxes}}\label{ts:sec:boxes}
-
-\SRC{New in v1.5.0 (seat D11, 2026-12-05), after \S\S3--5 of the GPT-side record \texttt{b3\_all\_supported\_digit\_sum\_chen.tex} (v1.69, revised 22:51, md5
-a747c4e1: Theorem thm:boxes, displays (6)--(8), the projected arcs, the surviving mean), cold-read by seat C1 (VERIFIED, no error; GAP-1 to GAP-4). Corrections carried
-out here: the minor arcs cite Nath directly, through Lemma~\ref{ts:lmm:nath}, with the saving depending on $\epsilon$ (C1 GAP-1); estimate (6) is
-Lemma~\ref{ts:lmm:A}, with L6's complete proof (C1 GAP-2); $\mathfrak S_{qG}(N)$ is the singular series of \cite[\S9]{II} with $Q=qG$ (C1 GAP-3); the
-$L^1$ loss is written as $N^{\rho_0+\kappa_q(\rho_0)}$ and the budget for $\rho_0$ is explicit (C1 GAP-4); the order of the constants
-$\alpha_0,c_2\to\epsilon\to\nu,\eta_B\to A\to B\to\rho_0$ is stated. Written differently by D11: the surviving mean is fed into Chen's sieve through
-\cite[Proposition~4.5]{II} as in the proof of Proposition~\ref{ts:prp:classS}, and the short-interval distribution is Proposition~\ref{ts:prp:short}; partial
-summation is done after the sum over $d$, so only intervals, not maxima inside the $d$-sum, are needed (Lemma~\ref{ts:lmm:A} has the maximum anyway); the cylinders are
-taken at the position $\lfloor K/2\rfloor$ and the kernel bound \eqref{ts:eq:kernel} is proved with the second derivative of the kernel.}
 
 Throughout this subsection $q$, $L$ and $c$ are fixed, $G=\gcd(q-1,L)$, so that $(G,q)=1$, and $N$, $K$, $w$, $\chi$ and $D_w$ are as in Theorem~\ref{ts:thm:boxes}. As $x$ is
 prime to $q$ on $w$, the position $0$ is fixed in $w$, say $x_0=d_0$; so $x\equiv d_0$ and $N-x\equiv N-d_0\pmod q$ on $w$. Let $P$ be the set of fixed positions of $w$,
@@ -5121,19 +4825,7 @@ So $|\sum_d\lambda(d)r_d|+|\sum_d\lambda(d)r^{\cB}_d|+|\sum_d\lambda(d)r^{\cB'}_
 $o(X_wV(z))$, as $X_wV(z)\gg\#w/\log^2N$.
 \end{proof}
 
-\INT{\textsf{[C1's checks (\texttt{agents/C1\_boxes\_coldread}): the $L^1$ grid sums against (2) for $q=2,3,5$ (ratio $\le1.3$; \texttt{check\_box\_l1.py}); the budget
-($Q_*^2T_0=X^{0.0702}$, high conductors $X^{0.995}$, Polya--Vinogradov $X^{0.943}$; \texttt{budget.py}) for the record's proof of (6), which is replaced here by
-Lemma~\ref{ts:lmm:A}. The value of $\rho_0$ is of the order $10^{-9}$--$10^{-10}$ (C1); the theorem only claims a fixed $\rho_0>0$.]}}
-
 \subsection{All supported classes: proof of Theorem~\ref{ts:thm:B3}}\label{ts:sec:B3}
-
-\SRC{New in v1.5.0 (seat D11, 2026-12-05), after the proof of Corollary cor:all of the GPT-side record \texttt{b3\_all\_supported\_digit\_sum\_chen.tex} (v1.69, \S5,
-second half), cold-read by seat C2 (no error; GAP-1: the order $c_q\to c\to C\to\rho_0\to s_0$ and the choice of $T$; GAP-2: the record is constant on its box, so the boxes are
-disjoint; GAP-3: the notation $B$ and $b'$; GAP-4: Markov on the whole cube; exact checks: \texttt{check\_records.py}, 90 targets, every fibre is a box of size
-$q^{K-|F|}$ with constant carries; \texttt{check\_topcut.py}). Corrections carried out here: the four GAPs. The support input is Theorem~\ref{ts:thm:D}(b),(c) in place of the
-record v1.61 (Remark~\ref{ts:rmk:support}). Written differently by D11 (and to be checked by the cold reading): the record's conclusion $\gg N/\log^2N$ is sharpened to the
-lower bound $(\Phi_2-o(1))\Sigma^{(2)}_{a,b}(N)$: the discarded witnesses are a proportion $\le\delta'$ of $\#^{(2)}_{a,b}(N)$ for an arbitrary $\delta'>0$ (by Theorem~\ref{ts:thm:D}(b)),
-and in the dense case the integer count is computed by Lemma~\ref{ts:lmm:cell}.}
 
 \begin{proof}[Proof of Theorem~\ref{ts:thm:B3}]
 The statements on $\#^{(2)}_{a,b}(N)$ are Theorem~\ref{ts:thm:D}(b),(c): for $N\ge4q$ with $K\ge K_B$ it is $0$ or $\ge c_DN$, $c_D=(2q-1)^{-\ell}/(8q\ell)$, $\ell=\operatorname{lcm}(m_1,m_2)$;
@@ -5220,29 +4912,7 @@ states through the path expansion, and the two-track windows through window grou
 Problem~\ref{op:two}.
 \end{remark}
 
-%%% <<< end sec_twosided
-%% ===== moved from main lines 7269-8526 =====
-%%% >>> begin sec23_twogen  (v1.9: seat N1 draft of 2026-12-03, after U1 and the quaternion records)
-% Labels: sec:twogen; all others start with tg:.  No new macros.
 \section{Two-sided conditions for general automatic sequences}\label{sec:twogen}
-
-\SRC{Seat N1 (2026-12-03), v1.9. Second reading of the assembly parts by seat N3 (2026-12-03): passed, with one bookkeeping gap (G1) and
-seven minor items (M1--M7), all patched in v1.9.1 by seat N4 (2026-12-03), who also added \S\ref{tg:sec:onestr} (one structured side; the statement
-is that of the GPT-side record \texttt{joint\_cells\_chen\_transfer.tex}, Corollary ``A structured companion in another base'', proposed for
-inclusion by N3) and moved the item-by-item lists of Propositions~\ref{tg:prp:T4} and~\ref{tg:prp:lev}(ii) to the Supplement
-(here \S\S\ref{tg:T4proof}--\ref{tg:levproof} of the appendix). The two-track object, the operator-valued mass contraction with
-states, the window groups and their faces, Theorem~\ref{tg:thm:G}, the Goursat lemma, the averaged bound and the three assembly
-routes are from seat U1 (\texttt{U1\_nonabelian\_twosided\_notes}, \S\S1--5 and the integration table), written out here with the missing
-details: the window layout with states (Lemma~\ref{tg:lmm:sync}), the two forms of the window contraction (Lemma~\ref{tg:lmm:window}), the
-reduction of the E$_4$ window groups to a computation by hand (Lemma~\ref{tg:lmm:E4}; U1 had a machine check). The quaternion bounds
-(Theorem~\ref{tg:thm:Q8}, Lemmas~\ref{tg:lmm:cert} and~\ref{tg:lmm:twodigit}) and Corollary~\ref{tg:cor:Q8chen} are from the research records
-of the GPT side, \texttt{q8\_fixed\_reflection.tex}, \texttt{q8\_chen\_two\_sided.tex} and the note on the quaternion and odd-order interface
-(\texttt{Q8*.md}), in the research-record folder of no.~04 on non-abelian reflection windows (not reproduced here), re-derived in the
-notation of this paper; the
-finite certificates were recomputed independently by seat N1 (\texttt{verify\_n1.py}: 243 of 243 residues, both two-digit tables, the
-E$_4$ groups for free lengths $4$--$9$). The requirements on the assembly of the almost-all statement (common base, compatible local
-conditions, the windows used and their distribution, the four forms with states, both switchings) are those of the hand-over record of
-2026-12-03, 02:11 GMT.}
 
 In \S\ref{sec:two} the two digit conditions were digit sums. Here $a$ and $b$ are arbitrary automatic sequences and $c_1,c_2$ values, and
 we count
@@ -5391,8 +5061,7 @@ instead, with a smaller $\eta_0$ (Lemma~\ref{tg:lmm:HN}(iii) and the proof of~(c
 conditions has no uniform part, that is, if it is described, up to sets of small density, by leading digits and congruences (in the sense of \eqref{tg:eq:Sb}), this product is absent:
 then the lower bound \eqref{tg:eq:main}, with a modulus $W$ that contains the primes of both conditions, holds for \emph{every}
 sufficiently large even $N$, without any window hypothesis, and the two conditions may come from multiplicatively independent bases
-(Proposition~\ref{tg:prp:onestr} in \S\ref{tg:sec:onestr}).\INT{ \textsf{[v1.9.1: added on the
-proposal of N3; statement after the GPT-side record \texttt{joint\_cells\_chen\_transfer.tex}.]}}
+(Proposition~\ref{tg:prp:onestr} in \S\ref{tg:sec:onestr}).
 
 The hypotheses of~(b) and~(c) are checked by the following criteria.
 \begin{itemize}
@@ -5502,7 +5171,8 @@ The exceptional sets $\cE_\eta$ in Corollaries~\ref{tg:cor:E4chen}(ii), \ref{tg:
 reduced: these lower bounds hold, with their constants, for every large even $N$ with a fixed proportion of mixing positions anywhere
 (Corollary~\ref{tg:cor:denseex}). In base~$2$, Corollary~\ref{tg:cor:RSrr} gives a lower bound of the same order as Corollary~\ref{tg:cor:RSchen}(iii) for every large even
 $N$, with the main term in counting form, and Corollary~\ref{tg:cor:lagsall} one of the same order as Corollary~\ref{tg:cor:lags} when the $g_j/\gcd(g_j,2)$ are pairwise
-coprime, for instance for any parities of any finite set of lags.
+coprime, for instance for any parities of any finite set of lags. For all conditions given by tables of finite memory with values in finite abelian groups,
+in one base, the lower bound holds for every large even $N$ with a non-zero integer count (Corollary~\ref{tg:cor:fmall}).
 
 \emph{Plan.} \S\ref{tg:sec:mass}: the cube average of a two-track kept function as a non-stationary product of transfer operators with
 states, and the window contraction. \S\ref{tg:sec:G}: window groups, faces and the non-abelian two-track Lemma~G
@@ -5515,54 +5185,8 @@ corollaries. \S\ref{tg:sec:rmk}: remarks. \S\ref{tg:sec:onestr}: one structured 
 \S\S\ref{tg:sec:move}--\ref{tg:sec:iso}: their proofs (moving windows with states, the band, the decomposition below a stretch and the run condition,
 Proposition~T above the mask for automatic $L$, the anchored theorem, the split runs and the $D_4$ example). \S\ref{tg:sec:sparse}: sparse mixing, the
 locked functional and the support of lag conditions; \S\S\ref{tg:sec:sprec}--\ref{tg:sec:splock}: their proofs for tables; \S\ref{tg:sec:supproof}: one
-terminal state and the powers of $2$; \S\ref{tg:sec:everyN}: every even target.
-
-\INT{\textsf{[status (v1.9, seat N1): complete proofs written here: Lemmas~\ref{tg:lmm:mass}, \ref{tg:lmm:window}, \ref{tg:lmm:sync},
-Proposition~\ref{tg:prp:faces}, Theorem~\ref{tg:thm:G}, Corollary~\ref{tg:cor:NR}, Lemma~\ref{tg:lmm:goursat}, Corollary~\ref{tg:cor:char},
-Lemma~\ref{tg:lmm:E4}, Theorem~\ref{tg:thm:Q8} (with the machine certificate of Lemma~\ref{tg:lmm:cert}), Lemma~\ref{tg:lmm:twodigit},
-Lemmas~\ref{tg:lmm:avg}, \ref{tg:lmm:bad}, \ref{tg:lmm:HN} and~\ref{tg:lmm:box2}. Second reading by seat N2 (2026-12-03) of the U1 and GPT-side
-sources: the parts that correspond to U1's Lemmas~2.1, 2.2, 3.1, Proposition~3.2, Theorem~3.3, the Goursat lemma, the one-dimensional partner,
-the averaged bound and the quaternion theorem passed; its corrections are made here (Remark~\ref{tg:rmk:runs}, the top of $F$ in
-Definition~\ref{tg:def:NR}, the common base, the joint cell model in Proposition~\ref{tg:prp:class}, the list of windows after
-Definition~\ref{tg:def:HN}). This write-up itself has not been read by N2. In v1.9 the assembly was marked [REVIEW] (written as lists of
-changes against checked proofs): Propositions~\ref{tg:prp:T4}, \ref{tg:prp:lev}, \ref{tg:prp:inputs}, \ref{tg:prp:class},
-Lemma~\ref{tg:lmm:count}, and therefore Theorem~\ref{tg:thm:main} and Corollaries~\ref{tg:cor:E4chen}, \ref{tg:cor:Q8chen}. No new analytic step:
-the arithmetic is that of \S\ref{sec:two} and of \cite[\S\S18--21.4]{II}.]}}
-
-\INT{\textsf{[status (v1.9.1, seat N4): second reading of the assembly by seat N3 (2026-12-03, on v1.9). Read by N3 and passed (G1 patched):
-Propositions~\ref{tg:prp:T4}, \ref{tg:prp:lev}, \ref{tg:prp:class}, Lemmas~\ref{tg:lmm:box2}, \ref{tg:lmm:count}, the proofs of
-Theorem~\ref{tg:thm:main} and of Corollaries~\ref{tg:cor:E4chen}, \ref{tg:cor:Q8chen}, and Step~2 of Lemma~\ref{tg:lmm:E4}; their [REVIEW] marks
-are removed. Proposition~\ref{tg:prp:inputs}: passed by N3 up to the gap G1 (the blocks of the Type~II part are summands of
-Proposition~\ref{tg:prp:T4} at $(A,B'',D)$ with $\varepsilon/2$, which needs the windows $\mathcal W_{x''}(\varepsilon/2)$ and the orders up to
-$5200\varepsilon^{-2}+2$); G1 is patched here ($k_0$, $c_1(\eta_*)$, the list of windows after Definition~\ref{tg:def:HN}, the paragraph on
-\cite[Theorem~8.4]{II} in the proof, $\eta_0$ in the proof of Theorem~\ref{tg:thm:main}(c)); mark removed; light-read by seat N6 on 2026-12-03
-(verdict: all pass). Also patched after N3: M1 (proof of Corollary~\ref{tg:cor:E4chen}), M2 (the base of $\cE_\eta$; Lemma~\ref{tg:lmm:HN}(iii) is new; light-read by seat N6 on 2026-12-03, verdict: all pass), M3 (proof of Corollary~\ref{tg:cor:Q8chen}), M4 (Lemma~\ref{tg:lmm:E4}, Step~2), M5 (level~$1$ in the proof of
-Proposition~\ref{tg:prp:inputs}), M6 (Proposition~\ref{tg:prp:class}), M7 (the sentence on independent bases). New in v1.9.1, written by N4:
-Proposition~\ref{tg:prp:onestr}, light-read by seat N6 on 2026-12-03 (verdict: all pass); mark removed.]}}
-
-\INT{\textsf{[status (IV v1.1.0, Rudin--Shapiro merge, seat D4, 2026-12-04): a subsection on Rudin--Shapiro components and
-Corollary~\ref{tg:cor:RSchen} were new; their source and the status of D3's gaps G1--G5 were in the source note of that subsection (draft of
-the third step). The record itself was cold-read by D3, and D3 re-read the Rudin--Shapiro part.]}}
-
-\INT{\textsf{[status (IV v1.1.0, fourth step, seat D4, 2026-12-04): \S\ref{tg:sec:fm} replaces that subsection; Theorem~\ref{tg:thm:fm},
-Corollaries~\ref{tg:cor:adj} and~\ref{tg:cor:lags} and the second kind of exception in Remark~\ref{tg:rmk:runs} are new;
-Corollaries~\ref{tg:cor:RSW} and~\ref{tg:cor:RSchen} keep their statements, with new proofs. Sources and patches are in the source note of
-\S\ref{tg:sec:fm}. The records were cold-read by D6; D6 re-read this write-up (2026-12-04, on the fourth-step draft): no mathematical error,
-about 90\%; its wording patches P-a--P-d are made (fifth step).]}}
-
-\INT{\textsf{[status (IV v1.2.0, seat D7, 2026-12-04): \S\S\ref{tg:sec:fwd} and~\ref{tg:sec:um}, Remark~\ref{tg:rmk:LC}(iii) (second half) and the new
-sentences of Remarks~\ref{tg:rmk:runs} and~\ref{tg:rmk:where} are new. Sources (B3G1a, B3G1b) and their cold reads (B3V1, B3V2) are in the source
-notes of the two subsections; the write-up itself was cold-read as written by seat E3 in the v1.2.0 round.]}}
-
-\INT{\textsf{[status (IV v1.6.0, seat D13C, 2026-12-05): \S\S\ref{tg:sec:dense}--\ref{tg:sec:iso} (seat D13A1) and \S\S\ref{tg:sec:sparse}--\ref{tg:sec:everyN}
-(seat D13A2) are new; their sources, cold reads and patches are in their source notes. Changes made in the merge (D13C): D13A2's lemma ``one pair at a
-time'' duplicated Lemma~\ref{tg:lmm:crosssplit} with Step~0 of the proof of Theorem~\ref{tg:thm:anchaut} and is dropped, Remark~\ref{tg:rmk:spdense}
-cites these instead; the first sentence of Theorem~\ref{tg:thm:denseB} is self-contained (for the box in the introduction); Remark~\ref{tg:rmk:denseopen}(a)
-after \S\ref{tg:sec:sparse}; ``open (Problem~\ref{op:two})'' after Corollary~\ref{tg:cor:spaff} points to the new part~(iv); in the proof of
-Corollary~\ref{tg:cor:lagsall} a pointer to the last statement of Proposition~\ref{tg:prp:RD}. In the text of v1.5.0: Remarks~\ref{tg:rmk:LC}(i),
-\ref{tg:rmk:fwd}, \ref{tg:rmk:runs}, \ref{tg:rmk:where}, the sentence on independent bases after Lemma~\ref{tg:lmm:base}, the paragraph after
-Corollary~\ref{tg:cor:lags} and the plan. v1.6.1 (seat D14, 2026-12-05): v1.6.0 was cold-read as written by seats E13--E19 (this part and the
-coordinating sentences by E19); no mathematical error; their corrections are carried out, list in \texttt{patchlist.txt} of seat D14.]}}
+terminal state and the powers of $2$; \S\ref{tg:sec:everyN}: every even target; \S\ref{tg:sec:fmsupp}: the support of two table conditions and every even
+target for tables.
 
 \subsection{Two-track kept functions as operator products}\label{tg:sec:mass}
 
@@ -5873,12 +5497,6 @@ $e^{-1}=r^2s$, then $\theta(r)=r^2$, $\theta(s)=rs$, the two-letter values are b
 $r\,r^2\theta(s)^{-1}=rs$ differ. (We used $r^3=s^2=1$ and $srs=r^{-1}$.) So $\mathcal K_1\ne1$.
 \end{proof}
 
-\INT{\textsf{[Independent machine check (seat N1, \texttt{verify\_n1.py}): for $\ell'=4,\dots,9$ and every core pattern, with the larger $\mathcal U$,
-$\pi^{(1)}(D)=\pi^{(2)}(D)=S_3$, $\mathcal K_1\ne1$, $\gamma_\infty(D)=A_3\times A_3$ and no fixed vector of $\pi_{\rm std}\otimes\pi_{\rm std}$, $\pi_{\rm std}\otimes1$,
-$\pi_{\rm std}\otimes\operatorname{sgn}$; so (ii) holds already for $\ell'\ge4$; the run group of length $2$ is a graph, that of length $3$ is not.
-This agrees with U1 (\texttt{window\_groups.py}). v1.9.1: Step~2 was read by N3 (second reading, passed; the upper bound for $C''$ at
-$\beta_{\rm out}=1$ corrected by one, M4), who also re-ran the machine check for $\ell'=4,\dots,11$ (\texttt{n3\_numerics.py}, part~B).]}}
-
 \begin{corollary}[the pairs of $\alpha$]\label{tg:cor:E4}
 \begin{itemize}
 \item[(i)] Against any one-dimensional component of a stateless binary extension (for instance $\e(js_2/m')$ or $t$), the coefficients of
@@ -5925,10 +5543,6 @@ $Q_5(x)^{-1}Q_5(x')$ is central if and only if the last two bits of $Q_5(x)$ and
 satisfy the first condition, and for every $z<R$ one of them satisfies the other two; in this order they cover $105$, $73$, $33$, $16$, $8$, $7$
 and $1$ new residues. This is a finite computation.
 \end{proof}
-
-\INT{\textsf{[The table is that of the GPT-side record \texttt{q8\_fixed\_reflection.tex}. Recomputed independently by seat N1
-(\texttt{verify\_n1.py}, part (A)) and by seat N2 (\texttt{n2\_q8\_certificate.py}): $1092$ pairs satisfy the first condition, the seven rows
-cover $105,73,33,16,8,7,1$ new residues, $243$ in all; width $5$ is needed (widths $3$ and $4$ cover $6$ of $27$ and $75$ of $81$ residues).]}}
 
 \begin{theorem}[quaternion components at a fixed reflection]\label{tg:thm:Q8}
 Let $k\ge2$, let $r_0,\ell$ be the least integers with $3^{r_0}\ge2k+3$ and $3^\ell>k$, and $\ell_Q=r_0+\ell+5$. If $\eta_1=-1$ or $\eta_2=-1$, then for all
@@ -6004,9 +5618,6 @@ Finally, $\#_2(w)+\#_2(3^\rho-1-w)=\rho-\#_1(w)\equiv\rho+w\pmod2$ for $0\le w<3
 its Fourier coefficient at $(3^\rho-1)/2$, which tends to $\frac2\pi$.
 \end{proof}
 
-\INT{\textsf{[The two tables are those of \texttt{q8\_chen\_two\_sided.tex} (GPT side), Lemma lem:f; both re-checked by hand here and by
-\texttt{verify\_n1.py} (B) and N2. The residue $7$ has no pair in table (ii); it is not needed.]}}
-
 \begin{corollary}[quaternion pairs]\label{tg:cor:Q8W}
 For stateless ternary extensions as above: every pair with a component whose $Q_8$-part is $\varrho$, and every pair
 $(\chi\boxtimes\sigma_1,1\boxtimes\sigma_2)$ with $\chi\in\{\chi_j,\chi_{ij}\}$, satisfies (UW); every pair $(\chi\boxtimes\sigma_1,\chi'\boxtimes\sigma_2)$ with
@@ -6017,25 +5628,6 @@ This settles, for $Q_8$, the case that Theorem~\ref{tg:thm:G} leaves open: a non
 groups of these pairs have $\gamma_3(D)=1$, so no commutator argument can give the bound for $k\ge3$.
 
 \subsection{Components of finite memory}\label{tg:sec:fm}
-
-\SRC{IV v1.1.0, fourth step, seat D4 (2026-12-04). This subsection replaces the Rudin--Shapiro subsection of the second step. Theorem~\ref{tg:thm:fm},
-the reduction and the witnesses are those of the GPT-side research record \texttt{block\_additive\_reflection\_criterion.tex} (snapshot of seat
-D6, md5 7df2c3861881d8772cdf1684cc5723bf), which D6 cold-read (verdict: no error, about 85\%, very compressed). D6's patches P1--P5 are carried
-out: P1 is Lemma~\ref{tg:lmm:fmkept}; P2, the proofs are written out in the notation of \S\ref{tg:sec:mass} (borrows, kept data only, the form of
-Lemma~\ref{tg:lmm:window}(B) with states); P3, explicit constants in Theorem~\ref{tg:thm:fm}(iii), where the converse loses the factor
-$3+\rho\log q$; P4, at most $2q^R$ intervals in Lemma~\ref{tg:lmm:fmwit}; P5, the record's reference [MST] is not cited. Written differently by
-D4: ``integer-additive up to boundary'' is defined intrinsically (``linear up to boundary'') and the reduction becomes a finite test
-(Lemma~\ref{tg:lmm:red}(ii)); the witnesses are split into (W1)--(W4) with their case distinction; the step changes the digit $r-1$ of the
-upper word, and the crossing terms are written with $X_\vartheta$. Corollary~\ref{tg:cor:adj}, the witness for digit weights after it and the
-lower bound $2/(\pi q)$ are from the record \texttt{adjacent\_digit\_two\_track\_chen.tex} (snapshot md5 e232aa4092b97574ad875c2ac6eda4f1, cold-read by
-D6, about 90\%); the explicit Rudin--Shapiro failure and the witness with $L_o\equiv1$ (now the witness for digit weights) are kept from the
-second step, where D3 had read them twice. Numerical checks by D4 (\texttt{t4\_checks.py}): kept factors, the finite test against brute
-force, the Rudin--Shapiro failure, the adjacent case, the identities of Corollary~\ref{tg:cor:lags} and Remark~\ref{tg:rmk:runs}. No script of
-the records was run. Re-reading of this subsection as written by D6 (2026-12-04, fourth-step draft, xr md5 5fa69dca): no mathematical error,
-about 90\%, every lemma re-derived by hand, the witness lemma implemented literally and checked numerically; fifth step: D6's wording
-patches P-a (efficiency demoted to a remark in the proofs of Corollaries~\ref{tg:cor:RSchen} and~\ref{tg:cor:lags}), P-b (Theorem~\ref{tg:thm:fm}
-stated for the kept factors of $T_{\vartheta_1}$, $T_{\vartheta_2}$, as $f_\vartheta$ needs $\vartheta(0,\dots,0)=0$), P-c (``pairwise
-coprimality'' in the introduction), P-d (the count of admissible $u$ in (W1)).}
 
 Theorem~\ref{tg:thm:G} and \S\ref{tg:sec:Q8} concern stateless extensions. A one-dimensional component has commuting labels, but if its
 extension has states, the forward test of \cite[Lemma~22.4]{II}, which uses that digit sums are additive, is not available.
@@ -6496,15 +6088,6 @@ $z_1\ne z_2$; for the adjacent products with $a_1+a_2=0$ and $Z^{q-1}\ne1$ take 
 
 \subsection{A carry forward test for stateless and finite-memory extensions}\label{tg:sec:fwd}
 
-\SRC{New in v1.2.0 (seat D7, 2026-12-04), after seat B3G1a, \texttt{agents/B3G1a\_nilpotent/note\_theoremA\_v3\_1.tex} (md5 38d47feb: Lemmas 0--3,
-Theorem~A, Proposition~B), cold-read three times by seat B3V1 (\texttt{agents/B3V1\_thmA\_coldread/REPORT.md}: Theorem~A about 90\% stateless and 82\%
-with finite memory, Proposition~B about 85\% and 80\%); all fixes of the three readings are in v3.1 (no change of base; the self-proved normal
-form, Lemma~\ref{tg:lmm:nf}, in place of an efficiency property; the term $m_0+2R+4$ in $r_0$; vertex-dependent exit states in form~(A); the
-residue classes in Proposition~\ref{tg:prp:RT}). Lemma~\ref{tg:lmm:nf} is proved here directly; it is not taken from \cite{BKM}, and the group
-$\Lambda_0$ need not be the group $G_0$ of an efficient extension. Written differently by D7: the pure components are reached by splitting the
-kept vectors into their isotypic parts (at most $d_1d_2$ pieces), not by a change of basis; the zone names $T$ (test) and $\Lambda_0$, $\varsigma$
-for the loop group and the label of $0$; the $D_4$ example is a remark with its numerical status.}
-
 Theorem~\ref{tg:thm:G} obtains single-vertex cubes from commutators, which vanish beyond the nilpotency class, and Theorem~\ref{tg:thm:Q8} from a
 finite certificate of carries, for $Q_8$ only. For extensions without states, or whose state is the word of the last $R$ digits read, the carries
 themselves produce single-vertex cubes, for every finite group: a test zone with a mixing digit at its top lets the vertex $1^k$, and only it,
@@ -6743,25 +6326,7 @@ with a fixed proportion of mixing positions (Corollary~\ref{tg:cor:D4}). The pro
 deterministically under $u\mapsto u+1$; for extensions of unbounded memory this fails (\S\ref{tg:sec:um}).
 \end{remark}
 
-\INT{\textsf{[Numerical checks: B3V1 (\texttt{chk\_lemma1.py}: Lemma~\ref{tg:lmm:test} on $22\,046\,688$ vertex checks, $q\le5$, $k\le4$, $r\le3$;
-\texttt{chk\_forward*.py}: the classes of the proof for $Q_8$, $D_4$, $S_3$, $A_4$, the Heisenberg group of order $27$, $D_8$, $Q_{16}\times D_8$, all
-$C_F$, $r\ge2$; \texttt{chk\_fm.py}: memory $1$, random non-abelian labels; \texttt{chk\_pure.py}: $S_3\wr C_2$; \texttt{chk\_propB.py}: the $D_4$
-example, $\|\Psi\|^4_{U^2}=0.08335$ at $\rho=9$); B3G1a (\texttt{check\_lemma0.py}: Lemma~\ref{tg:lmm:nf}, no violation on $S_3$, $Q_8$, $D_4$,
-Heis$_3$).]}}
-
 \subsection{One-dimensional components of unbounded memory}\label{tg:sec:um}
-
-\SRC{New in v1.2.0 (seat D7, 2026-12-04), after seat B3G1b, \texttt{agents/B3G1b\_unbounded\_memory/B3G1b\_note\_v2.tex} (md5 200333c1: Lemmas A
-and T$^*$, Proposition~0, Theorems~1--3), cold-read by seat B3V2 (\texttt{agents/B3V2\_coldread/REPORT.md}: Theorem~1 and Proposition~0 about 95\%,
-Theorems~2(ii) and~3 about 85\%, no error); B3V2's fixes are in v2 (Lemma~\ref{tg:lmm:stab}, the reset position of Theorem~\ref{tg:thm:umruns}(ii),
-the uniformity of $f$ in Theorem~\ref{tg:thm:comp}(a), $\rho\ge2$ and $\kappa_0$ in~(c)). Theorem~\ref{tg:thm:comp} is presented as a limit of the
-window method, not as a counterexample: the locked classes are empty already among the integers (the lead's check of 2026-12-04 against
-Conjecture~B of the root paper). Written differently by D7: the proofs of Theorems~\ref{tg:thm:umruns}(ii) and~\ref{tg:thm:cw}, which are sketches
-in the note, are written out (the synchronising word of the diagonal product is put at the top of the block, inside the run, as the zones above
-the block need not lie in the run; the residues of $u_1+jD_\perp$ realise every pair of states); the claim of the note that $f$ has a component
-in the group $G_0$ is replaced by the direct statement on the Gowers norms of $f^j$. Not taken over: the second example of the note (no written
-proof; Remark~\ref{tg:rmk:comp}(b) states it as a numerical observation); the proposed change of Theorem~\ref{tg:thm:main}(c) to (CW) and
-$\cE^{\rm chg}_\eta$ (unverified; Problem~\ref{op:two}); the programme for $N$ with long runs of a middle digit.}
 
 Theorem~\ref{tg:thm:fm} shows that for one-dimensional components of finite memory only the runs of $c$ resonate. Here the state need not be
 determined by a bounded number of the digits read last. Then the runs no longer suffice: a component can compare the digits of $w$ with those of
@@ -7009,15 +6574,6 @@ the $E$ of Lemma~\ref{tg:lmm:fmwit} with $R=0$ and $\chi=0$; and the proof of Th
 \end{itemize}
 \end{remark}
 
-\INT{\textsf{[Numerical checks. B3G1b: the identity of Theorem~\ref{tg:thm:comp}(b) and (e) exhaustively (\texttt{counterexample.py},
-\texttt{chen\_lock.py}); $\|\Psi_{c_\rho}\|^4_{U^2}=0.108$ for $q=3$, $\theta=\frac14$, $\rho=3,\dots,8$; for $N=(3^K-1)/2$, $K=8$, the counts $273/273/0/0$ of the four
-value pairs admitted by the structured parts; the search \texttt{search\_base3.py} over $63504$ ordered pairs of two-state base-$3$ cocycles: all
-non-decaying mixing patterns of period $\le3$ are the repdigit $1^\infty$ (20 ordered pairs). B3V2 (own scripts): the identity on 609 cases, the
-$U^2$-norm $0.1082$ flat for $\rho=5,\dots,10$, the second example for $K=2,\dots,12$; for (CW) with one memoryless side, 2016 and 1419 two-state cocycles
-against digit weights, the only non-decaying case $c=1^\rho$ with $1$ a comparator digit. The lead's check (2026-12-04) against the root paper:
-$q=3$, $\gamma=1$, $\theta=\frac14$, primes up to $1.4\cdot10^7$: for $N=1\cdots1_3$ (14 digits) the prime zero set equals the local zero set, the class
-shares agree within $0.0012$; for $N$ with a middle run of eight digits $1$ the prime shares match $Z_N(7)$ within $0.003$.]}}
-
 \subsection{The averaged bound and the windows of $N$}\label{tg:sec:avg}
 
 \begin{lemma}[averaged two-track bound]\label{tg:lmm:avg}
@@ -7040,9 +6596,6 @@ Let $\varepsilon=\delta/100$ with $\delta=0.005$ (the parameters \cite[(2)]{II})
 \[
 k_0=\lceil5200\varepsilon^{-2}\rceil+3\rho_2+7,\qquad c_1(\eta_*)=\min\Bigl(\frac1{10},\ \frac{\varepsilon^3}{2\cdot10^5},\ \frac{\eta_*}{640(3\rho_2+7)}\Bigr).
 \]
-
-\INT{\textsf{[v1.9.1 (G1, second reading N3): $5200=1300\cdot2^2$ and $2\cdot10^5$ in place of $1300$ and $10^5$, because Proposition~\ref{tg:prp:T4}
-is applied with $\varepsilon/2$ at the scale $x^{1-\varepsilon/4}$ (proof of Proposition~\ref{tg:prp:inputs}).]}}
 
 \begin{definition}[the windows of $N$]\label{tg:def:HN}
 Let $N\ge q$, $K=K(N)$ (\cite[\S5.1]{II}), $0<c_0\le\frac1{10}$, $C_*\ge1$ and $0<\eta_*\le1$. We say that $N$ satisfies $\mathrm H_N(c_0,C_*,\eta_*)$ if
@@ -7260,11 +6813,7 @@ $5\le k\le1300(\varepsilon/2)^{-2}+2=5200\varepsilon^{-2}+2$. Its window values 
 $m_*+\rho\le(1-\frac\varepsilon4)\log_qx''<\min(m_P,m_P')$), and it holds by $\mathrm H_N(c_0,C_*,\eta_*)$: for the scales
 $N^{1-3\varepsilon}<x\le N$ the set $\mathcal W_{x''}(\varepsilon/2)$ lies in the range of Definition~\ref{tg:def:HN} for
 $c_0\le\varepsilon^3/(2\cdot10^5)$, and $5200\varepsilon^{-2}+2\le k_0$ (see the list after that definition). Remark~\ref{ts:rmk:II}(a) and the
-removal of the class condition by characters (\cite[Corollary~21.15]{II}) give \cite[Theorem~8.4]{II}.\INT{ \textsf{[v1.9.1, G1 (found by N3
-in the second reading): v1.9 applied Proposition~\ref{tg:prp:T4} at $(A,B,D)$ with $\varepsilon$ and listed the windows
-$\mathcal W_x(\varepsilon)$; but a block is a summand at $(A,B'',D)$, and $D\le Bx^{-\varepsilon}$ gives $D\le B''x''^{-\varepsilon/2}$, not
-$D\le B''x''^{-\varepsilon}$ (as in \cite[Supplement, \S{}S8.6]{II}). No statement changes; $k_0$ and $c_1(\eta_*)$ are adjusted. Checked by
-N4; light-read by seat N6 on 2026-12-03 (verdict: all pass).]}}
+removal of the class condition by characters (\cite[Corollary~21.15]{II}) give \cite[Theorem~8.4]{II}.
 
 \emph{Level~$1$.} Fix $0<\theta\le\varepsilon/4$. By Lemma~\ref{tg:lmm:box2} with $x=N$ and $N^\theta/q<q^{j_0}\le N^\theta$, every interval
 $I\subseteq[0,N]$ is the union of at most $CN^\theta\log N$ pieces $P$, on which $\Phi_N(n)$ is a bounded combination of two-track products
@@ -7292,8 +6841,7 @@ Proposition~\ref{tg:prp:lev}(ii), with $\rho_1=\delta_1/2$ and $\rho_2=1/\vareps
 $\lambda<\min(m,m')$ as $\theta\le\varepsilon/4$, $h$ runs over one class modulo $q^\lambda$, and the window values at the windows $(m_*,\rho)$ of
 \cite[(53)]{II} are those of $N$. These windows lie in the range of $\mathrm H_N$ for $c_0\le\delta_1/(10(3\rho_2+7))$, at the orders
 $J+2\le3\rho_2+7\le k_0$. The proposition gives $\ll L^{1-\eta}D\ll N^{1-2\varepsilon\eta}$, which absorbs the factor $N^\theta\log^2N$ when
-$\theta<\varepsilon\eta$; sum over the $O(\log N)$ dyadic $D$.\INT{ \textsf{[v1.9.1, M5 (N3): the level-$1$ part of v1.9 was passed by N3; the
-wording is made explicit here (periodic extension, so every piece stays inside the sum over $d$; short pieces trivially).]}}
+$\theta<\varepsilon\eta$; sum over the $O(\log N)$ dyadic $D$.
 \end{proof}
 
 \begin{proposition}[Chen's inequality for two-sided weights]\label{tg:prp:class}
@@ -7394,8 +6942,7 @@ block of $t_1$ binary digits (the block is not constant, or it is constant and d
 the binary mixing positions gives (MW) in base $q$. The uniform
 components of $\mathbf1[\alpha=\zeta]$ are $t$ and the coefficients of $\pi_{\rm std}$ (\S\ref{tg:sec:ex}), with the structured part $\frac16$; those of
 $\mathbf1[s_2\equiv b\ (m')]$ are the $\e(js_2/m')$, $m'\nmid j$, with the structured part $\frac1{m'}$: read in base~$2$,
-$\e(js_2/m')$ is the digit-sum phase $\theta=j/m'$, and $(2-1)\theta\notin\Z$ for $m'\nmid j$.\INT{ \textsf{[v1.9.1, M1 (N3): v1.9 gave the reason
-``$\gcd(m',q-1)=1$'', which fails in the common base $q=2^{t_1}$ ($3\mid t_1$, so $7\mid q-1$); the conclusion is unchanged.]}}
+$\e(js_2/m')$ is the digit-sum phase $\theta=j/m'$, and $(2-1)\theta\notin\Z$ for $m'\nmid j$.
 
 (i) The pairs $(\pi_{\rm std},\e(js_2/m'))$ satisfy (UW) by Corollaries~\ref{tg:cor:E4}(i) and~\ref{tg:cor:NR}; the pairs $(t,\e(js_2/m'))$ are digit-sum
 pairs $(\frac12,\frac j{m'})$, non-resonant since $m'$ is odd. So Theorem~\ref{tg:thm:main}(b) applies. Here $M=1$, $W=2$, and by
@@ -7563,14 +7110,6 @@ part~(c) of Theorem~\ref{tg:thm:main} cannot be replaced by part~(b) for pairs t
 Proposition~\ref{ts:prp:locked}, the obstruction involves no digit sums, and it comes from two lags together.
 \end{remark}
 
-\INT{\textsf{[(1) The second reading by seat N2 (2026-12-03) found that U1's description of the run windows (``$D=G_0(T_{\rm run})$, the ratios of
-equal-length words'') and the claim ``$Q_8$ is non-resonant at the $D$ (BKM) level'' are wrong as criteria; Remark~\ref{tg:rmk:runs} states the
-correct form, and neither claim is used. N2 also found the four failing patterns of $\alpha$ against the digit-swapped $\alpha$: the two runs and
-the two runs broken only at the top of $F$; hence the top position is excluded in Definition~\ref{tg:def:NR}. (2) The GPT-side records
-\texttt{q8\_chen\_long\_run.tex} and \texttt{q8\_chen\_interior\_windows.tex} treat quaternion labels on targets $N\in\cE_\eta$ (one long run with short
-fringes; sparse active positions, by an interior-digit transfer through rational phases). Their finite parts were replayed by N2
-(\texttt{n2\_q8\_runs\_interior.py}); their analytic lemmas have not been second-read, and they are not used here.]}}
-
 \begin{remark}[what is used where]\label{tg:rmk:where}
 Part~(a) of Theorem~\ref{tg:thm:main} uses only \cite[Lemma~18.9]{II} (the Gowers bound of one kept factor, from every initial state) and
 the averaged bound; no group theory. Parts~(b) and~(c) use the window bounds, which are where the groups enter: commutators for
@@ -7582,13 +7121,6 @@ components of unbounded memory, and (UW) when the diagonal product acts reducibl
 \end{remark}
 
 \subsection{One structured side}\label{tg:sec:onestr}
-
-\SRC{v1.9.1, seat N4 (2026-12-03). The statement is that of the GPT-side research record \texttt{joint\_cells\_chen\_transfer.tex} (2026-12-03),
-Corollary ``A structured companion in another base'', and the example below is the one given there. Seat N3 (second reading of v1.9) compared
-that record with \S\ref{tg:sec:ass}, judged the statement correct (the proof of \cite[Proposition~21.24]{II} does not use the prime factors of
-$Q$), checked the example numerically (\texttt{n3\_numerics.py}, part~E) and proposed the inclusion. The record sifts the union of all cells at
-once and treats thin cells directly; here the proof is written by pieces, as a list of changes in the proof of
-Proposition~\ref{tg:prp:class}. Written by N4; light-read by seat N6 on 2026-12-03 (verdict: all pass).}
 
 In Theorem~\ref{tg:thm:main} the common base and the window bounds serve one term only, the product of the two uniform parts. In this
 subsection one of the two conditions has no uniform part. Then that term is absent, and what remains is the one-sided theory of
@@ -7704,26 +7236,7 @@ $\mathfrak S_6(N)\,\nu_N(3)=2\mathfrak S(N)$. Hence, for $\epsilon=\pm1$, $d\in\
 \end{multline*}
 and likewise with $t(N-p)=\epsilon$ and the leading ternary digit of $p$.
 
-%%% >>> begin dense mixing for general automatic sequences (v1.6, seat D13A1)
 \subsection{Dense mixing for general automatic sequences}\label{tg:sec:dense}
-
-\SRC{New in v1.6 (seat D13A1, 2026-12-05). Sources: the research notes of seat GA3 (\texttt{agents/GA3\_dense\_MW/GA3\_notes.tex}, md5 c0a497c4:
-Theorems~A, A$_{\rm chg}$, state splitting, moved windows, (RD), the decomposition below a stretch), cold-read by seat GV1 (no error, about 87\%;
-patches P1--P7); of seat GA4 (\texttt{agents/GA4\_thmB\_completion/GA4\_notes.tex}, md5 5fd9dc8e: Theorem~B, Proposition~T above the mask for automatic $L$,
-the full-period and cut-window lemmas, the anchored theorem, (RD) for finite memory, the examples), cold-read by seat GV3 (no error, about 80\%; patches
-G1--G6); of seat GA5 (\texttt{agents/GA5\_nonabelian\_D4/GA5\_notes.tex}, md5 82d7b1e7: the reducible $D_4$ pair, Lemma~P, the two selections), cold-read by
-seat GV5 (no error, about 75\%; patches H1--H6). All patches are carried out here; the item-by-item list is in the report of seat D13A1. The citations of
-the research records [dense], [anchored], [selection] in the notes are replaced by \S\ref{ts:sec:dense} of this paper (Lemmas~\ref{ts:lmm:levE},
-\ref{ts:lmm:clip}, \ref{ts:lmm:full}, \ref{ts:lmm:select}, Propositions~\ref{ts:prp:bandE}, \ref{ts:prp:anchor}, the proof of Theorem~\ref{ts:thm:dense}).
-Written differently by D13A1: the reading end data are $\iota$ and the intermediate data $\upsilon$ (GV1 P5); the explicit forms at the exponent $e$ are
-Propositions~\ref{tg:prp:bandII}, \ref{tg:prp:bandI} (GV1 P7, GV3 G6); the projected runs are indexed by a set $\mathfrak U$ of runs (GA5: $\tau$) and the
-$D_4$ eigen-characters are written as digit weights; the uniform components of the $D_4$ example are $\chi_2,\chi_3,\varrho$ ($\chi_1\circ\lambda=(-1)^n$ is
-periodic, so GA5's sixteen pairs are nine); the hand proofs of (K) for $\varrho$ and of the run tests replace GA5's machine checks
-(\texttt{d4\_RT.py}); GA5's Proposition~8.1 (irreducible case) is not taken over; the general finite-memory case is Conjecture~\ref{tg:conj:iso}. v1.6.0 was cold-read as
-written by seats E17 (\S\S\ref{tg:sec:dense}--\ref{tg:sec:stretch}), E18 (\S\S\ref{tg:sec:autL}--\ref{tg:sec:anch}) and E15 (\S\ref{tg:sec:iso}): no
-mathematical error; v1.6.1 (seat D14) carries out their corrections, among them the exponent at the end of the proof of Proposition~\ref{tg:prp:bandII},
-the case $t=0$ in the proof of Proposition~\ref{tg:prp:ImaskZaut}, the steps of the proof of Theorem~\ref{tg:thm:anchaut} renamed Step~0--8 (the table
-keeps B1--B18), and $k_1'$ in the proof of Lemma~\ref{tg:lmm:Ucost}.}
 
 In Theorem~\ref{tg:thm:main}(c) the mixing positions of $N$ must be dense in every interval of length $\eta^2K$ above $\eta^2K$, for a very small $\eta$,
 and the exceptional set $\cE_\eta$ has $\ll X^{1-\eta^2/3}$ elements up to $X$. For digit sums a fixed proportion of mixing positions in a band just
@@ -7928,8 +7441,9 @@ $N\in\cE_\eta$. At the $N$ with $o(K)$ mixing positions, among them the powers o
 nothing; there the digit boxes of \S\ref{tg:sec:sparse} apply. For conditions given by tables they give the lower bound whenever the integer count of the
 prescribed classes is not too small (Theorem~\ref{tg:thm:sparse}), and for the lag conditions in base~$2$ under the coprimality of
 Corollary~\ref{tg:cor:lagsall}, in particular for the parities of any finite set of lags and for the Rudin--Shapiro pair $(r,r)$, every large even $N$ is
-covered (Corollaries~\ref{tg:cor:lagsall} and~\ref{tg:cor:RSrr}). For conditions given by tables, what remains open is the support: whether the integer count of the
-prescribed classes is $0$ or of the order of $N$ (Problem~\ref{op:two}(iv)).
+covered (Corollaries~\ref{tg:cor:lagsall} and~\ref{tg:cor:RSrr}). For conditions given by tables with values in finite abelian groups the support question is settled in the form of a dichotomy: the integer count of the
+prescribed classes is $0$ or of the order of $N$ (Theorem~\ref{tg:thm:fmsupp}), and every large even $N$ at which it is not $0$ is covered
+(Corollary~\ref{tg:cor:fmall}); what remains is the list of the attained classes (Problem~\ref{op:two}(iv)).
 \item[(b)] \emph{The comparator.} For the pair of Theorem~\ref{tg:thm:comp} the band holds with changes (Theorem~\ref{tg:thm:denseAchg}). A dense criterion with
 changes would need the decomposition below a stretch with few changes, whose runs include repdigits $\gamma\cdots\gamma$ of the comparator digit; this is not
 done. If both components are not memoryless, (CW) itself is open (Problem~\ref{op:two}(i)).
@@ -8740,12 +8254,6 @@ B18 & $Q_I=2^{20}qN^{1-(\delta+\Delta_1)/2}$ with $\Delta_1=\delta-\xi_0$ & Lemm
 \end{longtable}
 \end{center}
 
-\INT{\textsf{[Table~\ref{tg:tab:par} was checked in exact rational arithmetic by seat GA4 (\texttt{check\_params\_B.py}) for
-$e\in\{\delta/100,\delta/200,\delta/1000,10^{-6},10^{-9}\}$, $s/r_*\in\{\frac12,\frac1{10},\frac1{1000}\}$ and both ends of $k_1$, and re-run by seat GV3; GV3 hand-checked
-B6, B8--B12, B14, B17. Lemma~\ref{tg:lmm:blockaut} and the segment product of Proposition~\ref{tg:prp:costaut} were checked exactly by GA4
-(\texttt{check\_block\_aut.py}: random extensions with states and unitary matrix labels, $q\le5$, errors $\le9\cdot10^{-16}$); the state splitting and the moved
-window values by GA3 (\texttt{check\_split.py}) and GV1 (\texttt{gv1\_check.py}).]}}
-
 \begin{proof}[Proof of Theorem~\ref{tg:thm:denseB}]
 We follow the proof of Theorem~\ref{ts:thm:dense}. Let $s_0>0$, $e=\min(\delta/100,s_0/40)$, $c_0=4e$, $\xi_0=8e$, let $u,R_{\rm I},J_{\rm I},r_*$ be as before
 Lemma~\ref{tg:lmm:clipaut}, and $\sigma_1(\cdot)$ as in Theorem~\ref{tg:thm:anchaut}. Apply Lemma~\ref{ts:lmm:select} with $a_s=4e$, $b_s=1-\delta/2$, $d_s=1-5e$,
@@ -9210,14 +8718,6 @@ $\Sigma_{c_1,c_2}(N)=\frac1{16}\mathcal B(N)+o(N/\log^2N)$. For $N=3^K-1$ the di
 $p$, i.e.\ $\chi_2(\lambda(p))\chi_2(\lambda(N-p))=(-1)^{K-1}$; and $\chi_2$ takes each sign on two elements of $D_4^{\rm odd}$.
 \end{proof}
 
-\INT{\textsf{[Numerical checks. Seat GA5 (\texttt{d4\_split.py}, exact): the lines and characters of Lemma~\ref{tg:lmm:D4data}, the invariant pairs of lines (exactly
-$\langle v_0,v_3\rangle,\langle v_1,v_2\rangle$), $K_{\rm I},K_{\rm II}$ of order $2$; \texttt{d4\_runs.py}: $T(G_S)$ linear (regime D) and quadratic (carry), $G=G_S+G_U$ exactly,
-the full $\ell^1$-norm of the run functions about $\frac12q^{m/2}$; \texttt{lemmaP\_check*.py}: Lemma~\ref{tg:lmm:P} on two-run windows. Seat GV5 re-ran \texttt{d4\_split.py},
-\texttt{d4\_RT.py} (identical output) and checked with its own \texttt{gv5\_check.py}: the twelve run transfers commute with the projections exactly, the insertion points
-do not matter (error $0$), the $S$-part in regime D is $\e(3w/4)$, $\e(w/4)$ to $2\cdot10^{-13}$, and the $U$-terms of Lemma~\ref{tg:lmm:P} decay. Seat D13A1
-(\texttt{checks/d4\_hand.py}, \texttt{d4\_hand2.py}): the eigenvalues, the O$\to$D images and the witnesses used in Proposition~\ref{tg:prp:D4iso}(c) and Lemma~\ref{tg:lmm:D4K},
-exactly.]}}
-
 \begin{conjecture}[reducible pairs with states]\label{tg:conj:iso}
 Every pair of uniform components with stateless or finite-memory extensions satisfies (UW), (RD), or an analogue of (RD$^{\rm iso}$) in which the projections act on the blocks
 $\bigoplus_sV$ of the state spaces; and Theorem~\ref{tg:thm:Biso} holds for such pairs. For stateless pairs with $\Pi|_{D_\mu}$ irreducible, the proof of
@@ -9226,33 +8726,7 @@ Proposition~\ref{tg:prp:RT}(c) shows that a pair without (UW) has a diagonal pro
 $\Pi(\varsigma D_\mu)$ on which the restricted run-test groups act trivially, with $U_{q-1}$ its complement.
 \end{conjecture}
 
-%%% <<< end dense mixing for general automatic sequences (v1.6, seat D13A1)
-%%% >>> begin D13A2 fragment (IV v1.6: sparse mixing, the support of lag conditions, every even target)
 \subsection{Sparse mixing, the support of the conditions, and every even target}\label{tg:sec:sparse}
-
-\SRC{v1.6 draft, seat D13A2 (2026-12-05). Theorems~\ref{tg:thm:spboxes} and~\ref{tg:thm:sparse}, Lemmas~\ref{tg:lmm:spcount}--\ref{tg:lmm:spequid}
-and~\ref{tg:lmm:sptwist}: seat GA2 (\texttt{agents/GA2\_abelian\_boxes/GA2\_notes.tex}, Lemma~1.1, Lemma~1.2, Theorem~2.3(i),(iv), Lemmas~3.1--3.5,
-Proposition~4.1, Theorems~5.1, 6.1), cold-read by GV2 (85--95\%); Theorem~\ref{tg:thm:sparse} is upgraded from the hypothesis $\#^G_N\ge\kappa N$
-to the relative mass $D_c\ge N^{1-\theta_*}$ by the exponential tail of the GPT-side record \texttt{multirun\_finite\_memory\_chen.tex} (v1.93, (7)--(8),
-cold-read by GC2, 85\%), and Theorem~\ref{tg:thm:spboxes} is stated per residue class with $D_w$ in place of $M_w$, so that its errors are relative.
-Theorem~\ref{tg:thm:splocked} and Corollaries~\ref{tg:cor:sptriv}, \ref{tg:cor:spaff}, Proposition~\ref{tg:prp:RSinv}, Remark~\ref{tg:rmk:RS2k}:
-seat GV2 (\texttt{agents/GV2\_GA2\_coldread/GV2\_notes.tex}, Theorem~3.1, Corollary~3.2, Theorem~4.1, Corollary~4.2, Propositions~5.1, 5.2,
-Corollary~5.3), cold-read by GV4; GV4's corrections are carried out: the sign of the carry identity in Corollary~\ref{tg:cor:spaff}(a) and the zero set
-in~(c); the cases $a\in\{0,1\}$ and the position of the second flip in Proposition~\ref{tg:prp:RSinv}; GV2's Remark~3.4 (the pair $(r,t)$, which satisfies
-(UW)) is not used; ``$N/8$ at $N=2^k$'' only for even $k$ (Remark~\ref{tg:rmk:RS2k}). The input of Proposition~\ref{ts:prp:B} replaces the citation of
-the seat notes B3G8. Theorems~\ref{tg:thm:support}, \ref{tg:thm:suppow}, Corollaries~\ref{tg:cor:supmod}, \ref{tg:cor:supthr}, \ref{tg:cor:lagsall}:
-the GPT-side record \texttt{all\_binary\_lag\_parities\_chen.tex} (Theorems~1, 2, Corollary ``moduli'', Theorem ``power'', Corollary ``threshold'';
-md5 080567d5), cold-read by GC2 (\texttt{agents/GC2\_lags\_coldread/REPORT.md}: no error, 85--95\%). GC2's patches: GAP-1, the single pair in
-Lemma~\ref{tg:lmm:HN}(i) and Proposition~\ref{tg:prp:inputs}, is Lemma~\ref{tg:lmm:crosssplit} with Step~0 of the proof of
-Theorem~\ref{tg:thm:anchaut} (D13A2's lemma ``one pair at a time'' duplicated it and was dropped in the merge, seat D13C); GAP-2, the polynomial factor in the $U^2$ bound is removed
-(Lemma~\ref{tg:lmm:supfour}: a sum over $2^{2L}$ kept data); GC2's two supplements are Remark~\ref{tg:rmk:supmod}(ii),(iii). The dense range uses
-Theorem~\ref{tg:thm:denseB} and Proposition~\ref{tg:prp:RD}, not the GPT-side dense record; the latter is mentioned in
-Remark~\ref{tg:rmk:spdense} only as an independent route, without its name. The search behind the table after Theorem~\ref{tg:thm:support} and
-Remark~\ref{tg:rmk:supmod}(ii) was run by GC2 (\texttt{state\_search.py}, \texttt{moduli\_search.py}) and independently by D13A2
-(\texttt{agents/D13A2\_v16\_sparse\_support/check\_d13a2.py}). v1.6.0 was cold-read as written by seat E14 (no error) and, for the proof of
-Corollary~\ref{tg:cor:lagsall} and the coordinating sentences, by seat E19; v1.6.1 (seat D14) carries out their corrections: the quantifier in
-Corollary~\ref{tg:cor:spaff}(c), the coprimality condition in the first paragraph, ``large'' at the powers of $2$, the constant in the proof of
-Theorem~\ref{tg:thm:sparse}(b), $T=T_n$ in the proof of Corollary~\ref{tg:cor:supmod}.}
 
 Theorems~\ref{tg:thm:denseA} and~\ref{tg:thm:denseB} need a positive proportion of mixing positions of $N$. Here we treat the targets with few mixing positions, for
 conditions given by tables with values in finite abelian groups, by the digit boxes of \S\S\ref{ts:sec:fourier}--\ref{ts:sec:B3}: the integer splittings
@@ -9260,7 +8734,8 @@ are covered by boxes with few prescribed digits on which the carries are fixed, 
 prime; as there, the major arcs use the generalized Riemann hypothesis for Dirichlet $L$-functions, now a theorem \cite{Alp}. This needs the integer splittings themselves, in the prescribed classes; for conditions on the digit correlations in base~$2$ we supply them for
 every large even $N$, for the parities and, under a coprimality condition on the moduli, for general moduli (Theorem~\ref{tg:thm:support},
 Corollary~\ref{tg:cor:supmod}), by a construction inside one terminal state. With Theorem~\ref{tg:thm:denseB} this gives the lower bound for every large
-even $N$ under this condition.
+even $N$ under this condition. For tables with values in finite abelian groups, whatever the moduli, the integer count is either $0$ or of the order of $N$
+(Theorem~\ref{tg:thm:fmsupp}), and the lower bound holds for every large even $N$ at which it is not $0$ (Corollary~\ref{tg:cor:fmall}, \S\ref{tg:sec:fmsupp}).
 
 \emph{Tables with values in a group.} Fix $q\ge2$ and $R\ge0$. A \emph{table} of memory $R$ with values in a finite abelian group $A$ is a map
 $\vartheta:[0,q)^{R+1}\to A$; the phase $s_\vartheta(w)\in A$ of a word $w$ and the complement $\vartheta^{\rm c}$ are defined as in
@@ -9315,7 +8790,8 @@ No condition relates the two tables: resonant pairs, which satisfy (MW) but not 
 set $\cE_\eta$, which contains every $N$ with $\mathrm{mix}(N)<\eta K/2$ (take the interval $[\lceil\eta^2K\rceil,K)$ in Definition~\ref{ts:def:E}), for instance
 $q^K$, $q^K-1$ and $q^K-q^s$ for large $K$. The hypothesis is the integer
 mass of the prescribed classes, and it is needed: by Remark~\ref{tg:rmk:runs}, for $q=2$, the lags $1,2$ and the modulus $7$, the powers of $2$ have
-$\#^G_N(\alpha)=0$ for $686$ classes. In~(a) the mass may be a power smaller than $N$. The record of a splitting fixes its carries, so on each box of the proof the
+$\#^G_N(\alpha)=0$ for $686$ classes. By Theorem~\ref{tg:thm:fmsupp}, $\#^G_N(\alpha)$ is either $0$ or of the order of $N$, so that (b) applies whenever it is
+not $0$. In~(a) the hypothesis is on the mass $D_c(N;\alpha)$ in $[cN,(1-c)N]$, which is allowed to be a power smaller than $N$. The record of a splitting fixes its carries, so on each box of the proof the
 two conditions are one table condition on the prime; for the Rudin--Shapiro pair $(r,r)$ this means that $r(x)r(N-x)$ is constant on each box. The
 supported classes are described for sparse $N$ by Theorem~\ref{tg:thm:splocked}, and for conditions on lag counts in base~$2$ by
 Theorems~\ref{tg:thm:support} and~\ref{tg:thm:suppow}.
@@ -9370,8 +8846,8 @@ for every $\alpha$ with $\#^G_N(\alpha)\ne0$ (Theorem~\ref{tg:thm:sparse}(b)).
 
 For instance $s_q(p)\equiv a_1\pmod{m_1}$ together with any stateless condition on $N-p$, such as the number of digits $d$ of $N-p$ modulo $m_2$, has the
 dichotomy on the sparse $N$, with this zero set. The zero set is that of the carry count: an interval $\mathcal C_W(N)$ that is too short, as in
-Theorem~\ref{ts:thm:D}(c). For general stateless tables $L_N$ is a vector-valued statistic of the digits of $x$ and of $x+h_N$ (Lemma~\ref{tg:lmm:spstateless}),
-and for tables with memory the dichotomy for sparse $N$ is open (Problem~\ref{op:two}(iv)).
+Theorem~\ref{ts:thm:D}(c). For general stateless tables $L_N$ is a vector-valued statistic of the digits of $x$ and of $x+h_N$ (Lemma~\ref{tg:lmm:spstateless});
+for general tables, stateless or with memory, the dichotomy holds for every large $N$ by Theorem~\ref{tg:thm:fmsupp}, without an explicit zero set.
 
 \emph{Lag conditions in base $2$.} From now on $q=2$. For a finite non-empty set $\mathcal J$ of positive integers let $s=|\mathcal J|$, $L=\max\mathcal J$
 and $R_{\mathcal J}(n)=(R_d(n))_{d\in\mathcal J}$, $R_d(n)=\sum_in_in_{i+d}$ for the binary digits $n_i$ of $n$. For $M\ge1$, an even $C\in[0,2^M)$ and an odd
@@ -9409,7 +8885,8 @@ $(1-2c)2^{-M_0-1}N$ odd $x\in[cN,(1-c)N]$ (with $N-x$ in place of $y$).
 Corollary~\ref{tg:cor:supmod} with $M_0=15$.
 \item[(iii)] It cannot be dropped: for $\mathcal J=\{1,2\}$ and $A_d=B_d=4$ ($r_1=r_2=2$), for every $M\ge5$ the word $C=0$ has no terminal state that
 carries all $4^4$ prescriptions; each state carries at most $128$ of them. All $4^4$ are attained at $N=2^K$, $K$ large, in different states
-(Corollary~\ref{tg:cor:supthr}). For the lags $1,\dots,L$ with $L\ge3$ and one modulus $m\ge3$ on both lists the word $C=0$ has no such state either.
+(Corollary~\ref{tg:cor:supthr}). For the lags $1,\dots,L$ with $L\ge3$ and one modulus $m\ge3$ on both lists the word $C=0$ has no such state either. The integer count itself is
+$0$ or $\gg N$ for all moduli (Theorem~\ref{tg:thm:fmsupp}).
 \end{itemize}
 \end{remark}
 
@@ -9455,13 +8932,16 @@ sufficiently large even $N$ satisfies
 \mathcal N(N)\ \ge\ (\Phi_2-\varepsilon)\,2v\,\e^{-\gamma}\,\mathfrak S(N)\,\frac{D_c(N)}{\log^2N}\ \gg\ \mathfrak S(N)\frac N{\log^2N};
 \]
 the same holds with the two lists exchanged. In particular, for every finite set $\mathcal J$ and all prescribed parities of $R_d(p)$ and of $R_d(N-p)$,
-$d\in\mathcal J$ ($m_{1,d}=m_{2,d}=2$, $r_d=1$), every large even $N$ is $p+P_2$ with these parities.
+$d\in\mathcal J$ ($m_{1,d}=m_{2,d}=2$, $r_d=1$), every large even $N$ is $p+P_2$ with these parities. Without a condition on the $r_d$, every sufficiently
+large even $N$ for which some odd $x\in(0,N)$ has $R_d(x)\equiv u_d$ and $R_d(N-x)\equiv v_d$ for all $d$ satisfies
+$\mathcal N(N)\gg_{\mathcal J,(m_{i,d})}\mathfrak S(N)N/\log^2N$, and likewise with the two lists exchanged.
 \end{corollary}
 
 In base $2$ this extends Corollary~\ref{tg:cor:lags}(i), where the $g_d$ are odd and pairwise coprime, to even $g_d$, and to the parities of any finite set of
 lags; the main term is in counting form. The pairs that fail (UW) are not excluded: for the parities they are the pairs $(\alpha,\alpha)$ of characters, and
-Corollary~\ref{tg:cor:lags}(ii) covers them only for $N\notin\cE_\eta$. For $\mathcal J=\{1,2\}$ and the modulus $7$ the corollary does not apply, and by
-Remark~\ref{tg:rmk:686} it fails at the powers of $2$.
+Corollary~\ref{tg:cor:lags}(ii) covers them only for $N\notin\cE_\eta$. For $\mathcal J=\{1,2\}$ and the modulus $7$ the coprimality fails, and by
+Remark~\ref{tg:rmk:686} the integer count is $0$ at the powers of $2$ for $686$ quadruples of classes; the last statement of the corollary applies to every quadruple attained at
+$N$, in particular to the other $1715$ at the large powers of $2$.
 
 \begin{corollary}[the Rudin--Shapiro pair $(r,r)$]\label{tg:cor:RSrr}
 Let $r(n)=(-1)^{R_1(n)}$ and $\xi,\xi'\in\{\pm1\}$, and for $0<c<\frac14$ let $D_c(N)$ be the number of odd $x\in[cN,(1-c)N]$ with $r(x)=\xi$ and
@@ -10072,6 +9552,9 @@ large $N$.
 
 The statement with the lists exchanged follows in the same way: Corollary~\ref{tg:cor:supmod} with the roles of the lists exchanged, and the exchanged forms of
 Theorems~\ref{tg:thm:sparse} and~\ref{tg:thm:denseB}.
+
+\emph{Without the coprimality.} Here $G=1$, and $\#^G_N(\alpha)$ for $\alpha=((u_d),(v_d))$ is the number of odd $x\in(0,N)$ with $R_d(x)\equiv u_d$ and
+$R_d(N-x)\equiv v_d$ for all $d$; so the last statement is Corollary~\ref{tg:cor:fmall} for $\vartheta_1,\vartheta_2$, with $\mathfrak S_{qG}(N)=\mathfrak S_2(N)=\mathfrak S(N)$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{tg:cor:RSrr}]
@@ -10110,21 +9593,383 @@ probability $\ge\frac13$, $\mathbb P(\mathcal S)\ge\frac16$, $|\mathcal S|\ge N/
 \emph{The last statement.} If no such run starts at a position $a\le K-8$, every maximal run of $N$ meets $[0,K-3]$ in at most $5$ positions, so at least $(K-2)/5$ runs meet
 $[0,K-3]$, and $N$ has at least $(K-2)/5-1=(K-7)/5$ changes $N_i\ne N_{i-1}$, $1\le i\le K-3$; in base $2$ these are mixing positions.
 \end{proof}
-%%% <<< end D13A2 fragment
 
+\subsection{The support of two table conditions}\label{tg:sec:fmsupp}
 
-%%% <<< end sec23_twogen
-%%% >>> begin sec_cb (v1.6: digit sums in several coprime bases; labels cb:)
+In this subsection $\vartheta_1,\vartheta_2$ are tables of memory at most $R$ in the base $q$ with values in finite abelian groups $A_1,A_2$ and
+$\vartheta_i(0,\dots,0)=0$, $a=f_{\vartheta_1}$, $b=f_{\vartheta_2}$, and $G$, $\#^G_N(\alpha)$ and $\mathcal N_\alpha(N)$ are as in \S\ref{tg:sec:sparse}. We show
+that the integer count of two prescribed classes is either $0$ or of the order of $N$, for every large $N$; with Theorems~\ref{tg:thm:sparse}
+and~\ref{tg:thm:denseB} this gives the lower bound for every large even $N$ at which this count is not $0$.
+
+\begin{theorem}[the support of two table conditions]\label{tg:thm:fmsupp}
+For $L\ge1$, $N\ge1$, a class $r\bmod L$ and $\alpha=(\alpha_1,\alpha_2)\in A_1\times A_2$ put
+\[
+S_{N,L}(r;\alpha)=\#\{0<x<N:\ x\equiv r\ (\mathrm{mod}\ L),\ a(x)=\alpha_1,\ b(N-x)=\alpha_2\}.
+\]
+There is $\kappa_L>0$, depending only on $q,\vartheta_1,\vartheta_2$ and $L$, such that for every $N$ that is sufficiently large in terms of
+$q,\vartheta_1,\vartheta_2$ and $L$, every class $r\bmod L$ and every $\alpha$, either $S_{N,L}(r;\alpha)=0$ or $S_{N,L}(r;\alpha)\ge\kappa_LN$. In particular, with $\kappa_*=\kappa_{qG}$, every sufficiently large even $N$ has
+$\#^G_N(\alpha)=0$ or $\#^G_N(\alpha)\ge\kappa_*N$, for every $\alpha$.
+\end{theorem}
+
+Indeed $(x(N-x),qG)=1$ depends only on $x\bmod qG$ and fails at $x=0$ and $x=N$, so $\#^G_N(\alpha)$ is the sum of the $S_{N,qG}(r;\alpha)$ over the classes
+$r$ with $(r(N-r),qG)=1$. The digits of $N$ are arbitrary, $N$ need not be even, and no condition relates the two tables: they may have memory, and the
+locked group $\Lambda_0$ of Theorem~\ref{tg:thm:splocked} may be non-trivial. This extends the dichotomy of Theorem~\ref{ts:thm:D}(b) for digit sums to
+all pairs of tables with values in finite abelian groups, so that for them the support question is settled; Problem~\ref{op:two}(iv) asks which classes are
+attained, and about non-abelian labels. The theorem says that every attained class has $\gg N$ splittings, not which classes are attained: for the
+lags $1,2$ and the modulus $4$ in base~$2$, where the construction in one terminal state fails (Remark~\ref{tg:rmk:supmod}(iii)), every class attained at a
+large $N$ has $\gg N$ splittings, but the classes attained at a general even $N$ are not determined. They are determined for digit sums (Theorem~\ref{ts:thm:D}(c)), for the
+sparse $N$ when $\Lambda_0$ is trivial or the tables are stateless with an affine side (Corollaries~\ref{tg:cor:sptriv} and~\ref{tg:cor:spaff}), and for the
+lags at the powers of $2$ (Theorem~\ref{tg:thm:suppow}).
+
+\begin{corollary}[every even target for tables]\label{tg:cor:fmall}
+Let $\vartheta_1,\vartheta_2$ be tables of memory at most $R$ in a base $q$ with values in finite abelian groups $A_1,A_2$ and $\vartheta_i(0,\dots,0)=0$,
+let $a=f_{\vartheta_1}$, $b=f_{\vartheta_2}$, and let $G$, $\#^G_N(\alpha)$ and $\mathcal N_\alpha(N)$ be as in \S\ref{tg:sec:sparse}. There are
+$\kappa_*,c_*>0$, depending only on $q,\vartheta_1,\vartheta_2$, such that every sufficiently large even $N$ satisfies, for every $\alpha\in A_1\times A_2$,
+either $\#^G_N(\alpha)=0$, or $\#^G_N(\alpha)\ge\kappa_*N$ and
+\[
+\mathcal N_\alpha(N)\ \ge\ c_*\,\mathfrak S_{qG}(N)\,\frac N{\log^2N}.
+\]
+The same holds with the two conditions exchanged, $a(N-p)=\alpha_1$ and $b(p)=\alpha_2$. The threshold for $N$ depends only on $q,\vartheta_1,\vartheta_2$,
+and it is ineffective. No window hypothesis enters.
+\end{corollary}
+
+The proof gives Chen's main term in counting form, as in Theorem~\ref{ts:thm:B3} for digit sums: for every $\varepsilon>0$ every sufficiently large even $N$
+satisfies, for every $\alpha$,
+\[
+\mathcal N_\alpha(N)\ \ge\ (\Phi_2-\varepsilon)\,v\,\e^{-\gamma}\,\mathfrak S_{qG}(N)\,\frac{qG}{\varphi(qG)}\,\frac{\#^G_N(\alpha)}{\log^2N},
+\]
+by Theorem~\ref{tg:thm:sparse}(b) for the $N$ with few mixing positions, and by \eqref{tg:eq:main}, in which here $\#^{(2)}_N=\#^G_N(\alpha)$, for the
+others. As everywhere in this paper, the major arcs use the generalized Riemann hypothesis for Dirichlet $L$-functions, now a theorem \cite{Alp}; so the
+corollary is unconditional. For instance, in base~$2$, every large even $N$ for which some odd $x\in(0,N)$ has $R_1(x)\equiv u_1$, $R_2(x)\equiv u_2$,
+$R_1(N-x)\equiv v_1$ and $R_2(N-x)\equiv v_2\pmod4$ is $p+P_2$ with these four congruences, with $\gg N/\log^2N$ representations, although the
+construction of Corollary~\ref{tg:cor:supmod} fails for these moduli; likewise for any finite set of lags with any moduli, for the Rudin--Shapiro
+sequence against any lag or digit-sum condition, and for vectors of such conditions.
+
+\begin{remark}[the local obstruction set of \cite{Root} for tables]\label{tg:rmk:fmroot}
+Take the conditions $a(n)=\alpha_1$ and $b(n)=\alpha_2$ in \cite[Conjecture~B]{Root}, with both summands prime, so that $R_2(N)=\mathcal N_\alpha(N)+O(1)$, and
+let $w$ be at least the largest prime factor of $qG$. As in Remark~\ref{ts:rmk:root}, $Z_N(w)\le\#^G_N(\alpha)$, as the primes of $qG$ are $\le w$; and if
+$\#^G_N(\alpha)\ne0$, the proof of Corollary~\ref{tg:cor:fmall} gives $\gg N/\log^2N$ primes $p$ for which $N-p$ has no prime factor below $N^{1/v}$
+(\cite[Lemma~9.1(a)]{II}), and these are counted by $Z_N(w)$; so $Z_N(w)\gg N/\log^2N$, which exceeds $N^{-\theta}F_N$. The data are
+non-degenerate in the sense of \cite[\S2.1]{Root} as soon as $\#^G_N(\alpha)\ne0$ for one $N$: by Theorem~\ref{tg:thm:fmsupp} with the zero table as the second
+table, each of the sets $\{a=\alpha_1\}$, $\{b=\alpha_2\}$ is empty or has a positive lower density. So for all large even $N$
+\[
+N\in\cE_\theta(w)\iff N\in\cE_0(w)\iff\#^G_N(\alpha)=0,
+\]
+and on the complement $R_2(N)\gg\mathfrak S_{qG}(N)N/\log^2N\gg_wM_w(N)$, as $\mathfrak S^{\{1,2\}}_w(N)\le\mathfrak S(N)/(2C_2)\le\mathfrak S_{qG}(N)/(2C_2)$.
+So Corollary~\ref{tg:cor:fmall} is grade (B3) of \cite[Conjecture~B]{Root} for every pair of conditions given by tables of finite memory with values in
+finite abelian groups in one base, with a constant depending on the tables and on $w$. The obstruction set is $q$-automatic \cite[Lemma~2.3(b)]{Root}; directly,
+whether $\#^G_N(\alpha)=0$ is decided by a finite automaton that reads the digits of $N$ from the lowest one and guesses those of $x$, with the carry, the
+last $R$ digits of $x$ and of $N-x$, the two partial values and the partial digit sums of $x$ and of $N-x$ modulo $G$ as its states. Unlike
+Theorem~\ref{ts:thm:D}(c) for digit sums, Theorem~\ref{tg:thm:fmsupp} does not describe this set (Problem~\ref{op:two}(iv)). Representations with
+$\#^G_N(\alpha)=0$ in which $N-p$ has a prime factor dividing $qG$ may exist; as in Remark~\ref{ts:rmk:root}, this is a problem of binary type.
+\end{remark}
+
+\emph{The proof.} For $N$ with many mixing positions the reflection criterion gives the count directly: the characters of the two conditions that are
+linear up to boundary are constant on a progression with a fixed difference, and the others are small against it by Theorem~\ref{tg:thm:fm}(ii). For the
+other $N$ we start from one splitting $N=x+y$ in the class and modify it. In a run of $N$ of the digit $q-1$ (resp.\ $0$) the carry of $x+y$ into a position
+is $0$ or $1$. If it is $0$ (resp.\ $1$), the two digits add up to $q-1$ and the carry into the next position is the same: the carry is \emph{stable}. If it is
+$1$ (resp.\ $0$), either both digits are $q-1$ (resp.\ $0$) and the carry stays, or they add up to $q-2$ (resp.\ $q$) and the carry becomes stable. So a run
+may begin with a long stretch on which both summands have the digit of the run; at its end the carry changes the upper part of one summand, and the
+table values see this change only through a signature in a fixed finite group. Lemma~\ref{tg:lmm:fmrep} replaces a long stretch of this kind by a bounded
+one followed by complementary digits, keeping both values and the residue modulo $q-1$. On complementary digits, $x_j+y_j=q-1$, both values are read along
+one finite graph, and Lemma~\ref{tg:lmm:fmfill} refills long complementary blocks in many ways with the same values.
+
+\emph{Complementary blocks.} Put $\mathsf H=A_1\times A_2\times\Z/(q-1)$. Let $\mathcal G$ be the directed graph whose vertices are the words
+$u=(u_1,\dots,u_R)\in[0,q)^R$ (one vertex if $R=0$), with an edge from $u$ to $(e,u_1,\dots,u_{R-1})$ for each digit $e$, with the label
+\[
+\lambda(u,e)=\bigl(\vartheta_1(e,u_1,\dots,u_R),\ \vartheta_2(q-1-e,q-1-u_1,\dots,q-1-u_R),\ e\bmod(q-1)\bigr)\in\mathsf H .
+\]
+These are the transitions of Definition~\ref{tg:def:fm}(c): a walk reads digits from the top down, and its label $\lambda(P)$ is the sum of the labels of its
+edges. For a digit $c$ let $\lambda_c=\lambda(c^R,c)$ be the label of the loop at the constant word $c^R$, and call $\lambda(P)-|P|\lambda_c$ the
+\emph{$c$-normalised label} of a walk $P$ of length $|P|$. From every vertex every vertex is reached by a walk of length $R$.
+
+\begin{lemma}[complementary blocks]\label{tg:lmm:fmfill}
+\begin{itemize}
+\item[(a)] The $(q-1)$-normalised labels of the closed walks at $(q-1)^R$ form a subgroup $\mathsf H_0$ of $\mathsf H$, and the $0$-normalised labels of the
+closed walks at $0^R$ form the same subgroup. In particular $\lambda_0-\lambda_{q-1}\in\mathsf H_0$.
+\item[(b)] For vertices $u,v$ the $(q-1)$-normalised labels of the walks from $u$ to $v$ form a coset $\mathsf H(u,v)$ of $\mathsf H_0$, and
+$\mathsf H(u,v)+\mathsf H(v,v')=\mathsf H(u,v')$.
+\item[(c)] There is $C_0$, depending only on $q,\vartheta_1,\vartheta_2$, such that for every $m\ge C_0$ and all vertices $u,v$ every element of $\mathsf H(u,v)$
+is the $(q-1)$-normalised label of a walk of length $m$ from $u$ to $v$, and every element of $\mathsf H_0$ is the $0$-normalised label of a closed walk of
+length $m$ at $0^R$.
+\item[(d)] Let $x+y=N$ with $x,y\ge0$, and let $j_1<j_2$ with $j_2-j_1\ge C_0+2R$ and $x_j+y_j=q-1$ for $j_1\le j<j_2$. Then at least
+$q^{j_2-j_1-2R-C_0}$ integers $x'$ with $x'_j=x_j$ for $j\notin[j_1+R,j_2-R)$ satisfy, with $y'=N-x'$: $y'_j=q-1-x'_j$ for $j_1\le j<j_2$, $y'_j=y_j$ for
+$j\notin[j_1+R,j_2-R)$, $a(x')=a(x)$, $b(y')=b(y)$ and $x'\equiv x\pmod{q-1}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Write $s_+=(q-1)^R$, $s_0=0^R$, and $\nu(P)$ for the $(q-1)$-normalised label; it is additive under concatenation.
+
+(a) The closed walks at $s_+$ are closed under concatenation, and the empty walk has $\nu=0$; so their labels form a submonoid of the finite group
+$\mathsf H$, hence a subgroup $\mathsf H_0$. Fix walks $\sigma$ from $s_+$ to $s_0$ and $\tau$ from $s_0$ to $s_+$. For a closed walk $P$ at $s_0$, the walks
+$\sigma P\tau$ and $\sigma\tau$ are closed at $s_+$, and the difference of their labels $\nu$ is $\lambda(P)-|P|\lambda_{q-1}\in\mathsf H_0$. For the loop at $s_0$
+this gives $\lambda_0-\lambda_{q-1}\in\mathsf H_0$, and then $\lambda(P)-|P|\lambda_0=\bigl(\lambda(P)-|P|\lambda_{q-1}\bigr)-|P|(\lambda_0-\lambda_{q-1})\in\mathsf H_0$.
+So the $0$-normalised labels of the closed walks at $s_0$ lie in $\mathsf H_0$; exchanging the roles of $s_+$ and $s_0$ gives the converse.
+
+(b) Fix walks $\alpha_u$ from $s_+$ to $u$, $\beta_v$ from $v$ to $s_+$, $\gamma_u$ from $u$ to $s_+$ and $\delta_v$ from $s_+$ to $v$. For a walk $P$ from $u$ to $v$,
+$\alpha_uP\beta_v$ is closed at $s_+$, so $\nu(P)\in-\nu(\alpha_u)-\nu(\beta_v)+\mathsf H_0$; and the walks $\gamma_uQ\delta_v$, $Q$ closed at $s_+$, have the
+labels $\nu(\gamma_u)+\nu(\delta_v)+\mathsf H_0$. These are two cosets of $\mathsf H_0$, the second contained in the first, so they are equal. Concatenation gives
+$\mathsf H(u,v)+\mathsf H(v,v')\subseteq\mathsf H(u,v')$, and both sides are cosets.
+
+(c) For all $u,v$ and $h\in\mathsf H(u,v)$ choose, by (b), a walk $\gamma_uQ\delta_v$ with $\nu=h$; it passes through $s_+$. For $h\in\mathsf H_0$ choose, by (a), a
+closed walk at $s_0$ with $0$-normalised label $h$. Let $C_0$ be the largest length of these finitely many walks. Inserting the loop at $s_+$, of label
+$\nu=0$, at a visit to $s_+$, resp.\ the loop at $s_0$, of $0$-normalised label $0$, gives walks of every length $m\ge C_0$ with the same normalised labels.
+
+(d) Let $m=j_2-j_1-2R$, let $u=(x_{j_2-R},\dots,x_{j_2-1})$ and $v=(x_{j_1+R},\dots,x_{j_1+2R-1})$, and let $P$ be the walk from $u$ to $v$ that reads the digits
+of $x$ on $[j_1+R,j_2-R)$ from the top. Let $x'$ agree with $x$ outside $[j_1+R,j_2-R)$, and let $y''$ have the digits $q-1-x'_j$ on $[j_1,j_2)$ and those of
+$y$ elsewhere; the digit sums $x'_j+y''_j=x_j+y_j$ do not change, so $x'+y''=N$ and $y''=y'$. The windows of $x'$ and of $y'$ that may differ from those of $x$
+and of $y$ start in $[j_1,j_2-R)$; they lie in $[j_1,j_2)$, where the window of $y'$ is the complement of that of $x'$. Reading the digits of $x'$ from the
+position $j_2-R-1$ down to $j_1$ is a walk from $u$; if its part on $[j_1+R,j_2-R)$ is a walk $P'$ from $u$ to $v$, its last $R$ edges are those of $x$. So the
+changes of $a$, of $b$ and of $x\bmod(q-1)$ (as $q\equiv1\pmod{q-1}$) are the coordinates of $\lambda(P')-\lambda(P)$, and it suffices that $P'$ ends at $v$ and
+$\nu(P')=\nu(P)$. Choose the first $m-C_0$ digits of $P'$ arbitrarily, reaching a vertex $u'$; then $\nu(P)$ minus the label $\nu$ of this part lies in
+$\mathsf H(u,v)-\mathsf H(u,u')=\mathsf H(u',v)$, and by (c) it is the label $\nu$ of a walk of length $C_0$ from $u'$ to $v$. Different choices give different $x'$.
+\end{proof}
+
+\emph{Signatures.} For a table $\vartheta$ of memory at most $R$ with values in a finite abelian group and $\vartheta(0,\dots,0)=0$, a digit $e$ and an
+integer $Z\ge0$ let
+\[
+\mathsf T^e_\vartheta(Z)=\sum_{j\ge-R}\vartheta(w_j,\dots,w_{j+R}),\qquad w_j=e\ (j<0),\quad w_j=Z_j\ (j\ge0),
+\]
+with the digits $Z_j$ of $Z$, and $Z_j=0$ above its top; for $U\ge0$ let
+\[
+\mathsf C^e_\vartheta(U)=\sum_{j\ge-R}\bigl(\vartheta(w_j,\dots,w_{j+R})-\mathsf D_\vartheta\bigr),\qquad w_j=e\ (j<0),\quad w_j=q-1-U_j\ (j\ge0),
+\]
+with $\mathsf D_\vartheta=\vartheta(q-1,\dots,q-1)$; both sums are finite. For $Z\ge1$ the \emph{signature} of $Z$ is
+$\mathsf S_\vartheta(Z)=\mathsf T^{q-1}_\vartheta(Z-1)-\mathsf T^0_\vartheta(Z)$. If a word has the digit $e$ at the $R$ positions below $j_0$ and the digits of $Z$
+from $j_0$ on, the windows that start at $j\ge j_0-R$ contribute $\mathsf T^e_\vartheta(Z)$ to its phase; so $-\mathsf S_\vartheta(Z)$ is the change of this
+contribution when the carry out of a block of digits $q-1$ turns these digits into $0$ and $Z-1$ into $Z$. It lies in a fixed finite group, whatever the
+length of $Z$. For $i=1,2$ and every value of $\mathsf S_{\vartheta_i}$ fix the least $Z\ge1$ that attains it; let $Z_*$ be the largest of these $Z$,
+$m_0=K(Z_*)+R+1$ (so that every $V\le Z_*$ has at least $R+1$ digits $0$ at the top of its $m_0$-digit word), $o$ the least common multiple of the orders of
+$\mathsf D_{\vartheta_1}$ and $\mathsf D_{\vartheta_2}$, $C_0$ the larger of the constants of Lemma~\ref{tg:lmm:fmfill}(c) for the pairs $(\vartheta_1,\vartheta_2)$ and
+$(\vartheta_2,\vartheta_1)$, and $C_1=3R+o+m_0+C_0+1$.
+
+\begin{lemma}[a long common run of an extreme digit]\label{tg:lmm:fmrep}
+Let $x+y=N$ with $x,y>0$, $e\in\{0,q-1\}$ and $0\le h<t$ with $t-h\ge C_1$, and $x_j=y_j=e$ for $h\le j<t$; if $e=0$, suppose that
+$\lfloor x/q^t\rfloor+\lfloor y/q^t\rfloor\ge1$. Then there is a splitting $N=x'+y'$ with $x',y'>0$ such that:
+\begin{itemize}
+\item[(i)] $a(x')=a(x)$, $b(y')=b(y)$ and $x'\equiv x\pmod{q-1}$;
+\item[(ii)] $x'_j=x_j$ and $y'_j=y_j$ for $j<h$;
+\item[(iii)] $x'_j+y'_j=q-1$ for $h+C_1\le j<t$;
+\item[(iv)] if $x_t+y_t=q-2$ (for $e=q-1$), resp.\ $x_t+y_t=q$ (for $e=0$), then $x'_t+y'_t=q-1$, and $x'_j=x_j$, $y'_j=y_j$ for $j>t$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+The statement is symmetric in the two summands, with $\vartheta_1,\vartheta_2$ exchanged, as $x'\equiv x$ and $y'\equiv y\pmod{q-1}$ are equivalent; the
+constants are taken for both orders. Write $\mathsf T_i=\mathsf T_{\vartheta_i}$, and likewise $\mathsf C_i$, $\mathsf D_i$, $\mathsf S_i$.
+
+\emph{The case $e=q-1$.} Write $y=Eq^t-q^h+y_{\rm lo}$ with $0\le y_{\rm lo}<q^h$; so $E=\lfloor y/q^t\rfloor+1\ge1$. Choose $1\le F\le Z_*$ with
+$\mathsf S_2(F)=\mathsf S_2(E)$, and $i_0\in[h+R,h+R+o)$ with $o\mid t-i_0$, so that $(t-i_0)\mathsf D_2=0$. Put $x^\circ=x-Fq^{i_0}$ and $y^\circ=y+Fq^{i_0}$. As
+$x$ has the digits $q-1$ on $[i_0,t)$ and $F<q^{m_0-R-1}$, $x^\circ$ has on $[i_0,t)$ the digits $q-1-F_{j-i_0}$, which are $q-1$ from $i_0+m_0-R-1$ on, and
+agrees with $x$ elsewhere; and $y^\circ=Eq^t+(F-1)q^{i_0}+(q^{i_0}-q^h)+y_{\rm lo}$ has on $[i_0,t)$ the digits of $F-1$, which are $0$ from $i_0+m_0-R-1$ on,
+has $\lfloor y^\circ/q^t\rfloor=E$, and agrees with $y$ below $i_0$. The windows of $x$ that change start in $[i_0-R,t-R)$: before, they consist of digits
+$q-1$; after, they read the digits $q-1$ below $i_0$ and the complement of $F$; so $a(x^\circ)-a(x)=\mathsf C^{q-1}_1(F)$. For $y$, the windows that start in
+$[i_0-R,t-R)$ contribute $(t-i_0)\mathsf D_2=0$ before and $\mathsf T^{q-1}_2(F-1)$ after, and those that start at $j\ge t-R$ contribute
+$\mathsf T^{q-1}_2(E-1)$ before and $\mathsf T^0_2(E)$ after; so
+\[
+b(y^\circ)-b(y)=\mathsf T^{q-1}_2(F-1)-\mathsf S_2(E)=\mathsf T^{q-1}_2(F-1)-\mathsf S_2(F)=\mathsf T^0_2(F).
+\]
+So the changes of $a$, $b$ and $x\bmod(q-1)$ form the vector $\delta=(\mathsf C^{q-1}_1(F),\mathsf T^0_2(F),-F)\in\mathsf H$. This is the $(q-1)$-normalised label of
+the closed walk at $(q-1)^R$ that reads the $m_0$ digits $q-1-F_j$ and then $R$ digits $q-1$: its edges are the windows, starting at the relative positions
+$-R,\dots,m_0-1$, of the word with the digits $q-1$ outside $[0,m_0)$ and $q-1-F_j$ on $[0,m_0)$, against $\lambda_{q-1}=(\mathsf D_1,0,0)$, and on the second
+track they read the word with the digits of $F$ on $[0,m_0)$ and $0$ elsewhere. So $-\delta\in\mathsf H_0$.
+
+On $[i_0+m_0-R-1,t)$ the digits of $x^\circ$ are $q-1$ and those of $y^\circ$ are $0$. Let $i_2=i_0+m_0+R$; then $i_2+C_0+R<t$. Take a closed walk $P$ at
+$(q-1)^R$ of length $C_0$ with $(q-1)$-normalised label $-\delta$ (Lemma~\ref{tg:lmm:fmfill}(c)), let $x'$ have on $[i_2,i_2+C_0)$ the digits read along $P$
+(the first one at $i_2+C_0-1$) and agree with $x^\circ$ elsewhere, and $y'=N-x'$; as the digit sums do not change, $y'$ has on $[i_2,i_2+C_0)$ the digits
+$q-1-x'_j$ and agrees with $y^\circ$ elsewhere. The windows that start in $[i_2,i_2+C_0)$ are the edges of $P$, as the $R$ digits above $i_2+C_0$ are $q-1$;
+those that start in $[i_2-R,i_2)$ do not change, as the last $R$ digits of $P$ are $q-1$; before, all these windows read $q-1$ on $x^\circ$ and $0$ on
+$y^\circ$, with the label $\lambda_{q-1}$. So the change from $(x^\circ,y^\circ)$ to $(x',y')$ is $-\delta$, and (i) holds. (ii) holds as $i_0\ge h$, and (iii)
+as the positions in $[i_0+m_0-R-1,t)$ are complementary for $(x^\circ,y^\circ)$, also on $[i_2,i_2+C_0)$ for $(x',y')$, and $h+C_1\ge i_0+m_0$. The digit $q-1$
+of $x'$ at $t-1$ and $y'\ge Eq^t$ give $x',y'>0$. At and above $t$ only $y$ changes, by $q^t$: if $x_t+y_t=q-2$, then $y_t\le q-2$, $y'_t=y_t+1$ and $y'_j=y_j$
+for $j>t$, which is~(iv).
+
+\emph{The case $e=0$.} Exchanging the summands if necessary, we may suppose $E=\lfloor y/q^t\rfloor\ge1$; in the situation of (iv) this holds as it stands,
+since $y_t\ge1$. Write $y=Eq^t+y_{\rm lo}$ with $0\le y_{\rm lo}<q^h$. Choose $1\le V\le Z_*$ with $\mathsf S_2(V)=\mathsf S_2(E)$, put $F=q^{m_0}-V$, and choose
+$i_0$ as before. Put $x^\circ=x+Fq^{i_0}$ and $y^\circ=y-Fq^{i_0}$. Then $x^\circ$ has on $[i_0,i_0+m_0)$ the $m_0$ digits of $F$, the digits $0$ on
+$[i_0+m_0,t)$, and agrees with $x$ elsewhere; and $y^\circ=(E-1)q^t+\bigl((q^{t-i_0-m_0}-1)q^{m_0}+V\bigr)q^{i_0}+y_{\rm lo}$ has on $[i_0,i_0+m_0)$ the $m_0$
+digits of $V$, the complement of $F-1$ as an $m_0$-digit word, the digits $q-1$ on $[i_0+m_0,t)$, $\lfloor y^\circ/q^t\rfloor=E-1$, and agrees with $y$ below
+$i_0$. As above, $a(x^\circ)-a(x)=\mathsf T^0_1(F)$, and, the windows of $y$ that start in $[i_0-R,t-R)$ being $t-i_0$ in number,
+\[
+b(y^\circ)-b(y)=\mathsf C^0_2(F-1)+(t-i_0)\mathsf D_2+\mathsf T^{q-1}_2(E-1)-\mathsf T^0_2(E)=\mathsf C^0_2(F-1)+\mathsf S_2(V).
+\]
+As $m_0$-digit words, the complements of $F$ and of $F-1$ are $V-1$ and $V$, which have at least $R+1$ digits $0$ at the top. So in the words that define
+$\mathsf C^{q-1}_2(F)$ and $\mathsf C^0_2(F-1)$ the windows that start at $j\ge m_0-R-1$ are equal, and the others are the windows of $\mathsf T^{q-1}_2(V-1)$,
+resp.\ $\mathsf T^0_2(V)$, that start below $m_0-R-1$, the same number in both, the remaining windows of these two sums being $0$; hence
+$\mathsf C^{q-1}_2(F)-\mathsf C^0_2(F-1)=\mathsf S_2(V)$ and $b(y^\circ)-b(y)=\mathsf C^{q-1}_2(F)$. The changes form the vector
+$\delta=(\mathsf T^0_1(F),\mathsf C^{q-1}_2(F),F)$, the $0$-normalised label of the closed walk at $0^R$ that reads the $m_0$ digits of $F$ and then $R$ digits $0$,
+against $\lambda_0=(0,\mathsf D_2,0)$; so $-\delta\in\mathsf H_0$ by Lemma~\ref{tg:lmm:fmfill}(a). On $[i_0+m_0,t)$ the digits of $x^\circ$ are $0$ and those of
+$y^\circ$ are $q-1$; insert there, on $[i_2,i_2+C_0)$, a closed walk at $0^R$ of length $C_0$ with $0$-normalised label $-\delta$
+(Lemma~\ref{tg:lmm:fmfill}(c)), as above. This gives (i)--(iii). The digits of $F$ keep $x'>0$, and $y'$ has the digit $q-1$ at $t-1$. At and above $t$ only
+$y$ changes, by $-q^t$: if $x_t+y_t=q$, then $y_t\ge1$, $y'_t=y_t-1$ and $y'_j=y_j$ for $j>t$, which is~(iv).
+\end{proof}
+
+\begin{lemma}[linear characters of a table sequence]\label{tg:lmm:fmlin}
+Let $\vartheta$ be a table of memory at most $R$ with values in a finite abelian group $A$ and $\vartheta(0,\dots,0)=0$, let $G_A=\gcd(q-1,\exp A)$, and let
+$\Lambda$ be the group of the characters $\chi$ of $A$ for which $\chi\circ\vartheta$ is linear up to boundary, with the slopes $\lambda_\chi\in G_A^{-1}\Z/\Z$ of
+Lemma~\ref{tg:lmm:spchar}(a). There is $B\ge1$ such that $\chi(f_\vartheta(n))-\lambda_\chi n$ depends only on $n\bmod q^B$, for all $n\ge0$ and $\chi\in\Lambda$;
+in particular it does not depend on the number of digits of $n$. So $\chi(f_\vartheta(n))$ depends only on $n\bmod q^BG_A$, and for $\gamma\in A$ the function
+$|A|^{-1}\sum_{\chi\in\Lambda}\e(\chi(f_\vartheta(n)-\gamma))=\frac{|\Lambda|}{|A|}\mathbf1[f_\vartheta(n)-\gamma\in\Lambda^\perp]$ is periodic modulo $q^BG_A$.
+\end{lemma}
+
+\begin{proof}
+Let $\chi\in\Lambda$, with $(\lambda_\chi,b)$ as in Definition~\ref{tg:def:fm}(b) and $b\ge R$. For $n\ge0$ and $L\ge\max(2b,K(n)+b+R)$ the word $w=[n]_L$ has
+$\mathrm{hi}_b(w)=0$, and $s_{\chi\circ\vartheta}(w)=\chi(f_\vartheta(n))$, as the windows of $f_\vartheta(n)$ that start at $j\ge L-R$ read only digits $0$. So
+$\chi(f_\vartheta(n))-\lambda_\chi n=g_L(n\bmod q^b)$ for a function $g_L$ on $[0,q^b)$, and $n<q^b$ shows that $g_L(n)=\chi(f_\vartheta(n))-\lambda_\chi n$ does not
+depend on $L$. Take for $B$ the largest of these $b$ (Definition~\ref{tg:def:fm}(b) allows a larger $b$). The rest follows from $\lambda_\chi\in G_A^{-1}\Z/\Z$
+and the orthogonality relations on $\Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tg:thm:fmsupp}]
+If $L\mid L'$, every class modulo $L$ is a union of classes modulo $L'$, so the statement for $L'$ gives that for $L$. Let first $L=q(q-1)$; a class modulo
+$L$ fixes the lowest digit $x_0$ of $x$ and $x\bmod(q-1)$. Let $\Lambda_i$ be the group of Lemma~\ref{tg:lmm:fmlin} for $\vartheta_i$, $B\ge1$ a common value
+for $\vartheta_1$ and $\vartheta_2$, and $Q'=q^B(q-1)$; as $G_{A_i}\mid q-1$, $\chi_1(a(x))$ and $\chi_2(b(x))$ depend only on $x\bmod Q'$ for $\chi_i\in\Lambda_i$.
+Fix $N$, $\alpha$ and a class, and suppose that some $x^*$ is counted by $S_{N,L}(r;\alpha)$; let $K=K(N)$.
+
+\emph{Many mixing positions.} Let $I=\{0<x<N:\ x\equiv x^*\ (\mathrm{mod}\ Q')\}$, a set of elements of the class of $x^*$. By orthogonality the number of
+$x\in I$ with $a(x)=\alpha_1$ and $b(N-x)=\alpha_2$ is
+\[
+\frac1{|A_1||A_2|}\sum_{\chi_1,\chi_2}\e\bigl(-\chi_1(\alpha_1)-\chi_2(\alpha_2)\bigr)\sum_{x\in I}\e\bigl(\chi_1(a(x))+\chi_2(b(N-x))\bigr).
+\]
+For $(\chi_1,\chi_2)\in\Lambda_1\times\Lambda_2$ the inner summand is constant on $I$, equal to its value $\e(\chi_1(\alpha_1)+\chi_2(\alpha_2))$ at $x^*$; so these
+terms give $|\Lambda_1||\Lambda_2||I|/(|A_1||A_2|)\ge|I|/(|A_1||A_2|)$. For every other pair one of $\chi_1\circ\vartheta_1$, $\chi_2\circ\vartheta_2$ is not
+linear up to boundary. On $\Z/q^K$ let $F(w)=\e\bigl(\chi_1(a(w))+\chi_2(b((N-w)\bmod q^K))\bigr)$, with $w$ read in $[0,q^K)$; so $F(x)$ is the inner summand for
+$x\in I$. By Lemma~\ref{tg:lmm:fmkept}, $\e(\chi_1(a(w)))$ is the sum over $p'$ of the kept factors of $T_{\chi_1\circ\vartheta_1}$ with the kept data $(0^R,p')$, and
+likewise for $\chi_2$; so $F$ is a sum of $q^{2R}$ two-track kept functions $\Psi_c$ of $T_{\chi_1\circ\vartheta_1},T_{\chi_2\circ\vartheta_2}$ with $\rho=K$ and
+$c=N$, and Theorem~\ref{tg:thm:fm}(ii) with $k=2$ gives $\|F\|_{U^2(\Z/q^K)}\le q^{2R}C^{1/4}q^{-\eta\,\mathrm{mix}(N)/4}$. With the Fourier transform
+$\hat f(\xi)=q^{-K}\sum_wf(w)\e(-w\xi/q^K)$ on $\Z/q^K$, $\sum_\xi|\hat F(\xi)|^4=\|F\|^4_{U^2}$ and H\"older's inequality give
+\[
+\Bigl|q^{-K}\sum_{x\in I}F(x)\Bigr|\ \le\ \|F\|_{U^2(\Z/q^K)}\,\|\hat{\mathbf1}_I\|_{\ell^{4/3}}.
+\]
+$I$ is an arithmetic progression with the difference $Q'$ in $[0,q^K)$, and $\gcd(Q',q^K)=q^B$ for $K\ge B$. For the $q^B$ values of $\xi$ with
+$(q-1)\xi\equiv0\pmod{q^{K-B}}$ we use $|\hat{\mathbf1}_I(\xi)|\le1$; the other $\xi$ are $q^B$-to-one onto the non-zero classes $j\equiv(q-1)\xi\pmod{q^{K-B}}$,
+taken with $|j|\le q^{K-B}/2$, and the geometric series gives $|\hat{\mathbf1}_I(\xi)|\le q^{-B}/(2|j|)$. So
+$\|\hat{\mathbf1}_I\|^{4/3}_{\ell^{4/3}}\le q^B+2q^B\sum_{j\ge1}(2q^Bj)^{-4/3}\ll q^B$. As $|I|\ge N/Q'-1\ge q^K/(2qQ')$ for large $N$, there is $J_*$, depending only
+on $q,\vartheta_1,\vartheta_2$, such that for $\mathrm{mix}(N)\ge J_*$ the other pairs contribute at most half of $|I|/(|A_1||A_2|)$. Then
+$S_{N,L}(r;\alpha)\ge|I|/(2|A_1||A_2|)\ge N/(4Q'|A_1||A_2|)$ for large $N$.
+
+\emph{Few mixing positions.} Let $\mathrm{mix}(N)<J_*$, and let $\mathcal R$ be the set of the maximal intervals $[h_0,t_0)\subseteq[1,K)$ on which $N_j$ is
+constant, equal to $0$ or to $q-1$. The positions $1\le j<K$ outside them have $1\le N_j\le q-2$ and are mixing; a run with $h_0\ge2$ has a mixing position at
+$h_0-1$ (if $1\le N_{h_0-1}\le q-2$) or at $h_0$ (if $N_{h_0-1}$ is the other extreme digit), different runs giving different positions; so $|\mathcal R|\le J_*$,
+and fewer than $J_*$ positions of $[1,K)$ lie outside the runs. Start with $x=x^*$, $y=N-x^*$, and treat the runs in increasing order; let $[h_0,t_0)$ be the
+next run, of the digit $e$, and $(x,y)$ the current splitting. If the carry of $x+y$ into $h_0$ is stable, all positions of the run are complementary.
+Otherwise let $t\le t_0$ be largest with $x_j=y_j=e$ for $h_0\le j<t$; if $t<t_0$, then $x_t+y_t=q-2$, resp.\ $q$, and the positions in $(t,t_0)$ are
+complementary. If $t-h_0\ge C_1$, replace $(x,y)$ by the splitting of Lemma~\ref{tg:lmm:fmrep} for $h=h_0$ and this $t$. For $e=0$ its hypothesis holds: the run
+does not contain the top position $K-1$, as $N_{K-1}\ne0$, so $N\ge q^{K-1}\ge q^t$; if both quotients at $q^t$ were $0$, then $x,y<q^h$ and $N<2q^h\le q^t$. By
+Lemma~\ref{tg:lmm:fmrep}(ii)--(iv) the new splitting agrees with the old one below $h_0$ and, if $t<t_0$, on $(t,t_0)$, and all positions of $[h_0+C_1,t_0)$ are now
+complementary; this holds also if $t-h_0<C_1$. Later steps change no position below the next run. At the end we have $x+y=N$, $x,y>0$, with $x$ in the class of
+$x^*$ (its lowest digit is unchanged, and its residue by Lemma~\ref{tg:lmm:fmrep}(i)), $a(x)=\alpha_1$, $b(y)=\alpha_2$, and all positions complementary except at
+most $1+J_*+J_*C_1$: the position $0$, those outside the runs and those in the intervals $[h_0,h_0+C_1)$. Apply Lemma~\ref{tg:lmm:fmfill}(d) to each of the
+intervals $[h_0+C_1,t_0)$ of length at least $C_0+2R$; they are disjoint, and Lemma~\ref{tg:lmm:fmfill}(d) changes only the digits in $[j_1+R,j_2-R)$ and the
+windows inside $[j_1,j_2)$, so it can be applied to them one after the other, and the numbers of choices multiply. The positions outside these
+intervals number $\le1+J_*(1+C_1+C_0+2R)$, and each interval loses $2R+C_0$ free digits; so we obtain at least $q^{K-c_3}$ integers $x'$, with
+$c_3=1+J_*(1+C_1+2C_0+4R)$, all in the class of $x^*$ and with
+$a(x')=\alpha_1$, $b(N-x')=\alpha_2$; at most two of them are $0$ or $N$. So $S_{N,L}(r;\alpha)\ge q^{K-c_3}-2\ge q^{-c_3}N/2$ for large $N$.
+
+\emph{General $L$.} Write $L=L_1L_2$ with every prime factor of $L_1$ dividing $q$ and $(L_2,q)=1$, and choose $t\ge1$ with $L_1\mid q^t$ and $L_2\mid q^t-1$; then
+$L\mid q^t(q^t-1)$. Read in the base $q^t$, $t$ digits being grouped into one, a table $\vartheta$ of memory $R$ becomes the table $\vartheta^{(t)}$ of memory
+$\lceil R/t\rceil$ whose value on a window of digits in base $q^t$ is the sum of the values of $\vartheta$ on the $t$ windows in base $q$ that start in its lowest
+digit; then $f_{\vartheta^{(t)}}=f_\vartheta$ and $\vartheta^{(t)}(0,\dots,0)=0$. The case $L=q(q-1)$ in the base $q^t$, for $\vartheta^{(t)}_1,\vartheta^{(t)}_2$, gives
+the theorem for $q^t(q^t-1)$, hence for $L$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{tg:cor:fmall}]
+Let $\kappa_*$ be as in Theorem~\ref{tg:thm:fmsupp}, and $\rho'$ the constant of Theorem~\ref{tg:thm:sparse}(b) for $\kappa=\kappa_*$ and $\varepsilon=\Phi_2/2$.
+Let $N$ be large and even, and $\#^G_N(\alpha)\ne0$; so $\#^G_N(\alpha)\ge\kappa_*N$.
+
+If $\mathrm{mix}(N)\le\rho'K$, Theorem~\ref{tg:thm:sparse}(b) gives $\mathcal N_\alpha(N)\ge\frac{\Phi_2}2v\,\e^{-\gamma}\mathfrak S_{qG}(N)\kappa_*N/\log^2N$.
+
+Let $\mathrm{mix}(N)>\rho'K$. The sequences $a,b$ are $q$-automatic; let $q_0=q^{t_1}$ be the base of Lemma~\ref{tg:lmm:base}, and $\Lambda_i$, $B$ as in the proof of
+Theorem~\ref{tg:thm:fmsupp}. Take
+\[
+h^a_{\rm str}=|A_1|^{-1}\sum_{\chi\in\Lambda_1}\e(-\chi(\alpha_1))\,\e(\chi(a)),\qquad h^a_{\rm uni}=\mathbf1_{\{a=\alpha_1\}}-h^a_{\rm str},
+\]
+and likewise for $b$. By Lemma~\ref{tg:lmm:fmlin}, $h^a_{\rm str}$ is periodic modulo $q^BM_a$ with $M_a=\gcd(q-1,\exp A_1)$, prime to $q$; so (S) holds exactly,
+with the classes modulo $q^BM_a$, as for the classes modulo $Mq^R$ of Remark~\ref{tg:rmk:LC}(i). $h^a_{\rm uni}$ is a combination of the $f_{\chi\circ\vartheta_1}$,
+$\chi\notin\Lambda_1$, which we take as the uniform components, read through the extensions $T_{\chi\circ\vartheta_1}$ in the base $q_0$, $t_1$ digits being grouped
+into one (the remark after Lemma~\ref{tg:lmm:fmkept}). As in the proofs of Corollaries~\ref{tg:cor:Q8chen}, \ref{tg:cor:lags} and~\ref{tg:cor:lagsall}, the proofs
+of Theorems~\ref{tg:thm:main} and~\ref{tg:thm:denseB} use of the decomposition only (S) for the structured part, which is exact here, and the path expansion with
+the single-track kept-factor bounds for the uniform components; here the structured part is periodic, not constant, which (S) allows. The single-track bounds are
+Theorem~\ref{tg:thm:fm}(i) with the zero table of memory~$0$ as partner, as the tables $\chi\circ\vartheta_1$, $\chi\notin\Lambda_1$, are not linear up to boundary,
+and for the reflected kept factors they follow since $w\mapsto-1-w$ preserves the Gowers norms. Every pair of uniform components satisfies (MW) by
+Theorem~\ref{tg:thm:fm}(ii), and a pair that fails (UW) has a diagonal table that is linear up to boundary (Theorem~\ref{tg:thm:fm}(i)), hence satisfies (RD) by
+Proposition~\ref{tg:prp:RD}; both hold in the base $q_0$ (Corollary~\ref{tg:cor:denseex}(i)). So Theorem~\ref{tg:thm:denseB} applies, with $s_0=\rho'$ and the mixing
+positions counted in the base $q$: $\mathcal N_\alpha(N)\ge\Phi_2\Sigma(N)-o(N/\log^2N)$, where
+$\Sigma(N)=v\,\e^{-\gamma}\mathfrak S_{qM}(N)\frac W{\varphi(W)}\#^{(2)}_N/\log^2N$ with $M=\operatorname{lcm}(M_a,M_b)$ and $W=\operatorname{rad}(qM)$. Here
+$M=\operatorname{lcm}(\gcd(q-1,\exp A_1),\gcd(q-1,\exp A_2))=\gcd(q-1,\operatorname{lcm}(\exp A_1,\exp A_2))=G$, so $W=\operatorname{rad}(qG)$,
+$\frac W{\varphi(W)}=\frac{qG}{\varphi(qG)}$, $\mathfrak S_{qM}(N)=\mathfrak S_{qG}(N)$ and $\#^{(2)}_N=\#^G_N(\alpha)\ge\kappa_*N$; as $\mathfrak S_{qG}(N)\ge2C_2$, for large
+$N$ the $o$-term is at most half of $\Phi_2\Sigma(N)$, and $\mathcal N_\alpha(N)\ge\frac{\Phi_2}2v\,\e^{-\gamma}\mathfrak S_{qG}(N)\kappa_*N/\log^2N$. With
+$\varepsilon$ in place of $\Phi_2/2$ in both cases (and $\rho'$ taken for this $\varepsilon$) this gives the bound stated after the corollary.
+
+In both cases $\mathcal N_\alpha(N)\ge c_*\mathfrak S_{qG}(N)N/\log^2N$ with $c_*=\frac{\Phi_2}2v\,\e^{-\gamma}\kappa_*$.
+Theorems~\ref{tg:thm:sparse} and~\ref{tg:thm:denseB} hold with the conditions exchanged, with the same $\#^G_N(\alpha)$ ($x\mapsto N-x$).
+\end{proof}
+
+\begin{remark}[finite memory is needed]\label{tg:rmk:fmthin}
+The dichotomy of Theorem~\ref{tg:thm:fmsupp} does not extend to general one-dimensional uniform components, even when the underlying automaton has only two
+states, the labels lie in $\Z/3$, and both conditions are highly uniform on one track. Let $q\equiv5\pmod6$, $2\le s\le q-2$ and $S=\{0,\dots,s-1\}$. For a digit
+$e$ let $\delta_e$ be the map of the set of states $\{A,B\}$ that is the identity if $e\in S$, the constant map to $A$ if $s\le e\le q-2$, and the constant map to
+$B$ if $e=q-1$; let $\kappa_B(e)=0$, and $\kappa_A(e)=0$, $1$, $2$ for $e\in S$, $s\le e\le q-2$, $e=q-1$. Reading the digits of $n$ from the top, let $f(n)\in\Z/3$ be
+the sum of the labels $e+\kappa_h(e)$, $h$ the state before the digit $e$ is read, starting at $A$ and moving by $\delta_e$; and let $g(n)\in\Z/3$ be the sum of the labels
+$e-\kappa_h(q-1-e)$, $h$ again the state before $e$ is read, starting at $B$ and moving by $\delta_{q-1-e}$. A leading digit $0$ changes neither the state nor the value, so $f$ and $g$ are
+$q$-automatic, read by extensions with the two states $A,B$ and the group $\Z/3$.
+\begin{itemize}
+\item[(i)] Each value of $f$ and of $g$ has density $\frac13$; the non-trivial characters of $f$ and of $g$ are highly Gowers uniform \cite[Theorem~A]{BKM},
+and their kept factors have cyclic $U^2$-norms $\ll\theta^\rho$ on $\Z/q^\rho$, for some $\theta<1$.
+\item[(ii)] Neither $f$ nor $g$ is a table sequence of finite memory, also in a base $q^t$, even up to terms that depend only on the length and on boundedly many
+lowest and highest digits.
+\item[(iii)] Let $N_K=q^K-1$ and $\gamma=\log s/\log q$. For $3\mid K$ the number of $0<x<N_K$ with $f(x)=1$ and $g(N_K-x)=2$ is at most $s^K/3+1$. For every
+$W\ge1$, with $C$ the largest divisor of $W$ prime to $q$ and $t_C$ the order of $q$ modulo $C$, every sufficiently large $K$ divisible by $3t_C$ has
+$\gg_{q,s,W}N_K^\gamma$ such $x$ in $[N_K/(2q),(1-\frac1{2q})N_K]$ with $(x(N_K-x),qW)=1$.
+\end{itemize}
+So at the $N_K$ the integer count of the class $(1,2)$, also under any fixed coprimality condition, is positive and $O(N_K^\gamma)=o(N_K)$, and the
+exponents $\gamma$ are dense in $(0,1)$ ($s=\lfloor q^{\gamma_0}\rfloor$, $q\to\infty$). Moreover, for $3\mid K$,
+$\#\{p<N_K:\ \Omega(N_K-p)\le2,\ f(p)=1,\ g(N_K-p)=2\}\le s^K/3+1=o(N_K/\log^2N_K)$; so for such conditions a non-empty local support does not give
+Chen's lower bound. This contradicts none of the theorems above: the pairs $(\e(\ell f/3),\e(\ell g/3))$, $\ell=1,2$, fail (UW) (see below), and some pair must fail it,
+since otherwise Theorem~\ref{tg:thm:main}(b) and Remark~\ref{tg:rmk:LC}(i) would give $\#^{(2)}_{N_K}=\#^{\rm str}_{N_K}+o(N_K)\gg N_K$, the structured parts being
+the constants $\frac13$; and $N_K$ has no mixing position, so that Theorems~\ref{tg:thm:main}(b), (c), \ref{tg:thm:denseA} and~\ref{tg:thm:denseB} do not apply; Theorems~\ref{tg:thm:sparse}
+and~\ref{tg:thm:fmsupp} concern tables; and $\{N_K\}$ is power-sparse, as the exceptional set of Theorem~\ref{tg:thm:main}(a) may be. Nor does it contradict
+Remark~\ref{tg:rmk:LC}(i), which concerns the $N$ covered by those theorems.
+
+\emph{The identity.} For $0\le x\le N_K$ the $K$-digit words of $x$ and $N_K-x$ are complementary, so both automata are moved by the maps $\delta_{x_j}$ along
+the digits of $x$, the first from $A$ and the second from $B$. While no digit outside $S$ has been read, they stay at $A$ and $B$, and a digit $e$ adds
+$e+(q-1-e)=q-1$ to $f(x)+g(N_K-x)$; the first digit $e^*\notin S$ adds $q-1+\kappa_A(e^*)$, with $\kappa_A(e^*)\in\{1,2\}$, and moves both to the same state,
+after which they agree and every digit adds $q-1$. As $q-1\equiv1\pmod3$,
+\[
+f(x)+g(N_K-x)\equiv K+\kappa_A(e^*)\pmod3,
+\]
+with $\kappa_A(e^*)=0$ if all digits of $x$ lie in $S$, in which case $f(x)=s_q(x)$. So for $3\mid K$ the conditions $f(x)=1$ and $g(N_K-x)=2$ hold exactly when
+all digits of $x$ lie in $S$ and $s_q(x)\equiv1\pmod3$. The number of these $x$ is $\frac13\sum_{\ell=0}^2\e(-\ell/3)\bigl(\sum_{e<s}\e(\ell e/3)\bigr)^K\le s^K/3+1$,
+as the partial sums of the cube roots of unity have modulus at most $1$; this bounds the count of~(iii) and the number of primes above.
+
+\emph{The lower bound in (iii).} Let $x$ have the digit $1$ at the positions $0$ and $K-1$ and digits in $S$ elsewhere; then
+$x\in[N_K/(2q),(1-\frac1{2q})N_K]$, $x\equiv1$ and $N_K-x\equiv q-2\pmod q$, both prime to $q$ as $q$ is odd, and if $x\equiv1\pmod C$ and $t_C\mid K$, then
+$N_K-x\equiv-1\pmod C$; so $(x(N_K-x),qW)=1$. For a non-trivial character $(\lambda,\mu)$ of $\Z/C\times\Z/3$ the sum of $\e(\lambda x+\mu s_q(x))$ over the
+$s^{K-2}$ such words is a unimodular constant times $\prod_{j=1}^{K-2}\sum_{e\in S}\e((\lambda q^j+\mu)e)$. If $\lambda q^j+\mu$ and $\lambda q^{j+1}+\mu$ were both
+integers, then $(q-1)\lambda q^j\in\Z$ and $3\mu\in\Z$ would give $(q-1)\lambda,3\lambda\in\Z$, hence $\lambda,\mu\in\Z$, as $\gcd(q-1,3)=1$; so one of any two
+consecutive factors has modulus $\le\theta_0s$ with $\theta_0<1$, since $0,1\in S$. Hence the number of these words with $x\equiv1\pmod C$ and
+$s_q(x)\equiv1\pmod3$ is $\frac{s^{K-2}}{3C}(1+O(\theta_0^{K/2}))\gg_{q,s,W}N_K^\gamma$.
+
+\emph{(UW) fails.} For $c=q^\rho-1$, $\ell\in\{1,2\}$ and the kept data with the initial states $A$ for $f$ and $B$ for $g$, the sum over the final states of the
+two-track kept functions of $\e(\ell f/3)$ and $\e(\ell g/3)$ is, by the identity on $\rho$-digit words, $\Phi(w)=\e(\ell(\rho+\kappa_A(e^*(w)))/3)$. Its mean
+over $\Z/q^\rho$ tends to $\e(\ell\rho/3)\bigl((q-1-s)\e(\ell/3)+\e(2\ell/3)\bigr)/(q-s)$, of modulus $|q-1-s+\e(\ell/3)|/(q-s)\ge1/(q-s)$, as $q-1-s\ge1$;
+so one of the four two-track kept functions has all its Gowers norms $\ge1/(4(q-s))-o(1)$.
+
+\emph{(i) and (ii).} For a kept factor $\varphi$ of $\e(\ell f/3)$, $\ell\in\{1,2\}$, the sum $\sum_{w<q^\rho}\varphi(w)\e(\xi w)$ is an entry of a product of
+$2\times2$ matrices, one for each position $j$, whose largest column sum of moduli is at most $q-2+|1+\e(z_j)|$, $z_j=\ell/3+\xi q^j$, as the digits $0$ and $1$
+fix both states, with the labels $0$ and $1$. As $z_{j+1}-qz_j=-(q-1)\ell/3$ is at distance $\frac13$ from $\Z$, one of any two consecutive $z_j$ is at distance
+$\ge1/(3(q+1))$ from $\Z$. So the sum is $\ll(q\theta)^\rho$ uniformly in $\xi$ and in the kept data, for some $\theta<1$; this bounds the cyclic $U^2$-norm,
+and, cutting $[0,X)$ into aligned $q$-adic intervals, gives $\sum_{n<X}\e(\ell f(n)/3+\xi n)\ll X^{1-\eta}$ uniformly in $\xi$; so each value has density
+$\frac13$, the non-trivial characters are orthogonal to every periodic sequence, and \cite[Theorem~A]{BKM} applies. For $g$ the digits $q-2$, $q-1$ take the
+place of $0$, $1$. For (ii), the four words $1^L\,e_1\,0^l\,e_2\,1^L$ (top digit first), $e_1,e_2\in\{s,q-1\}$, have the values
+$2L+(s+1)+(s+1)$, $2L+(s+1)+(q+1)$, $2L+(q+1)+s$ and $2L+(q+1)+(q-1)$ of $f$ for $(e_1,e_2)=(s,s)$, $(s,q-1)$, $(q-1,s)$, $(q-1,q-1)$, whose mixed difference
+is $-1\not\equiv0\pmod3$. For a table of memory less than $l$ plus terms that depend only on the length and on fewer than $L$ lowest and highest digits, no
+window meets both varied digits, and the mixed difference is $0$. The same holds for a table of memory $R'$ in a base $q^t$, with $l\ge t(R'+1)$, the four
+lengths divisible by $t$ and terms that depend on fewer than $L/t$ lowest and highest digits in the base $q^t$. For $g$ the complemented words give the mixed difference $1$.
+\end{remark}
+
 \section{Digit sums in several coprime bases}\label{sec:cb}
-
-\SRC{New section of v1.6 (2026-12-05), from the research record on Chen representations with digit conditions in several coprime bases
-(\texttt{coprime\_base\_chen\_representations.tex}, md5 49a9b48e), rewritten in full after its cold reading (patches P1--P10): the main term in
-explicit and in counting form, the remark on the local condition, the transfer proposition with complete proof, the trimming of $s$ and the
-divisibility $R\mid s$ in the Type~II rows, and the cyclic Gowers bound quoted from Lemma~G with $\theta_2=0$. v1.6.0 was cold-read as written by seats E13 (\S\S\ref{cb:sec:transfer}--\ref{cb:sec:disc}) and E16 (the
-rest of the section): no mathematical error; v1.6.1 (seat D14) carries out their corrections: $\bar m$ an integer, the dichotomy of
-Theorem~\ref{cb:thm:main}(b) for large $N$, the completion of non-negative quantities only, and new names in this section ($\varrho$ for the exponent
-$\mu/20$, $\mathsf w$ for block words, $(\pi_l,\gamma_l,\lambda_l,\mathcal A_l)_{l\in\Lambda}$ in \eqref{cb:S}, $C_u$ for the slope bound of rows,
-$\chi_\iota$, $A_b$, $\tilde y(n)$, $\mathfrak t$ for the points of the box, $b^\circ$ for the class of $b$).}
 
 In this section each summand may carry digit-sum conditions in several bases, which are pairwise coprime; every base carries one condition, on one of the two
 summands. The method is a direct analysis of the remainder sums of Chen's sieve: van der Corput's inequality and repeated Cauchy--Schwarz steps with
@@ -11035,22 +10880,8 @@ gives $\#^{\rm cb}(N)=\sigma\nu_NN/R+O(N^{1-c})$.
 (c) Sum (a) over the $\nu_N$ compatible classes. By (b), $\frac{\sigma\nu_N}{\varphi(R)}N=\frac R{\varphi(R)}\bigl(\#^{\rm cb}(N)+O(N^{1-c})\bigr)$; as $R/\varphi(R)=W/\varphi(W)$, $\mathfrak S_R(N)=\mathfrak S_W(N)$, and
 $\#^{\rm cb}(N)\gg N$ when $\nu_N\ge1$, this is $(1+o(1))\frac W{\varphi(W)}\#^{\rm cb}(N)$, and (c) follows; for $\nu_N=0$ both sides are $0$.
 \end{proof}
-%%% <<< end sec_cb
-%% ===== moved from main lines 8531-8564 =====
 \section{Open problems}\label{sec:open}
 
-\SRC{Problem~\ref{op:two} is Problem~24.1 of no.~04 v1.9.1, moved unchanged (seat SP1, 2026-12-04); the other open problems of no.~04
-stay there. History from no.~04: v1.6 (V12 task~5): Problem~\ref{op:two} points to Conjecture~B of the root paper (no.~01). 2026-12-03 (S1 draft, v1.8): Problem~\ref{op:two} rewritten
-after \S\ref{sec:two}. v1.9 (N1): Problem~\ref{op:two}(a) rewritten after \S\ref{sec:twogen}. v1.9.1 (N4): its last sentence, after Proposition~\ref{tg:prp:onestr} (M7).
-IV v1.2.0 (D7): rewritten after the results of the B3 round. IV v1.3.0 (D8): (b) after Theorem~\ref{ts:thm:run} in the form of v1.3.0.
-IV v1.4.0 (D10): (b) after Theorems~\ref{ts:thm:M} and~\ref{ts:thm:NL}; Remark~5.2 (a model in the middle range) is new (seat B3G7, Proposition prp:barrier and
-Remark rmk:levels of its notes, with the corrections of B3V7a); final patch (D10): that remark rewritten without the claim of a barrier
-(the sieve needs only a fixed class and factorable weights; [Nat]); the zero set of $\#^{(2)}$ stated for prime $q$ only. IV v1.5.0 (D11): (b) removed, as
-Theorem~\ref{ts:thm:B3} settles digit sums in one base; the paragraph before the problem states this and what remains; the former Remark~5.2 is Remark~\ref{ts:rmk:Ns}, rewritten
-as the model case of the digit boxes. IV v1.6.0 (D13C): the paragraph before the problem after Theorems~\ref{tg:thm:denseB}, \ref{tg:thm:sparse}
-and~\ref{cb:thm:main}; the problem after \S\S\ref{tg:sec:dense}--\ref{tg:sec:everyN} and \S\ref{sec:cb}: its opening and parts (i), (ii) completed, (iii)
-rewritten, (iv) new. IV v1.6.1 (D14): the paragraph before the problem and parts (i), (iv) after the cold read of seat E19.}
-%% [II v1.9.1 lines 8537-8537 stay in II]
 For digit sums in one base the question of \cite[Conjecture~B]{Root} is settled at grade (B3) (with a constant depending on $q,m_1,m_2$; Remark~\ref{ts:rmk:root}): by Theorem~\ref{ts:thm:B3}, for every large even $N$ and every pair of classes,
 Chen's lower bound holds with the main term in counting form, and this main term vanishes exactly on the local obstruction set, which Theorem~\ref{ts:thm:D}(c) describes
 (Remark~\ref{ts:rmk:root}). What remains there are questions of constants: the optimal density in Theorem~\ref{ts:thm:D}(a) for general $(q,m)$ (Proposition~\ref{ts:prp:sharp}), and,
@@ -11060,9 +10891,11 @@ counting form for every large even $N$, for instance for $s_2(p)\equiv a\pmod3$ 
 when no class is compatible with $N$. What remains open is mainly the case of general automatic sequences and, for digit sums, the bases that are multiplicatively independent but not
 coprime, and one base on both summands together with further bases (Problem~\ref{op:two}(iii)). For general automatic sequences the window method now covers, for pairs with
 the mixing window bound and the run condition, in particular for all one-dimensional components of finite memory, every $N$ with a fixed proportion of
-mixing positions (Theorem~\ref{tg:thm:denseB}), with an exceptional set $O(X^\zeta)$; and for conditions given by tables of finite memory the targets with
-few mixing positions are reduced to the integer count of the prescribed classes (Theorem~\ref{tg:thm:sparse}). So for such conditions the question at
-grade (B3) is the support (Problem~\ref{op:two}(iv)).
+mixing positions (Theorem~\ref{tg:thm:denseB}), with an exceptional set $O(X^\zeta)$; for conditions given by tables of finite memory the targets with
+few mixing positions are reduced to the integer count of the prescribed classes (Theorem~\ref{tg:thm:sparse}); and for tables with values in finite abelian
+groups this count is $0$ or of the order of $N$ (Theorem~\ref{tg:thm:fmsupp}). So for two such conditions in one base the question of \cite[Conjecture~B]{Root}
+is settled at grade (B3) (with a constant depending on the tables and on $w$; Corollary~\ref{tg:cor:fmall} and Remark~\ref{tg:rmk:fmroot}); what remains there is the list
+of the attained classes, and for non-abelian conditions the support itself (Problem~\ref{op:two}(iv)).
 
 \begin{problem}[general automatic sequences]\label{op:two}
 Theorem~\ref{tg:thm:main} gives the lower bound for
@@ -11090,35 +10923,22 @@ parts: bases that are multiplicatively independent but not coprime, such as $2$ 
 $s_6(N-p)\equiv b\pmod7$, where the proof of Lemma~\ref{cb:lmm:levels}, which uses that powers of different bases are coprime, does not apply; general
 automatic sequences in independent bases, whose uniform parts are not products of digit-sum characters; and one base on both summands together with
 further coprime bases, such as $t(p)=\epsilon_1$, $t(N-p)=\epsilon_2$ and $s_3(N-p)\equiv b\pmod4$, where the two tracks of the base $2$ have opposite
-slopes and the hypothesis \eqref{cb:D} fails (Remark~\ref{cb:rmk:LC}). (iv) \emph{The support of table conditions.} For two tables of finite memory, is the
-integer count $\#^G_N(\alpha)$ of the prescribed classes (\S\ref{tg:sec:sparse}) either $0$ or $\ge cN$, for all large even $N$, with $c>0$ depending only on
-the tables? This holds for digit sums (Theorem~\ref{ts:thm:D}(b)), for the targets with few mixing positions when the locked group $\Lambda_0$ is trivial
-(Corollary~\ref{tg:cor:sptriv}) or when the tables are stateless and one of them is a digit sum (Corollary~\ref{tg:cor:spaff}), and for the lag conditions
-in base~$2$ under the coprimality of Corollary~\ref{tg:cor:supmod}, where the count is never $0$. For stateless tables the locked functional is a
-vector-valued statistic of the digits of $x$ and of $x+h_N$ (Lemma~\ref{tg:lmm:spstateless}); for tables with memory, a long stay of the carries in a run
-may create values that typical carry paths miss, and this has to be excluded. For the lag conditions the construction in one terminal state can fail
-without the coprimality (Remark~\ref{tg:rmk:supmod}(ii),(iii)): for the lags $1,2$ and the modulus $4$, which classes are attained at a general even $N$, and by
-how many splittings?\INT{ \textsf{[v1.6: after the root paper (no.~01); V12 t5. v1.8: rewritten after \S\ref{sec:two} (S1, F2). v1.9: (a)
-rewritten after \S\ref{sec:twogen} (N1). IV v1.1.0: (b) with $\cE^{\rm top}_\eta$, after \S\ref{ts:sec:up} (D4), then with $\cE^{\rm band}_\sigma$ and D5's F2 (third
-step); (a)(ii) after the Rudin--Shapiro merge (D4, second step), then after \S\ref{tg:sec:fm} (D4, fourth step). IV v1.2.0 (D7): rewritten after the B3
-results, (a) after \S\S\ref{tg:sec:fwd}--\ref{tg:sec:um}, (b) after Theorem~\ref{ts:thm:run} and the extended Proposition~\ref{ts:prp:locked}; ``the windows
-can be moved up, but not down'' removed (no longer true: below a run they are reduced modulo $q^{k_1}$). IV v1.3.0 (D8): (b) after
-Theorem~\ref{ts:thm:run} with $c_0K\le k_1\le k_2-\xi_0K$; the middle range and the factorable families are no longer listed as open; the grades
-made explicit for resonant digit sums; patch stage: the sentence on the grades as proposed by E6. IV v1.4.0 (D10): (b) after Theorem~\ref{ts:thm:M};
-several runs and the length of the run are no longer listed as open; the open cases are (R1) and (R2). Second stage (D10): after Theorem~\ref{ts:thm:NL};
-the runs that begin below $4\varepsilon K$ were reduced to Conjecture~D; the open part was four questions. Final patch: the first of them without the claim of a barrier.
-IV v1.5.0 (D11): (b) removed after Theorem~\ref{ts:thm:B3}; the problem is now its former part (a). IV v1.6.0 (D13C): the opening after
-Theorems~\ref{tg:thm:denseA}, \ref{tg:thm:denseB} and Proposition~\ref{tg:prp:RD}; (i) after Theorem~\ref{tg:thm:denseAchg}; (ii) after
-Corollary~\ref{tg:cor:D4} and Conjecture~\ref{tg:conj:iso}; (iii) after Theorem~\ref{cb:thm:main} (several coprime bases); (iv) new, the support of table
-conditions (\S\ref{tg:sec:sparse}). IV v1.6.1 (D14): (i) and (iv) after the cold read of seat E19.]}}
+slopes and the hypothesis \eqref{cb:D} fails (Remark~\ref{cb:rmk:LC}). (iv) \emph{The support of table conditions.} For two tables of finite memory with values in finite
+abelian groups the integer count $\#^G_N(\alpha)$ of the prescribed classes (\S\ref{tg:sec:sparse}) is either $0$ or $\ge\kappa_*N$ for every large even $N$
+(Theorem~\ref{tg:thm:fmsupp}), the lower bound holds whenever it is not $0$ (Corollary~\ref{tg:cor:fmall}), and its zero set is $q$-automatic
+(Remark~\ref{tg:rmk:fmroot}). Which classes are attained? For digit sums the interval of carry counts decides it (Theorem~\ref{ts:thm:D}(c)), and for the
+sparse $N$ when the locked group $\Lambda_0$ is trivial or the tables are stateless with an affine side the classes are known
+(Corollaries~\ref{tg:cor:sptriv} and~\ref{tg:cor:spaff}), as they are for the lags at the powers of $2$ (Theorem~\ref{tg:thm:suppow}); in general
+Theorem~\ref{tg:thm:fmsupp} says only that every attained class has $\gg N$ splittings, not which classes are attained. For instance, for the lags $1,2$ and the modulus $4$, where the construction in one terminal
+state fails (Remark~\ref{tg:rmk:supmod}(iii)), which classes are attained at a general even $N$? And for conditions given by non-abelian products along the
+digits, of finite memory or without states, as in Corollaries~\ref{tg:cor:E4chen}, \ref{tg:cor:Q8chen} and~\ref{tg:cor:D4}, is the integer count either $0$
+or $\gg N$ for every large even $N$? Without finite memory it need not be, already for abelian labels (Remark~\ref{tg:rmk:fmthin}).
 \end{problem}
-%% ===== moved from supplement lines 1896-1971 =====
 \appendix
 \section{Two proofs as lists of changes}\label{sec:app}
 
 \subsection{Proof of Proposition~\ref{tg:prp:T4} (four forms for two-track products): the list of changes}\label{tg:T4proof}
-\SRC{Moved in v1.9.1 (seat N4, 2026-12-03) from the main text of v1.9, \S\ref{tg:sec:T}, where it was written by seat N1; the text of the list
-is unchanged. Second reading by seat N3 (2026-12-03): passed, as a list of changes. The main text keeps the two points that carry the weight.}
+
 This subsection and the next refer to \S\ref{tg:sec:T}, whose notation is used. The proof of
 Proposition~\ref{tg:prp:T4} combines the four changes (i)--(iv) of the proof of \cite[Proposition~22.7]{II} with the pair version of
 \cite[Proposition~18.13]{II} and the points (O1)--(O5) of \cite[Proposition~18.14]{II}. Only the new bookkeeping is written out.
@@ -11157,9 +10977,7 @@ sum (O5). For T$_{\rm wf}$ add the changes (F1)--(F5) of Proposition~\ref{ts:prp
 \end{proof}
 
 \subsection{Proof of Proposition~\ref{tg:prp:lev}(ii) (large moduli for two-track products): the list of changes}\label{tg:levproof}
-\SRC{v1.9.1 (seat N4, 2026-12-03): the proof of v1.9 (seat N1; four lines in the main text, \S\ref{tg:sec:T}), written as a list along the
-steps of the proof of \cite[Proposition~22.14]{II}. Second reading of the v1.9 text by seat N3 (2026-12-03): passed, with the remark that the
-periodic extension is what keeps the maxima over $m,m'$ inside the sum over $d$; that remark is the last item.}
+
 The proof is that of \cite[Proposition~22.14]{II}, for the two-track product $G=G^{f,g}_{m,m',h}$ of \S\ref{tg:sec:T} in place of $G_h$. The
 parameters are those of \cite[(53)]{II}; they depend only on $(L,D)$. We go through its steps.
 
@@ -11193,21 +11011,17 @@ sum over $d$, for the reasons given in Proposition~\ref{tg:prp:T4} and \cite[Lem
 $\Z_{\ge0}$ (the factors are extended periodically), so no condition of the type $a+2LD\le q^m$ of \cite[Lemma~19.6]{II} is needed.
 \end{itemize}
 
-
-%%% >>> begin bib
 \section*{Acknowledgements}
 AI systems (Claude, Anthropic; GPT, OpenAI) assisted with parts of this work, including the search for arguments, the checking of proofs and the computations. The author takes full responsibility for the content.
 
 \begin{thebibliography}{BKM}
 \bibitem[I]{Root} \emph{The Goldbach problem for automatic sequences~I}, preprint, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.24819962}{doi:10.5281/zenodo.24819962}.
-\bibitem[II]{II} \emph{The Goldbach problem for automatic sequences~II: Chen's theorem}, in preparation.\INT{ (Series no.~04. The
-cross-references go through \texttt{xr} to the v2.0.2 build of no.~04 and its supplement; to be frozen as literal numbers before submission.)}
-\bibitem[III]{III} \emph{The Goldbach problem for automatic sequences~III: Thue--Morse conditions on both summands}, in preparation.\INT{
-(Series no.~07, C2.)}
+\bibitem[II]{II} \emph{The Goldbach problem for automatic sequences~II: Chen's theorem}, in preparation.
+\bibitem[III]{III} \emph{The Goldbach problem for automatic sequences~III: Thue--Morse conditions on both summands}, in preparation.
 \bibitem[Alp]{Alp} L.~Alp\"oge, note announcing a proof, with Claude, of the generalized Riemann hypothesis for Dirichlet $L$-functions, formalized
 in Lean~4, 2026, \url{https://alpo.ge/remark.pdf}; Lean~4 formalization at \url{https://github.com/lsernau/grh-lean}.
 \bibitem[AS]{AS} J.-P.~Allouche and J.~Shallit, \emph{Automatic Sequences: Theory, Applications, Generalizations}, Cambridge University
-Press, 2003\INT{ (closure under shifts and products; Cobham's theorem)}.
+Press, 2003.
 \bibitem[BKM]{BKM} J.~Byszewski, J.~Konieczny and C.~Müllner, \emph{Gowers norms for automatic sequences}, Discrete Analysis 2023:4, 62~pp., doi:10.19086/da.75201;
 arXiv:2002.09509.
 \bibitem[Bou]{Bou} J.~Bourgain, \emph{Prescribing the binary digits of primes, II}, Israel J.\ Math.\ \textbf{206} (2015), 165--182, doi:10.1007/s11856-014-1129-5;
@@ -11234,4 +11048,3 @@ arXiv:1803.01689.
 \end{thebibliography}
 
 \end{document}
-%%% <<< end bib

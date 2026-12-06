@@ -1,0 +1,722 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\chg}{\operatorname{chg}}
+\title{Affine transfer and bounded-word tests for reflected automatic windows}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A common affine change of input in two finite group
+extensions transfers their reflected window bounds
+to the affine image of the target. The transfer
+keeps the true incoming and outgoing states and
+has uniform constants in the window length. It
+gives a base \(7\) pair whose seven constant-digit
+window families all have Gowers power savings,
+but whose alternating windows have a positive
+\(U^2\) lower bound. Its admissible grouping
+exponents for change decay are exactly the even
+integers. For a complementary family of explicit
+targets it verifies the window hypotheses of the
+two-sided Chen sieve at all the orders used there.
+A second test, using a bounded number of word reads,
+gives two-sided Chen representations at every sufficiently
+large even target for an unbounded-memory family of run statistics.
+\end{abstract}
+
+\section{Affine transfer, with the kept boundary states}
+
+Fix a base \(q\) and a pair of finite automata
+with finite-group edge labels. They read words
+from the most significant end. A kept factor
+is a unit matrix coefficient of the traversed
+group label with an indicator of a specified
+outgoing state; the incoming state is also
+specified. Denote by
+\[
+ {\cal V}_k(H,C)
+   = \max_{\text{kept data}}
+       \left\|\varphi_1(z)\,
+                      \varphi_2((C-z)\bmod q^H)\right\|_{U^k(\Z/q^H)}
+\]
+the maximum at length \(H\). We use the
+matrix coefficient convention
+\(|\varphi_i|\le1\).
+
+Let \(m\ge1\) be coprime to \(q\), and let
+\(a_1,a_2\ge0\) be fixed integers. For each
+automaton, form a new extension which reads the
+old one at \(m n+a_i\). The construction below
+keeps all the carry channels, so its kept factors
+also retain their new terminal state.
+
+\begin{theorem}\label{t:transfer}
+For \(k\ge2\), these new reflected windows satisfy
+\[
+ \widetilde{\cal V}_k(K,c)
+ \ll_{k,q,m,a_1,a_2,T_1,T_2}
+ q^{-L/2^k}
+   +\max_{\beta=0,1}
+       {\cal V}_k\left(K-L,
+       \left\lfloor\frac{C}{q^L}\right\rfloor-\beta
+       \bmod q^{K-L}\right)^{1/2},
+ \tag{1}\label{e:transfer}
+\]
+for \(1\le L<K\), where \(C=(mc+a_1+a_2)\bmod q^K\).
+The estimate is uniform over all kept data of
+the new extensions.
+\end{theorem}
+
+In particular suppose \({\cal V}_k(H,C)\)
+decays exponentially in the number of changes in
+\(C\), or in the number of digits different from a
+fixed interior digit. The new estimate decays
+exponentially in the same count of
+\((mc+a_1+a_2)\bmod q^K\). This holds separately
+at every order where the original estimate
+holds. The analogous transfer applies to the
+mixing count of Article IV \cite{IV}.
+
+\begin{proof}
+Choose \(B\ge\max(m-1,a_1,a_2)\), and use channels indexed
+by \(0\le\nu\le B\). After a prefix \(u\), store the
+old states at \(mu+\nu\) and their group labels
+relative to the reference label at \(mu+a_i\).
+Appending digit \(d\) uses the exact identity
+\[
+   m(qu+d)+\nu
+     =q\left(mu+\left\lfloor\frac{md+\nu}{q}\right\rfloor\right)
+          +(md+\nu)\bmod q.
+\]
+The new channel is obtained from the indicated
+old channel by one edge. The index is at most
+\(B\). The retained label of the new edge is
+the group change in the reference channel.
+This construction also describes readings
+starting at arbitrary channel states. In a
+noncommutative group the relative label is
+(reference label)\(^{-1}\)(channel label).
+
+Put \(M=q^K\), \(D=q^L\), and \(Q=M/D\).
+For a window input \(x\) put \(y=(c-x)\bmod M\)
+and set \(z_1=(mx+a_1)\bmod M\),
+\(z_2=(my+a_2)\bmod M\).
+Then \(z_2=(C-z_1)\bmod M\).
+Both maps to \(z_i\) are bijections of the
+cyclic group. Exclude the \(x\)'s for which a
+low word \(z_i\bmod D\) lies within \(B\) places
+of an endpoint of \([0,D)\). The excluded
+proportion is \(O((B+1)/D)\). The \(U^k\)
+norm of an error supported there and bounded
+by a fixed constant is \(O(q^{-L/2^k})\):
+in the cube formula bound all vertices but
+one trivially.
+
+For the surviving inputs, all channels of
+each leg share its quotient
+\(\lfloor(mx_i+a_i)/M\rfloor\) and its upper
+\(K-L\) digits, where \(x_1=x,x_2=y\).
+The two quotients take finitely many values.
+Their joint restriction on \(x\) is a union
+of a bounded number of intervals in the
+cyclic group. Within a fixed quotient choice,
+read the common upper word from its specified
+incoming lane. Conditional on the outgoing
+state at the low cut, every low channel is
+read from that single state. Its relative
+group label depends on its low word alone
+and on that state. In fact if the common
+group label up to the cut is \(g\), and the
+final low labels in two channels are
+\(h_0,h_\nu\), the relative label is
+\((g h_0)^{-1}g h_\nu=h_0^{-1}h_\nu\).
+Consequently the indicator of the new
+terminal state is a bounded low-word
+coefficient once the state at the cut is
+fixed. The reference matrix coefficient
+is a finite linear combination of old
+upper kept coefficients, with bounded
+low-word matrix coefficients. The constant
+initial relative labels cause only another
+fixed linear combination.
+
+The upper words on the two legs have
+target \(\lfloor C/D\rfloor-\beta\bmod Q\),
+where \(\beta=\mathbf 1[z_1\bmod D>C\bmod D]\).
+Absorb this choice in the low-word coefficient.
+We have expressed the original product,
+off the excluded set, as a fixed finite
+sum of interval restrictions of functions
+which in the \(z_1\)-coordinate have the
+form
+\[
+          B_0(z_1\bmod D)\,
+                  H\bigl(\lfloor z_1/D\rfloor\bigr),
+ \qquad |B_0|\le1,
+\]
+where \(H\) is an old reflected kept product
+at length \(K-L\). For fixed low digits
+of the basepoint and the \(k\) increments,
+the upper words at the \(2^k\) cube vertices
+are an upper cube plus fixed individual
+offsets from the low carries. Gowers
+Cauchy--Schwarz at those upper vertices
+bounds its contribution by
+\(\|H\|_{U^k(\Z/Q)}^{2^k}\), uniformly
+in the low digits. Thus the product with
+the low coefficient has \(U^k\) norm
+at most \(\|H\|_{U^k(\Z/Q)}\).
+Pulling back by \(z_1=mx+a_1\bmod M\)
+preserves the norm. The interval restriction
+can be paid for by Lemma~\ref{l:interval}.
+This proves \eqref{e:transfer}.
+
+For the consequences about digit counts,
+removing \(L\) low digits loses at most
+\(L+O(1)\) positions. Subtracting 1 changes
+a trailing zero run to \(q-1\)'s and alters
+one boundary digit. It changes each of
+the stated counts by \(O(1)\), including
+the cyclic case. Choose \(L\) a sufficiently
+small fixed proportion of the relevant
+count, or use a trivial bound if it is
+bounded.
+\end{proof}
+
+\begin{lemma}\label{l:interval}
+For a bounded function \(F\), \(|F|\le1\),
+on \(\Z/M\) and a cyclic interval \(I\),
+\(\|1_I F\|_{U^k}\ll_k\|F\|_{U^k}^{1/2}\)
+uniformly in \(M\), for \(k\ge2\).
+\end{lemma}
+\begin{proof}
+Write \(\eta=\|F\|_{U^k}\), with the zero
+case immediate. A Fej\'er smoothing of order
+\(R\le M\) gives \(0\le g\le1\) with
+\(\|g\|_A\ll\log(2R)\) and
+\(\|1_I-g\|_1\ll\log(2R)/R\).
+For the error integrate the symmetric-difference
+bound \(2|z|_M/M\) against the kernel
+\(\ll\min(R,M^2/(R|z|_M^2))\).
+Multiplication by a character preserves the
+norm for \(k\ge2\), so
+\(\|gF\|_{U^k}\le\|g\|_A\eta\).
+In the error use the \(L^1\) estimate at
+one cube vertex and the bound 1 at every
+other vertex. Take
+\(R=\lceil\eta^{-2^{k+1}}\rceil\), or use
+the exact interval when this exceeds \(M\).
+In the latter case the interval has
+\(A\)-norm \(O(\log(2M))=O_k(\log(2/\eta))\).
+Both cases give the claim.
+\end{proof}
+
+\section{All constant-digit tests can pass}
+
+Use \(q=7\) and let \(\gamma=3\).
+The first old automaton is the comparator
+of Article IV, with state \(s\in\Z/5\)
+initially zero. Digit 3 adds 3 to the
+label and sends \(s\) to \(s+1\).
+A digit \(d\ne3\) resets the state to zero
+and adds the label
+\[
+             d-6(1+s)\mathbf 1[d>3]\pmod5.
+\]
+Write \(f_0\) for its accumulated label.
+The second old label is \(g_0(n)=s_7(n)\bmod5\).
+The new labels are
+\(F(n)=f_0(2n)\), \(G(n)=g_0(2n)\).
+
+For every pair of nontrivial characters on
+these old labels and every fixed \(k\), the
+old kept windows satisfy
+\[
+       {\cal V}_k(H,C)\ll_k
+          \exp\bigl(-\eta_k B_\gamma(C)\bigr),
+ \qquad B_\gamma(C)=\#\{j:C_j\ne\gamma\},
+ \tag{2}\label{e:comparator}
+\]
+with \(\eta_k>0\). Here one uses the cell
+criterion in Article IV, Theorem
+\texttt{tg:thm:cw}, in its local form.
+A cell without a reset position is good
+when its level range is nonconstant or
+is constant at a digit other than the
+unique comparator \(\gamma\). This also
+follows from the last two paragraphs of
+that proof, which force both level digits
+to be the comparator in a bad cell.
+Thus any non-\(\gamma\) position away from
+the boundaries can be placed in the
+level range of a good cell. Greedy disjoint
+selection, at loss of a fixed factor,
+and the cube mass bound give
+\eqref{e:comparator}. For a nontrivial
+character of \(f_0\) the comparator digit
+is still 3, because multiplication by
+that character exponent is a unit modulo
+5. The other track remains memoryless.
+
+The new extensions are efficient in the
+original base. In the two channels 0 and 1,
+input zero reads the old digits 0 and 1 from
+the reference channel. These reset the
+comparator and have labels 0 and 1 from
+any state. Thus zero is an idempotent
+reset with label zero for each new
+extension. Restrict to reachable states.
+Root loops labeled 2 are given by \(10\)
+on either track. Zero-labeled root loops
+on the first track are \(30\) and \(5150\)
+and on the second are \(230\) and \(260\),
+along with all-zero words. Their word
+values have gcd 7 in each case.
+They can be padded with zeros. Adding
+common initial reset and terminal words
+changes the differences only by a power
+of 7. This checks the prime-to-7
+gcd and the equal-length label conditions
+of Byszewski--Konieczny--M\"ullner
+\cite[Sec.~5.2]{BKM}.
+In particular \(G_0=\Z/5\), and all
+nontrivial characters, including the
+kept factors, are uniform
+\cite[Thm.~5.8]{BKM} in the interval
+version and in the cyclic version of
+Article II \cite[Lemma~18.9]{II}.
+The constant parts of the output
+class indicators are \(1/5\).
+
+Combining \eqref{e:transfer} and
+\eqref{e:comparator} gives
+\[
+ \widetilde{\cal V}_k(K,c)\ll_k
+       \exp\bigl(-\eta_k' B_3((2c)\bmod 7^K)\bigr).
+ \tag{3}\label{e:new}
+\]
+For a constant-digit target
+\(c=d(7^K-1)/6\), write \(2d=6u+r\)
+with \(0\le r<6\). The transformed word
+has residue \(r(7^K-1)/6-u\bmod7^K\).
+Here \(r\in\{0,2,4\}\).
+Except for a bounded low end, the
+word is constant at a digit other
+than 3. For \(r=0,u>0\) its long
+high part consists of 6's.
+All seven constant-digit families
+therefore have exponential savings.
+
+On the other hand take even \(K\),
+\(N_K=(7^K-1)/4=[(15)^{K/2}]_7\).
+Then \(2N_K=3(7^K-1)/6\).
+On true \(x+y=N_K\) the comparator
+identity gives
+\[
+               F(x)+G(y)=3K\bmod5.
+\]
+This follows by counting the borrows at
+a repdigit of 3's. Each digit of \(2x\)
+different from 3 determines the borrow
+status on the successive 3's just above
+it, and the comparator label cancels
+the associated sum-of-digits carry term.
+Equivalently this is Article IV,
+Theorem \texttt{tg:thm:comp}(e).
+Thus the cyclic product of the
+two full characters is constant
+on an interval of density tending
+to \(1/4\). Correlation with its
+indicator, whose normalized Fourier
+coefficients have bounded
+\(\ell^{4/3}\) norm, gives a fixed
+positive \(U^2\) lower bound
+by H\"older. The full product is a finite
+sum over the outgoing states, so
+some genuine kept product has
+that lower bound up to a constant.
+This refutes a criterion for uniform
+window decay based on testing only
+the constant-digit families at this
+eligible base.
+
+\section{Grouping and the prime sieve}
+
+For any grouped base \(Q=7^t\)
+with even \(t\), set
+\(C=(2c)\bmod Q^H\).
+The digit-wise multiplication relation is
+\[
+      2c_j+h_j=C_j+Qh_{j+1},
+               \qquad h_j\in\{0,1\}.
+\]
+A macro digit \(C_j\) consisting entirely
+of 3's at the base 7 scale has value
+\((Q-1)/2\), which is even.
+For two adjacent such digits the carry
+is constant across both, so the
+two corresponding digits \(c_j\)
+are equal. Hence
+\(\chg_Q(c)\le 2B_3(C)\).
+Equation~\eqref{e:new} gives the change
+bound at every even grouping exponent
+and at every order. For odd \(t\),
+the targets \((15)^{K/2}\) with
+\(2t\mid K\) still alternate
+between two distinct macro digits.
+Their \(U^2\) lower bound still
+applies since the blocked automata
+read the same base 7 words. This gives
+the exact set of admissible grouping
+exponents for the pair.
+
+\begin{corollary}\label{c:chen}
+Fix \(R\). For every sufficiently
+large even \(N\) whose base 7 word for
+\(2N\) has no run of 3's longer than \(R\),
+each of the 25 output class pairs
+for \(F,G\) is realized by
+\(\gg_R N/\log^2 N\) representations
+\(p+P_2\), in either prime orientation.
+The same conclusions hold on the
+even constant-digit targets \(N\)
+in base 7.
+\end{corollary}
+\begin{proof}
+In the true sieve windows, the native
+target has the form
+\(c=\lfloor N/7^j\rfloor-\kappa\bmod7^\rho\).
+Doubling this target differs from
+the corresponding word of \(2N\)
+by a bounded integer depending only
+on \(\kappa\). Adding or subtracting
+a fixed integer changes the count of
+digits 3 in such a word by \(O(1)\).
+For a unit increment only a trailing
+run of extreme digits and its boundary
+can change, and neither extreme is 3.
+Under the bounded-run hypothesis
+\(B_3(2c)\ge\rho/(R+1)-O(1)\).
+For constant-digit \(N\) the doubled
+word has no 3's except possibly a
+bounded number at the ends, as above.
+This supplies \(\mathrm H_N\) of
+Article IV at every required window
+and order. The two-sided input
+proposition \texttt{tg:prp:inputs}
+and sieve proposition
+\texttt{tg:prp:class} therefore apply
+in the original variable \(p\).
+The structured product is \(1/25\)
+on the true double unit classes
+modulo 7, which have a fixed positive
+proportion of the integers in \([0,N]\).
+The singular series is uniformly
+positive for even \(N\).
+Interchanging the tracks gives the
+second orientation.
+\end{proof}
+
+This application uses digital dilation
+to certify the true reflection windows.
+The prime and the almost prime in
+Corollary~\ref{c:chen} are the actual
+summands before any dilation.
+
+\section{A bounded-word test at every Gowers order}
+
+For this section take scalar phases, with labels in a
+finite subgroup of \(\mathbb Q/\Z\). Write
+\(\lambda_i(s,w)\) for the label of a word read from
+state \(s\), and \(\delta_i(s,w)\) for its last
+state. Each automaton has a synchronizing word for
+its state transitions.
+
+\begin{theorem}\label{t:certificate}
+Fix a width \(r\) and put \(Q=q^r\). Suppose the
+following tests hold.
+\begin{enumerate}
+\item For each \(C\in[0,Q)\) one can choose one of
+the tests (I) and (III) below and one borrow side,
+so that the chosen test succeeds for every pair
+\(s,t\) of entering states on that side.
+
+In (I), take \(u<Q-1\) and put \(v=(C-1-u)\bmod Q\).
+Group \(u\) by the tuple
+\[
+  (\mathbf1_{u\ge C},\delta_1(s,u),
+              \delta_1(s,u+1),\delta_2(t,v)).
+\]
+Success means that two \(u\) on the chosen side
+in one group have different
+\(\lambda_1(s,u+1)-\lambda_1(s,u)\).
+In (III), take \(u\ne C\), \(v=(C-u)\bmod Q\), group
+by \((\mathbf1_{u>C},\delta_1(s,u),\delta_2(t,v),
+\delta_2(t,v-1))\), and use the difference
+\(\lambda_2(t,v-1)-\lambda_2(t,v)\).
+
+\item For each pair \(s,t\), take \(u<Q-1\) and
+\(\bar u=Q-1-u\). There are two \(u\) with the same
+four ending states, for \(u,u+1\) on track 1 and
+\(\bar u,\bar u-1\) on track 2, for which
+\[
+ \lambda_1(s,u+1)-\lambda_1(s,u)
+       +\lambda_2(t,\bar u-1)-\lambda_2(t,\bar u)
+\]
+differs.
+\end{enumerate}
+Then \({\cal V}_k(K,c)\ll_k q^{-\eta_k K}\)
+for every \(k\ge2\) and some \(\eta_k>0\).
+The first test alone yields exponential decay
+in the number of changes of \(c\).
+\end{theorem}
+
+\begin{proof}
+Use the true cube recurrence of \cite[Lemmas
+\texttt{tg:lmm:mass}, \texttt{tg:lmm:window}]{IV}.
+Cube vertices have carries in \([0,k]\) and
+borrow bits. From low to high, the local window
+has zones \(Z,T,F,Y_2,Y_1\). Zone \(Z\)
+begins with \(\lceil\log_q(k+1)\rceil\) positions
+of zero digits for each cube variable, clearing
+the carries. At its top all \(h_i=0\), and \(x=0\)
+if the target digit is nonzero or \(x=1\) if it is
+zero. Every reflection borrow then equals the same
+\(\beta\in\{0,1\}\).
+
+Give \(T\) width \(J=\lceil\log_q(k+1)\rceil+2\).
+Set \(B=q^J\), \(C'=C_T-\beta\), where \(C_T\)
+is the target on \(T\). All shifts \(h_i\) on
+\(T\) equal 1. Zone \(F\) has width \(r\), target \(C\),
+and cube base \(u\), with shifts zero.
+The two vertex words on \(F\) are
+\[
+ u+\left\lfloor\frac{x_T+|\omega|}{B}\right\rfloor,
+ \qquad C-u+\left\lfloor
+           \frac{C'-x_T-|\omega|}{B}\right\rfloor
+               \pmod Q.
+\]
+If the highest digit of \(T\) is interior, or
+its top two digits differ, then
+\(k-1\le C'\le B-k-1\), since a non-extreme
+top pair has distance at least \(q^{J-2}\)
+from an endpoint before the borrow adjustment.
+Use \(x_T=B-k\) in (I), or \(x_T=C'-k+1\)
+in (III). In (I) only track 1 changes on the
+vertex \(1^k\), increasing by 1. In (III)
+only track 2 changes there, decreasing by 1.
+The stated borrow sides follow from the two
+expressions, with no first-track carry out of \(F\).
+In a constant extreme run use \(x_T=B-k\)
+and put all zones in the run. For digit \(q-1\)
+the triple \((\beta,C',C)=(0,B-1,Q-1)\) gives
+the two words \(u+\mathbf1_{\omega=1^k}\) and
+its complement. For digit 0 the triple
+\((1,-1,0)\) gives the same words modulo \(Q\).
+The borrow out of \(F\) is constant,
+respectively 0 and 1.
+
+Above \(F\) all shifts vanish. In \(Y_1\)
+choose the first-track synchronizing word.
+In \(Y_2\) choose the first-track digits
+that give the second-track synchronizing
+word, using the common fixed borrow from \(F\).
+Thus from the top the first track resets in
+\(Y_1\) and traverses a fixed word in \(Y_2\),
+and the second track resets in \(Y_2\).
+Their entering states at \(F\) are fixed
+across vertices, even for arbitrary top
+state tuples.
+
+For the two \(u\) furnished by the test, digit
+words on \(T\) and \(Z\) coincide vertex by
+vertex. At \(F\) the ending states coincide
+between the two choices vertex by vertex;
+at the top of the window their
+arithmetic state is identical.
+Their total signed phase difference is
+\((-1)^k\) times the difference in the
+test, since the alternating sum cancels
+the value common to the ordinary vertices.
+Consequently the two path operators differ
+by a fixed nontrivial scalar on every
+state tuple. The window contraction is at
+least \((2-|1+\zeta|)q^{-(k+1)\ell}\),
+where \(\zeta\ne1\) is this relative
+phase and \(\ell\) the window width.
+The phase group is finite.
+
+One can place a window of the first type at
+each interior digit or change, keeping a
+constant fraction of these positions with
+disjoint windows after removing end losses.
+With both tests, divide the digits into
+blocks of width \(3\ell\). If the middle
+third contains an interior digit or change
+use the first layout there. Otherwise the
+middle third consists of a single extreme
+digit and admits the second layout. Iterating
+the contraction proves the claims.
+\end{proof}
+
+The existence of a usable width is decidable
+for this sufficient test. The words \(C,u,u'\),
+their increments and reflected words can be read
+by a finite automaton implementing simultaneous
+addition, subtraction and equality modulo \(q^r\).
+One may guess the high carries and check the entire
+relation using local digit constraints. Intersect with
+the state and finite label equalities and inequalities,
+then project to \(C\). For the first test, take the
+union over layouts and sides after intersecting
+over all entering state pairs. Map the complement
+language to a unary alphabet so that it records
+the lengths with a failing \(C\). For the second
+test, intersect the unary witness length sets over
+the entering states. Regular language difference
+and emptiness decide whether some positive width
+satisfies both tests. The arithmetic and state
+comparisons have a fixed number of word tracks,
+independent of the Gowers order.
+
+\section{Application to statistics of unbounded runs}
+
+Write \(d=q-1\). Suppose the first automaton has
+single-letter resets at 0 and \(d-1\). Let \(s_0\)
+be the state after 0, and \(i_a=\delta_1(s_0,d^a)\).
+Assume for some \(a\ge1\) that \(A(i_a)\ne A(i_{a+1})\),
+where, for single-letter labels,
+\[
+       A(i)=\lambda_1(i,d)+\lambda_1(\delta_1(i,d),0)
+                         -\lambda_1(i,d-1).
+\]
+Assume every letter other than \(d\) resets
+the second automaton, with the reset state
+allowed to depend on the letter.
+Then Theorem~\ref{t:certificate} applies.
+
+Indeed take \(r=a+6\), and \(u,u'\) with the
+same high filling, followed respectively by
+\(00\) and \(0d\), followed in both cases by
+\(d^a(d-1)d^\nu\), \(\nu=1\) or \(2\).
+Give the filling highest digit 1 if
+\(C<q^{r-1}\), and 0 otherwise, with
+any remaining filling digit zero. This places
+the two words on the same prescribed side
+of \(C\), independent of the entering states.
+Incrementing either word changes its pivot \(d-1\)
+to \(d\) and the final \(d^\nu\) to \(0^\nu\).
+On the first track the pivot or the first
+following zero resets, and the derivative
+difference is \(A(i_{a+1})-A(i_a)\).
+Choose \(\nu\) so the two common last digits
+of \(u,u'\) differ from \(C\bmod q^2\).
+The last two digits of the second-track
+reflection therefore contain a reset and
+are the same for \(u,u'\). This is (I).
+In the extreme test take \(\nu=1\).
+Both reflected words, before and after
+incrementing the first-track word, read
+a common \(0^a\) just before the changed
+pivot on the second track. Its derivative
+is identical for \(u,u'\), and its respective
+end states agree. This gives test 2.
+
+For \(p\ge2\) let \(R_{q,p}(n)\) be the sum
+of \(\lceil L/p\rceil\) over maximal runs
+of length \(L\) of the digit \(q-1\).
+It has a \(p\)-state automaton: a letter
+\(d\) advances a cycle and adds 1 just when
+leaving state zero; any other letter resets
+and adds zero. For a nontrivial output
+character \(\theta\) modulo \(m\) its function
+\(A(i)\) is \(\theta\) at zero and zero
+elsewhere. Take \(a=p-1\) in the construction.
+This family has genuinely unbounded digit
+memory. Place two independently switchable
+letters 0 or \(d\) on opposite sides of an
+arbitrarily long \(d^{jp}\), with a common
+reset and common padding. The mixed difference
+is 1 in the run statistic. A fixed digit
+window or a fixed end correction cannot
+involve both switchable positions.
+
+\begin{corollary}\label{c:runs}
+Fix \(q\ge2\), \(p_1,p_2\ge2\) and moduli
+\(m_1,m_2\ge2\). For any specified residues
+of \(R_{q,p_i}\bmod m_i\) on the two legs,
+every sufficiently large even \(N\) has
+\(\gg N/\log^2 N\) representations \(p+P_2\)
+in each assignment of the prime leg.
+This uses the sieve of Article IV.
+\end{corollary}
+\begin{proof}
+The cyclic group extensions modulo \(m_i\)
+are efficient in the sense of
+\cite[Section 5.2]{BKM}. The zero transition
+is idempotent with zero label, \(d0\) from
+state zero loops with label 1, and suitable
+terminal strings of \(d\)'s reach all states.
+Padding with zero produces every sufficiently
+large length for each required transition
+and label. For \(q\ge3\) the words 0 and
+1 reset and have the same label and value
+difference 1. For \(q=2\) use 100 and 010,
+ending at zero with equal label and value
+difference 2. Attach a common repair suffix
+to prescribe the state and label, prepend
+a common reset or zeros as needed, and
+apply the integer-value gcd condition of
+\cite[Section 5.2, condition T3]{BKM}. The difference
+only gains factors dividing \(q\). Thus
+the prime-to-\(q\) modulus is 1 and the
+uniform subgroup is the full cyclic group.
+All nontrivial Fourier characters are
+therefore uniform components and the
+structured mean on each track is \(1/m_i\).
+
+For each nontrivial pair the estimates
+above hold for every kept window,
+so they supply \(\mathrm H_N\) of
+\cite{IV} at all its true window lengths
+and shifts. The structured count of
+unit splits is
+\[
+ \frac{N}{m_1m_2}
+ \prod_{\substack{\ell\mid q\\ \ell\ \mathrm{prime}}}
+    \left(1-\frac{1+\mathbf1_{\ell\nmid N}}{\ell}\right)
+ +O_q(1).
+\]
+It is bounded below by a positive multiple
+of \(N\) for even \(N\).
+The integer-count lemma and
+Theorem \(G_{\rm aut}\)(b) of \cite{IV}
+give the two conclusions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BKM}
+J. Byszewski, J. Konieczny and C. M\"ullner,
+Gowers norms for automatic sequences,
+\emph{Discrete Analysis} 2023:4,
+\href{https://doi.org/10.19086/da.75201}{doi:10.19086/da.75201}.
+\bibitem{II}
+Z. Shen, Goldbach problems with automatic sequences II,
+research manuscript v2.0.2.
+\bibitem{IV}
+Z. Shen, Goldbach problems with automatic sequences IV,
+research manuscript v1.6.1.
+\end{thebibliography}
+\end{document}

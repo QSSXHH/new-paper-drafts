@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ls}{X^{o(1)}}
+\title{Primitive differences and far prime rows in short-window Chen dispersion}
+\author{Zihao Shen}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We reduce the genuine prime-row energy in short-window Chen
+dispersion to two signed estimates. In physical coordinates
+the left row can be replaced by its full divisibility
+condition, so that every remaining difference is a multiple
+of the original sieve modulus. In spectral coordinates
+all differences of reduced conductor smaller than that
+modulus have power-saving total cost on the original short
+prime set. These reductions also apply together outside
+a specified physical diagonal strip. We retain both right
+prime sums and the original physical weight.
+\end{abstract}
+
+\section{The original scales and the two row operators}
+
+We work in the actual same-pool block of
+\cite{top,rank,unit,physical}, with \(N=X\) and
+\(Q\asymp X^{.055}\) both powers of two.
+Write \(a_x=a_0+Qx\). The set \(\mathcal B\)
+is the original set of short primes in one unit class
+modulo \(Q\), from an interval of length \(O(QV)\) near
+\(B=X^\alpha\), \(.302\le\alpha\le.320\). The original
+weight \(W\) has smooth support of length \(O(U)\)
+with \(0<N-a_xb\asymp X\) there for each \(b\in\mathcal B\).
+We allow the original fixed low Mellin multipliers of
+\cite{physical}, which preserve the scaled Fourier bound
+\[
+ \mathcal W(\vartheta)=\sum_x W(x)\e(x\vartheta)
+       \ll_A U(1+U\|\vartheta\|)^{-A}.
+\]
+Here \(U\asymp X^{.935-\alpha}\),
+\(V\asymp X^{\alpha-.065}\), and \(UV\asymp X^{.870}\).
+The pool primes satisfy \(p\asymp P=X^\xi\), \(\xi=.01982\).
+The set \(\mathcal D\) consists of the original products
+of 22 different pool primes and \(D=P^{22}=X^{.43604}\).
+In particular \(V\ll D\ll U\).
+
+For each \(r,b\), let \(s_r(b)\bmod r\) be the true root
+of \(a_xb\equiv N\bmod r\). With \(\e_r(z)=\e(z/r)\), put
+\[
+ F_{r,b}(x)=\prod_{p\mid r}(\one_{p\mid N-a_xb}-1/p),\qquad
+ C_r(s)=\sum_{b\in\mathcal B}\one_{s=s_r(b)}.
+\]
+The map \(b\mapsto s_r(b)\) is injective on \(\mathcal B\),
+since a fixed root implies a fixed short-prime class
+modulo \(r\), and the same old class modulo \(Q\) leaves
+at most one position in the true short window. Thus
+\(C_r\) is an indicator. The same count modulo any
+\(m\mid r\) gives at most \(O(1+V/m)\) positions.
+
+Let
+\[
+ T_r(x)=\sum_{\substack{q\in\mathcal D\\(q,r)=1}}\,
+             \sum_{c\in\mathcal B}\gamma'_{q,c}F_{q,c}(x),
+ \qquad f_r(x)=W(x)T_r(x),
+ \qquad E_*=\frac{U^2V^3}{D}.
+\]
+The \(\gamma'_{q,c}\ll\ls\) retain the original right
+weights, including dependence on \(q,c\). We use the right
+energy \(\mathcal E\) of \cite[Theorem 2]{physical}.
+There the terms with \(e>1\) have vector norm
+\(O(E_*^{1/2}P^{-1}\ls)\), by the actual \(V/e+1\)
+short-class count. Retaining the coprime right arm
+\(T_r\) on \(e=1\) gives
+\[
+ \mathcal E_F=\sum_{r,b}
+          \left|\sum_x f_r(x)F_{r,b}(x)\right|^2,
+ \qquad
+ |\mathcal E^{1/2}-\mathcal E_F^{1/2}|
+       \ll E_*^{1/2}P^{-1}\ls .
+\]
+The same row bounds of \cite{physical} give
+\(\mathcal E_F\ll E_*\ls\). A gain by any fixed
+power over \(E_*\) suffices for the genuine packet.
+All conclusions below apply with the conjugate included
+in the definition of \(\gamma'_{q,c}\) when that is
+the original right weight.
+
+\section{An asymmetric Gram bound}
+
+Write
+\[
+ T_r(x)=\sum_{\substack{q\in\mathcal D\\(q,r)=1}}
+             \sum_{\ell\bmod q}^{*} v_{q,\ell}\e_q(\ell x),
+ \qquad
+ v_{q,\ell}=\frac1q\sum_{c\in\mathcal B}
+                          \gamma'_{q,c}\e_q(-\ell s_q(c)).
+\]
+The same injection on the right and Parseval give
+\(\sum_{q,\ell}|v_{q,\ell}|^2\ll V\ls\).
+For a reduced fraction \(k/m\), define
+\[
+ G_r(k/m)=\sum_x f_r(x)\e(kx/m),\qquad
+ R(k/m)=\!\sum_{\substack{q\in\mathcal D\\(q,m)=1}}\,
+              \sum_{\ell\bmod q}^{*}|v_{q,\ell}|
+                   |\mathcal W(k/m+\ell/q)| .
+\]
+Here \(m=1,k=0\) is included. If \(m\mid r\) then
+\(|G_r(k/m)|\le R(k/m)\).
+
+\begin{lemma}\label{lem:gram}
+With \(1\le M\ll D\), the sum over all reduced fractions
+with \(m\asymp M\) satisfies
+\[
+ \sum_{m\asymp M}\sum_{k\bmod m}^{*} R(k/m)^2
+              \ll M D^3 V\ls .
+\]
+Consequently
+\begin{equation}\label{eq:gramfull}
+ \sum_{r\in\mathcal D}\sum_{k\bmod r}|G_r(k/r)|^2
+                  \ll D^4 V\ls .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On a coprime pair \((m,q)\) use the least representative
+\(h\) of \(kq+\ell m\bmod mq\). Since \(\ell\) is a unit,
+\(h\ne0\). With \(J=MD/U\), the absolute row kernels
+are \(O_A(U(1+|h|/J)^{-A})\). For each fixed \((m,k,h)\),
+\(q\) lies in one class modulo \(m\) and \(\ell\) is
+then determined modulo \(q\). There are \(O(1+D/M)\)
+such \(q\). When \(m=1\) this simply gives \(O(D)\).
+For each fixed \((q,\ell,h)\), \(m\) lies in one class
+modulo \(q\), giving \(O(1+M/D)=O(1)\) possibilities,
+and \(k\) is determined. This argument includes
+\(M\asymp D\). The nonzero \(h\)-sum of
+\((1+|h|/J)^{-A}\) is \(O_A(J)\) for \(A>1\),
+also when \(J<1\). The maximum row and column masses
+are \(O(U(D/M)J)\) and \(O(UJ)\).
+Their product is \(O(MD^3)\), so Schur's bound
+and the right coefficient norm give the first assertion.
+
+For the second, reduce \(k/r\) to denominator \(m\).
+For each \(m\), its occurrence multiplicity among \(r\)
+is \(O(D/m)\). Sum the first assertion over the
+dyadic \(M\), using \(|G_r|\le R\).
+\end{proof}
+
+\section{The primitive difference on the original primes}
+
+Let \(\Pi_r\) retain the frequencies coprime to \(r\)
+on the finite additive group \(\mathbb Z/r\mathbb Z\).
+With the unit row
+\[
+ J_r(s)=\frac1r\sum_{k\bmod r}^{*}G_r(k/r)\e_r(-ks),
+\]
+one has \(\mathcal E_F=\sum_{r,s} C_r(s)|J_r(s)|^2\).
+The indicator uses the original short-prime set.
+
+\begin{theorem}\label{thm:prim}
+In the original energy one can impose the three unit
+conditions \((kk'(k-k'),r)=1\):
+\begin{equation}\label{eq:three}
+ \mathcal E=\sum_{r,s}(\Pi_r C_r)(s)|J_r(s)|^2
+       +O(E_*X^{-.01566+o(1)}) .
+\end{equation}
+The sum on the right is real and may have either sign.
+The corresponding estimate is on the total discarded
+part of the energy at the stated scale.
+\end{theorem}
+
+\begin{proof}
+By Möbius inversion on frequencies,
+\[
+  \Pi_rC_r(s)=\sum_{d\mid r}\frac{\mu(d)}{d}
+             \sum_{t\bmod d}C_r(s+t r/d).
+\]
+The term \(d=1\) gives \(C_r(s)\). In every other term
+the inner sum is \(O(1+Vd/r)\) by the true short
+position count modulo \(r/d\). If \(s\) describes
+a nonunit for that congruence, there are no positions.
+Since \(p\asymp P\) and \(r\) has exactly 22 prime
+factors, this gives
+\begin{equation}\label{eq:projection}
+ \|\Pi_r C_r-C_r\|_\infty\ll P^{-1}+V/D \ll P^{-1}.
+\end{equation}
+By Parseval and \eqref{eq:gramfull},
+\(\sum_{r,s}|J_r(s)|^2\ll D^3V\ls\).
+The resulting normalized error is
+\[
+ \frac{D^4}{P(UV)^2}X^{o(1)}=X^{-.01566+o(1)}.
+\]
+The earlier \(e>1\) vector estimate gives smaller
+energy error. Expanding \(J_r(s)\overline{J_r(s)}\)
+gives the three conditions.
+\end{proof}
+
+There is a norm obstruction to treating the remaining
+difference by the size of the sampled prime set alone.
+For an actual root \(s_0=s_r(b_0)\), use the unit-frequency
+vector \(j(s)=c_r(s-s_0)/r\), where \(c_r\) is the Ramanujan
+sum. Its proportion of squared mass at \(s_0\) is
+\(\varphi(r)/r=1+O(P^{-1})\). Since
+\(\Pi_r C_r(s_0)=1+O(P^{-1})\) and
+\(\Pi_r C_r(s)\ge-O(P^{-1})\) everywhere,
+\[
+ \frac{\sum_s(\Pi_r C_r)(s)|j(s)|^2}{\sum_s|j(s)|^2}
+        \ge 1-O(P^{-1}).
+\]
+This uses the actual short-prime indicator and still
+allows an arbitrary unit-frequency test vector. A saving
+for the genuine \(J_r\) must exploit its representation
+through the right prime sums.
+
+\section{The full divisibility condition and the far strip}
+
+Put \(I_{r,b}(x)=\one_{r\mid N-a_xb}\), and define
+\[
+ \mathcal E_I=\sum_{r,b}
+       \left|\sum_x f_r(x) I_{r,b}(x)\right|^2 .
+\]
+
+\begin{theorem}\label{thm:top}
+The left row may be replaced by its full divisor condition
+with
+\begin{equation}\label{eq:top}
+ |\mathcal E_F^{1/2}-\mathcal E_I^{1/2}|
+        \ll E_*^{1/2}X^{-.00783+o(1)} .
+\end{equation}
+In particular only physical pairs with \(r\mid y-x\)
+and \(x\bmod r=s_r(b)\) are needed in this criterion.
+\end{theorem}
+
+\begin{proof}
+Expand the left row exactly as
+\[
+ F_{r,b}(x)
+    = \sum_{d\mid r}\mu(r/d)\frac dr I_{d,b}(x).
+\]
+For a fixed proper \(d\mid r\), after summing over the
+actual \(b\), residue-class Parseval bounds its squared
+row norm by
+\[
+ O\left(\frac d{r^2}(1+V/d)
+                    \sum_{k\bmod d}|G_r(k/d)|^2\right).
+\]
+For each \(r\) only a bounded number of \(d\) occur.
+Put \(d\asymp L\). Each \(d\) divides \(O(D/L)\)
+of the original moduli \(r\). After reducing the
+fractions to denominators \(m\asymp M\), each \(m\)
+has multiplicity \(O(L/M)\) among those \(d\).
+Apply Lemma~\ref{lem:gram} and sum the dyadic \(M\).
+The squared cost at scale \(L\) is at most
+\[
+ X^{o(1)}\frac{1+V/L}{D}\frac{L}{M}MD^3 V
+      =X^{o(1)}(L+V)D^2 V .
+\]
+Since all proper \(d\) have \(L\ll D/P\) and \(V\ll D/P\),
+the total cost is \(O(E_*X^{-.01566+o(1)})\).
+Taking the vector norm before comparing energies
+gives \eqref{eq:top}.
+\end{proof}
+
+The same mixed Gram bound also controls
+\(\sum_{r,s}|\sum_{x\equiv s\ (r)} f_r(x)|^2
+\ll D^3V\ls\), since \eqref{eq:gramfull} includes
+all \(k\bmod r\).
+Let \(K=UX^{-\eta}\) for \(0<\eta<.17896\), and put
+\begin{equation}\label{eq:joint}
+ {\cal J}_K=
+ \sum_{r\in\mathcal D}
+ \sum_{\substack{x,y\\x\equiv y\ (r)\\ |y-x|>K}}
+        (\Pi_r C_r)(x\bmod r) f_r(x)\overline{f_r(y)} .
+\end{equation}
+The weights in \eqref{eq:joint} are the actual physical
+weights. The cutoff is in the true difference \(y-x\).
+
+\begin{corollary}\label{cor:joint}
+The true joint condition of physical divisibility and
+primitive difference can be used in the form
+\[
+ \mathcal E={\cal J}_K+
+ O\big(E_*X^{-\min(.00783,\,\eta)+o(1)}\big).
+\]
+In \eqref{eq:joint} the primitive projection refers to
+the difference of the two frequencies in the sampled
+root \(s\). Its two individual frequencies may have
+arbitrary conductors.
+\end{corollary}
+
+\begin{proof}
+On the full top-divisor energy, replacing \(C_r\) by
+\(\Pi_r C_r\) costs \(O(E_*X^{-.01566+o(1)})\)
+by \eqref{eq:projection} and the full-\(k\) Gram bound.
+Both \(C_r\) and \(\Pi_r C_r\) have periodic
+\(\ell^1\) mass \(O(V)\). In the projection formula
+each normalized average of translations has mass
+at most \(\sum_s C_r(s)\), and there are at most
+\(2^{22}\) averages. Their absolute mass on the
+long window is \(O((1+U/r)V)\). For each \(x\) in that
+window, the number of \(y\equiv x\bmod r\) with
+\(|y-x|\le K\) is \(O(1+K/r)\). Use \(|T_r|\ll V\ls\)
+and sum over \(r\). The full short strip therefore
+costs \(O(E_*X^{o(1)}(K+D)/U)\) for each sampling
+function. The same argument for \(j\) difference
+intervals of total length \(K\) gives \((K+jD)/U\).
+Finally \(\mathcal E_I\ll E_*\ls\) by the same physical
+row count and \eqref{eq:top} gives energy error
+\(O(E_*X^{-.00783+o(1)})\).
+\end{proof}
+
+\section{Right-leg exclusions in the physical form}
+
+In the original far form the sampling function is
+\(\sum_{b\in\mathcal B}\one_{s=s_r(b)}\). In
+\eqref{eq:joint} write it as
+\(\sum_{b\in\mathcal B}\Pi_r\one_{s=s_r(b)}\).
+Each summand of either form has periodic absolute mass
+\(O(1)\) by the preceding translation argument.
+In the projected form \(x\) may leave the root class
+of the original prime \(b\), and \(x\equiv y\bmod r\)
+still holds. The primitive condition is in the sampling
+coordinate \(s\), applied to each \(b\)-summand when
+a right condition depends on \(b\).
+For a real pair \(y=x+t\) write \(t=r\nu\), and
+expand \(T_r(x)\overline{T_r(y)}\) over the two
+actual pairs \((q_1,c_1),(q_2,c_2)\). In either sampling
+form one may impose the following conditions at relative
+cost \(O(X^{-\xi+o(1)}+DX^{o(1)}/U)\):
+\begin{gather}
+ (\nu,r)=1,\qquad (q_1,q_2)=1,\qquad
+ (q_1q_2,t\,a_xa_y)=1,\qquad
+ b,c_1,c_2\text{ pairwise distinct}, \notag\\
+ (q_1q_2, a_xc_1-a_yc_2)=1. \label{eq:exclusions}
+\end{gather}
+The two conditions \((r,q_i)=1\) are already in \(T_r\).
+To see the first new restriction, one bad \(p\mid r\)
+forces \(pr\mid t\), leaving \(O(1+U/(rP))\) positions
+for \(y\) given the actual \(r,b,x\). Sum \(x\)
+with the periodic absolute mass of that \(b\)-summand.
+This yields relative cost \(O(P^{-1}+D/U)\).
+
+For the right-hand restrictions use the marked mass
+\[
+ M_p(x)=\sum_{q:p\mid q}\sum_c|\gamma'_{q,c} F_{q,c}(x)| .
+\]
+The absolute local mass of all unmarked factors, at a
+fixed true \(x,c\), is \(O(1)\). A marked target factor
+fixes a single \(c\bmod p\) when a root exists, and the
+\(1/p\) background factor costs \(O(V/p)\) as well.
+Thus \(\sup_p M_p(x)\ll V P^{-1}\ls\) and
+\(\sum_p M_p(x)\ll V\ls\). A shared right prime then
+costs \(O(V^2P^{-1}\ls)\) at each \(x,y\).
+Since \(t\ne0\) and \(a_x a_y\) has size \(X^{O(1)}\),
+each has \(O(1)\) pool divisors, giving the same cost
+for the indicated nonunit cases. Equal short primes
+cost \(O(V\ls)\), since the total \(q\)-mass at each
+fixed \(c\) is \(O(\ls)\). For the last exclusion
+mark \(p\mid q_1\), then fix \(c_1\). Since \(a_y\)
+is a unit at \(p\), a collision forces one \(c_2\bmod p\).
+The right mass in this class is \(O(VP^{-1}\ls)\).
+The bound with \(p\mid q_2\) follows by interchanging
+the two slots. There are 22 marks per modulus.
+For a fixed \(r,b\) there are \(O(1+U/r)\) \(y\)-positions
+per \(x\), and the absolute \(x\)-mass of its sampling
+function is \(O(1+U/r)\). This gives total sampling
+mass \(O(U^2V/D)\) and the claimed absolute error.
+
+Either sampling form with \eqref{eq:exclusions} gives
+a remaining target of \(O(E_*X^{-\delta})\) for some
+\(\delta>0\).
+The classical additive large sieve controls square sums
+on separated reduced fractions \cite{mv}. The mixed count
+in Lemma~\ref{lem:gram} keeps the small left denominator
+and the coprime right-arm selection in each row.
+Maynard's distribution theorem \cite[Theorem 1.2]{may}
+uses a factored modulus and a residue fixed modulo
+its first two factors. The far form here requires
+two signed right factors at the same displacement
+with two dependent CRT coordinates.
+
+\begin{thebibliography}{9}
+\bibitem{top}
+Z. Shen, \emph{A single top incidence moment in short-window
+Chen dispersion}, Article 13 research record, 2026.
+\bibitem{rank}
+Z. Shen, \emph{Cross-ratio rank in the genuine Chen dispersion
+packet}, Article 13 research record, 2026.
+\bibitem{unit}
+Z. Shen, \emph{Unit channels on the full Chen dispersion band},
+Article 13 research record, 2026.
+\bibitem{physical}
+Z. Shen, \emph{A physical prime-row energy for short-window
+Chen dispersion}, Article 13 research record, 2026.
+\bibitem{mv}
+H. L. Montgomery and R. C. Vaughan, \emph{The large sieve},
+Mathematika 20 (1973), 119--134.
+\href{https://doi.org/10.1112/S0025579300004708}{DOI}.
+\bibitem{may}
+J. Maynard, \emph{Primes in arithmetic progressions to large
+moduli III: Uniform residue classes},
+\href{https://arxiv.org/abs/2006.08250}{arXiv:2006.08250}.
+\end{thebibliography}
+\end{document}
