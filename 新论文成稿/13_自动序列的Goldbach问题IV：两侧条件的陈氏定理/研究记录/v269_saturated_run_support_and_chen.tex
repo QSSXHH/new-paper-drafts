@@ -1,0 +1,564 @@
+% !TeX program = xelatex
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\title{Saturated support and Chen representations across reflected digit runs}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an exact relation for the ordered group outputs of
+a long constant extreme-digit run in a reflected pair of
+finite-memory readings. After fixed regrouping the eventual
+length period for a coprime residue modulo \(m\) is
+\(\operatorname{ord}_m(Q)\), and the period is sharp for the
+full transfer. The relation consists of explicit cosets and
+a bounded set of genuine delayed resets. We use the cosets
+in the two-sided Chen sieve on targets with finitely many long
+extreme intervals covering all but a sufficiently small
+proportion of the digits. The remaining digits can be
+arbitrary. The ordinary term is an ordered product of local
+Haar measures, which permits nonnormal subgroups in the
+ambient colour group and unbounded numbers of defects.
+\end{abstract}
+
+\section{Finite memory and period}
+
+Fix two finite group tables in the same integer base,
+read from high to low, with neutral all-zero labels.
+The physical outputs on \(x,y\) are \(F_1(x),F_2(y)\).
+Work in the common base \(Q\) of \cite[\S1]{Periodic}.
+Each state is the previous higher macro digit; the two
+saturated labels at \(0\) and \(D=Q-1\) in each table
+are the identity. Put \(G=G_1\times G_2\), and for
+two pairs of digits \(s,t\) write
+\[
+ \Lambda(s,t)=(\lambda_1(s_1,t_1),\lambda_2(s_2,t_2)).
+\]
+The initial high history is \((0,0)\). Set \(U_a=(a,D-a)\).
+The complementary table is \(\mu(s,a)=\Lambda(U_s,U_a)\).
+
+Let \(L\) be the return group at state zero. We use the
+gauges of \cite[Theorem 1]{Periodic},
+\[
+ B_{s,a}=v_s\mu(s,a)v_a^{-1},\quad v_s=\mu(0,s),
+ \qquad
+ C_{s,a}=B_{s,0}^{-1} B_{s,a} B_{a,0}.
+\]
+In particular \(B_{0,a}=C_{s,0}=1\).
+Write \(\chi_s=B_{s,0}^{-1}v_s\), so
+\(C_{s,a}=\chi_s\mu(s,a)\chi_a^{-1}\).
+All \(B_{s,a},C_{s,a}\) are in \(L\).
+For \(A=B_{1,0}\) the same theorem identifies
+\[
+ H=\left\langle\!\left\langle
+    A^{Q-1},\,B_{s,a}A^{-s}\ \ (0\le s,a<Q)
+    \right\rangle\!\right\rangle_L,\qquad
+ L/H=\langle\cl A\rangle,\quad d=|L/H|\mid Q-1.
+ \tag{1}
+\]
+Also \(\cl C_{s,a}=\cl A^a\).
+Write \(C_s(w)\) for the \(C\)-product on a word
+\(w\) read from state \(s\), and \([w]_Q\)
+for its value with high digit first.
+
+\begin{lemma}[A full fibre at every long width]\label{l:full}
+Fix \(m\) divisible by \(d\), with \((m,Q)=1\).
+Take \(P=\ord_m(Q)\), using \(P=1\) if \(m=1\).
+For every \(s,t,r\) and every
+\(\ell\ge S=Q|L|Pm\), the words of width \(\ell\)
+from state \(s\) to state \(t\) with
+\([w]_Q\equiv r\bmod m\) have exactly the group outputs
+\(A^rH\) in the \(C\)-coordinates.
+\end{lemma}
+
+\begin{proof}
+Consider the two-coordinate set of outputs
+\((C_0(w),[w]_Q\bmod m)\) for zero-to-zero words with
+length a multiple of \(P\). This is a subgroup of
+\(L\times\Z/m\) under ordinary multiplication and
+addition, since \(Q^{|w|}\equiv1\bmod m\) for these
+words. It projects onto \(L\) by leading zero
+padding. It projects onto \(\Z/m\) by the words
+\(z0\), of value \(Q[z]_Q\), and padding.
+If \(H'\) is the fibre over zero, then \(H'\lhd L\)
+and the other fibres give a homomorphism
+\(\Z/m\longrightarrow L/H'\). Let \(\zeta\) be
+the image of \(1\).
+
+Appending zero to a word preserves its \(C\)-label,
+multiplies its value by \(Q\), and closes its state
+at zero. After padding, the image of \(C_0(w)\)
+in \(L/H'\) is \((\zeta^Q)^{[w]_Q}\).
+Put \(\xi=\zeta^Q\).
+The words \(s\) and \(sa\) show that
+\(C_{0,s}\) maps to \(\xi^s\) and \(C_{s,a}\)
+maps to \(\xi^{(Q-1)s+a}\). Since \(C_{s,0}=1\),
+we have \(\xi^{Q-1}=1\). Thus \(\xi=\zeta\),
+using that the order of \(\zeta\) is coprime to \(Q\).
+We also have \(B_{s,0}=C_{0,s}\). It follows that
+all \(B_{s,a}\) map to \(\xi^s\).
+The generators in (1) belong to \(H'\).
+The reverse inclusion follows from
+\(\cl C_0(w)=\cl A^{[w]_Q}\) and \(d\mid m\).
+Hence \(H'=H\), with the fibre of \(r\) equal to
+\(A^rH\).
+
+The directed graph storing current state, group value,
+value modulo \(m\), and length modulo \(P\) has \(S\)
+vertices. From the zero root one can reach every
+\((t,g,r,u)\) with \(g\in A^rH\). In fact,
+select a rooted loop in residue \(Q^{-1}(r-t)\) with
+label \(gC_{0,t}^{-1}\), prepend zeros to choose
+the length class, and append \(t\). The required
+label is in the indicated loop fibre by (1).
+A shortest path to each such vertex has length at
+most \(S-1\), and leading groups of \(P\) zeros
+fill all larger widths in its length class.
+From any initial state a single initial zero is
+neutral and reaches state zero, proving the claim
+at width \(S\) or greater. Containment in the
+stated coset follows on every word from (1).
+\end{proof}
+
+\section{An exact true-run transfer}
+
+For an interval of digits read from low to high,
+include an incoming borrow \(\beta\) and a pending
+lower digit pair \(p\). The first pair read in the
+interval emits the label of \(p\), with its actual
+higher history. The top pair of the interval remains
+pending. A distinguished initial pending symbol
+has identity label for every higher pair.
+In the state store the emitted group product,
+multiplying on the left, and record the local
+value of the first summand modulo \(m\). This order
+gives the physical product after the final pending
+pair is read from the actual high zero history.
+
+\begin{theorem}[Saturated extreme-run relation]\label{t:relation}
+For a constant target block \(0^\ell\) or \(D^\ell\)
+use the above incoming state and ending pending pair,
+emitted product, ending borrow and local residue.
+For \(\ell\ge T=S+P+3\) the Boolean relation of
+all realizable transfers depends on \(\ell\bmod P\)
+alone. The relation is specified by the stable
+cosets in \eqref{e:coset} and the delayed-reset
+branches in the proof. Its universal eventual period
+\(P\) is sharp.
+\end{theorem}
+
+\begin{proof}
+On \(0^\ell\) the stable borrow is \(1\);
+on \(D^\ell\) it is \(0\).
+A stable input gives complement pairs at every
+position and a stable exit. For a stable block
+of length \(\ell\ge S+2\), choose its bottom pair
+\(U_b\) and its top pair \(U_a\).
+For each first-summand residue \(r\bmod m\) the
+emitted group outputs are exactly
+\begin{equation}\label{e:coset}
+   \chi_a^{-1} A^{\,r-a}H\,\chi_b\,\Lambda(U_b,p).
+\end{equation}
+To prove this, starting at the fixed top digit
+\(a\), read the middle word and then the fixed
+bottom digit \(b\) in the complementary table.
+The exponent in the quotient is \(r-a\), since
+\(Q\equiv1\bmod d\).
+The actual local residue fixes a single residue
+for the middle word: the map from its value to the
+full word value is
+\(u\mapsto b+Qu+aQ^{\ell-1}\bmod m\).
+End the middle word at zero and apply
+Lemma~\ref{l:full}; multiplication by \(C_{0,b}\)
+then gives the whole coset. Undoing the two gauges
+and reading \(p\) yields \eqref{e:coset}.
+
+From the unstable borrow, persistence forces the
+single pair \(E=(e,e)\), where \(e=0\) on the zero
+block and \(e=D\) on the top block.
+If there is no reset, the exit is unstable,
+the pending pair is \(E\), and the only contribution
+is \(\Lambda(E,p)\) with local value \(0\) or
+\(Q^\ell-1\). This uses \(\Lambda(E,E)=1\).
+If there is a reset, write \(j\) for the number
+of forced pairs before the reset and \(R\) for
+its actual digit pair. It comes from one of the
+\(Q-1\) nonpersistent choices. Its contribution
+before any stable suffix is
+\(\Lambda(R,p)\) for \(j=0\) and
+\(\Lambda(R,E)\Lambda(E,p)\) for \(j>0\).
+The suffix starts with pending \(R\) and
+stable borrow. If its value is \(u\bmod m\)
+and the first digit of \(R\) is \(z\), then the
+full local residue is
+\[
+        e(1+Q+\cdots+Q^{j-1})+zQ^j+uQ^{j+1}\pmod m.
+ \tag{2}
+\]
+For \(e=0,D\), the first term is respectively
+\(0,Q^j-1\). Thus, for \(j>0\),
+the whole contribution depends on \(j\bmod P\)
+and the stable suffix data.
+
+Put \(T_0=S+2\). For each suffix width
+\(0\le u_0<T_0\), enumerate its actual words of
+width \(u_0=\ell-j-1\); this fixes \(j\)
+modulo \(P\) from \(\ell\bmod P\).
+The empty suffix leaves \(R\) pending.
+If the suffix has width at least \(T_0\),
+use \eqref{e:coset}. The branch \(j=0\)
+is present, and each \(j>0\) class modulo \(P\)
+is already represented by \(1\le j\le P\).
+The latter widths are all at least \(T_0\)
+when \(\ell\ge T\).
+These branches exhaust all realizable choices.
+For sharpness take the top block with unstable
+input and unstable exit. The only local residue
+is \(Q^\ell-1\bmod m\), whose least period is
+\(P\), even with trivial group labels.
+\end{proof}
+
+\paragraph{Supported colours.}
+For a fixed congruence modulus \(M\), take
+\(m=\operatorname{lcm}(d,M_{\perp Q})\), where
+\(M_{\perp Q}\) is the part of \(M\) prime to \(Q\).
+Read a fixed initial number of digits exactly to
+handle the primes dividing \(Q\) in \(M\) and the
+strict units. Elsewhere multiply the finite
+Boolean relations of Theorem~\ref{t:relation}
+with the single-digit rules for nonextreme
+positions and short runs. At a run starting at
+absolute position \(i\), the local residue is
+added with factor \(Q^i\bmod m\).
+The factor at the next position is updated with
+the run length modulo \(P\).
+Keep only final zero borrow and emit the last pending
+label from \((0,0)\). The final residue of \(x\), with that
+of \(N\), checks the prescribed class and both unit conditions.
+The units of \(x,N-x\bmod Q\) remove the endpoints.
+For fixed data, the relation at every long run can
+be looked up using its length residue, even when
+its first and last borrow differ. The operation
+count on a run-length presentation is linear
+in the number of runs and separately read digits,
+apart from reducing the presented lengths modulo
+\(P\).
+
+General finite-state counting and automatic support
+for such representations can be expressed using
+regular sequences \cite{AS}. The stable fibres
+\eqref{e:coset} also specify the reachable group
+products and yield the explicit eventual period.
+They refine the length-residue repair of
+\cite[\S4]{Support}. The same single cyclic factor
+from \cite{Periodic} governs each stable block,
+while actual exceptional labels are kept in their
+original order in \(G\).
+
+\section{Chen after several long true runs}
+
+For \(0<c<1\) consider \(K\)-digit targets that
+admit disjoint constant extreme intervals
+\(I_1,\dots,I_r\) of length at least \(cK\).
+Write \(E_K\) for the number of positions
+uncovered by the intervals.
+
+\begin{theorem}\label{t:chen}
+For each fixed \(c>0\) there is an \(\eta(c)>0\)
+such that the following holds for all sufficiently
+large even targets with \(E_K\le \eta(c)K\).
+Fix \(M\ge1\) and a residue \(a\bmod M\).
+For every prescribed pair of group values for which
+there is a true integer witness
+\[
+ 0<x<N,\quad x\equiv a\bmod M,\qquad
+ (x(N-x),QdM)=1,
+\]
+there are \(\gg N/\log^2N\) witnesses of the same
+colour and residue with \(x\) prime and
+\(\Omega(N-x)\le2\). The lower bound also holds
+with the prime on \(N-x\).
+The subgroup \(H\) is allowed to be nonnormal
+in \(G\). All uncovered positions may be prescribed
+in arbitrary locations, subject to the length bound.
+\end{theorem}
+
+\begin{proof}
+There are at most \(1/c\) selected intervals.
+Fix the strict witness class modulo \(m Q^J\),
+where \(m=\operatorname{lcm}(d,M_{\perp Q})\)
+and \(Q^J\) absorbs the part of \(M\) on primes
+dividing \(Q\).
+The integer gap of \cite[Theorem 1]{Support}
+gives colour mass \(\gg N\) in that class.
+Trim a small fixed neighbourhood of both
+endpoints of \([0,N]\), fixing a bounded
+number of top digits so that all retained
+top cylinders are in a fixed relative bulk.
+Fix \(J\) bottom digits.
+In each selected interval record the first
+\(\lceil 3\log_Q(K+2)\rceil\) digits from its
+low end and discard records whose borrow
+has not become stable by then.
+Such persistence forces the entire recorded
+word, so the removed mass is \(o(N)\), even
+with unrestricted lower digits.
+Freeze a further fixed collar at each end
+for the true high history and the fixed
+terminal digit of its group output.
+Freeze the uncovered digits.
+A positive proportion of the original colour mass
+survives in disjoint physical boxes, with \(f\le E_K+O_c(\log K)\)
+literal prescribed positions. The \(r\) raw free
+blocks have widths at least \(cK/2\).
+Every recorded pair outside the clean blocks
+and every borrow at their boundaries is
+then constant on the box.
+
+Pass to the \(C\)-gauge on each clean block.
+The true colour is an ordered product of
+\(r\) independent \(L\)-valued word outputs
+and fixed insertions from \(G\).
+The fixed low collar can be read as the last
+letter of the clean output, so the undoing
+gauge is a fixed factor. The order of the original
+insertions is unchanged.
+Fix each free word value modulo \(m\).
+In this box the possible clean output of
+each block \(i\) lies in a fixed \(H\)-coset
+\(D_i\) of \(L\). The Haar projection of the
+colour selector onto these cosets has value
+\[
+    b_\alpha=\frac{\#\{(h_1,\ldots,h_r)\in\prod_i D_i:
+                 \text{ordered product with fixed insertions}=\alpha\}}
+                    {|H|^r}.
+ \tag{3}
+\]
+The order in (3) is the physical high-to-low
+order of the blocks. This is a nonnegative
+constant and is at least \(|H|^{-r}\)
+on every box with a witness. It is defined
+even when the \(H\)-fixed spaces at successive
+blocks do not agree.
+
+Refine these residue boxes by the affine
+packing of \cite[Lemma 4]{Periodic}.
+Writing a free word \(w_i=r_i+m z_i\),
+\(0\le r_i<m\), produces
+\(x=C_0+mY\) with \(Y\) in a union of ordinary
+\(Q\)-adic boxes.
+The expected number of added prescribed
+digits is bounded in terms of the fixed data
+and \(r\). By Markov, keeping at most \(K^{1/2}\)
+extra fixed positions removes \(o(N)\) integers.
+This argument is summed over the disjoint
+true residue boxes, so it also preserves
+\(\gg N\) witness mass.
+On each retained affine box \(X\), all the
+required physical units are fixed and
+\(b_\alpha\) is unchanged.
+
+Expand the selector in the representations
+of \(L^r\). An irreducible component on a
+block is either trivial on \(H\) or has
+zero \(H\)-fixed space, since \(H\lhd L\).
+The terms trivial on all the blocks give (3)
+by the orthogonal Haar projection.
+In every other term discard the trivial
+blocks after evaluating their constants on
+the true local residues; the remaining factor
+is a product of genuinely active block
+coefficients, with true starting and ending
+histories. The clean contraction of
+\cite[Lemma 2]{Periodic} yields the cyclic
+Gowers bound on each active block and its
+retained clean subintervals.
+The several-block lemma in
+\cite[\S\S4--5]{Long}, with highest active
+block \([a_*,b_*)\), thus gives all three
+signed inputs with a fixed exponent
+\(\delta(c)>0\), uniformly in the offset,
+interval and additional real linear twist.
+The active coefficient is exactly periodic
+modulo \(Q^{b_*}\), regardless of the length
+of the higher inactive blocks.
+The small-slope shortening uses the genuine
+linear row arguments and the fixed-period
+last range folds the original slopes.
+In particular the two switches keep the
+actual step and ordering of \cite[Theorems
+8.4--8.5]{II}, in each orientation.
+
+The mask of an affine box is multiplied on
+the physical \(x\) variable. If \(Y\) is its
+packed digit box, then
+\(S_X(\theta)=\e(-C_0\theta) S_Y(m\theta)\),
+where \(S_X(\theta)=\sum_{x\in X}\e(-x\theta)\)
+and \(\e(t)=e^{2\pi it}\).
+By \cite[(3)]{Boxes} the signed error on \(X\)
+is bounded by
+\[
+  \ll \#X \cdot N^{-\delta(c)}
+       K\exp\!\bigl(O_Q((f+1)\log(2+K/(f+1)))\bigr),
+ \tag{4}
+\]
+with \(f\le E_K+O_c(\log K+K^{1/2})\).
+Indeed the mask costs
+\((\#X)Q^{-K}\) times the exponential factor
+and \(K\) in Fourier absolute mass, and
+\(Q^K\asymp N\).
+The original relative normalization is
+preserved under the reflection.
+Take \(\eta(c)\) so small that this entropy
+cost is absorbed and all boxes meet the
+ordinary bound of \cite[Lemma 3]{Periodic}.
+Each box then has mass \(N^{1-O(\eta(c))-o(1)}\),
+which also absorbs the original fixed-power
+sieve exceptions, including \(O(N/z)\).
+The parameter is chosen after the signed
+window widths for \(c/2\).
+The ordinary prime and two switched terms
+use the true clipped densities and fixed
+physical unit classes. Uniform passage to
+their three bulk constants incurs \(o(1)\)
+relative error.
+Thus (3) and the positive Chen bracket give
+a lower bound \(\gg\#X/\log^2 N\) on each
+box containing a witness. The colours and
+masks are actual nonnegative selectors when
+applying the lower inequality. Since these
+disjoint boxes have total mass \(\gg N\),
+summing proves both orientations.
+\end{proof}
+
+\section{A nonnormal example with unbounded defect clusters}
+
+Take \(Q=7\) and \(G_0=S_3\) with
+\(r_0=(123),s_0=(12)\).
+Set \(a_2=r_0,a_3=s_0\) and \(a_j=1\)
+for the other digits.
+Use first-leg label
+\(F(h,x)=a_x\) if \(h\ne6\), and \(1\)
+otherwise. Use \(F(6-h,6-x)\) on the
+second leg. Append to each colour the sum
+of its digits modulo three.
+The complementary clean return group is
+\(\operatorname{diag} S_3\times C_3\),
+with opposite cyclic coordinates on the
+two legs. The words \(20,30\) give the
+two generators of its diagonal nonabelian
+projection, and \(10\) gives a pure unit
+of the cyclic coordinate.
+In the complementary table the two
+nonabelian legs have equal outputs,
+\(B_{1,0}\) is nontrivial only in the
+cyclic coordinate, and the relators (1)
+generate exactly the diagonal \(S_3\).
+Thus \(d=3\) and \(H\) is nonnormal in
+the full product of the two colour groups.
+
+Fix \(0<c<1/3\). Use targets, written high to low, of the form
+\[
+      6^{\ell_2}\,4^{t_2}\,6^{\ell_1}\,
+      4^{t_1}\,6^{\ell_0},
+ \qquad \ell_i\ge cK,\qquad
+ t_i\equiv1\bmod3,\qquad
+ t_1+t_2\le\eta(c)K .
+ \tag{5}
+\]
+One can take both \(t_i\to\infty\).
+In a witness box set \(x=0\) on each
+digit \(4\) and at its adjacent lower \(6\).
+Set \(x=1\) at each adjacent upper \(6\)
+and at the two global ends of the word.
+All borrows are zero.
+The actual insertions from the two clusters
+in the \(S_3\) coordinates are each
+\(C_*=(1,r_0)\), with identity nonabelian
+outputs at the collars.
+The long complementary parts give arbitrary
+diagonal values, by Lemma~\ref{l:full}
+with their collars and local residues.
+If \(\Delta=\operatorname{diag}S_3\), the
+product \(\Delta C_*\Delta C_*\Delta\)
+has the \(18\) pairs with the same sign.
+Indeed the two powers of \(r_0\) in the
+relative second coordinate are independently
+conjugated to \(r_0\) or \(r_0^{-1}\)
+by the diagonal suffixes. Their possible
+sums of exponents are \(-2,0,2\bmod3\);
+the first coordinate is arbitrary.
+
+The targets in (5) are even and are \(2\bmod3\).
+Choose the free-block residues modulo six
+so that \(x\equiv1\bmod6\), and therefore
+\(y\equiv1\bmod6\) as well.
+This is possible independently of the
+diagonal colours, since the additional
+cyclic coordinate is the integer value
+modulo three and \(7\equiv1\bmod6\).
+The least digits of the two legs are \(1,5\),
+so the witnesses are strict units.
+Theorem~\ref{t:chen} now gives both Chen
+orientations for these \(18\) pairs in
+the class \(x\equiv1\bmod42\), with both
+cyclic coordinates equal to \(1\).
+The statement describes the colours of
+this witness box. Other true records of
+the same targets may have other colours.
+
+\paragraph{Length-dependent labels.}
+The leading-zero convention is material to the
+uniform integer gap used in Theorem~\ref{t:chen}.
+For example, in any even native base \(q\),
+read the canonical nonzero word with each digit
+labelled \(-1\). The output is
+\((-1)^{L_q(n)}\), where \(L_q(n)\) is the genuine
+length. For odd \(k\ge3\) and \(N=q^{k-1}+2\),
+a pair of odd-length operands must contain one
+of length \(k\). Otherwise both lengths are at
+most \(k-2\), whose maximum sum is too small.
+The other operand is at most \(2\).
+The strict units leave just \((1,N-1)\) and its
+reverse. This gives a supported class of bounded
+size even on the true target and in the permitted
+unit classes. Theorems~\ref{t:relation} and~\ref{t:chen}
+use the tables with neutral all-zero labels
+defined in Section 1.
+
+\begin{thebibliography}{9}
+\bibitem{AS}
+J.-P. Allouche and J. Shallit,
+The ring of \(k\)-regular sequences,
+\emph{Theoret. Comput. Sci.} 98 (1992), 163--197.
+\url{https://doi.org/10.1016/0304-3975(92)90001-V}.
+\bibitem{II}
+Z. Shen, Automatic sequences and the Goldbach problem II,
+Chen's theorem, v2.0.2.
+\bibitem{Periodic}
+Z. Shen, The periodic quotient of a reflected finite-memory
+table, v268, \path{v268_periodic_quotient_chen.tex}.
+\bibitem{Support}
+Z. Shen, Noncommutative finite-memory reflected support, v263,
+\path{noncommutative_finite_memory_reflected_support.tex}.
+\bibitem{Long}
+Z. Shen, Reflected support and Chen representations for
+noncommutative digit tables, v1.8 research draft,
+\path{noncommutative_digit_tables_chen_v18_research.tex}.
+\bibitem{Boxes}
+Z. Shen, Prescribed digits at the two Chen switching levels,
+v169, \path{b3_all_supported_digit_sum_chen.tex}.
+\end{thebibliography}
+\end{document}

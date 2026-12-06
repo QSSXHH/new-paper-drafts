@@ -1,0 +1,486 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\title{Distribution of coarse carries in the\\two ordered Chen switches}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the modulus range of both ordered three-prime Chen
+switches for weights with fewer physical jumps than their comparable
+quotient-cell counterparts. A count on the fixed difference \(N-n\)
+allows power-width smoothing of the exact order and threshold
+conditions even when the modulus exceeds the second prime scale.
+The estimate applies to the true upper carry counts of both bases.
+On explicit unbalanced binary and ternary powers it also applies
+to two whole digit-sum labels in the coarse base and a whole
+digit-sum label in the other base, with arbitrary fixed label
+moduli. On a coarser subfamily the three estimates give \(p+P_2\)
+with these labels. A variation lower bound on true comparable
+targets shows why the same smoothing cannot remove their fine
+carry weights.
+\end{abstract}
+
+\section{The original products at a coarser physical scale}
+
+Let \(X=N\) be even, \(L=\log X\), \(z=X^{2/21}\), and
+\(Y_0=X^{1/3-.005}\). Let \(f\) indicate the products
+\(n=p_1p_2p_3<X\) in either of the ordered regions
+\begin{equation}\label{eq:order}
+\begin{array}{ll}
+\mathcal R_2   & z\le p_1<Y_0\le p_2\le p_3,\\
+\mathcal R'_2 & Y_0\le p_1\le p_2\le p_3 .
+\end{array}
+\end{equation}
+Let \(\rho_f(t)\,dt\) be the pushforward of \(\prod_i du_i/\log u_i\)
+under the product of the three real variables in the same region.
+Fix \(c>0\), \(6\mid W\), and \(r\bmod W\) with
+\((r(N-r),W)=1\). When \((d,WN)=1\), let \(a_d\bmod Wd\) be
+the reduced class specified by \(N-r\bmod W\) and \(N\bmod d\).
+For a weight \(w\) of the prime-side variable \(x\), write
+\[
+ E_d(f,w)=\sum_{n\equiv a_d\ (Wd)} f(n)w(N-n)
+      -\frac{1}{\ph(Wd)}\int w(N-t)\rho_f(t)\dd t.
+\]
+Throughout, the bulk means \([cX,(1-c)X]\).
+
+\begin{theorem}\label{thm:coarse}
+Let \(w\) be a complex step function of modulus at most one
+supported in the bulk, with at most \(J\ge 1\) jump locations including its
+support endpoints. For any \(A,C>0\) there are \(K,B>0\) such that
+if
+\begin{equation}\label{eq:params}
+ X^{3/5}\le h,\qquad Jh\le XL^{-K},\qquad D\le\sqrt h\,L^{-B},
+\end{equation}
+then
+\begin{equation}\label{eq:dist}
+ \sum_{\substack{d\le D\\(d,WN)=1}}\tau(d)^C
+                 |E_d(f,w)|\ll_{A,C,c,W} XL^{-A}
+\end{equation}
+for either sequence in \eqref{eq:order}. Values of the step
+function at the jumps may be specified with the same bound.
+There is also a version retaining an explicit possible
+exceptional-character term, given in \eqref{eq:exceptional}.
+\end{theorem}
+
+The estimates hold for general \(d\) in the indicated coprime
+range. The \(h\le X^{3/5}\) range of the same modulus bound is
+covered by \cite[Theorem~1]{Hybrid} down to \(h=X^{.45}\).
+The upper end of \eqref{eq:params} allows \(D\) above \(Y_0\),
+and in particular past the order-smoothing range used there.
+
+\begin{proof}
+\textit{The boundaries before character expansion.}
+First prove the unweighted sum with an arbitrarily large
+logarithmic saving. The trivial \(|E_d|\ll X/d+1\) and the
+divisor moments add \(\tau(d)^C\) by Cauchy--Schwarz.
+The same argument applies with the possible exceptional
+term retained, since it is \(O(X/\ph(Wd))\).
+
+Use \(F(u)=e^u w(N-Xe^u)\) and convolve \(F\) by a fixed
+smooth unit-integral kernel at scale \(\delta=h/X\).
+With the transform \(\widehat F(t)=\int F(u)e^{-itu}\dd u\),
+the new transform is \(\widehat F(t)\widehat k(\delta t)\).
+Here \(\|\widehat F\|_2\ll 1\) and
+\(|\widehat k(\delta t)|\ll_j(1+\delta|t|)^{-j}\).
+The corresponding weight of \(n\) is
+\((X/n)(F*k_\delta)(\log(n/X))\).
+The genuine progression counts \(O(h/d+1)\) integers within
+\(O(h)\) of each original jump. Away from those jumps the
+error is \(O(h/X)\). Summing, including the continuous model,
+costs \(O(J(hL+D)+hL)\), which is admissible by \eqref{eq:params}.
+The smoothed physical support is still separated from \(0,X\).
+
+Use smooth dyads \(p_i\asymp U_i\) with \(U_1U_2U_3\asymp X\).
+On those meeting the slightly enlarged regions in
+\eqref{eq:order}, \(U_i\gg z\), \(U_2,U_3\gg Y_0\), and
+\(U_1\ll X^{1/3}\). Write \(\Delta=X^{-1/100}\).
+Smooth each order or individual threshold using its true
+logarithmic distance from the boundary at width \(\Delta\).
+A single threshold at leg \(i\) excludes or adds at most
+\[
+ O\big((\Delta U_i+1)\prod_{j\ne i}U_j\big)
+\]
+integer triples per dyad. At an order boundary between
+legs \(i,j\), fix the other two variables and count the remaining
+leg \(j\) in a length \(O(\Delta U_j)\) interval. The analogous
+bound holds with \(U_j\) in the denominator. Coincident
+primes are included in these bounds.
+Every such product is still in the fixed bulk and its true
+arithmetic multiplicity over \(d\) is at most \(\tau(N-n)\).
+It follows that the total cost over the original progression
+tests is
+\begin{equation}\label{eq:boundary}
+     X^{1+o(1)}(\Delta+z^{-1}).
+\end{equation}
+The \(O(L^3)\) number of dyads is included here.
+The model cost is \(O(\Delta X L^{O(1)})\) by integration
+over the same boundary region and summing \(1/\ph(Wd)\).
+This argument uses the fixed \(N\) in the actual sieving class.
+
+Use Fourier inversion for each smoothed threshold as well
+as for the ordering gates. In each dyad the log variables
+after removing the scale factors lie in fixed bounded intervals.
+The gate may be compactly supported there while retaining its value
+on the dyad. Its first derivative has \(L^1\) norm \(O(1)\), and
+its \(j\)-th derivative has \(L^1\) norm \(O_j(1+\Delta^{1-j})\).
+Its transform therefore has \(L^1\) norm
+\(O(1+\log(1/\Delta))\). The tail beyond
+\(\Delta^{-2}\) has an arbitrarily large power saving by
+choosing \(j\) large. Such tails may again be estimated in
+the actual progression, since a product has bounded multiplicity.
+After this separation the individual dyadic prime weights
+have bounded derivatives at fixed scales. The total Fourier
+cost is \(L^{O(1)}\), and the auxiliary shifts of the three
+polynomials are \(|\xi_i|\ll X^{.02}\).
+
+\smallskip\noindent\textit{Primitive completion and high conductors.}
+Complete all lifted characters as in \cite[Lemma~3]{Hybrid}.
+For the product \(n\), the completed kernel at \(d\) is the
+original \(W\)-class indicator times
+\(\one_{d/g\mid N-n}/\ph(g)\) with
+\(g=\prod_{p^k\Vert d,\,p\mid n}p^k\).
+For \(g>1\), \(\ph(g)\gg z\), there are \(O(L^3)\) possibilities
+for \(g\) at each \(n\), and \(d/g\mid N-n\ne0\) counts the
+remaining multiplicity. The total cost is
+\(O(X^{1-2/21+o(1)})\). After this completion the sum of
+normalized lift weights for a primitive \(e\) is
+\(\ll_W L/\ph(e/(e,W))\), so the normalized weight is
+\(L^{O(1)}/R\) on a conductor dyad \(e\asymp R\).
+Neither argument needs \(D<Y_0\).
+
+Let \(P_{i,\chi}(t)=\sum_p a_i(p/U_i)\chi(p)p^{-1+it}\)
+be the resulting primitive polynomial. The weighted integral is
+\[
+ \frac{X}{2\pi}\int_{\mathbb R}
+ \widehat F(t)\widehat k(\delta t)X^{-it}
+          \prod_{i=1}^3 P_{i,\chi}(t+\xi_i)\dd t .
+\]
+The high-conductor proof of \cite[Section~3]{Hybrid}
+allows arbitrary real shifts in its two large sieves.
+At each height the first leg contributes squared norm
+\(O(1+R^2/U_1)\) over primitive characters, and the last
+two together contribute squared integral
+\(O(1+R^2T/(U_2U_3))\) up to height \(T\)
+\cite[equation~(3)]{Jutila}. In the latter norm their
+product coefficients have size \(O(1/n)\), since a product
+of two primes has at most two orderings.
+Put \(\widehat F\) in the first norm using Plancherel,
+and sum the physical kernel over shells at \(T\asymp 2^j X/h\).
+After division by \(X\) the bound is
+\begin{equation}\label{eq:hybrid}
+ L^{O(1)}
+ \left(R^{-1}+U_1^{-1/2}
+            +\sqrt{\frac{X}{hU_2U_3}}+\frac{R}{\sqrt h}\right).
+\end{equation}
+This is sufficient on \(R\gg S=\exp(L^{1/10})\) by
+\eqref{eq:params}, \(U_1\gg z\), and \(U_2U_3\gg X^{2/3}\).
+Summing the dyads only costs logarithmic powers.
+
+\smallskip\noindent\textit{Small conductors after the larger auxiliary shifts.}
+It remains to verify the prime polynomial comparison with
+these shifts. The physical kernel truncates \(|t|\) at
+\(T_\star=X^{.41}\) with an arbitrary power saving, because
+\(\delta T_\star\ge X^{.01}\) in \eqref{eq:params}. The small
+conductor estimate of \cite[Section~3, equation~(4)]{Quotient}
+is valid for \(|t+\xi_i|\le 2X^{.60}\). For \(e\le S\)
+it replaces \(P_{i,\chi}\) by its pole or real-zero model,
+or zero, with error \(O(e^{-L^{1/4}})\).
+On the set where all three \(|t+\xi_i|\le 4S\), the interval
+has length at most \(8S\). Thus simultaneous replacement
+costs \(O(S^{1/2}e^{-L^{1/4}})\) after Plancherel and division
+by \(X\).
+
+On the complementary set at least one polynomial has
+supremum \(O_j(S^{-j})\) for an arbitrary fixed \(j\)
+by the small-conductor estimate and decay of its models.
+Whichever leg is removed, the other two have combined
+length \(\gg zY_0=X^{593/1400}\gg T_\star\).
+Their product mean square over \([-T_\star,T_\star]\)
+is \(O(1)\), by the ordinary Dirichlet polynomial mean-value
+theorem. Arbitrarily shifted continuous model products
+have the same bounded mean square by Plancherel and a
+supremum bound on one factor. This yields \(O_j(S^{-j})\)
+after Cauchy--Schwarz with \(\widehat F\). The sum of the
+normalized lift weights for \(e\le S\) is
+\(O_W(S L^{O(1)})\), which preserves the saving.
+
+Inverting the principal model restores the genuine density and
+the physical weight with the boundary estimates above.
+If the small-conductor comparison has an exceptional primitive
+real character \(\chi_\ast\) with conductor \(e_\ast\) and zero
+\(\beta_\ast\), the additional main term is
+\begin{equation}\label{eq:exceptional}
+ -\one_{e_\ast\mid Wd}\frac{\overline{\chi_\ast(a_d)}}{\ph(Wd)}
+       \int w(N-t)t^{\beta_\ast-1}\rho_f(t)\dd t .
+\end{equation}
+Thus one may subtract \eqref{eq:exceptional} from \(E_d\)
+and keep the same error without removing this real-zero term.
+To absorb it, use the reciprocal conductor factor at
+\(e_\ast/(e_\ast,W)>L^{B_1}\) for a sufficiently large \(B_1\).
+At smaller conductors Siegel's bound gives arbitrary
+logarithmic saving from \(X^{\beta_\ast-1}\), possibly
+ineffectively. Together with \eqref{eq:hybrid} this proves
+\eqref{eq:dist}.
+\end{proof}
+
+\section{Two true upper carry counts}
+
+For a base \(q\), let
+\(b_j(N,x)=\one_{\{x\bmod q^j>N\bmod q^j\}}\)
+be the borrow into digit \(j\), and let
+\(C_q(N,x)=\sum_{j\ge1} b_j(N,x)\).
+For a cut at \(P_q=q^{k_q}\) let \(C_q^{\ge k_q}\) sum
+the same borrows with \(j\ge k_q\). Write \(x=P_q u+s\),
+\(N=P_q v+t\), \(0\le s,t<P_q\), and
+\(\beta=\one_{s>t}\). The actual reflected word satisfies
+\begin{equation}\label{eq:carrycut}
+ N-x=P_q(v-u-\beta)+(t-s+\beta P_q),\qquad
+ C_q^{\ge k_q}(N,x)=
+ \beta+\sum_{i\ge1}\one_{\{u\bmod q^i+\beta>v\bmod q^i\}} .
+\end{equation}
+The formula follows from comparing the two remainder words
+modulo \(P_q q^i\). In particular the incoming carry at the cut
+is included. The true upper carry count of either base has
+at most two constant pieces in each aligned \(P_q\)-cell.
+
+\begin{corollary}\label{cor:upper}
+Fix \(1/2<\rho<1\). For any target \(N\) and cuts
+\(P_2=2^{k_2}, P_3=3^{k_3}\asymp X^\rho\), a bounded
+function of both upper carry counts, restricted to a
+physical bulk interval, has \eqref{eq:dist} for
+\(D\le X^{\rho/2}L^{-B_2}\) with \(B_2\) sufficiently large.
+\end{corollary}
+
+Indeed the union of the two true partitions has
+\(J\ll X^{1-\rho}+1\), including the two endpoints, by
+\eqref{eq:carrycut}. Take \(h=X^\rho/L^{K+2}\) with a
+sufficiently large log loss and use Theorem~\ref{thm:coarse}
+or the range of \cite{Hybrid}. This gives the full switched
+level \(X^{.490}\) for these particular masks if \(\rho>.980\).
+
+\section{Whole digit-sum labels on two unbalanced families}
+
+Let \(q,q'\) be \(2,3\) in either order. Fix moduli \(m,m'\ge1\),
+and prescribe the two full base-\(q\) sums modulo \(m\) and
+one full base-\(q'\) sum modulo \(m'\) on either leg.
+A class is compatible with the strict guard \(r\bmod W\)
+if each specified ternary value has the required residue modulo
+\((2,m)\) or \((2,m')\) as appropriate. This only requires odd
+residues when the corresponding modulus is even.
+All digit sums and all arithmetic terms concern \(x,N-x\).
+
+\begin{theorem}\label{thm:labels}
+For either choice of \(q\) and every fixed \(1/2<\rho<1\),
+there are infinitely many \(N=P U\), \(P=q^a\asymp X^\rho\),
+\(U=(q')^b\), with the following property. For every fixed
+positive-proportion bulk interval and every compatible triple
+of labels, the two actual switched counts have the distribution
+in \eqref{eq:dist} at
+\[
+       D\le\min(X^{.490},\,X^{\rho/2}L^{-B_2})
+\]
+when summed with the absolute values of original factorable
+coefficients. Their main weights are a fixed positive fraction
+of the corresponding genuine full base-\(q\) carry-class mask.
+Each such mask has positive relative integer mass.
+If \(\rho>.977\), each compatible triple is realized by
+\(\gg_{m,m',W,c,\lvert I\rvert/X} X/\log^2 X\) representations
+\(N=p+n\) with \(p\) in the prescribed interval and class,
+and \(\Omega(n)\le2\).
+\end{theorem}
+
+\begin{proof}
+Put \(g=\gcd(q-1,m)\), \(g'=\gcd(q'-1,m')\) and take
+\(k\ge\max(2,m/g-1)\). Use targets for which the lowest \(2k\)
+base-\(q\) digits of \(U-1\) are \(0,1,0,1,\ldots,0,1\)
+in order from the units digit. Such an infinite sequence of
+exponents \(b\) exists. For \(q=3\), the powers of \(2\)
+enumerate the units modulo \(3^{2k}\). For \(q=2\), the
+powers of \(3\) modulo \(2^{2k}\) are exactly the units
+congruent to \(1\) or \(3\) modulo \(8\), and the indicated
+suffix plus one is \(3\bmod 8\).
+The order assertions follow respectively from
+\(v_3(2^{2\cdot3^j}-1)=j+1\) and
+\(v_2(3^{2^j}-1)=j+2\) for \(j\ge1\).
+Choose \(a\) by rounding
+\(\rho\log U/((1-\rho)\log q)\). Then \(P\asymp X^\rho\).
+
+In the strict class all \(x\bmod P\) are nonzero modulo \(q\).
+The exact cut formula \cite[Lemma~1]{Carry} gives
+\[
+ C_q(N,x)=a+C_q(U-1,\lfloor x/P\rfloor).
+\]
+In any complete aligned quotient block of length \(q^{2k}\),
+choose independently a low input pair with digits \(0,0\)
+or \(1,0\) from low to high, for each of the \(k\) pairs.
+Against a target pair \(0,1\), these choices cause respectively
+zero or one borrow and both leave outgoing borrow zero.
+Thus, with the actual higher quotient fixed, the lower pairs
+realize every increment from \(0\) to \(k\).
+Every residue modulo \(m/g\) occurs in every such block.
+Each selected quotient corresponds to an entire \(P\)-cell,
+with \(\gg_W P\) strict integers for large \(X\).
+Since \(X/P\to\infty\), in a fixed positive-proportion bulk
+interval the resulting carry-class mask has \(\gg X\)
+physical length and \(\gg_W X\) strict integers.
+
+Use the orbit projection \cite[Theorem~1 and Lemma~2]{Orbit}.
+In the base \(q\) it averages over
+\(\langle(q-1,-(q-1))\rangle\) of order \(m/g\).
+For labels \(u_1,u_2\bmod m\) the projected condition is the
+single full carry condition
+\[
+ (q-1)C_q(N,x)\equiv u_1+u_2-s_q(N)\pmod m .
+\]
+The individual residues modulo \(g\) are settled by the
+strict class. The single base-\(q'\) label supplies fraction
+\(g'/m'\) with no restriction on its carry. Altogether the
+projection equals \(gg'/(mm')\) times a bounded, nonnegative
+step mask with \(O(X/P+1)\) jumps. Apply the distribution
+estimate at \(h=X^\rho/L^{K+2}\). In the projected difference
+one can select the absolute signs after retaining
+\(d\le D\), because multiplying an original joint coefficient
+at \((m_{\rm in},m_{\rm out})\) by a bounded function of
+\(m_{\rm in}m_{\rm out}=d\) preserves each factorization
+\cite[Definition~4.1]{II}. The projected error has power saving.
+
+For \(\rho>.977\), run the original Chen inequality at
+\(D=X^{.477}\) with the unchanged cutoffs. Use the prime
+input \cite[Theorem~1]{Short} in each constant \(P\)-cell of
+the projected weight within the chosen interval. There are
+\(O(X/P+1)\) such cells, and a subinterval of a cell is allowed
+with the same reference length \(P\). The prime errors sum
+to \(O(XL^{-A})\). This ordinary prime input is unconditional
+and uniform on the fixed interval and reduced class.
+The signed prime projection uses \((X^{.495},Y_0)\)-factorable
+weights \cite[Theorem~1]{Orbit}. The lower sieve coefficients
+are admissible, as are the marked half-sum coefficients by
+\cite[Section~4, lemma on the half-sum]{II}.
+To embed a smaller level \(D\) in a larger split
+\(D_{\rm in}D_{\rm out}=D_A\) with \(D_{\rm out}\ge Y_0\),
+use \(D'_{\rm out}=\min(D,D_{\rm out})\ge Y_0\) and
+\(D'_{\rm in}=D/D'_{\rm out}\le D_{\rm in}\).
+The switched projections permit the analogous splits
+with lower threshold \(1\). The signed error is a power
+smaller than \(X\) on the original bulk interval.
+In the two switched continuous densities set
+\(u_i=X^{\alpha_i}\) and \(\sum_i\alpha_i=\log t/\log X
+=1+O_c(1/\log X)\). The bulk constants are \(I_3,I'_3\)
+\cite[Theorem~1]{Short} divided by \(\log X\), uniformly
+up to \(O_c(1/\log^2 X)\), since the integration regions
+change by strips of width \(O_c(1/\log X)\). Thus the
+same positive factor \(gg'/(mm')\) times the physical
+mass of the carry-class mask multiplies the three main terms.
+The certified bracket at level \(.477\) exceeds
+\(2e^\gamma/3000\) \cite[Lemma~2]{Short}.
+The original combinatorial errors
+\(O(X/z+X^{49/200})\) are negligible on this positive
+mass. This proves the stated Chen count.
+\end{proof}
+
+For example \(\rho=.72\) gives the switched modulus
+range \(X^{.36}/L^{B_2}\) for these full labels. The
+Chen lower bound uses the separate prime condition \(\rho>.977\).
+
+\section{The remaining fine weight at comparable powers}
+
+For \(N=2^a3^b\) put \(P=2^a,Q=3^b\). The next statement concerns
+the true comparable family of \cite[Corollary~4]{Carry}, with
+\(8\le Q/P\le512\), \(b\) odd and \(a\equiv2,4\bmod6\).
+On each interval of length \(36Q\), the four joint full
+carry-parity pairs each have at least \(36Q/(576W)\) strict
+integers, for \(P\ge2W\).
+
+\begin{proposition}\label{prop:var}
+Fix a positive-proportion bulk interval \(I\) and a strict class
+as above. Let \(M(x)\) be the indicator of any one specified
+pair of full carry parities. For every sequence of complex
+approximants \(V\) on \(I\) with
+\({\rm Var}_I V=o(X/Q)\),
+\[
+ \sum_{\substack{x\in I\cap\mathbb Z\\x\equiv r\ (W)}}
+                   |M(x)-V(x)|\gg_{W,\lvert I\rvert/X} X .
+\]
+\end{proposition}
+
+\begin{proof}
+Use disjoint half-open blocks in \(I\) of length \(36Q\).
+An endpoint convention changes the count per block by at most
+one. The sum of their oscillations of \(V\) is bounded by
+\({\rm Var}_I V\). Consequently all but \(o(X/Q)\) blocks
+have oscillation at most \(1/2\). In each remaining block,
+pair equally many strict points with \(M=1\) and with \(M=0\).
+There are \(\gg Q/W\) pairs by the integer estimate.
+Each pair has combined error at least \(1-1/2\) by the
+triangle inequality. Sum over the \(\gg X/Q\) good blocks.
+\end{proof}
+
+In particular a bounded step function with \(o(\sqrt X)\) jumps
+fails to provide a small absolute replacement for this mask.
+Smoothing it physically at \(h/\sqrt X\to\infty\) by a smooth
+unit-mass kernel has total variation \(O(X/h+1)\), and so
+also leaves a discrepancy of positive relative size.
+
+The same approximation has absolute error \(\gg X/L\) on
+each true switched sequence even at \(d=1\). First take a bounded
+step approximant \(V\) with \(o(\sqrt X)\) jumps. Extend \(M\)
+by the true quotient formulas of \cite{Carry}. Then the
+nonnegative weight \(\one_I|M-V|\) has \(O(\sqrt X)\) jumps.
+Its integral is \(\gg X\) by Proposition~\ref{prop:var} and the
+strict-class count on each step, whose error summed over the steps
+is \(O(\sqrt X)\). Both \(\rho_f\) are \(\asymp L^{-1}\)
+uniformly in the bulk. For the lower bound one may restrict
+\((\alpha_1,\alpha_2)=(\log u_1,\log u_2)/L\) to
+\((.12,.14)\times(.34,.35)\) in \(\mathcal R_2\) and to
+\((.329,.330)\times(.331,.332)\) in \(\mathcal R'_2\).
+Both rectangles retain the strict order for
+\(\log t/L=1+O_c(L^{-1})\). The resulting continuous lower
+bound transfers to the true ordered products by
+\cite[Theorem~1]{Hybrid} at \(d=1\), using
+\(h=\sqrt X/L^{K+2}\) and rescaling the bounded error weight.
+For a general \(V\), project it onto the closed unit disk.
+This reduces its error against \(M\) and its variation.
+Partition its cumulative variation into intervals of a fixed
+width \(\epsilon>0\) to approximate it uniformly by a step
+function with \(o(\sqrt X)\) jumps. The switched mass itself is
+\(O(X/L)\) by the same \(d=1\) input, so a sufficiently small
+fixed \(\epsilon\) preserves the lower bound.
+
+The intact signed character--height sum for the comparable
+full mask will require further cancellation. Li's short-interval
+trilinear Theorem~1 \cite{Li} bounds the height mean for
+untwisted polynomials. The remaining estimate here includes
+the full primitive-family average in \eqref{eq:hybrid}.
+
+\begin{thebibliography}{9}
+\bibitem{Jutila} M. Jutila, On mean values of Dirichlet polynomials
+with real characters, \emph{Acta Arith.} \textbf{27} (1975), 191--198.
+\href{https://doi.org/10.4064/aa-27-1-191-198}{DOI}.
+\bibitem{Li} R. Li, Large value estimates for Dirichlet polynomials
+and trilinear sums over short intervals,
+\href{https://arxiv.org/abs/2610.18923}{arXiv:2610.18923} (2026).
+\bibitem{II} Z. Shen, \emph{Automatic sequences and the Goldbach
+problem II. Chen's theorem}, v2.0.2, Section 4.
+\bibitem{Orbit} Z. Shen, \emph{A carry-resonance projection for
+mixed-base Chen weights}, research record v273.
+\bibitem{Carry} Z. Shen, \emph{Joint carry support at comparable
+binary and ternary powers}, research record v274.
+\bibitem{Quotient} Z. Shen, \emph{Distribution on the joint
+quotient cells in the ordered Chen sieve}, research record v275.
+\bibitem{Hybrid} Z. Shen, \emph{A hybrid large sieve for quotient-cell
+weights in two ordered Chen switches}, research record v276.
+\bibitem{Short} Z. Shen, \emph{Chen switches in short intervals and
+conditional rows}, research record v200,
+\texttt{short\_chen\_switches\_and\_conditional\_rows.tex}.
+\end{thebibliography}
+\end{document}

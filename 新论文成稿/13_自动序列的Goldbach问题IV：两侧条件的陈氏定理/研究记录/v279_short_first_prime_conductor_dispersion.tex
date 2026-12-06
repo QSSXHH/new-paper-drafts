@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in,top=.77in,bottom=.77in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{1em}
+\title{Conductor dispersion with a short first prime\\
+in the ordered Chen switch}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a first-prime cutoff \(X^u\) in the first ordered Chen switch,
+we prove an unconditional distribution estimate up to \(X^\kappa\)
+when \(2u+4\kappa<3/2\). The weight is any bounded step function
+with \(O(\sqrt X)\) physical jumps in a fixed bulk interval.
+This includes each genuine joint carry mask of comparable binary
+and ternary powers. Completing to primitive conductors, we
+apply Cauchy--Schwarz over the product of the two longer legs.
+In the square, the aggregate coefficient of each reduced additive
+fraction of denominator \(M\) is at most \(X^{o(1)}/M\).
+Shared modulus factors and prime powers obey this same bound.
+The additive large sieve on the short physical frequency band then
+saves a power. For least-prime exponents just above \(2/21\) the
+modulus exponent can approach \(55/168\).
+\end{abstract}
+
+\section{The short first switch}
+
+Write \(X=N\), \(L=\log X\), \(z=X^{2/21}\) and
+\(Y_0=X^{1/3-.005}\). Fix \(0<c<1/2\), a guard \(W\), and
+a residue \(r\bmod W\) with \((r(N-r),W)=1\).
+For \(2/21<u<1/4\), let \(f_u(n)\) indicate the ordered
+products \(n=\ell_1\ell_2\ell_3<X\) with primes satisfying
+\[
+             z\le \ell_1\le X^u,\qquad
+                       Y_0\le\ell_2\le\ell_3 .
+\]
+This is a subregion of the first true switch. Let
+\(\rho_u(t)\,dt\) be the pushforward of the three real
+logarithmic prime densities over that subregion.
+Let \(w(x)\) be a complex step function, of modulus at most
+one, supported in \([cX,(1-c)X]\), with \(J=O(\sqrt X)\)
+jump locations including the support endpoints. Put
+\(w_f(n)=w(N-n)\) and \(r'=N-r\bmod W\).
+
+\begin{theorem}\label{thm:actual}
+Fix \(u,\kappa\) with
+\[
+       2/21<u<1/4,\qquad 1/4<\kappa<3/8-u/2 .
+\]
+For every \(A,C>0\) one has
+\begin{equation}\label{eq:actual}
+ \sum_{\substack{d\le X^\kappa\\(d,WN)=1}}\tau(d)^C
+ \left|
+  \sum_{\substack{n\equiv r'\ (W)\\n\equiv N\ (d)}}
+                         f_u(n)w_f(n)
+       -\frac1{\ph(Wd)}\int w_f(t)\rho_u(t)\,dt
+ \right|\ll X L^{-A}.
+\end{equation}
+The estimate is uniform in the original jump locations,
+values at those locations, and strict classes. Squarefree
+moduli are a special case.
+\end{theorem}
+
+\begin{corollary}
+For comparable binary and ternary powers as in \cite{carry},
+Theorem~\ref{thm:actual} holds for each genuine carry-parity
+pair without altering its cells. For example \(u=.100\) and
+\(\kappa=.324\) are admissible. The same power-saving proof
+also controls this range of primitive conductors inside the
+original switched level \(X^{.490}\), with its lifted
+coefficient, for the indicated first-prime subregion.
+\end{corollary}
+
+The joint carry mask has \(O(X/2^a+X/3^b+1)=O(\sqrt X)\)
+jumps by \cite{carry}. We prove the high-conductor estimate
+directly in the product variable, with the fixed guard kept
+throughout.
+
+\section{The additive coefficients after squaring}
+
+For \((e,N)=1\), put
+\[
+C_e(n)=\frac1{\ph(e)}\sum_{\chi\bmod e}^{*}
+                                  \overline{\chi(N)}\chi(n).
+\]
+The characters are extended by zero outside the units of
+their own conductors. The kernels multiply under the
+Chinese remainder isomorphism. If \((a,p)=1\) and
+\(v=N\bar a\), their prime-power forms in \(b\) are
+\begin{align}
+ C_p(ab)&=\one_{b\equiv v\ (p)}-\frac{\one_{p\nmid b}}{p-1},
+                                                        \label{eq:p}\\
+ C_{p^k}(ab)&=\one_{b\equiv v\ (p^k)}
+                    -p^{-1}\one_{b\equiv v\ (p^{k-1})}
+                   \qquad(k\ge2).                         \label{eq:pk}
+\end{align}
+Here \(C_e(ab)=0\) if \((a,e)>1\).
+The normalized additive Fourier transform modulo \(p^k\)
+is supported on numerators prime to \(p\). For \(k=1\)
+each nonzero coefficient is
+\(p^{-1}(\e(-jv/p)+(p-1)^{-1})\). For \(k\ge2\)
+the coefficient is \(p^{-k}\e(-jv/p^k)\) on its support.
+In particular its sum of absolute values is at most one
+and every coefficient has absolute value \(O(p^{-k})\).
+
+\begin{lemma}\label{lem:coeff}
+Let \(|\lambda_e|\le X^{o(1)}\) for \(R\le e<2R\), with
+\((e,WN)=1\) and \(R\le X\). For fixed \(a,a'\asymp U\) write
+\begin{equation}\label{eq:Kaa}
+ \sum_{e,e'\asymp R}\lambda_e\overline{\lambda_{e'}}
+              C_e(ab)\overline{C_{e'}(a'b)}
+                 =\sum_{\xi\bmod1}c_{a,a'}(\xi)\e(\xi b),
+\end{equation}
+where each distinct rational frequency appears once.
+Every nonzero \(\xi\) has reduced denominator
+\(M\le4R^2\) and
+\begin{equation}\label{eq:point}
+                        |c_{a,a'}(\xi)|\ll X^{o(1)}/M .
+\end{equation}
+For the zero coefficients one has
+\begin{equation}\label{eq:zero}
+  \sum_{a,a'\asymp U}|c_{a,a'}(0)|
+                    \ll X^{o(1)}(U+U^2/R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a pair \((e,e')\) write \(Q=\operatorname{lcm}(e,e')\).
+At a prime where the exponents in \(e,e'\) are different,
+the product of the local kernels still has primitive
+Fourier support at the larger power. Indeed the Fourier
+numerator of the lower depth is divisible by \(p\)
+when viewed at that power, while the higher one is a
+unit. This includes exponent zero. At equal depths the
+local product can have lower frequency. In all cases its
+coefficients have absolute value \(O(p^{-v_p(Q)})\):
+apply the convolution estimate with the supremum of the
+higher coefficient and the sum of absolute values of
+the lower one. By CRT the resulting coefficient for the
+pair is \(O(C_0^{\omega(Q)}/Q)\) for an absolute \(C_0\).
+
+If \(\xi\) has denominator \(M\), then \(Q=Mh\).
+For each \(h\le4R^2/M\) the number of ordered \((e,e')\)
+giving this \(Q\) is at most \(\tau(Q)^2\).
+Since \(C_0^{\omega(Q)}\tau(Q)^2=X^{o(1)}\), summing
+\(1/(Mh)\) proves \eqref{eq:point}. This aggregation
+keeps a single reduced fraction even when some shared
+prime powers disappear from its denominator.
+
+The zero coefficient can occur only with \(e=e'\).
+For \(p^k\Vert e\), assuming both \(a,a'\) are units, its
+local factor for \(k\ge2\) is
+\[
+ p^{-k}\left(\one_{p^k\mid a-a'}
+                    -p^{-1}\one_{p^{k-1}\mid a-a'}\right);
+\]
+for \(k=1\) it is
+\(p^{-1}(\one_{p\mid a-a'}-(p-1)^{-1})\).
+These formulas follow by multiplying \eqref{eq:p}
+or \eqref{eq:pk} and summing over \(b\).
+They give the absolute bound
+\[
+       X^{o(1)}e^{-2}
+                   \sum_{g\mid (e,a-a')}g .
+\]
+For \(a=a'\) this is \(X^{o(1)}/e\).
+For distinct \(a,a'\asymp U\), the number with
+\(g\mid a-a'\) is \(O(U^2/g)\), by counting nonzero
+multiples of \(g\) for each \(a\).
+Thus the sum for one \(e\) off the \(a=a'\) diagonal is
+\(X^{o(1)}U^2/e^2\). Summing \(e\asymp R\)
+proves \eqref{eq:zero}.
+\end{proof}
+
+\section{Physical smoothing and the bilinear bound}
+
+Let \(UB\asymp X\) and suppose that \(\alpha_a,\beta_b\),
+supported on \(a\asymp U,b\asymp B\), satisfy
+\(|\alpha_a|,|\beta_b|\le X^{o(1)}\).
+The \(a\)'s are units modulo \(W\) in the application.
+Consider the signed expression
+\begin{equation}\label{eq:S}
+ \mathcal S=\sum_{\substack{a,b\\ab\equiv r'\ (W)}}
+      \alpha_a\beta_b\, w_f(ab)
+                          \sum_{e\asymp R}\lambda_e C_e(ab).
+\end{equation}
+Here \(\lambda_e\) ranges as in Lemma~\ref{lem:coeff}.
+Fix small \(\tau,\delta>0\) and put
+\(h=X^{1/2-\tau}\) and \(F=(U/h)X^\delta\), with \(F<1/4\).
+We will prove
+\begin{equation}\label{eq:Sbound}
+ \frac{|\mathcal S|}{X}
+ \ll X^{o(1)}
+  \left(\frac1{\sqrt U}+\frac1{\sqrt R}
+           +\big[F(1+R^4/B)\big]^{1/4}
+           +X^{-\tau}+X^{-1/2}\right).
+\end{equation}
+
+\paragraph{Smoothing the actual mask.}
+Extend \(w_f\) by zero and convolve with a fixed
+smooth unit-mass kernel of width \(h\), giving \(w_h\).
+The change is on \(O(J(h+1))\) integers in the bulk.
+For such \(n\), primitive orthogonality on the units gives
+\[
+ |C_e(n)|\le\frac1{\ph(e)}
+                 \sum_{\substack{g\mid e\\g\mid N-n}}\ph(g).
+\]
+The same inequality holds on nonunits since the left
+side is zero. Hence
+\[
+ \sum_{e\asymp R}|\lambda_eC_e(n)|
+ \ll X^{o(1)}\sum_{g\mid N-n}g\sum_{\substack{e\le2R\\g\mid e}}\frac1e
+ \ll X^{o(1)} .
+\]
+Here \(N-n\ne0\) and is \(O(X)\). The number of
+representations \(n=ab\) is at most \(\tau(n)=X^{o(1)}\).
+Smoothing thus costs \(X^{o(1)}(Jh+J)\), even for the sharp
+carry indicator.
+
+\paragraph{Dispersion in the long variable.}
+Split \(a\) by its class modulo \(W\), and fix one such
+class. Then the guard fixes one residue \(b_0\bmod W\)
+for \(b\). Let \(\gamma(b/B)\ge0\) be a fixed smooth
+dyadic cutoff equal to one on the support of \(\beta_b\).
+Cauchy--Schwarz in \(b\) gives
+\(|\mathcal S_h|^2\ll X^{o(1)}B\,\mathcal D\) on each class,
+where its square \(\mathcal D\) is expanded in \(a,a'\)
+and involves the sums of \eqref{eq:Kaa} with smooth weight
+\[
+       W_{a,a'}(b)=
+          \gamma(b/B)w_h(ab)\overline{w_h(a'b)} .
+\]
+Replacing \(b\) by \(b_0+Wj\) multiplies each fractional
+frequency by \(W\), preserving its reduced denominator
+because \((W,e e')=1\). The associated phase
+\(\e(\xi b_0)\) has modulus one. All estimates of
+Lemma~\ref{lem:coeff} continue to apply. In \(j\) the
+weight has length \(O(B)\), modulus \(O(1)\), and
+derivative \(L^1\) bounds \(O_k(B(U/h)^k)\).
+Poisson summation gives, for frequencies modulo one,
+\[
+  \left|\sum_{j}W_{a,a'}(b_0+Wj)\e(\xi j)\right|
+       \ll_k B\big(1+(h/U)\|\xi\|\big)^{-k}.
+\]
+Consequently the range \(\|\xi\|>F\) contributes
+\(O(X^{-A_1})\) to \(\mathcal D\) for any fixed \(A_1\),
+by choosing sufficiently large \(k\). All families in
+the square have polynomial cardinality.
+
+In a reduced-denominator dyad \(M\asymp M_0\), the number
+of nonzero fractions with \(\|\xi\|\le F\) is
+\(O(FM_0^2)\). This follows by counting nonzero numerators
+up to \(FM\) at either end of the residue range.
+For each fixed \(a,a'\), the coefficient squared sum
+is at most \(X^{o(1)}F\) by \eqref{eq:point}.
+The additive large sieve \cite[Theorem 1]{MV} at these
+distinct reduced fractions bounds the squared sum of
+the smooth transforms by \(O((B+M_0^2)B)\).
+Use Cauchy--Schwarz in these fractions and sum the
+denominator dyads \(M_0\le4R^2\).
+Then \eqref{eq:zero} and the \(O(U^2)\) row pairs give
+\[
+ \mathcal D\ll X^{o(1)}
+  \left(B(U+U^2/R)+U^2\sqrt{F(B+R^4)B}\right).
+\]
+The fixed number of guard classes has bounded cost.
+Since \(UB\asymp X\), this bound and the smoothing cost
+prove \eqref{eq:Sbound}.
+
+\section{Returning to the actual moduli}
+
+For fixed \(u,\kappa\) in Theorem~\ref{thm:actual},
+take \(\tau,\delta>0\) with
+\(2u+4\kappa+\tau+\delta<3/2\).
+In a true dyad for \(\ell_1\) we have
+\(X^{2/21}\ll U\ll X^u\), \(B\asymp X/U\).
+For \(X^{1/5}\ll R\ll X^\kappa\), every term of
+\eqref{eq:Sbound} now saves a fixed power. In
+particular \(F(R^4/B)\ll
+X^{2u+4\kappa-3/2+\tau+\delta}\).
+The whole first leg can be separated into \(O(L)\)
+dyads, and the product of the other two legs lies
+in the corresponding range for \(B\). Its
+coefficient \(\beta_b\) keeps the exact order and
+thresholds on \(\ell_2,\ell_3\), with bounded
+multiplicity. These two legs are independent of
+the first-leg cut since \(X^u<Y_0\).
+Thus there is no relaxation of the genuine
+three-prime region in this step.
+
+For clarity, take arbitrary \(\lambda(d)\) of
+modulus at most \(\tau(d)^C\) on the allowed
+\(d\le D=X^\kappa\). The argument below also
+allows the original \(D=X^{.490}\) when we restrict
+the resulting primitive range. Put
+\[
+              \lambda_e=\ph(e)\sum_{\substack{d\le D\\e\mid d}}
+                                        \frac{\lambda(d)}{\ph(d)} .
+\]
+The usual reciprocal totient and divisor sums give
+\(\lambda_e\ll \tau(e)^C L^{O_C(1)}\). In particular
+\eqref{eq:Sbound} applies to each shell of the lifted weights.
+The congruence modulo \(W\) remains in \eqref{eq:S}.
+For a product \(n\), let
+\(g_d(n)=\prod_{p^k\Vert d,\ p\mid n}p^k\).
+The exact completion of the \(d\)-class is
+\begin{equation}\label{eq:complete}
+ \frac1{\ph(d)}\sum_{e\mid d}\ph(e)C_e(n)=
+          \frac{\one_{n\equiv N\ (d/g_d(n))}}{\ph(g_d(n))}.
+\end{equation}
+This is ordinary character orthogonality at a unit.
+At \(p\mid n\), only the primitive conductor \(1\)
+survives at that prime power. The error from completing
+the actual progression is power-small: any \(g_d(n)>1\)
+contains a prime \(\ge z\), and \(d/g_d(n)\mid N-n\).
+For each \(n\) in the bulk the possible \(g_d(n)\) and
+remaining divisors number \(X^{o(1)}\), while
+\(\ph(g_d(n))\gg z\). This gives a total
+\(O(X^{1+o(1)}/z)\) as in \cite{hybrid}.
+
+The contribution \(e\le X^{1/5}\), minus the principal
+reference, is controlled by the ordinary quarter-level
+estimate of \cite[Theorem 1]{hybrid}. Here that estimate
+is applied with the extra cutoff \(\ell_1\le X^u\).
+The cutoff is an independent threshold on the first
+leg, so its smoothing and arithmetic boundary count
+are the same as for the other single-prime thresholds
+in that proof. The model is \(\rho_u\), with the extra
+cutoff imposed on the real product region.
+More explicitly, open a low \(C_e\) on the units into
+\(\mu(e/j)\ph(j)/\ph(e)\) times the class \(N\bmod j\) for
+\(j\mid e\). On restoring nonunits \(n\), a missing
+term requires \(p\mid n,\ p\mid e,\ p\nmid j\).
+For fixed \(n\), the sum of absolute missing terms is
+\[
+ \ll X^{o(1)}
+   \sum_{p\mid n}\ \sum_{j\mid N-n}\
+                         \sum_{\substack{k\le D/j\\p\mid k}}\frac1{\ph(k)}
+ \ll X^{o(1)}/z .
+\]
+Indeed \(\ph(jk)\ge\ph(j)\ph(k)\) and
+\(\sum_{k\le D,\ p\mid k}1/\ph(k)\ll L/(p-1)\).
+The model contributions sum with \(\sum_{j\mid e}
+\mu(e/j)=\one_{e=1}\). The true \(j\)-progression error
+after summing lifts has coefficient
+\(\ll \tau(j)^C L^{O_C(1)}\), again by the harmonic
+totient estimate. Thus the absolute sum of the
+ordinary quarter-level errors gives arbitrary
+logarithmic saving. The remaining primitive shells
+are power-small by \eqref{eq:Sbound}. This proves the
+signed form of \eqref{eq:actual}. Choosing the signs
+of the individual true \(d\)-errors proves
+\eqref{eq:actual}.
+
+The new estimate uses the short first prime of the
+first switch. The second switch starts with
+\(\ell_1\ge Y_0\), and the complete first switch
+also has a larger least-prime range. Their full
+comparable-mask modulus level remains open.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{carry} Z. Shen, \emph{Joint carry support at comparable
+binary and ternary powers}, research note v274, 2026.
+\bibitem{hybrid} Z. Shen, \emph{A hybrid large sieve for
+quotient-cell weights in two ordered Chen switches},
+research note v276, 2026.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+\emph{The large sieve}, Mathematika \textbf{20} (1973), 119--134.
+\href{https://doi.org/10.1112/S0025579300004708}{DOI}.
+\end{thebibliography}
+\endgroup
+\end{document}

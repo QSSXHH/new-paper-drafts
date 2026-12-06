@@ -1,0 +1,649 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\e}{e}
+\title{Bilinear estimates on long digit blocks and a central Chen theorem}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove signed prime and switched Chen estimates for a
+finite-group digit coefficient on any contiguous macroscopic
+digit block. At low slope scales a base-power split brings
+the active digits into the Type II window and preserves the
+two integer slopes. Above the period, a fixed periodic cut
+and a two-column valuation bound give the required correlation
+estimate. In base seven the method yields both Chen
+orientations in all 144 joint colours supported at a
+central nonnormal insertion.
+\end{abstract}
+
+\section{A macroscopic digit block}
+
+Let \(q^{K-1}\le N<q^K\), fix \(c_*>0\), and let
+\(0\le a<b\le K\) with \(b-a\ge c_*K\).
+Put \(P_a=q^a,\ P_b=q^b,\ M=q^{b-a}\) and
+\[
+ F(x)=f\big(\lfloor x/P_a\rfloor\bmod M\big).
+\]
+The coefficient \(f\) reads a word from a finite-state
+group extension. Its representation has no invariant
+vector in the effective uniform group on the clean
+segment. Fixed initial and final states are allowed.
+We use cyclic Gowers decay on every long clean
+interval from every pair of genuine boundary states,
+as in \cite{BKM,II,Sparse}. The period of \(F\) is
+\(P_b\), and \(\e(t)=\exp(2\pi it)\). A fixed number of prescribed digits can
+enter as external masks by Fourier absolute mass.
+Fixed collars inside the retained word can also be
+conditioned on in the state and matrix expansion.
+
+\begin{theorem}\label{t:bounds}
+For every fixed \(0<\varepsilon_I<1\) we have
+\begin{equation}\label{e:typei}
+ \sum_{d\le N^{1-\varepsilon_I}}
+ \max_{I,c\bmod d}\sup_{\omega\in\mathbb R}
+ \left|\sum_{\substack{x\in I\\x\equiv c\pmod d}}
+       F(x)\e(\omega x)\right|\ll N^{1-\eta_I}
+\end{equation}
+for some \(\eta_I>0\), with \(I\subset[0,q^K)\) an interval.
+The prime arm and both switched arms of \cite{II,IV}
+have signed sum \(O(N^{1-\eta})\) with \(F\), uniformly
+in an external linear twist and in an interval cut.
+The factorable levels and switch orderings are the
+original ones. The estimates hold after the true
+affine reflection \(x\mapsto N-x\).
+\end{theorem}
+
+The two-form proof permits different genuine boundary
+states in the two forms. The estimates are uniform in
+the two cuts subject to the fixed width.
+
+\section{Type I on the true quotient and period}
+
+In the quotient calculation set \(P=P_a\).
+Write a progression \(x=c+dn\) and its phase as
+\(\e(\theta n)\) with \(\theta\in[-1/2,1/2]\).
+In the complete quotient cell \(k\) define
+\[
+ s_k=\left\lceil\frac{kP-c}{d}\right\rceil
+     =\frac{kP-c}{d}+\Delta(z_k),\quad z_k=(kP-c)\bmod d,
+ \qquad \Delta(0)=0,\quad \Delta(z)=1-z/d\ (z>0).
+\]
+For \(\theta\ne0\),
+\begin{equation}
+ \sum_{s_k\le n<s_{k+1}}\e(\theta n)
+ =\e\!\left(\frac{\theta(kP-c)}d\right)
+   \frac{g(z_k)-\e(\theta P/d)g(z_{k+1})}{1-\e(\theta)},
+ \qquad g(z)=\e(\theta\Delta(z)).
+ \label{e:quot}
+\end{equation}
+Replacing both \(g\)'s by one gives a term of size
+\(O(P/d)\). The circular variation of \(g-1\) is
+\(O(|\theta|)\), so its discrete Fourier absolute mass
+is \(O(|\theta|\log(2d))\). Composition with \(z_k\)
+merges frequencies and does not increase that mass.
+The denominator absorbs \(|\theta|\), leaving
+\(O(\log(2d))\). At \(\theta=0\) use
+\(P/d+\Delta(z_{k+1})-\Delta(z_k)\).
+At most two partial cells cost \(O(P/d+1)\).
+
+Each \(M\)-period of the quotient coefficient has cyclic
+\(U^2\) decay. Split into \(O(1+q^{K-b})\) such periods
+and complete intervals and real frequencies. From
+\eqref{e:quot}, the range \(d\le P_aN^\tau\) costs
+\[
+ \ll N^{1+\tau}M^{-\gamma}(\log N)^3+
+                  P_aN^\tau(\log N)^2
+\]
+for some \(\gamma>0\). Choose a fixed \(\tau>0\) small
+enough in terms of \(c_*,\gamma\).
+
+For \(P_aN^\tau<d\le P_b\), the large-modulus Type I
+proof of \cite{II,Sp} has a basic retained interval
+of width \(\gg K\) ending at \(\nu=\log_q D+O(1)\).
+As \(a+\tau\log_q N-O(1)<\nu\le b+O(1)\), its
+intersection with \([a,b)\) has width \(\gg K\).
+The bounded extra state and matrix expansion at
+this cut allows the cyclic Gowers estimate on the
+intersection. Choose small shifts after fixing this
+width. A linear phase contributes only a unit scalar
+at the first difference.
+
+Split a dyad at \(P_b\) if needed. Above \(P_b\), put \(d'=d\bmod P_b\) in the
+same progression counter and retain the old twist.
+Each \(d'\) occurs \(O(1+D/P_b)\) times. Slopes
+\(d'<P_aN^\tau\) cost \(O(N^{1+\tau}P_a/P_b)\).
+For the remaining slopes the original proof uses
+dyads of \(d'\) and reference length
+\(L\asymp N/D\gg N^{\varepsilon_I}\).
+The power conditions hold since \(D'\gg N^\tau\)
+and \(D'\le P_b\le L^{O(1/\varepsilon_I)}\).
+The retained interval ends at
+\(\log_q D'+O(1)\le b+O(1)\) with a long active
+intersection. A shortened progression can be
+completed at logarithmic cost in the old counter.
+The resulting \(\ll P_bLN^{-\eta_I}\) is multiplied
+by \(O(D/P_b)\). This proves \eqref{e:typei} and,
+by the original weight and CRT steps of \cite{II,IV},
+the Type I input of the prime arm.
+
+\section{Type II below the period scale}\label{s:quotient}
+
+After the original Cauchy--Schwarz, a true row uses slopes
+\(\alpha=a_1\mathfrak m,\ \gamma=a_2\mathfrak m\), \(a_i\sim A\).
+In the ordinary family \(\mathfrak m=d\sim S\) and
+\(a_1\equiv a_2\pmod d\). In the factorable family
+\(\mathfrak m=gm_oee'\sim S\), \(a_1\equiv a_2\pmod{gm_o}\)
+and \(S=gD_oEE'\) for the dyadic factor scales.
+The reference row length is \(\asymp B/S\).
+In all nontrivial rows \(B/S\gg N^{c_0}\), \(A\gg N^{1/4}\)
+for fixed \(c_0>0\). The full product boxes of size
+\(AB\le N^{1-\xi}\) have the original trivial power bound.
+We choose \(\xi<c_*/4\), shrinking the fixed auxiliary
+exponents of the sieve proof if necessary.
+
+First assume \(AS<P_b\). Use the same \(T=q^s\)
+throughout each fixed row family,
+the least base power at least
+\(\max(1,P_aN^\tau/(AS))\), with \(0<\tau<c_*/4\) small.
+Because \(AS\gg N^{1/4}\), we have \(T\mid P_a\).
+For \(n=r+Tn'\), \(0\le r<T\), exactly
+\begin{equation}
+ \left\lfloor\frac{\alpha(r+Tn')+\beta}{P_a}\right\rfloor
+ =\left\lfloor
+    \frac{\alpha n'+\lfloor(\alpha r+\beta)/T\rfloor}{P_a/T}
+   \right\rfloor .                                   \label{e:lift}
+\end{equation}
+The other form uses the same \(r\) and the same identity.
+The extra phase has the form
+\(\e(\omega r)\e(T\omega n')\).
+Thus the actual slopes and their compatibility and
+valuation data are those of the original family.
+
+In the \(T,T_{\mathrm{wf}}\) proofs of \cite{II} use
+\(B'=B/T,\ X'=AB'\).
+For \(T=1\) the row-length margin is the original one.
+For \(T>1\), \(B'/S\asymp AB/(P_aN^\tau)\gg
+N^{c_*-\xi-\tau}\). Thus the original power conditions
+hold with a smaller fixed exponent \(\varepsilon'\).
+In particular \(R= gD_o\) (or \(d\)) stays below
+\(A(X')^{-\varepsilon'}\) up to dyadic constants,
+\(S\ll B'(X')^{-\varepsilon'}\), and \(A\ge(X')^{4\varepsilon'}\).
+The small-outer-modulus families use the ordinary row,
+and the other families retain \(D_o\ge(X')^{3\varepsilon'}\).
+Restrict \(g\le N^{\delta_g}\) initially with \(\delta_g>0\)
+below the new small-gcd exponent. The remaining part
+has a fixed power saving by the original \(g^{-2}\)
+sum. The argument permits \(B'<A\).
+
+Give positions below \(a-s\) identity labels and
+identity state updates, so the active word reads exactly
+the old high positions with their true states.
+The basic retained interval has width \(\gg\log N\)
+and ends at \(\nu=\log_q(AS)+O(1)\).
+There are at least \(\tau\log_q N-O(1)\) positions from
+\(a-s\) to this upper edge. The transformed period is \(P_b/T\). Complete the
+word to length \(K-s\) by identity labels and identity
+state updates above \(b-s\). Since \(q^{K-s}\gg X'\),
+the original upper-cut bound leaves a genuine top block.
+If \(T>1\), \(AST/P_b\ll N^\tau/q^{b-a}\), so the
+upper cut stays below \(b-s\) by choosing the small
+first shift exponent below this fixed power gap.
+If \(T=1\), the basic upper edge satisfies \(\nu\le b+O(1)\);
+condition at \(b\) if the final kept interval includes
+a neutral part above this cut.
+In both cases the retained interval contains
+\(\gg\log N\) clean active positions.
+The mixed Gowers estimate and the original two-form
+proof give a fixed power saving.
+The first difference removes
+the external phase. The row-length maximum or the
+interval completion in \(n'\) controls arbitrary
+cutoffs. Each subrow has length \(\asymp B/(ST)\)
+in the outer bound, so summing the \(T\) subrows
+restores \(B/S\) with the gained power.
+
+
+\section{Type II when the period is below the slope scale}
+\label{s:period}
+
+Let \(P=q^b\) now be the exact period of a coefficient
+active in \([a,b)\). Write \(X=AB\) for the product scale.
+Use the row family of Section~\ref{s:quotient} with
+\(M_0=gD_oEE'\), \(R=gD_o\), and
+\(\mathfrak m=gm_oee'\), \(r=gm_o\).
+The ordinary family is obtained with \(g=e=e'=1,\ m_o=d\).
+Set \(Z=A/R\), \(\mathscr L=B/M_0\).
+The true family has scale
+\(\mathcal D=D_oEE'A^2/R\); \(Z,\mathscr L\)
+are bounded below by fixed powers of \(X\), and
+\(g\le X^{\delta_g}\) after the usual tail.
+In this section assume \(AM_0\ge P\).
+
+Fix a small \(c_q>0\), less than
+\(\min_{p\mid q}\log_q(p^{v_p(q)})/100\), and choose
+a large fixed integer \(J\). Use the common-shift proof
+of \cite{II} with the changed parameters
+\[
+ \lambda_{\rm cut}=b,\quad
+ \mu=\Big\lfloor\frac{b}{J+1+c_q/8}\Big\rfloor,\quad
+ \rho=b-(J+1)\mu,\quad \sigma=\lfloor c_q\mu\rfloor .
+\]
+Its simultaneous integer approximations use the same
+\(Q_1=q^{\mu+3\sigma}\), \(Q_2=q^\sigma\),
+\(Q_J=q^{\mu+\sigma}\) and the same relations
+(K1)--(K3). Their construction makes no size
+assumption on the slopes. The extra carry error
+at the first difference vanishes because the function
+is exactly \(P\)-periodic. The retained interval
+\([b-\rho,b)\) is contained in the true active word.
+The later carry error \(O(q^{\rho-\sigma})\) saves a
+fixed power. All auxiliary powers \(q^{C\mu}\) needed
+before the Gowers step can be made small relative
+to the fixed arithmetic margins by choosing \(J\).
+The Gowers exponent at order \(J+2\) then fixes the
+small final parameter \(\gamma_0>0\), as a fixed
+fraction of \(\rho\). In particular \(3\gamma_0<\rho\).
+We give the replacements for the four arithmetic
+averages in the common-shift proof.
+
+\paragraph{One-coordinate discrepancy and the final floor.}
+The product \(n=a_1m_oee'\) has multiplicity at most
+\(\tau_4(n)\), and each choice of \(a_1,m_o,e,e'\)
+has \(O(A/R)\) partners \(a_2\). Complete over
+\(n\bmod Q\) for \(Q=q^{i\mu}\), \(2\le i\le J+1\),
+using that \(g\) is a unit. The original one-variable
+discrepancy sum on a complete block is
+\(O((1+Q/\mathscr L)\log^2X)\). Cauchy--Schwarz
+or the divisor bound therefore gives the normalized
+mean bound
+\[
+ X^{o(1)}
+ \left[(1+gQ/(AM_0))(Q^{-1}+\mathscr L^{-1})\right]^{1/2}.
+\]
+This saves a power since \(Q\le P\le AM_0\) and
+\(g\) has a sufficiently small exponent.
+
+For fixed \(1\le r_0<q^{\gamma_0/4}\), a residue \(c\)
+of the final floor
+\(\lfloor \iota/q^{\gamma_0}
+       +r_0g n/q^{b-\rho}\rfloor\bmod q^\rho\)
+selects an interval of length \(q^{-\rho}\) modulo
+one in the variable \(r_0g n/P\).
+The step is \(r_0g/P\ll q^{-\rho}\),
+and the total span over \(n\ll AM_0/g\) is
+\(\gg r_0 AM_0/P\ge1\). Counting points interval by
+interval around the circle gives
+\(O(AM_0/(gq^\rho))\) possible \(n\)'s. With the
+divisor and partner factors this is
+\(\ll\mathcal D q^{-\rho}X^{o(1)}\).
+It replaces the final floor estimate after the
+original Cauchy--Schwarz separates the two forms.
+
+\paragraph{The paired discrepancy.}
+Use \(H=q^{3\rho}\) and discard data where
+\(\|(h_1\alpha+h_2\gamma)/P\|\ll\mathscr L^{-7/8}\)
+for some \(0<\max(|h_1|,|h_2|)\le H\).
+Write \(a_2=a_1+ry\) and \(h_+=h_1+h_2\).
+If \(h_+\ne0\), fix the integer \(h_+a_1+h_2ry\).
+It has \(O(A/R)\) preimages for fixed modulus data.
+The zero value costs fraction \(O(1/A)\).
+For nonzero values, the product
+\(m_oee'(h_+a_1+h_2ry)\) is of size \(O(HAM_0/g)\)
+with divisor multiplicity. Counting a near-integer
+interval in the complete \(P\)-period gives a fraction
+\[
+ \ll X^{o(1)}(H+g)(\mathscr L^{-7/8}+P^{-1}).
+\]
+For \(h_+=0\), the phase is
+\(h_2g^2m_o^2ee'y/P\).
+If \(M_0 R\le PX^{-\delta}\) for a fixed \(\delta>0\),
+its step in \(y\) is \(O(HX^{-\delta})\),
+and its full span is \(\gg AM_0/P\ge1\).
+Counting near integers along this small-step progression
+gives a power saving. For \(M_0R\ge PX^\delta\),
+use the quadratic average proved below, followed by
+one-variable Erdős--Turán on \(y\), with a small
+fixed power frequency range. The exceptional fraction
+again saves a power. The union over \(O(H^2)\)
+frequencies retains a power. The original
+Erdős--Turán--Koksma estimate on the other rows gives
+two-form discrepancy
+\(O(H^{-1}+\mathscr L^{-1/8}\log^2X)\) uniformly
+in the two shifts and admissible lengths.
+
+\paragraph{Valuations below the period.}
+Put \(L_*=(J+1)\mu+3\gamma_0\), so
+\(q^{L_*}\ll P\). We use the original bad-numerator
+sets of \cite[Supplement, proof of \(W_q\)]{II},
+with the same one- and two-level intervals.
+We explain the two ranges where changes are needed.
+
+For \(M_0R\le PX^{-\delta}\), the typical steps
+\(\mathfrak m,\mathfrak m r\) are both \(O(PX^{-\delta})\),
+and their full spans in \(a_1\) and in \(y\) are of
+order \(AM_0\). Thus the original whole-span condition
+and the exact-step and final-step fine conditions hold.
+The hybrid estimates for the other indices use the
+two replacement averaging lengths, up to dyadic constants,
+\[
+ K_X\asymp \frac{P}{M_0q^{\rho+1}Q_1^2Q_2^3},\qquad
+ K_Y\asymp \frac{K_X}{R}.
+\]
+Both are \(\gg X^{\delta/2}\).
+In the gap where neither the fine nor the
+complete-first-stage condition holds, the phase
+denominator has upper bounds \(O(Q_1^3 M_0)\) and
+\(O(Q_1^3 M_0 R)\), respectively, as in the original
+proof. The lower bounds are \(P/(M_0q^{O(\mu)})\)
+and \(P/(M_0R q^{O(\mu)})\), respectively.
+These follow from failure of the coarse second step,
+or from a first denominator above the progression
+length and \(AM_0\ge P\).
+In the first column these bounds force \(D_oEE'\)
+above a fixed power, and the incomplete linear
+average has all its errors small: the term involving
+the denominator divided by \(K_XD_oEE'\) is at most
+\(O(Q_1^3g/K_X)\).
+In the second column the original four ranges for the
+quadratic average apply with \(K_Y\), since the new lower
+bounds are stronger than their required small powers.
+For small outer modulus \(D_o<X^{3\varepsilon'}\),
+the original data have \(M_0R\ll X^{12\varepsilon'}\)
+up to fixed constants, and the gap upper and lower
+bounds are incompatible when \(\varepsilon'\) is
+sufficiently small. The original two-column
+valuation union bound follows in this range.
+These arguments require taking \(\mu/\log X\) small
+after the fixed split margin \(\delta\).
+
+\paragraph{A quadratic average for the other range.}
+We record the estimate in the form used here. Let
+\(D,L,Z\le X^C\), \(Z\ge X^{\delta_1}\),
+\(D^2L\ge S X^{\delta_1}\), and let \(\theta=u/S\)
+be reduced with \(S>1\) and prime factors of \(S\)
+dividing \(q\). With \(G_Z(t)=\min(1,(Z\|t\|)^{-1})\),
+\begin{equation}\label{e:quad}
+ \frac1{DL}\sum_{\substack{m\sim D,\ n\in[L,4L)\\(mn,q)=1}}
+     G_Z(\theta m^2n)\ll X^{-\kappa}
+\end{equation}
+for a fixed \(\kappa>0\). Divisor multiplicities
+cost \(X^{o(1)}\).
+
+If \(S\le X^{\delta_1/2}\), the unit condition gives
+\(G_Z\le S/Z\). If \(L\ge SX^{\delta_1/4}\), complete
+in \(n\bmod S\) to get \(O(S^{-1}+Z^{-1}\log X)\).
+If \(D^2\ge SX^{\delta_1/4}\), complete the quadratic
+sum in \(m\) and use Erdős--Turán to bound the arc of
+radius \(Z^{-1/2}\). For frequencies
+\(0<k\le X^\omega\), with a sufficiently small
+fixed \(\omega>0\), the reduced denominator is
+in \([SX^{-\omega},S]\). The normalized completion
+bound is \(O(S^{-1/2}X^{\omega/2}
++D^{-1}\sqrt S\log X)\). Outside the arc
+\(G_Z\le Z^{-1/2}\). These give a power.
+
+Otherwise \(D\ge X^{3\delta_1/8}\),
+\(L\ge X^{3\delta_1/4}\), up to constants.
+For each \(k\le X^{2\omega}\) approximate \(k\theta\)
+by a reduced fraction of denominator
+\(d_k\le D^2 X^{-3\omega}\) to error at most
+\(O(X^{3\omega}/(d_kD^2))\).
+If all \(d_k\ge X^{3\omega}\), the quadratic Weyl
+bound after dividing by \(D\) is
+\(O(X^{-3\omega/2+o(1)})\). In detail the squared
+sum is at most
+\(O(D^2/d_k+(D+d_k)\log(2d_k))\), by differencing and
+summing the geometric kernel in blocks of length \(d_k\).
+Erdős--Turán then bounds the fraction of \(m\)
+with \(\|w\theta m^2\|\le2/L\) for some
+\(1\le w\le X^{\omega/4}\) by \(O(X^{-\omega/2})\).
+
+If one denominator is smaller, write
+\(\theta=v/C_1+\gamma\) in reduced form for the
+rational term, with \(C_1\le X^{5\omega}\) and
+\(1/(C_1S)\le|\gamma|\ll X^{3\omega}/(C_1D^2)\).
+For each class of \(m\bmod C_1\), the rational term of
+\(w\theta m^2\) is constant modulo one.
+The remaining function \(w\gamma m^2\) is monotone
+there, with step of order \(|w\gamma|C_1D\).
+Counting its near-integer intervals of width \(2/L\)
+gives a fraction
+\[
+ \ll C_1/D+w|\gamma|C_1D+1/L+
+                  (Lw|\gamma|D^2)^{-1}.
+\]
+The lower bound on \(|\gamma|\) and
+\(D^2L\ge SX^{\delta_1}\) make this \(O(X^{-2\omega})\).
+Sum over \(w\le X^{\omega/4}\).
+In either case, for the remaining \(m\)'s a
+Dirichlet approximation to \(\theta m^2\) with
+denominator at most \(L\) has denominator
+\(>X^{\omega/4}\). The standard short linear
+geometric-kernel average in \(n\) is then
+\(O(X^{-\omega/4}+L^{-1}+Z^{-1}\log X)\).
+This proves \eqref{e:quad}. The same linear
+and quadratic completions occur in the
+supplementary valuation proof of \cite{II}.
+
+Apply \eqref{e:quad} with \(D=D_o,L=EE'\),
+\(Z=A/R\). If \(M_0R\ge PX^\delta\), the factor
+\(g^2\) is a unit and \(D_o^2EE'\ge PX^\delta/g^2\).
+Thus the average of \(G_Z(\theta\mathfrak m r)\)
+over the modulus data saves a fixed power for
+every nonzero \(\theta\in P^{-1}\mathbb Z/\mathbb Z\).
+For \(G_A(\theta\mathfrak m)\) the same is true by
+linear completion in \(m_oee'\): small denominator
+uses the unit bound, and for larger denominator
+the incomplete average costs
+\(O(S^{-1}+\log X/A+(1+(S/A)\log X)/(D_oEE'))\).
+Here \(D_oEE'\) is polynomially large and
+\(AM_0\gg P X^{\delta_1}\) in the deep range.
+Both estimates are uniform in affine starting points
+when used to bound normalized geometric sums.
+They give the claimed paired discrepancy by averaging
+Erdős--Turán in the \(y\)-variable.
+
+For the deep valuation count, all bad sets are
+\(q^{L_*}\)-periodic. In a nonexact intermediate
+step, replace the second condition on
+\(V=\operatorname{round}(uX_0/q^{L_1})\) by a
+slightly wider interval for the linear variable
+\(uu'X_0/q^{L_1+L_2}\). On the first interval the
+change is at most \(Q_2^2/(Q_1q^{L_2})\), which
+is \(O(Q_2^{-1})\). For a bad prime \(\ell\mid q\)
+divide the second phase and its width by
+\(\ell^{3\gamma_0}\).
+Majorize the one or two intervals by nonnegative
+trigonometric polynomials with Fourier absolute mass
+\(O(\log X)\) each. For example use a Fejér kernel
+of order \(\lfloor X^3\rfloor\) and enlarge each interval
+by \(X^{-1}\) before convolution and multiplication by
+two. The pointwise tail error away from the enlarged
+boundary is \(O(X^{-2})\).
+After sampling on \(q^{L_*}\) and merging frequencies,
+the two geometric-kernel bounds apply to every
+nonzero Fourier frequency, including arbitrary
+starting residues in the progression.
+The normalized first and second column errors have
+average \(O(X^{-\kappa+o(1)})\) and sup norm
+\(O(\log^2X)\), so their product has small average too.
+
+For completeness, the constant coefficient on the
+finite grid is bounded by
+\(C\psi_1(u)\psi_2(u')\ell^{-3\gamma_0}\) in the bad
+case and by \(C\psi_1(u)\psi_2(u')\) in the other case,
+using the original density notation of \cite{II}.
+Indeed put \(G=\gcd(u,q^{L_1})\).
+Condition on the first residue modulo \(q^{L_1}/G\).
+The second phase then steps by
+\((u/G)u'/(q^{L_2}\ell^{3\gamma_0})\) across
+a complete period. If \(u/G\) is a unit, the second
+density is its interval width plus
+\(O(u'/(q^{L_2}\ell^{3\gamma_0}))\).
+The final one-level condition is the same calculation,
+and the exact stage has only the second interval.
+The enlarged widths and the Fejér tails are negligible
+on these scales. For composite \(q\), the exceptional
+\(u/G\) that are not units come from
+\(u\) divisible by \(p^{v_p(q)L_1}\) for some \(p\mid q\).
+Summing \(\psi_1(u)^2\) over this set is
+\[
+ O_q\!\left(q^{-\delta_q L_1}+Q_1^2/q^{L_1}\right),
+ \qquad \delta_q=\min_{p\mid q}\log_q(p^{v_p(q)}).
+\]
+Use only the first interval for these \(u\)'s.
+Since \(L_1\ge3\mu\) in a nonexact step,
+\(Q_2^2\) choices of \(u'\) still leave a fixed power
+saving with our \(\sigma\). The final step is
+easier as \(L_1=(J+1)\mu\).
+The original sums of squared densities are bounded.
+Summing over the finitely many stages and
+\(O(Q_1^2Q_2^2)\) denominator choices now proves the
+bad-numerator bound also in the deep range, choosing
+\(\mu/\log X\) small relative to the preceding
+quadratic-average exponent first.
+
+\paragraph{Crossing the intervening scales.}
+If \(PX^{-\delta}<M_0R<PX^\delta\), choose
+\(T_0\asymp PX^\delta/(M_0R)\), up to a fixed factor,
+with \(T_0\ll X^{2\delta}\).
+For each \(t\in[T_0,2T_0)\) prime to \(q\), split
+the same original counter \(n\) modulo \(t\).
+The new slopes have step \(t\mathfrak m\).
+Read this in the ambient family with \(e\) replaced
+by \(u=te\), and with the same \(m_o,e',g,a_1,a_2\).
+Its true compatibility modulus \(r\) is unchanged.
+The ambient upper-bound family requires \(u,e'\)
+to be prime to \(q\), irrespective of their common
+divisors. The new scale \(M_0'\asymp T_0 M_0\)
+is deep, still satisfies \(AM_0'\ge P\), and
+\(B/M_0'\) has a fixed power margin when \(\delta\)
+is taken sufficiently small. The normalized
+amplification has no loss of \(T_0\): average
+over the \(\asymp_q T_0\) choices of \(t\), then
+sum the at most \(t\) subrows for each choice.
+Each new coordinate \(u\) has at most \(\tau(u)\)
+preimages. The new family has size \(O(T_0\mathcal D)\)
+and reference length \(O(B/(T_0M_0))\).
+Their product has the old size \(\mathcal D B/M_0\).
+All linear twists remain arbitrary after this operation.
+In a small outer family the shallow case already applies.
+
+Substitute these four arithmetic estimates in the
+original common-shift, rectangular completion and
+Gowers proof of \cite{II}. The fixed-period first
+difference has no top carry cost. The final floor
+estimate pays only a divisor factor relative to
+uniform averaging. The bad valuations give the
+same \(q^{3J\gamma_0}\) loss in the Gowers step,
+and \(q^{2\gamma_0+2\rho}\) pays for the paired
+discrepancy completion. With \(\gamma_0\) chosen
+after the order \(J+2\), both losses are absorbed
+by the original margins. This gives a fixed
+power bound uniform in each true row's endpoints
+and shifts, normalized by \(\mathcal D B/M_0\).
+
+The original Cauchy--Schwarz and Perron steps now
+give all three signed arms at their real congruences
+and orderings. The reflection is
+\(N-x=q^K-1-(x+q^K-1-N)\).
+Complementation acts on the actual digits in the active
+block and preserves their cyclic norms. This finishes
+Theorem~\ref{t:bounds}.
+
+\section{A central nonnormal insertion}
+
+Let \(D=\operatorname{diag}S_4\) in \(S_4^2\), with
+the base-seven tables of \cite{Ends}.
+Use high-to-low products for definiteness.
+Write \(U=(u,u)\) for the high factor, \(V=(v,v)\)
+for the low factor and \(C=(1,t)\), \(t=(12)\),
+for the middle insertion, so \(UCV=(uv,utv)\).
+To pass to the low-to-high convention read the
+inverse labels in reverse order and invert both
+output coordinates.
+
+\begin{theorem}\label{t:colors}
+Let \(j=\lfloor K/2\rfloor\) and \(N=7^K-1-2\cdot7^j\).
+Prescribe the lowest, \(j\)-th and highest digits of
+\(x\) to be \(1,0,4\), respectively. For each of the
+144 joint colours in \(DCD\) this box contains
+\(\gg N/\log^2N\) representations with \(x\) prime and
+\(\Omega(N-x)\le2\), and as many in the reverse
+orientation. The ordinary box main term uses the
+Dirichlet zero input of the digit-box theorem of
+\cite{IV}.
+\end{theorem}
+
+\begin{proof}
+The other track \(N-x\) has the corresponding digits
+\(5,4,2\) and zero borrow. The fixed end labels are
+identities. The true box lies in the bulk, its reflection
+is also a true box and both residues are units modulo
+seven. The free high and low products approach Haar
+exponentially, since the tables generate \(S_4\) and
+have identity labels. The digits 0 and 1 both have
+identity label in the clean pair. Appending either to
+the same word gives same-label integer values at
+distance one, so the effective uniform group of the
+one-state extension is all of \(D\).
+For a colour \((g,h)\) with \(g^{-1}h\) a transposition,
+\(v^{-1}tv=g^{-1}h\) has exactly four solutions \(v\),
+and in each case \(u=gv^{-1}\). The Haar mean is
+\(1/144\). All other colours are excluded identically.
+Decompose the indicator into its mean, two centered
+single-segment marginals and a remainder centered
+in both variables.
+
+Theorem~\ref{t:bounds} controls each marginal.
+The group Fourier terms of the remainder have
+nontrivial factors on both segments. Every retained
+window intersects one of these in a long clean
+interval, so the mixed-norm estimate of
+\cite[Section 6]{Sparse} supplies the three signed arms.
+The physical digit masks have Fourier absolute
+mass \(O((\log N)^3)\).
+For the constant term use the ordinary digit-box
+main terms in the proof of the digit-box theorem
+of \cite{IV}, with \(L=1\) and multiplier \(1/144\).
+The signed errors save a power relative to the
+size of the box. The original Chen bracket applies
+to the true nonnegative colour indicator.
+The reflected box, the same residue units and the
+affine signed estimates give the reverse orientation.
+\end{proof}
+
+For comparison, select one \(v_s\) with \(v_s^{-1}t v_s=s\)
+for each transposition \(s\), and take the union of
+the six colours \((v_s,v_s s)\). Then for each low
+product exactly one high product is permitted.
+The low marginal is constant \(1/24\), and the
+high marginal is \(\one_{Z(t)}(u)/4\), where \(Z(t)\)
+is the centralizer. This union already follows from the
+high-marginal estimate and the centered remainder.
+
+\begin{thebibliography}{9}
+\bibitem{BKM} J. Byszewski, J. Konieczny and C. M\"ullner,
+Gowers norms for automatic sequences, \emph{Discrete Anal.}
+(2023), no. 4. \url{https://arxiv.org/abs/2002.09509}.
+\bibitem{Sp} L. Spiegelhofer, The level of distribution of
+the Thue--Morse sequence, \emph{Compos. Math.} 156 (2020),
+2560--2587. \url{https://arxiv.org/abs/1803.01689}.
+\bibitem{II} Z. Shen, Automatic sequences and the Goldbach
+problem II, v2.0.2, manuscript. See Propositions \(T\)
+and \(T_{\mathrm{wf}}\), and the two switching sums.
+\bibitem{IV} Z. Shen, Automatic sequences and the Goldbach
+problem IV: Chen's theorem with two-sided conditions,
+v1.7.0, manuscript. See the digit-box theorem and its proof.
+\bibitem{Sparse} Z. Shen, Sparse noncommutative digit defects
+in Chen's sieve, research manuscript.
+\bibitem{Ends} Z. Shen, Chen representations across nonnormal
+digit insertions near the ends, research manuscript.
+\end{thebibliography}
+\end{document}

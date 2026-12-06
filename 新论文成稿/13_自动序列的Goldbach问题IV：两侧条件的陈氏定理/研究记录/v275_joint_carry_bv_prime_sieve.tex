@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1em}
+\title{Four prescribed digit sums in prime--almost-prime splits}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Joint binary and ternary carry parity at comparable prime powers
+is constant on a partition with \(O(\sqrt N)\) pieces. Averaging
+a short-interval prime distribution estimate before testing
+against this partition supplies a positive sieve level.
+For an infinite family of even targets we obtain \(\gg
+N/\log^2N\) splits \(p+(N-p)\) with \(p\) prime, \(\Omega(N-p)\le12\),
+and all four prescribed binary and odd ternary labels.
+\end{abstract}
+
+Let \(C\) be a fixed positive integer coprime to \(6\), put
+\[
+ P=2^a,\qquad Q=3^b,\qquad N=CPQ,
+\]
+and suppose
+\begin{equation}\label{eq:family}
+  8\le Q/P\le512,\qquad CQ\equiv3\pmod4,\qquad
+  CP\equiv4\ \text{or }7\pmod9 .
+\end{equation}
+The family is infinite for each \(C\) by \cite{support}.
+For \(C=1\) its congruence conditions are \(b\) odd and
+\(a\equiv2,4\pmod6\). A class \(r\bmod R\) is called strict if
+\(6\mid R\) and \(\gcd(r(N-r),R)=1\).
+Write \(s_q(x)\) for the base \(q\) digit sum, and
+\(C_q(N,x)\) for the actual number of carries in \(x+(N-x)\).
+The function \(\Omega\) counts prime factors with multiplicity.
+
+\begin{theorem}\label{thm:main}
+Fix \(C,R,c,\delta\) with \(0<c<1/2\) and \(\delta>0\).
+For all sufficiently large targets in \eqref{eq:family},
+every interval \(I\subset[cN,(1-c)N]\) of length at least
+\(\delta N\), every strict class \(r\bmod R\), every pair
+\((u_1,u_2)\) modulo two and every odd pair \((v_1,v_2)\)
+modulo four, there are \(\gg_{C,R,c,\delta}N/\log^2N\)
+primes \(p\in I\) such that \(p\equiv r\pmod R\),
+\(\Omega(N-p)\le12\), and
+\[
+ (s_2(p),s_2(N-p))\equiv(u_1,u_2)\pmod2,\qquad
+ (s_3(p),s_3(N-p))\equiv(v_1,v_2)\pmod4 .
+\]
+\end{theorem}
+
+\section{The carry partition and an averaged sieve input}
+
+On a strict class the prime-power cut of \cite[Lemma~1]{support}
+gives
+\begin{equation}\label{eq:carry}
+ C_2(N,x)=a+C_2(CQ-1,\lfloor x/P\rfloor),\qquad
+ C_3(N,x)=b+C_3(CP-1,\lfloor x/Q\rfloor).
+\end{equation}
+For prescribed parities define \(w(x)\) on the real axis by using
+the two right-hand sides of \eqref{eq:carry} on \(I\) and
+setting it to zero outside \(I\). Thus \(w\) is the indicator
+of the desired parities at strict integer points. Its only
+possible jumps are on the two grids, and at the ends of \(I\).
+In particular it has \(J=O_C(\sqrt N)\) jumps.
+On \([0,N)\) the complete two-grid partition has
+\(C(P+Q-1)\) intervals. Since \(Q\ge P\) and \(jQ\bmod P\)
+takes each residue exactly \(C\) times for \(0\le j<CP\),
+the total length of its intervals shorter than \(T\le P\) is
+\(2C\sum_{1\le j<T}j\). Each such interval is one of the two
+pieces from a \(Q\)-boundary cutting a \(P\)-cell.
+The number of integers in a fixed progression of spacing \(R\)
+in any one of its constant intervals differs from length divided
+by \(R\) by at most one. By \cite[Theorem~3 and (4)]{support},
+\begin{equation}\label{eq:mass}
+ W:=\int_{\mathbb R}w(u)\,du\gg_{C,R,\delta} N .
+\end{equation}
+Endpoint conventions change progression counts by at most two
+and can be included among the jumps.
+
+\begin{lemma}\label{lem:ordinary}
+Let \(X=N\), \(D=X^{33/200}\), and let \(w\) be any bounded
+step function supported on \([cX,(1-c)X]\) with
+at most \(O(\sqrt X)\) jumps and \(|w|\le1\).
+Fix a strict class \(r\bmod R\). For every \(A,B>0\) and
+coefficients \(|\lambda_d|\le\tau(d)^B\) supported on
+\(d\le D\), \((d,RN)=1\), one has
+\begin{equation}\label{eq:linear}
+ \sum_d\lambda_d\left(
+   \sum_{\substack{p\ {\rm prime}\\p\equiv r\bmod R\\p\equiv N\bmod d}}
+       w(p)\log p-
+   \frac{1}{\varphi(R)\varphi(d)}\int_{\mathbb R}w(u)\,du
+   \right)
+ \ll_{A,B,R,c}\frac{X}{(\log X)^A}.
+\end{equation}
+The estimate is uniform over \(N,r,w\) with a fixed jump-count
+constant.
+\end{lemma}
+
+\begin{proof}
+Split the support into finitely many dyadic ranges
+\([Y,2Y]\), \(Y\asymp_c X\), and for each such range take
+\(h=Y^{499/1000}\). It suffices to work on a single range
+with \(w\) extended by zero outside it. The CRT class
+\(r\bmod R,\ N\bmod d\) is reduced modulo \(Rd\).
+Write
+\[
+ \widetilde w(t)=h^{-1}\int_{t-h}^{t}w(u)\,du .
+\]
+The difference \(\widetilde w-w\) is supported within distance
+\(h\) of its jumps. This set contains \(O(J(h+1))\) integers.
+Its cost in the prime sum is
+\[
+ O\!\left((XJ(h+1))^{1/2}(\log X)^{B_1}\right)
+\]
+for a constant \(B_1\) depending on \(B\). Indeed, the
+total absolute coefficient of an individual prime is bounded by
+\(\log X\sum_{d\mid N-p}\tau(d)^B\le
+\log X\,\tau(N-p)^{B+1}\). The bound now follows from
+Cauchy--Schwarz and the fixed divisor moments, with \(N-p\ne0\)
+throughout the enlarged bulk range.
+Also \(\int\widetilde w=\int w\).
+
+For weights of size at most a fixed power of \(\log X\), Fubini
+and the maximum over reduced classes reduce the smoothed
+discrepancy in \eqref{eq:linear} to
+\[
+ \frac{(\log X)^{B_2}}h
+ \int_Y^{2Y}\sum_{q\le RD}
+  \max_{a\bmod q}^{*}
+  \left|\sum_{\substack{u<p\le u+h\\p\equiv a\bmod q}}\log p
+                    -\frac h{\varphi(q)}\right|du .
+\]
+Here the star restricts the maximum to reduced classes.
+Koukoulopoulos's Theorem~1.2 \cite{Kouk} bounds this by
+\(O(X(\log X)^{-A})\), with any fixed \(A\), because
+\[
+ (RD)^2\le h/Y^{1/6+1/1000}
+\]
+for \(X\) sufficiently large and \(h=Y^{499/1000}\).
+The smoothing error above is likewise \(O_A(X(\log X)^{-A})\).
+
+Finally discard coefficients exceeding \((\log X)^{B_2}\)
+in absolute value. Their contribution to the original
+prime sum and model is at most
+\[
+ (\log X)^{-B_2+1}
+ \sum_{d\le D}\tau(d)^{2B}
+       \bigl(X/d+1+X/\varphi(d)\bigr).
+\]
+The count \(O(X/d+1)\) uses the original congruence.
+Fixed divisor moments and \(\varphi(d)^{-1}\ll
+d^{-1}\log\log(3d)\) make this \(O_A(X(\log X)^{-A})\)
+on choosing \(B_2\) sufficiently large.
+\end{proof}
+
+\section{The exact labels and the lower sieve}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(F\) be the indicator of the four prescribed labels.
+On strict points the binary and ternary carry congruences it
+requires are
+\[
+ C_2(N,x)\equiv u_1+u_2-s_2(N)\pmod2,\qquad
+ C_3(N,x)\equiv \frac{v_1+v_2-s_3(N)}2\pmod2 .
+\]
+The numerator in the second congruence is even.
+By \cite[Theorem~1 and Lemma~2]{projection}, the average of
+\(F\) over its resonance subgroup is \(w/4\) in the strict
+class and on \(I\). In the signed prime arm the replacement
+costs \(O(N^{1-\eta})\) for some fixed \(\eta>0\),
+uniformly with any summation interval. Partial summation
+allows \(\log p\) at the cost of one logarithm.
+
+Use \(D=N^{33/200}\) and \(z=N^{2/25}\).
+Any well-factorable weight of level \(D\) is admissible in
+the \(N^{.495}\) signed arm. In fact for each split
+\(D_1D_2=N^{.495}\) choose \(D'_1=\min(D_1,D)\) and
+\(D'_2=D/D'_1\). Then \(D'_i\le D_i\), so the original
+factorization at level \(D\) works for the larger bounds.
+Squarefree support and coprimality conditions are preserved.
+
+Let \(A_d\) be the \(\log p\)-weighted prime count with
+the real labels and the two congruences in
+\eqref{eq:linear}. Then for all the needed signed weights,
+\[
+ \sum_d\lambda_d\left(A_d-
+        \frac{W}{4\varphi(R)\varphi(d)}\right)
+   \ll_A N(\log N)^{-A}
+\]
+by Lemma~\ref{lem:ordinary} and resonance projection.
+This is the dimension-one lower-sieve model for \(N-p\),
+with initial mass \(W/(4\varphi(R))\), sifting primes
+\(\ell\nmid RN\), and local density \(1/(\ell-1)\).
+Their Mertens product is \(\asymp_{C,R}1/\log z\), with the
+dimension-one interval ratio bound. This follows from the
+ordinary Mertens ratio and the convergent product of
+\(1-1/(\ell-1)^2\).
+The level parameter is
+\[
+       \frac{\log D}{\log z}=\frac{33}{16}>2 .
+\]
+Iwaniec's well-factorable lower linear sieve
+\cite{Iwaniec} is therefore positive. Its finitely many
+signed remainders above are smaller than the main term
+by taking \(A>2\). We obtain total surviving \(\log p\)
+weight \(\gg N/\log N\) by \eqref{eq:mass}.
+Primes dividing \(R\) cannot divide \(N-p\) in the strict
+class. Primes dividing \(N\) could divide \(N-p\) only if
+they equal \(p\), which is excluded for large \(N\) since
+their prime set is fixed here and \(p\ge cN\).
+All prime factors of \(N-p\) are therefore at least \(z\).
+Since \(z^{13}>N\), this gives \(\Omega(N-p)\le12\).
+Dividing the lower bound by \(\log N\) proves the theorem.
+\end{proof}
+
+\section{The full levels and the switched sequences}
+
+The step partition gives an \(O(\sqrt N)\) absolute error
+for unweighted progression counts at each individual modulus
+by summing endpoint discrepancies. With an outer factor of size
+\(A_0\) and an unweighted inner variable, this argument costs
+\(O(A_0D\sqrt N(\log N)^{O(1)})\) after summing the rows
+and moduli. The weighted prime estimate
+in Lemma~\ref{lem:ordinary} instead uses an integrated short-window
+estimate. The same Fubini boundary bound works for the reflected
+mask \(m\mapsto w(N-m)\) and both original ordered product
+sequences. At the Chen levels \(.495,.490\) it would require
+the corresponding integrated signed discrepancies, with the
+real congruences and product cutoffs. The estimate used here
+applies at a lower level to the prime arm.
+
+The step count cannot in general be reduced to \(o(\sqrt N)\)
+by regrouping intervals. In the nested construction of
+\cite{support}, each chosen ternary cell contains complete
+binary four-blocks. Across the first boundary in each such block
+the joint indicator flips, with the ternary parity fixed.
+Thus on an interval of length \(H\gg N\) the joint indicator
+has \(\gg H/P\) jumps, also on the strict progression.
+On the two adjacent physical \(P\)-cells of each flip,
+assign \(+1\) to \(\lfloor P/R\rfloor\) consecutive progression
+points in the selected cell and \(-1\) to the same number in
+the other cell. Denote the resulting sequence by \(\sigma(x)\).
+For every extra modulus \(d\), class \(a\bmod d\) and interval
+\(J'\), one has
+\[
+ \left|\sum_{\substack{x\in J'\\x\equiv a\bmod d}}\sigma(x)\right|
+      \ll N/P+P/d+1 .
+\]
+Indeed, on the \(R\)-progression a compatible class restricts
+its progression index modulo \(d/\gcd(d,R)\). Each full pair
+has a discrepancy of at most one. At most two partial pairs
+contribute \(O(P/\operatorname{lcm}(R,d)+1)\) apiece.
+Consequently the total of these bounds, even with a fixed
+divisor power and maxima over \(J'\) and \(a\), is
+\(O(N^{.995}(\log N)^{O(1)})\) at \(d\le N^{.495}\).
+Yet \(\sum_x w(x)\sigma(x)\gg N/R\). Adding \(\sigma\) to
+the flat progression indicator makes a nonnegative sequence
+that preserves a long-interval distribution bound of this
+strength and changes the carry-weighted sum by order \(N\).
+
+In the second genuine switch the product of the first
+two primes is at least \(N^{2/3-.01}\). At fixed first two
+primes, a single carry cell of length \(O(\sqrt N)\) therefore
+gives an interval of length \(o(1)\) for the last prime.
+The corresponding local argument must retain joint variation
+of the prime factors. The two switched estimates needed for a
+\(P_2\) conclusion are left open by the present proof.
+
+\begin{thebibliography}{9}
+\bibitem{support} Z. Shen, \emph{Joint binary and ternary carry
+support at comparable powers}, research note v274, 2026.
+\bibitem{projection} Z. Shen, \emph{A carry-resonance projection
+for mixed-base Chen weights}, research note v273, 2026.
+\bibitem{Kouk} D. Koukoulopoulos, \emph{Primes in short arithmetic
+progressions}, Int. J. Number Theory \textbf{11} (2015),
+1499--1521. \href{https://arxiv.org/abs/1405.6592}{Author's version}.
+\bibitem{Iwaniec} H. Iwaniec, \emph{A new form of the error term
+in the linear sieve}, Acta Arith. \textbf{37} (1980), 307--320.
+\end{thebibliography}
+
+\end{document}

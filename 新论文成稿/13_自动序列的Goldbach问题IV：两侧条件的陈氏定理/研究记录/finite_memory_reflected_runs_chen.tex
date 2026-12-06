@@ -1,0 +1,966 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\TG}{\mathcal T}
+\title{Finite-memory reflected runs in the two-sided Chen sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the two-sided Chen sieve for automatic conditions, a long
+constant extreme run can contain both periodic and uniform
+matrix coefficients. We give a finite-memory decomposition into
+these two kinds of coefficients. The projections are transported
+through the true subtraction by recording the first digit that
+resets an incorrect borrow and one adjacent digit. The periodic
+parts have polynomial Fourier cost on each clipped interval.
+The uniform parts retain Gowers contraction in their own
+intervals and through actual sieve cuts. This gives the dense
+mixing theorem for all pairs of finite-memory uniform components,
+including reducible diagonal products.
+\end{abstract}
+
+\section{Statement and conventions}
+
+Use the notation of \cite[Theorem 4.5]{IV} for its counting main
+term \(\Sigma_{c_1,c_2}(N)\), the arithmetic constant \(\Phi_2\),
+and the counts \(\#^{(2)}_N,\#^{\rm str}_N\). In particular,
+\(\#^{(2)}_N\) counts the integer splittings into the two
+specified automatic classes that are locally prime to the
+fixed sieve modulus. A finite-memory extension reads from
+most to least significant digit and its state is the word of
+the last \(R\) digits. An extension of memory zero is permitted.
+At position \(j\ge 1\) a target digit is \emph{mixing} if it
+lies strictly between the two extreme digits, or if it and
+the digit below it are distinct extremes.
+
+\begin{theorem}\label{thm:main}
+Let \(a,b\) be automatic sequences in multiplicatively
+dependent bases, with prescribed values \(c_1,c_2\). Assume
+that the uniform components of both indicator functions in
+\cite{IV} have stateless or finite-memory extensions in the
+common base. For every \(s_0>0\) and every sufficiently
+large even \(K\)-digit target \(N\) with at least \(s_0K\)
+mixing positions,
+\[
+ \mathcal N_{c_1,c_2}(N)\ge
+ \Phi_2\,\Sigma_{c_1,c_2}(N)-o(N/\log^2 N),
+ \qquad
+ \#^{(2)}_N=\#^{\rm str}_N+o(N).
+\]
+Here \(\mathcal N_{c_1,c_2}\) counts the representations of
+\(N\) as a prime plus a number with at most two prime
+factors, subject to the two conditions. Both orientations
+hold. The mixing condition may be imposed in any fixed
+base of which the common base is a positive integral power.
+For every \(\zeta>0\) the same conclusions hold outside
+\(O_\zeta(X^\zeta)\) even targets \(N\le X\). In particular,
+a local count \(\#^{(2)}_N\ge\kappa N\) gives the lower bound
+\(\gg_\kappa N/\log^2N\).
+\end{theorem}
+
+The analytic inputs are the single-track estimates of
+\cite[Lemma 18.9 and Theorems 8.4--8.5]{II}, the mixing-window
+argument of \cite[Theorem 4.41]{IV}, and the band and anchored
+proofs of \cite[Theorems 4.108--4.109]{IV}. We verify the new
+run factors and the ways they enter those proofs. We use the
+same signed sums and ordered factor ranges in Chen's two switches.
+
+First put each single-track table in the normal form of
+\cite[Lemma 4.37]{IV}. In that form the label of a native
+word of length \(n\) lies in \(\varsigma_i^n\Lambda_i\),
+where \(\Lambda_i\) is the group of equal-length return
+quotients. All endpoint corrections are unitary and depend
+only on the histories. Take a common working power \(Q=q^t\)
+with \(t\ge \max(1,R)\), where \(R\) is the larger memory.
+Take \(t\) divisible by the orders of \(\varsigma_i\) and of the
+four constant equilibrium labels (for digit \(0\) or \(q-1\)
+at its saturated history, on either track). One may enlarge
+\(t\) by a fixed multiple to satisfy the common-base
+requirements of \cite{IV}. Each macro edge now has label in
+\(\Lambda_i\). We use memory one in base \(Q\), remembering
+the entire preceding macro digit; the native label uses only
+the suffix it needs. A macro edge repeating the same
+extreme at its saturated state on either track is the
+identity. Every native mixing position maps either to a
+nonextreme macro digit or to a change of macro extreme,
+with bounded multiplicity \(O(t)\) and a bounded endpoint
+loss. Thus the positive-density hypothesis persists.
+
+The equal-length return-quotient group is unchanged on
+each single track. Indeed at a fixed sufficiently large
+native length \(tn\), native root loops give all quotient
+generators. Appending an identical all-zero macro digit
+to those loops makes them genuine returns to the full
+macro root, with identity extra label at the original
+root. Conversely a macro loop is a native loop.
+The single-track estimate (K) of \cite[\S4.7]{IV} persists
+for the macro history: the extra lower selector is a
+congruence modulo \(Q\), of Fourier norm one, and the
+starting full history reduces to the native suffix. Split
+each \(V_i\) into the isotypic spaces of
+\(\pi_i|_{\Lambda_i}\) and work in one pair of such spaces
+\(W=W_1\otimes W_2\). All genuine macro edges preserve it.
+The old pure-component mixing proof applies in these
+spaces, with arbitrary unit vectors and the true memory
+states at the ends. The finite decomposition can be
+summed after the analytic estimates.
+
+For matrix notation let \(B(p;d_1,d_2)\) denote the paired
+unitary edge acting on \(W\) with high history \(p\) and
+digit pair \((d_1,d_2)\). It acts from the lower history
+fiber, given by \((d_1,d_2)\), to the upper history fiber
+\(p\) when used as a column transfer. Physical labels are
+still read from high to low. A projection transported
+through a genuine edge satisfies \(P_{\rm high}B=BP_{\rm low}\).
+We use this convention throughout.
+
+\section{The decomposition on a complementary segment}
+
+Put \(D=Q-1\). In a complementary segment the two digits
+are \((d,D-d)\) at every position. Once the high history
+is itself complementary, this gives a single memory-one
+table
+\[
+    \mu(s,d)=
+    \bigl(\lambda_1(s,d),\,\lambda_2(D-s,D-d)\bigr).
+\]
+The all-zero macro at the root \(s=0\) has label one.
+Let \(L\le \Lambda_1\times\Lambda_2\) be the stable group
+of equal-length root-loop quotients for \(\mu\). Normalize
+this paired table by the gauge
+\(\vartheta_s=\mu(0,s)\) of \cite[Lemma 4.37]{IV}:
+\[
+  \mu'(s,d)=\vartheta_s\,\mu(s,d)\,\vartheta_d^{-1}\in L .
+\]
+In particular \(\vartheta_s\) acts within \(W\). The
+normalization leaves the labels of actual loops at \(0\)
+unchanged. Padding by leading zeros shows that the
+same group \(L\) is generated by the loop ratios at
+every sufficiently large length. We work in the
+\(\tau\)-isotypic spaces \(W_\tau\) of \(L\) on \(W\).
+The projection at history \((s,D-s)\) is
+\[
+ P_\tau(s)=\Pi(\vartheta_s)^{-1}P_\tau\Pi(\vartheta_s),
+ \qquad \Pi=\pi_1\otimes\pi_2.
+\]
+With this convention \(P_\tau(s)B=BP_\tau(d)\) on a
+complementary edge. In a pure \(L\)-coordinate, each
+matrix entry of a label on \(W_\tau\) is a fixed
+linear combination of matrix entries of \(\tau\).
+
+\begin{lemma}\label{lem:dichotomy}
+For each \(\tau\) there is one of the following descriptions.
+\begin{enumerate}
+\item[(S)] The root function
+\(F_\tau(u)=\tau(\mu'(0,[u]))\) is eventually periodic,
+with a period and an initial segment bounded in terms of the
+tables. Each clipped complementary reading in this
+component, with any fixed true end histories, has
+\(\TG\)-norm \(\ll (m+1)\) on \(m\) macro digits, uniformly
+under real linear twists.
+\item[(U)] The single-vertex run test of
+\cite[Proposition 4.42]{IV} contracts on \(W_\tau\)
+at every fixed cube order. It uses a fixed width and
+allows the actual history data at either end.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \(i\bmod Q\), \(n\ge1\), and \(u<Q^n-1\) with
+\(u\equiv i\pmod Q\), form the pair
+\((H_n(u),H_n(u+1))\) with
+\(H_n(u)=\mu'(0,[u]_n)\). Let \(E_i(n)\le L^2\) be
+the group of ratios of such pairs. It is increasing
+in \(n\), since the leading zero at the root is neutral.
+Both projections of \(E_i(n)\) equal \(L\) for large
+\(n\). For the first projection use the \(n\)-digit
+words \(1\,0\,w\,i\), with \(w\) running through
+all root loops of length \(n-3\). The common upper
+word places the state at \(0\). The fixed final
+digit gives only a conjugation in \(L\) in the
+ratios. For the second projection use \(u+1\) of the
+same form with final digit \((i+1)\bmod Q\).
+This chooses admissible \(u\) even if \(i=Q-1\).
+
+In the image \(\overline E_i(n)\) under \(\tau\times\tau\),
+the subgroup
+\(\{v:(1,v)\in\overline E_i(n)\}\) is normal in
+\(\tau(L)\) for large \(n\). If it is nontrivial for
+some \(i,n\), it has no fixed vector on the irreducible
+\(\tau\). The same holds on all copies of \(\tau\)
+in \(W_\tau\), and on the required conjugate copy.
+The run comparison varies only the apex word from
+\(u\) to \(u+1\) while the other words read \(u\).
+In the fixed class \(i\) the lower histories are fixed
+at each vertex, though the apex history can differ
+from the others. A complementary top zero macro
+synchronizes all high histories entering the free
+zone to state \(0\). The single-vertex subgroup now
+gives the strict convexity contraction of
+\cite[Lemma 4.11(A)]{IV}. The width, number of states
+and number of chosen coefficients are fixed. This gives (U).
+
+Otherwise the right kernel of every large
+\(\overline E_i(n)\) is trivial. For integers \(u,v\)
+with \(u\equiv v\pmod Q\) and \(F_\tau(u)=F_\tau(v)\),
+compare the two pairs in a common sufficiently wide
+zero-padded word. The kernel condition gives
+\(F_\tau(u+1)=F_\tau(v+1)\). Thus
+\((u\bmod Q,F_\tau(u))\) evolves by a deterministic
+map on at most \(Q|\tau(L)|\) states. The root
+function is eventually periodic, including uniform
+bounds on its preperiod and period. For a fixed
+nonroot input \(s\), the \(m\)-digit reading differs
+from the root reading by left multiplication by the
+ratio of the initial-edge labels at the two histories,
+namely \(\mu'(s,d)\mu'(0,d)^{-1}\) with \(d\) the leading
+macro. The remainder of the word sees the same
+state. The lower history adds only the low macro
+congruence. The endpoint gauges are fixed on these
+pieces. Consequently each scalar reading is a
+bounded sum of interval and congruence restrictions
+of fixed-period functions and of finitely many point
+masses. This description also holds when \(m=0\)
+upon taking the identity transfer.
+
+Here and below the norm is
+\(\TG_m(f)=\sup_{\theta\in\mathbb R}
+  \sum_{\xi\bmod Q^m}|\widehat{f\,\e(\theta\,\cdot)}(\xi)|\),
+where the coefficients are normalized by \(Q^{-m}\)
+and \(\e(x)=e^{2\pi i x}\). The indicator of an
+arithmetic progression in \([0,Q^m)\) has
+\(\TG_m\ll 1+m\), for any step \(s\). To see this,
+put \(g=\gcd(s,Q^m)\). The \(Q^m/g\) distinct
+frequencies from \(\xi s/Q^m\) each occur \(g\)
+times. The length of the progression is at most
+\(Q^m/g\). Apply the geometric-sum bound and the
+harmonic sum on this frequency mesh. A fixed
+period, leading macro and trailing macro impose a
+bounded number of such progressions and points,
+which proves (S).
+\end{proof}
+
+\section{A true borrow reset, with history at the cut}
+
+Let an extreme run contain \(m\) macro digits, numbered
+from \(0\) at the low end to \(m-1\). Write \(x_j,y_j\)
+for the true paired digits and \(\beta_j\) for the borrow
+entering position \(j\) from below. They satisfy
+\[
+  y_j=(d-x_j-\beta_j)\bmod Q,\qquad
+  \beta_{j+1}=\mathbf1[x_j+\beta_j>d].
+\]
+For \(d=D\) the stable borrow is \(0\), and for \(d=0\)
+it is \(1\). In either stable state \(x_j+y_j=D\)
+and the state stays stable. If the borrow is wrong,
+it stays wrong precisely at the locked pair
+\((e,e)\), where \(e=D\) for a \(D\)-run and \(e=0\)
+for a zero run. Otherwise it resets permanently
+at that position. The reset pair is a deterministic
+function of the first-track macro \(a\).
+Write \(h_j=(x_j,y_j)\) for the lower history left
+by digit \(j\), and \(h_m\) for the arbitrary true
+history entering from above. The genuine transfer
+at \(j\) is \(B(h_{j+1};x_j,y_j)\).
+
+\begin{lemma}\label{lem:gate}
+An extreme run can be split into a fixed finite number
+of branches, independent of its length. Some are
+literal. Each of the others has one summand per
+\(\tau\) of Lemma~\ref{lem:dichotomy}, with an orthogonal
+projection which may be placed at any cut on that run.
+The true borrow, a finite extra state and both true
+histories suffice to split the resulting matrix factor
+at any interior cut. These assertions also apply when
+a cut is only one digit from a reset or an endpoint.
+\end{lemma}
+
+\begin{proof}
+Use the following disjoint branches.
+\begin{enumerate}
+\item The run starts stable. Specify the highest macro
+      \(b=x_{m-1}\).
+\item The run starts wrong and never resets, or resets
+      at its final position \(m-1\). Split these cases
+      and specify the reset value in the latter.
+      The first-track word is then literal.
+\item The run starts wrong and resets at some
+      \(r\le m-2\). Specify the reset value \(a=x_r\),
+      the value \(z=x_{r+1}\), and the highest value
+      \(b=x_{m-1}\). Allow \(r\) to vary.
+\end{enumerate}
+In the last branch enforce a gate on the genuine
+digit pairs. Reading low to high, the gate waits
+in the wrong state for its first reset, checks \(a\)
+there, and checks \(z\) at the next macro. After
+the check it allows only a stable path. It checks
+\(b\) at the highest position and requires the
+checks to have been completed. In particular if
+\(r=m-2\), the same macro must meet both checks.
+The stable-only and literal branches have the obvious
+two-borrow gates determined by their descriptions.
+These gates filter digit assignments; a surviving
+assignment retains its original unitary transfer.
+
+For the first and third branches a stable digit
+occurs at the top. At any compatible cut below
+a stable digit and above the reset, put \(P_\tau(s)\)
+on the complementary history \((s,D-s)\).
+At the very top, the history may be incompatible.
+The digit pair there is fixed by \(b\), so transport
+that projection to the top by conjugating with its
+actual edge \(B(h_m;b,D-b)\).
+
+For the third branch the cut just above the reset
+has the known history \(p_z=(z,D-z)\), and the
+cut just below has the known reset pair \(h_a\).
+Transport \(P_\tau(z)\) down across the reset edge
+\(B(p_z;h_a)\) by conjugation with its inverse.
+Denote the result on \(h_a\) by \(P_a\).
+If there is a locked macro immediately below the
+reset, its transfer is \(B(h_a;e,e)\). Transport
+\(P_a\) down across it to get \(P_e\).
+Below that macro the history is \(h_e=(e,e)\)
+and every locked edge is the identity in the
+working base. If the histories are stored just as
+native suffixes, the two histories \(h_a,h_e\) can
+coincide; in that case \(B(h_a;e,e)=1\)
+and \(P_a=P_e\). This gives the same formula with
+the shorter histories. There is no lower locked
+edge when \(r=0\). In particular \(P_a\) itself is
+the projection at the bottom in that case.
+
+For each live path the displayed choices obey
+\(P_{\rm high}B=BP_{\rm low}\) at every edge.
+Thus insertion points can be moved and duplicate
+insertions removed. At every fiber the sum of
+these projections is the identity. This proves
+the asserted decomposition by summing first over
+the \(\tau\)'s and then over the disjoint gates.
+
+For an explicit local implementation at an
+interior cut, store whether the reset has not occurred,
+whether \(z\) is still to be checked, or whether the
+stable phase has been entered, in addition to
+the true borrow. With wrong borrow and true
+high history \(h_a\) use \(P_a\); with history \(h_e\)
+use \(P_e\). With stable borrow and high history
+compatible use the complementary projection,
+including the state before verifying \(z\).
+At the top and at the lower and upper ends of each
+literal branch use the endpoint tests for the branch.
+The case \(h_a=h_e\) has just been checked.
+States incompatible with positive-length pieces
+of the branch are discarded by the local gate
+or history selector. Across a cut, contract the
+two matrix factors over the common true history
+and the shared gate state. On a live product
+this is precisely the original reading with one
+projection. A scalar coefficient can be taken
+with unit norm at both ends. The number of data
+per cut depends only on the tables. No count of
+reset positions has entered the operator expansion.
+\end{proof}
+
+\begin{lemma}\label{lem:cost}
+Fix a branch from Lemma~\ref{lem:gate}, a clipped
+subinterval of length \(m\), and all true endpoint
+data. Each matrix coefficient of a literal or
+\(S\)-type piece has \(\TG_m\ll (m+1)^2\).
+For a \(U\)-type piece \(\TG_m\le Q^{m/2}\).
+\end{lemma}
+
+\begin{proof}
+For the first assertion the reset may be outside
+at either end, or inside at one of at most \(m\)
+positions. For the purpose of estimating the
+Fourier norm only, subdivide into these cases.
+A literal part is fixed. A clipped part of a
+nonliteral branch has a fixed low locked word,
+fixed reset and collar digits when they occur
+inside the piece, possibly a fixed top digit, and
+at most one free complementary word. A pending
+collar imposes at most one fixed digit at an end.
+With fixed endpoint histories, all the transfer
+matrices outside the free word are fixed on
+this subdivision. The complementary reading
+is of the type in part (S) of
+Lemma~\ref{lem:dichotomy}. Its fixed-period and
+endpoint conditions place the free word in
+a bounded number of ordinary progressions
+and isolated points. After adjoining the fixed
+digits these remain progressions and isolated
+points in \([0,Q^m)\). This holds also when
+an intermediate or exterior collar is cut off:
+the surviving condition is either fixed by the
+shared gate state or is a condition on the
+extreme one-digit word at the cut. The geometric
+estimate above now gives \(O(m+1)\) per case.
+A \(U\)-coefficient with its gate has modulus
+at most one, so the other bound is Cauchy--Schwarz
+and Parseval.
+\end{proof}
+
+\section{Cube mass with finite memory}
+
+Choose long extreme runs of the target and one
+branch and type on each of them. Work with the
+tensor of the actual cut matrix coefficients at
+the \(2^k\) vertices. A gate acts on digit paths
+and the corresponding state fibers. Its scalar
+and orthogonal projections multiply operators of
+norm at most one. The state-vector norm
+\(\|\cdot\|_\natural\) of \cite[Lemma 4.10]{IV},
+a maximum over the history tuples, is still
+nonincreasing on each digit path: each row
+reads just one lower state, with an operator
+of norm at most one. The total mass is a sum
+of these norms over arithmetic and gate states.
+When an arrow is forbidden all its rows have
+weight zero. When one projects or discards a
+history row it can only decrease the row norm.
+
+\begin{lemma}\label{lem:mass}
+Let a retained interval \(I\) of the sieve have
+length \(|I|\), true endpoint data and coefficient
+\(f_I\). Let \(b(I)\) be the number of original target
+mixing positions, \(u(I)\) the number of positions
+assigned to \(U\)-branches, and \(r(I)\) the number
+of decorated runs meeting \(I\). At each fixed
+order \(k\ge2\), there are constants \(c_k,C_k>0\)
+depending only on the tables and \(k\) such that
+\[
+  \|f_I\|_{U^k(\Z/Q^{|I|})}^{2^k}
+   \ll_k \exp\{-c_k(b(I)+u(I)-C_k(r(I)+1))_+\}.
+\]
+The same bound allows the \(\{0,1,2\}\) initial
+offset of the moved numerical window, using the
+original physical target digits.
+\end{lemma}
+
+\begin{proof}
+Use \cite[Theorem 4.41]{IV} on the old
+mixing test windows. Discard a constant number
+of candidate positions per run meeting \(I\)
+so that the surviving windows are completely
+outside the decorated runs and any cut. A mixing
+position cannot lie in the interior of an extreme
+run. All transfers in the surviving windows are
+the genuine single-track pure-block transfers.
+The bound from \cite[Lemma 4.11(A)]{IV} acts
+on all history vectors in that block, including
+the ones obtained after a gated portion. The
+gate needs no path comparison at such a window.
+
+For the other family place the transported
+projection at the lower cut of each test window
+within a single \(U\)-run. Its insertion does
+not alter the coefficient by Lemma~\ref{lem:gate}.
+Choose the window well inside the run, with
+room for a fixed lower prefix, the run test and
+its top synchronizing word. In the lower prefix
+of length \(L_0\), for any fixed arithmetic
+entry state and lower direction words, the
+first-track word at a given vertex modulo
+\(Q^{L_0}\) is a translate of the free base word.
+The event that an initially wrong borrow stays
+wrong at that vertex prescribes the literal
+word \(e^{L_0}\). Thus at most a proportion
+\(2^k Q^{-L_0}\) of all prefix paths have some
+such vertex. They are estimated by their mass.
+For the other paths, after one further macro
+all surviving vertices are stably complementary
+and all pending collar checks are completed.
+Choose \(L_0\) so that the exceptional proportion
+is at most \(1/2\). Projections have been
+transported to the selected type at the clean
+cut. Formally the column vector at this cut is
+in the projected subspace row by row, since
+\(P_{\rm high}B=BP_{\rm low}\) on the admissible
+physical states. Hence convolution of the paths
+from the prefix stays in that subspace.
+
+The clean suffix of the test window is exactly
+the run comparison of \cite[Proposition 4.42]{IV}.
+The lower synchronization of its face carries
+does not change a stable borrow. Its top word
+sets the history in the free zone to the
+complementary root; the variables in the lower
+test class have fixed exit histories at every
+vertex. Gauge factors on either side are therefore
+fixed for the comparison. The live prefix has
+already verified any reset and collar, and the
+highest prescribed macro of the full run is outside
+the comparison. The projection on every vertex
+is the \(\tau\)-isotypic projection in complementary
+coordinates. Lemma~\ref{lem:dichotomy}(U) gives
+a fixed contraction on that space. Any remaining endpoint history test has
+the same outcome on all chosen comparison
+paths in a given row: the lower history at
+each vertex and the upper row are fixed
+in the comparison class. A discarded row
+therefore contributes zero and the surviving
+rows retain the same contraction. The resulting
+contraction per test window is uniform over
+all the finitely many types at the chosen cube order.
+It is independent of the location of the first reset.
+
+Select disjoint fixed-width windows greedily.
+Each family separately gives a saving proportional
+in the exponent to its count of positions, minus
+\(O_k(r(I)+1)\) for the boundary windows. Taking
+the geometric mean of the two mass bounds gives
+the displayed estimate. All estimates start
+with arbitrary genuine arithmetic, gate and
+history data at the cut.
+
+For the artificial offset \(2\), use the
+subtraction with the original target digits and
+this initial offset. At a vertex the offset is still
+\(2\) after \(L\) digits only if the intervening
+target digits are zero and the first-leg digits
+are all \(D\). The probability bound above with
+\(L\) thus gives \(2^kQ^{-L}\) for any vertex
+still in state \(2\). A gate that attaches to
+a genuine branch may set an incompatible artificial
+state to zero. After this prefix, condition on
+the fixed prefixes and use the ordinary bound
+from true arithmetic states. The loss in
+\(b(I)+u(I)\) is at most \(2L+O(1)\).
+Take \(L\) as a small fixed fraction of the
+positive part of the exponent count, with a
+bounded adjustment for very short intervals.
+\end{proof}
+
+\section{Transfer through the two ordered sieves}
+
+We detail the use of Lemmas~\ref{lem:gate}--\ref{lem:mass}
+in the anchored and band proofs of \cite{IV}. This also
+specifies why splitting into the possible first-reset
+\emph{positions} in the analytic sum is unnecessary.
+
+\paragraph{Moved and expanded blocks.}
+Use the arithmetic cut system of
+\cite[Theorems 4.108--4.109]{IV}. At a cut of the
+digital factor, append the two true histories,
+the borrow and the branch's finite phase to its
+matrix index. In each term move any projection of
+a run crossing a cut to both sides of the cut.
+Take the matrix entries in the shared data.
+They glue exactly by Lemma~\ref{lem:gate}.
+For each fixed collection of indices a block
+is a joint function of the two words of one
+true affine form. It has modulus at most one.
+The original carry is recoverable from the two
+digit words and the target; indeed for an actual
+pair it is \(d-x_j-y_j\bmod Q\), interpreted
+in \(\{0,1\}\), at position \(j\).
+The expansion imposes the actual endpoint
+conditions, including a pending check when
+a cut follows a reset. The number of arithmetic
+cuts in a given estimate is bounded in terms
+of its fixed parameters. A branch crossing
+a cut introduces only fixed finite state data.
+All extra expansions cost at most \(C^{r+1}\)
+on a stretch meeting \(r\) decorated runs.
+
+For the shifted reading with \(X=Q^tY+v\), use
+the actual quotient splits of \(X\) and \(X+h\).
+The lower word with its two endpoint histories,
+finite gate data and projection contributes
+a coefficient depending on \(v\) of modulus
+at most one. The upper word still has the
+true slope. The local comparison may be
+computed using the original target slice
+with initial offset \(\kappa\in\{0,1,2\}\),
+as in \cite[Lemma 4.80]{IV}. The gates refer
+to the actual two words, and incompatible
+endpoint data vanish. Lemma~\ref{lem:mass}
+covers all enlarged window offsets. The
+low-period factors are \(Q^\ell\)-periodic
+in the lower variable after cutting at \(\ell\):
+histories and gate states from the upper block
+are specified by the shared data, and all
+remaining tests use just the two lower words.
+In particular neither a lookahead into a new
+arithmetic form nor a new modulus is required.
+
+\paragraph{Correlation and discrepancy estimates.}
+For Step (S5) of \cite[Proposition 4.92]{IV}
+and the identical removal in \cite[Lemma 4.107]{IV},
+use the expanded joint factor of the two real
+words of a single slope. Make a joint factor
+of modulus at most one the mean of two
+unimodular functions as in \cite[Lemma 18.5]{II}.
+For every conjugately paired pair of vertices
+in \cite[Lemma 18.10]{II} the first word agrees
+outside its original exceptional set, and
+the second word agrees outside its original
+exceptional set. In the intersection of the
+good sets, a joint unimodular factor of those
+words with the fixed indices has identical
+values at the paired vertices and cancels.
+The two forms of the same slope use the same
+\(K_i,M_i,p_i\) comparisons; one takes the union
+of their two original carry sets. The analogous
+union of the two high-word carry sets handles
+the top factors in the first differencing.
+The linear twist gives a constant there.
+This argument works for phase selectors as
+well as matrix coefficients. The genuinely
+retained factor is the two-word coefficient,
+and the original rectangular and Beatty
+completion estimates it by its Gowers bound.
+The large-modulus Type I proof uses the
+same substitution in its block expansion
+and pairing. The quotient and discrepancy
+counts therefore have the same parameters;
+the appended finite indices are expanded
+before taking the family maxima. These are
+the four uses in \cite[Lemma 4.107]{IV},
+including its lower coefficients in the
+full-period and higher-cut identities.
+In particular there is no change in the
+signed modulus sum or the order conditions
+on the switched factors.
+
+\paragraph{Fourier costs.}
+Let \(K\) now be the number of working digits,
+and take the anchor \(k_1\), the upper cutoff
+\(k_2\), and the long-run cutoff from
+\cite[proof of Theorem 4.75]{IV}. The stretch
+\([k_1,k_2)\) has at most \(\sigma_1K\)
+mixing positions. Decorate its long extreme
+runs, ending runs at the boundaries of
+the stretch. There are \(r=O(\sigma_1K+1)\)
+pieces including interior digits and short
+runs. For a possible new anchor \(\ell\ge k_1\),
+split any run meeting \(\ell\) at its true
+cut data. Let \(u([\ell,k_2))\) be the total
+length carrying a uniform type in the upper
+stretch. By Lemma~\ref{lem:cost} and the
+block Fourier identity \cite[Lemma 3.60]{IV},
+the total \(\ell^1\) Fourier cost is at most
+\[
+  \Gamma_\ell\le (1+K)^{C_0}
+    Q^{\,\lambda(\sigma)K+u([\ell,k_2))/2},
+   \qquad \lambda(\sigma)\longrightarrow0
+       \quad(\sigma\downarrow0),
+\]
+whenever there are at most \(\sigma K\)
+mixing positions above \(\ell\) in the stretch.
+The bounded cost per clipped interface is
+included here, or may be kept in \(C^{r+1}\)
+with \(r\) the original number of runs.
+Indeed the sum of the logarithms of the
+structured-piece costs is
+\(O(\sigma K\log(2/\sigma)+\log(2+K))\)
+by the concavity of the logarithm. Short
+pieces have bounded costs per piece.
+Individual reset positions were used only
+in the proof of the polynomial bound on
+one structured piece. The Type II
+dispersed estimate pays \(\Gamma_\ell^2\)
+and Type I pays \(\Gamma_\ell\), just as
+in the anchored proof of \cite{IV}.
+The states from the upper reading are fixed
+when using either estimate. The rest of the
+cut expansions and the number of branch
+choices have a loss \(C^{r+1}\).
+
+\paragraph{The two selections.}
+Fix the sieve exponent \(e\), the finitely
+many cube orders, the lengths of their test
+windows, and the long-run cutoff. If an old
+positive mixing mass lies in the fixed
+upper band, the original band theorem
+\cite[Theorem 4.67]{IV} already applies.
+Otherwise use the first selection of
+\cite[Lemma 3.95]{IV}. It yields an anchor
+with positive mass \(sK\) in the retained
+part and at most \(\sigma_1(s)K\) mixing
+positions above that anchor. Its possible
+values of \(s>0\) form a finite set after
+fixing the budget function below. In each
+decorated term use \(b+u\) as the mass
+being counted. The window loss in
+Lemma~\ref{lem:mass} is \(O_k(r+1)\);
+for a positive prescribed retained mass
+it is smaller than one half of that mass
+once \(\sigma_1(s)\) is sufficiently small.
+Thus each of the analytic exponent functions
+for a fixed retained mass can be fixed
+in advance by \cite[Theorems 4.108--4.109]{IV}
+with the new cube constants.
+
+If the \(U\)-length of the first stretch
+is at most \(p'(s)K\), keep the first
+anchor. The Type I and Type II budgets
+are satisfied by taking \(p'(s)\) small
+relative to their fixed exponent functions,
+then taking \(\sigma_1(s)\) smaller.
+If the \(U\)-length exceeds \(p'(s)K\),
+apply the second selection to the mass
+\(b+u\). A positive combined mass in the
+upper band gives the band proof with
+Lemma~\ref{lem:mass}. Otherwise the second
+anchor has a positive retained mass \(s'K\)
+and a combined tail budget at most
+\(p_2(s')K\). Both the number of mixing
+positions and the \(U\)-length above that
+anchor obey this budget. Choose \(p_2(s')\)
+in advance from the analytic exponents
+and the property \(\lambda(\sigma)\to0\).
+The second selection uses only a fixed
+finite list of \(s'\) for each \(s\), as
+in the proof of \cite[Theorem 4.75]{IV}.
+Finally take \(\sigma_1(s)\) small compared
+with the corresponding positive masses,
+all the relevant analytic exponents, and
+the band threshold. This pays \(C^{r+1}\)
+and the window boundary losses
+simultaneously. The first selection can
+now be made with this budget function.
+The order is the same as in the original
+two-stage proof; in particular no saving
+is chosen after charging the number of
+branch terms.
+
+This provides the signed Type I and Type II
+estimates for each term of the two-track
+cross weight, in each genuine switched region,
+and the integer-count estimate at order \(2\).
+The single-track terms and progression and
+cell coefficients in the main term are unchanged.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Split the cross weight using \cite[Lemma 4.97]{IV}.
+Apply the preceding argument to each pair
+of uniform components and sum the fixed finite
+number of terms. By \cite[Proposition 4.59]{IV}
+and \cite[Theorem 8.5]{II} this gives the
+claimed sieve and integer main term. In the
+opposite orientation swap the legs in the
+whole construction; their finite memories
+and the complementary run classification
+have the same hypotheses. A target with
+fewer than \(s_0K\) mixing positions is
+determined by their locations, the extreme
+runs between them, and the new digits at
+the mixing positions, with
+\[
+  O\left(\sum_{j\le s_0K}\binom{K}{j}(2Q^2)^{j+1}\right)
+\]
+possible words of length \(K\).
+The exponential rate in \(K\) tends to
+zero with \(s_0\). Choose a smaller fixed
+\(s_0>0\) for each prescribed \(\zeta>0\).
+This gives the asserted exceptional set
+after summing over lengths.
+\end{proof}
+
+\section{Finite verification and examples}
+
+\paragraph{Computing the two types.}
+The stabilized groups in Lemma~\ref{lem:dichotomy}
+can be obtained by finite reachability, without
+guessing a length at which a chain has stabilized.
+Read a pair of words \(u,v\) from high to low,
+maintaining the two current histories, two labels
+in \(L\), and the addition carry on the high
+side of the current digit. If \(a,b\) are its
+first and second digits and \(c',c\) are the
+high and low carries, require \(b=a+c-Qc'\)
+with \(c',c\in\{0,1\}\). Start at the two
+root histories with identity labels and top
+carry zero. At the end require the bottom
+carry one and first low digit \(i\). Each
+accepted word pair is exactly \(v=u+1\)
+without top overflow. Padding by leading
+zeros combines any finite collection of
+accepted pairs at a common width. The
+ratios of all pairs found by finite-state
+reachability therefore generate
+\(\bigcup_n E_i(n)\). Computing their right
+kernels in each representation gives
+the two alternatives and supplies a finite
+uniform window in the second one.
+
+\paragraph{A periodic component with a nontrivial group.}
+In base three let the two one-memory tables be
+\[
+ \lambda_1(s,d)=(-1)^{\mathbf1[s=d=1]},\qquad
+ \lambda_2(s,d)=\lambda_1(s,d)(-1)^d .
+\]
+For each table the three-digit readings
+on \(3,9\) agree and the readings on
+\(4,10\) differ. The two low histories in
+the first comparison both equal \(0\);
+in the second comparison both equal \(1\).
+This gives a one-track single-vertex
+witness for each table, so both
+nonconstant components are uniform. In a complementary segment
+the adjacency signs cancel and the raw
+paired sign is \((-1)^x\) in the joint
+root reading. The equal-length
+complementary loops \(00\) and \(10\)
+have paired signs \(1\) and \(-1\).
+Thus the diagonal action has no
+invariant vector, although the
+component is structured. With a full
+macro history the normalization can
+multiply the root reading by a fixed
+function of its last macro. For a
+fixed lower history this just changes
+its prefactor. The residue and interval
+description in part (S) accounts for it.
+A projection onto the invariants of the
+whole complementary group alone would
+miss this periodic component.
+
+\begin{corollary}\label{cor:memory}
+In base seven let
+\[
+ \lambda_1(s,d)=
+ \begin{cases}
+ (12),&(s,d)=(0,2),\\
+ (1234),&(s,d)=(0,3),\\
+ 1,&\text{otherwise},
+ \end{cases}
+ \qquad
+ \lambda_2(s,d)=\lambda_1(6-s,6-d).
+\]
+Start each reading at history \(0\), and
+prescribe the two resulting \(S_4\) products.
+For every fixed \(s_0>0\), every sufficiently
+large even target with at least \(s_0K\)
+mixing positions has \(\gg N/\log^2 N\)
+representations in each of the \(576\)
+ordered label pairs, in both prime
+orientations. The bound also holds
+in each fixed admissible congruence
+class of the first leg.
+\end{corollary}
+
+\begin{proof}
+The first table generates \(S_4\) on
+root loops \(20,30\); the second does so
+on \(640,630\). At sufficiently large
+width these loops and leading padding
+can realize every group element. For
+table 1, use a high word of fixed width
+ending at \(0\) with arbitrary label \(g\).
+For table 2 take such a word and append
+a neutral \(6\) so that the high word
+ends at \(6\). For either table test
+two adjacent integers whose bottom
+digits are \(a\,6\) and \((a+1)\,0\),
+where \(0\le a\le5\). The high word
+is shared. The two label values are
+\((g\ell(a),g\ell(a+1))\), where
+\(\ell\) is the digit label at the
+chosen terminal high history. The
+last digits \(6\) and \(0\) are
+neutral and the two exit histories
+are fixed. The equality
+\(\ell(0)=\ell(1)=1\) gives the
+diagonal group by varying \(g\).
+With the diagonal available, the
+successive digit ratios generate
+all of \(1\times S_4\) in the second
+coordinate. In every nontrivial
+irreducible representation this
+gives the one-track apex contraction
+at all fixed cube orders. The zero
+top collar puts any high history at
+the root and the fixed exit digits
+allow any true endpoint test.
+This supplies (K) for all nontrivial
+single-track coefficient functions.
+In particular the structured parts
+of the two colour indicators are
+the constants \(1/24\).
+
+Theorem~\ref{thm:main} applies to the
+nontrivial cross terms. To impose
+\(x\equiv r\bmod M\), choose an
+extension to a class modulo \(7M\)
+in which both legs are units.
+Use the original Type I progressions
+and the fixed real twists of Type II
+for this class. For the constant
+terms the local factor in the
+ordinary progression Chen bound
+\cite[Lemma 9.5]{II} is bounded
+below. Hence the true nonnegative
+weight gives the claimed two
+lower bounds. The first table's
+values on the one-digit words
+\(1,2\) are \(1,(12)\), but its
+value on the word \(12\) is \(1\).
+It is a genuinely history-dependent
+example even in its natural root
+reading.
+\end{proof}
+
+\paragraph{Relation to the preceding dense theorem.}
+The dense conclusion proposed in
+\cite[Conjecture 4.113]{IV} follows
+from Theorem~\ref{thm:main}. Its
+run decomposition is branchwise:
+the projections on a wrong-borrow
+fiber can depend on the actual reset
+digit and its collar. A single
+projection transported independently
+of that data is unnecessary and can
+fail even with zero memory
+\cite[Section 5]{Reset}. The structured
+and uniform contributions here cover
+all irreducible types of the stable
+complementary group. The result
+concerns positive-density mixing.
+It gives no bound uniform as the
+mixing density tends to zero.
+The stationary automatic-sequence
+decomposition of \cite{BKM} is a
+single-track input. The additional
+step here is to control the reflected
+sequence at a fixed target and retain
+its state through the two signed
+switches. Recent Gowers estimates for
+prime digit-sum restrictions \cite{Menon}
+address a different family of weights.
+
+\begin{thebibliography}{9}
+\bibitem{BKM}
+J. Byszewski, J. Konieczny and C. M\"ullner,
+Gowers norms for automatic sequences,
+\emph{Discrete Analysis} (2023), no.~4.
+\url{https://arxiv.org/abs/2002.09509}.
+\bibitem{Menon}
+S. Menon, Gowers uniformity of primes
+with sum-of-digits restrictions,
+\url{https://arxiv.org/abs/2611.37382}, 2026.
+\bibitem{II}
+Z. Shen, Automatic sequences and the
+Goldbach problem II, Chen's theorem, v2.0.2.
+\bibitem{IV}
+Z. Shen, Automatic sequences and the
+Goldbach problem IV, Chen's theorem with
+two-sided conditions, v1.7.0.
+Numbering in the text refers to that version.
+\bibitem{Reset}
+Z. Shen, Splitting reflected digit runs at the
+first borrow reset, research note, 6 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf1}
+\title{Arithmetic inputs for the two-grid carry masks in Chen's sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the genuine joint binary and ternary carry masks at
+\(N=2^a3^b\) with comparable powers, we establish relative
+distribution for the prime arm and both original ordered
+switching sequences. An integrated short-interval theorem controls
+prime moduli below \(N^{1/6-\varepsilon}\). A Mellin argument
+controls both switches through \(\exp((\log N)^{1/10})\), including
+the possible real exceptional character. These estimates apply
+uniformly to the actual quotient cells and all sixteen labels.
+The larger moduli of the original Chen sieve remain outside
+these ranges.
+\end{abstract}
+
+\section{The masks and the precise distribution statement}
+
+Put $X=N$, $L=\log X$, $z=X^{1/v}$ with $v=21/2$, and
+$Y_0=X^{1/3-.005}$. Let $P=2^a$, $Q=3^b$, $X=PQ$ and
+$P,Q\asymp\sqrt X$. Fix $c>0$, an even guard $W$ divisible
+by $6$ and a strict residue $r\bmod W$, so $(r(N-r),W)=1$.
+Only the physical bulk $[cX,(1-c)X]$ will be used. In that
+class the exact borrow identities of \cite[Lemma~1]{Carry} give
+\begin{align*}
+ C_2(N,x)&=a+C_2(Q-1,\lfloor x/P\rfloor),\\
+ C_3(N,x)&=b+C_3(P-1,\lfloor x/Q\rfloor).
+\end{align*}
+In particular a function of the two carry parities and a bulk
+interval indicator has a real step-function extension $w$ with
+$O(X/P+X/Q+1)=O(X^{1/2})$ jumps. The value of the step at any
+jump is interpreted by actual integer floors. We will prove
+estimates for every such bounded step mask, allowing arbitrary
+complex values of modulus at most one on the cells. The strict
+class condition is imposed as an arithmetic progression, separate
+from this step mask.
+
+For the prime arm put $w_f(t)=w(t)$ and take residue $r$ modulo
+$W$. For either switched sequence put $w_f(t)=w(N-t)$ and take
+residue $N-r$ modulo $W$. In all cases impose the real class
+$t\equiv N\pmod d$, with $(d,WN)=1$, and denote the resulting
+reduced class modulo $Wd$ by $a_d$. The two original ordered
+regions for $t=p_1p_2p_3<X$ are
+\[
+ \mathcal R_2: z\le p_1<Y_0\le p_2\le p_3,qquad
+ \mathcal R'_2: Y_0\le p_1\le p_2\le p_3.
+\]
+The arithmetic functions $f$ are the prime indicator and the
+two ordered product indicators, respectively. For a switch let
+$\rho_f(t)\,dt$ be the pushforward under $t=u_1u_2u_3$ of
+$\prod_{i=1}^3 du_i/\log u_i$ in the corresponding ordered region
+on real variables. For primes put $\rho_f(t)=1/\log t$.
+All product cutoffs are the actual cutoffs just displayed.
+
+\begin{theorem}\label{thm:inputs}
+For every $A,C>0$ and fixed $\varepsilon>0$,
+\begin{equation}\label{eq:main}
+ \sum_{\substack{d\le D_f\\(d,WN)=1}}
+ \tau(d)^C\left|
+     \sum_{n\equiv a_d\ (Wd)} f(n)w_f(n)
+       -\frac{1}{\ph(Wd)}\int w_f(t)\rho_f(t)\,dt\right|
+       \ll_{A,C,\varepsilon,c,W} X L^{-A},
+\end{equation}
+where
+\[
+ D_{\rm prime}= X^{1/6-\varepsilon},\qquad
+ D_{\rm switch}=\exp(L^{1/10}).
+\]
+The constants are uniform in the step values and the bulk interval,
+with a fixed bound on the jump count divided by $\sqrt X$.
+The conclusions are unconditional, with possibly ineffective constants.
+\end{theorem}
+
+\section{From moving prime intervals to the fixed mask}
+
+Suppose $u$ is in a fixed bulk enlargement of the support and
+write $h=X^{1/2-\sigma}$ with
+$0<\sigma<\min(\varepsilon/2,1/20)$. Consider the additive
+average of the mask over $(n-h,n]$. Its values coincide with
+the original mask except within $h$ of one of its true jumps.
+The reflection interchanges left and right, leaving the same
+jump count. Write $J_w$ for the number of jumps. For fixed $d$
+the number of progression points in the exceptional union is
+at most $O(J_w(h/(Wd)+1))$, regardless of the placement of the
+jumps or any empty piece. Hence a sum over $d\le D$ with divisor
+weights costs at most
+\begin{equation}\label{eq:boundary}
+               O\bigl(J_w(h+D)L^{O_C(1)}\bigr).
+\end{equation}
+This is a power saving when $J_w\ll\sqrt X$, even for
+$D\le X^{.495}$. The same bound holds
+with any fixed logarithmic power per integer.
+
+Apply \cite[Theorem~1.2]{Kouk} with short length $h$ to the
+log-weighted prime remainder. Its statement at lengths below
+$X^{1/2}$ gives the required integrated bound when
+$D^2\ll h/X^{1/6+\delta}$ for a fixed $\delta>0$, including
+the modulus $Wd$ after a fixed enlargement. The actual bulk
+is covered by boundedly many dyadic ranges $[Y,2Y]$ with
+$Y\asymp X$. There $h=Y^\theta$ with
+$\theta=1/2-\sigma+O(L^{-1})$, so the fixed power margins
+apply on every range. Write
+\[
+ E(u,h;q)=\max_{(a,q)=1}
+ \left|\sum_{\substack{u<p\le u+h\\p\equiv a\ (q)}}\log p
+                              -\frac h{\ph(q)}\right| .
+\]
+Thus $\int\sum_{q\le WD}E(u,h;q)\,du\ll_A hX L^{-A}$.
+To add the weights, apply Cauchy--Schwarz to the measure
+$E(u,h;Wd)\,du$ summed over $d$. The trivial bound
+$E(u,h;Wd)\ll(h/d+1)L$ gives
+$\int\sum_d\tau(d)^{2C}E(u,h;Wd)\,du\ll hX L^{O_C(1)}$.
+Increase $A$ in the integrated bound to compensate.
+
+Finally integrate the log-weighted prime count against
+$w(u)/(h\log u)$. The main term is exactly
+$\ph(Wd)^{-1}\int w(u)/\log u\,du$. By interchanging the
+integral and the discrete sum, the prime weight at $p$ is
+$h^{-1}\int_{p-h}^{p}w(u)\log p/\log u\,du$. Away from
+the true boundary union it equals $w(p)+O(h/(XL))$.
+The difference at the boundary is covered by \eqref{eq:boundary},
+and the smaller interior difference by the crude progression
+count. This proves the prime part of \eqref{eq:main}.
+
+\section{Mellin completion of both switched arms}
+
+We give the argument for each of the two actual ordered regions.
+It works with $D=\exp(L^{1/10})$. The global product restriction
+is enforced by the true bulk mask $w_f$. In particular no comparison
+is made between independently localized product intervals.
+
+\paragraph{Smooth auxiliary cutoffs and the unchanged CRT.}
+Use smooth dyadic partitions on each of the three prime variables,
+and smooth the threshold and order comparisons over strips of
+width $\Delta=L^{-B}$ in the logarithms. The exponent $B$ can
+be chosen after $A,C$. Keep only dyads with $P_1P_2P_3\asymp X$
+that meet the smoothed region and the bulk, where $p_i\asymp P_i$.
+The smallest leg satisfies $P_1\ll X^{1/3}$ even in this slight
+enlargement, and all three legs satisfy $P_i\gg X^{1/v}$.
+There are $O(L^3)$ dyads. If a threshold or an order boundary
+has been changed, fix the other two primes and count the
+varied prime in a segment of length $O(\Delta P_i)$ in its one
+actual progression modulo $Wd$. Every prime in the region
+exceeds $Wd$ for large $X$, so the two fixed primes are
+invertible modulo $Wd$ and this progression has step $Wd$.
+The resulting error in a dyad and one class is
+\begin{equation}\label{eq:orderror}
+         O\bigl(\Delta X/d+X/P_i\bigr).
+\end{equation}
+The same comparison for the continuous main term gives
+$O(\Delta X/\ph(Wd))$. After summing all $d$ and dyads the
+errors are $O_A(XL^{-A})$. This establishes the right to use
+smooth comparisons despite the two sharp orders of the
+original regions. Integer equalities and endpoints are included
+in \eqref{eq:orderror}.
+
+For the physical mask use log smoothing at scale
+$\delta_0=X^{-51/100}$, corresponding to $h=X^{49/100}$.
+Specifically put $F(u)=e^u w_f(Xe^u)$, let $k_{\delta_0}$ be
+a smooth unit-integral kernel supported in $[-\delta_0,\delta_0]$,
+and put
+\[
+ F_\delta=F*k_{\delta_0},\qquad
+ w_\delta(t)=\frac Xt F_\delta(\log(t/X)).
+\]
+The new weight differs from $w_f$ by $O(\delta_0)$ away from
+the same union of physical $O(h)$ jump neighborhoods. The summed
+boundary error follows from \eqref{eq:boundary}. Here the exact
+ordered sequence is an indicator and in the smoothed version
+each product has at most six ordered factorizations into primes.
+For the continuous main term the error is bounded using the
+size of the same physical boundary union and the bounded
+bulk density. The Fourier transform in $u$ satisfies
+$\|\widehat F_\delta\|_2\ll1$ and
+$|\widehat F_\delta(t)|\ll_j(1+\delta_0|t|)^{-j}$ for every
+fixed $j$.
+
+In each dyad, threshold smoothing is a factor on one prime.
+For the ordering use smooth functions of
+$\log(p_1/p_2)$ and $\log(p_2/p_3)$ on a fixed
+$O(L)$ interval. Their Fourier one-norms are bounded by a
+fixed power of $L$ via integration by parts. Truncate each
+auxiliary Fourier variable at $S/100$, where
+$S=\exp(L^{1/10})$. By choosing sufficiently many derivatives the
+discarded tail is $O_A(L^{-A})$ in the order weight. This tail
+is estimated at the original product with its actual CRT class.
+Since at most six triples contribute per integer, the sum over
+$d$ costs at most $XL^{O_C(1)}$ before this tail saving.
+
+\paragraph{Uniform prime Dirichlet polynomials.}
+For a single smooth dyad $U\asymp P_i$, write
+\[
+ P_{\chi}(t)=\sum_p\chi(p)\,a(p/U)p^{-1+it},
+ \quad J_{\beta}(t)=\int a(u/U)\frac{u^{\beta-1}u^{-1+it}}{\log u}\,du,
+\]
+where the support of $a$ is compact in a fixed positive interval,
+its derivatives have fixed logarithmic bounds and $|a|\le1$.
+For all characters modulo $Wd$, $d\le D$, and $|t|\le2X^{3/5}$,
+\begin{equation}\label{eq:poly}
+ P_{\chi}(t)=\one_{\chi\text{ principal}}J_1(t)
+             -\one_{\chi\text{ induced by }\chi_*}J_{\beta_*}(t)
+             +O(\exp(-L^{1/4})),
+\end{equation}
+where the real primitive exceptional pair $(\chi_*,\beta_*)$,
+if present, is common to all the moduli. The second term is
+omitted when there is no such pair.
+
+Here are details of the uniformity in \eqref{eq:poly}. On
+$|\Im s|\le 2X$ the region
+$\Re s\ge1-c_1 L^{-2/3}(\log L)^{-1/3}$ is zero-free apart
+from a possible one real zero, by the Vinogradov--Korobov
+theorem for Dirichlet $L$-functions \cite[Theorem~1.1]{Khale},
+the classical low-height region and Landau--Page. The conductor
+bound has $\log(WD)\ll L^{1/10}$, so these bounds have the
+claimed common width. Write the smoothly weighted polynomial
+first with $\Lambda(n)/\log n$. Prime powers cost a fixed
+negative power of $X$. Perron in the Mellin form writes it
+using $-L'/L(1-it+s,\chi)$, the factor $U^s$ and the Mellin
+transform of $a(v)/\log(Uv)$. Shift its contour from
+$\Re s=1/L$ to a line of negative real part comparable to
+the indicated width. Choose the line on either side of the
+possible real pole at a distance proportional to the width.
+The standard local partial fraction bound for $L'/L$ on the
+shifted contour costs a fixed logarithmic power. Truncating
+at height $X$ and moving the contour is valid because the
+transform decays by arbitrary powers of its height. The new
+integral is $O(L^{O(1)}\exp(-c_2L^{1/3}(\log L)^{-1/3}))$,
+which is $O(\exp(-L^{1/4}))$. The principal pole contributes
+$J_1(t)$ and a crossed real zero contributes $-J_{\beta_*}(t)$.
+If that zero lies to the left of the contour its displayed
+residue model itself has the size of the error. For an
+imprimitive character the primes under consideration exceed
+the modulus, so reducing to the primitive character changes
+none of the prime terms. This proves \eqref{eq:poly}. Also
+$J_\beta(t)\ll_j L^{O_j(1)}(1+|t|)^{-j}$, uniformly for
+$\beta\le1$ in this model, by integrating in $\log u$.
+
+\paragraph{Small and large Mellin height.}
+Expand the one actual product class by characters modulo $Wd$.
+After the auxiliary order expansion the expression in each dyad
+has the Mellin factor
+\begin{equation}\label{eq:mellin}
+ \frac{X}{2\pi}\int \widehat F_\delta(t)X^{-it}
+              \prod_{i=1}^3 P_{i,\chi}(t+\xi_i)\,dt,
+              \qquad |\xi_i|\le S/10.
+\end{equation}
+The trilinear weight retained here arose from the actual
+ordered region. At $|t|\le4S$ replace each polynomial by
+\eqref{eq:poly}, using $\|\widehat F_\delta\|_2\ll1$.
+Since each polynomial and model is bounded absolutely, the
+integrated cost divided by $X$ is
+$O(S^{1/2}\exp(-L^{1/4}))$. At $4S<|t|\le X^{3/5}$ the
+smallest-prime polynomial has supremum $O(S^{-J})$ for any fixed
+$J$, by \eqref{eq:poly} and the rapid decay of the model
+integrals. For the other two primes their product length is
+$P_2P_3\gg X^{2/3}$. Their product, with the two auxiliary
+twists in its coefficients, is a Dirichlet polynomial whose
+coefficients before the factor $n^{-1+it}$ have modulus at
+most two. The usual mean-value theorem gives
+\[
+ \int_{|t|\le X^{3/5}}
+       |P_{2,\chi}(t+\xi_2)P_{3,\chi}(t+\xi_3)|^2\,dt
+ \ll (X^{3/5}+P_2P_3)\sum_{n\asymp P_2P_3}n^{-2}\ll1.
+\]
+Thus Cauchy--Schwarz with $\widehat F_\delta$ makes the high
+part $O(X S^{-J})$. The model integrals have the same or
+smaller tail. Above $X^{3/5}$ use the decay of
+$\widehat F_\delta$, since $\delta_0=X^{-51/100}$.
+The displayed savings absorb the total loss from summing
+$d\le D$, the normalized character coefficients, the dyads,
+the order Fourier norms and the divisor weights.
+
+Now invert the auxiliary transforms in the principal model.
+Their integrals restore the smoothed ordered region and lead
+to its real pushforward density. Restoring the raw order and
+the physical step mask costs \eqref{eq:orderror} and
+\eqref{eq:boundary}. The correction for an induced exceptional
+character is the negative of the same real integral with
+extra density $(u_1u_2u_3)^{\beta_*-1}$, times
+$\overline{\chi_*(a_d)}/\ph(Wd)$. The sign is $(-1)^3$.
+
+\paragraph{The real exceptional character.}
+Write $e$ for its primitive conductor and $e'=e/(e,W)$. Only
+$d$ divisible by $e'$ can occur, and each has a unique such
+lift. If $e$ is incompatible with $(d,W)=1$ there is simply
+no lift in that class. Otherwise the total factor from the
+$d$-weights satisfies
+\[
+ \sum_{e'\mid d\le D}\frac{\tau(d)^C}{\ph(Wd)}
+       \ll_{W,C}\frac{\tau(e')^C}{\ph(e')}L^{O_C(1)}.
+\]
+The ordinary continuous integral has size $O(XL^{O(1)})$
+before the exceptional factor $X^{\beta_*-1}$, since all real
+products in it are comparable to $X$. For $e'>L^B$ the
+reciprocal conductor weight pays every needed fixed logarithmic
+power by taking $B$ sufficiently large. For $e'\le L^B$,
+Siegel's bound for $1-\beta_*$ gives an ineffective
+superlogarithmic saving from $X^{\beta_*-1}$. This proves
+\eqref{eq:main} for both original switches, without a zero
+hypothesis.
+
+\section{Actual four labels and the remaining sieve ranges}
+
+In a strict class modulo $W$ both summands are odd. The true
+identity for the digit sums shows that for each of the sixteen
+label specifications the projected indicator of \cite[Theorem~1]{Orbit}
+is one quarter of its corresponding joint carry-parity indicator.
+This is an equality on the actual physical split. To apply the
+projection on the bulk interval at the ranges of
+Theorem~\ref{thm:inputs}, select the signs of the individual
+remainders as coefficients $\lambda_d$. These weights are
+factorable at the original levels. For the prime arm put all
+of $d$ into the outer factor, since $D_{\rm prime}<Y_0$. For
+a switch put all of $d$ into the larger of the two allowed
+factors, since $D_{\rm switch}<X^{.490/2}$.
+This uses the joint factorability of \cite[Definition~4.1]{II},
+with other factor $1$ and coefficient of modulus at most one.
+It bounds the unweighted sum of the absolute projection errors
+by $O(X^{1-\eta})$. Cauchy--Schwarz with the crude absolute bound
+$O(X/d+1)$ on each individual error adds $\tau(d)^C$ at a fixed
+power saving. Thus \eqref{eq:main} on squarefree $d$ holds for
+each of the actual sixteen four-label weights, with a quarter
+of its own carry model. On the comparable families of
+\cite{Carry}, each model has mass $\gg X$ on any fixed-proportion
+bulk interval. Its strict-class integer mass equals
+$W^{-1}\int w(t)\,dt+O(J_w)$ by counting the progression in each
+step cell. Uniform bulk evaluation of the three densities gives
+the ratios $1,I_3,I'_3$ divided by $\log X$, as in \cite[\S5]{Boxes}.
+These ratios use the same real product and order endpoints.
+
+One limitation of another route is quantitative. Fixing the two
+least primes and applying the integrated prime theorem directly
+to the third would require $h/(p_1p_2)\gg
+(X/(p_1p_2))^{1/6+\delta}$ even at $d=1$. At $h=o(\sqrt X)$
+this needs $p_1p_2\ll X^{.4}$ with a power margin. In the first
+original switch $p_1p_2\ge zY_0=X^{.42357\ldots}$, and in the
+second the lower exponent is $2(1/3-.005)$. The Mellin argument
+handles these real regions. Its nonprincipal-character control
+at growing $d$ currently uses the subexponential range; the
+interval dualization for primes uses the shorter integrated
+Bombieri--Vinogradov range. The original remainder ranges
+extend to $X^{.495}$ and $X^{.490}$, respectively, so
+\eqref{eq:main} supplies genuine three-arm inputs on subsets
+of the sieve moduli.
+
+More precisely, let $E_{f,d}(w)$ be the difference inside
+\eqref{eq:main} for the true joint carry indicator, and let
+$D_f^{\rm orig}$ denote the original level. The sufficient
+remaining estimate on a comparable family is
+\[
+ \sup_{\lambda\ {\rm original}}\left|
+    \sum_{D_f<d\le D_f^{\rm orig}}\lambda(d)E_{f,d}(w)
+                       \right|=o(X/L^2)
+\]
+for each actual arm and each parity pair, with the same bulk
+interval. The supremum ranges over the original factorable
+weights before truncation. The full weight can already be
+used in the resonance projection of \cite{Orbit}, and the
+lower part of its carry remainder is \eqref{eq:main}. Thus this
+is a condition on the high-modulus carry remainders alone.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{Carry} Z. Shen, \emph{Joint binary and ternary carry support at
+comparable powers}, research record v274.
+\bibitem{Orbit} Z. Shen, \emph{A carry-resonance projection for mixed-base
+Chen weights}, research record v273.
+\bibitem{Boxes} Z. Shen, \emph{Chen's sieve in sparse carry boxes}, research
+record v169, \texttt{b3\_all\_supported\_digit\_sum\_chen.tex}.
+\bibitem{II} Z. Shen, \emph{Automatic sequences and the Goldbach problem II.
+Chen's theorem}, v2.0.2, Section 4.
+\bibitem{Kouk} D. Koukoulopoulos, \emph{Primes in short arithmetic
+progressions}, Int. J. Number Theory 11 (2015).
+\href{https://arxiv.org/abs/1405.6592}{arXiv:1405.6592}.
+\bibitem{Khale} T. Khale, \emph{An explicit Vinogradov--Korobov zero-free
+region for Dirichlet $L$-functions}, Quart. J. Math. 75 (2024), 299--332.
+\href{https://doi.org/10.1093/qmath/haae010}{DOI}.
+\end{thebibliography}
+\end{document}

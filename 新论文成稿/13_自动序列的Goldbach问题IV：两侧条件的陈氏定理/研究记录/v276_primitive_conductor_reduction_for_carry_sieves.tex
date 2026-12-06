@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\setlength{\emergencystretch}{1em}
+\title{Primitive conductors and additive frequencies in joint carry sieves}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the original squarefree sieve moduli, replacing induced
+characters by primitive characters has a power-small total cost
+on both ordered switching sequences. Lower-modulus estimates
+then control the low primitive conductors inside the entire
+sieve range. The new high-conductor weights retain the original
+joint factorability. For the comparable-power joint carry
+indicators, a positive part of their Fourier energy lies at
+additive frequencies comparable to \(N^{-1/2}\), away from the
+usual small-denominator arcs. These results give a reduction of
+the remaining weighted carry estimate.
+\end{abstract}
+
+\section{Removing induced characters at the full modulus level}
+
+Let \(X=N\), \(L=\log X\), fix a modulus \(W\) and a unit
+class \(r\bmod W\). Put \(F(n)=f(n)w(n)\), supported on a
+fixed bulk interval in \([1,X)\), and assume
+\(|F(n)|\ll L^B\). The applications use \(f\) equal to the
+prime indicator or either of the exact ordered product
+indicators in \cite{low}. Here \(r\) is the class of the
+summation variable \(n\). For a physical class \(x\equiv r_0
+\pmod W\), take \(r=r_0\) for the prime arm and \(r=N-r_0\)
+for the switch variable \(n=N-x\). In every case the divisor
+class is \(N\bmod d\).
+All moduli \(d\le D\le X\) are squarefree and coprime to \(WN\),
+and \(|\lambda(d)|\le \tau(d)^B\). Assume that every prime
+factor of an integer with \(F(n)\ne0\) is at least \(z\ge2\).
+
+For \(e\le D\) define
+\[
+ \Lambda_e=\sum_{\substack{d\le D\\ e\mid d}}
+                 \frac{\lambda(d)}{\ph(d)},\qquad
+ U_e(F)=\sum_{\chi\bmod e}^{*}\overline{\chi(N)}
+          \sum_{n\equiv r\ (W)}F(n)\chi(n).
+\]
+The star denotes primitive characters, including the constant
+character at \(e=1\). The functions \(\chi\) are extended by
+zero off the units of their own conductors.
+
+\begin{theorem}[Primitive expansion]\label{thm:prim}
+For any fixed \(\epsilon>0\) one has
+\begin{equation}\label{eq:prim}
+ \sum_{d\le D}\lambda(d)
+       \sum_{\substack{n\equiv r\ (W)\\ n\equiv N\ (d)}}F(n)
+   =\sum_{e\le D}\Lambda_e U_e(F)
+      +O_{\epsilon,B,W}\big((X+D)z^{-1+\epsilon}L^{O_B(1)}\big).
+\end{equation}
+If \(f\) is supported on primes in the bulk and \(D=o(X)\),
+the inflation error is zero.
+\end{theorem}
+
+\begin{proof}
+For squarefree \(d\) and \(g=(n,d)\), the following pointwise
+identity holds:
+\begin{equation}\label{eq:point}
+ \frac{1}{\ph(d)}\sum_{e\mid d}\ \sum_{\chi\bmod e}^{*}
+       \overline{\chi(N)}\chi(n)
+  =\frac{\mathbf1_{n\equiv N\ (d/g)}}{\ph(g)}.
+\end{equation}
+Indeed, at a prime \(\ell\mid d\) the possible local conductors
+are \(1\) and \(\ell\). If \(n\) is a unit modulo \(\ell\),
+the local sum is the sum of all characters modulo \(\ell\).
+It equals \(\ph(\ell)\mathbf1_{n\equiv N\ (\ell)}\).
+If \(\ell\mid n\), every primitive local character vanishes,
+so the local sum equals \(1\). Multiplying the local factors
+proves \eqref{eq:point}.
+
+The \(g=1\) contribution gives the original progression.
+If \(g>1\), then \(g\ge z\), and
+\(g\mid n,\ n\equiv N\bmod d/g\) specify a single progression
+modulo \(d\). Dropping the fixed guard for an upper bound
+gives \(O(X/d+1)\) integers. The total discrepancy is at most
+\[
+ L^B\sum_{d\le D}\tau(d)^B
+       \sum_{\substack{g\mid d\\ g\ge z}}
+          \frac{X/d+1}{\ph(g)}
+ \ll (X+D)L^{O_B(1)}
+          \sum_{g\ge z}\frac{\tau(g)^B}{g\ph(g)}.
+\]
+The last sum is \(O_{\epsilon,B}(z^{-1+\epsilon})\).
+The prime assertion follows since a bulk prime exceeds \(D\).
+\end{proof}
+
+\paragraph{The factorability survives.}
+Suppose in an allowed split \(D_1D_2=D\) that
+\(\lambda(d)=\sum_{d=d_1d_2}c(d_1,d_2)\), with
+\(d_i\le D_i\), coprime factors, and
+\(|c(d_1,d_2)|\ll\tau(d_1d_2)^B\).
+Then \(b(e)=\ph(e)\Lambda_e\) has the factorization
+\[
+ b(e)=\sum_{e=e_1e_2}\widetilde c(e_1,e_2),\qquad
+ \widetilde c(e_1,e_2)=
+ \sum_{\substack{k_i\le D_i/e_i\\ e_1e_2k_1k_2\ {\rm squarefree}}}
+           \frac{c(e_1k_1,e_2k_2)}{\ph(k_1k_2)} .
+\]
+In fact \(e_i=(e,d_i)\) is unique for squarefree \(d\).
+The bound \(|\widetilde c|\ll \tau(e)^B L^{O_B(1)}\)
+follows from the divisor harmonic sum. Thus, up to a fixed
+logarithmic factor, \(b\) has the same joint factorability
+at every allowed split. All fixed coprimality guards on \(d\)
+are inherited by \(e\). A restriction \(e>E\) can be imposed
+on this joint coefficient by restricting the product \(e_1e_2\).
+
+\section{Transferring the known range to low conductors}
+
+Let \(Y(F)\) be an ordinary reference for the guarded arm,
+and put
+\[
+ R_j(F)=
+      \sum_{\substack{n\equiv r\ (W)\\n\equiv N\ (j)}}F(n)
+                                      -\frac{Y(F)}{\ph(j)} .
+\]
+Here the actual distributions in \cite{low} use the same
+reference for every \(j\), with the \(1/\ph(W)\) guard factor
+included in \(Y\).
+
+\begin{theorem}[Low conductors at all original moduli]\label{thm:low}
+Uniformly for \(1\le E\le D\),
+\begin{align}
+ \left|\sum_{e\le E}\Lambda_e U_e(F)-\Lambda_1Y(F)\right|
+ &\ll L^{O_B(1)}
+    \sum_{\substack{j\le E\\ (j,WN)=1}}\tau(j)^{B+1}|R_j(F)|
+      +(X/z+E)L^{O_B(1)} .                         \label{eq:low}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+For \((n,e)=1\), primitive character orthogonality gives
+\[
+ \sum_{\chi\bmod e}^{*}\overline{\chi(N)}\chi(n)
+    =\sum_{j\mid e}\mu(e/j)\ph(j)\mathbf1_{n\equiv N\ (j)} .
+\]
+The left side vanishes outside the units of \(e\).
+Within each \(j\mid e\), restore the \(n\)'s with \((n,e)>1\).
+A missing \(n\) is divisible by some prime \(\ell\mid e\)
+with \(\ell\ge z\) and \(\ell\nmid j\).
+Intersect its multiples with \(n\equiv N\bmod j\).
+The bound after multiplication by \(\ph(j)\) is
+\(O((X/\ell+j)L^B)\).
+Also \(|\Lambda_e|\ll \tau(e)^B L^{O_B(1)}/\ph(e)\).
+Summing this bound over \(j\mid e\), \(e\le E\), and
+\(\ell\mid e\) gives at most
+\[
+ L^{O_B(1)}
+     \sum_{z\le \ell\le E}\frac{X/\ell+E}{\ell-1}
+ \ll (X/z+E)L^{O_B(1)} .
+\]
+In the restored sums the model cancels by
+\(\sum_{j\mid e}\mu(e/j)=\mathbf1_{e=1}\).
+For each \(j\), the contribution of its remainder is bounded
+by
+\[
+ \ph(j)|R_j(F)|\sum_{\substack{e\le E\\j\mid e}}|\Lambda_e|
+      \ll \tau(j)^{B} L^{O_B(1)} |R_j(F)|.
+\]
+This proves \eqref{eq:low}.
+\end{proof}
+
+For the comparable-power carry weight, use
+\(E=X^{1/6-\delta}\) for \(0<\delta<1/6\) on the prime arm
+by \cite{low}, and
+\(E=X^{1/4}L^{-B_1}\) on the two switches by
+\cite[Theorem~1 and Corollary~2]{hybrid}, where \(B_1\)
+can depend on the desired logarithmic error. Only their
+ordinary carry estimates are needed. For the switches take
+\(z=X^{2/21}\), as in their actual regions. With
+\(D=X^{.495}\) for primes and \(D=X^{.490}\) for the switches,
+the ordinary weighted discrepancy at the full original level
+equals the primitive sum over \(e>E\) with coefficients
+\(\Lambda_e\), up to \(O_A(XL^{-A})\) for every fixed \(A\).
+For an exact four-label condition, \cite[Theorem~1 and
+Lemma~2]{projection} gives one quarter of this carry mask
+after projecting the nonresonant terms in the signed arms.
+The same reduction then applies with the projected weight.
+
+\section{The necessary additive scale}
+
+Take \(X=CPQ\), \(P=2^a,Q=3^b\), with fixed \(C\) and
+the comparable-power congruences of \cite{carry}. For any
+of the four parity pairs let \(w\) be its right-continuous
+carry indicator on a fixed proportional bulk interval \(I\),
+extended by zero. The parity on all real cells is defined
+by the true quotient identities on the strict class.
+Use the normalized Fourier transform on \(\mathbb Z/X\),
+\(\widehat w(k)=X^{-1}\sum_{n\bmod X}w(n)\e(-kn/X)\),
+where \(\e(t)=\exp(2\pi i t)\) and \(|k|\) is the least
+absolute representative.
+
+\begin{theorem}[A positive intermediate-frequency mass]\label{thm:energy}
+There are constants \(c_0,C_0,c_1>0\), uniform in each
+of the four parity specifications, such that
+\[
+     \sum_{c_0 X/P\le |k|\le C_0 X/P}|\widehat w(k)|^2\ge c_1 .
+\]
+The same holds after reflecting \(w(n)\) to \(w(N-n)\).
+For any fixed \(\gamma,\eta>0\), this band lies outside
+the arcs \(\|k/X-a/q\|\le X^{-1/2-\eta}\) with
+\(q\le X^{1/2-\gamma}\), for sufficiently large \(X\).
+\end{theorem}
+
+\begin{proof}
+In the nested construction of \cite{carry}, the chosen
+ternary cells contain \(\gg |I|/P\) complete binary
+four-blocks with adjacent first and second \(P\)-cells
+of opposite binary parity. These pairs lie in \(I\) and
+keep the correct ternary parity. Thus the normalized
+squared distance from the shift by \(P\) is bounded below.
+On \(|k|<c_0X/P\) the shift multiplier has size at most
+\(2\pi c_0\).
+
+If \(w\) has \(J\) jumps, the normalized squared distance
+from a shift by \(s\) is at most \(Js/X\).
+Average Parseval over \(1\le s\le \lceil X/K\rceil\).
+For \(|k|\ge K\) the geometric average of \(\e(ks/X)\)
+has modulus at most \(1/2\). Therefore
+\[
+       \sum_{|k|\ge K}|\widehat w(k)|^2\ll J/K
+                    \qquad(1\le K\le X/2).
+\]
+Here \(J=O(X/P)\). Take \(c_0\) small and \(C_0\) large
+in the shift identity to conclude.
+Every nonzero rational with denominator \(q\le X^{1/2-\gamma}\)
+has distance at least \(X^{-1/2+\gamma}\) from zero on the
+circle. The claimed band is comparable to \(1/P\asymp X^{-1/2}\).
+It also stays away from the specified arc at zero.
+\end{proof}
+
+\paragraph{An additive restriction of the remaining problem.}
+Fix \(0<\eta<1/10\). Use one slightly enlarged bulk
+interval for the arithmetic sequence throughout this
+decomposition. Smooth the cyclic step mask by a fixed
+number of discrete box averages with total width at most
+\(h=X^{1/2-\eta}\). The smoothed mask \(w_h\) differs from
+the original only in a union of \(O(Jh)\) integers.
+For the original divisor weights this alteration costs
+\(O((XJh)^{1/2}L^{O(1)})\), by the fixed moments of
+\(\sum_{d\mid N-n}|\lambda(d)|\) and Cauchy--Schwarz.
+For bounded models and the low-modulus errors the cost is
+also power-small after summation. Indeed their progression
+counts on the altered set are
+\(O(J(h/j+1))\), which sum to \(O(J(h+E)L^{O(1)})\).
+
+The Fourier multiplier of \(m\) such averages is bounded
+by \(O_m((1+h|k|/X)^{-m})\). Fourier inversion and
+Cauchy--Schwarz allow deletion of
+\(|k|>X^{1/2+2\eta}\) with arbitrarily small uniform
+power error, by taking \(m\) large and fixed.
+For the modes \(|k|\le L^A\), the unweighted long-interval
+distribution at the original levels \cite[Theorem~1]{long}
+and partial summation pay the factor \(O(1+|k|)\).
+The model can here be taken to be the unguarded total
+with its guard factor \(1/\ph(W)\). For primes this
+uses the ordinary prime number theorem on the bulk.
+For the lower ranges the same reference agrees with the
+continuous model to arbitrary logarithmic precision on the
+step mask, by the \(d=1\), no-guard case of the proof of
+\cite{low}. The logarithmic sum of all reciprocal moduli
+preserves this precision.
+
+Let \(w_{\rm mid}\) be the Fourier projection of \(w_h\) onto
+\[
+                  L^A<|k|\le X^{1/2+2\eta}.
+\]
+For the above choices of \(E,D\), the original ordinary
+weighted discrepancy is
+\[
+       \sum_{e>E}\Lambda_e U_e(fw_{\rm mid})
+                     +O_A(XL^{-A}).
+\]
+In making this replacement the low-conductor contribution
+on slow modes is controlled by \eqref{eq:low}, using the
+same long-interval estimate and partial summation in its
+smaller moduli. The smoothing multiplier tends to one
+uniformly on the annulus of Theorem~\ref{thm:energy}, which
+therefore gives positive mass inside the remaining band.
+The reduction leaves the high-conductor arithmetic
+estimate itself open.
+
+\begin{thebibliography}{9}
+\bibitem{carry} Z. Shen, \emph{Joint binary and ternary carry support
+at comparable powers}, research note v274, 2026.
+\bibitem{projection} Z. Shen, \emph{A carry-resonance projection
+for mixed-base Chen weights}, research note v273, 2026.
+\bibitem{low} Z. Shen, \emph{Arithmetic inputs for the two-grid carry masks
+in Chen's sieve}, research note v275, 2026.
+\bibitem{hybrid} Z. Shen, \emph{A hybrid large sieve for quotient-cell weights
+in two ordered Chen switches}, research note v276, 2026.
+\bibitem{long} Z. Shen, \emph{A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve}, research note v166, 2026.
+\end{thebibliography}
+
+\end{document}

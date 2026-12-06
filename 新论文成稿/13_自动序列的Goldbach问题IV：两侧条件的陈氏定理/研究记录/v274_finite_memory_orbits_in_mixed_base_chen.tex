@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf 1}
+\title{Finite-memory label orbits in the mixed-base Chen sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the mixed-base carry projection to additive tables on
+overlapping digit blocks. A bounded finite Fourier expansion at
+each physical seam keeps the original signed prime arm and the two
+ordered Chen switching arms. A finite graph test determines the
+residual characters. In bases two and three the resulting theorem
+prescribes, independently on both summands, the counts of the overlapping
+patterns \(1101,1111\) and \(2202,2222\), with arbitrary fixed moduli,
+for every sufficiently large even target. A second application
+prescribes two genuinely mixed-base linear conditions on corrected
+lag correlations even when the residual subgroup is nontrivial.
+\end{abstract}
+
+\section{Tables, characters and true carries}
+
+Fix pairwise coprime bases $q_1,\dots,q_k$, an even guard $W$
+divisible by all the bases, and a strict class $r\bmod W$ with
+$(r(N-r),W)=1$. In a given base $q$ write $D=q-1$. Choose a
+fixed memory $R\ge0$ and two tables $\Phi,\Psi$ on $R+1$ digits
+with values in finite abelian groups $A,B$, respectively. Take
+$\Phi(0^{R+1})=\Psi(0^{R+1})=0$. Write
+\[
+ L_\Phi(x)=\sum_{j\ge0}\Phi(x_j,\ldots,x_{j+R}),\qquad
+ L_\Psi(y)=\sum_{j\ge0}\Psi(y_j,\ldots,y_{j+R})
+\]
+in least-significant-first notation with high zero padding.
+These definitions include the at most $R$ terms intersecting the
+high end of a canonical word. Shorter tables can be put at the
+same memory by ignoring extra digits. Define $\mathcal L$ to be
+the product over bases of $A\times B$ and $L_N(x)\in\mathcal L$
+using the actual split $x+y=N$.
+
+Use a common positive exponent $m$ of the two groups and write
+a character of $A\times B$ by scalar exponent tables $f,g$ modulo
+$m$. For a digit word $u$, let $\bar u$ be its entrywise complement
+in $D$. Define the diagonal table
+\begin{equation}\label{eq:diag}
+  d_\chi(u)=f(u)+g(\bar u)\pmod m.
+\end{equation}
+For a state $s=(u_0,\ldots,u_{R-1})$, append $a=u_R$ and
+write $s'=(u_1,\ldots,u_R)$. For $R=0$ there is a single state.
+Put $\chi\in\mathcal K_q$ when the graph equations
+\begin{equation}\label{eq:graph}
+ d_\chi(s,a)=c+\lambda a+V(s')-V(s),\qquad
+       D\lambda=0\pmod m
+\end{equation}
+have a solution in $\Z/m\Z$. These equations determine a subgroup
+of the characters. Let $H_q=\mathcal K_q^\perp$ in $A\times B$,
+and let $H=\prod_q H_q$.
+
+Condition \eqref{eq:graph} is equivalent to the diagonal table
+being integer-additive up to boundary in the terminology of
+\cite[Theorem~1]{Block}. A row-plus-column decomposition of the
+two endpoint variables is precisely one memory reduction in that
+criterion. The old and new tables differ by a difference of
+functions on consecutive states. When memory zero is reached,
+changing the remaining digit term from the first to the appended
+digit is another telescoping difference. Conversely, summing
+\eqref{eq:graph} gives an additive digit term and two endpoint
+functions. If the memory reduction could stop at positive memory,
+varying two interior digits at that distance would give a nonzero
+mixed difference that cannot arise from an additive term and two
+endpoint functions. At memory zero the normalized table in
+\eqref{eq:graph} is $a\mapsto\lambda a$. Thus this also gives a
+finite test of the precise criterion in the local theorem.
+For digit sums its slope is the difference of the two Fourier
+angles, recovering the resonance in \cite{Orbit}.
+The residual is sharp for that uniform window test. At
+$C=q^\ell-1$ the two window words are exact complements. For a
+character in $\mathcal K_q$, an allowed endpoint factor reduces
+its diagonal to a constant times $\e(\lambda w/m)$. The coefficient
+at the nearest cyclic frequency has modulus at least $2/\pi$ by
+the finite geometric sum. Hence the $U^J$ norm, $J\ge2$, stays
+bounded below in these true complement windows.
+
+The residual is expressible in the true digit words without
+passing to independent carries. Let $K$ be the base-$q$ length of
+$N$, pad the two summands to length $K$, and write $z=\bar y$ in
+that width. Then $z\equiv x+(q^K-1-N)\pmod{q^K}$.
+For each $\chi\in\mathcal K_q$, on the complete words its exponent
+equals
+\begin{equation}\label{eq:defects}
+ c(K-R)+\lambda x+E(x_{\rm ends},y_{\rm ends})
+  +\sum_{j=0}^{K-R-1}\bigl[g(\bar z_j,\ldots,\bar z_{j+R})
+                         -g(\bar x_j,\ldots,\bar x_{j+R})\bigr]
+         \pmod m .
+\end{equation}
+Here $E$ is a fixed function of the two end words, including
+the actual high padding terms. Indeed use \eqref{eq:diag} on each
+interior window of $x$, then telescope \eqref{eq:graph}. Since
+$\lambda q^j=\lambda\pmod m$, the omitted bottom $R$ terms in
+$\lambda x$ only change the end function. If $b_j$ are the
+actual borrows of $N-x$, then $z_j=x_j$ exactly for
+$(N_j,b_j,b_{j+1})=(0,1,1)$ or $(D,0,0)$. Therefore only windows
+meeting a noncomplementary position can contribute to the sum
+in \eqref{eq:defects}.
+
+\section{Physical seams in the signed transfer}
+
+Let $\mathcal P F(v)=\E_{h\in H}F(v+h)$ for a function on
+$\mathcal L$. The signed arms in the next result have precisely
+the weight hypotheses of \cite[Theorem~1]{Two}. The prime
+arm uses $(N^{.495},Y_0)$-factorable weights, where
+$Y_0=N^{1/3-.005}$. The two switched arms use
+$(N^{.490},1)$-factorable weights in the true regions with
+$z_0=N^{1/v}$ and ordered primes
+\[
+ z_0\le p_1<Y_0\le p_2\le p_3,
+ \qquad Y_0\le p_1\le p_2\le p_3,
+ \qquad p_1p_2p_3<N.
+\]
+The prime arm evaluates the label at $x=p$ and uses
+$p\equiv N\pmod d$. In a switch $m=p_1p_2p_3$ the label
+is at $x=N-m$ and the true classes are $m\equiv N\pmod d$
+and $m\equiv N-r\pmod W$. Each original sieve divisor
+is squarefree and prime to $WN$.
+
+\begin{theorem}\label{thm:projection}
+For some $\eta>0$, uniformly in the even target and real
+$\beta$, replacing $F(L_N(x))$ by $\mathcal P F(L_N(x))$ at
+fixed guard and in any original interval costs at most
+$O(\|F\|_\infty N^{1-\eta})$ in all three signed arms and
+in the integer arm. The difference may carry the additional
+factor $\e(\beta x)$, where $\e(t)=\exp(2\pi i t)$. The
+constants depend on the fixed tables, bases, guard and sieve
+weight bounds.
+\end{theorem}
+
+\begin{proof}
+Expand in the fixed label group. The projection retains a
+character exactly when it belongs to $\mathcal K_q$ at each base.
+Choose one base at which a discarded character fails
+\eqref{eq:graph}. By \cite[Theorem~1, Eq.~(1)]{Block}, for every
+fixed order $J$ and every fixed boundary length, its local phase
+on $w,(C-w)\bmod q^\ell$ has $U^J$ norm $O(q^{-c_J\ell})$
+uniformly in $C$ and bounded functions of the two end words.
+We verify that these are the precise hypotheses needed on the
+actual arithmetic rows after handling the seams.
+
+In a fixed original row family use the chains
+$1\mid D_i\mid M_{i,0}\mid\cdots\mid M_i^*\mid Q_i$ of
+\cite[\S5.3]{IV} on each numerical argument $X(n)$ and its
+reflection $N-X(n)$. They are fixed within the row family.
+On each of the resulting words retain all table factors
+whose $R+1$ digits lie inside that word. Empty words have no
+factor. A table factor crossing
+any cut depends only on the first or last $R$ digits of the
+words it meets. This is also true for a word shorter than $R$,
+by storing it in full. The high word is taken with its real
+leading-zero padding. There are at most $R$ crossing windows
+per cut and the number of cuts is fixed by the old parameters.
+
+On a fixed base, multiplication line and leg, write the product
+of the crossing factors as a function of the list of these
+finite endpoint words. Encode each endpoint by its digit vector
+in a product of copies of $\Z/q\Z$. If the list contains repeated
+digits, the actual evaluations occupy a subset of that product.
+Extend the function to have modulus at most one on the whole
+product and expand it in its finite Fourier series. Each term
+factors into a unimodular function of the endpoints of each
+individual word. Parseval and Cauchy--Schwarz bound the sum of
+the absolute coefficients by the square root of the product
+group size, a constant. This expansion is made before the
+first van der Corput step. Its indices, functions and
+coefficients can be taken common to every row of the fixed
+family, since the relative cuts and label tables are common.
+In particular a seam between two words frozen in different
+directions has become a product of two separately removable
+factors.
+
+For each Fourier choice the factors have exactly the block form
+used in \cite[Theorem~1]{Two}. The frozen words cancel in their
+old directions. A high factor cancels after the first difference
+unless its actual high quotient changes, the same two translated
+strips as in \cite{Two}. No change of geometric modulus is used.
+On the designated retained word of width $P=q^\ell$, with lower
+modulus $M$ and $A_0=\lfloor N/M\rfloor\bmod P$, the two active
+templates are exactly
+\[
+ G_b(w)=B_1(w)B_2(A_0-w-b)
+        \e\big((S_f(w)+S_g((A_0-w-b)\bmod P))/m\big),
+                   \qquad b=0,1 .
+\]
+Here $S_f,S_g$ sum only the windows contained in their words and
+$B_1,B_2$ are the endpoint characters from the expansion. The
+arguments of the endpoint factors are also taken modulo $P$.
+The first difference still has the form
+$G_{b'}(w+c)\overline{G_b(w)}$ with the exact two possible shifts
+$c_0,c_0+1$. The two borrows are determined by the true lower
+residues as in \cite[(2)--(3)]{Two}. There is no dependence of
+$G_b$ on the affine row origin besides these actual borrows.
+
+For the fixed pair $G_b,G_{b'}$ the averaged $U^j$ input for the
+first difference is supplied by \cite[(4)]{Two}. Indeed the
+change from $(w,c)$ to $(w,w+c)$ makes its completed cube the
+product of the two independent base point averages at identical
+directions. Their absolute second moment is bounded by their
+$U^{j+1}$ norms by Cauchy--Schwarz. The loss
+$O(x^{2\zeta})$ in the fibres in (S) is absorbed by the fixed
+power saving of the local criterion, taking $\zeta$ after the
+order and modulus exponents as in \cite{Two}. Both templates
+use the same genuine $C$-uniform estimate. The strip discrepancy
+and (D) still use one slope per base per multiplication line,
+as the other numerical argument has the opposite slope. The
+two original product decompositions remain $(p_2,p_1p_3)$ and
+$(p_1,p_2p_3)$ with the same congruences, order and cutoffs.
+For the pairwise coprime bases here the needed comparable-power
+lemma is the elementary one in \cite[\S5.2]{IV}.
+The real twist is linear on each multiplication line and is
+uniform in the same transfer. The integer arm uses the Type I
+test with unit arithmetic step and no sieve divisor. Sum over
+the boundedly many seam Fourier
+choices and then over the finitely many label characters.
+\end{proof}
+
+\section{Positive selection on the orbits}
+
+Use the standard guard-local constant
+\[
+ \mathfrak S_W(N)=2C_{\rm twin}
+       \prod_{p\mid WN,\ p>2}\frac{p-1}{p-2},\qquad
+ C_{\rm twin}=\prod_{p>2}\bigl(1-(p-1)^{-2}\bigr).
+\]
+On a strict class the ordinary prime mass is
+$(1+o(1))N/(\ph(W)\log N)$ and the ordinary switch masses have
+the original ratios. Thus if a label condition meets every
+relevant $H$-orbit in at least $k_0$ points, select exactly $k_0$
+points of each orbit. The projection of the selected indicator
+is $k_0/|H|$ on the class. Theorem~\ref{thm:projection} replaces
+all three signed inputs by their ordinary multiples with power
+error. The ordinary fixed-class Chen inequality of \cite{IV,Orbit}
+gives at least
+\begin{equation}\label{eq:count}
+ (\Phi_2-o(1))\frac{k_0}{|H|}\,
+ \frac{v\e^{-\gamma_E}\mathfrak S_W(N)}{\ph(W)}
+                         \frac{N}{\log^2 N}
+\end{equation}
+representations in that strict class with $\Omega(N-p)\le2$.
+The selected indicator is nonnegative on the original integers.
+The comparison occurs before applying the lower and two upper
+sieves. In the guard-class proposition of \cite[\S5.6]{IV} the
+tested class is on $N-p$, so it is $N-r$ in our orientation.
+The ordinary input is classical Bombieri--Vinogradov for
+$Wd$ and its bilinear version on the two ordered products.
+Thus the fixed-class conclusions use no Dirichlet GRH or
+sparse-box density input. In particular $H=\mathcal L$ permits every fully
+prescribed label vector at fraction $1/|\mathcal L|$ of the
+ordinary bound. For every even $N$ there is a strict class modulo
+any fixed even $W$. At $2$ it is odd, and at each odd prime at
+most two residues are forbidden.
+
+\paragraph{Overlapping patterns on both summands and in both bases.}
+For $R\ge2$ fix middle-word lists $\mathcal U_1,\mathcal U_2
+\subseteq[0,D]^{R-1}$ with $\mathcal U_1\cap\overline{\mathcal U_2}
+=\varnothing$. On each summand count each sliding pattern
+$(D,u,D)$ with $u$ in its list, and take any prescribed fixed
+modulus on each count. Allow occurrences to overlap. The
+complemented table of the second leg has patterns only
+$(0,\bar u,0)$. If a first-leg coefficient is nonzero, restrict
+its diagonal table to the corresponding middle word $u$ and
+take the mixed difference of endpoint digits $0,D$. The result
+is that coefficient. No second-leg pattern uses this middle word.
+The same argument at $\bar u$ detects every nonzero second-leg
+coefficient. Any table satisfying \eqref{eq:graph} has all such
+mixed differences zero. Thus $\mathcal K_q$ is trivial for these
+lists. This argument is valid for arbitrary fixed moduli on the
+two legs, including even moduli.
+For $q\ge3$ the disjointness condition on the two middle-word
+lists may be dropped. In the first-leg test take endpoint
+differences between $1$ and $D$, and in the second-leg test take
+them between $0$ and $1$. The other corner of the endpoint matrix
+is excluded in each test.
+
+In particular take the ordinary digit strings $1101,1111$ in
+base two and $2202,2222$ in base three, with fixed guard $W=6$.
+Their two sets of interior words remain disjoint from their
+complements on reversal to least-significant-first order. All
+eight prescribed counts on the two summands can be imposed for
+every sufficiently large even $N$, with the bound \eqref{eq:count}
+at fraction the reciprocal product of the eight moduli. The
+patterns have nonzero extreme endpoints, so padding does not
+create occurrences, and an interior mixed difference certifies
+that these are genuinely finite-memory observables.
+
+\paragraph{A coupled condition with a genuine residual.}
+Fix distinct positive lags $j_1,\ldots,j_d$ and a modulus
+$m\ge3$. In base $q$ set
+\[
+ T_{q,j}(x)=\sum_{i\ge0}x_i x_{i+j}-(q-1)s_q(x),\qquad
+ \mathbf T_q=(T_{q,j_1},\ldots,T_{q,j_d})\pmod m .
+\]
+The table for $T_{q,j}$ is $u_0u_j-Du_0$. Its complemented
+table is $u_0u_j-Du_j$, so the difference is a coboundary.
+At the largest lag where the two Fourier coefficients fail to
+sum to zero an endpoint mixed difference is nonzero. Hence
+$\mathcal K_q$ consists exactly of the opposite Fourier pairs
+and $H_q$ consists of the simultaneous shifts $(u,u)$ in
+$(\Z/m\Z)^d\times(\Z/m\Z)^d$. For any vectors $a,b$ prescribe
+\begin{equation}\label{eq:couple}
+ \mathbf T_2(p)+\mathbf T_3(p)=a,
+ \qquad \mathbf T_2(N-p)+2\mathbf T_3(N-p)=b
+             \quad\text{in }(\Z/m\Z)^d.
+\end{equation}
+The shifts $(u,v)$ in the two bases change the left sides by
+$(u+v,u+2v)$, an invertible map over every $\Z/m\Z$. Thus
+\eqref{eq:couple} meets every orbit once and \eqref{eq:count} holds
+at fraction $m^{-2d}$ for every sufficiently large even $N$.
+
+The residual here cannot simply be removed by a uniform
+estimate. For $N=3^K-1$, in base three the actual words are
+complements. In the strict class $x\equiv1\pmod6$ and the
+bulk interval $3^{K-1}\le x<2\cdot3^{K-1}$, the bottom and top
+digits are both one. The exact complementary formula is
+$T_{3,1}(N-x)-T_{3,1}(x)=2(x_0+x_{K-1})-4=0$.
+Hence the corresponding nontrivial opposite character is
+identically one on this true interval and class. For the
+uncorrected adjacent product in base three the two values are
+always identical modulo two at these targets. This furnishes
+an actual support obstruction to requiring opposite parities
+for that table, alongside the unrestricted pattern theorem.
+
+\section{Transfer on a thick refined carry-box intersection}
+
+For bases two and three let a pair of true B3 records have a
+common short low free band as in \cite{Boxes}. Freeze, in each
+base, all digits within $R$ of its noncomplementary positions
+and the two end words. Noncomplementary positions are fixed in
+the original records, by the true borrow rule. Each refinement
+fixes at most $(2R+1)F+2R$ positions if the original box had
+$F$. A common short band survives after dropping at most $R$
+digits at each edge. Enlarge the preferred modulus by a fixed
+power of $6$ and, if necessary, decrease the upper exponent by
+a fixed amount smaller than the strict margins in
+\cite[Theorem~2]{Boxes}. On a refined intersection in a fixed
+strict class modulo $6$, \eqref{eq:defects} fixes all the
+residual characters, because $(q-1)\mid6$. Thus its label
+vector lies in a single $H$-orbit.
+
+For the indicator $w$ of one such intersection, multiplying
+the difference in Theorem~\ref{thm:projection} by $w$ costs
+at most its continuous Fourier one-norm by real Fourier
+inversion. In a switched arm the twist is
+$\e(\beta(N-m))=\e(\beta N)\e(-\beta m)$ on the true product.
+If $w$ meets the relative ordinary mass and norm hypotheses of
+\cite{Boxes}, and its Fourier norm times $N^{1-\eta}$ is at most
+$N^{-\omega}$ times that mass for some fixed $\omega>0$, each
+point of the orbit has the fraction $1/|H|$ of that ordinary Chen
+lower bound. The required mass is that of the true refined
+intersection.
+
+The one-argument prime results for general digital words
+\cite{MR,Hanna} and one-sequence Gowers estimates \cite{BKM}
+are related inputs with different quantifiers. The use here is
+an all-target estimate at the fixed reflection, with genuine
+finite-memory functions on both integers in several bases and
+the two ordered switching arms.
+
+\begin{thebibliography}{10}
+\small\setlength{\itemsep}{1pt}
+\bibitem{IV} Z. Shen, \emph{Automatic sequences and the Goldbach problem IV.
+Chen's theorem with two-sided conditions}, v1.7.0.
+\bibitem{Block} Z. Shen, \emph{A reflection criterion for finite-memory digit
+phases and simultaneous conditions in Chen representations}, research record,
+Theorem 1, \texttt{block\_additive\_reflection\_criterion.tex}.
+\bibitem{Two} Z. Shen, \emph{Two active reflections in the mixed-base Chen
+sieve}, research record v272.
+\bibitem{Orbit} Z. Shen, \emph{A carry-resonance projection for mixed-base Chen
+weights}, research record v273.
+\bibitem{Boxes} Z. Shen, \emph{Free digit bands in joint binary and ternary
+carry boxes}, research record v273.
+\bibitem{MR} C. Mauduit and J. Rivat, \emph{Prime numbers along Rudin--Shapiro
+sequences}, J. Eur. Math. Soc. 17 (2015), 2595--2642.
+\href{https://doi.org/10.4171/JEMS/566}{DOI}.
+\bibitem{Hanna} G. Hanna, \emph{Sur les occurrences des mots dans les nombres
+premiers}, Acta Arith. 178 (2017), 15--42.
+\href{https://doi.org/10.4064/aa8337-8-2016}{DOI}.
+\bibitem{BKM} J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences}, Discrete Anal. (2023), Paper 4.
+\href{https://doi.org/10.19086/da.75201}{DOI}.
+\end{thebibliography}
+\end{document}

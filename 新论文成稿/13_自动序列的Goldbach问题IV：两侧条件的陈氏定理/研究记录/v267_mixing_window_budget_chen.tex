@@ -1,0 +1,559 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\title{Chen's sieve with a vanishing density of mixing digits}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a two-sided Chen theorem for automatic conditions
+at targets whose mixing positions can have density tending
+to zero. The one-track weights have finite-memory uniform
+components. We retain the original Type I range and the
+two ordered Type II switches by choosing the truncation
+and differencing lengths from the mixing mass in the
+actual retained windows. Averaging lifted congruences
+recovers the small moduli from a fixed band of larger
+moduli. Divisor moments preserve arbitrary
+logarithmic savings at the level of the original signed
+sums. The argument imposes no additional free interval
+on the target. For a pair of base-seven history-dependent
+\(S_4\) tables the conclusion holds for all 576 ordered
+colours.
+\end{abstract}
+
+\section{Statements}
+
+Use a common fixed working base \(q\), as in \cite{IV}.
+For a \(K\)-digit target \(N\) index the digits from
+\(0\) at the low end. A position \(j\ge1\) is mixing if
+its digit is interior to \(\{0,\ldots,q-1\}\), or if it
+and the digit immediately below it are distinct extremes.
+For a subword \(V\) write \(m(V)\) for its number of
+mixing positions in the same convention, with its own
+bottom position excluded. For \(1\le L\le K\) put
+\[
+            m_N^{\min}(L)
+        = \min_{0\le j\le K-L}m\bigl(N|_{[j,j+L)}\bigr).
+\]
+The function \(m_N^{\min}\) is nondecreasing in \(L\).
+
+\begin{theorem}\label{t:main}
+Let \(a,b\) be automatic sequences in multiplicatively
+dependent bases, with prescribed values \(c_1,c_2\),
+whose uniform components in \cite{IV} have stateless or
+finite-memory extensions. There is a fixed \(c>0\),
+depending only on the sequences and the working base,
+with the following property. Let \(N\) range over even
+targets with
+\[
+     \frac{m_N^{\min}(\lfloor cK\rfloor)}
+          {\log(2K)}\longrightarrow\infty.                 \tag{1}
+\]
+Then, in the notation of \cite[Theorem 4.5]{IV},
+\[
+ \mathcal N_{c_1,c_2}(N)\ \ge\
+ \Phi_2\Sigma_{c_1,c_2}(N)-o(N/\log^2N),
+ \qquad
+ \#^{(2)}_N=\#^{\rm str}_N+o(N).
+\]
+The two prime orientations have the same assertions.
+A local count \(\#^{(2)}_N\ge\kappa N\) gives
+\(\gg_\kappa N/\log^2 N\). The same proof works for any
+pair of uniform components with the mixing-window bound
+(MW) at the finitely many orders used below.
+\end{theorem}
+
+\begin{corollary}\label{c:gaps}
+Condition (1) holds if every interval of length
+\(\Delta_K\) in the common working base contains a
+mixing position and
+\[
+          \Delta_K=o\bigl(K/\log(2K)\bigr).
+\]
+No regular spacing is required within that bound. In
+particular, take the genuinely one-memory \(S_4\)
+tables of \cite[Corollary 6]{Memory}. For any such
+even targets in base seven, each of the 576 ordered
+colours has \(\gg N/\log^2 N\) representations in
+both orientations, including in any fixed admissible
+progression of the first leg.
+\end{corollary}
+
+For example, choose any \(B=\lceil K^{2/3}\rceil\) positions
+in a \(K\)-digit word with gaps, including the end
+gaps, at most \(2K/B+2\). Give those positions digit
+\(4\) and all others digit \(6\). With no parity
+restriction on the positions, every resulting target
+is even and its longest extreme run is \(O(K^{1/3})\).
+An upper free interval of length dominating
+\(B\log\log(3+B)\), as used in one construction
+of \cite{Sparse}, need not exist.
+
+\section{The budget in an actual retained window}
+
+Fix \(\delta=.005\) and \(\varepsilon=\delta/100\). Use the
+fixed arithmetic margins of \cite[Theorems 8.4--8.5]{II}
+and \cite[Proposition 4.59]{IV}. They leave the prime
+level \(1/2-\delta\), switching level \(1/2-2\delta\),
+and \(Y_0=N^{1/3-\delta}\). Let \(\mathcal K\) contain
+the finitely many cube orders in those proofs and
+order \(2\), including the orders at the shortened
+Type II scale with \(\varepsilon/2\) in
+\cite[Proposition 4.59]{IV}. Their maximum depends
+only on the fixed margins. The carry-forward theorem
+\cite[Theorem 4.41]{IV} gives constants \(C_*,\beta>0\)
+for all pairs of uniform components and all orders
+in \(\mathcal K\), such that
+\[
+   \|\Psi_c\|_{U^k(\Z/q^\rho)}^{2^k}
+             \le C_*q^{-\beta\,m([c]_\rho)}.              \tag{2}
+\]
+The bound matches all true endpoint states. If a true
+window word is reduced by one modulo \(q^\rho\), an
+initial string of zeros becomes a string of top
+digits, and only the first nonzero digit and its
+upper adjacency can lose an old mixing mark.
+If the word is zero, there is no mark to lose.
+Thus the loss is at most two. The two possibilities
+\(\kappa\in\{0,1\}\) in the original window therefore
+cost a fixed factor in (2). One loses at most one
+additional mark when passing from global to local
+window indexing.
+
+Before setting the small auxiliary shift parameter,
+write the original basic window as
+\[
+          I^0=[m_*,\nu),\qquad m_*=(J+1)\mu .
+\]
+Writing \(\rho'=\nu-m_*\), its width
+\(\rho'\) is at least a fixed multiple of \(\nu\)
+for large \(\nu\), since \(J\) is bounded,
+\(\mu=\lfloor\nu/(J+9/8)\rfloor\), and
+\(\rho'\ge\mu/8\). The actual end is
+\(\nu+\lfloor\gamma/2\rfloor\) in Type I or
+\(\nu+\lfloor\gamma_0/2\rfloor\) in Type II.
+Appending these upper digits preserves the mixing
+marks inside \(I^0\). If the basic window has \(m\)
+mixing positions, (2) bounds the actual kept power
+of the norm by \(C q^{-\beta m}\). This estimate
+applies to the actual target shift \(h\equiv-1-N\)
+of \cite{IV}.
+
+\begin{lemma}\label{l:variable}
+In the large-modulus Type I proof of
+\cite[large-modulus proposition at (53)]{II} and its two-track version
+\cite[Proposition 4.57(ii)]{IV}, and in both Type II correlation proofs of
+\cite[the shifted \(T\) and factorable \(T_{\rm wf}\) proofs]{II} with
+\cite[Proposition 4.56]{IV}, one may choose the
+auxiliary shift exponent separately for each original
+basic window. If its mixing mass is at least \(w\),
+with \(w/\log(2K)\to\infty\), the normalized correlation
+bound is at most \(K^{C}q^{-c_2 w}\). Here \(c_2>0\)
+is independent of the varying mass and of the dyadic
+piece. In Type I this assertion holds throughout
+\(D\le N^{1-2\varepsilon}\) for a fixed
+\(\varepsilon>0\) at the original scale
+\(L=\lfloor N/D\rfloor+2\).
+\end{lemma}
+
+\begin{proof}
+In Type I use the original parameters (53) of \cite{II},
+so \(q^\nu\asymp D\),
+\(L^{j'-1}\le q^\nu<L^{j'}\) and \(J=3j'-1\).
+Here \(J\) is bounded in terms of \(\varepsilon\)
+because \(L\ge N^{2\varepsilon}\). The constants
+can be read off before introducing the lower
+bound \(D\ge L^{\rho_1}\) of the fixed-exponent
+formulation. That lower bound is used to obtain
+a fixed proportion of \(\log L\) in the final
+exponent. Here \(\nu,\mu,\rho'\) grow at least
+linearly in the number \(m\) of base mixing
+positions, which suffices for all finite
+rounding conditions in (53). Choose
+\(\gamma=\lfloor c_3 m\rfloor\) where \(c_3>0\)
+is fixed and sufficiently small for all these
+\(J\)'s. In particular \(\gamma\le\rho'/24\)
+and
+\[
+ \lfloor\gamma/2\rfloor+3J\gamma\le\beta m/4 .
+\]
+The remaining inequalities after (53) use
+\(q^{3\mu}<L\), \(\rho\le\mu/6\),
+\(\rho+1<\sigma=\lfloor\mu/4\rfloor\),
+and \(q^\lambda\le(2D)^{1+\varepsilon/48}\)
+after reducing \(c_3\). The margin in
+\(q^{3\mu}<L\) is fixed by the upper bound
+on \(j'\), regardless of \(D\). The discarded
+valuation-bad moduli are bounded on the
+original dyad by
+\(C D(\gamma+1)P^-(q)^{-3\gamma}\)
+by \cite[Lemma \(A4'\) for one-dimensional valuations]{II}. Only then is the
+nonnegative envelope of the good moduli
+extended to the full period for the last
+floor count. All remaining terms of the
+last inequality in the proof of
+\cite[large-modulus proposition at (53)]{II} are bounded
+by \(K^{C}q^{-c_4 m}\). For example the
+Beatty discrepancy is multiplied by
+\(q^{\gamma+\rho}\), with
+\(\gamma+\rho+\lfloor\gamma/2\rfloor\le\mu\);
+the last Gowers term is bounded by
+\(C q^{\lfloor\gamma/2\rfloor+3J\gamma-\beta m/2}\).
+Apply the original \(2^{J+1}\)-th root.
+The outside factor losses from completing a
+finite interval are \(O(K^C)\).
+This proves the Type I assertion with
+constants uniform in the chosen \(\gamma\).
+
+In Type II the reference length, the
+common step of the two rows, \(\nu,\mu,J\)
+and the base retained width \(\rho'\)
+are the original ones. At the shifted scales
+of \cite[Proposition 4.59]{IV} the base width
+and the lowest edge are fixed positive
+multiples of \(K\), with an upper margin
+below \(K\). Choose
+\(\gamma_0=\lfloor c_5 m\rfloor\), with
+\(c_5>0\) small enough that
+\(3\gamma_0+5\le\rho'\) and
+\(3J\gamma_0+\gamma_0/2\le\beta m/2\).
+One may also arrange \(\gamma_0\) to be no
+larger than the maximum supported by
+(P1)--(P4) of \cite{II}. Reducing a shift
+exponent preserves the upper conditions on
+the discrepancy boxes, the carry steps,
+the allowed cutoff, and the tiny first
+van der Corput shift in (P1)--(P5).
+Condition (P5) and its factorable version
+are margin inequalities between the original
+arithmetic scales, independent of \(\gamma_0\).
+The lower conditions are that the integer
+\(\gamma_0\) be positive and that the chosen
+shift lengths tend to infinity. Both hold
+under the hypothesis. In the conclusion
+of the original \(T\) and \(T_{\rm wf}\)
+proofs, the valuation-exception term is
+\(O(P^-(q)^{-3\gamma_0})\), the geometric
+terms include \(q^{-\gamma_0/4}\) and
+\(q^{-\mu/10}\), and the remaining averaged
+discrepancies have a fixed power margin
+in the reference length or in \(q^\mu\).
+The Gowers term is at most
+\(Cq^{3J\gamma_0+\gamma_0/2-\beta m}\).
+Consequently the original family sum has
+the relative bound \(K^Cq^{-c_6 m}\)
+after its fixed root. The changes for state
+expansion and for the two-track product
+are exactly the finite expansions in
+\cite[Proposition 4.56]{IV}. A fixed real
+linear twist is scalar after the first
+difference. The choice of \(\gamma_0\) uses only the retained digital mass
+and fixed arithmetic margins. Row lengths, shared slopes,
+true shift classes, and the order conditions of the two
+switches retain their original roles.
+\end{proof}
+
+\section{Divisor weights and the three signed sums}
+
+\begin{lemma}\label{l:trim}
+In the arithmetic assembly of the three signed sums
+of \cite[Theorems 8.4--8.5]{II}, with a bounded phase at
+the fixed target \(N\), the coefficients can be
+truncated to polylogarithmic size with error
+\(O_A(N(\log N)^{-A})\) for each fixed \(A>0\).
+The factorable weights still belong to their original
+joined pair of moduli.
+\end{lemma}
+
+\begin{proof}
+Use the original tuples \(n=ab\), \(d\mid N-n\) in each
+input, including \(d=m_i m_o\) when the factorable type
+requires it. After choosing the original admissible
+factorization, truncate \(\alpha_a,\beta_b,c(m_i,m_o)\)
+separately when their divisor factors exceed
+\((\log N)^T\). Likewise truncate \(c_m,\lambda_d\) in
+Type I. This introduces neither a coupling between
+\(a,b\) nor an extra selection in a correlation row.
+For each \(n\ne N\) the multiplicity and original
+weights are bounded by fixed powers of
+\(\tau(n)\tau(|N-n|)\log N\). If a discarded divisor
+factor exceeds \((\log N)^T\), bound its indicator by
+that divisor factor divided by \((\log N)^T\).
+The integer divisor moments and Cauchy--Schwarz give,
+for fixed \(C\),
+\[
+ \sum_{\substack{n\ll N\\ n\ne N}}\tau(n)^C\tau(|N-n|)^C
+                                      \ll_C N(\log N)^{C'} .
+\]
+This pays the deletion for large enough \(T\)
+in terms of \(A\). A complete dyadic box can contain
+\(n=N\), which costs at most \(D\,\tau(N)^{O(1)}\)
+times logarithms and is power-small. The truncation
+may precede the Perron integrals. Their
+total cost is polylogarithmic.
+
+If the abstract Type I envelope has a different
+residue at each modulus, use \cite[Proposition 5.2]{II}.
+It takes Cauchy--Schwarz using the envelope \(N/Q+1\).
+The squared divisor-weight sum against \(N/Q+1\)
+is \(O(N(\log N)^C)\), so an arbitrary logarithmic
+saving in the unweighted distribution gives the
+required weighted one.
+\end{proof}
+
+\paragraph{Type I above a fixed threshold.}
+For the target cross weight \(\Phi_N\) define
+\[
+ E_N(d)=\max_{\substack{I\subset[0,N] \text{ interval}\\r\bmod d}}
+       \left|\sum_{\substack{n\in I\\ n\equiv r\pmod d}}
+                   \Phi_N(n)\right|.
+\]
+Use \cite[Lemma 4.58]{IV} with
+\(j_0=\lceil C_A\log_q(2K)\rceil\).
+It gives \(O(q^{j_0}\log N)\) true pieces
+and a remainder with at most
+\[
+       C N q^{-c'j_0}\log N/Q+Cq^{j_0}\log N
+\]
+integers in a fixed class modulo \(Q\).
+Summed up to \(Q\le N^{1-2\varepsilon}\), this is any
+desired logarithmic error by increasing \(C_A\).
+Both periods of each retained reading are at
+least \(Nq^{-j_0}\).
+Fix \(\theta>0\) small, for instance
+\(\theta=\varepsilon/4\) for the fixed \(\varepsilon\)
+in the Type I range. On all dyads
+\(N^\theta\le D\le N^{1-2\varepsilon}\)
+the reference parameters of (53) give
+\(\nu\gg_\theta K\) and \(\nu-m_*\gg_\theta K\).
+We take \(c\) in the theorem small enough
+that \(\lfloor cK\rfloor\) fits in these base
+windows and in both original Type II base
+windows. Their lower mass is at least
+\(m_N^{\min}(\lfloor cK\rfloor)\).
+Use Lemma~\ref{l:variable} and carry out
+the same interval completion into the
+original progression counter as in
+\cite[Proposition 4.59]{IV}. The old upper-cut
+margin \(q^\lambda<N^{1-\varepsilon}\) keeps
+the true periods available on the shorter
+pieces as well as the longer ones.
+The number of dyads, completion cost and
+number of pieces are polynomial in \(K\).
+This gives \(\sum E_N(d)\ll_A N(\log N)^{-A}\)
+over \(N^\theta\le d\le N^{1-2\varepsilon}\).
+
+\paragraph{Lifting the small moduli.}
+For every positive integer \(m\), partition
+one physical residue modulo \(d\) into
+its \(m\) lifts modulo \(dm\). This gives
+\(E_N(d)\le m E_N(dm)\) with the same true
+interval. Put \(X_0=N^\theta\).
+For each \(d<X_0\), average this inequality
+over \(M_d\le m<2M_d\), where
+\(M_d=\lceil X_0/d\rceil\).
+Every such \(dm\) lies in \([X_0,4X_0)\),
+and for this fixed \(d\) it occurs only once.
+Since \(m/M_d\le2\), summing over \(d<X_0\)
+gives
+\[
+        \sum_{d<X_0}E_N(d)
+           \le 2\sum_{X_0\le u<4X_0}\tau(u)E_N(u).
+\]
+The Type I bound above holds for every
+artificial modulus \(u\) in this interval:
+its large-modulus calculation and its
+one-dimensional valuation lemma do not
+require \(u\) to be squarefree or coprime
+to \(q\). With the trivial
+\(E_N(u)\ll N/u+1\) and divisor moments,
+\[
+ \sum_{X_0\le u<4X_0}\tau(u)E_N(u)
+ \ll \left(\sum_{X_0\le u<4X_0}E_N(u)\right)^{1/2}
+          \bigl(N(\log N)^{O(1)}\bigr)^{1/2}.
+\]
+This proves the level-one input at every needed modulus with
+all logarithmic savings. The argument used
+the true sums before making any completion.
+It also handles the cross term of the
+integer count in the sieve classes.
+The single-track terms in that count
+use their original bounds.
+
+\paragraph{The two Type II families.}
+Preserve the fixed arithmetic \(\varepsilon/2\) in
+the shortened true row construction of
+\cite[Proposition 4.59]{IV}. For the ordinary
+family the step is the original modulus. For the
+factorable family it is \(gm_oee'\), where
+\(m_i=ge,m_i'=ge'\), with compatibility modulo
+\(gm_o\). The common-length reduction uses the
+same \(B''=Bx^{-\varepsilon/4}\) and
+\(q^{j_0}\asymp x^{\varepsilon/8}\).
+The remainders and the fraction of blocks crossing
+a piece keep their fixed power bounds. All
+complete good blocks are bounded by the maximum
+over the same allowed shift family inside
+the original unweighted \(T\) or \(T_{\rm wf}\)
+sum. Their total length is used in passing back
+to the original rows. The number of pieces in
+this fixed Type II partition therefore affects
+the bad fraction, with no additional multiplier
+on the normalized good-block bound. This is
+the exact placement of the maxima in
+\cite[Proposition 4.59]{IV}.
+Only \(\gamma_0\) in the subsequent correlation
+proof is now chosen from the true base-window mass.
+
+In \cite[Theorem 8.4]{II} the truncated coefficients
+cost powers of \(K\) in the two Cauchy--Schwarz
+arguments. The diagonal, large common factor
+and small product boxes retain their fixed
+margins. In the small-outer-factor branch the
+divisor weight from rejoining the two factors
+is handled by Cauchy--Schwarz against the
+mean trivial bound \(O(x/d)\) for a bounded row,
+and the same divisor moments. With
+Lemma~\ref{l:variable} this gives arbitrary
+logarithmic savings in the true Type II
+correlations. Keep the original half-integer
+Perron cutoffs on \(\mathcal R_2,\mathcal R'_2\),
+with respectively the short prime
+\(\varpi_2\le P^+(b)\) and
+\(\varpi_1\le P^-(b)\).
+Their integrals and the dyadic sums cost
+only powers of \(K\). The class and interval
+removals use the original additive completion,
+unit characters and Perron as appropriate.
+Thus the signed inputs of
+\cite[Proposition 4.59]{IV} hold with
+\(O_A(N(\log N)^{-A})\) for every fixed \(A\).
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:main}]
+The single-track parts use the original estimates.
+The cross term has just been verified in the
+three signed inputs and in the integer count.
+Apply \cite[Proposition 4.60]{IV} to the
+nonnegative two-sided indicator, with its original
+counting model. The (MW) bounds allow the same
+argument after exchanging the two colours.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:gaps}]
+Every \(L\)-digit subword now has at least
+\(\lfloor L/\Delta_K\rfloor-1\) internal
+mixing marks, so
+\(m_N^{\min}(\lfloor cK\rfloor)\gg K/\Delta_K\).
+This implies (1). The two single-track \(S_4\)
+colour densities are \(1/24\) in the structural
+model by \cite[Corollary 6]{Memory}. The ordinary
+progression main term at any fixed admissible
+residue gives the same bound as in that corollary.
+\end{proof}
+
+\section{Testing only the actual basic windows}
+
+In place of (1), the proof needs
+\(w_N/\log(2K)\to\infty\) only in
+the base windows \([(J+1)\mu,\nu)\)
+of (53) above \(N^\theta\) and of
+the two Type II families at the
+shortened scales in
+\cite[Proposition 4.59]{IV}.
+The endpoints are fixed before
+choosing \(\gamma,\gamma_0\).
+All of these windows end below
+\((1-\varepsilon/32)K\) for large
+\(N\), by the original upper
+margins in those two proofs.
+
+\begin{corollary}\label{c:logarithmic}
+There are even \(K\)-digit
+base-seven targets with
+\(O(\log K)\) mixing positions
+for which every one of the 576
+ordered one-memory \(S_4\) colours
+in Corollary~\ref{c:gaps} has
+both Chen lower bounds
+\(\gg N/\log^2N\), also in a fixed
+admissible progression.
+The same conclusion allows a
+final constant extreme segment
+of a fixed positive relative length.
+\end{corollary}
+
+\begin{proof}
+A single sufficiently large
+fixed logarithmic saving in the
+three input sums is enough to
+apply the original linear-sieve
+bracket for these fixed tables
+and progressions. The estimates
+above show, for each fixed
+saving, that \(w_N\ge C_A\log(2K)\)
+suffices, with \(C_A\) large
+enough to pay all displayed
+polynomial losses, including the
+fixed divisor cutoff. Lay
+\(B_K=\lceil C\log(2K)\rceil\)
+digits \(4\) in roughly equal
+gaps up to position \(K-1\).
+Give digit \(6\) to every other
+position. The target is even,
+and each required base window
+contains at least a fixed
+multiple of \(B_K\) marks.
+Take \(C\) sufficiently large.
+One can stop prescribing marks at
+\((1-\varepsilon/32)K\) and use
+\(6\)'s above it, because all the
+required base windows still fall
+below that cutoff. The exact same
+count then works in each window.
+\end{proof}
+
+The use of sparse mixing in this
+result is a change in the
+signed analytic inputs. The
+ordinary terms are their original
+structured models. The positive
+selector method of
+\cite{Sparse,Prescribed} gives
+complementary applications when
+the required windows lack diffuse
+mixing.
+
+\begin{thebibliography}{9}
+\bibitem{II}
+Z. Shen, Automatic sequences and the Goldbach
+problem II, Chen's theorem, v2.0.2.
+\bibitem{IV}
+Z. Shen, Automatic sequences and the Goldbach
+problem IV, Chen's theorem with two-sided
+conditions, v1.7.0.
+\bibitem{Memory}
+Z. Shen, Finite-memory reflected runs in the
+two-sided Chen sieve, 6 December 2026.
+\bibitem{Sparse}
+Z. Shen, Conjugate groups on sparse runs in the
+two-sided Chen sieve, 6 December 2026.
+\bibitem{Prescribed}
+Prescribed digits at the two Chen switching
+levels, research note v1.69, 4 December 2026.
+\bibitem{Spi}
+L. Spiegelhofer, The level of distribution
+of the Thue--Morse sequence, \emph{Compositio
+Math.} 156 (2020), 2560--2587.
+\url{https://arxiv.org/abs/1803.01689}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Finite-memory quotient transfers in the two-sided Chen sieve},
+ pdfauthor={Zihao Shen}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Ind}{Ind}
+\title{Finite-memory quotient transfers in the two-sided Chen sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a same-end-state criterion for contraction of a finite
+quotient read along a true subtraction path. It applies to a
+pair of genuinely adjacent-digit dihedral tables in base seven.
+Every even target with a vanishing proportion of mixing
+positions and no macroscopic extreme run has all 64 ordered
+colour pairs in both Chen orientations. The proof uses
+occupation of conjugates by physical length and retains the
+actual borrow and end memories. We also describe the interface
+for local periodic quotients and exhibit a nonnormal invariant
+line obstruction.
+\end{abstract}
+
+\section{The memory-one example}
+
+Write \(D_4=\langle r,s:r^4=s^2=1,\ srs=r^{-1}\rangle\), of
+order eight. In base seven put
+\[
+       (a_0,\ldots,a_6)=(1,1,r,s,r,1,1),\qquad
+       F(u,v)=
+       \begin{cases}a_u& v\ne6,\\1&v=6.\end{cases}
+\]
+The first leg uses \(F(u,v)\), and the second uses
+\(F(6-u,6-v)\). Here \(u\) is the current digit and \(v\)
+the next higher digit. We use the product in decreasing
+order of the position of \(u\) and give both integer words
+their genuine high zero. Write \(F_1,F_2\) for the products.
+
+For a target with \(K\) digits, count the nonextreme
+positions and the adjacencies of distinct extreme digits
+\(0,6\) as mixing positions. Let \(B\) be their number.
+
+\begin{theorem}\label{t:chen}
+Let \(N\) run through even base-seven targets with
+\(B\to\infty\), \(B=o(K)\), and longest constant extreme
+run \(o(K)\). Fix \(M\ge1\). For each \(a\bmod M\) with
+\((a(N-a),M)=1\) and every \(\alpha\in D_4^2\), there are
+\(\gg N/\log^2N\) representations \(N=x+y\) with
+\[
+ (F_1(x),F_2(y))=\alpha,\qquad x\equiv a\pmod M,\qquad
+       x\text{ prime},\quad \Omega(y)\le2 .
+\]
+The same holds with \(y\) prime and \(\Omega(x)\le2\).
+Both legs can be required to be units modulo \(14M\) and
+to lie in a fixed relative bulk interval.
+\end{theorem}
+
+The table genuinely uses its higher neighbour. For
+instance \(F(2,0)=r\) and \(F(2,6)=1\).
+A state conjugation that made the labels independent of
+the old state would have to be constant, since the
+transition on the digit zero sends every state to
+zero with label one. Thus the memory persists even in
+the quotient where \(r\) is nontrivial.
+
+\section{The quotient transfer and its exact rank test}
+
+For arbitrary finite group tables of fixed memory,
+read the subtraction from low positions to high.
+The real state consists of the borrow and the pending
+digits of both summands. When the next higher input digit
+is read, the window whose complete word is then known
+emits its group label. Each new label multiplies the
+accumulated ordered product on the left.
+At a true end use the necessary no-output initial states
+and the actual high zero digits. At an internal cut store
+the real pending digits.
+
+For a finite quotient \(\Gamma\) of the label group,
+let \(L_p\in\Gamma\) denote the ordered label of a path
+on a target word \(W\). For a unitary representation
+\(\rho\) of \(\Gamma\) define
+\[
+ (T_W f)(s)=q^{-|W|}\sum_{p\ \mathrm{from}\ s}
+                     \rho(L_p)^* f(t_p),
+ \qquad \|f\|_\infty=\max_s\|f(s)\|,
+\]
+where \(t_p\) is the true final state. The adjoint
+puts the product of these operators in the correct
+chronological order. Every \(T_W\) is nonexpanding.
+
+\begin{lemma}\label{l:rank}
+For each starting state \(s\), generate \(H_s\le\Gamma\)
+by the ratios \(L_{p_0}^{-1}L_p\) within each nonempty
+exit fibre \(p:s\to t\), with a fixed representative
+\(p_0\) in that fibre. Then \(\|T_W\|_{\infty\to\infty}<1\)
+if and only if \(\rho\) has no \(H_s\)-invariant vector
+for each \(s\). More quantitatively, put \(m_t=\#\{p:s\to t\}\)
+and
+\[
+ D_s=
+ \sum_{t:m_t>0}\frac{1}{4q^{|W|}m_t}
+ \sum_{p,p':\,s\to t}
+      (\rho(L_p)-\rho(L_{p'}))^*
+      (\rho(L_p)-\rho(L_{p'})).
+\]
+Then
+\(\|T_W\|_{\infty\to\infty}
+       \le 1-\min_s\lambda_{\min}(D_s)\).
+\end{lemma}
+
+\begin{proof}
+In a fixed row the dual norm is
+\[
+ \sup_{\|v\|=1}q^{-|W|}
+      \sum_t\left\|\sum_{p:s\to t}\rho(L_p)v\right\|.
+\]
+For unit \(v\), equality in a fibre requires all
+\(\rho(L_p)v\) in it to agree. This gives the stated
+ratios in that fibre. Equality for the row requires
+the same vector in all fibres. For the quantitative
+bound use the sum of the squared pairwise distances in
+a fibre, which is twice
+\(m_t^2-\|\sum_p\rho(L_p)v\|^2\).
+Divide by at most \(2m_t\) to bound the deficit from
+\(m_t\). The kernel of \(D_s\) is exactly the common
+invariant space.
+\end{proof}
+
+Thus nonexpanding intervals can intervene between
+strictly contracting tests. Suppose a fixed fraction of
+the mixing positions of each word are covered by
+disjoint tests of bounded length giving uniform
+contraction at each nonprincipal quotient representation.
+Conditionally on the true initial state, every
+nonprincipal matrix coefficient of the accumulated
+increment, with any terminal state indicator, is then
+\(O(\kappa^{B(W)})\) for some \(\kappa<1\), allowing
+a bounded loss at the two ends of \(W\).
+
+Let \(Z_i\) be the cumulative quotient before digit \(i\).
+For \(i<j\) the conditional mean of the intervening
+matrix multiplier is \(O(\kappa^{B([i,j))})\).
+Hence the correlations of matrix coefficients of
+\(\rho(Z_i)\) and \(\rho(Z_j)\) have the same bound.
+Partition into maximal extreme runs and individual
+nonextreme positions. Between two pieces of index
+distance \(d\) there are at least \(d/2-O(1)\)
+mixing positions. A geometric sum gives, for an
+interval \(I\) and \(\rho\ne1\),
+\begin{equation}\label{e:ms}
+  \mathbb E\left|\sum_{i\in I}
+                   \rho(Z_i)_{\mu\nu}\right|^2
+                 \ll\sum_U |I\cap U|^2 .
+\end{equation}
+Here one applies \(2uv\le u^2+v^2\) to the
+piece lengths in the geometric double sum. If the
+maximum run is \(o(K)\), Fourier inversion and
+Chebyshev show that each quotient class occupies its
+uniform proportion up to \(o(K)\), in probability,
+on each interval of any fixed macroscopic grid.
+This holds for dependent true reset labels. The
+rank test is a finite-state input. The window and
+sieve assertions below use the specific tables of
+Theorem~\ref{t:chen}.
+
+\section{The real contraction certificate in base seven}
+
+Put \(G=D_4^2\), \(H=\diag D_4\) and
+\[
+   J=H\langle(1,r^2)\rangle,\qquad \Gamma=G/J\cong C_2^2 .
+\]
+The four conjugates of \(H\) are indexed by \(\Gamma\).
+They are distinct normal subgroups of index two in
+\(J\), and any two distinct ones generate \(J\).
+These assertions follow from \([D_4,D_4]=
+Z(D_4)=\langle r^2\rangle\) and the relative inner
+automorphism of the two coordinates.
+
+Write \(\sigma=(0,0,1,2,1,0,0)\) for the images of
+the \(a_u\) in \(D_4/[D_4,D_4]\). In a digit of target
+value \(d\), with incoming borrow \(b\) and first digit
+\(u\), the reflected digit is \(w=(d-b-u)\bmod 7\).
+Consider the central choices \(u\ne6,\ w\ne0\).
+These open both gates on the pending previous window.
+On each such choice record the tentative central
+increment \(\sigma(u)\oplus\sigma(6-w)\).
+Grouped by the real outgoing borrow, the possible
+increments are
+\[
+\begin{array}{c|c|c}
+d-b & 0 & 1\\ \hline
+0 & \varnothing & \{0,1,3\}\\
+1 & \{0\} & \{0,1,2\}\\
+2 & \{0,1\} & \{1,2\}\\
+3 & \{1,2\} & \{0,1\}\\
+4 & \{0,1,2\} & \{0\}\\
+5 & \{0,1,3\} & \varnothing
+\end{array}
+\]
+Here \(\oplus\) is addition in \(C_2^2\).
+The within-fibre differences generate the whole quotient
+in each row. In particular the middle two rows use both
+exit fibres.
+
+At any nonextreme \(d\), for either incoming borrow
+and each nontrivial character, pick a central pair of
+opposite signs with the same outgoing borrow from the
+table. Append the same higher digit to both, choosing
+it so that both gates are open at that step as well.
+At most two digits are forbidden. The central increments
+are then genuinely emitted with opposite character
+values, the emissions from the previous window agree,
+and both paths end in the same state. They give
+contraction at most \(1-2/7^2\).
+For an extreme transition \(0\) to \(6\) first pick a
+common input \(1\) so that the first outgoing borrow
+is \(1\). At the second digit \(d-b=5\).
+For the transition \(6\) to \(0\), use common input
+\(0\), giving \(d-b=0\) at the second digit.
+The same test, with one more digit to emit the central
+window, gives \(1-2/7^3\). A greedy disjoint selection
+keeps a fixed fraction of these tests at arbitrary
+positions, including clusters.
+
+\paragraph{The two single-track conditions.}
+In the high-to-low reading the state is the previous
+higher digit. In the first table the word \(u0\)
+from the zero state emits \(a_u\) and returns to zero.
+In the second the gate is open when the higher digit
+is nonzero. Its root word \(1u0\) emits \(a_{6-u}\)
+and returns to zero. In both readings the zero digit
+synchronizes with identity label. These loops generate
+each full \(D_4\) and can be padded to any sufficiently
+large length. For any fixed ending state \(t\), the
+final choices \(0t,1t\) in the first table give equal
+labels and values differing by \(7\), as do \(5t,6t\)
+in the second. Before these choices one can arrange
+any required common prefix label. This verifies
+\cite[(T1)--(T3)]{BKM} in these explicit states
+with period one and full uniform group. In particular
+the single-track condition (K) of \cite[\S4.7]{IV}
+for every prescribed boundary state and matrix entry
+is \cite[Lemma 18.9]{II}. The stable complementary
+table on the diagonal is the first table.
+
+\section{Genuine boxes and the three sieve sums}
+
+Fix a true bulk high cylinder of constant depth and a
+bottom word realizing the seven-primary residue and
+the strict units at seven. From here the free input
+digits are independent uniform. Before the fixed
+high end, the quotient is uniform up to \(o(1)\)
+jointly with the true borrow and pending memory,
+by Lemma~\ref{l:rank} and the tests. Finishing the fixed
+high word and the true high zero applies a fixed
+quotient multiplier for each entry state, so the
+terminal quotient is likewise uniform up to \(o(1)\).
+The bulk cylinder lies wholly in \(0<x<N\).
+
+For an actual path freeze all nonextreme positions and
+the wrong-borrow prefix of every extreme run through
+its first reset. If it does not reset, freeze the
+whole run. With uniform input the wrong prefix has
+a geometric tail, conditionally on the lower word.
+Also freeze the immediate neighbours of every such
+position and the fixed ends. Apart from an arbitrarily
+small fixed proportion of histories, this freezes
+\(O(B+1)\) digits. Reading the subtraction inductively
+shows that the resulting boxes are disjoint and
+have the same physical carry record for every free
+assignment. Every block meeting a noncomplementary
+digit now has both inputs fixed.
+
+For a free input block \([a,b)\), keep the actual
+fixed higher digit at \(b\) as entry history and read
+the fixed lower neighbour at \(a-1\) as a terminal
+suffix. The window origins in \([a-1,b)\) are all
+complementary. If consecutive free blocks are
+separated by one frozen digit, the window at that
+digit is the terminal window of the higher block.
+The same digit gives the entry history of the lower
+block. This counts every window once. The true high
+zero of each leg is included at the top end.
+
+Move all fixed group labels to the left in the
+original order. The intervening free products are
+conjugated by the accumulated fixed labels below them,
+as in \cite[\S3]{Quotient}. The quotient on each
+interior free position is the corresponding conjugate
+index. A pending complementary label belongs to \(H\)
+and has trivial quotient, so there is only a bounded
+loss at a free-block boundary.
+By \eqref{e:ms}, all four conjugate types have a fixed
+positive proportion of the positions on all windows
+of a sufficiently fine fixed macroscopic grid, except
+for \(o(1)\) of the histories. Each nontrivial irreducible
+representation of \(J\) has no invariant vector on at
+least one conjugate type, since these subgroups are
+normal in \(J\) and generate \(J\).
+
+For the fixed-order window estimates use the
+finite-memory operator argument in \cite[\S2]{Defects}.
+Apply \cite[(74)]{BKM} at the complete zero-carry
+root column, then append a fixed short low block
+whose all-zero variable choice sends any genuine
+carry to zero. Contributions outside this test are
+nonexpanding in the state-and-carry norm.
+Boundary selectors and the fixed terminal letter
+have bounded norm. Consequently each required clean
+pure block of fixed size has a contraction independent
+of its location. First use the second-order pure
+blocks on a coarse macroscopic interval to set the
+small-modulus threshold. The original arithmetic
+parameters then supply a fixed minimum width and
+finite order range for the remaining windows.
+Finally select the finer fixed occupation grid for
+these windows. There are only \(O(B+1)\) endpoints
+and prescribed positions, so after deleting the
+blocks they meet, the active pure blocks in each
+window give a fixed power of \(N\).
+
+The actual large-modulus Type I and the two
+Type II families now take these inputs as in
+\cite[\S3]{Defects} and \cite[\S3]{Quotient}.
+Each numerical cut expands the fixed-dimensional
+index and true memory of the same word. Removed
+blocks cancel by the original pairings after unit
+modulus splitting. An extra real linear phase gives
+a unit factor at the first difference.
+For \(N-z\) on the true range use
+\(7^K-1-(z+7^K-1-N)\) and the complemented table.
+Extra virtual high digits in a completion use
+identity state transfers, preserving the entry
+history of the original word. The ordinary row and
+the true factorable row retain their two real
+starts, progression steps and original compatibility.
+The first switch uses \(\varpi_2\) and
+\(\varpi_1\varpi_3\) with the test
+\(\varpi_2\le P^+(\varpi_1\varpi_3)\).
+The second uses \(\varpi_1\) and
+\(\varpi_2\varpi_3\) with
+\(\varpi_1\le P^-(\varpi_2\varpi_3)\).
+Both retain the actual ordered half-integer Perron
+cutoffs and the original levels \(.495,.490\).
+Thus the original three signed sums have a fixed
+power saving.
+
+The true free conjugates generate \(J\) in each
+good box. The constant component is \(1/16\) on
+the actual terminal left coset containing the
+desired colour. Every terminal quotient class has
+\(\gg N\) integer mass before the removal of
+the bad histories. Their total discarded probability
+can be made arbitrarily small. Each retained box
+has a free segment of length tending to infinity
+since it has \(O(B+1)\) fixed positions. On this
+segment each further fixed coprime residue has its
+asymptotic fixed proportion, so one retains true
+mass \(\gg N\) for any compatible \(M\), including
+the odd class. Use the ordinary prime and two switched
+estimates for exact digit boxes of
+\cite[Theorem 1, \S\S3--5]{Boxes}, with the fixed coprime
+class extension of \cite[\S4]{Quotient}. Explicitly,
+the class \(a\bmod G_0\), with \((G_0,7)=1\), enters
+the kernel (7) of \cite{Boxes} by
+\(G_0^{-1}\sum_{j\bmod G_0}\ee(j(x-a)/G_0)\),
+where \(\ee(t)=e^{2\pi it}\).
+The matching centers give \(x\equiv a\) and the
+reflected product class \(N-a\bmod G_0\), both units.
+The preferred short modulus is enlarged by \(G_0\)
+and unmatched coprime denominators change by at most a
+fixed factor. The resulting estimates are relative to
+the box mass with the actual clipped densities.
+Replacing these densities by the three bulk
+constants has \(o(1)\) relative cost.
+The Fourier cost of all masks and the number of
+boxes are \(\exp(o(K))\), paid by the fixed
+signed power and the original exceptional losses.
+Apply the positive Chen bracket on each true
+nonnegative colour selector and add the disjoint
+boxes. This proves Theorem~\ref{t:chen}.
+
+\section{A periodic factor and the local-residue interface}
+
+One can append the coordinate \(u\bmod3\) to both
+actual tables. Since \(7\equiv1\pmod3\), the two
+extra values are \(x,y\bmod3\). In a complementary
+segment the two added values are opposite, so the
+combined stable group is \(H\times C_3\), with
+effective uniform subgroup \(H\). The loop \(10\)
+generates the cyclic coordinate alone. The suffixes
+\(60t,63t\) have identical label and final state,
+and their values differ by \(21\). The first
+digit \(6\) turns off the middle memory gate.
+All values with a given structural coordinate
+have the corresponding word value modulo \(3\).
+Thus the effective period is three. The
+noncommutative assertion of Theorem~\ref{t:chen}
+continues to hold for each prescribed pair of
+additional residues \(\xi,\eta\) such that
+\(\xi+\eta\equiv N\bmod3\) and \(\xi\eta\not\equiv0\bmod3\).
+Apply the theorem in that fixed unit class.
+
+More generally, suppose a normalized complementary
+extension has group \(D\), effective normal
+subgroup \(H\) and structural period \(m\) prime to
+the base, with its actual end states specified.
+On a residue class of a free word one may
+write its label as \(d_i h_i\), with \(d_i\) fixed
+and \(h_i\in H\). Move \(d_i\) into the ordered
+fixed product. For a coefficient on the resulting
+conjugate \(H_i\), the fixed-dimensional
+\(\Ind_{H_i}^{D_i}(\rho|_{H_i})\), with \(D_i\) the
+corresponding conjugate of \(D\), gives an extension
+across other word residues. Compress to the \(H_i\)
+coset after multiplying by the fixed representative
+inverse. On the designated residue this is the
+original matrix coefficient. Its restriction to
+\(H_i\) has no invariant vectors whenever
+\(\rho|_{H_i}\) has none, because \(H_i\) is
+normal in \(D_i\).
+
+The ordinary interface for such local residues is
+\cite[Lemmas 3 and 4]{Periodic}. Indeed
+\(z_i\equiv r_i\bmod m\) on each true free block
+means \(z_i=r_i+m h_i\) with \(h_i\) in an integer
+interval. The physical integer is
+\(x=C+m\sum_i q^{a_i}h_i\). Partition each interval
+for \(h_i\) into aligned base-\(q\) cylinders.
+The extra fixed digits per block have a geometric
+tail, which gives affine images of sparse exact
+digit boxes on an arbitrarily large fixed
+proportion of the integer mass. That lemma keeps
+all three ordinary estimates in the physical
+variable \(x\) and its genuine reflection. It
+requires the precise two classes modulo \(m\)
+to be units. The structural residues and the
+quotient occupation must still be compatible
+with the desired actual end label.
+
+\section{A true invariant-line obstruction}
+
+Having two macroscopic clean types generate the
+ambient subgroup does not suffice for the
+required pure-window contraction. In base seven,
+use \(S_3\) labels \(F(2)=r=(123), F(3)=s=(12)\),
+and identity elsewhere, with the two tables
+paired by complement. In a target of \(6\)'s put
+a \(4\) at a central position and fix the first
+digit there to zero. The actual label inserted
+between the complementary pieces is \(C=(1,r)\),
+and the borrow enters and leaves with value zero.
+Both free pieces are genuine complementary
+segments of macroscopic length.
+
+Let \(\pi\) be the standard two-dimensional
+representation of \(S_3\), and use \(\Pi=\pi\otimes\pi\).
+For the diagonal subgroup the invariant line
+is generated by
+\(v=(e_1\otimes e_1+e_2\otimes e_2)/\sqrt2\).
+Let \(P=vv^*\) be the projection onto this line.
+The uniform digit averages
+over the two true free segments converge
+exponentially to \(P\), since the diagonal labels
+generate and include the identity. The mean of
+the resulting coefficient tends to
+\[
+       \langle v,P\Pi(C)Pv\rangle
+               =\tfrac12\operatorname{tr}(\pi(r))=-\tfrac12 .
+\]
+After removing the fixed factor \(C\), this is the
+overlap of the invariant lines of two different
+conjugates. Their generated subgroup contains
+\((1,r)\), so there is no common fixed vector in
+this representation. This is a nonprincipal
+coefficient with a nonvanishing mean and hence
+no decaying Gowers norm. Additional \(4\)'s at low
+positions can have genuine identity insertions by
+fixing their first digit to \(4\).
+The example locates the rank issue in the
+retained-window input for nonnormal subgroups.
+
+\paragraph{Finite verification.}
+The companion \path{v268_finite_memory_quotient_carry_replay.py}
+enumerates 638,666 true transfer paths, 3,000
+physical refills of carry boxes with memory, and
+104,750 affine residue identities.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BKM}
+J. Byszewski, J. Konieczny and C. M\"ullner,
+Gowers norms for automatic sequences,
+\emph{Discrete Analysis} (2023), no. 4.
+\url{https://arxiv.org/abs/2002.09509}.
+\bibitem{II}
+Z. Shen, Automatic sequences and the Goldbach problem II, v2.0.2.
+\bibitem{IV}
+Z. Shen, Automatic sequences and the Goldbach problem IV, v1.7.0.
+\bibitem{Boxes}
+Z. Shen, Prescribed digits at the two Chen switching levels,
+research manuscript v169.
+\bibitem{Defects}
+Z. Shen, Two-sided Chen estimates with sparse noncommutative digit defects,
+research manuscript v260 and its arithmetic audit.
+\bibitem{Quotient}
+Z. Shen, Quotient occupation under borrow in the two-sided Chen sieve,
+research manuscript v267.
+\bibitem{Periodic}
+Z. Shen, The periodic quotient of a reflected finite-memory table,
+companion research manuscript v268, \path{v268_periodic_quotient_chen.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,638 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A mixed-base Chen sieve with reflected digit multipliers},pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\conj}{\mathcal C}
+\newcommand{\tm}{\mathsf t}
+\setlength{\emergencystretch}{1.3em}
+\title{A mixed-base Chen sieve with reflected digit multipliers}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A mixed-base digit sieve with a single nonperiodic
+digit-sum phase admits arbitrary bounded digit
+multipliers on both reflected arguments in the
+other bases. The two arguments use one numerical
+shift coordinate per base and per product line.
+The cancellation is uniform over true sparse digit
+boxes. It can therefore be used on each box of the
+same-base carry decomposition before Chen's signed
+inequality is applied. In particular two prescribed
+Thue--Morse values can be combined with either odd
+ternary digit sum modulo four, on either summand,
+for each sufficiently large even target with the
+binary pair in its strict-unit support. The ordinary
+sparse term can use the zero-density and large-sieve
+box proof. Together with the new mixed cancellation
+this gives the result with classical inputs.
+\end{abstract}
+
+\section{Reflected multipliers and the signed inputs}
+
+Write \(s_q\) for the sum of base-\(q\) digits and
+\(d_{q,j}\) for digit \(j\), starting at zero.
+Fix pairwise multiplicatively independent integers
+\(q_1,\ldots,q_k\ge2\) and a fixed even guard \(R\)
+divisible by \(q_1\cdots q_k\). For fixed \(N\) and
+\(0\le x\le N\) set
+\[
+ W_i(x)=
+ \prod_j A_{i,j}\bigl(d_{q_i,j}(x)\bigr)
+          B_{i,j}\bigl(d_{q_i,j}(N-x)\bigr),
+ \qquad |A_{i,j}|,\ |B_{i,j}|\le1 .
+\]
+Here the functions can depend on \(N\) and \(j\).
+Use a fixed word width on \([0,N]\) in each base
+and take factors beyond this width to be one.
+Either product is allowed to be empty.
+Choose \(i_*\), a fixed \(\theta\) such that
+\(\|(q_{i_*}-1)\theta\|>0\), and
+\(\chi(x)\in\{x,N-x\}\). Put
+\[
+ F_N(x)=\e\bigl(\theta s_{q_{i_*}}(\chi(x))\bigr)
+                         \prod_{i\ne i_*}W_i(x).
+\tag{1}
+\]
+There is no extra digit factor in base \(q_{i_*}\)
+in this statement.
+
+Let \(\mathcal R_2,\mathcal R'_2\) and \(Y_0\)
+be the ordered regions and cut of \cite[Theorems
+8.4--8.5]{II}. In particular the first region
+takes \(z\le\varpi_1<Y_0\le\varpi_2\le\varpi_3\)
+and the second \(Y_0\le\varpi_1\le\varpi_2\le\varpi_3\),
+with the actual product cutoff.
+
+\begin{theorem}\label{t:signed}
+There is \(\eta>0\), uniform in the arrays in (1)
+and \(N\), such that the Type I and Type II inputs
+of \cite[\S5]{IV} hold for \(F_N\) with a power saving.
+For every strict class \(c\bmod R\),
+every interval in the original summation range,
+and all the corresponding factorable weights
+supported on squarefree \(d\) prime to \(RN\),
+one has
+\begin{align*}
+ &\left|\sum_d\lambda(d)
+       \sum_{\substack{p<N,\ p\equiv N\ (d)\\
+                        p\equiv c\ (R)}} F_N(N-p)\right|
+       \ll N^{1-\eta},
+ &&\lambda\ \text{\((N^{.495},Y_0)\)-factorable},\\
+ &\left|\sum_d\lambda(d)
+       \sum_{\substack{m\in\mathcal R,\ m\equiv N\ (d)\\
+                        m\equiv c\ (R)}} F_N(m)\right|
+       \ll N^{1-\eta},
+ &&\lambda\ \text{\((N^{.490},1)\)-factorable},\
+                  \mathcal R\in\{\mathcal R_2,\mathcal R'_2\}.
+\end{align*}
+The usual fixed divisor bounds on the weights are
+allowed. The same estimates apply to \(F_N(N-x)\).
+The unweighted sum in a class modulo \(R\) has
+the same power bound. The constants may depend on
+the bases, the guard, the active phase and the fixed
+weight bounds.
+\end{theorem}
+
+\begin{proof}
+We specify the changes in the transfer of
+\cite[\S5, Proposition \texttt{cb:prp:transfer}]{IV}.
+Each Type I row or multiplication line of a Type II
+row has one reference \(X(n)=un+c_0\) in base \(q_i\).
+The other numerical argument is \(N-X(n)\). If a
+row uses both arguments, their slopes are \(u,-u\).
+Keep \(u\) as its one coordinate. For every cut \(D'\)
+the phase of the other argument divided by \(D'\)
+is a translated reflection of \(X(n)/D'\bmod1\).
+Thus its strip discrepancy is bounded by the same
+one-coordinate geometric sums in (D). The condition (S)
+continues to concern only the first line of \(i_*\).
+In particular that line is chosen to be the argument
+of the active phase. The signed orientation of each
+reference is permitted in the original (D) and (S).
+
+\paragraph{Expansion before differencing.}
+Use the original cuts
+\[
+ 1\mid D_i=M_{i,0}\mid\cdots\mid M_{i,b_i}
+          \mid M_i^*\mid Q_i
+\]
+on both physical arguments of a reference. On
+\([D',D'')\) the product in one argument is a
+function of \(\lfloor X(n)/D'\rfloor\bmod(D''/D')\).
+The reflected factor is a function of the corresponding
+word of \(N-X(n)\). Their joint factor has modulus at most
+one. There is also a high block with arguments
+\(\lfloor X(n)/Q_i\rfloor,\lfloor(N-X(n))/Q_i\rfloor\).
+The number of factors is bounded by a constant of the
+old parameters \(k,\mu\), even if the arrays prescribe
+a number of individual digits tending to infinity.
+For each of these block functions \(U\) choose
+\(U_+,U_-\) of modulus one with
+\(U=(U_++U_-)/2\), pointwise. For example a value
+\(re^{it}\) is the average of \(e^{it\pm i\arccos r}\).
+Expand before the first van der Corput inequality.
+On each row we may bound every resulting choice
+uniformly, with coefficients having total absolute
+sum one. Active digit phases already have modulus one.
+The interval is retained as a separate selector.
+
+\paragraph{True comparison on each cut.}
+For \(h_0<H_0\) the numerical changes in the two
+arguments of a line are \(u h_0\) and \(-u h_0\).
+The joint high factor cancels except on the two old
+upper strips, now read on the reference circle in
+two translated positions. On a good row their total
+relative size is \(O(x^{-\zeta}+x^{-\mu})\).
+Keep the original shifts \(K_{\mathfrak s,v}\),
+including the exact multiple of \(D_i\) for the
+first block. The low congruence for a freezing
+direction at \([D',D'')\) is
+\(\kappa u\equiv\delta\bmod D''\) with
+\(|\delta|\le \upsilon D'/5\), or exact divisibility.
+For the second argument it is the same with
+\(-\delta\). The two words at paired cube vertices
+are therefore both equal off the union of two
+strips on the same reference circle. Use this at
+both \(n+\omega\cdot\kappa\) and
+\(n+h_0+\omega\cdot\kappa\).
+This cancels the joint unimodular factor in that
+direction. For the top block of an inactive base
+the centre is zero on every line, so its reflected
+argument has centre zero as well. The directions
+and their number are the old ones. The enlarged
+exceptional set over all cubes and cuts has relative
+size \(O_\mu(x^{-\varrho})\).
+No bound here uses the number of prescribed digits
+inside a block.
+
+On the active first line the surviving word is
+\(W(n)+\omega\cdot\Delta v\) modulo \(P=Q/M^*\)
+and its first difference is
+\(f_c(w)=f(w+c)\overline{f(w)}\),
+\(f(w)=\e(\theta s_{q_{i_*}}(w))\).
+The carry \(c\) is the original two-valued
+\(c_0+\mathbf1[\{X(n)/M^*\}\ge1-\{uh_0/M^*\}]\),
+where \(c_0=\lfloor uh_0/M^*\rfloor\).
+We have made no alteration to that word or its
+faces. Thus the \(2P\)-arc completion costs
+\(O(Px^{-\mu})\), and (S) gives the original bound
+\(O(x^{2\zeta}/P)\) on each residue of \(c_0,c_0+1\).
+The normalized cube average of \(f_c\) is bounded
+in precisely the same way as in the original
+transfer, using
+\[
+ \bbE_c\|f_c\|_{U^j}^{2^j}=\|f\|_{U^{j+1}}^{2^{j+1}}
+\]
+and \cite[Lemma 22.4(a)]{II}. In the shift
+Cauchy--Schwarz step the expanded interval has at
+most \(V+2\overline K+1\) integers. The extra
+\(1/V\) in its normalization is absorbed in the
+old error. The good-row bounds are uniform over all
+multipliers and origins. Bad rows use the unit
+bound. This proves the transfer with a positive
+exponent, and permits a real linear twist on each
+row as before.
+
+\paragraph{Actual arithmetic rows.}
+The harmonic lists, their top denominators and
+the one-base lower denominator have one entry per
+base per product line, just as in (D).
+The scale separation of \cite{RX} covers pairwise
+multiplicatively independent bases. In the Type II
+families \(L=gm_{\rm o}e e'\), the first slopes
+are \(\epsilon_i aRL\) and the other slopes are
+\(\epsilon_i a'RL\), with \(a'=a+gm_{\rm o}s\)
+and the actual congruence \(a\equiv a'\pmod{gm_{\rm o}}\).
+The verification C1--C4 in \cite[\S5]{IV} uses
+these slopes, one-base powers and the coprimality
+of sieve factors to \(R\). It is independent of
+the functions at the vertices. The real phase of a
+product line becomes a real linear phase in the row.
+The usual \((N^{.495},Y_0)\) weight uses the
+original Type I and Type II boxes. In the two
+switched arms take respectively
+\[
+ (a,b)=(\varpi_2,\varpi_1\varpi_3),\qquad
+ (a,b)=(\varpi_1,\varpi_2\varpi_3).
+\]
+Their Perron factors implement the original prime
+order and the condition \(ab\le X\) stays in the
+row. The true progressions are \(ab\equiv N\pmod d\)
+and \(ab\equiv c\pmod R\). Accordingly the
+original factorization \(D_{\rm out}=\min(AX^{-2\varepsilon},D)\),
+\(D_{\rm in}=D/D_{\rm out}\), the short factor bounds
+and the diagonal are the same as in \cite[\S5.6]{IV}.
+The Type I lifting from \(h\) to the multiples \(hj\)
+is also unchanged, because restriction to a real
+congruence changes origins and twists while the
+multipliers themselves remain fixed. The unit-class
+integer estimate is the Type I input at \(m=d=1\).
+This proves all of the claims.
+\end{proof}
+
+\section{A progression identity for two reflected digit sums}
+
+For digit-sum moduli \(m_1,m_2\), a set of allowed
+first digits \(A_0\subseteq\{0,\ldots,q-1\}\), and fixed
+\(M\) prime to \(q\,m_1m_2\), let \(D_r(N)\) count the
+\(0<x<N\) with \(x\bmod q\in A_0\), prescribed
+\(s_q(x)\bmod m_1,s_q(N-x)\bmod m_2\) and \(x\equiv r\pmod M\).
+Let \(D(N)\) be the count without the last condition.
+
+\begin{lemma}\label{l:progression}
+There is \(\eta_0>0\) such that uniformly in \(N\)
+and \(r\),
+\[
+             D_r(N)=D(N)/M+O(N^{1-\eta_0}).
+\tag{2}
+\]
+\end{lemma}
+
+\begin{proof}
+Expand the two digit conditions and the progression.
+In a nonzero progression character \(h\bmod M\)
+put \(z_j=\e(\theta_1-\theta_2+hq^j/M)\), with
+\(\theta_i\in m_i^{-1}\Z\).
+The \(z_j\) range over a fixed set not containing one.
+For the true carries \(b,b'\), first digit \(a\)
+and target digit \(N_j\), the second digit is
+\(N_j+qb'-b-a\). The normalized transfer entry is
+\[
+ \frac{\e(\theta_2(N_j+qb'-b))}{q}
+        \sum_{a\in I(N_j;b,b')} z_j^a,
+\tag{3}
+\]
+where \(I(N_j;b,b')\) is the interval of admissible
+first digits. Its two intervals for a fixed \(b\)
+partition all \(q\) choices. For \(q\ge3\) at least
+one interval has length at least two. The compact
+finite set of phases then gives a strict loss
+\(\delta>0\) in the absolute row sum. For \(q=2\)
+one row of each digit may split into singleton
+transitions with weight \(1/2\) in absolute value.
+The other row has a two-digit interval and a
+fixed loss \(\delta\). An unrestricted row followed
+by any next digit puts weight \(1/2\) into a row
+with this loss. Thus each two positions contract
+by at least \(\delta/2\). The least significant
+digit selector and the fixed true carries \(b_0=b_K=0\)
+preserve the estimate. These endpoints enforce
+\(0\le x\le N\); deleting the two endpoints of
+that interval costs \(O(1)\).
+The zero progression character gives \(D(N)/M\),
+and all other characters contribute \(O(N^{1-\eta_0})\).
+\end{proof}
+
+\section{The ordinary signed mass with an extra unit guard}
+
+We record the fixed-progression version of the B3
+inputs needed here. We specialize the binary base
+and the sign conditions to avoid extraneous local
+compatibility notation. Write
+\(\tm(x)=(-1)^{s_2(x)}\), \(I_{\sigma,\tau}(x)=
+\mathbf1[\tm(x)=\sigma,\tm(N-x)=\tau]\), and put
+\[
+ D(N)=\#\{0<x<N:\ x,N-x\ \text{odd},\
+                            I_{\sigma,\tau}(x)=1\}.
+\]
+Let \(r\bmod6\) satisfy \((r(N-r),6)=1\).
+Use the corresponding class of the prime \(p\)
+and the reflected class of each switched product.
+The modulus \(d\) of the signed sieve is prime
+to \(6N\).
+
+\begin{proposition}\label{p:ordinary}
+In the dense branch of B3, the signed mass of
+\(I_{\sigma,\tau}\) restricted to \(p\equiv r\bmod6\)
+has the original main term with mass
+\[
+          X=(1+o(1))\frac{3D_r(N)}{\log N},
+ \qquad D_r(N)=\#\{0<x<N:I_{\sigma,\tau}(x)=1,\
+                                             x\equiv r\bmod6\}.
+\tag{4}
+\]
+The other two masses are \((I_3(v)+o(1))X\) and
+\((I'_3+o(1))X\), with the signed error
+\(o(X/\log N)\).
+For the sparse branch the same assertion holds
+in each retained B3 box \(w\), using its own
+\(D_{w,r}\) and its own indicator. These are
+assertions for the remainders with the original
+factorable weights before the Chen inequality.
+\end{proposition}
+
+\begin{proof}
+In the dense case keep the same band and anchor,
+and insert the fixed congruence on \(x\) by three
+linear additive twists modulo 3 in the digital
+terms. The original Type I and II row estimates
+are uniform in the real linear twists. The
+ordinary principal terms and their Bombieri--Vinogradov
+remainders use the fixed reduced class modulo 6
+instead of modulo 2, composed with \(d\).
+The switched ordinary terms use the same short
+relative-interval decomposition into their two
+prime products. The primes dividing 3 are outside
+the chosen unit classes, and \(d\) is restricted to
+\((d,6N)=1\). This is the guard version of the
+ordinary terms in \cite[\S5]{IV}.
+The two binary marginals have density \(1/4\)
+in the dense branch by the integer estimate of B3.
+By (2) their density in the chosen class of odd
+splits is \(1/4+o(1)\). As \(6/\varphi(6)=3\),
+the three ordinary masses have (4).
+
+In a retained sparse B3 box the carry vector is
+constant. Hence \(I_{\sigma,\tau}\) there is the
+single binary digit sum condition \(s_2(x)\equiv
+a_w\bmod2\). Adopt the proof of the digit-box
+theorem in \cite[\S3, \texttt{ts:sec:boxes}]{IV},
+with its \(Q_0=2^\ell\), \(U\), \(H=N/U\) and
+\(k_H\). The exact modification is to include the
+class \(r\bmod3\) in the weight before its
+circle decomposition. In the nonperiodic binary
+term this adds a finite linear Fourier shift.
+The \(L^1\) norm of the box transform and the
+uniform digit-sum phase bound are preserved.
+In the periodic term expand the class as
+\(\frac13\sum_{h=0}^2\e(h(x-r)/3)\), so each
+arc splitting is applied to \(w(x)\e(hx/3)\).
+The centre \(a/R_1=h/3\), with \(a/R_1\)
+reduced, leaves the same
+\[
+ W_{c_1}(t)=Q_0
+       \sum_{y\in w,\ y\equiv c_1\bmod Q_0}k_H(t-y).
+\]
+Adding the three matching contributions gives
+\[
+ M_{w,r}(x)=\tfrac12\,\mathbf1[x\equiv r\bmod3]\,
+                                      W_{x\bmod Q_0}(x).
+\tag{5}
+\]
+For each nonmatching centre the difference
+\(h/3-a/R_1\ne0\bmod1\) has a denominator
+\(R_1/3\le r'\le3R_1\) prime to 2.
+The old middle-cylinder bound uses
+\(E(2^\ell(h/3-a/R_1))\). For each \(h\)
+the change of fractions is injective, and
+multiplication by \(2^\ell\) preserves the
+reduced prime-to-two denominators. Thus the old
+small-denominator bound is used up to \(3(\log N)^B\)
+and the large-denominator bound on the same
+boundedly shifted dyads. Their inequalities
+still hold after shrinking the fixed density
+threshold of prescribed digits. The arc
+minor bound uses the same convergents and the
+same \(L^1\) norm. In the nonmatching, nonprincipal
+short sums keep the old twisted estimate and
+restrict to \(d\) prime to 3, in addition to the
+old restrictions.
+
+For (5) the reduced classes are now modulo \(3Q_0\).
+The original ordinary short-modulus calculation
+allows a fixed prime-to-base factor in this
+modulus. Its character expansion uses the
+primitive conductor dividing \(3Q_0d\), and the
+size bound for the modulus retains its strict
+margin. The principal terms on the three
+physical intervals consequently have the
+same integrals of \(W_{c_1}\), with
+\(\varphi(3Q_0)\) in the divisor.
+Explicitly the prime mass is
+\[
+ \frac{1+o(1)}{2\varphi(3Q_0)\log N}
+       \sum_{c_1\bmod Q_0} Q_0\,\#(w\cap(c_1+Q_0\Z))
+      =(1+o(1))\frac{\#w}{2\log N}.
+\]
+Here the boxes fix the lowest binary digit
+and both true legs are odd.
+The same constant applies to the ratios
+of the two product arms.
+On independent free binary digits the four
+Fourier constants with nonzero progression frequency for
+\(x\bmod3,s_2(x)\bmod2\) have modulus at most
+\(\sqrt3/2\), and the pure parity harmonic is zero
+on each free digit. In particular
+\(D_{w,r}=\#w/6+O(\#w e^{-cK})\).
+This gives \(X_w=(1+o(1))3D_{w,r}/\log N\).
+This version of the sparse proof uses Dirichlet GRH \cite{GRH}
+through \cite[\texttt{ts:prp:short} and \texttt{ts:lmm:A}]{IV}, including on the
+primitive conductors which contain the fixed
+factor 3. No extension of that bound's range
+is required. All other original weighted errors
+are \(O(\#w(\log N)^{-4})\) with the same
+uniformity in the box. This proves the proposition.
+\end{proof}
+
+\paragraph{Classical short-modulus and coprime-arc inputs.}
+The sparse proof just given also works with the
+estimates of \cite[\S\S3--5]{ClassicalBoxes}.
+For the nonperiodic binary term use its box Fourier
+norm before adding the fixed twist \(h/3\).
+The one-track input is uniform in the resulting
+real additive frequency. The minor-arc estimate
+also uses the unchanged box Fourier norm.
+
+On a nonmatching arc the arithmetic operand has
+phase \(a/R_1\) and class \(c_1\bmod Q_0\), or
+phase \(-a/R_1\) and class \(N-c_1\bmod Q_0\)
+in a switched arm. The added \(h/3\) appears in
+the kernel, giving phase \(h/3-a/R_1\) there.
+Thus the signed bound in \cite[(6)]{ClassicalBoxes},
+whose small conductors use zero density and whose
+large conductors use the large sieve, is applied
+at the original arithmetic phase. It still allows
+the restriction of the sieve weights to
+\((d,6N)=1\). The cylinder estimate (8) of that work
+takes the digital denominator between \(R_1/3\)
+and \(3R_1\) exactly as above. Its exponent margins
+are unaffected by this fixed change in the dyads.
+
+For the matching contribution retain (5) as a real
+class modulo \(3Q_0\). Invoke \cite[Theorem 1]{Short}
+with \(q=2,G=3\) and \(M=3Q_0\), for example with
+\(\alpha=2\cdot10^{-4}\) and \(\xi=2\epsilon\).
+Then \(M\le N^\alpha\), \(\alpha+\xi<.005\), and
+the reference length \(H=N^{1-\epsilon}\) and its
+actual subintervals satisfy that theorem's bounds.
+It gives the weighted short distribution in the
+prime arm and each of the two ordered product arms
+before taking the sieve inequality. Use its \(d=1\)
+case and the original ordinary product main terms
+of \cite[\S\S4--5]{ClassicalBoxes} in the corresponding
+classes. Partial summation against \(W_{c_1}\)
+then yields precisely the masses in (4).
+This proves Proposition~\ref{p:ordinary} with
+classical short-modulus inputs throughout.
+
+\section{Two binary labels and a ternary label}
+
+For \(b\in\{1,3\}\) and either choice \(u(x)=x\) or
+\(u(x)=N-x\), require \(s_3(u(p))\equiv b\bmod4\)
+in addition to \(\tm(p)=\sigma,\tm(N-p)=\tau\).
+Let \(\mathcal N^{b,u}_{\sigma,\tau}(N)\) count these
+primes \(p\) with \(\Omega(N-p)\le2\). Set
+\(\nu_N=\#\{r\bmod 3:3\nmid r(N-r)\}\).
+
+\begin{theorem}\label{t:main}
+One has
+\[
+ \mathcal N^{b,u}_{\sigma,\tau}(N)\ge
+ (\Phi_2-o(1))v e^{-\gamma}
+ \mathfrak S_6(N)\frac{\nu_ND(N)}{2\log^2N}.
+\tag{6}
+\]
+Here \(\Phi_2\) and \(v\) have their original Chen values.
+The bound holds for all sufficiently large even \(N\).
+For any such \(N\) other than \(2^j\), all four binary
+sign pairs occur, with both odd ternary classes.
+At \(N=2^j\) the pairs with
+\(\sigma\tau=(-1)^{j+1}\) have the same conclusion.
+The proof uses classical inputs in both branches.
+\end{theorem}
+
+\begin{proof}
+In each fixed strict unit class modulo 6,
+\(s_3(u)\equiv u\equiv1\bmod2\).
+Thus the ternary indicator there is
+\[
+ \tfrac12+\tfrac14\sum_{h\in\{1,3\}}
+                \e\!\left(\frac{h(s_3(u)-b)}{4}\right).
+\tag{7}
+\]
+For the signed arrays on such a class multiply
+the binary indicator, and also the box indicator
+when using a box, by (7). Expand the binary
+indicator into its four phases. In the sparse case
+it is equally possible to use the single parity on
+the prime. Each remaining odd ternary term uses
+Theorem~\ref{t:signed} with the one active leg of
+base 3. Both binary phases and an arbitrary box
+selector are inactive base-2 multipliers.
+The errors are genuine estimates for the prime arm
+and for each switched product arm, with the same
+\(r\bmod6\), endpoints and sieve weight.
+The estimates are taken for \emph{each} binary box
+before summing disjoint boxes. No claim about the
+sign of the discarded part of the original
+signed sum is needed.
+
+In the dense case the remaining term is half the
+ordinary mass of Proposition~\ref{p:ordinary}.
+In the sparse case first choose the B3 discard
+tolerance \(\delta'>0\), then shrink its sparse
+box threshold \(\rho_0\) to be below \(\eta/4\)
+from Theorem~\ref{t:signed}. This order is possible
+because the mixed estimates did not use the number
+of fixed positions. A retained box has
+\(\#w\ge N^{1-\rho_0}\), so \(O(N^{1-\eta})\)
+is \(o(D_{w,r}/\log^2N)\) uniformly.
+Use the original B3 choice of the dense threshold
+after this change. The B3 carry records leave
+at most \(\delta'N\) of the binary witnesses
+outside the retained boxes. In every retained box
+keep the same strict classes and apply Chen's
+inequality from \cite[Proposition 4.5]{II}
+to its actual nonnegative weight (7) times the
+binary and box indicators. Its mass is half
+the old ordinary mass, the signed ratios are
+the same, and the local sieve product deletes 6
+and the primes dividing \(N\).
+The \(O(N^{1-1/v}+N^{.490/2})\) exceptional
+count on a box is smaller than its main scale
+by the B3 choice of \(\rho_0\).
+The resulting lower bound is
+\[
+ (\Phi_2-o(1))v e^{-\gamma}
+      \mathfrak S_6(N)\frac{3D_{w,r}}{2\log^2N}.
+\]
+Its dense version has \(D_r(N)\) in place of
+\(D_{w,r}\).
+Sum the disjoint boxes and unit classes.
+By (2) the total strict-clause binary count is
+\(\nu_ND(N)/3+O(N^{1-\eta_0})\).
+The omitted binary witnesses contribute at most
+\(\delta'N\); B3 gives \(D(N)=0\) or \(D(N)\gg N\).
+Let \(\delta'\) be arbitrarily small to obtain (6).
+
+For the binary support use the carry dichotomy of
+\cite[\S3]{IV}. At a power \(N=2^j\), any odd
+pair satisfies
+\(s_2(N-x)=j-s_2(x-1)=j+1-s_2(x)\),
+so exactly the stated product signs are eligible.
+For those pairs the condition on \(N-p\) follows
+from the single binary sign on \(p\) in every strict
+class. Fourier expansion of that sign and the
+ternary condition leaves only the positive constant
+\(1/4\) and terms with a designated nonperiodic phase
+on one leg.
+The fixed-guard positive assembly of \cite[\S5]{IV}
+with \(R=6\) gives (6) here from
+Theorem~\ref{t:signed} and the ordinary class
+main term. Indeed \(D(N)=N/4\) at these pairs for
+\(j\ge2\). This step needs no growing class modulus.
+The ternary requirement adds no further zero
+to the strict main term. Indeed (2) and
+Theorem~\ref{t:signed} at \(m=d=1\) give the
+integer count for the three labels as
+\(\nu_ND(N)/6+O(N^{1-c})\) for some \(c>0\).
+The other even ternary residues are excluded in
+the unit model by parity.
+\end{proof}
+
+Theorem~\ref{t:signed} is a transfer for two
+reflected digit multipliers in any passive base.
+Theorem~\ref{t:main} uses this with a separate
+single-leg phase that supplies the power saving.
+The case in which every available active base
+has two potentially resonant legs requires a new
+window condition. It is outside these claims.
+The common-variable prime estimates of \cite{DMR}
+and the digit restrictions in nonparallel
+linear forms in \cite{Menon} give literature
+comparisons for the active phase. Here the
+reflected target is fixed and the two
+ordered Chen product regions are kept throughout.
+
+\begin{thebibliography}{9}
+\bibitem{II}
+Z. Shen, Automatic sequences and the Goldbach problem II.
+Chen's theorem, v2.0.2.
+\bibitem{IV}
+Z. Shen, Automatic sequences and the Goldbach problem IV.
+Chen's theorem with two-sided conditions, v1.7.0.
+\bibitem{RX}
+RX1, The noncoprime-base extension of Article IV,
+research note, 6 December 2026.
+\bibitem{ClassicalBoxes}
+Prescribed digits at the two Chen switching levels,
+research record v1.69.
+\bibitem{Short}
+A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve,
+research record v1.66.
+\bibitem{DMR}
+M. Drmota, C. Mauduit and J. Rivat,
+Prime numbers in two bases, Duke Math. J. 169 (2020).
+\href{https://doi.org/10.1215/00127094-2019-0083}{DOI}.
+\bibitem{GRH}
+L. Alp\"oge and Claude, formal proof of the Riemann
+hypothesis and Dirichlet GRH, 2026.
+\href{https://alpo.ge/remark.pdf}{Announcement} and
+\href{https://mrubinst.github.io/grh-lean-verification/}{independent verification}.
+\bibitem{Menon}
+S. Menon, Gowers uniformity of primes with sum-of-digits
+restrictions, \url{https://arxiv.org/abs/2611.37382}.
+\end{thebibliography}
+\end{document}

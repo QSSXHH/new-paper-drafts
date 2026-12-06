@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ordered Haar products in reflected digit runs},pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tv}{\mathrm{TV}}
+\setlength{\emergencystretch}{1.7em}
+\title{Ordered Haar products in reflected digit runs}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct genuine finite-memory digit boxes in which three
+different complementary subgroups give full support on an
+eighteen-element group while their ordered Haar averages remain
+nonuniform. An exact overlap of the invariant lines gives the
+remaining coefficient for any number of true insertions. A
+relative perturbation estimate survives finite free runs and
+fixed arithmetic residue conditions. Changing one actual
+digit choice produces a different insertion for which the
+Haar sandwich is exactly uniform on its coset. This separates
+support, per-switch decay, and exact cancellation in
+two-sided digital weights.
+\end{abstract}
+
+\section{True reflected boxes with memory}
+
+Work in base \(7\) and write \(r=(123)\), \(s=(12)\) in \(S_3\).
+Put \(a_2=r\), \(a_3=s\), and \(a_j=1\) at the remaining digits.
+The two tables, in order from most to least significant digit,
+are
+\[
+ F(h,d)=
+ \begin{cases}
+  a_d,&h\ne6,\\
+  1,&h=6,
+ \end{cases}
+ \qquad
+ F^{\vee}(h,d)=F(6-h,6-d).
+\tag{1}
+\]
+The new state is \(d\). Both physical readings start from their
+own true high zero. The first table reads a \(2\) differently
+at high states \(0\) and \(6\), and the second reads a \(4\)
+differently at high states \(1\) and \(0\).
+A change of state coordinates that made either table
+digit-only would have to be constant across states,
+since digit \(0\) emits the identity and resets from every
+state. The two different outputs just exhibited then
+remain different.
+
+Write \(G=S_3^2\) and \(D=\diag S_3\).
+Take a target \(N\) with \(K\) digits, all equal to \(6\) except
+for \(m\) separated clusters of \(4\)'s of lengths \(t_i\).
+Set the top and bottom digits of \(x\) equal to \(1\), at
+target digits \(6\). On the immediate high and low neighbours
+of each cluster prescribe respectively \(1\) and \(0\) for
+\(x\). Leave \(\ell_0,\ldots,\ell_m\) other digits free,
+one interval between successive prescribed parts, with each
+\(\ell_j\) sufficiently large. Inside cluster \(i\) take all
+digits of \(x\) equal to \(0\).
+All along this box the actual subtraction \(y=N-x\) has
+borrow zero. The top and bottom second-leg digits are \(5\).
+In particular, \(x,y\) are units modulo \(7\) and are
+bounded below by fixed positive multiples of \(N\).
+
+The paired group product on the true box is exactly
+\[
+  (g_0,g_0) C^{t_1}(g_1,g_1) C^{t_2}\cdots
+                  C^{t_m}(g_m,g_m),
+  \qquad C=(1,r).
+\tag{2}
+\]
+Indeed, away from the clusters the states and digits are
+complementary, and the two labels there are equal.
+The high guard \((1,5)\) and low guard \((0,6)\)
+emit the identity. The effective second high state at the
+first digit of a cluster is \(1\), and at the later digits
+it is \(2\). Every such digit emits \(C\). The first
+physical pair, read from the double high zero, emits the
+identity as well. These facts also account for the terminal
+state and the transitions across the collars. The integers
+\(g_j\) in (2) are the label products of the individual free
+words, with their actual high states.
+
+Fix a modulus \(W\) coprime to \(7\). We may require the integer
+of each free word to take any specified residue modulo \(W\).
+An overall residue \(x\equiv a\bmod W\) can be imposed
+by choosing one of these residues, since its physical
+coefficient is a power of \(7\).
+For \(m=2\) and \(t_1,t_2\equiv1\bmod3\), one has
+\(N\equiv2\bmod3\). With \(W=6\), the choice \(x\equiv1\bmod6\)
+makes both legs odd and prime to \(3\). The strict unit
+condition modulo \(7\) already holds.
+
+\begin{lemma}\label{lem:digits}
+In each free interval of length \(\ell\), the group product
+of a uniform word conditioned on any fixed residue modulo
+\(W\) has total variation distance \(O_W(\theta_W^\ell)\)
+from Haar measure on \(S_3\), with \(\theta_W<1\).
+This is uniform in the actual high digit. Conditioning also
+on a specified terminal digit preserves the bound.
+\end{lemma}
+
+\begin{proof}
+Track the last digit, current group product and residue of
+the word read so far. The transition updates the residue
+by \(b\mapsto7b+d\). The uniform law on all three
+coordinates is stationary, since for each possible \(d\)
+multiplication in the group and the residue update are
+bijections, and \(d\) is the new state.
+
+From any high state, digit \(0\) resets with identity output.
+The root words \(20\) and \(30\) generate every element with
+bounded length. After these words put a low piece with
+digits \(0,1\), ending in \(0\). The digits \(1\) at positions
+in one exponent class modulo the multiplicative order of
+\(7\) modulo \(W\) each change the residue by the same unit.
+Taking up to \(W-1\) such positions attains every residue
+without changing the group output. For \(W=1\) the residue
+piece can be all zero. The initial reset, the root words
+and the residue piece can be given one common fixed length,
+using zeros, with the root words padded at their high end.
+Consequently, some fixed power of the finite transition
+kernel dominates a positive multiple of the uniform law
+on state \(0\), arbitrary group and arbitrary residue.
+The resulting variation contraction gives exponential
+mixing. The conditioned events have limiting probability
+\(1/W\), or \(1/(7W)\) when a terminal digit is also fixed.
+\end{proof}
+
+\section{Support and the exact remaining coefficient}
+
+Let
+\[
+ J=\{(a,b)\in G:\sgn(a)=\sgn(b)\}.
+\]
+It is a group of order \(18\). For independent Haar
+\(g_0,\ldots,g_m\in S_3\), denote by \((A,B)\) the product in
+(2). Let \(\epsilon_i=\sgn(g_i\cdots g_m)\).
+The change of variables from the \(g_j\)'s to successive
+suffix products is a bijection on \(S_3^{m+1}\). It follows
+that \(A\) is Haar and the \(\epsilon_i\)'s are independent
+fair signs, independent of \(A\). Moving the rotations in
+the second track past the successive suffix products gives
+\[
+                         A^{-1}B=r^{\sum_{i=1}^m t_i\epsilon_i}.
+\tag{3}
+\]
+If all \(3\nmid t_i\), this exponent has the same law
+modulo \(3\) as the sum of \(m\) fair signs. Its probabilities
+are
+\[
+ \Pr(A^{-1}B=1)=\frac{1+2(-1/2)^m}{3},
+ \qquad
+ \Pr(A^{-1}B=r)=\Pr(A^{-1}B=r^2)
+                 =\frac{1-(-1/2)^m}{3}.
+\tag{4}
+\]
+This follows by taking the two nontrivial Fourier
+coefficients on \(C_3\), each of which equals \((-1/2)^m\).
+For \(m=2\), the probabilities are \(1/2,1/4,1/4\).
+Every element of \(J\) already has positive probability
+at \(m=2\), so full support coexists with unequal weights.
+In the actual finite boxes all these elements occur
+once each free length is sufficiently large
+depending on \(W\), because Lemma~\ref{lem:digits} gives
+positive mass to each \(g_j\) on each prescribed residue.
+
+Here is the coefficient that sees the difference from Haar.
+Let \(V\) be the real standard representation of \(S_3\),
+let \(\pi\) denote its action, and put
+\(\Pi=\pi\otimes\pi\). In \(V\otimes V\) let
+\[
+       v=\frac{e_1\otimes e_1+e_2\otimes e_2}{\sqrt2},
+       \qquad P=vv^* .
+\]
+The \(D\)-fixed space is the line of \(v\). It follows
+either by identifying \(V\otimes V\) with
+\(\operatorname{End}(V)\) or by averaging over the group.
+For \(j=1,2\),
+\[
+              \langle v,\Pi(C^j)v\rangle
+                      =\tfrac12\operatorname{tr}\pi(r^j)
+                      =-\tfrac12 .
+\tag{5}
+\]
+The only possible \(J\)-fixed line would be the \(D\)-fixed
+line, and \(C\) rotates it to a different line. Thus (5) contributes to a
+coefficient with zero Haar average on \(J\). After moving
+all the \(C\)'s to one end, (5) is the overlap for successive
+conjugated invariant lines. The three conjugates
+\(D,C^{-1}DC,C^{-2}DC^2\) are distinct and generate \(J\).
+Indeed, conjugating the diagonal transposition gives an
+additional nontrivial pure rotation, and together with
+\(D\) this gives the whole group of order \(18\).
+
+\begin{theorem}\label{thm:finite}
+Fix \(W\) coprime to \(7\). For the actual box of Section 1,
+conditionally on arbitrary residues of its free words
+modulo \(W\), let \(M_j\) be the mean of \(\Pi(g_j,g_j)\).
+For all \(3\nmid t_i\) and all \(\ell_j\) larger than a
+fixed constant depending on \(W\),
+\[
+\begin{split}
+ a&=\langle v,M_0\Pi(C^{t_1})M_1\cdots
+                        \Pi(C^{t_m})M_m v\rangle,\\
+ \sgn(a)&=(-1)^m,\qquad
+ |a|=2^{-m}
+      \exp\!\left(O_W\left(\sum_{j=0}^{m}\theta_W^{\ell_j}\right)\right).
+\end{split}
+\tag{6}
+\]
+The constants are uniform in \(m\), the clusters, and the
+chosen residues. If \(m+\sum_i t_i=o(K)\), the coefficient
+on this true box, extended by zero to \(\Z/7^K\Z\),
+has \(U^k\)-norm at least \(7^{-o(K)}\) for every fixed
+\(k\ge2\).
+\end{theorem}
+
+\begin{proof}
+Because each diagonal label fixes \(v\),
+\(M_j=P+E_j\) with \(E_jP=PE_j=0\).
+Lemma~\ref{lem:digits} yields
+\(\eta_j:=\|E_j\|\ll_W\theta_W^{\ell_j}\).
+Increase the fixed lower length until all
+\(\eta_j\le1/32\). In the ordered product, follow a
+row vector \(a_j v^*+b_j^*\) just after a factor \(M_j\),
+with \(b_j\perp v\). The initial values have
+\(a_0=1\), \(b_0=0\).
+Writing \(U_i=\Pi(C^{t_i})\), the next scalar part is
+\(-a_j/2+b_j^*U_{j+1}v\), while the orthogonal part
+has norm at most \(\eta_{j+1}(|a_j|+\|b_j\|)\).
+Hence the cone \(\|b_j\|\le |a_j|/8\) is preserved
+and \(\|b_{j+1}\|/|a_{j+1}|\le3\eta_{j+1}\).
+The sign flips at every step and the absolute scalar
+ratio is \(1/2+O(\eta_j)\). Multiplying the ratios
+proves (6).
+
+The box fixes \(\sum_i t_i+O(m+1)\) digits.
+Each residue class deletes at most a fixed factor of
+its free-word count for the lengths under consideration.
+The relative size of the box in \([0,7^K)\) is therefore
+at least \(7^{-\sum_i t_i-O_W(m+1)}\).
+On this box the free words are independent after
+conditioning on their individual residues. Consequently
+the absolute mean of the zero extension is its box density
+times \(|a|\). Monotonicity of the Gowers norms bounds
+\(U^k\) from below by this mean.
+\end{proof}
+
+The two tracks can be augmented by their own digit sums
+modulo \(3\). The complementary joint periodic factor is
+\((d,-d)\) at digit \(d\), since \(7\equiv1\bmod3\).
+It gives an actual cyclic quotient of order \(3\).
+All three cyclic values occur on root words of neutral
+\(S_3\) output, using digit \(1\) and a following \(0\).
+Each true free residue fixes this periodic factor and
+leaves (2)--(6) valid on the \(S_3\) coordinates.
+
+\section{An insertion with exact Haar cancellation}
+
+For the same target digit \(4\), switch the choice of
+\(x\) to \(1\) and keep both guards. The actual \(y\) digit is
+\(3\), and the insertion is \(S=(1,s)\). More generally an
+odd cluster with every \(x\) digit equal to \(1\) emits \(S\).
+If \(u_D\) is Haar measure on \(D\), the ordered product
+\(u_D*\delta_S*u_D\) is exactly Haar on the odd coset of \(J\).
+Indeed \(A^{-1}B\) is a uniformly conjugated transposition
+independent of \(A\), by the same suffix-product argument
+as in (3). Consequently any chain with at least one such
+factor and with the other fixed insertions and diagonal
+Haar factors supported in the relevant parity cosets is
+already uniform on its final coset. On \(V\otimes V\)
+the local identity is \(P\Pi(S)P=0\).
+
+This case also gives exponential cancellation for the
+genuine two adjacent finite free words on fixed residues.
+When \(M_-,M_+\) are their exact means,
+\[
+ \|M_-\Pi(S)M_+\|
+ \ \le\ \|E_-\|+\|E_+\|+\|E_-\|\|E_+\|
+ \ \ll_W\ \theta_W^{\ell_-}+\theta_W^{\ell_+}.
+\tag{7}
+\]
+Thus two long pieces have a different effect according
+to their actual insertion even when both pairs of
+conjugated groups generate \(J\).
+
+For perspective, for any finite sequence of subgroup Haar
+projections \(P_i\), restricted to the orthogonal complement
+of the invariant space of the generated subgroup,
+\(\|P_1\cdots P_b\|<1\). Equality in norms along a unit
+norm maximizing vector would require each projection to fix
+that same vector, which would put it in the common fixed
+space. This compact finite-dimensional observation underlies
+the cyclic alternating projection theorem of \cite{Halperin}.
+The distinction in (6)--(7) is between a nonzero contraction
+at each junction and an actual zero product. The
+single-component Gowers results for efficient group
+extensions in \cite[Theorem 5.8]{BKM} apply inside a
+homogeneous run after keeping the true state. The physical
+examples above concern the ordered combination of such
+runs and the obstruction after freezing the true
+insertions. Their Gowers lower bound is on the
+prescribed digital box and its zero extension.
+
+\section{A fixed contraction when the middle digit is free}
+
+\begin{proposition}\label{prop:free}
+Fix a cube order \(k\ge2\).
+In an unfrozen reflected target word, any disjoint
+occurrence of \(6^L4\,6^L\), for a sufficiently large
+fixed \(L=L(k)\), gives a strict factor \(1-\delta_k\)
+in the actual carry and memory cube mass, for each
+nontrivial irreducible component of \(S_3^2\).
+The factor is uniform over the true endpoint data.
+\end{proposition}
+
+\begin{proof}
+In the usual cube transfer the lower incoming states
+at a vertex are its cube carry \(\kappa\in[0,k]\)
+and its subtraction borrow \(\beta\in\{0,1\}\).
+Prescribe all base and direction digits in the lowest
+\(h\) slots to be zero, where \(7^h-1>k+1\).
+At that vertex the first word is \(\kappa\), and its
+actual complement there is \(7^h-1-\kappa-\beta\).
+Thus both outgoing states are zero. Above these
+slots use a common guard \(x=0,y=6\). It
+emits the identity and fixes the true state from which
+the bottom shield is read. A top guard \(x=0,y=6\)
+emits the identity from any high state. The guard
+immediately above the central \(4\) is \(x=1,y=5\).
+
+First consider any component other than the two
+characters \(\mathbf 1\otimes\mathbf 1\) and
+\(\sgn\otimes\sgn\).
+At the central \(4\) choose \(x=1,y=3\) and prescribe
+\(x=0,y=6\) immediately below it.
+On each side between the guards there is a pure
+complementary block with root histories \((0,6)\).
+It has the efficient table \(F\) with label group \(D\)
+and full uniform subgroup. Indeed, the zero reset and
+the root words \(20,30\) give every root label in every
+large width. At any fixed endpoint \(t\), the two suffixes
+\(0t,1t\) give the same label and have numerical difference
+\(7\), which verifies the required prime-to-\(7\) condition.
+By \cite[Corollary 6.12]{BKM}, for each of the two pure
+blocks we can take one fixed-width zero-carry root loop
+of each label in \(D^{\{0,1\}^k}\).
+All these choices finish at the same carry and true
+lower histories. The central label is \(S\) at every
+vertex. In their selected average the tensor projection
+onto the diagonal-fixed spaces occurs on both sides of
+the central operator. For inequivalent single-leg
+representations the diagonal-fixed space is zero.
+For the standard pair the sandwich vanishes
+by \(P\Pi(S)P=0\). The selected average is thus zero
+in all the asserted components.
+
+For \(\sgn\otimes\sgn\), keep the same upper guards
+and fix the upper free block to zero on the first leg.
+Let \(j\) be the number of slots just below the
+central position and above the common lower guard,
+so \(7^j>k\).
+Use base and direction words on these slots
+equal to \((0,0,\ldots,0)\) in the first path
+and \((7^j-k,1,\ldots,1)\) in the second.
+The latter gives exactly one carry into the central
+slot at the vertex \(1^k\). Set the free
+base and direction digits at the central slot to zero.
+The central first digits are all \(0\) in the first
+path, and only the apex changes to \(1\) in the
+second path. This changes the apex label from \(C\) to \(S\).
+All other labels on the variable lower slots are
+diagonal. At the highest of them the two effective
+high states are \(a\) and \(2+a\) for \(a=0,1\).
+Both gates there are open, and the memory is then
+actually complementary. The lower guard synchronizes
+these two paths before the shield. The paths end with the
+same carry and lower histories, with opposite signs on
+the cube. Their selected average is zero as well.
+
+The selected paths in each case have a fixed positive
+fraction of all digit choices in a fixed width.
+Group them at their common true exit. Their sum vanishes
+for every input state vector, and the other paths are
+nonexpanding in the cube mass norm. This is the
+same-exit argument of \cite[Lemma 4.11]{IV}. Iteration
+over disjoint occurrences gives the claimed factors.
+\end{proof}
+
+One can append the true cyclic labels modulo \(3\) to
+the two legs in this proof. For the selected paths both
+full-window integers at each vertex are affine in the
+base and the direction words, up to the fixed incoming
+carry and borrow there. The full upper carries and
+borrows are zero. Their alternating sums therefore
+depend only on the incoming data. All cyclic character
+factors are common to the selected paths, so the same
+loss holds in the nontrivial \(S_3^2\) components.
+Pure cyclic characters retain the actual residue model.
+The generic finite-memory mixing-window theorem of
+\cite[Theorem 4.41]{IV} already supplies a bound for
+unfrozen inputs. Proposition~\ref{prop:free} identifies
+the local difference between the two actual insertions
+and the effect of fixing all of the rotating ones.
+
+\begin{thebibliography}{9}
+\bibitem{BKM}
+J. Byszewski, J. Konieczny, and C. M\"ullner,
+\emph{Gowers norms for automatic sequences}.
+\href{https://arxiv.org/abs/2002.09509}{arXiv:2002.09509}.
+
+\bibitem{Halperin}
+I. Halperin, The product of projection operators.
+\emph{Acta Sci. Math. (Szeged)} \textbf{23} (1962), 96--99.
+\href{https://acta.bibl.u-szeged.hu/13958/}{Original paper}.
+
+\bibitem{IV}
+\emph{Goldbach problems for automatic sequences IV:
+Chen's theorem with conditions on both summands},
+working version 1.7.0, 2026.
+\end{thebibliography}
+\end{document}

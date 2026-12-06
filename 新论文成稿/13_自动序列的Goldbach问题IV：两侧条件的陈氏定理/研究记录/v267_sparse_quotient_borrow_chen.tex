@@ -1,0 +1,525 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Quotient occupation under borrow in the two-sided Chen sieve},
+ pdfauthor={Zihao Shen}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\diag}{diag}
+\title{Quotient occupation under borrow in the two-sided Chen sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a pair of base-seven dihedral digit products, we establish
+both Chen orientations for all 64 pairs of labels on sparse
+targets with sublinear maximal extreme run. The defects may
+cluster arbitrarily. A two-state signed transfer, using the
+actual borrow, controls occupation of the four quotient
+classes by physical digit length. This gives a fixed power
+in the signed prime and switched sums. A separate highest
+active interval argument permits finitely many macroscopic
+pure regions. The ordinary main terms use relative
+distribution on exact digit boxes.
+\end{abstract}
+
+\section{The statement}
+
+Let \(N\) be an even base-seven target of length \(K\).
+A position is mixing if its digit is in \(\{1,\ldots,5\}\)
+or if it and the preceding digit are different extremes
+\(0,6\). The first position can be counted separately.
+Write \(B\) for the number of mixing positions. An extreme
+run is a constant word of \(0\)'s or of \(6\)'s.
+Let \(D_4=\langle r,s\mid r^4=s^2=1,\ srs=r^{-1}\rangle\).
+The first leg uses the digit labels
+\(F(2)=r\), \(F(3)=s\), and \(F(a)=1\) otherwise.
+The second uses \(F(6-a)\). Read both products from high
+to low and call the resulting labels \(F_1(x),F_2(y)\).
+
+\begin{theorem}\label{t:main}
+Suppose \(B\to\infty\) and \(B=o(K)\). The following
+two layout conditions are sufficient.
+\begin{enumerate}
+\item The longest extreme run has length \(o(K)\).
+\item The word can be partitioned into a fixed number
+of intervals. Each interval of the first two kinds has
+length at least \(cK\) for some fixed \(c>0\).
+The first kind is a single extreme run.
+In the second kind the longest internal extreme run
+has length \(o(K)\). Intervals of the third kind
+have total length \(o(K)\).
+\end{enumerate}
+For every fixed modulus \(M\), class \(a\bmod M\) with
+\((a(N-a),M)=1\), and \(\alpha\in D_4^2\), there are
+\(\gg N/\log^2N\) actual representations \(N=x+y\) with
+\[
+ (F_1(x),F_2(y))=\alpha,\qquad x\equiv a\pmod M,\qquad
+ x\text{ prime},\quad \Omega(y)\le2 .
+\]
+The same holds with the prime on the second leg.
+One can require both operands to be units modulo \(14M\)
+and in a fixed positive relative bulk interval.
+\end{theorem}
+
+The layout in part (1) places no conditions on the length
+or separation of clusters of nonextreme digits. Part (2)
+uses a different retained interval for different
+representations. The proof will also give a quantitative
+criterion in terms of the actual lengths of the extreme
+runs met by a fixed collection of windows.
+
+\section{Four quotient classes with the real borrow}
+
+Put \(G=D_4^2\), \(H=\diag D_4\) and
+\[
+ J=H\langle(1,r^2)\rangle
+   =\ker\big[(u,v)\mapsto\overline u^{-1}\overline v
+                         \text{ in }D_4/[D_4,D_4]\big].
+\]
+Here \(|J|=16\) and \(G/J\cong C_2^2\).
+Each \(G\)-conjugate of \(H\) is an index-two subgroup
+of \(J\), hence normal in \(J\). The four elements of
+\(G/J\) distinguish the four conjugates, because the
+centre of \(D_4\) is \(\langle r^2\rangle\) and conjugating
+the diagonal changes the relative inner automorphism.
+Any two distinct conjugates generate \(J\).
+
+For a digit \(d\), input digit \(u\), and incoming
+borrow \(b\in\{0,1\}\), let \(w\) be the representative
+of \(d-u-b\bmod7\) in \([0,6]\) and put
+\(b'=\one_{u+b>d}\).
+The quotient increment of the actual label
+\((F(u),F(6-w))\) is
+\(\sigma(u)\oplus\sigma(6-w)\), where
+\[
+  (\sigma(0),\ldots,\sigma(6))=(0,0,1,2,0,0,0).
+\]
+Here \(\oplus\) denotes addition in \(C_2^2\).
+For each of its three nontrivial characters \(\chi\)
+use the integer matrix
+\[
+ A_d^\chi(b,c)
+   =\sum_{\substack{0\le u<7\\b'=c}}
+        \chi\bigl(\sigma(u)\oplus\sigma(6-w)\bigr).
+\]
+For the characters indexed by binary masks \(1,2,3\)
+the maxima of the absolute row sums are
+\[
+\begin{array}{c|ccccccc}
+d&0&1&2&3&4&5&6\\ \hline
+\chi_1&7&3&3&3&3&3&7\\
+\chi_2&7&3&3&3&3&3&7\\
+\chi_3&7&5&5&3&5&5&7 .
+\end{array}
+\]
+At the extreme digits the matrices are independent of
+the nontrivial character and equal to
+\[
+ A_0=\begin{pmatrix}1&2\\0&7\end{pmatrix},
+\qquad
+ A_6=\begin{pmatrix}7&0\\2&1\end{pmatrix}.
+\]
+The absolute row-sum norm of either \(A_0A_6\) or
+\(A_6A_0\) is \(21\).
+Thus the normalized matrices \(A_d^\chi/7\) contract
+at each nonextreme digit, and also at either two-digit
+extreme transition. A family of disjoint tests keeps
+every nonextreme digit and at least half the extreme
+transitions. All intervening matrices are nonexpanding.
+Consequently, for a target subword \(V\) of \(B(V)\)
+mixing positions wholly internal to it,
+\begin{equation}\label{e:transfer}
+ \left\|\prod_{d\in V}^{\mathrm{low\ to\ high}}
+                  (A_d^\chi/7)\right\|_\infty
+              \ll \kappa^{B(V)}\quad(\kappa<1).
+\end{equation}
+The estimate includes the final borrow selector.
+It uses the actual subtraction at each position, even
+at adjacent nonextreme digits or overlapping candidate
+transition tests.
+
+Fix a bottom word of constant length specifying the
+seven-primary part of the class and the mutual unit
+condition at seven. Fix a top cylinder of constant digit
+depth wholly in \([N/4,3N/4]\).
+The normalization by \(7^K\) and \(N\) is comparable.
+All digits between the two fixed ends are independent
+uniform digits. Let \(Z_i\) be the accumulated quotient
+value just below position \(i\). Immediately before the
+fixed top word, \eqref{e:transfer} gives
+\[
+ \Pr(Z=z,b)=\tfrac14\Pr(b)+O(\kappa^{B-O(1)}).
+\]
+The fixed top word adds a deterministic quotient value
+for each incoming borrow, and every point of the cylinder
+has genuine final borrow zero. Thus terminal quotient
+classes remain uniformly distributed up to \(o(1)\).
+
+\begin{lemma}\label{l:occupation}
+Partition the target into its maximal extreme runs and
+its individual nonextreme positions. On an interval
+\(I\) of the unfixed word, let \(\ell_R=|R\cap I|\)
+for these pieces. For each nontrivial quotient character,
+\begin{equation}\label{e:occupation}
+   \mathbb E\left|\sum_{i\in I}\chi(Z_i)\right|^2
+                 \ll \sum_R\ell_R^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Conditional on the real borrow and quotient below
+position \(i\), the absolute correlation between the
+character values at \(i<j\) is bounded by
+\(\kappa^{B([i,j))}\) from \eqref{e:transfer}.
+Between pieces \(R\) and \(T\) in the ordered
+partition, the number of internal mixing sites is at
+least half their index distance minus a constant.
+A boundary either crosses two different extremes or
+meets a nonextreme site, which accounts for at most
+two boundaries. Sum the resulting geometric bound
+with weights \(\ell_R\ell_T\) and use
+\(2\ell_R\ell_T\le\ell_R^2+\ell_T^2\).
+\end{proof}
+
+Fourier inversion and Chebyshev show that each quotient
+class occupies \(|I|/4+o(|I|)\) in probability, whenever
+the right side of \eqref{e:occupation} is \(o(|I|^2)\).
+For every fixed grid of macroscopic intervals in a part
+of the second kind of Theorem~\ref{t:main}, this holds
+simultaneously on its grid intervals.
+More generally the sum over a fixed grid of the ratios
+\(\sum_R\ell_R^2/|I|^2\) controls the probability that
+some class has occupancy less than \(|I|/8\) in a
+grid interval. This permits some runs of fixed small
+relative length as well.
+
+\section{Exact boxes and the retained intervals}
+
+Freeze the actual input on each nonextreme position and
+on the unstable prefix of each extreme run, including
+its first reset digit. Freeze a run of this kind entirely
+if it never resets. Conditional on the lower digits, an
+unstable prefix persists through \(l\) digits with
+probability at most \(7^{-l}\). Indeed the wrong borrow
+requires the same extreme digit at each step.
+The expected number of prescribed positions, besides
+the end cylinders, is \(O(B+1)\). By Markov we may
+discard a set of arbitrarily small fixed proportion and
+retain records with \(O(B+1)\) prescribed positions.
+For part (2) also freeze all digits of the thin pieces.
+This costs \(o(K)\) additional positions.
+
+Every record defines a true box. On an extreme run the
+incoming borrow is fixed inductively, the recorded prefix
+fixes the transition or lack of one, and the remaining
+digits are in the complementary state.
+Prescribed end digits and any cuts between the fixed
+number of pieces can be included in this induction.
+The recorded boxes are disjoint, since the physical
+input determines the record uniquely.
+They number \(\exp(o(K))\), by counting the frozen
+digit values and the weak compositions of the recorded
+prefix lengths into \(O(B+1)\) pieces.
+All retained boxes have \(o(K)\) specified digits.
+
+In a free segment at which the current quotient is \(z\),
+conjugate the diagonal table by the lower accumulated
+fixed label. This gives the conjugate \(H_z\).
+If \(C_1,\ldots,C_t\) are the fixed labels in low to high
+order, \(S_i=C_i\cdots C_1\) and \(U_i\) denotes the
+intervening true free product, the total label is
+\[
+ S_t(S_t^{-1}U_tS_t)\cdots(S_1^{-1}U_1S_1)U_0.
+\]
+Every fixed digit absorbed in \(C_i\) is represented by
+the identity in the new read. Thus all top and low
+labels are accounted for, including those at the fixed
+outer cylinders. Let \(J_w\le J\) be the subgroup generated
+by the conjugates on the free positions of this box.
+Every value lies in the true left coset \(S_tJ_w\).
+By Fourier expansion on \(J\) the contribution of the
+irreducibles trivial on \(J_w\) to the indicator of a
+label \(\alpha\) is precisely
+\begin{equation}\label{e:mean}
+             \frac{\one_{\alpha\in S_tJ_w}}{|J_w|}.
+\end{equation}
+This is the average on the subgroup and uses its normality
+in \(J\). All other terms are matrix coefficients of the
+new single-track digit product.
+
+\paragraph{Pure blocks.}
+If an irreducible representation of \(J\) is nontrivial
+on \(H_z\), its restriction has no \(H_z\)-invariant vectors,
+because \(H_z\) is normal. Each such stateless digit table
+generates \(H_z\) and has identity labels at \(0,1\).
+It has effective period one, since two words of the same
+label and same length can end in these two adjacent digits.
+For each fixed cube order the pure-block estimate
+\cite[(74)]{BKM} yields a fixed-length contraction on
+genuine carry states. To check its target class, write a
+true carry as \(\lfloor t_0+\sum_i\epsilon_it_i\rfloor\)
+with \(0\le t_i<1\). Increase \(t_0\) slightly so all
+inequalities are strict and approximate by a fine
+seven-adic grid. This reaches that carry from zero.
+A sufficiently long block of zero words returns it to zero.
+The source and target therefore belong to the root's
+two-way reachable class.
+The cube subgroup average vanishes even for a reducible
+restriction with no invariant vector. As in
+\cite[\S2]{Defects}, the finite sum of outgoing operator
+norms is nonexpanding at every other block.
+
+\paragraph{Order of window choices.}
+For each nontrivial coefficient first use the second-order
+estimate on a macroscopic active piece to fix the small Type I
+threshold. In a piece of the second kind it suffices at this
+step to have the occupation estimate on the entire piece.
+One then fixes the arithmetic parameters of the large Type I
+and two Type II families, and obtains their minimum
+retained width and finite set of cube orders.
+Choose a sufficiently fine, fixed macroscopic grid within
+each piece of the second kind so that every required
+macroscopic intersection contains a full grid interval.
+Lemma~\ref{l:occupation} verifies this grid condition
+and the entire-piece condition on all but \(o(1)\) of the
+physical histories. These are only finitely many fixed
+tests. On these histories the prescribed positions remove
+\(o(K)\) of the certified lengths. In each tested
+intersection there are \(\gg K\) clean positions of
+every conjugate type. The number of disjoint active
+pure blocks of any of the fixed required lengths is
+then \(\gg K\), since there are \(O(B+1)\) cuts.
+
+\paragraph{The three signed sums.}
+Under condition (1) every original macroscopic
+retained window has the above contraction. This is the
+one-track input of \cite[\S3]{Defects} and the signed
+argument of \cite[\S2]{Conjugate}. For condition (2) take
+the highest macroscopic piece on which the representation
+is active. All factors above that piece are identities
+in the representation. A pure piece with an active
+conjugate has contraction on each macroscopic
+subinterval. A piece of the second kind has this
+property by the chosen grid. The periodic ceiling is
+therefore its true top \(7^b\).
+Use the highest-active-block proof of
+\cite[\S\S4--5]{Central}. That proof needs the
+retained intersection in the highest block and the
+exact period \(7^b\). The lower factors can be arbitrary
+position-dependent matrices here. The lower and upper
+parts belong to the same digit-by-digit matrix chain.
+Each arithmetic cut splits this chain once, with one
+fixed-dimensional index expansion. Discarded digits
+cancel in conjugate pairs after unimodular splitting.
+The actual lower and upper endpoints of the
+retained intersection in the highest block are kept.
+Completing the carry indicators about that intersection
+costs a fixed power of \(\log N\).
+
+These substitutions preserve the original progression
+at small outside modulus and the true step \(gm_oee'\)
+in the factorable case. The two row starts are
+separate actual starts. For the reflection on \(0\le z\le N\),
+write \(N-z=7^K-1-(z+7^K-1-N)\) and complement the
+table. Its cyclic estimates are preserved.
+Uniform real phases disappear in absolute value at the
+first difference. In the first switch the prime factor
+\(\varpi_2\) is paired with \(\varpi_1\varpi_3\), retaining
+\(\varpi_2\le P^+(\varpi_1\varpi_3)\). In the second
+use \(\varpi_1\) and \(\varpi_2\varpi_3\), retaining
+\(\varpi_1\le P^-(\varpi_2\varpi_3)\). Thus the old
+half-integer Perron step and levels \(.495,.490\) give
+fixed power error for all three original signed sums.
+This uses the real classes and ordered joint
+factorable weights of \cite[Theorems 8.4 and 8.5]{II}.
+
+\section{The relative ordinary inputs and the positive count}
+
+For every true box with \(o(K)\) prescribed digits use
+the proof of \cite[Theorem 1, \S\S3--5]{Boxes} at
+\(L=1\). We need its three ordinary estimates before
+taking the lower sieve bracket. Let \(Q_0=7^\ell\)
+be the fixed small power factor in that proof. Equations
+(6)--(8) first sum its base-supported major-arc phases
+into an actual progression. For the coprime denominator
+the Gauss bound is followed by the movable-box Fourier
+estimate and the exact short interval distribution.
+The matching centers use \cite[Theorem 1]{Short}.
+At the original sieve levels this gives arbitrary logarithmic
+savings relative to the box mass for the remainders measured
+against the actual clipped density models. Replacing these
+models by the ordinary bulk densities gives the means
+\[
+ (c_f+o(1))\,\frac{W}{\varphi(W)}
+                             \frac{D_w}{\log N},
+ \qquad c_f=1,\ I_3(v),\ I'_3 ,
+\]
+with the displayed \(o(1)\) relative error, which suffices
+for the positive Chen bracket. Here \(D_w\) is the
+integer mass of the true box in its specified class and
+\(W\) collects the fixed unit conditions. For clarity,
+an extra fixed factor \(G_0\) coprime to seven enters the
+kernel in (7) as
+\(G_0^{-1}\sum_{j\bmod G_0}\ee(j(x-a)/G_0)\).
+At a matching center, ordinary class averaging selects
+the actual residues \(a\) and \(N-a\) in the two
+orientations. The preferred modulus \(Q_0G_0\) is
+still a fixed factor times the old power.
+On unmatched centers the coprime reduced denominator
+changes by at most a fixed factor. This is the same
+upper bound and rearrangement as for the congruence
+term in \cite[(7)]{Boxes}. Include the odd condition
+in \(G_0\). Both legs have strict units in all these
+fixed factors.
+
+In the signed terms, expansion of a true digit box
+costs \(\exp(O((F+1)\log(2+K/(F+1))))=N^{o(1)}\)
+for \(F=o(K)\), by \cite[(2)--(3)]{Boxes}.
+The signed powers and the usual sieve exceptions
+are thus negligible relative to each \(D_w\).
+Indeed all digit boxes have size \(N^{1-o(1)}\),
+and for the additional fixed coprime class the free
+digits in any sufficiently long free segment restore its
+fixed proportion. At least one such segment exists
+because only \(o(K)\) digits are prescribed.
+The constant coefficient \eqref{e:mean} is
+nonnegative. The original positive Chen bracket
+can now be applied to the actual nonnegative colour
+indicator, with these three ordinary means and
+signed errors.
+
+To see that each colour has enough mass, use
+\cite[window lemma]{Gates} with no decorated runs,
+on the whole period \(7^K\). Every two nontrivial
+track term has \(U^2\ll \exp(-cB)\). A single
+nontrivial track has the same or a stronger bound
+under the cyclic reflection. The Fourier
+\(\ell^{4/3}\) norm of a true interval intersected with
+a fixed class is bounded, by the geometric series
+on that progression and its fixed maximum
+frequency multiplicity. By Hölder, every label pair
+therefore has integer count
+\[
+    \tfrac1{64}\#\{\text{integers in the cylinder and class}\}
+                                  +O(N\exp(-c'B)).
+\]
+The fixed discarded probability in the record selection
+can be chosen smaller than this positive proportion.
+The probability of failing the finite occupation tests
+is \(o(1)\). Thus a total of \(\gg N\) actual
+points of each colour survive. Each one belongs to a
+box with \(\alpha\in S_tJ_w\).
+The ordinary relative main weights of those boxes
+therefore sum to \(\gg N\). Summing their true
+nonnegative sieve lower bounds proves
+Theorem~\ref{t:main}.
+
+\section{A gap-based alternative and a window obstruction}
+
+The physical-gap method of \cite{Gap} also applies
+to clustered prescribed words, with the following
+choice of smoothing radius. In a box with \(F=O(B+1)\)
+fixed positions, let \(t_j\) be the shortest backward
+distance from the beginning \(j\) of a maximal
+prescribed word to see
+\(h=\lceil3\log_7(B+2)\rceil\) free digits.
+Combine the initial words without enough preceding free
+digits into an exact low factor of period at most
+\(7^{F+h+1}\). For each other word convolve at radius
+\(7^{j-t_j}\) after erosion by that amount.
+Its edge loss within the true box is at most \(4\cdot7^{-h}\):
+the \(t_j\) preceding digits must form one of the first
+or last two words of that length, which fixes all the
+\(h\) free digits. A fixed position lies in at most
+\(h+1\) such backward intervals, since successive maximal
+prescribed words are separated by a free digit. Thus
+\[
+\sum_j t_j\le (\#\{j\})h+(h+1)F,\qquad
+\max_j t_j\le F+h .
+\]
+The Fourier norm of the smoothed product is at most
+\(\exp(O(B\log\log(B+3)))\), by the bound \(O(1+t_j)\)
+per factor and concavity. The product retains
+\(1-o(1)\) of the physical box mass. A fixed unit
+class changes the edge loss only by a constant factor.
+
+If an extreme interval in the upper band of \cite{Gap}
+has length \(g\) with
+\(B\log\log(B+3)+\log K=o(g)\), at most \(O(B+1)\)
+of its positions are needed for the genuine first reset.
+The remaining gap separates the two bundles of smoothed
+frequencies. The tail for an upper word starting at \(j\)
+at the old cutoff \(7^{-j+\Gamma/4}\) is
+\(O(7^{t_j-\Gamma/4})\), where \(\Gamma\asymp g\).
+All upper edges align on a grid with length
+\(7^{\min_j(j-t_j)}\ge N^{1-3\omega}\).
+The fixed low detector, true intervals and two ordinary
+switches are then precisely those of \cite[\S\S2--3]{Gap}.
+This proves the ordinary part independently in this
+range. For part (1) a gap of the required size exists
+by pigeonhole if \(B^2\log\log(B+3)=o(K)\).
+
+The all-window condition cannot be imposed literally
+on every layout. For example, put \(B\to\infty\) digits
+\(4\) in a low cluster of sublinear length and put \(6\)'s
+above it. Once the true borrow resets, a macroscopic
+upper retained window sees only one conjugate \(H_z\).
+The nontrivial character of \(J/H_z\) is constant on
+that window and has Gowers norm one there. The whole
+physical colour classes still have the positive integer
+mass proved above. In this case the highest active
+piece and subgroup projection give the inputs of
+part (2).
+
+\paragraph{Finite verification.}
+The script \path{v267_sparse_quotient_borrow_replay.py}
+in the second-reader records evaluates 195,244 true
+arithmetic transfers on 68 target words, 4,000 exact
+resamples of recorded boxes, and 570,353 edge assignments
+at 5,027 adaptive smoothing radii.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BKM}
+J. Byszewski, J. Konieczny and C. M\"ullner,
+Gowers norms for automatic sequences,
+\emph{Discrete Analysis} (2023), no. 4.
+\url{https://arxiv.org/abs/2002.09509}.
+\bibitem{II}
+Z. Shen, Automatic sequences and the Goldbach problem II,
+v2.0.2, especially \(\S\S8,18\).
+\bibitem{Short}
+Z. Shen, A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve, research manuscript v166.
+\bibitem{Gap}
+Z. Shen, A sublinear free interval in the two-sided Chen sieve,
+research manuscript v168.
+\bibitem{Boxes}
+Z. Shen, Prescribed digits at the two Chen switching levels,
+research manuscript v169, \path{b3_all_supported_digit_sum_chen.tex}.
+\bibitem{Defects}
+Z. Shen, Two-sided Chen estimates with sparse noncommutative
+digit defects, research manuscript v260 and accompanying audit.
+\bibitem{Central}
+Z. Shen, Reflected support and Chen representations for noncommutative
+digit tables,
+research manuscript v263,
+\path{noncommutative_digit_tables_chen_v18_research.tex}.
+\bibitem{Gates}
+Z. Shen, Splitting reflected digit runs at the first borrow reset,
+research manuscript v265.
+\bibitem{Conjugate}
+Z. Shen, Conjugate groups on sparse runs in the two-sided Chen sieve,
+research manuscript v266.
+\end{thebibliography}
+\end{document}

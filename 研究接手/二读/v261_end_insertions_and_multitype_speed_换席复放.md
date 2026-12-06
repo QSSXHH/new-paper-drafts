@@ -45,3 +45,7 @@ python -X utf8 -B '研究接手/二读/v261_multitype_trapped_speed_replay.py'
 | [v261_multitype_trapped_speed_replay.py](<v261_multitype_trapped_speed_replay.py>) | 3576085ff35a0068c86e0025cee54ca6cf6fb0b43d9d25d2ee8904c48a13cc6b |
 
 [上轮 v260 换席复放](<v260_linear_defects_and_speed_classification_换席复放.md>)
+
+## v262 源稿归档
+
+[v261 的 8 页 PDF](<../基线快照/2026-12-06_中央高位切换与多型临界速度同步前/新论文成稿2/研究候选/树上偏置游走/speed_phases_on_marked_multitype_branching_trees.pdf>) · [同版 TeX](<../基线快照/2026-12-06_中央高位切换与多型临界速度同步前/新论文成稿2/研究候选/树上偏置游走/speed_phases_on_marked_multitype_branching_trees.tex>) · [v262 回执](<v262_central_margins_and_multitype_unbiased_换席复放.md>)

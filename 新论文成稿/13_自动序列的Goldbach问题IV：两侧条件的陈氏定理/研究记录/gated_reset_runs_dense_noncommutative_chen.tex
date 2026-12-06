@@ -1,0 +1,617 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\title{Splitting reflected digit runs at the first borrow reset}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We split a constant extreme run of a reflected digit word by the
+digit that first resets its borrow. On each branch the orthogonal
+projection onto the invariant space of the complementary group
+transports through the run, even when the possible reset matrices
+do not preserve a common subspace. The structured branch has
+polynomial Fourier cost, and the other branch has power-saving
+Gowers norms inside the run. We give the checks needed to use
+this splitting in the anchored two-sided Chen sieve. For the
+resulting class of stateless finite-group tables, every colour
+pair has the expected lower-bound order on even targets with
+a positive proportion of mixing positions, in arbitrary locations. One example has all \(576\) pairs of
+\(S_4\)-colours on arbitrary base-seven words in \(4,6\) with
+a positive proportion of fours.
+\end{abstract}
+
+\section{Statement}
+
+Let \(q\) be a fixed base and write \(D=q-1\). For \(i=1,2\)
+let \(\lambda_i:\{0,\ldots,D\}\to G_i\) be a table of labels
+that generate a finite group \(G_i\). Assume
+\(\lambda_i(0)=1\) for \(i=1,2\).
+We read the digits from most to least significant in the proof.
+The opposite convention follows by inverting all digit labels
+and the two prescribed products. Write \(F_i(n)\) for the
+ordered product. Assume that there is a digit \(j<D\) such that
+\begin{equation}\label{e:neutral}
+  \bigl(\lambda_1(j),\lambda_2(D-j)\bigr)
+  =\bigl(\lambda_1(j+1),\lambda_2(D-j-1)\bigr).
+\end{equation}
+
+\begin{theorem}\label{t:main}
+Fix \(s_0>0\) and \(M\ge1\). Let \(N\) be an even
+\(K\)-digit target with at least \(s_0K\) mixing positions.
+A position \(j\ge1\) is mixing if its digit is in
+\(\{1,\ldots,q-2\}\) or its digit and the preceding digit
+are the two distinct extremes. For sufficiently large \(N\),
+for every \(r\bmod M\) with \((r(N-r),M)=1\), and for every
+\((g_1,g_2)\in G_1\times G_2\), there are
+\[
+       \gg \frac{N}{\log^2 N}
+\]
+true decompositions \(N=x+y\) with \(x\equiv r\pmod M\),
+\(F_1(x)=g_1\), \(F_2(y)=g_2\), \(x\) prime and
+\(\Omega(y)\le2\). The same bound holds with \(y\) prime and
+\(\Omega(x)\le2\). Constants depend only on the fixed data.
+\end{theorem}
+
+\begin{corollary}\label{t:s4}
+In base seven let the first table have labels \((12)\) at \(2\),
+\((1234)\) at \(3\), and identity elsewhere. Let the second
+table at \(d\) use the first label at \(6-d\). For any fixed
+\(s_0>0\), all \(576\) pairs of labels satisfy Theorem~\ref{t:main}
+on every sufficiently long word in \(4,6\) with at least
+\(s_0K\) fours. It also applies to even targets formed
+from \(0,6\) with at least \(s_0K\) changes of digit.
+\end{corollary}
+
+Both tables generate \(S_4\), and \(j=0\) satisfies
+\eqref{e:neutral}. The targets in the corollary are even.
+At a target digit \(4\) with actual digit pair \((0,4)\) the
+label is \((1,(12))\), which lies outside the normalizer of
+the diagonal \(S_4\) of the complementary digit positions.
+
+We may first group the digits into blocks of a fixed length
+\(t\) divisible by both orders of \(\lambda_i(D)\), and
+work in base \(Q=q^t\). The new endpoint labels are identities.
+The two original adjacent digits with zero high digits on
+the first leg and complementary high digits on the second
+leg show that \eqref{e:neutral} persists. Each table still
+generates its original group, by the words with a single
+nonzero digit. Each original mixing position lies in a
+nonextreme macro digit or charges a mixing boundary of
+two neighbouring macro digits. At most \(O(t)\) original
+positions charge one macro position, with a bounded loss
+at the ends. The density hypothesis therefore persists.
+Any further grouping needed for a common idempotent base
+in \cite{IV} has the same properties. We use \(q,D,\lambda_i\)
+for the working base, its top digit, and its tables below.
+
+\section{Exact decomposition of an extreme run}
+
+Fix unitary representations \(\pi_i\) of \(G_i\) and put
+\(V=V_1\otimes V_2\). Write
+\(\Pi=\pi_1\otimes\pi_2\). The group
+\[
+ H=\left\langle\mu(u):0\le u\le D\right\rangle,\qquad
+ \mu(u)=(\lambda_1(u),\lambda_2(D-u)),
+\]
+acts on \(V\) via \(\Pi\). Let \(P\) be the orthogonal
+projection onto \(V^H\), and \(P^\perp=1-P\).
+
+In a digit \(d\) of the target, if \(u\) is the first
+digit and \(\beta\in\{0,1\}\) the incoming borrow, then
+\[
+ w\equiv d-u-\beta\pmod q,\quad 0\le w<q,\qquad
+ \beta'=\mathbf1_{\{u+\beta>d\}} .
+\]
+In a run of \(d=D\) the stable borrow is \(0\). In a run
+of \(d=0\) it is \(1\). In either stable regime the two
+digits are complementary and the next borrow is stable.
+The wrong borrow can persist only at the single input digit
+\(D\) for \(d=D\), or \(0\) for \(d=0\).
+In either case both labels on the persistent edge are
+identities.
+
+Use the following disjoint choices for a full run.
+\begin{enumerate}
+\item The input borrow is stable.
+\item The input borrow is wrong and never resets in the run.
+\item The input borrow is wrong and first resets at an
+eligible digit \(a\). We specify the value of \(a\), and allow
+the position of this reset to vary anywhere in the run.
+\end{enumerate}
+For the third choice, write \(A_a\) for the actual matrix on
+the wrong-to-stable edge of digit \(a\). The edge is
+\(\Pi(\lambda_1(a),\lambda_2(D-a-1))\) for a \(D\)-run and
+\(\Pi(\lambda_1(a),\lambda_2(q-a))\) for a zero run.
+The admissibility gates require the selected input and output
+borrow and kill every wrong-to-stable edge with a different
+digit. Set
+\begin{equation}\label{e:proj}
+          P_{\rm stable}=P,\qquad
+          P_{\rm wrong}=A_a^{-1}P A_a
+\end{equation}
+in the third choice. The first choice uses \(P\) on the
+stable state. The never-reset choice is treated entirely as
+structured.
+
+\begin{lemma}\label{l:move}
+For each reset choice and each live edge with matrix \(A\),
+the projections satisfy
+\[
+                   P_{\beta'}A=AP_\beta .
+\]
+The same identity holds for their complements and for edges
+of zero weight. Thus the run splits exactly into a structured
+term and a uniform term, with the projection movable to any
+cut on the selected path.
+\end{lemma}
+\begin{proof}
+The stable matrices commute with \(P\), the persistent
+wrong edge has matrix one, and the reset edge obeys the
+identity by \eqref{e:proj}. Killing an edge gives a zero
+operator. At a cut the identity is the sum of the two
+projections. A cut at either end of a subrun may carry a
+copy of its projection, since the projections transport
+and are idempotent. This also proves the assertion when
+the first reset occurs at or outside the cut.
+\end{proof}
+
+There are at most \(2q+1\) terms for any run, with the
+never-reset gate included. The matrices used in each term
+are the original digit matrices. Only masks have been added,
+together with a movable projection. In particular, the mask
+never replaces a reset digit with an artificial one.
+
+\begin{lemma}\label{l:fourier}
+For a fragment of \(m\) positions of a selected run, with
+the two end borrows and matrix data fixed, its structured
+coefficient \(f\) satisfies
+\[
+ \mathcal T_m(f):=\sup_{\theta\in\mathbb R}
+   \big\|\widehat{\,f(u)\e(\theta u)\,}\big\|_{\ell^1(\Z/q^m)}
+     \ll (m+1)^2 .
+\]
+The corresponding uniform coefficient satisfies
+\(\mathcal T_m(f)\le q^{m/2}\).
+\end{lemma}
+\begin{proof}
+In the stable regime the structured product is constant on
+the whole fragment. If the fragment has wrong borrow at
+both ends, its first word is a single literal word. If it
+has wrong borrow at entry and stable borrow at exit, the
+structured matrix is \(A_aP_{\rm wrong}\) for the entire
+fragment, since subsequent complementary transfers act
+as identity on \(V^H\). Each possible position \(i\) of
+the reset specifies the low \(i+1\) digits of the
+first word. It is one residue class modulo \(q^{i+1}\).
+Its unmodulated Fourier absolute mass is one. A real
+modulation has Fourier absolute mass \(O(m+1)\) on
+\(\Z/q^m\), by the geometric series. Summing at most \(m\)
+positions proves the first bound. Boundary conditions give
+only a fixed number of these alternatives.
+For the other part, the matrix entry has modulus at most
+one, and Parseval after each modulation gives the bound.
+\end{proof}
+
+\section{Retained cube estimates}
+
+We use the finite-state cube mass of \cite[Lemmas 4.10
+and 4.11]{IV}. A row of its transfer is an average over
+the base and each direction digit. The states store
+the addition carry and the reflected borrow at every
+vertex. For any fixed entry state, each digit assignment
+determines the next state. A gate can replace the tensor
+label of that assignment by zero. Orthogonal projections,
+including the branch-dependent projections of
+Lemma~\ref{l:move}, are contractions. The sum of norms of
+the outgoing state vectors is therefore nonincreasing.
+
+Here is a property of the complementary group. Let
+\(\mu^{[2]}(u)\) read a genuine two-digit word and multiply
+its labels in the stated order. Define
+\[
+ g=\mu(j)=\mu(j+1),\qquad
+ E=\big\langle
+ (g^{-1}\mu^{[2]}(u),g^{-1}\mu^{[2]}(u+1)):
+                 0\le u<q^2-1\big\rangle\subset H\times H .
+\]
+For \(u=qa+j\), the relative pair is
+\((g^{-1}\mu(a)g,g^{-1}\mu(a)g)\) for every \(a\in[0,D]\).
+These pairs generate the diagonal subgroup. For \(u=a<D\)
+with high digit zero, the relative pair is
+\((g^{-1}\mu(a),g^{-1}\mu(a+1))\).
+Multiplication on the right by the diagonal inverse
+of its first entry gives
+\((1,g^{-1}\mu(a+1)\mu(a)^{-1}g)\).
+These second entries generate \(H\) because \(\mu(0)=1\).
+Thus the relative group of the paths contains all of
+\(1\times H\). In particular the action of this single
+vertex group has no fixed vector on \(V^{H,\perp}\).
+
+On an undecorated target window we use the comparison paths
+in the proof of the carry-forward test
+\cite[Theorem 4.41]{IV}. Its hypotheses apply to the
+nontrivial components here. Each single table has
+adjacent equal labels, and its group is generated
+by the labels. With zero label identity its one-state group
+reading has arithmetic period one. One can also see the
+absence of a nontrivial periodic component by the preceding
+two-digit argument with \(\mu\) replaced by the single table.
+The all-zero leading extension is prolongable. The same
+single-track circuit gives the required exponential bound
+for its matrix entries. These are stateless uniform
+components in the terminology of \cite{IV}.
+Terms with one trivial component use the single-track
+estimates of \cite[Proposition 21.24]{II}.
+
+Dress some disjoint long extreme runs with the choices
+above, and fix any one term of this expansion. The data
+of a retained interval include actual end borrows and
+matrix indices. Its uniform length is the number of
+positions inside decorated runs of the uniform type.
+
+\begin{lemma}\label{l:window}
+At each fixed order \(k\ge2\) there are constants
+\(c_k,C_k>0\), depending only on the tables and \(k\),
+with the following property. For a kept interval \(I\) let
+\(u(I)\) be its uniform length, \(m(I)\) the number of
+original mixing positions in it, and \(r(I)\) the number of
+decorated runs meeting it. If both single-track
+representations are nontrivial, its coefficient \(f_I\)
+with genuine boundary data satisfies
+\begin{equation}\label{e:gowers}
+   \|f_I\|_{U^k(\Z/q^{|I|})}^{2^k}
+   \ll_k \exp\left(-c_k
+        \big(m(I)+u(I)-C_k(r(I)+1)\big)_+\right).
+\end{equation}
+The bound also holds for the window remainders with
+initial borrow offset in \(\{0,1,2\}\) used in the
+original numerical cut.
+\end{lemma}
+\begin{proof}
+Fix the cube order throughout. On a mixing comparison
+window that contains no chosen projection point, use
+exactly the digit assignments of Theorem 4.41 of \cite{IV}.
+If a gate kills one such assignment, the mass drops
+by at least the probability of that assignment. If all
+survive, the paths, their matrices and the common exit
+state of the comparisons are unchanged. No future gate
+state can distinguish two paths with the same true end
+borrows. The strict contraction by the comparison
+argument therefore still holds. We may discard the
+mixing sites at distance at most a fixed window length
+from a selected projection point or a cut.
+
+For a comparison window in the interior of a uniform
+run, put the movable projection at its entering cut.
+The row state vectors then lie in the tensor product of
+the \(V^{H,\perp}\) spaces, conjugated by \(A_a\) at the
+vertices having wrong borrow. Use the synchronizing
+part of the ordinary complementary run test
+\cite[proof of Proposition 4.42 and Lemma 4.102]{IV}.
+If a comparison assignment is killed its probability
+gives strict loss. Otherwise the synchronizing part
+gets every vertex into the complementary regime.
+Transport from Lemma~\ref{l:move} shows that the free
+two-digit zone reads the diagonal representation on
+\(V^{H,\perp}\). The displayed calculation of \(E\)
+provides the single vertex \(H\)-action there. It has no
+invariants on the free vertex. Equality in the triangle
+inequality for unitary matrices would give an invariant
+vector on that vertex. Compactness of the unit sphere
+gives a uniform strict contraction. The bound is uniform
+because the order, the window length, the groups and all
+state data are fixed.
+
+The rest of a row has at most its original mass. Greedy
+selection of disjoint fixed-length windows gives a number
+proportional to \(m(I)-O_k(r(I)+1)\) for the first family
+and to \(u(I)-O_k(r(I)+1)\) for the second. Apply the two
+bounds separately and use the geometric mean. This proves
+\eqref{e:gowers} for any genuine borrow states and
+face carry states, with endpoint selectors left in
+the terminal vectors.
+
+For the extra initial offset \(2\), use the original
+target digits throughout. A temporary borrow \(2\)
+persists for one more digit only if the target digit
+is zero and the input is \(D\). Otherwise it drops
+into \(\{0,1\}\) and remains there. This follows directly
+from the integer division of \(d-u-\beta\) by \(q\).
+A decorated gate has weight zero on a trial pair
+with borrow \(2\). In an undecorated part its
+transfer still has norm at most one. After \(L\)
+digits, the mass of assignments for which some vertex
+still has borrow \(2\) is at most \(2^kq^{-L}\).
+Indeed for each vertex, given the lower direction
+words and initial carries, the first word modulo
+\(q^L\) is a translation of the free base word.
+The persistent borrow requires one literal word of
+those \(L\) digits. For the other assignments fix
+the lower \(L\) base and direction words. On the
+remaining interval all vertex borrows are genuine
+and the preceding bound applies from those states.
+The \(L\)-digit removal loses at most \(2L+O(1)\)
+from \(m(I)+u(I)\). Take \(L\) to be the integer
+part of a sufficiently small fixed fraction of
+\(\big(m(I)+u(I)-C_k(r(I)+1)\big)_+\) and decrease
+\(c_k\) if necessary. Both bounds then have the
+form \eqref{e:gowers}. For base two the hypotheses
+on the tables force trivial groups, so only the
+ordinary sieve is needed.
+\end{proof}
+
+\section{Use in the anchored sieve}
+The proofs of the band and anchored estimates
+\cite[Theorems 4.108 and 4.109]{IV} can be run for the gated
+terms above. We verify the changes to those proofs explicitly.
+
+\paragraph{Cuts and the arithmetic averages.}
+At a physical cut expand over the two possible borrows
+and a matrix basis of \(V\). The matrix product and each
+gate factor exactly over the resulting blocks. A gate is
+local in the two digit words. In a position of target
+digit \(d\), the digit pair \((x_j,y_j)\) determines the
+borrow \((d-x_j-y_j)\bmod q\), with the representative
+in \(\{0,1\}\) for any actual pair. The next borrow is
+determined by that pair and the incoming borrow. In an
+expanded block this describes the gate at any interior
+point. The end condition goes with the actual end
+datum. A bank of paths with the same offsets can
+therefore be bounded by the original maxima over
+the true intervals and finitely many cut data. No new
+arithmetic modulus occurs.
+
+In Type II the same actual two slopes and true
+compatibility condition occur after Cauchy--Schwarz.
+For a removed block there is a joint scalar factor of
+the two words of a single affine form, of modulus at
+most one. Split it into two unimodular terms before
+differencing. The two words agree at the conjugately
+paired vertices outside the union of their original
+carry exceptional sets. This is the same \(K_i\)
+comparison for both tracks of one slope in
+\cite[Proposition 4.92, step (S5)]{IV} and
+\cite[Lemma 18.10]{II}. Consequently the joint
+unimodular factor cancels. The top step has the same
+property for the two genuine high words. It uses the
+union of the two old top carry sets. The first
+difference removes the linear phases on each row.
+The retained two-word coefficient is kept intact.
+Its Beatty average is bounded by
+Lemma~\ref{l:window}, after the same
+rectangular completion and Gowers--Cauchy--Schwarz
+step as in \cite[Proposition 4.56]{IV}.
+For large-modulus Type I, the path expansion and
+pairing in \cite[Proposition 4.57]{IV} give the same
+replacement.
+
+All other new indices come from a fixed-dimensional
+matrix or a two-valued borrow at a cut, and from
+the finitely many choices per decorated run. The
+number of arithmetic cuts in a fixed correlation
+estimate is bounded. One can bound the total loss
+from cut and term expansions by \(C^{r+1}\) for \(r\)
+decorated runs, with a fixed \(C\). Here \(C\) may be
+chosen uniformly for the finitely many orders used
+by the band and anchored proofs. The ordinary two
+variable completions, the arithmetic discrepancy counts,
+and the factorable weights have the original
+parameters. This verifies the replacements in
+\cite[Lemma 4.107]{IV} for the gates.
+
+\paragraph{Real shifted windows.}
+The move to a higher window is the quotient split of
+\cite[Lemma 4.80]{IV}. With \(X=q^tY+v\) and
+\(X+h=q^t(Y+\lfloor h/q^t\rfloor+c)+v'\), the lower
+joint block and its true borrow data enter the coefficient
+depending on \(v\). This block again has modulus at
+most one. The upper block sees the same genuine slope.
+For the final window the target slice may be written
+as the original slice minus \(\kappa\), where
+\(\kappa\in\{0,1,2\}\) in that proof.
+Equivalently the original physical digits are used
+with initial offset \(\kappa\). The gates stay at
+their original positions and use the real digit
+pairs. A formal boundary condition incompatible
+with a gate has zero weight. The last part of
+Lemma~\ref{l:window} covers the enlarged comparison
+range even if the slice starts with a long zero
+run. All independently estimated lower and upper
+word factors continue to have the true matrix
+indices at their cuts.
+
+\paragraph{Cost of the stretch.}
+In the notation of \cite[Section 4.21]{IV}, once a
+first anchor \(k_1\) is chosen, decorate the long
+extreme runs of the stretch \([k_1,k_2)\), cutting
+runs at its ends. Short runs are left undecorated.
+There are \(O(\sigma K+1)\) runs and nonextreme
+singleton blocks in a stretch with at most \(\sigma K\)
+mixing positions. Split at any new anchor \(\ell\ge k_1\)
+by transporting the projections and fixing the real
+cut states. The long structured fragments on
+\([\ell,k_2)\) have the uniform polynomial
+\(\mathcal T\) bound of Lemma~\ref{l:fourier}.
+The short fragments have bounded Fourier cost because
+the length cutoff for long runs is fixed. The uniform
+fragments have cost \(q^{m/2}\) on a length \(m\)
+word. Peeling the stretch by
+\cite[Lemma 3.60 and Lemma 4.106]{IV} gives, including
+the finite interface expansions,
+\begin{equation}\label{e:cost}
+   \Gamma_\ell
+       \le (1+K)^{C_0}
+        q^{\,\lambda(\sigma)K+u([\ell,k_2))/2},
+        \qquad \lambda(\sigma)\longrightarrow0
+                    \quad(\sigma\longrightarrow0).
+\end{equation}
+The logarithm of the product of the polynomial
+costs is bounded by a constant times \(\sum_i\log(m_i+1)\).
+Concavity bounds the sum by
+\(O(\sigma K\log(2/\sigma)+\log(2+K))\).
+The factors \(C^{O(\sigma K+1)}\) for cases and
+state data can be included in this bound or paid
+separately. For the low slopes the shifted estimate in
+\cite[Theorem 4.98, step 4]{IV} reads the actual window. For the high slopes use the dispersed sum
+over the linear phases of the stretch with the low
+period and the true high words in their original
+places. This pays \(\Gamma_\ell^2\) for Type II
+and \(\Gamma_\ell\) for Type I. These are precisely
+the uses of the stretch in
+\cite[Theorem 4.109, step 6]{IV}. No absolute value
+is taken inside the original signed sum over sieve
+moduli.
+
+\paragraph{Choice of the two scales.}
+For clarity, the density selection and the order of
+constants are as follows. Use \(e,\delta,k_2,r_*\) and the
+fixed band of the proof of Theorem 4.75 in \cite{IV}.
+A fixed positive amount of original mixing in the band
+is already handled by its Theorem 4.67. Otherwise
+Lemma 3.95 gives a first anchor \(k_1\), with a
+short interval below it containing \(sK\) original
+mixing positions and with at most \(\sigma_1(s)K\)
+such positions in \([k_1,k_2)\). The chosen proof
+parameters put \(k_1\) between \(4eK\) and
+\((1-\delta/2)K\). Initial anchors occur at only
+finitely many values of \(s>0\).
+
+For each term of the stretch expansion there are two
+cases. If its uniform length in the stretch is at most
+\(p'(s)K\), retain the first anchor. The mixing estimate
+of Lemma~\ref{l:window} provides the required
+\(q^{-c(s)K}\) savings in the retained windows, and
+\eqref{e:cost} is paid by choosing \(p'(s)\) and
+\(\sigma_1(s)\) sufficiently small compared with the
+fixed saving. If the uniform length is larger, count
+both original mixing and uniform positions, as in
+the proof of Theorem 4.75 in \cite{IV}. A fixed
+positive mass in the band gives the band estimate.
+Otherwise use Lemma 3.95 again for this set of
+positions. It gives a higher anchor of mass \(s'K\)
+and a tail whose combined mass is at most
+\(p_2(s')K\). The analytic savings at this second
+anchor use \eqref{e:gowers}, and \eqref{e:cost}
+now has both its arguments small. These choices can
+be made in the original order. Fix the saving
+functions from the cube constants first, use them
+to choose \(p'(s)\) and \(p_2(s')\), and apply the
+finite second selection with these budgets. Then make
+\(\sigma_1(s)\) small relative to all the finitely
+many second masses, the band threshold and their
+analytic savings. In particular the loss of
+\(O_k(r+1)=O_k(\sigma_1(s)K+1)\) positions in
+\eqref{e:gowers} is strictly smaller than the
+available masses in every retained window.
+The term expansion \(C^{O(\sigma_1(s)K+1)}\) is
+also absorbed by these savings. Apply the first
+selection only after fixing \(\sigma_1\).
+The analytic parameters of the original two-stage
+proof depend on the window exponents, rather than
+on the tail budgets, so this order introduces
+no circular dependence.
+
+This proves the Type I and Type II inputs of
+\cite[Theorem 8.5]{II} in the same ranges as in the
+proof of \cite[Theorem 4.75]{IV}. It gives the two
+signed switched sums on the genuine ordered product
+regions, as in \cite[Proposition 4.59]{IV}. The gates
+never enter the choice of an ordered product region.
+The same construction with the two tables exchanged
+proves the reflected forms. The complementary group is carried to the
+corresponding group with the factors exchanged.
+The adjacent equality is preserved as well.
+
+\section{The lower bound and the previous run condition}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:main}]
+Expand the two label indicators over the single-track
+group representations. The structured parts are the
+constants \(1/|G_i|\). The stateless extensions have
+period one as above, so every nontrivial representation
+is a uniform component. Equivalently the full group
+is the uniform subgroup of the one-state reading.
+The cross terms with two nontrivial representations
+have the three signed estimates just proved. The
+individual nontrivial terms have the original
+single-track sieve estimates. Use
+\cite[Proposition 4.60]{IV} on the true nonnegative
+weight, with the constant term \((|G_1||G_2|)^{-1}\).
+
+For a prescribed \(r\bmod M\) satisfying the local
+condition, extend it to a fixed class modulo \(qM\)
+in which both legs are units. Such an extension exists
+because \(N\) is even and at any odd prime at most
+two classes are forbidden. Retain this class and a
+fixed bulk interval. Type I absorbs the fixed
+congruence in the progression modulus. Type II
+uses the same finite Fourier expansion with phases
+on the actual affine forms. These are the twists
+allowed in \cite[Propositions 4.59 and 4.60]{IV}.
+For the ordinary term apply the progression main
+term \cite[Lemma 9.5]{II} with \(qM\) included in
+the fixed progression modulus. Its singular factor
+is bounded below for every admissible even \(N\).
+The positive bracket and the signed errors give
+the stated lower bound. Reflecting the retained
+interval and class gives the other prime orientation.
+\end{proof}
+
+\paragraph{The base-seven pair and the scope of the split.}
+For the base-seven example consider the three-dimensional
+standard representation \(\rho\) of \(S_4\) and its dual.
+The invariant space of the diagonal representation on
+\(V=\rho\otimes\bar\rho\) is the one-dimensional space of
+scalar endomorphisms. On the stable complementary run,
+a nonzero nontrivial \(H\)-component has exponential
+cyclic Fourier decay. A suitable matrix coefficient has
+second moment bounded below, since independent free
+digits generate the finite group and include the identity.
+Its Fourier absolute mass is exponential, by combining
+the second moment with the maximum Fourier coefficient.
+Thus the unsplit run does not satisfy the polynomial
+Fourier bound (RD) of \cite{IV}.
+
+In a fixed split of the kind (RD\(^{\rm iso}\)) in
+\cite{IV}, the structured subspace on the stable run
+must be contained in the invariant space by the same
+Fourier argument. The uniform run condition forces it
+to contain that space, so it is exactly the scalar line.
+The wrong-to-stable edge at digit \(0\) is the identity,
+and would force the wrong subspace to be the same scalar
+line. But the reset at digit \(1\) has matrix
+\(\Pi(1,(12))\), which does not preserve that line.
+This explains the need for conditioning on the reset
+digit before transporting the projection.
+
+The stationary group estimates used by the base
+framework are those of \cite{BKM}. Menon's recent
+prime Gowers bound \cite{Menon} treats digit-sum
+congruences relative to the primes and finite-complexity
+systems. The present argument supplies a two-track
+estimate for a fixed reflected target, with noncommuting
+products and both ordered Chen switches.
+
+\begin{thebibliography}{9}
+\bibitem{BKM} J. Byszewski, J. Konieczny and C. M\"ullner,
+Gowers norms for automatic sequences, \emph{Discrete Analysis}
+(2023), no. 4. \url{https://arxiv.org/abs/2002.09509}.
+\bibitem{Menon} S. Menon, Gowers uniformity of primes with sum-of-digits
+restrictions, \url{https://arxiv.org/abs/2611.37382}, 2026.
+\bibitem{II} Z. Shen, Automatic sequences and the Goldbach
+problem II, Chen's theorem, v2.0.2.
+\bibitem{IV} Z. Shen, Automatic sequences and the Goldbach
+problem IV, Chen's theorem with two-sided conditions, v1.7.0.
+The numbering in the text refers to that version.
+\end{thebibliography}
+\end{document}

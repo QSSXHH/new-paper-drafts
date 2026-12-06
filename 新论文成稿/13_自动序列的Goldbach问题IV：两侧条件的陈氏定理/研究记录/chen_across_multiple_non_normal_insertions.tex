@@ -1,0 +1,660 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\e}{e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\title{Noncommutative digit conditions in Chen's theorem for targets with bounded mixing}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a two-sided Chen theorem for fixed finite-memory
+group-valued digit tables and even targets with a bounded
+number of nonextreme digits and extreme-digit changes.
+The groups can be nonabelian. A supported strict residue
+class has the expected lower-bound order.
+The analytic inputs are signed estimates for several
+separated long digit blocks and a digit-box main term for
+several local periods. Both switches keep their original
+arithmetic and order conditions. The ordinary estimates
+use a short-interval progression theorem and a free
+digit interval to control the other rational phases.
+\end{abstract}
+
+\section{Statement}
+
+Write \(\e(t)=\exp(2\pi i t)\). Fix a base \(q\ge2\),
+put \(d=q-1\), and fix two
+memory-\(R\) tables \(\Phi,\Psi\) with values in finite
+groups \(G_1,G_2\). Their all-zero labels are identities.
+Their values \(F_1(x),F_2(y)\) are the ordered products
+of the window labels, from low to high, padding the
+original digits by zero above their true length.
+For \(N\) of length \(K\), call a position \(1\le j<K\)
+mixing if \(N_j\notin\{0,d\}\) or
+\(\{N_{j-1},N_j\}=\{0,d\}\).
+
+\begin{theorem}\label{t:main}
+There is a fixed integer \(W\), determined by the base and
+the two tables, with all prime factors of \(q\) dividing
+\(W\), with the following property. Fix a congruence
+modulus \(M\) and a bound \(B\) on the number of mixing
+positions. For all sufficiently large even \(N\)
+satisfying this bound, suppose a class
+\[
+ 0<x<N,\qquad x\equiv r\pmod M,\qquad
+ (F_1(x),F_2(N-x))=(g_1,g_2)
+\]
+has an integer witness with \((x(N-x),WM)=1\).
+Then it contains \(\gg N/\log^2N\) representations with
+\(x\) prime and \(\Omega(N-x)\le2\), with the same strict
+unit condition. The reverse prime orientation has the
+same lower bound. Constants depend on the fixed data.
+\end{theorem}
+
+The arithmetic estimates in the proof use the original
+Chen levels of \cite{II}. Integer support uses \cite{Support},
+whose scope includes arbitrary target digits.
+The group structure of the clean words is from
+Byszewski, Konieczny and M\"ullner \cite{BKM}.
+We first give the two sieve inputs and then verify their
+hypotheses for the true borrow boxes.
+
+\section{Several long numerical blocks}
+\label{s:multi}
+
+In this and the next section the working base is \(Q\ge2\).
+For a word of length \(k\) write \([a,b)\subset[0,k)\)
+for a digit block, counted from the low end.
+The corresponding integer inside the block is
+\(\lfloor x/Q^a\rfloor\bmod Q^{b-a}\).
+A basic coefficient on such a block is a matrix entry
+of a group word read from a fixed initial state,
+possibly restricted to a final state.
+The active coefficients used here have cyclic Gowers
+decay on each clean subinterval from every pair of
+boundary states. These are the nontrivial-uniform-group
+coefficients of \cite{BKM,II}, in the cyclic form used
+in \cite{Single}.
+
+\begin{lemma}\label{l:multi}
+Let \(F\) be a product of a bounded positive number
+of active basic coefficients on disjoint digit blocks,
+each of length at least \(c k\) for fixed \(c>0\).
+The prime Type I and Type II and both switched Chen
+inputs of \cite{II,IV} have a fixed power saving for \(F\).
+The estimates are uniform in the block positions, a real
+external linear phase, interval cutoffs and the true
+reflection \(x\mapsto N-x\). The ordered factorable
+moduli and the two switched regions of the original
+sieve are unchanged.
+\end{lemma}
+
+\begin{proof}
+Write \([a,b)\) for the highest active block and
+\(P_a=Q^a,\ P_b=Q^b\). The phase has true period \(P_b\),
+and \(b-a\ge ck\). On fixing all digits outside the
+highest active block, its \(U^2\) bound and interval
+completion give a power saving in the sum against
+arbitrary real linear phase. Summing over the fixed
+digits gives a whole-word bound \(O(N^{1-\eta_2})\).
+Additive completion of a progression has coefficient
+mass one. This treats the Type I moduli
+\(d\le N^{\varepsilon_1}\) for a sufficiently small
+fixed \(\varepsilon_1>0\).
+
+For a larger Type I dyad \(D\le P_b\), use the
+same \(T=Q^s\) for the entire dyad, with \(T\) the least
+base power at least \(\max(1,P_aN^\tau/D)\).
+Here \(0<\tau<\varepsilon_1/2\) is fixed and small.
+In a progression \(x=dn+\beta\), make the division
+\[
+ n=r+Tn',\qquad
+ x=T\left(dn'+\left\lfloor\frac{dr+\beta}{T}\right\rfloor\right)
+                   +(dr+\beta\bmod T).
+\]
+The low part of \(x\) is genuinely fixed for each subrow.
+If the cut goes through a lower active block, condition
+on the state at the cut and expand its fixed low output
+factor over the matrix index at that state. This replaces
+one factor by a bounded linear combination from a fixed
+finite family. The coefficients can depend on the
+particular subrow and have bounded total absolute value.
+The true highest block becomes \([a-s,b-s)\) with its
+original active coefficient. The original slope \(d\)
+is unchanged and the shortened progression counter
+has reference length comparable to \(N/(DT)\), still
+above a fixed power. The upper end of the original
+basic retained window is
+\(\log_Q D+O(1)\ge a-s+\tau\log_Q N-O(1)\).
+For \(T>1\), \(DT\asymp P_a N^\tau\ll P_b\), so
+it is also below \(b-s\) with a fixed power margin.
+For \(T=1\), it is at most \(b+O(1)\).
+The original window has macroscopic width and therefore
+has a macroscopic clean intersection with the highest
+block. The extra state cuts have bounded cost. The
+large-modulus Type I argument with the new reference
+length now saves a power. Its estimates are uniform
+over the finite reset possibilities and the real
+linear phase on the new counter. Summing \(T\)
+subrows restores the original normalization.
+
+Above \(P_b\), fold the slope \(d\bmod P_b\) in its
+old progression counter. In a dyad \(D\) above this
+boundary the residues at most \(P_a N^\tau\) occupy
+fraction \(O(P_aN^\tau/P_b)\), so cost a fixed
+power by the trivial bound. Each other residue
+occurs \(O(1+D/P_b)\) times. The same large-modulus
+estimate applies in its own slope dyad with reference
+length \(\asymp N/D\), since it is a power below and
+above each of the required bounds. Its window already
+intersects the highest block in fixed proportion.
+The twist remains the original twist in the old
+counter. This proves Type I; dyads that cross either
+boundary are split there.
+
+In Type II use the genuine post-Cauchy correlation
+rows of \cite{II}: the slopes are \(a_1\mathfrak m\)
+and \(a_2\mathfrak m\), with \(a_i\asymp A\),
+\(\mathfrak m\asymp S\) and reference length \(B_1/S\).
+For the small-outer case \(\mathfrak m\) is the
+original modulus. For the factorable case it is the
+real step \(gm_oee'\), with compatibility modulo
+\(gm_o\). At \(AS<P_b\), choose the common
+\(T=Q^s\asymp\max(1,P_aN^\tau/(AS))\) as in
+\cite{Single}, as a base power. Perform the displayed
+division on each affine form separately, with the same
+\(r,T\). All slopes and compatibility data remain
+unchanged. Condition on the finitely many states
+and matrix indices at the removed low cut, including
+when it meets a lower active block. Use the row
+maximum over these finitely many choices and the
+true shifts. The reference length is \(B_1/(ST)\),
+which retains a fixed power margin since the
+nontrivial product boxes satisfy \(AB_1\ge N^{1-\xi}\)
+with \(\xi<c/4\).
+Complete the shortened word to length \(k-s\).
+Unused positions and gaps have identity outputs and
+identity state updates. Since \(Q^{k-s}\gg AB_1/T\),
+the original upper-cut bound is valid. If \(T>1\),
+take the first shift exponent below the fixed margin
+between \(AST\) and \(P_b\).
+The retained window meets the highest active block as
+in Type I. In the factorable case use the
+smaller small-gcd cutoff valid for the shortened
+reference boxes. Its discarded sum has the original
+power bound. The \(T\) subrows restore \(B_1/S\).
+
+For \(AS\ge P_b\) use the fixed-period Type II proof
+of \cite{Single}. Its mean discrepancy, final floor
+and paired discrepancy counts, valuation bound and
+coprime-stride intermediate case are estimates for the
+real slope family with period \(P_b\).
+They only use the phase in the original differencing
+and the Gowers step. The top carry term vanishes by
+exact periodicity. Choose the kept interval
+\([b-\rho,b)\) of that proof with \(\rho<b-a\).
+Matrix and state expansion cancels the bounded
+removed factors with the original paired differences.
+The kept coefficients only read the highest active block.
+All auxiliary powers can be chosen in the same
+order as in the single-block proof. External twists
+give a scalar at the first difference. Intervals,
+original Perron ordering, the two switched products
+and the original joint weights therefore use the
+same closure as in \cite{Single}.
+Finally \(N-x=Q^k-1-(x+Q^k-1-N)\) gives the
+simultaneous true digit complement in all blocks
+with a single translation before applying the estimates.
+\end{proof}
+
+\section{The ordinary part with local periods}
+\label{s:ordinary}
+
+Consider a digit box \(w\subset[c_0N,(1-c_0)N]\),
+in base \(Q\), whose fixed positions occupy at most \(\rho_0 k\)
+digits in a bounded number of intervals, for sufficiently
+small \(\rho_0>0\). Write \(\#w\) for its size.
+Fix a modulus \(G\) prime to \(Q\) and a class \(r\)
+with \((r(N-r),G)=1\). The lowest digit in the box
+gives mutual units modulo \(Q\). For disjoint
+unfixed blocks let \(z_i(x)\) be their integer words.
+Use a weight
+\[
+  A\big(z_1(x)\bmod G,\dots,z_m(x)\bmod G\big)
+          \1_w(x)\1_{x\equiv r\pmod G},
+       \qquad 0\le A\le1 .
+\]
+Assume that after excluding the fixed digits and
+cutting at block boundaries, there is a free
+interval of \(L_0\ge c_a k\) positions lying inside
+\([\ell,\lfloor k/2\rfloor)\), for
+\(\ell=\lceil\alpha_0\log_QN\rceil\) and a small
+fixed \(\alpha_0>0\). This free interval is called
+the anchor. The ordinary means in the three
+unreflected or reflected arms are respectively
+\begin{equation}\label{e:ordinary}
+  X_f=(\kappa_f+o(1))\frac{QG}{\varphi(QG)}
+                                   \frac{D_w(A)}{\log N}
+                    +o(\#w/\log N),
+\end{equation}
+where \(D_w(A)\) is the exact integer mass of the
+weight and \(\kappa_f\) is the original constant
+\(1,I_3,I'_3\). The corresponding factorable sums have
+remainders \(O(\#w\log^{-A_0}N)\) for any fixed
+\(A_0\), with main coefficient \(X_f/\varphi(d)\).
+We give the argument because the phases on different
+blocks need not agree with a single global congruence.
+
+Expand \(A\) in its finitely many Fourier harmonics.
+For a harmonic \(h(x)=\prod_i\e(k_i z_i(x)/G)\),
+changing only the anchor word changes its phase by
+\(\e(\beta(x'-x))\), with \(\beta\in G^{-1}\mathbb Z\).
+Indeed, if the anchor lies in a block starting at
+position \(a_i\), take \(\beta=k_iQ^{-a_i}/G\) with
+inverse modulo \(G\). In a gap take \(\beta=0\).
+Thus \(h^\circ(x)=h(x)\e(-\beta x)\) is constant on
+each anchor cylinder, and multiplication by
+\(\e(\beta x)\) on the class \(r\bmod G\) contributes the
+scalar \(\e(\beta r)\).
+
+The continuous Fourier absolute mass of
+\(\1_w h^\circ\) is polylogarithmic.
+For a single block with lower scale \(P\), length
+\(M_0\) and phase \(\e(\theta z)\), its real completion
+comes from the periodic discrete Fourier coefficients,
+which factor into
+\[
+ \left(M_0^{-1}\sum_{z<M_0}\e((\theta-h/M_0)z)\right)
+ \left(P^{-1}\sum_{v<P}\e(-hv/(PM_0))\right).
+\]
+Sum in the second factor over \(h\) in a class
+modulo \(M_0\), then over the first factor. Each
+geometric-kernel sum costs a logarithm.
+A prescribed block has the same bound with the
+first factor a single atom. The product of a fixed
+number of blocks and a true interval cutoff has the
+stated bound, and a real linear phase translates
+the Fourier transform.
+
+Use the smooth major arcs of \cite{IV} with
+\(U=N^\epsilon,\ H=N/U,\ Q_0=Q^\ell\), and centers
+\(j_0/Q_0+a/R\) with \(R\le U\), \((R,Q)=1\).
+Take \(\epsilon>0\) sufficiently small that every
+rational of denominator at most \(U\) is a center,
+that the arcs are disjoint, and that \(3\epsilon<c_a/2\).
+The cutoffs are one at distance \(\le1/H\)
+from their centers. Expand the restriction \(r\bmod G\)
+in additive characters on the minor arcs. After a shift
+by \(k/G\), a Dirichlet approximation with denominator
+\(s\le H\) either has \(s>U/G\), or gives an approximation
+to the original frequency with denominator \(\le U\)
+within \(1/H\). The latter is already a major arc.
+Thus the approximate denominator times its distance
+factor is between \(N^{\epsilon/2}\) and
+\(N^{1-\epsilon/2}\) for all large \(N\).
+The minor-arc estimates of Nath, in the three-arm form
+of \cite{IV,Nath}, and the Fourier absolute mass
+give \(O(N^{1-\eta_3})\).
+
+On the major arcs sum over \(j_0\bmod Q_0\).
+For each \(c_1\bmod Q_0\) the remaining profile
+for \(a/R\) is
+\[
+ W_{c_1,a/R}(t)=
+     Q_0\sum_{\substack{y\in w\\y\equiv c_1\ (Q_0)}}
+           h^\circ(y)\e(-ay/R)\,k_H(t-y),
+\]
+where \(k_H\) is the inverse Fourier kernel of the
+small cutoff and has integral one.
+With \(A'\) arbitrary its derivatives satisfy
+\(\lvert k_H^{(i)}(t)\rvert
+ \ll H^{-1-i}(1+|t|/H)^{-A'}\).
+For \(a/R\not\equiv0\), group the sum by fixing
+all digits outside the anchor, and expand the kernel
+at the first point of each such cylinder.
+The first term saves \(O(RQ^{-L_0})\) by the complete
+anchor progression, since \(Q\) is a unit modulo \(R\).
+The kernel variation within the cylinder costs
+\(O(Q^{\lfloor k/2\rfloor}/H)\). The same bounds for
+the derivative give, on summing over intervals \(J\)
+of mesh \(H\),
+\[
+ \sum_J (\sup_J|W_{c_1,a/R}|+\operatorname{Var}_J W_{c_1,a/R})
+ \ll \frac{Q_0}{H}\#w_{c_1}
+       (RQ^{-L_0}+Q^{\lfloor k/2\rfloor}/H).
+\]
+For this part it suffices to bound the weighted
+arithmetic sums trivially. For each original sieve
+modulus \(d\), an interval contains at most
+\(O(H/(dQ_0)+1)\) points in the combined congruence,
+since \((d,Q_0)=1\). With divisor weights the total
+is \(O((H/Q_0+D)(\log N)^C)\).
+The restriction modulo \(G\) can be retained or
+discarded for this upper bound. After summing
+\(O(U^2)\) rationals, the resulting loss relative
+to \(\#w\) is bounded by a logarithm times
+\(U^3 Q^{-L_0}+U^2 Q^{\lfloor k/2\rfloor}/H\).
+This saves a power, and uses neither a character-zero
+estimate nor a rational Gauss saving for the arithmetic arm.
+
+At the center \(0\), the true progression is modulo
+\(Q_0G\) and the relevant class is reduced.
+Apply the unconditional short-interval distribution
+theorem of \cite[Theorem 1]{Short} with sufficiently
+small \(\alpha_0,\epsilon\).
+Its distribution model is the actual untwisted count
+on the interval, including for both switched sets.
+These ordinary counts for every subinterval \(J\)
+of length at most \(H\) are
+\((\kappa_f+o(1))|J|/\log N+O(H\log^{-A_0}N)\).
+For the switched sets this is the principal-count
+calculation of \cite[proof of the short-interval
+proposition in the digit-box section]{IV}.
+It uses only the short ordinary prime number theorem
+and Mertens' formula. More explicitly, for the two
+smaller prime factors with product \(b\le N^{2/3}\)
+use the scaled interval for the third factor above
+the second. The prime estimate at \(J/b\) gives its
+logarithmic integral with total errors
+\(O(H\log^{-A_0}N)\) after summing \(1/b\).
+Exchanging the integral and the two smaller primes
+leaves the original integral \(I_3\) or \(I'_3\),
+since a true bulk cutoff changes the \(p_1p_2^2\)
+border by \(O(1/\log N)\) in normalized reciprocal mass.
+One may use the ordinary case \(M=e=1\) of
+\cite[Eq.\ (2)]{Short} for this third-prime estimate.
+Define the main coefficients by integrating these
+profiles against the exact short-interval models
+\(dA_f\), with density factor \(1/\varphi(Q_0G)\).
+Partial summation transfers the distribution errors
+for these exact models at arbitrary logarithmic saving.
+The subsequent asymptotic values of the coefficients
+use the ordinary counts just described, also for the
+real and imaginary parts of each smooth profile.
+
+Summing the matching centers gives for the harmonic,
+with its scalar \(\e(\beta r)\),
+\[
+ \frac{\kappa_f Q_0}{\varphi(Q_0G)\log N}
+       \e(\beta r)\sum_{y\in w} h^\circ(y)
+       +o(\#w/\log N).
+\]
+Integrate over a bulk interval with an additional
+fixed buffer around the box. The integral of the
+kernel equals one up to a negligible tail there.
+The arithmetic remainder is \(O(\#w\log^{-A_0}N)\).
+In each anchor cylinder the residues modulo \(G\)
+are equidistributed up to \(O(1)\), because the step
+is a unit. It follows that the displayed term equals
+\(\kappa_f QG/\varphi(QG)\) times the exact integer
+harmonic mass divided by \(\log N\), up to
+\(o(\#w/\log N)\).
+Sum the fixed Fourier expansion. For the reflected
+arms use the real intervals \(N-J\) with strict class
+\(N-r\), retaining both original switching integrals.
+This proves \eqref{e:ordinary}. The ordinary mean
+and the two switching remainders here use unconditional
+inputs.
+
+\section{True boxes and arbitrary memory tables}
+
+\paragraph{A fixed working base and local period.}
+On any long correct-borrow run the two digit histories
+are complementary, so the common window label is
+\((\Phi(a_0,\dots,a_R),\Psi(d-a_0,\dots,d-a_R))\).
+Read high to low with inverse labels, so the raw total
+product is the inverse of the original one.
+Use the last \(R\) high digits as state. Choose \(h\ge R+1\)
+so that the all-zero return loop at state \(0^R\)
+has label one when reading \(h\) zeros. This is
+possible by finite group order. Use the working
+base \(Q=q^h\). Every zero superdigit sends its
+starting state \(s\) to \(0^R\).
+Gauge each state by the inverse of the label of
+this zero superdigit from \(s\).
+This changes true products only by endpoint factors
+and makes every zero transition label the identity.
+In the augmented automaton storing the memory state
+and accumulated group element, keep the component
+reachable from \((0^R,1)\). This component is strongly
+connected: if a word \(u\) reaches \((s,g)\), append a
+zero to reach \((0^R,g)\). Reading the root loop \(u0\)
+another \(\operatorname{ord}(g)-1\) times returns to
+\((0^R,1)\).
+It is idempotent, since every zero sends it to
+memory zero and further zeros leave it fixed.
+Apply \cite[Theorem 5.4]{BKM} to this automaton with
+its output the stored pair. This gives an efficient
+group extension in base \(Q\), with fixed uniform
+subgroup \(H\) and structural modulus \(d'\) prime
+to \(Q\). For an arbitrary actual incoming memory
+state, prepend a fixed word reaching that state in
+the raw automaton and remove its known group factor
+in the output. The corresponding efficient initial
+state and prefix label are fixed. The two automata
+give the same output on finite words with leading
+zeros because both root readings are prolongable.
+
+For a long free block followed by a fixed suffix
+containing a synchronizing word of the efficient
+underlying automaton, its terminal state is fixed.
+Invert the gauge and the fixed prefix in the output.
+In a group Fourier expansion of any selector, the
+terms with \(H\) acting nontrivially on the
+representation have the uniform Gowers estimates
+of \cite{BKM,II} after expansion at the start of the
+fixed suffix. The terms with \(H\) in the kernel
+are periodic in the integer of the free block modulo
+\(d'\), by (T2). In fact their projected weight
+is the Haar average over the coset \(Hg_0^{[w]_Q}\)
+with its suffix and prefix factors included in the
+selector. For multiple long blocks apply this
+projection separately. The resulting weight on the
+vector of local residues is nonnegative, because it
+is an average of the original indicator on the finite
+product of cosets. Here we take
+\(W=\operatorname{rad}(q d')\).
+The argument does not require \(H\) to be normal
+in the group containing the raw exceptional labels.
+
+\paragraph{Scale selection and true borrow.}
+There are at most a bounded number \(J_0=3B+3\)
+of maximal extreme constant runs, and \(O(B+1)\)
+individual nonextreme positions. Measured in working
+digits, take a fixed sequence of decreasing positive
+scales
+\(\delta_0>\delta_1>\cdots>\delta_{J_0+2}\),
+with \(\delta_0<1/(4J_0)\).
+At each \(\delta_i\) first fix the signed exponent
+for active free blocks of width \(\ge \delta_i k/2\).
+Next choose \(\delta_{i+1}\) small enough, relative
+to that exponent, the ordinary exponent and
+\(J_0\), to pay for all subsequently frozen digits.
+For each \(N\) some band
+\([\delta_{i+1}k,\delta_i k)\) is empty of extreme
+run lengths, with run lengths measured in original
+digits divided by \(h\). An extreme run is then
+either short enough to freeze or long enough to
+leave a free interval. At least one is long.
+Freeze the short runs completely and the separate
+nonextreme positions. In each long run freeze
+a low initial strip of \(\delta_{i+1}k+O(1)\)
+working digits and keep only the configurations
+in which the correct borrow has been reached
+there. If a wrong borrow persists to the end of
+this strip, each of its true digits is a specified
+extreme digit, so the discarded integer mass is
+\(O(N^{1-\sigma})\) for some fixed \(\sigma>0\).
+The stable outgoing borrow is zero for a run
+of \(q-1\)'s and one for a run of zeros. In the
+correct-borrow part the other leg has complementary
+digits independently at all free positions.
+
+Include another fixed low strip, inside the correct
+part of each long run, as the terminal suffix of
+that long group reading. Freeze enough such digits
+to give each suffix length \(\delta_{i+1}k+O(1)\).
+Keep exactly those fixed suffixes containing a
+synchronizing word of the efficient automaton.
+Failure to contain it also costs \(O(N^{1-\sigma'})\)
+integers, by disjoint trials of that fixed word.
+Add collars of \(O(R+h)\) true digits at cuts and
+align all the box cuts to whole working digits.
+Then every noncomplementary window is fixed and
+every free word is contained in one clean run.
+Windows overlapping its lower end are emitted
+inside the fixed suffix or the following fixed
+collar. The memory leaving that collar and the
+entry memory from the high collar are fixed.
+Consequently the actual group product is an
+ordered word in the independent clean group
+outputs and fixed factors. The latter include the
+genuine nonnormal insertions. The free blocks
+have lengths at least \(\delta_i k/2\).
+
+The total fixed length is
+\(O_B(\delta_{i+1}k)+O(1)\).
+In choosing \(\delta_{i+1}\) this is made small
+relative to the signed exponent at \(\delta_i/2\),
+the ordinary saving, and the fixed margins of the
+sieve. The selected configurations are disjoint
+digit boxes, with a bounded number of frozen intervals
+per box. In the middle of the full word, after cutting
+at all fixed and free boundaries, some complete
+free interval is of size \(\gg_B k\); it can be
+taken inside \([\ell,\lfloor k/2\rfloor)\).
+Thus the ordinary anchor can be selected with
+a length fraction depending only on \(B\), and the
+order of choices of exponents is uniform.
+
+\paragraph{Positive mass and the sieve.}
+Choose one witness as in Theorem~\ref{t:main}.
+Choose a fixed \(J\ge1\) so that the part of \(M\)
+supported on \(q\) divides \(Q^J\).
+Fix the witness class modulo \(Q^J\) and its strict
+residue \(r_0\) modulo \(G=\operatorname{lcm}(M_{\perp q},d')\).
+Apply \cite{Support} in the combined modulus \(Q^JG\).
+The integer colour mass in that class is \(\gg N\).
+Trim a sufficiently small fixed proportion at the
+two ends and freeze a fixed number of high working
+digits to put the retained boxes in a true bulk
+interval. Removing the exceptional borrow and
+synchronization configurations still leaves \(\gg N\)
+integer mass. On each box the reflection in \(N\)
+is also a true box, since all free working digits
+are complemented and all other digits are fixed.
+
+Expand the joint colour indicator over the group
+coordinates for the long clean blocks. Terms
+with at least one active representation use
+Lemma~\ref{l:multi}. Other local periodic factors and
+the actual masks have polylogarithmic Fourier
+absolute mass by the block Fourier estimate in
+Section~\ref{s:ordinary}. The complete-box Fourier
+mean is also small, by fixing outside one active
+block and using its \(U^2\) decay. This identifies
+the total ordinary projected integer mass with the
+actual retained mass up to \(o(N)\).
+The constant-over-cosets part on a box uses
+\eqref{e:ordinary} with its actual nonnegative
+weight on the vector of local residues.
+All three relative errors are summable against
+\(\sum_w\#w\le Q^k=O(N)\); the signed power
+loses at most the small power from the number
+of boxes. The strict unit classes give the original
+local density factor of \cite{II}.
+First retain the boxes whose ordinary projected mass
+is at least a sufficiently small fixed positive
+fraction of their size. Their total mass is
+\(\gg N\), since the boxes have total size \(O(N)\).
+On these boxes the ordinary prime model is positive
+for large \(N\). Apply the original positive Chen
+bracket to the actual nonnegative selection, with
+its two switched constants and signed remainders,
+and sum.
+The prime-power exclusions of the original sieve
+are \(o(N/\log^2N)\) after the same choice of the
+small frozen fraction. This proves both orientations.
+
+\section{Several central insertions in base seven}
+
+Use the two tables of \cite{Single}. The diagonal
+clean group is \(D=\operatorname{diag}S_4\); the
+exceptional factor is \(C=(1,(12))\).
+Fix \(t\ge1\), place the \(t\) insertions at separated
+fixed fractions of the \(k\) digit indices, and take
+\[
+              N=7^k-1-2\sum_{i=1}^t7^{j_i}.
+\]
+Prescribe the lowest digit of \(x\) to be \(1\),
+the top digit \(4\) and \(x_{j_i}=0\) at each
+insertion. This gives zero borrow throughout.
+The complete clean group has uniform subgroup \(D\):
+digits 0 and 1 have the same identity label,
+and the other labels generate the one-state group.
+The difference of the last digits 0 and 1 on a
+word with the same group output gives arithmetic
+period one. Thus the group products on the \(t+1\)
+true free words mix to independent Haar elements.
+If \(u_0,\ldots,u_t\) are the independently uniform
+clean words, the map to
+\(g=u_0\cdots u_t\) and \(S_i=u_i\cdots u_t\), \(1\le i\le t\),
+is a bijection on the product of \(t+1\) copies of \(S_4\).
+Writing \(c=(12)\), the relative colour \(g^{-1}h\)
+equals \(\prod_{i=1}^t S_i^{-1}cS_i\), an ordered product
+of independent uniform transpositions.
+For \(t=1\) there are 144 colours. For \(t\ge2\)
+the support is the full parity class in the relative
+coordinate: two transpositions reach the identity,
+every three-cycle and every double transposition.
+Multiplication by a fixed transposition then flips
+the full parity class, and parity bounds the support
+in the other direction. Hence there are 288 colours
+for every fixed \(t\ge2\); each has positive Haar
+weight bounded below for fixed \(t\).
+Both orientations follow on this very box from
+Lemma~\ref{l:multi} and the ordinary proof above.
+For \(t=2\) the single-colour Haar weights are,
+according to the relative cycle type, \(1/144\),
+\(1/288\) and \(1/432\). For the colour \((1,1)\) and three clean word products
+\(u,v,w\), averaging over the middle product gives
+\[
+ \E_v\1_{\{(uvw,ucvcw)=(1,1)\}}
+        =\tfrac1{24}\1_{\{ucu^{-1}=w^{-1}cw\}}.
+\]
+Subtracting \(1/144\) leaves a nonzero term centered
+in each outside variable. The multiblock estimate
+handles this term when the old retained window lies
+entirely in the middle interval.
+
+\begin{thebibliography}{9}
+\bibitem{BKM} J. Byszewski, J. Konieczny and C. M\"ullner,
+Gowers norms for automatic sequences, \emph{Discrete Analysis}
+(2023), no. 4. \url{https://arxiv.org/abs/2002.09509}.
+\bibitem{Nath} K. Nath, Primes with a missing digit:
+distribution in arithmetic progressions and an application
+in sieve theory, \emph{J. London Math. Soc.}
+109 (2024), e12837.
+\bibitem{II} Z. Shen, Automatic sequences and the Goldbach
+problem II, v2.0.2. See the large-modulus Type I proof,
+Propositions \(T\) and \(T_{\mathrm{wf}}\), and the
+original two switching sums.
+\bibitem{IV} Z. Shen, Automatic sequences and the Goldbach
+problem IV: Chen's theorem with two-sided conditions,
+v1.7.0. See the digit-box theorem, the three arm
+minor-arc estimates and the untwisted third-prime calculation.
+\bibitem{Short} Z. Shen, A fixed growing power factor in short-interval
+distribution and the two-ended Chen sieve, research manuscript.
+\bibitem{Support} Z. Shen, Reflected support of noncommutative digit tables,
+research manuscript.
+\bibitem{Single} Z. Shen, Bilinear estimates on long digit
+blocks and a central Chen theorem, research manuscript.
+\end{thebibliography}
+\end{document}

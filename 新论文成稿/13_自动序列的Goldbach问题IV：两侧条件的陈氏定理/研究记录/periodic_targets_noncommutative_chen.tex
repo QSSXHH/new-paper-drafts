@@ -1,0 +1,279 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Chen representations for periodic targets\\with two ordered digit conditions}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A target formed by repeating a fixed base-\(q\) word can have
+a positive proportion of mixing digits. For such targets we
+prove a two-sided Chen lower bound for arbitrary fixed
+finite-memory digit tables with finite group values, assuming
+an integer witness in a fixed strict unit class. A finite
+automaton on one summand recovers the reflected table
+condition from its canonical length and at most one
+additional block of leading zeros. The existing one-sided
+automatic Chen sieve then applies on the true length interval.
+In base seven we obtain all \(576\) joint colours of \(S_4^2\)
+on a family with periodically repeated nonnormal insertions,
+in every fixed locally admissible congruence class.
+\end{abstract}
+
+\section{The result}
+
+Fix \(q\ge2\) and \(h\ge1\), and write \(Q=q^h\).
+For \(1\le b\le Q-1\) put
+\[
+               N_k=b(1+Q+\cdots+Q^{k-1}).
+\]
+This is the base-\(q\) target obtained by repeating the
+\(h\)-digit word of \(b\), including its internal initial zeros.
+Consider two fixed tables into finite groups \(G_1,G_2\).
+They read a window of \(R+1\) consecutive base-\(q\) digits,
+with the all-zero window labeled by the identity. The labels are
+multiplied from low to high with high zero padding. Write
+\(F_1,F_2\) for the resulting functions. The notation \(\Omega(n)\)
+counts prime factors with multiplicity.
+
+\begin{theorem}\label{t:periodic}
+Fix a modulus \(M\ge1\). There is an integer \(W\ge1\)
+depending only on the fixed data, such that the following
+holds for every sufficiently large \(k\) with \(N_k\) even.
+If
+\[
+ \begin{gathered}
+  0<x<N_k,\quad x\equiv r\pmod M,\quad
+  (F_1(x),F_2(N_k-x))=(g_1,g_2),\\
+                      (x(N_k-x),WM)=1
+ \end{gathered}
+\]
+has an integer solution, then there are
+\(\gg N_k/\log^2 N_k\) splits in the same colour and prescribed
+class with \(x\) prime and \(\Omega(N_k-x)\le2\).
+There are also \(\gg N_k/\log^2 N_k\) splits in that colour and
+class with \(N_k-x\) prime and \(\Omega(x)\le2\).
+The constants are uniform in \(k,r,g_1,g_2\).
+\end{theorem}
+
+The standing inputs are the integer support theorem
+\cite[Theorem 1]{Gap} and the automatic Chen estimates of
+\cite{II}. The method uses periodicity to remove the restriction
+on the number of mixing positions in the repeated-word family.
+
+\section{Automatic selection on the true length interval}
+
+For \(x>0\) let \(l=l_Q(x)\) be its canonical number of
+base-\(Q\) digits. For \(s\in\{0,1\}\), define a sequence
+\(A_s\) on \(x\) whose value is
+\[
+   (F_1(x), F_2(N_{l+s}-x),x\bmod M)
+\]
+when \(N_{l+s}-x\ge0\). Use a special symbol otherwise. Let
+\(B_s\) be the same sequence with the tables interchanged.
+
+\begin{lemma}\label{l:dfa}
+The four sequences \(A_0,A_1,B_0,B_1\) are automatic
+in base \(Q\).
+\end{lemma}
+\begin{proof}
+A low-to-high machine reads an input digit \(a\in[0,Q)\)
+and uses incoming borrow \(c\in\{0,1\}\). It emits the other
+macro digit \((b-a-c)\bmod Q\) and the outgoing borrow
+\[
+                  c'=\mathbf 1_{\{a+c>b\}}.
+\]
+Expand each macro digit into its \(h\) actual base-\(q\) digits.
+The machine stores the last \(R\) digits of each leg, how
+many initial digits have been read up to \(R\), and both ordered
+group values. It multiplies each completed window label on the
+right. It also stores the residue of the first leg and the
+current power of \(Q\) modulo \(M\). All these data form a
+finite state set \(S\). Write \(\tau_a:S\longrightarrow S\)
+for the transition on \(a\). After the \(l\) canonical macro
+digits, apply \(s\) copies of the same \(b\)-target transition
+\(\tau_0\). Test the final borrow at that point, and if zero
+flush the windows by adjoining base-\(q\) zeros to both legs.
+Thus on acceptance the products are the true table values.
+
+For a high-to-low reading, the state is a transformation of
+\(S\), initially \(\tau_0^s\). After reading a macro digit \(a\)
+replace a transformation \(T\) by \(T\circ\tau_a\).
+At the end evaluate at the true initial state of the
+low-to-high machine, then perform the borrow test and padding.
+This gives a deterministic automaton with output from the
+canonical word. If leading zeros are allowed, use a separate
+start state that skips them until the first nonzero symbol.
+The value at zero can be specified separately.
+\end{proof}
+
+\section{Localizing the one-sided sieve}
+
+\begin{lemma}\label{l:localized}
+Fix an automatic sequence \(A\) and a symbol \(u\).
+Let \(W_A\) be the radical of the fixed guard in
+\cite[Theorem 18.3 and Corollary 18.4]{II}.
+Fix \(c_0,\kappa>0\). For all sufficiently large even \(N\),
+let \(J\subset[c_0N,(1-c_0)N]\) be an interval with
+\[
+ \#\{x\in J:(x(N-x),W_A)=1,\ A(x)=u\}\ge\kappa N .
+\]
+There are \(\gg_{\kappa,c_0,A}N/\log^2 N\) solutions in
+\(J\) to \(N=x+y\), \(A(x)=u\), in each prime orientation
+of Chen's theorem.
+\end{lemma}
+\begin{proof}
+Use the partitions and structured weights of
+\cite[Theorem 9.6 and Propositions 9.7, 21.22, 21.24]{II}.
+At resolution \(R\asymp\log\log N\), keep the entire
+leading cells \(I\subset J\), along with the same strict
+residue classes \(\rho\) modulo the sieve progression
+modulus. In the fixed bulk the leading cells have size
+\(\asymp Nq_*^{-R}\), where \(q_*\) is the fixed base
+of the decomposition. There are \(O(Nq_*^{-R})=o(N)\)
+discarded points near the endpoints of \(J\).
+The integer count in the retained pieces is still
+\(\ge\kappa N-o(N)\).
+
+On each retained piece use the nonnegative selector
+\(\mathbf 1_{\{A(x)=u\}}\). The structured density \(\mathcal
+P_R(\rho,I)\ge0\) replaces its structured part with the
+same total error as in the original proof. The conversion of
+the sum of \(\mathcal P_R(\rho,I)|I|\) divided by the
+progression modulus to the integer count uses the error in
+Proposition 21.22 and the single-interval uniform bound
+of Theorem 19.2. The power error from the latter can be
+summed over the polylogarithmically many cells and classes;
+the former has a global bound. Both remain valid for this
+selection of pieces.
+
+In the proof of Theorem 9.6 the sieve acts on each piece
+separately. The leading term on each has the same positive
+Chen bracket and the strict local factor of Lemma 9.5.
+Keep the original signed sums over sieve moduli within
+each piece, and sum their error bounds over the retained
+pieces as in Proposition 9.7.
+For the other orientation the piece is reflected to
+\(N-I\) and \(\rho\) to \(N-\rho\); use the other interface
+in Proposition 21.24. Thus the two actual switched regions
+and their orderings are unchanged. The retained positive
+integer mass yields \(\gg N/\log^2N\) in each orientation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:periodic}]
+Take \(W\) to be the product of the distinct prime factors
+in the guards for the four sequences of Lemma~\ref{l:dfa}
+and their finitely many output symbols. Fix a strict witness. Apply the
+integer gap \cite[Theorem 1]{Gap} in its exact congruence
+class modulo \(WM\). There are at least \(cN_k\) true
+integer splits in that class and colour for a fixed \(c>0\).
+Discard a fixed endpoint fraction small compared with \(c\);
+both legs now lie in a common fixed bulk interval.
+
+For each remaining split, choose the larger leg, assigning
+a tie to the first. As \(N_k\ge Q^{k-1}\), the larger
+leg \(z\) has \(Q^{k-2}\le z<Q^k\). Its canonical length
+is \(k\) or \(k-1\). The two choices of leg and two choices
+of length give four types, each specified by an interval for
+\(z\) (with the bulk restriction). At least one type contains
+\(\gg N_k\) splits. On its interval \(J\), the corresponding
+sequence \(A_s\) or \(B_s\), with \(s=k-l_Q(z)\), is the
+true selector for the target \(N_k\).
+If it is \(A_s\), the specified output is
+\((g_1,g_2,r)\); if \(B_s\), it is
+\((g_2,g_1,N_k-r\bmod M)\).
+The chosen integer splits meet the strict guard of that
+sequence. Lemma~\ref{l:localized} on \(J\) gives both
+prime orientations, with exactly the intended two table
+values and congruence. A finite number of possible
+sequences and symbols gives uniform constants.
+\end{proof}
+
+\section{Periodically recurring nonnormal insertions}
+
+Let \(q=7\). Put \(t=(12)\), \(v=(1234)\) in \(S_4\).
+On the first leg take label \(t\) at digit \(2\), label
+\(v\) at digit \(3\), and identity elsewhere. The second
+table on digit \(d\) uses the first label on \(6-d\).
+An ordinary complementary position contributes in the
+diagonal subgroup of \(S_4^2\). A target digit \(4\) with
+pair \((0,4)\) contributes \((1,t)\), outside its normalizer.
+
+\begin{corollary}\label{t:base7}
+Fix \(h\ge1\), \(Q=7^h\), and take \(b=Q-3\).
+For any fixed \(M\), all \(576\) pairs of \(S_4\)-colours
+have \(\gg N_k/\log^2 N_k\) Chen representations in both
+prime orientations, for every sufficiently large \(k\)
+and every \(r\bmod M\) with \((r(N_k-r),M)=1\).
+\end{corollary}
+\begin{proof}
+Every macro word of the target has low base-seven digit
+\(4\) and \(h-1\) digits \(6\); the target is even.
+At incoming borrow zero the macro digits \(0,1,2,3,4\)
+of the first leg preserve borrow zero and contribute
+respectively
+\[
+                 (1,t),\quad(1,v),\quad(t,1),\quad(v,1),
+                 \quad(1,1).
+\]
+These labels generate the product \(S_4^2\).
+Every pair of labels can therefore be realized by a word
+of bounded length, and all can be padded to one fixed
+length with digit \(4\).
+
+The two macro pairs \((Q-2,1)\) and \((Q-1,1)\), written
+from low to high, both go from borrow zero through borrow
+one back to zero. Their two label products are identities.
+In the first position the reflected words are \(Q-1\)
+and \(Q-2\), respectively. In the second position they
+are both \(Q-5\). The two macro pairs differ in value
+by exactly one. Thus switches of this kind, placed at
+positions congruent modulo \(\operatorname{ord}_m(Q)\)
+and spaced at least two apart, change the total residue
+by the same unit of any fixed modulus \(m\) coprime to \(Q\).
+With \(m-1\) switches one can realize any desired residue
+adjustment. There is no switch to make when \(m=1\).
+
+Take any fixed modulus \(L=7^u m\), \((m,7)=1\).
+Fix enough low macro digits for the prescribed class
+modulo \(7^u\), and leave the middle macro digits arbitrary.
+In a fixed number of high positions, first reset the
+borrow to zero with an identity label. If the incoming
+borrow is zero use macro digit \(4\); if it is one use
+digit \(1\), whose reflected digit is \(Q-5\). Then
+make the group correction, including the label of the
+final digit, with the preceding generators. Use the
+identity switches for the remaining residue condition
+modulo \(m\), spacing them with identity digits \(4\).
+Fix the top digit of \(x\) to be \(1\). It preserves
+outgoing borrow zero, and its group label is fixed.
+Consequently all free middle words extend to true
+solvers of the desired class and colour. Their number is
+at least \(Q^{k-O_{h,L}(1)}\gg_{h,L}N_k\).
+
+For the \(W\) of Theorem~\ref{t:periodic}, extend a prescribed
+unit-compatible class modulo \(M\) to a class modulo \(7WM\)
+in which both legs are units. At each new odd prime at most
+two residue classes are forbidden. At \(7\) these are \(0,4\),
+and at \(2\) the target is even. The preceding construction supplies a true witness
+in the extended class for each pair of colours.
+Theorem~\ref{t:periodic} applies.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{II}
+Z. Shen, Automatic sequences and the Goldbach problem II,
+Chen's theorem, v2.0.2. See the references to printed
+results in Section~3.
+\bibitem{Gap}
+Z. Shen, Reflected support and Chen representations for
+noncommutative digit tables, research manuscript, 2026.
+\end{thebibliography}
+\end{document}

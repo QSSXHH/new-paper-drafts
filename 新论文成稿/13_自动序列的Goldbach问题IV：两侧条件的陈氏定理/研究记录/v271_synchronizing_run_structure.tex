@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Successor kernels in synchronizing digit tables},pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\operatorname e}
+\newcommand{\normal}[1]{\left\langle\!\left\langle #1\right\rangle\!\right\rangle}
+\setlength{\emergencystretch}{1.9em}
+\title{Successor kernels in synchronizing digit tables}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider group-labelled digit tables whose two extreme
+tails synchronize their states. The last successor class
+still absorbs the pure kernels of all endpoint-conditioned
+comparisons. The periodic quotient also sees the label
+differences between top resets from different states.
+Together these groups give the exact quotient and a
+clean-window Fourier criterion. Two ternary readings with
+unbounded memory satisfy the individual kept-factor bounds.
+All their endpoint-conditioned pure kernels are trivial,
+while every pure-run coefficient is exponentially uniform
+in \(U^2\).
+\end{abstract}
+
+\section{The last successor class}
+
+A deterministic table with finite state space \(S\) reads
+digits from high to low. It has root \(s_0\), transitions
+\(\delta(s,a)\), and labels \(\lambda(s,a)\) in a finite group.
+Products follow the reading order. We first use a working
+base \(Q\), with top digit \(D=Q-1\). Assume that reading
+\(0\) sends every state to \(s_0\) and emits the identity.
+Assume also that reading \(D\) sends every state to the
+same state \(s_D\). All states under discussion are
+reachable from the root.
+
+Write \(F(u)\) and \(s(u)\) for the root label and state
+at the integer \(u\). Leading zeros are neutral. Let \(L\)
+be the group of labels on root-to-root words. A return
+monoid in a finite group is a group. Appending \(0\)
+shows that all root labels lie in \(L\), and every
+individual edge label then lies in \(L\).
+Put \(A=F(1)\) and \(T(s)=\lambda(s,D)\).
+
+As in the successor test of \cite[Proposition 4.42]{IV},
+comparisons mean the same-width ratios
+\[
+ \bigl(F(u)^{-1}F(u'),\ F(u+1)^{-1}F(u'+1)\bigr),
+\tag{1}
+\]
+where both successors are genuine within the chosen
+width. For the last class require \(u,u'\equiv D\bmod Q\).
+Let \(E_*\le L^2\) be the group of these comparisons.
+An endpoint-conditioned comparison instead fixes the
+two true states \(s(u)=s(u')\) and
+\(s(u+1)=s(u'+1)\).
+
+\begin{theorem}\label{t:group}
+Both pure kernels of \(E_*\) equal a normal subgroup
+\(K\) of \(L\). Every endpoint-conditioned pure kernel
+is contained in \(K\).
+The same statements hold in any representation image,
+with \(K\) replaced by its image. Let
+\[
+ P=\normal{K,\ T(s)T(s_0)^{-1}:s\in S}_L .
+\tag{2}
+\]
+Then \(P\) is the smallest normal subgroup of \(L\)
+for which the root reading in the quotient is
+eventually periodic. In that quotient every edge
+with digit \(a\) emits \(\overline A^a\), and
+\(\overline A\) generates a cyclic group of order
+dividing \(Q-1\).
+\end{theorem}
+
+\begin{proof}
+Let \(w\) be a root loop. The words \(w\,0\,D\) and
+\(w\,1\,0\) represent consecutive integers. Their
+labels are \(F(w)T(s_0)\) and \(F(w)A\).
+Compare with \(D,Q\), padding the high end to the
+same width. As \(F(w)\) runs over \(L\), this puts the
+full graph of conjugation by \(A^{-1}T(s_0)\) into
+\(E_*\). Thus the relative group is the graph times
+\(1\times K\), where \(K\) is its normal right
+kernel. The left kernel is also \(K\).
+Conjugation remains inner after applying a
+representation, so the pure kernels are exactly
+the images.
+
+Append \(D\) to a fixed pair \(u,u'\) in (1).
+Their two new successors are obtained by appending
+\(0\) to \(u+1,u'+1\).
+If the true endpoint states were fixed, the
+new comparison conjugates each coordinate of
+(1) by a fixed label in \(L\).
+In particular its pure kernels lie in \(K\) by
+normality. This argument applies in the representation
+image as well.
+
+The graph formula also gives an identity modulo \(K\).
+Comparing \(Qu+D,Q(u+1)\) with \(D,Q\) yields
+\[
+ F(u+1)=F(u)T(s(u))T(s_0)^{-1}A\pmod K .
+\tag{3}
+\]
+In the quotient by (2), this is \(F(u)=A^u\).
+Since \(F(Qu)=F(u)\) already holds in the table,
+the order of the image of \(A\) divides \(Q-1\).
+For a word \(u\) reaching \(s\), the edge on \(a\)
+is the relative output for \(Qu+a\) against \(u\).
+Thus it emits \(\overline A^a\).
+
+For necessity, suppose a quotient of \(L\) by a
+normal subgroup has eventually periodic \(F\).
+One can prepend a common nonzero root loop to
+two words of the same width. Such a loop is
+provided by \(a0\) with \(a>0\). The common
+left label cancels, and the prefix shifts both
+integers beyond any fixed threshold when the
+common width is large. Thus the period holds
+from the start.
+Since \(F(Q^j u)=F(u)\), the part of a period
+supported on primes of \(Q\) can be removed
+by multiplying arguments by sufficiently large
+\(Q^j\). Let \(p\) be the resulting period
+prime to \(Q\).
+
+For \(u=Qv\), the actual state is \(s_0\).
+Thus \(F(Qu+1)=F(Qu)A\) for these \(u\).
+The numbers \(Q^2v\) cover each residue modulo \(p\).
+The successor increments are therefore all \(A\)
+in the proposed quotient. It follows that all
+pairs (1) in the last class have equal coordinates
+there, so this quotient kills \(K\). Now (3)
+shows that it also kills every
+\(T(s)T(s_0)^{-1}\). This proves necessity.
+\end{proof}
+
+In particular, a state-synchronizing top tail whose
+group label is constant in the same gauge as the
+zero reset gives \(P=K\).
+Formula (2) measures the additional label data for a
+state-synchronizing top tail.
+
+There is also an ordered state equation in \(L/K\).
+If \(h(s)=\overline{T(s)T(s_0)^{-1}A}\), the adjacent
+outputs inside one \(Q\)-digit block give
+\[
+   \overline{\lambda(s,a)}
+        =\prod_{i<a}h(\delta(s,i)),\qquad
+   h(s)=\prod_{i=0}^{Q-1}h(\delta(s,i)),
+\tag{4}
+\]
+with products in increasing digit order.
+Conversely, start with group values \(h\) satisfying
+the second equality and define the labels by the
+first. Induction over a true successor gives
+\(F_s(u+1)=F_s(u)h(\delta(s,u))\).
+At a fixed first endpoint the ratio group is then
+contained in an inner-conjugation graph.
+
+\section{Native digits and the clean Fourier criterion}
+
+Suppose in a native base \(q\) that sufficiently long
+all-zero and all-\((q-1)\) words synchronize the
+states, with the zero state equal to the root.
+Write \(z=\lambda(s_0,0)\). Choose a fixed \(t\)
+at least as large as these two lengths, with
+\(z^t=1\). Put \(b_s=\lambda(s,0^t)\), and change
+state coordinates by
+\[
+           C(s,a)=b_s^{-1}\lambda(s,a)b_{\delta(s,a)}.
+\]
+Since \(\lambda(s,0)b_{\delta(s,0)}=b_s z\), the
+native zero emits \(z\) from every state in this gauge.
+Grouping \(t\) digits thus gives exactly the reset
+assumptions of Theorem~\ref{t:group} at \(Q=q^t\).
+The states reachable in the working base are the
+same, by padding at the root.
+In these normalized coordinates the native comparisons
+with fixed true end states embed in \(E_*\) after a common
+\((q-1)^t\) appendage and common leading zero padding.
+Their right factors are fixed within each comparison
+class and lie in \(L\) after the grouping.
+In the original coordinates, restore the two fixed
+state conjugations at those endpoints.
+
+The root identity
+\[
+               F(q^{t-1}u)=zF(u)z^{-1}
+\tag{5}
+\]
+is obtained by putting a native zero at the front
+of the working word for \(u\) and \(t-1\) native
+zeros at its end. Thus \(z\) normalizes \(L\).
+Since periodicity of \(F\) modulo \(P\) also gives
+periodicity of \(F(q^{t-1}u)\) modulo \(P\),
+the minimal description in Theorem~\ref{t:group}
+shows that \(z\) normalizes \(P\).
+In \(\langle L,z\rangle/P\), (4) and
+\(A^{q^t-1}=1\) give \(z^{-1}Az=A^q\).
+For a native word of width \(n\) and value \(u\),
+the normalized label in that quotient is \(z^n A^u\),
+by padding its width to a multiple of \(t\).
+Appending a genuine native digit now shows that
+each reachable edge on \(a\) emits \(zA^a\).
+This is an affine form in the original base, with
+the actual state gauge kept at both ends.
+
+For example, in base three let the two states reset
+to \(0,1\) on digits \(0,2\), respectively, and let
+\(1\) preserve the state. In \(D_4\times C_2\) use
+\((zr^a,\mathbf1[s=1,a=1])\), where \(r\) has order
+four and \(z^{-1}rz=r^{-1}\).
+Grouping two digits makes the zero and top resets
+neutral. The working label of \(01\) is \((r,0)\),
+and that of \(21\) from the root is \((r^7,1)\).
+The working return group is \(C_4\times C_2\).
+Its periodic kernel is exactly \(C_2\), since the
+first component is \(r^u\), while the label at
+the integer \(7\) differs from the seventh power
+of the label at \(1\) in the second component.
+In this case \(P=K\), and the original affine
+quotient has order four, which exceeds \(q-1\).
+
+\begin{proposition}\label{p:fourier}
+With the working assumptions of Theorem~\ref{t:group},
+let \(\pi\) be an irreducible unitary representation of
+\(L\) nontrivial on \(P\). Every clean kept coefficient
+with fixed starting and ending states has exponentially
+small normalized Fourier coefficient, uniformly over
+the real frequency. If a representation has a nonzero
+\(P\)-fixed vector, its clean kept coefficients exhibit
+a run-structured part in the \(U^2\) sense.
+\end{proposition}
+
+\begin{proof}
+Use the operator on functions of the state with
+values in the representation space and the maximum
+state norm. On a block of width \(m+2\) look at the
+paths \(0\,w\,0\) with a free \(m\)-digit word \(w\).
+Their true beginning and ending resets both emit
+the identity. Their contributions are
+\(\e(\theta Q u)\pi(F(u))v\) for a shared terminal
+vector \(v\), where \(u\) runs over \([0,Q^m)\)
+and \(\e(x)=e^{2\pi i x}\).
+Equality in the contraction would require
+\(\pi(F(u))v=\e(-\theta Q u)v\) for all those \(u\)
+and a unit vector \(v\).
+At large fixed \(m\) those values generate \(L\).
+If the representation has dimension greater than
+one, irreducibility rules out the common line.
+In dimension one, the words for \(1,Q\) force
+\(\e(-\theta Q)=\pi(A)\). A finite witness with
+\(\pi(F(u))\ne\pi(A)^u\) exists by the minimal
+periodic-kernel characterization.
+Take \(m\) large enough to include it.
+Compactness gives strict loss uniform in \(\theta\);
+iteration proves the Fourier assertion.
+
+For the other statement, take a cyclic character
+vector on the \(P\)-fixed space, where \(F(u)\)
+acts as \(\e(\alpha u)\). From the root keep the
+actual terminal state \(s_0\) and restrict temporarily
+to \(u\equiv0\bmod Q\). The extra residue mask has
+Fourier absolute mass one. On the masked class the
+coefficient is \(\e(\alpha u)\). On \(\Z/Q^\ell\),
+the nearest frequency on its geometric sum gives
+a Fourier coefficient at least \(2/(\pi Q)\) in
+modulus. Expanding arbitrary vectors in the fixed
+kept basis, or in the two fixed tensor bases for
+a paired representation, leaves a positive
+lower bound for the maximum of the original kept
+\(U^2\) norms.
+\end{proof}
+
+For the first assertion \(U^2\) also decays
+exponentially, since the square sum of the Fourier
+coefficients is at most one for a bounded
+matrix coefficient. The classification concerns
+the clean run. It gives no conclusion about
+all nonconstant target windows.
+
+\section{A ternary pair with trivial successor kernels}
+
+Take base \(3\), states \(0,1\), and additive group
+\(C_3=\Z/3\Z\).
+Digit \(0\) resets the state to \(0\), digit \(2\)
+resets it to \(1\), and digit \(1\) keeps it.
+Put \(h_0=1,\ h_1=-1\), and use the table
+\[
+        \lambda(s,0)=0,\qquad
+        \lambda(s,1)=1,\qquad
+        \lambda(s,2)=1+h_s .
+\tag{6}
+\]
+The repeated word \(1^j\) keeps the starting state
+at every depth, so there is no fixed memory
+length. Even the zero-gauged group outputs on
+\(1^j2\) differ from the two starting states.
+The two state resets coexist with two different
+group labels on the top reset.
+
+Write \(F_s(u)\) for the label on a word of fixed
+width read from \(s\). For every actual successor,
+\[
+                  F_s(u+1)-F_s(u)
+                          =h_{\delta(s,u)} .
+\tag{7}
+\]
+For last digit \(0\) or \(1\), this follows by the
+first two adjacent differences of (6).
+For last digit \(2\), the true successor increments
+the upper word and puts zero at the bottom.
+By induction on width the difference is
+\(h_{\delta(s,\lfloor u/3\rfloor)}-
+(1+h_{\delta(s,\lfloor u/3\rfloor)})=-1\),
+which is \(h\) at the actual terminal state \(1\).
+All fixed-terminal-state relative pairs thus have
+equal coordinates, including the last class.
+Their pure kernels are trivial. On the other
+hand, the top label difference generates \(C_3\).
+Here (2) is the whole group.
+There is also no bounded-memory \(C_3\)-label
+reading of the same root product. For integers
+with a common suffix of arbitrarily many ones,
+the successor changes only the final digit.
+In a bounded-memory reading the adjacent ratio
+would then depend only on that suffix. In (6)--(7)
+it distinguishes whether the preceding non-one
+digit was \(0\) or \(2\).
+
+We realize this comparison on two genuine uniform
+tracks. The first track reads \(2\lambda(s,a)\) and
+starts at \(0\). The second reads the effective
+digit \(2-a\) in both its transition and its label
+\(2\lambda(s,2-a)\), and starts at \(1\).
+A leading physical zero is neutral for the
+second track. On a stable complementary block
+the two effective inputs are the same word.
+From matching high states the combined scalar
+label is \(4F_s=F_s\bmod3\).
+For arbitrary fixed high states, the paired
+successor derivative has coordinates
+\(2h_{t_1},2h_{t_2}\) by (7), where \(t_i\) are the
+two actual ending states of the first effective word.
+Thus the raw pair comparisons, and their scalar
+images, have trivial pure kernels after fixing the
+actual endpoints. The last class itself fixes those
+states.
+
+Here is a direct Fourier bound for all kept data.
+Use the four words \(00000,\ 00120,\ 01110,\ 00010\)
+for the first effective input. The initial common
+zero resets both effective states and emits zero.
+The words have values \(0,15,39,3\), common
+terminal state zero, and paired labels \(0,0,0,1\).
+In the sum with real frequency \(\theta\), equality
+of the selected phases would require
+\(15\theta,39\theta\in\Z\), hence \(3\theta\in\Z\).
+The fourth word contradicts this.
+Therefore the block has uniform strict Fourier loss.
+The same words for a single track replace the last
+label \(1\) by \(2\), and still give loss. On the
+second leg a full complementary change of word only
+changes the sign of the real Fourier frequency.
+This proves the single-leg (K) bounds and the
+paired clean bounds for every pair of true endpoint
+states. Equivalently the normalized single-track table
+has full uniform subgroup in the terminology of
+\cite[\S5.2]{BKM}: the neutral loop values \(0,15,39\)
+have no common divisor prime to \(3\), and the root
+loop \(10\) generates the group. The same neutral
+words can be inserted after a zero reset and before
+a fixed suffix to test any prescribed endpoint
+and group label. The second
+physical reading is the same normalized table after
+a terminal-state gauge and a state renaming.
+
+One may also keep the actual subtraction status.
+In a top run entered with wrong borrow the second
+effective word is \(x+1\) modulo \(3^m\), where \(m\)
+is the word width.
+For each nonoverflowing word, separate its trailing
+\(2\)'s of length \(j\) and its digit immediately above
+them. The two tails are fixed and the two upper
+words agree. The ends, labels and borrow tests on
+these tails are constants after fixing the two
+middle states. For a zero run entered with wrong
+borrow the second effective word is \(x-1\), and
+the same decomposition uses trailing zeros.
+Each normalized Fourier sum is bounded by a
+finite sum of terms
+\(O(3^{-j-1}\eta^{m-j-1})\), where
+\(\eta<1\) is the clean bound.
+The all-wrong tail has mass \(3^{-m}\).
+All these estimates are exponential in \(m\)
+after increasing the base of decay slightly.
+Thus the failure of the endpoint successor test
+persists even with exponential estimates in all
+four extreme-run borrow protocols. The argument
+concerns the run criterion measured by \(U^2\).
+
+\begin{thebibliography}{9}
+\bibitem{IV}
+Z. Shen, \emph{Automatic sequences and the Goldbach problem
+IV. Chen's theorem with two-sided conditions}, version 1.7.0.
+
+\bibitem{BKM}
+J. Byszewski, J. Konieczny, and C. M\"ullner,
+\emph{Gowers norms for automatic sequences},
+\href{https://arxiv.org/abs/2002.09509}{arXiv:2002.09509}.
+\end{thebibliography}
+\end{document}

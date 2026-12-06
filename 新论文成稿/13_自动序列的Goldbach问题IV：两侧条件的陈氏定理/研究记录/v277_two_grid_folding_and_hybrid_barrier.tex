@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\setlength{\emergencystretch}{1em}
+\title{Two-grid Fourier folding and the hybrid sieve for carry indicators}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Fourier dual of the genuine joint carry weight folds
+exactly along its two physical grids. A subspace supplied
+by the genuine adjacent carry changes has dimension
+\(\asymp\sqrt N\) and is bounded below on the intermediate
+frequency band. The same genuine masks carry positive Mellin
+energy at heights \(\asymp\sqrt N\). At these heights the two
+separate large-sieve norm bounds allow a correlation of
+the usual critical size even on conductors from admissible
+jointly factorable weights.
+\end{abstract}
+
+Write \(X=N=CPQ\), \(P=2^a\), \(Q=3^b\), with \(C\) fixed
+and prime to six. We use the comparable-power family
+\[
+    8\le Q/P\le512,\qquad CQ\equiv3\pmod4,\qquad
+              CP\equiv4\ \text{or }7\pmod9 .
+\]
+Fix a bulk interval \(I\subset[cX,(1-c)X]\) of length at
+least \(\delta X\), where \(c,\delta>0\) are fixed and
+\(c<1/2\). On a strict class the actual carry counts are
+\[
+ C_2(N,x)=a+C_2(CQ-1,\lfloor x/P\rfloor),\quad
+ C_3(N,x)=b+C_3(CP-1,\lfloor x/Q\rfloor)
+\]
+by \cite{carry}. For each prescribed parity pair define
+\(w(x)\) by these quotient formulas on \(I\) and by zero
+off \(I\). The fixed arithmetic progression is imposed
+separately. All results below also apply to \(w(N-x)\).
+
+\section{Exact additive folding}
+
+Put \(M_2=X/P\), \(M_3=X/Q\), and use normalized Fourier
+coefficients on \(\mathbb Z/X\),
+\[
+ \widehat w(k)=X^{-1}\sum_{n\bmod X}w(n)\e(-kn/X),
+ \qquad \e(t)=\exp(2\pi i t).
+\]
+Write \(\nabla w(n)=w(n)-w(n-1)\).
+Its support is contained in the two integer grids and at
+most two additional endpoint positions. Assign any grid
+coincidence to just one grid. For \(i=2,3\), take \(Z_i\)
+to be the unnormalized discrete transform of the jumps on
+the respective grid, as a vector of period \(M_i\).
+Let \(H(k)\) be the Fourier sum of the additional jumps.
+For every \(k\ne0\bmod X\),
+\begin{equation}\label{eq:fold}
+ X(1-\e(-k/X))\widehat w(k)
+      =Z_2(k\bmod M_2)+Z_3(k\bmod M_3)+H(k).
+\end{equation}
+In particular, for a band of frequencies \(\mathcal K\)
+avoiding zero, and any response \(\mathcal R(k)\), the
+Fourier pairing on that band is exactly
+\begin{align}
+ \sum_{k\in\mathcal K}\widehat w(k)\mathcal R(k)
+   &=X^{-1}\sum_{i=2,3}\sum_{\ell\bmod M_i}
+                         Z_i(\ell) A_i(\ell)
+       +X^{-1}\sum_{k\in\mathcal K}H(k)
+                     \frac{\mathcal R(k)}{1-\e(-k/X)}, \label{eq:dual}\\
+ A_i(\ell)&=\sum_{\substack{k\in\mathcal K\\k\equiv\ell\ (M_i)}}
+                    \frac{\mathcal R(k)}{1-\e(-k/X)} .
+\end{align}
+Any multiplier coming from smoothing the physical mask
+can be included in \(\mathcal R\). Formula \eqref{eq:dual}
+applies in particular to the high primitive-conductor
+response of \cite{primitive}. For the literal discrete
+reflection \(w^\vee(n)=w(N-n)\), the jumps satisfy
+\(\nabla w^\vee(n)=-\nabla w(N-n+1)\).
+The reflected grids have the same two periods and are
+now based at \(1\) modulo \(P\) and \(Q\).
+Their common extra factor \(\e(-k/X)\) can be included
+in \(\mathcal R\), and \(H\) is replaced by the actual
+reflected endpoint sum.
+
+\begin{proposition}\label{prop:injective}
+For each actual \(w\) there is an interval of consecutive
+positive frequencies of length at most \(\min(M_2,M_3)\)
+in \(c_0X/P\le k\le C_0X/P\) which carries at least a
+fixed positive amount of its normalized squared Fourier
+mass. On this interval both maps \(k\mapsto k\bmod M_i\)
+are injective.
+\end{proposition}
+
+\begin{proof}
+The positive annular mass in \cite[Theorem~3]{primitive}
+is divided equally between the two signs since \(w\) is real.
+Partition the positive band into successive intervals of
+length \(\min(M_2,M_3)\), with a possible shorter end piece.
+There are \(O_{C_0}(1+Q/P)\) pieces. At least one has a
+fixed positive amount of the mass, and both maps are
+injective there.
+\end{proof}
+
+Thus in the exact fold there is no general saving from
+cancellation between repeated residues on the active
+frequency band alone.
+
+\section{A subspace from genuine carry changes}
+
+The nested choice in \cite[Theorem~3]{carry} supplies
+\(J_0\gg X/P\) disjoint adjacent pairs of \(P\)-cells
+on which the joint indicator takes opposite values.
+Every pair starts at a physical point \(s_j\) on the
+\(4P\)-grid. Write
+\[
+ \psi_j(n)=\mathbf1_{[s_j,s_j+P)}(n)
+                    -\mathbf1_{[s_j+P,s_j+2P)}(n)
+\]
+on the integer axis and extend periodically to the circle.
+These are tests supported on the genuine changed cells.
+Their arbitrary linear combinations need not themselves
+be carry indicators.
+
+\begin{theorem}\label{thm:rank}
+For \(f=\sum_{j=1}^{J_0}a_j\psi_j\) with complex
+coefficients and \(1\le s\le P\),
+\begin{equation}\label{eq:shifts}
+ \|f\|_2^2=\frac{2P}{X}\sum_j|a_j|^2,\qquad
+ \|f(\cdot+s)-f\|_2^2=\frac{6s}{X}\sum_j|a_j|^2 .
+\end{equation}
+Here the norm is normalized on \(\mathbb Z/X\).
+There are fixed constants \(0<c_1<C_1\) and \(c_2>0\)
+such that
+\[
+ \sum_{c_1X/P\le |k|\le C_1X/P}|\widehat f(k)|^2
+                                      \ge c_2\|f\|_2^2.
+\]
+In particular projection to this band is bounded below
+on a space of dimension \(J_0\asymp\sqrt X\).
+\end{theorem}
+
+\begin{proof}
+The pairs are disjoint, and their starts are separated by
+at least \(4P\). The difference of one pair at shift
+\(s\le P\) has values \(1,-2,1\) on three disjoint
+intervals of length \(s\). The corresponding sets are
+disjoint between pairs. This proves \eqref{eq:shifts}.
+At shift \(P\) the difference norm squared is
+\(3\|f\|_2^2\). For \(|k|<c_1X/P\) its Fourier
+multiplier is at most \(2\pi c_1\) in modulus.
+For \(K\ge2X/P\) average the shift identity over
+\(1\le s\le\lceil X/K\rceil\le P\).
+The averaged squared multiplier is bounded below for
+\(|k|\ge K\), by the finite geometric sum, and hence
+\[
+       \sum_{|k|\ge K}|\widehat f(k)|^2
+                  \ll \frac{X}{PK}\|f\|_2^2.
+\]
+Choose \(c_1\) small and \(C_1\) large to bound the
+contributions of the two outer ranges in the identity
+for \(s=P\). The dimension bound follows from the
+disjoint spatial supports.
+\end{proof}
+
+\section{Mellin energy at the hybrid height}
+
+Use the real variable \(u=\log(x/X)\) and the precise
+Mellin test of \cite{hybrid},
+\[
+ F(u)=\exp(u)w(X\exp(u)),\qquad
+ \widehat F(t)=\int_{\mathbb R}F(u)\exp(-itu)\,du .
+\]
+The following lower bound refers to each actual mask.
+
+\begin{theorem}\label{thm:mellin}
+For some fixed \(0<c_3<C_3\) and \(c_4>0\),
+\[
+     \int_{c_3X/P\le|t|\le C_3X/P}|\widehat F(t)|^2\,dt
+                    \ge c_4.
+\]
+The assertion remains true after smoothing \(F\) by a
+fixed smooth integrable kernel of mass one at a scale
+\(o(P/X)\).
+\end{theorem}
+
+\begin{proof}
+Choose a fixed proportion subinterval of \(I\) centered at
+\(x_\ast\asymp X\), of relative width at most \(1/8\).
+The same construction supplies \(\gg X/P\) genuine
+changed pairs wholly in this subinterval. Put
+\(s=\log(1+P/x_\ast)\). For each \(x\) in the central
+half of the first cell of a pair,
+\[
+         X\exp(\log(x/X)+s)=x+P(x/x_\ast)
+\]
+belongs to the second cell. Indeed its distance from
+\(x+P\) is at most \(P/8\). The two indicator values
+differ, and \(\exp(u)\) has a uniform positive lower
+bound in the bulk. The total \(du=dx/x\) mass of the
+tested set is bounded below. Hence
+\(\|F(\cdot+s)-F\|_{L^2}^2\gg1\).
+
+The log-coordinate step mask has \(J=O(X/P)\) jumps.
+For \(|v|\le1\), the squared translation difference of
+\(F\) is \(O(J|v|+v^2)\): the step changes are supported
+within \(|v|\) of the jumps, and the factor \(\exp(u)\)
+varies smoothly on the remaining set. Average
+Plancherel for translations over \(0\le v\le 4/T\).
+The averaged multiplier is uniformly bounded below
+for \(|t|\ge T\). Thus, for \(T\ge4\),
+\[
+           \int_{|t|\ge T}|\widehat F(t)|^2\,dt
+                                 \ll J/T+T^{-2}.
+\]
+In the shift identity at \(s\asymp P/X\), the multiplier
+for \(|t|<c_3X/P\) is \(O(c_3)\).
+These two outer estimates leave positive energy on the
+displayed annulus. The smoothing multiplier tends to
+one uniformly on that annulus since its scale is
+\(o(P/X)\).
+\end{proof}
+
+\section{Sharpness of the two separate norm estimates}
+
+In the hybrid argument of \cite{hybrid}, let \(U\) be the
+size of the shortest prime variable and let \(V\) be the
+product length of the other two. Thus \(UV\asymp X\),
+\(U\gg X^{2/21}\), and \(V\gg X^{2/3}\). In a conductor
+shell \(e\asymp R\), the two separate controls on functions
+\(A_\chi,B_\chi\) of Mellin height are
+\begin{align}
+ \sup_t\sum_\chi |A_\chi(t)|^2
+       &\ll 1+R^2/U,  \label{eq:normone}\\
+ \sum_\chi\int_{-T}^T |B_\chi(t)|^2\,dt
+       &\ll 1+R^2T/V \qquad(T\ge1). \label{eq:normtwo}
+\end{align}
+The variables \(\chi\) range through primitive characters.
+Actual Dirichlet polynomials have additional constraints
+linking their coefficients across \(\chi\). The following
+proposition concerns precisely the consequences of
+\eqref{eq:normone}--\eqref{eq:normtwo}.
+
+\begin{proposition}\label{prop:sharp}
+Fix \(1/4<\kappa<.490\), \(R=X^\kappa\), and
+\(D=X^{.490}\). For each genuine mask there exist functions
+obeying \eqref{eq:normone}--\eqref{eq:normtwo} and the
+individual bounds \(|A_\chi|,|B_\chi|\le1\), supported at
+heights \(|t|\asymp X/P\), for which
+\begin{equation}\label{eq:sharp}
+ \left|\sum_{e\asymp R}\Lambda_e
+       \sum_{\chi\bmod e}^{*}\overline{\chi(N)}
+          \int_{\mathbb R}\widehat F(t)X^{-it}
+                            A_\chi(t)B_\chi(t)\,dt\right|
+               \gg R/\sqrt P .
+\end{equation}
+Here the coefficients \(\Lambda_e\) may come from an
+admissible squarefree jointly factorable weight at level
+\(D\), with all prime factors of its support at most
+\(X^\xi\) for any fixed \(\xi>0\). The same conclusion
+holds for the smoothed Mellin weight in Theorem~\ref{thm:mellin}.
+\end{proposition}
+
+\begin{proof}
+Choose a fixed integer \(m\) with
+\(\kappa/m<\min(\xi,.490-\kappa)\). Choose \(m\) disjoint
+fixed-ratio prime intervals at scale \(X^{\kappa/m}\).
+Take their relative widths sufficiently small that all
+products of one prime from each interval lie in a
+single range of ratio less than two. Let \(\lambda(d)=1\)
+on this product family and zero elsewhere. All its members
+are squarefree and coprime to the fixed guard and \(N\) for
+large \(X\). For any \(D_1D_2=D\), take the longest
+successive prefix of the chosen prime factors whose
+product \(d_1\) is at most \(D_1\). If there is a next
+prime, then \(d_1>D_1/\max_{p\mid d}p\), so
+\(d/d_1<D_2\) because \(d\max_{p\mid d}p\le D\).
+If there is no next prime, \(d/d_1=1\).
+Using these selected pairs as the support of the joint
+factor coefficient proves admissibility at every split.
+
+On conductors \(e\) in this product family there is no
+other positive multiple in the support. Thus
+\(\Lambda_e=1/\ph(e)\asymp R^{-1}\).
+The prime number theorem gives \(\gg R/(\log X)^m\)
+members of the family. Each has \(\asymp R\) primitive
+characters, since their number for this squarefree
+modulus is \(\prod_{p\mid e}(p-2)\). Write \(\mathcal X\)
+for these characters and \(M=|\mathcal X|\).
+
+Take a smooth cutoff \(0\le\psi\le1\) which equals one
+on the annulus in Theorem~\ref{thm:mellin} and is supported
+in the annulus with half its inner radius and twice its
+outer radius. Put \(T_\ast=2C_3X/P\) and
+\(A_0=1+R^2/U\), \(B_0=1+R^2T_\ast/V\).
+For \(\chi\in\mathcal X\), set
+\[
+ A_\chi(t)=\sqrt{A_0/M}\,\psi(t),\qquad
+ B_\chi(t)=\sqrt{B_0/M}\,\chi(N)X^{it}\psi(t)
+       \frac{\overline{\widehat F(t)}}
+            {\|\psi\widehat F\|_{L^2}} .
+\]
+Use zero outside these indices. The first squared norm
+is at most \(A_0\), and the total second squared norm is
+\(B_0\). If the integration interval meets the support of
+\(\psi\), its height is at least \(c_3X/(2P)\), so
+\(B_0\ll1+R^2T/V\) there.
+The individual bounds follow from
+\(M\gg R^2/(\log X)^m\), \(U\gg X^{2/21}\),
+\(T_\ast/V\ll X^{-1/6}\), and
+\(\widehat F=O(1)\). The denominator is bounded below
+by Theorem~\ref{thm:mellin}.
+
+All contributions in \eqref{eq:sharp} now have the same
+real sign, and the sum is at least a fixed constant
+times \(R^{-1}\sqrt{A_0B_0}\). This is
+\(\gg R\sqrt{T_\ast/(UV)}\asymp R/\sqrt P\).
+If the mask is smoothed, use its transform in the same
+construction.
+\end{proof}
+
+The same functions obey the joint squared-mean bound
+\[
+ \sum_\chi\int_{-T}^T |A_\chi(t)B_\chi(t)|^2\,dt
+        \ll (\log X)^m(1+R^2T/X).
+\]
+Indeed the integral is zero below the annulus and is
+otherwise at most \(A_0B_0/M\). One can remove the
+logarithmic factor by scaling \(B_\chi\) down by
+\((\log X)^{-m/2}\), while keeping a power-size
+obstruction for each fixed \(\kappa>1/4\).
+
+The proposition rules out a saving past the quarter-power
+range by the two separate norm controls and mask structure
+alone. An estimate for the actual primes or ordered products
+can use the joint arithmetic dependence of their polynomials
+on the same character and height.
+
+\begin{thebibliography}{9}
+\bibitem{carry} Z. Shen, \emph{Joint binary and ternary carry support
+at comparable powers}, research note v274, 2026.
+\bibitem{primitive} Z. Shen, \emph{Primitive conductors and additive
+frequencies in joint carry sieves}, research note v276, 2026.
+\bibitem{hybrid} Z. Shen, \emph{A hybrid large sieve for quotient-cell
+weights in two ordered Chen switches}, research note v276, 2026.
+\end{thebibliography}
+
+\end{document}

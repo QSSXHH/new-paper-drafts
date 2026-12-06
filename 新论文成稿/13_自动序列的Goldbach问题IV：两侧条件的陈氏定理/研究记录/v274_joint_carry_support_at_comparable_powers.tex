@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Joint binary and ternary carry support at comparable powers}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an infinite family of targets \(N=2^a3^b\) with comparable
+powers, all four pairs of binary and ternary carry parities
+have positive integer density in each strict fixed progression
+and throughout the bulk. The proof uses the true borrow into
+each quotient and nested grids of two sizes. The integer
+resonance projection then gives positive density for all
+sixteen choices of the two binary digit-sum labels and the two
+odd ternary labels modulo four.
+\end{abstract}
+
+\section{Borrow at a prime-power cut}
+
+For \(0\le x\le N\), let \(C_q(N,x)\) count the carries in
+the actual addition \(x+(N-x)=N\) in base \(q\). The carry into
+position \(j\), for \(j\ge1\), is the borrow into that position
+in the subtraction of \(x\) from \(N\). It is
+\[
+  b_j(N,x)=\mathbf1_{\{x\bmod q^j>N\bmod q^j\}}.
+\]
+Leading zero padding leaves these counts unchanged. Write
+\(s_q(x)\) for the base \(q\) digit sum. Summing the column
+identities gives
+\begin{equation}\label{eq:digits}
+s_q(x)+s_q(N-x)=s_q(N)+(q-1)C_q(N,x).
+\end{equation}
+
+\begin{lemma}\label{lem:cut}
+Suppose \(N=q^eU\), \(e\ge1\), \(q\nmid U\), and \(q\nmid x\).
+Write \(x=q^e u+s\) with \(1\le s<q^e\). Then
+\begin{equation}\label{eq:cut}
+ N-x=q^e(U-1-u)+(q^e-s),\qquad
+ C_q(N,x)=e+C_q(U-1,u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first \(e\) borrows are one because \(x\bmod q^j>0\)
+and \(N\bmod q^j=0\) for \(1\le j\le e\).
+In particular the actual incoming borrow into the upper
+word \(U\) is one. The first identity of \eqref{eq:cut}
+absorbs that borrow. For \(t\ge1\) put
+\(U_t=U\bmod q^t\), so \(U_t\ge1\). Then
+\[
+ b_{e+t}(N,x)
+ =\mathbf1_{\{u\bmod q^t\ge U_t\}}
+ =\mathbf1_{\{u\bmod q^t>(U-1)\bmod q^t\}}.
+\]
+This proves the count, including the borrow immediately above
+the cut.
+\end{proof}
+
+\begin{lemma}[A local carry toggle]\label{lem:toggle}
+Let \(M\ge q\), and suppose its units digit \(M_0\) is at most
+\(q-2\). Let \(j\ge1\) be the first index above the units
+at which the digit \(M_j\) is nonzero. Put
+\[
+ B=q^{j+1},\qquad D=(M_{j-1}+1)q^{j-1}.
+\]
+In every full aligned block
+\([Bu,B(u+1))\subset[0,M+1)\), the two inputs \(Bu\) and
+\(Bu+D\) have opposite parities of \(C_q(M,\cdot)\).
+\end{lemma}
+
+\begin{proof}
+One has \(M_{j-1}+1<q\), by the units assumption if \(j=1\)
+and by minimality of \(j\) otherwise. Thus \(D\) has just
+one nonzero digit. In the first \(j+1\) positions the lower
+word \(0\) produces no borrow. The lower word \(D\) first
+borrows at position \(j-1\). The zero input digit at position
+\(j\) and \(M_j\ge1\) then clear the borrow. The upper input
+words and the borrows entering them agree. The two total counts
+differ by exactly one.
+\end{proof}
+
+\section{Integer density}
+
+Let \(P=2^a\), \(Q=3^b\), \(N=CPQ\), where \(a,b\ge1\) and
+\(\gcd(C,6)=1\). Fix \(R\) divisible by \(6\) and a residue
+\(r\bmod R\) that is strict for \(N\), meaning
+\(\gcd(r(N-r),R)=1\). This fixes the class of \(N-x\) to
+\(N-r\bmod R\). For \(q=2,3\) apply Lemma~\ref{lem:toggle}
+to
+\[
+ M_2=CQ-1,\qquad M_3=CP-1,
+\]
+and write \(B_q\) for the resulting block sizes. These targets
+have units digits at most \(q-2\). We assume that \(M_2\ge2\) and
+\(M_3\ge3\).
+
+\begin{theorem}\label{thm:general}
+Let \(I\subset[0,N)\) be an interval of length \(H\).
+Suppose
+\[
+ Q\ge 2B_2P,\qquad H\ge4B_3Q,\qquad P\ge2R .
+\]
+For each \((\epsilon_2,\epsilon_3)\in\{0,1\}^2\),
+\begin{equation}\label{eq:bound}
+ \#\{x\in I\cap\mathbb Z:x\equiv r\bmod R,\ 
+ C_2(N,x)\equiv\epsilon_2,\ 
+ C_3(N,x)\equiv\epsilon_3\bmod2\}
+ \ \ge\ \frac{H}{16R B_2B_3}.
+\end{equation}
+The same bound holds under \(P\ge2B_3Q\), \(H\ge4B_2P\),
+and \(Q\ge2R\).
+\end{theorem}
+
+\begin{proof}
+Starting at the first grid point strictly after the left
+endpoint leaves at least \(\lfloor H/(B_3Q)\rfloor-1
+\ge H/(2B_3Q)\) full aligned half-open intervals of
+length \(B_3Q\) contained in \(I\). Their quotient
+\(\lfloor x/Q\rfloor\) traverses a full aligned block of
+length \(B_3\). Choose one of the two \(Q\)-cells supplied
+by Lemma~\ref{lem:toggle} so that every strict point in it
+has \(C_3(N,x)\equiv\epsilon_3\), using
+Lemma~\ref{lem:cut} with \(e=b\) and \(U=CP\).
+
+Each retained \(Q\)-cell contains at least \(Q/(4B_2P)\)
+full aligned intervals of length \(B_2P\). Indeed, an
+interval of length \(A\ge2\) in grid units contains at
+least \(\lfloor A\rfloor-1\ge A/4\) complete grid cells.
+Inside every such interval use the binary toggle on
+\(\lfloor x/P\rfloor\) and the cut with \(e=a\), \(U=CQ\).
+The selected \(P\)-cell has both desired parities at all
+strict points. It contains at least
+\(\lfloor P/R\rfloor\ge P/(2R)\) integers in the class.
+The selected cells are disjoint. Multiplying these three
+counts proves \eqref{eq:bound}. Exchanging the two grids
+proves the other assertion.
+\end{proof}
+
+\begin{corollary}[Comparable pure powers]\label{cor:comparable}
+Suppose \(C=1\),
+\begin{equation}\label{eq:family}
+ b\ \text{is odd},\qquad
+ a\equiv2\ \text{or }4\pmod6,\qquad
+ 8\le Q/P\le512 .
+\end{equation}
+Each joint parity class in Theorem~\ref{thm:general}
+has at least \(H/(576R)\) strict splits whenever
+\(H\ge36Q\) and \(P\ge2R\). There are infinitely many
+targets satisfying \eqref{eq:family}. For each fixed \(R\)
+and each fixed \(\delta>0\) the bound applies to every
+interval of length \(H\ge\delta N\) for all sufficiently
+large such targets.
+\end{corollary}
+
+\begin{proof}
+The congruences give \(Q-1\equiv2\bmod4\) and
+\(P-1\equiv3\) or \(6\bmod9\). Hence \(B_2=4\) and \(B_3=9\).
+For each sufficiently large odd \(b\), choose the largest
+integer \(a\equiv2\bmod6\) with \(2^a\le Q/8\).
+Then \(8\le Q/P<512\). Along the family
+\(P,Q\asymp\sqrt N\), which gives the interval claim.
+\end{proof}
+
+\paragraph{A fixed cofactor.}
+The same conclusion holds for every fixed \(C\) coprime to
+six with \(C3^b\equiv3\bmod4\) and \(C2^a\equiv4\) or
+\(7\bmod9\) in place of the first two conditions of
+\eqref{eq:family}. Choose the parity of \(b\) to fulfill the
+first congruence. Since \(2\) generates the units modulo
+nine, choose one residue of \(a\bmod6\) to fulfill the
+second congruence. The same choice by size gives infinitely
+many \(a,b\).
+
+\section{Four prescribed labels}
+
+On a strict class both summands are odd. Fix two residues
+\((u_1,u_2)\) modulo two and two odd residues \((v_1,v_2)\)
+modulo four. The prescribed labels are
+\[
+\begin{split}
+ (s_2(x),s_2(N-x))&\equiv(u_1,u_2)\pmod2,\\
+ (s_3(x),s_3(N-x))&\equiv(v_1,v_2)\pmod4 .
+\end{split}
+\]
+By \eqref{eq:digits} the corresponding carry parities are
+\[
+ \epsilon_2=u_1+u_2-s_2(N)\pmod2,\qquad
+ \epsilon_3=\frac{v_1+v_2-s_3(N)}{2}\pmod2 .
+\]
+The numerator is even, and the quotient is well-defined
+modulo two. The orbit action in the integer resonance
+projection of \cite[Theorem~1 and Lemma~2]{Projection}
+adds \((1,1)\) in base two and \((2,2)\) in base three.
+The average of the label indicator is therefore
+\(1/4\) times the indicator of these two carry parities
+on the strict class. Applying the integer estimate on \(I\)
+shows that each of the sixteen label counts equals its
+corresponding carry count divided by four, with error
+\(O_R(N^{1-\eta})\) for some \(\eta>0\). In particular,
+on the comparable families and for \(H\ge\delta N\),
+each label count is at least \(H/(4608R)\) for all
+sufficiently large \(N\), uniformly in the interval, labels
+and strict class.
+
+The weighted question is to estimate the joint carry indicator
+in the prime arm and both ordered product arms. The construction
+above supplies many disjoint cells of length comparable to
+\(\sqrt N\). The relative sieve for a pair of boxes in
+\cite[Theorem~2]{Boxes} requires a single intersection of
+near-full power mass and free bands. The cell count here supplies
+integer support and leaves the weighted carry problem open.
+
+\begin{thebibliography}{9}
+\bibitem{Projection}
+Z. Shen, \emph{A carry-resonance projection for mixed-base
+Chen weights}, research note v273, 2026.
+\bibitem{Boxes}
+Z. Shen, \emph{Free digit bands in joint binary and ternary
+carry boxes}, research note v273, 2026.
+\end{thebibliography}
+
+\end{document}

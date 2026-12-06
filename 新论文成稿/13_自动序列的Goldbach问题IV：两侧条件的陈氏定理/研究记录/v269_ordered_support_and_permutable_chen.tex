@@ -1,0 +1,546 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Ordered support measures and permutable subgroups in the two-sided Chen sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe the colour law in a physical carry box by an
+ordered product of finite probability measures. This law has
+a uniform lower bound on its positive atoms. An ordered
+approximation of polylogarithmic size preserves its exact
+support. For the sieve we show that two nonnormal clean
+subgroups can contract the full carry tensor when their product
+is a subgroup. The contraction is exponential in the shorter
+of the two clean lengths. An application gives all \(400\)
+ordered colours of two base-seven one-memory tables on a
+family of sparse, irregular targets, in both prime orientations.
+\end{abstract}
+
+\section{Ordered colour laws}
+
+For a finite group \(G\), write \(m_L\) for the uniform probability
+on a subgroup \(L\). Products of measures follow group
+multiplication. Thus the law of \(X_t\cdots X_1\) is
+\(\nu_t*\cdots *\nu_1\) when the \(X_i\) are independent.
+
+\begin{theorem}\label{t:finite}
+Suppose that every positive atom of every \(\nu_i\) has mass
+at least \(\delta>0\). Each positive atom of their ordered product
+has mass at least \(\delta^{|G|-1}\).
+After moving one representative per support to an exterior
+factor, the product can be approximated in total variation
+within \(\epsilon\) by an ordered product with the same support
+and at most
+\[
+ C_{G,\delta}\bigl(1+\log(1/\epsilon)\bigr)^{\,2^{|G|}}
+ \qquad (0<\epsilon<1/2)
+\]
+factors. Each factor is either a preserved original measure in
+the resulting coordinates or \(m_L\), where \(L\) is generated
+by the supports of a consecutive subword.
+\end{theorem}
+
+\begin{proof}
+Write \(X_i=a_iY_i\) with \(a_i\in\supp\nu_i\).
+Putting \(s_i=a_i\cdots a_1\), \(s_0=1\), gives the exact identity
+\[
+ X_t\cdots X_1
+   =s_t(s_{t-1}^{-1}Y_t s_{t-1})\cdots
+             (s_0^{-1}Y_1s_0).
+\]
+Use these new factors. Their supports \(A_i\) contain \(1\).
+The successive supports \(S_i=A_iS_{i-1}\), \(S_0=\{1\}\),
+increase. At a step with \(S_i=S_{i-1}\), every translate
+\(aS_{i-1}\), \(a\in A_i\), equals \(S_{i-1}\), so the least
+positive mass cannot decrease. An increase costs at most a
+factor \(\delta\) and can occur at most \(|G|-1\) times.
+
+In a consecutive word let \(\mathcal A\) be the set of distinct
+supports and \(L=\langle\bigcup\mathcal A\rangle\).
+A complete segment contains every member of \(\mathcal A\).
+If its convolution does not enlarge the current support \(S\),
+then \(aS=S\) for all \(a\in\bigcup\mathcal A\). Thus
+\(S=L\) for an initial support containing \(1\) inside \(L\).
+In particular the product of \(|G|\) consecutive complete
+segments has support \(L\) and dominates
+\(\delta^{|G|-1}m_L\). This conclusion also includes \(L=\{1\}\).
+Convolution with \(m_L\) absorbs every probability on \(L\)
+on either side. With \(O_{G,\delta}(1+\log(1/\epsilon))\)
+complete segments the whole word consequently has support
+\(L\) and differs from \(m_L\) in total variation by at most
+\(\epsilon\).
+
+Take the shortest complete segments successively. If there
+are too few for the last conclusion, each complete segment
+is a subword on a proper subalphabet followed by one factor.
+The final incomplete segment also has a proper subalphabet.
+Recurse on these subwords, in order, allocating
+\(\epsilon/(2M+1)\) to each, where \(M\) is the upper bound
+on the number of complete segments at this step. Convolution
+is contractive in total variation and takes products of
+supports. If \(r=|\mathcal A|\), induction yields
+\(O_{G,\delta,r}((1+\log(1/\epsilon))^r)\) factors, since
+\(\log((2M+1)/\epsilon)\ll_{G,\delta}1+\log(1/\epsilon)\).
+The bound \(r\le2^{|G|}\) suffices.
+\end{proof}
+
+\paragraph{The physical conditional law.}
+Read each clean complementary word in a fixed base \(Q\),
+from high to low. At high and low cuts keep the actual
+memory. Fixed digits and noncomplementary transitions with
+fixed neighbouring histories give fixed factors.
+An end transition depending on the exit state can be included
+in the preceding word. Refine the box by actual boundary
+histories and by any prescribed local word residues modulo a
+fixed \(m\) with \((m,Q)=1\). In such a nonempty refinement
+the free words are independent under the uniform law.
+There is a common \(\delta>0\) for all their conditional
+positive atoms, including words of bounded width.
+
+Indeed augment a clean reading by its accumulated group value
+and by the residue update \(r\mapsto Qr+a\). If a word \(u\)
+goes from memory \(s\) to memory \(t\), append a word \(v\)
+ending with the history \(s\). The transformation \(uv\) is
+a permutation of the group and residue coordinates on the
+fibre over \(s\). Repeating \(uv\) produces a return path from
+the state reached by \(u\). Thus all states in the finite
+digit graph belong to closed strongly connected components.
+On each component finite irreducible Markov convergence along
+its period gives a positive lower bound for each positive
+transition probability, uniformly in the length. Explicitly,
+compute a common multiple \(d_0\) of the periods and a power
+\(M\) divisible by \(d_0\) which is positive on every cyclic
+class. The minimum of its positive entries and of the
+positive entries of smaller powers suffices, by conditioning
+after the first \(n-M\) steps when \(n\ge M\). Conditioning
+on an exit memory and residue can only increase the lower
+bound for each nonempty atom. Fixed output factors also
+preserve it. The same argument works for any finite collection
+of fixed complementary tables.
+
+Consequently Theorem~\ref{t:finite} applies to the exact
+conditional law in each true box, with the actual ordered
+conjugations. A fixed class of the whole integer is a union
+of local-residue vectors since the shifts \(Q^{a_i}\) are known.
+Its law is a positive mixture of the corresponding box laws
+with their exact integer weights. Each local law and its support
+can be computed with the finite digit-transfer matrices.
+The atom lower bound is conditional on the physical box
+and on the specified local residues. It does not give a
+uniform lower bound on the mass of every possible boundary
+record.
+
+The integer dichotomy in \cite[Theorem 1]{Support} concerns
+the whole physical domain. The local comparison in
+\cite[\S5]{Sparse} illustrates that an uncontracted window can
+occur even for an abundant integer label. The ordered law
+also distinguishes subgroup generation from its own support.
+For example, if \(L=\operatorname{diag} S_3\) and
+\(L'=L^{(1,(123))}\), their intersection has order three,
+so \(m_{L'}*m_L\) is uniform on twelve points.
+They generate the equal-sign subgroup of order eighteen.
+The standard-representation invariant lines have inner
+product of absolute value \(1/2\), as in \cite[\S6]{Memory}.
+This also shows why increasing the clean lengths on the two
+sides of a single insertion cannot furnish a fixed-power
+sign estimate. The approximation above concerns the integer
+law and leaves the signed arithmetic problem to a separate
+argument.
+
+\section{Two permutable clean groups}
+
+We use a normalized finite-memory complementary reading
+whose clean group \(H\) has effective period one. In the
+coordinates of \cite[Theorem 1 and Lemma 2]{Periodic},
+its labels are \(C(s,a)\in H\), the memory becomes \(a\),
+and \(C(s,0)=1\). Regrouping into a fixed base power includes
+any fixed memory in this description. The right kernels
+\(K_i\) of the adjacent-value comparison groups are normal
+in \(H\) and generate \(H\).
+
+\begin{lemma}\label{l:tensor}
+Let \(H_j\) be a conjugate of this clean group in a finite
+group \(J\), and let \(\rho\) be a unitary representation of
+\(J\). In cube order \(k\), the genuine clean carry and memory
+transfer of length \(\ell\) is
+\[
+    \mathsf T_j(\ell)
+       =\mathsf S_j(\ell)\otimes
+           \bigotimes_{\omega\in\{0,1\}^k}
+                  \mathcal C^{|\omega|}P_{H_j}
+            + O_k(e^{-c_k\ell}).
+       \tag{1}\label{e:proj}
+\]
+Here \(P_{H_j}=\rho(m_{H_j})\), \(\mathcal C\) denotes complex
+conjugation, and \(\mathsf S_j\) is the scalar transfer with the
+same carry and memory. The error is in the carry column norm
+of \cite[\S2]{Defects}, uniformly in source and target states.
+The clean word can have actual fixed endpoint transitions
+whose labels are in \(H_j\).
+\end{lemma}
+
+\begin{proof}
+Decompose the vertex spaces into irreducible \(H_j\)-spaces
+and conjugate the alternating vertices. The all-trivial
+component gives exactly the first term of \eqref{e:proj}.
+For each other tensor tuple choose a nontrivial vertex
+\(\omega_*\). The comparison of \cite[Lemma 2]{Periodic}
+has a nontrivial right kernel on that vertex for some residue
+class \(i\). Normality of that kernel makes its invariant
+space zero on the chosen irreducible. We verify that the
+comparison isolates this vertex with the other vertex types
+arbitrary.
+
+Choose a lower word of length \(j\) with \(Q^j>k+1\).
+Use increments \(+1\) for indices where \(\omega_{*,i}=1\)
+and \(-1\) otherwise. Before taking residues, the base
+argument is \(Q^j u+Q^j-\sum_i\omega_{*,i}\).
+Only the chosen vertex reads the word \(u+1\) above the
+lower \(j\) digits. All others read \(u\). This includes the
+case \(\omega_*=0\), when the base has lower residue zero.
+Represent the negative directions as \(M-1\) at the full
+base power \(M\). Each upper carry is exactly the number
+of its negative directions, independently of \(u\), provided
+that a fixed upper zero collar is left. That collar sends
+all high histories to zero with label one. Compare finitely
+many \(u,v\) in the same class modulo \(Q\), padding to a
+common width so that \(u+1,v+1\) fit under the upper collar.
+The true lower histories of their variable words coincide
+at each vertex. The lower \(j\) digits are also the same
+in each comparison. They therefore contribute fixed endpoint
+matrices. The \(B\)- and \(C\)-labels in the adjacent-value
+comparison differ by the fixed endpoints in \cite[Theorem 1]{Periodic}.
+The subgroup of relative actions contains the
+specified pure right kernel on \(\omega_*\), conjugated by
+its fixed endpoint factor. This fixes no nonzero tensor
+vector. The norm of the average of the compared unitary
+operators is strictly less than one, by equality in the
+triangle inequality.
+
+For any given bottom carry, first prescribe enough lower
+base and increment digits to be zero that the carry entering
+this test is zero. This has fixed positive probability.
+The compared paths have the same source carry and the same
+final memory at each vertex. Use the array norm
+\(\|A\|_*=\max_r\sum_s\|A(s,r)\|_{\rm op}\), where \(r\)
+is the carry vector and \(s\) is the memory tuple, as in
+\cite[\S2]{Defects}. For fixed cube digits and bottom carry
+\(r\), the source carry \(r'\) is fixed and each source
+memory \(s\) determines one output memory. Its term is
+\(A(s,r')\) multiplied on the right by the tensor path
+label. In the compared family both \(r'\) and the output
+memory are the same, so the strict loss holds for each
+source memory before summing their norms. The other paths
+are nonexpanding by their deterministic updates.
+Thus a test of fixed length
+contracts the complete norm by a fixed factor on this tensor
+tuple. Repeat the tests and sum finitely many tensor tuples.
+A fixed \(H_j\)-valued end transition is nonexpanding and
+acts as the identity on the invariant part. This proves
+\eqref{e:proj}. The same tensor argument also follows
+from the root cube group and the entrywise estimate
+in \cite[Theorem 6.11 and (74)]{BKM}.
+\end{proof}
+
+If \(H_2H_1=J\), the fibres of the product map \(H_2\times H_1
+\to J\) all have size \(|H_2\cap H_1|\). Hence
+\(P_{H_2}P_{H_1}=P_J\). For any nonprincipal irreducible of \(J\),
+two such consecutive pure pieces give norm
+\(O_k(\exp(-c_k\min(\ell_1,\ell_2)))\). Fixed digits between them
+whose labels have been moved to the exterior act only on
+the scalar state space. The ordering and the actual
+conjugations must be used. A pair with sufficiently large
+\(\min(\ell_1,\ell_2)\) costs at most
+\(\exp(-c'_k\min(\ell_1,\ell_2))\).
+Pairs below this fixed threshold may be skipped.
+
+\begin{corollary}\label{c:transfer}
+Consider a family of true carry boxes of \(K\)-digit even
+targets in a fixed bulk interval, with \(F=o(K)\) fixed digits
+per box and a fixed strict congruence class for the two legs.
+Suppose their normalized ordered products lie in \(g_BJ\).
+Suppose that the free pieces are of the period-one kind
+above and that in each box there are disjoint consecutive
+pairs with product \(J\) in their true conjugate coordinates.
+For every fixed \(\theta>0\) require that the sum of the
+shorter lengths of pairs wholly inside every interval of
+width \(\theta K\) is \(\gg_\theta K\), uniformly in the
+selected boxes. Require \(o(K)\) pairs in a box.
+For every colour in \(g_BJ\) the box then contributes
+\(\gg D_B/\log^2 N\) true Chen representations in each prime
+orientation, where \(D_B\) is its integer mass in the fixed
+strict class. The constants are uniform in these boxes.
+\end{corollary}
+
+\begin{proof}
+The Fourier expansion on \(J\) has principal term
+\(|J|^{-1}\) in the box. Move each fixed group factor to
+the exterior, with the conjugations of Theorem~\ref{t:finite}.
+On the full working word extend each free piece by its
+local complementary table and prescribed boundary history.
+At a fixed position use its recorded state update with
+unit group label after the fixed factors have been moved.
+This reading agrees with the true group coefficient on
+the box. At actual cuts inside a free piece the state is
+expanded over its finitely many possible values.
+
+Lemma~\ref{l:tensor} and the assumed sum give exponential
+cube decay for all nonprincipal terms in each retained
+interval. Skipping bounded-length pairs loses only \(o(K)\)
+of the sum. Use order two on the whole word to fix the
+small-modulus Type I threshold before using the lengths
+of the remaining windows. The original large-modulus
+Type I and both Type II geometries then use widths
+\(\gg K\) and a fixed finite list of cube orders.
+It suffices to test the whole word and the intervals of
+a sufficiently small fixed proportional width chosen
+after the order-two exponent is fixed.
+At each cut the highest and lowest state and matrix indices
+have fixed dimension. The removed digits are compared
+at their genuine equal arguments in the differenced
+products. The outer real twist is permitted, and the
+substitution \(x=N-n\) uses the true translated
+complement on the retained windows. These are the
+three arithmetic applications of \cite[\S3]{Defects}
+and \cite[Theorems 8.4--8.5]{II}, or equivalently
+\cite[Propositions 4.56, 4.57 and 4.59]{IV}.
+In particular the two switch orders are
+\((p_2,p_1p_3)\) and \((p_1,p_2p_3)\), with their actual
+product restrictions, and the original prime and switch
+levels are \(0.495\) and \(0.490\).
+
+The exact box mask costs
+\(\exp(O((F+1)\log(2+K/(F+1))))=N^{o(1)}\)
+in Fourier absolute mass. The additional fixed congruence
+has bounded cost. Thus the fixed signed powers remain
+negligible relative to \(D_B=N^{1-o(1)}\), including the
+usual sieve exceptions. Use the ordinary relative
+three-arm estimates of \cite[\S\S3--5]{Boxes}
+and the fixed coprime CRT extension of \cite[\S4]{Sparse}.
+The errors there are relative to the actual clipped models.
+The bulk constants for the two switches have the required
+\(o(1)\) relative errors. Applying the original positive
+bracket with coefficient \(|J|^{-1}\) gives the stated
+lower bound. For the switched prime orientation, exchanging
+the two physical legs complements the free words and
+interchanges the group factors. The same arithmetic
+applications and compatible local units apply.
+\end{proof}
+
+\section{All ordered colours in a base-seven example}
+
+Let
+\[
+ E=\{(b,a): b\in\Z/5,\ a\in\Z/4\},\qquad
+ (b,a)(b',a')=(b+2^a b',a+a').
+\]
+Put \(c=(0,1)\), \(u=(1,0)\), and
+\(f_2=c,\ f_3=u,\ f_a=1\) for all other digits.
+For current digit \(a\) and the digit \(v\) just above it,
+set \(\Phi(a,v)=f_a\) if \(v\ne6\) and \(1\) if \(v=6\).
+Use \(\Psi(a,v)=\Phi(6-a,6-v)\) on the other leg.
+Both tables are read high to low with actual zero padding.
+They use their neighbouring digit, as witnessed by
+\(\Phi(2,1)\ne\Phi(2,6)\) and the complementary identity.
+Even a state gauge cannot make either table stateless.
+For the first table the constant \(6\)-loop has label \(1\),
+the constant \(2\)-loop has label \(c\), and the loop reading
+\(2,6\) from state \(6\) has label \(1\).
+The conjugacy classes of these three loop labels rule out
+one label per digit. Complementation gives the second claim.
+The clean group is \(H=\operatorname{diag}E\).
+The zero label is neutral, the root return words \(20,30\)
+generate \(H\), and \(10\) has neutral label. Thus the
+quotient generator \(B_{1,0}\) of \cite[Theorem 1]{Periodic}
+is \(1\), and the effective period is one.
+
+Write \(J\le E^2\) for pairs with equal second coordinate.
+It is normal, of order \(100\), and \(E^2/J\simeq C_4\).
+For \(C=(1,c)\) the intersection \(H\cap C^{-1}HC\)
+identifies with the centralizer of \(c\) in \(E\), of order
+four. Thus \(H(C^{-1}HC)=J\). The same holds for \(C=(c,1)\)
+and in either order. The subgroups do not normalize one
+another. In fact conjugation of \(H\) by \((1,u)\in J\)
+changes it, since \(cu\ne uc\), and \(H\) and \(C^{-1}HC\)
+generate \(J\). The same example also shows an order
+dependence of support. With \(C'=(1,u)\) the corresponding
+intersection has order five, and the product has size
+eighty. Its two orders give different supports, since
+equal products would be a subgroup of \(J\).
+
+\begin{theorem}\label{t:application}
+Let \(N\) have \(K\) base-seven digits, all \(6\) except
+at \(B\to\infty\) positions with digit \(4\).
+Assume \(B=o(K)\), that these positions are separated
+by at least five digits and stay at least five digits
+from the ends, and that the longest \(6\)-run is \(o(K)\).
+Select every second position with digit \(4\).
+For each such position put weight equal to the shorter
+length of its two adjacent \(6\)-runs. For every fixed
+\(\theta>0\) assume that uniformly in intervals of width
+\(\theta K\), the sum of these weights for triples
+wholly in the interval is \(\gg_\theta K\).
+Then every ordered colour in \(E^2\) occurs in
+\(\gg N/\log^2N\) true Chen representations, in each prime
+orientation. The same assertion holds for a fixed
+strict congruence of the first leg.
+\end{theorem}
+
+Here a strict class includes oddness and units of both
+legs at the fixed primes in the congruence and at \(7\).
+The weighted assumption permits irregular placement.
+For instance it holds whenever all run lengths are
+between fixed positive multiples of \(K/(B+1)\), in any
+order, and \(B=\lceil\log\log K\rceil\) is permitted.
+
+\begin{proof}
+Fix the top first-leg digits to \(3,0\), high to low.
+The lower of these digits resets either incoming borrow,
+so both legs have top digit \(3\) and lie in a fixed
+bulk interval. Fix the bottom cylinder in the specified
+seven-primary class, choosing its first digit to make
+both legs units at seven if this is not already required.
+
+At a \(4\)-position \(j\), consider the four true assignments
+\[
+       x_{j-2}=0,\qquad x_{j-1}=x_{j+1}=1,\qquad
+       x_j\in\{0,2\}.
+       \tag{2}\label{e:guards}
+\]
+The digit at \(j-2\) resets either incoming borrow.
+Its two labels are neutral, since the complemented
+second digit there is \(0\) or \(1\) and its higher
+history is \(1\). The two neighbouring digits \(j-1,j+1\)
+are truly complementary with neutral labels.
+At the centre the actual pairs for \(x_j=0,2\) are
+\((0,4),(2,2)\), giving respectively \((1,c),(c,1)\).
+On both sides, any additional fixed letters in a clean
+collar have labels in \(H\). Multiplying the displayed
+central factors on either side by \(H\) preserves the
+two-subgroup product \(J\) after conjugating.
+
+Reserve three positions with digit \(4\) to tune the
+coset. At each prescribe its outer three digits in
+\eqref{e:guards}, and use either \(x_j=0\) or \(x_j=1\).
+The latter emits \((1,u)\). It changes the exterior
+colour in \(E^2/J\) by one unit, while the true borrow
+leaving the position and all other labels are unchanged.
+The lower adjacent digit is neutral for either higher
+history. The three choices therefore attain all four
+cosets with a positive lower bound on the conditional
+mass of each. In this argument one may fix all outside
+digits first. The three tuning positions can be dropped
+from the weighted tests at a cost \(o(K)\).
+
+For the other selected positions the events \eqref{e:guards}
+are independent under the full digit law conditioned on
+the fixed end and tuning digits, with probability \(2/7^4\).
+For a fixed interval of a fixed proportional width, the
+variance of the weighted good sum is
+\(O(\max_j w_j\sum_jw_j)=o(K^2)\), where
+\(w_j\) are the disjoint pair weights. Chebyshev's
+inequality on a finite sufficiently fine grid gives the
+same positive proportional lower bound on all the
+required intervals, with probability \(1-o(1)\).
+Use the whole word first and choose the grid for the
+remaining sieve windows afterwards.
+
+Record the four digits of every tested neighbourhood,
+all remaining nonextreme digits, and the true first
+reset prefix of each \(6\)-run. Include the adjacent memory
+collars and the outer cylinders. Under the digit law the
+expected sum of the reset lengths is \(O(B+1)\), by the
+geometric tail for a wrong borrow. This also holds with
+the prescribed outer and tuning digits, which fix
+only boundedly many extra positions. A fixed large
+Markov cutoff thus leaves all but an arbitrarily small
+fixed proportion of inputs and costs \(O(B+1)\) fixed
+digits. The resulting records define disjoint true
+boxes. Between the recorded collars their free words
+are genuinely complementary. Fixing enough collar
+digits places every transition involving an unfixed
+digit in the clean table. A complementary end transition
+depending on that digit is kept in the clean block.
+Retain a tested pair only if both clean free remainders
+exist and exceed the fixed contraction threshold.
+In particular the lower run must be complementary before
+the marked collar at \(j-2\). If the wrong borrow persists
+up to that collar, the lost lower length is charged to
+the frozen prefix. For a retained pair all intermediate
+letters beside the marked insertion are complementary
+or have the neutral labels in \eqref{e:guards}.
+The total shortening including omitted pairs is
+\(O(B+1)=o(K)\).
+Consequently each of the four exterior cosets has
+\(\gg N\) box mass passing the window tests.
+
+Any fixed prime-to-seven congruence, including parity,
+can be imposed after this selection. The free digits
+include a contiguous word of growing width, and
+multiplication by its place value is invertible modulo
+that fixed modulus. Each prescribed class therefore
+keeps the same fixed positive proportion up to \(o(1)\),
+uniformly in the selected boxes. A fixed seven-primary
+part is imposed in the original bottom cylinder.
+All free subgroups lie in \(J\) and the good disjoint
+pairs have product \(J\). Apply Corollary~\ref{c:transfer}
+and sum the disjoint relative lower bounds in the
+correct coset of each of the \(400\) colours. The target
+is even because its base is odd and all its digits are
+even.
+\end{proof}
+
+\paragraph{Scope.}
+The ordered positive law is available without a spacing
+condition. The signed theorem uses the shorter clean
+lengths of disjoint permutable pairs in the actual
+retained intervals. A long clean interval by itself can
+leave a nontrivial invariant space. The conclusion for
+arbitrary sparse layouts and arbitrary nonnormal tables
+would need further signed control of such intervals.
+The companion \path{v269_ordered_support_and_permutable_chen_replay.py}
+checks the finite group products, the true borrow and
+memory identities and the support-preserving approximation.
+
+\enlargethispage{2\baselineskip}
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{BKM} J. Byszewski, J. Konieczny and C. M\"ullner,
+Gowers norms for automatic sequences,
+\emph{Discrete Analysis} 2023:4.
+\href{https://doi.org/10.19086/da.75201}{DOI 10.19086/da.75201}.
+\bibitem{II} Z. Shen, Automatic sequences and the Goldbach
+problem II, v2.0.2.
+\bibitem{IV} Z. Shen, Automatic sequences and the Goldbach
+problem IV, v1.7.0.
+\bibitem{Boxes} Z. Shen, Prescribed digits at the two Chen
+switching levels, research manuscript v169.
+\bibitem{Support} Z. Shen, Noncommutative digit tables in the
+two-sided Chen sieve, v1.8 research manuscript v263.
+\bibitem{Defects} Z. Shen, Sparse noncommutative defects in
+the two-sided Chen sieve, research manuscript v260.
+\bibitem{Sparse} Z. Shen, Sparse quotient states and the true
+carry in the two-sided Chen sieve, research manuscript v267.
+\bibitem{Memory} Z. Shen, Finite-memory quotient carries in
+the two-sided Chen sieve, research manuscript v268.
+\bibitem{Periodic} Z. Shen, Periodic quotients of complementary
+readings in the two-sided Chen sieve, research manuscript v268.
+\end{thebibliography}
+\endgroup
+\end{document}

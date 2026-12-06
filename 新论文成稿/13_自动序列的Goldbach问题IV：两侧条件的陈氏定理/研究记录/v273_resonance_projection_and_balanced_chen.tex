@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tm}{\mathsf t}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={A carry-resonance projection for mixed-base Chen weights},pdfauthor={Zihao Shen}}
+\title{A carry-resonance projection for mixed-base Chen weights}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For fixed digit-sum moduli on both sides of \(x+(N-x)\),
+a finite-group projection removes all nonresonant characters
+from the three signed Chen arms, with power-saving error
+uniform in every even target. Its orbits record precisely
+local congruences and one carry congruence in each base.
+A nonnegative selection in each orbit converts an ordinary
+or digitally weighted Chen lower bound into a bound for
+coupled two-sided digit conditions. In bases two and
+three, this gives two separately prescribed mixed-base
+linear labels for every sufficiently large even target,
+even though each base has a genuinely resonant pair of
+moduli. Both ingredients retain the original switching
+levels. We also use the \(S\)-adic Subspace Theorem to
+exclude simultaneous deep free bands in two true
+fixed-carry boxes.
+\end{abstract}
+
+\section{Projection in the actual label group}
+
+Fix pairwise multiplicatively independent bases \(q_i\ge2\)
+and fixed positive integers \(m_{i,1},m_{i,2}\).
+Put \(d_i=q_i-1\) and define groups
+\[
+ \mathcal L_i=(\Z/m_{i,1})\times(\Z/m_{i,2}),\qquad
+ H_i=\langle(d_i,-d_i)\rangle\subseteq\mathcal L_i,\qquad
+ \mathcal L=\prod_i\mathcal L_i,\quad H=\prod_iH_i .
+\]
+Write \(L_N(x)\in\mathcal L\) for the label vector of the
+actual integers \(x,N-x\), with \(0\le x\le N\).
+For a function \(F\) on \(\mathcal L\), let
+\[
+               \mathcal P F(v)=\E_{h\in H}F(v+h).
+ \tag{1}
+\]
+Fix an even guard \(R\) divisible by \(\prod_i q_i\),
+and a class \(r\bmod R\) with \((r(N-r),R)=1\).
+The orientation of the class is on \(x\); a switched
+product \(m=N-x\) uses the corresponding class
+\(N-r\bmod R\).
+
+\begin{theorem}[Projection in the three signed arms]\label{t:projection}
+For bounded \(F\), replacing \(F(L_N(x))\) by
+\(\mathcal P F(L_N(x))\) costs
+\(O(\|F\|_\infty N^{1-\eta})\) in the signed prime
+arm at level \(.495\), in each of the two signed
+ordered product arms at level \(.490\), and in the
+unweighted integer sum in the class \(r\bmod R\).
+Here \(\eta>0\) depends only on the fixed data.
+The estimates keep the genuine sieving congruences,
+original factorable weights, true product order, and
+any original summation interval. They also allow
+a real additive phase on \(x\). Digit multipliers
+may be retained in any additional bases, disjoint from
+the projected ones and subject to the same base
+independence and guard assumptions.
+\end{theorem}
+
+\begin{proof}
+Expand \(F\) in the fixed group \(\mathcal L\).
+At base \(q_i\), write the two phases as
+\(\theta_1=a_1/m_{i,1}\), \(\theta_2=a_2/m_{i,2}\).
+The Fourier multiplier of (1) is one precisely when
+\(d_i(\theta_1-\theta_2)\in\Z\) for every \(i\).
+Otherwise designate a base \(i\) for which
+\(d_i(\theta_1-\theta_2)\notin\Z\). After reflecting
+\(x\leftrightarrow N-x\) there if necessary,
+\(d_i\theta_1\notin\Z\). For its true retained top
+word of length \(\ell\), the two incoming borrows
+give the two functions
+\[
+ G_b(w)=\e\bigl(\theta_1s_{q_i}(w)
+      +\theta_2s_{q_i}((A-w-b)\bmod q_i^\ell)\bigr),
+                         \qquad b=0,1 .
+\]
+The phases are those of the full integer Fourier
+expansion. Lemma 22.4(a) of \cite{II} gives
+\(\|G_b\|_{U^J}\ll q_i^{-c\ell}\) uniformly for every
+\(A\), every \(b\) and the fixed order required by
+\cite[Theorem 1]{Two}. Its gap is
+\(\min(\|d_i\theta_1\|,\|d_i(\theta_1-\theta_2)\|)>0\).
+The same lemma therefore applies independently
+on both sides of the first difference.
+The reflection change of reference in \cite{Two}
+preserves all arithmetic row estimates. Every
+other factor is only a bounded digit multiplier.
+Theorem 1 of \cite{Two} now bounds that Fourier term
+on the actual three arms. For an additive
+\(\e(\beta x)\), the extra phase is linear in
+the summation variable on each Type I or Type II
+multiplication line, with its coefficient allowed to
+depend on that line. The shift Cauchy--Schwarz
+estimate of \cite{Two} is uniform in those real
+linear twists. The same reductions give the
+\(d=m=1\) integer input. Sum over the finitely
+many Fourier terms. The constants are uniform
+also for \(N\)-dependent \(F\) on the fixed group.
+\end{proof}
+
+\begin{lemma}[The carry coordinate]\label{l:orbits}
+In one base \(q\), use \(d=q-1\), \(g_j=(d,m_j)\),
+\(g=(m_1,m_2)\), \(g_0=(d,g)\),
+\(t_j=m_j/g_j\), and \(h=g/g_0\).
+The size of \(H_q=\langle(d,-d)\rangle\) is
+\(\operatorname{lcm}(t_1,t_2)\) and
+\(h=(t_1,t_2)\). The orbit of labels \((s_1,s_2)\)
+contains \((a_1,a_2)\) exactly when
+\[
+ s_j\equiv a_j\pmod{g_j}\quad(j=1,2),\qquad
+                   s_1+s_2\equiv a_1+a_2\pmod g .
+ \tag{2}
+\]
+On a class with the two local congruences,
+the last condition takes the form
+\[
+ C_q(x;N)\equiv
+ \left(\frac d{g_0}\right)^{-1}
+ \frac{a_1+a_2-s_q(N)}{g_0} \pmod h ,
+ \tag{3}
+\]
+where \(C_q(x;N)\) counts the actual carries of
+\(x+(N-x)\). When \(h=1\) the carry condition
+is automatic.
+\end{lemma}
+
+\begin{proof}
+The order of the generator follows from its
+orders in the two coordinates. The identity
+\(h=(t_1,t_2)\) follows prime by prime by removing
+the common valuations in \(d\). For the CRT
+description, solve
+\(z\equiv a_1-s_1\pmod{m_1}\),
+\(z\equiv s_2-a_2\pmod{m_2}\), and require that
+\(z\) belongs to the image of multiplication
+by \(d\) modulo \(\operatorname{lcm}(m_1,m_2)\).
+Solvability of the two congruences is the last
+condition in (2). Membership of the image can
+be checked one prime at a time using the
+congruence at the coordinate with larger valuation
+of \(m_j\). It is exactly the first two conditions.
+
+For the actual integers the first conditions
+are \(x\equiv a_1\bmod g_1\),
+\(N-x\equiv a_2\bmod g_2\). The exact digit
+identity gives
+\(s_q(x)+s_q(N-x)=s_q(N)+dC_q(x;N)\).
+Here the actual initial and final borrows are zero.
+Thus \(g_0\mid a_1+a_2-s_q(N)\) on a
+compatible class, and \(d/g_0\) is invertible
+modulo \(h\). This proves (3). For a clipped
+word with borrows \(b_{\rm in},b_{\rm out}\)
+the identity becomes
+\(s_1+s_2=s_q(A)+dC_{\rm win}-b_{\rm in}+b_{\rm out}\)
+if \(C_{\rm win}\) includes the last outgoing borrow.
+Equation (3) uses complete words.
+\end{proof}
+
+There is a one-base obstruction to removing any
+character left by (1) uniformly in every target.
+Take \(N=2q^J\) and strictly \(q\)-unit summands.
+For \(q\ge3\) all positions below \(J\) send
+borrow one, and the digit 2 at position \(J\)
+resets it, so \(C_q=J\). In base 2 the extra
+zero position gives \(C_2=J+1\). On a fixed
+class modulo \(q-1\) the remaining character
+is constant, since it is
+\[
+ \e\bigl((\theta_1-\theta_2)x+
+         \theta_2(s_q(N)+(q-1)C_q(x;N))\bigr).
+\]
+This also shows why the full residual carries
+cannot be removed by an all-target Gowers
+estimate alone.
+
+\section{Conditions balanced within every carry orbit}
+
+Write \(\mathfrak S_R(N)\) for the guard-local
+singular series of \cite{IV}, including
+\(R/\varphi(R)\) in its relation to the product
+over primes outside the guard.
+Use \(\Phi_2,v>0\) from the original positive
+Chen lower bound. If \(A\subseteq\mathcal L\),
+a strict class has positive Chen support for
+\(A\) whenever every orbit of its relevant
+labels meets \(A\), as follows.
+
+\begin{theorem}[Selection within carry classes]\label{t:balanced}
+Fix a strict class \(r\bmod R\).
+Suppose there is \(A_0\subseteq A\) meeting each
+\(H\)-orbit of labels of splits in that class
+in exactly \(k\ge1\) points. Then the count
+of \(p\equiv r\bmod R\) with \(L_N(p)\in A\)
+and \(\Omega(N-p)\le2\) is at least
+\[
+ (\Phi_2-o(1))\,\frac{k}{|H|}\,
+       \frac{v e^{-\gamma_{\!E}}\mathfrak S_R(N)}{\varphi(R)}
+               \frac{N}{\log^2N}.
+ \tag{4}
+\]
+A set \(A\) meeting every orbit in the class
+admits such an \(A_0\) with \(k=1\).
+More generally, if \(V\colon\mathcal L\to[0,1]\)
+is constant on orbits and has an available
+ordinary signed Chen main term, one can retain
+at least \(1/|H|\) of that main term inside
+\(A\), provided \(A\) meets every relevant
+orbit on which \(V>0\).
+\end{theorem}
+
+\begin{proof}
+Choose the representatives separately on each
+orbit, choosing any fixed order on \(\mathcal L\).
+On the strict class the projected indicator of
+\(A_0\) is the constant \(k/|H|\).
+Theorem~\ref{t:projection} gives the three signed
+arithmetic input masses of \(\mathbf1_{A_0}\) by
+multiplying the ordinary class masses by \(k/|H|\),
+with a power-saving error in each arm. Use the
+fixed-class Chen inequality of \cite{IV}, with its
+original prime and ordered product masses. The
+prime mass is \((1+o(1))k\operatorname{li}(N)/
+(|H|\varphi(R))\), and its local sieve factor is
+\((1+o(1))v e^{-\gamma_{\!E}}\mathfrak S_R(N)/
+\log N\). This gives (4).
+For the weighted version, choose a one-point
+representative in \(A\) in each positive orbit,
+and let the selected weight be \(V\) on that
+representative and zero elsewhere. Its projection
+is \(V/|H|\) on all relevant orbits. Apply the
+same three-arm comparison. The signed Chen
+inequality with such a nonnegative weight follows
+by multiplying its pointwise inequality by that
+weight. Equivalently one may decompose the
+finitely many values of \(V\) into level sets.
+\end{proof}
+
+\paragraph{Two separately prescribed mixed-base equations.}
+Use bases 2 and 3, \(R=6\), and an integer
+\(\ell\ge3\). For an odd integer \(x\) put
+\(b_3(x)=(s_3(x)-1)/2\bmod\ell\).
+For each sufficiently large even \(N\), every
+\(a,b\bmod\ell\) occurs in a Chen representation
+\(N=p+P_2\) with both summands prime to 6 and
+\[
+ \begin{split}
+     s_2(p)+b_3(p)&\equiv a\pmod\ell,\\
+     s_2(N-p)+2b_3(N-p)&\equiv b\pmod\ell .
+ \end{split}
+ \tag{5}
+\]
+The two sides bear different linear functionals,
+each involving both bases. Indeed the orbit has
+\(\ell^2\) elements, with shifts
+\((s_2(p),b_3(p))\mapsto(s_2(p)+u,b_3(p)+v)\)
+and the opposite shift for \(N-p\). The two left
+sides change by \(u+v,-u-2v\), an invertible
+matrix of determinant \(-1\). Consequently each
+orbit meets the requested pair exactly once.
+Applying (4) gives the fraction \(1/\ell^2\)
+of the ordinary Chen lower-bound constant,
+for each strict class. At least one such
+class exists for every even \(N\).
+
+More generally, after fixing the two local residue
+vectors in (2) and assuming the two reduced moduli
+agree in each base, use the coordinates
+\(s_{i,j}=s^0_{i,j}+d_i u_{i,j}\pmod{m_{i,j}}\).
+Then each \(u_{\cdot,j}\) ranges over the same
+group \(\Gamma\), and each orbit keeps
+\(u_{\cdot,1}+u_{\cdot,2}\) fixed. If \(B,C\subseteq\Gamma\) have
+exactly \(k\) representations \(u+v=c\) for every
+\(c\in\Gamma\), the corresponding separate
+membership conditions on the two sides meet
+each orbit \(k\) times. Hence (4) holds with
+\(k/|\Gamma|\). Complementary subgroups
+give unique representation. This includes
+nonlinear coupled labels by using the set \(A\)
+of Theorem~\ref{t:balanced} directly.
+
+\paragraph{Fully specified labels with asymmetric moduli.}
+Use the two binary signs as in the binary B3
+theorem of \cite{IV}. Give the two ternary legs
+fixed moduli \(2m_1,2m_2\), with \((m_1,m_2)=1\),
+and prescribe any odd class on each. By
+Lemma~\ref{l:orbits} the projection in base 3
+is \(1/(m_1m_2)\) on strict classes. Expand only
+this base. The binary indicators, including
+sparse carry boxes when needed, are bounded
+multipliers in the other base before expansion
+of the binary signs. This leaves exactly
+\(1/(m_1m_2)\) of each signed binary mass in
+each true box, with a power-saving error.
+Use the ordinary classical sparse-box calculation
+with the fixed guard in \cite[\S3]{One}.
+The B3 support conclusion therefore persists for
+every sufficiently large even target. In
+particular all four binary pairs are allowed
+away from powers of two and the two compatible
+pairs are allowed at powers of two. For instance
+moduli 4 and 6 on the ternary sides give six
+possible prescribed odd pairs in each binary
+support class.
+
+\section{An obstruction to common deep free bands}
+
+A true carry box in base \(q\) here is a nonempty
+product of allowed digit sets in the \(x\) word
+on which the full actual carry vector is constant.
+Call a digit position free when its digit set
+is all of \([0,q)\). An isolated arithmetic
+class restriction on \(x\) is not used to certify
+freedom of a position.
+
+\begin{theorem}\label{t:macro}
+Fix \(0\le\alpha<1\) and numbers \(\beta_2,\beta_3>0\)
+with \(\beta_2+\beta_3>1+\alpha\).
+For all sufficiently large \(X\), no target
+\(X\le N<2X\) has both a true binary carry box
+with a free band \([\ell_2,k_2)\) and a true
+ternary carry box with a free band
+\([\ell_3,k_3)\) satisfying
+\[
+     q^{\ell_q}\le X^\alpha,\qquad
+     q^{k_q}\ge X^{\beta_q}       \quad(q=2,3).
+ \tag{6}
+\]
+The two boxes may have different starts and exits.
+\end{theorem}
+
+\begin{proof}
+Let \(b_j\) be the borrow into the \(j\)-th
+position of the subtraction \(N-x\).
+If the position is free, the inequality
+\(b_{j+1}=\mathbf1[x_j+b_j>N_j]\) must take
+the same value for every \(x_j\).
+Thus \((b_j,b_{j+1},N_j)\) is either
+\((0,0,q-1)\) or \((1,1,0)\).
+On a consecutive free band the borrow is
+constant and every digit of \(N\) is the same
+extreme digit. Hence \(N\) lies within \(X^\alpha\)
+of a multiple \(u\) of \(2^{k_2}\) and a multiple
+\(w\) of \(3^{k_3}\), with \(u,w\asymp X\).
+They cannot coincide for large \(X\), because
+their common nonzero value would be divisible by
+\(2^{k_2}3^{k_3}\gg X\).
+
+Apply the \(S\)-adic Subspace Theorem with the
+real forms \(u-w,w\) and the coordinate forms
+at 2 and 3. With the usual absolute values, the
+product of the six factors is
+\[
+ |u-w||w|\,|u|_2|w|_2|u|_3|w|_3
+         \ll X^{1+\alpha-\beta_2-\beta_3}.
+\]
+For the primitive form of the theorem divide by
+\(a_0=(u,w)\). The factor
+\((a_0|a_0|_2|a_0|_3)^2\) divided out of the
+product is at least one, and the height only
+decreases. Since the displayed bound is a negative
+power of \(X\), all
+such pairs lie on finitely many rational lines
+\cite{Schlickewei,Evertse}. On a fixed line
+\((u,w)=(a t,b t)\) with nonzero coprime
+integers \(a,b\), the two divisibilities force
+\(|t|\gg_{a,b}2^{k_2}3^{k_3}\), contradicting
+\(u,w\asymp X\). This proves the assertion.
+\end{proof}
+
+Theorem~\ref{t:macro} applies in particular to
+schemes that leave the middle of both true carry
+boxes entirely free and keep only short low and
+high digit prescriptions. At the depths (6)
+there are no such pairs of actual boxes.
+An approach based on this shared box representation
+must accommodate prescribed positions in the middle
+of at least one base.
+
+The one-argument prime equidistribution in
+\cite{DMR,MS} and digit restrictions on
+nonparallel forms in \cite{Menon} concern other
+configurations. The estimate here retains the
+true fixed reflection, all its resonant label
+classes, and the two negative switching terms
+before the positive inequality.
+
+\begin{thebibliography}{9}
+\bibitem{II} Z. Shen, Automatic sequences and the Goldbach
+problem II. Chen's theorem, v2.0.2.
+\bibitem{IV} Z. Shen, Automatic sequences and the Goldbach
+problem IV. Chen's theorem with two-sided conditions, v1.7.0.
+\bibitem{Two} Z. Shen, Two active reflected words in the
+mixed-base Chen sieve, research record v272, 2026.
+\bibitem{One} Z. Shen, A mixed-base Chen sieve with reflected
+digit multipliers, research record v271, 2026.
+\bibitem{Schlickewei} H. P. Schlickewei, The \(p\)-adic
+Thue--Siegel--Roth--Schmidt theorem, Arch. Math. 29
+(1977), 267--270.
+\bibitem{Evertse} J.-H. Evertse, The \(p\)-adic Subspace
+Theorem, course notes, Leiden University, 2011.
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{Course notes}.
+\bibitem{DMR} M. Drmota, C. Mauduit and J. Rivat, Prime numbers
+in two bases, Duke Math. J. 169 (2020).
+\href{https://doi.org/10.1215/00127094-2019-0083}{DOI}.
+\bibitem{MS} C. M\"ullner and A. Shubin, Primes in several
+bases, lecture at the Voronin anniversary conference, 2026.
+\href{https://www.mathnet.ru/eng/present52310}{Abstract}.
+\bibitem{Menon} S. Menon, Gowers uniformity of primes with
+sum-of-digits restrictions, \url{https://arxiv.org/abs/2611.37382}.
+\end{thebibliography}
+\end{document}

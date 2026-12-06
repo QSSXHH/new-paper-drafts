@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\title{Free digit bands in joint binary and ternary carry boxes}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a classical Chen sieve for the intersection of an actual binary
+carry box and an actual ternary carry box. The intersection must have
+sufficient integer mass and a common short free band above the growing
+low modulus. A physical interval decomposition bounds the unmatched
+arcs for all three original sieve sequences. A separate Subspace
+Theorem argument bounds the simultaneous depth of two free bands at
+arbitrary positions. In particular one cannot replace the short band
+by assuming that both genuine boxes have almost their entire middle
+word free.
+\end{abstract}
+
+\section{Carry records and the radial restriction}
+
+Let $N$ be even and put $X=N$. Write $K_q$ for its number of base $q$
+digits, with $q=2,3$. In the actual B3 construction of \cite{IV}, a
+record gives a Cartesian digit box and fixes the entire borrow sequence
+of $N-x$. The recorded digits are the bottom digit, a fixed number
+of top digits, the nonextreme target positions and, in each delayed
+extreme run, the digits through its first reset or through the end of
+the run. We call any such record with final borrow zero a carry box.
+On it
+\begin{equation}\label{eq:borrow}
+ b_0=0,\qquad b_{j+1}=\one[x_j+b_j>N_j],\qquad
+ (N-x)_j=N_j-x_j-b_j+q b_{j+1}.
+\end{equation}
+In particular reflecting a record into the variable $x$ preserves
+which positions are fixed or fully free. Its full borrow sequence
+is still fixed, as is also seen by viewing \eqref{eq:borrow} as
+the addition of the two words with carry $b_j$.
+
+\begin{theorem}\label{thm:obstruction}
+Suppose a true base $q$ carry box for $N$ has a free band
+$[l_q,k_q)$, where $0\le l_q<k_q\le K_q$. The two boxes may use
+different witnesses. For every $\delta>0$,
+\begin{equation}\label{eq:depth}
+  2^{k_2}3^{k_3}\ll_{\delta}
+    X^{1+\delta}\max(2^{l_2},3^{l_3}).
+\end{equation}
+Consequently bands starting at powers at most $X^\alpha$ and ending
+at powers at least $X^{1-\xi}$ are impossible once $X$ is sufficiently
+large if $2\xi+\alpha<1$.
+\end{theorem}
+
+\begin{proof}
+At a free position keep $b_j,b_{j+1}$ fixed and allow the entire range
+of $x_j$. The only possibilities in \eqref{eq:borrow} are
+$(N_j,b_j,b_{j+1})=(0,1,1)$ or $(q-1,0,0)$. Along a consecutive
+band the same borrow persists. With $L_q=q^{l_q}$ and $P_q=q^{k_q}$,
+the actual target is therefore within $L_q$ of a multiple $u_q$ of
+$P_q$. The multiple is
+\begin{equation}\label{eq:multiple}
+ u_q=\begin{cases}
+  P_q\lfloor X/P_q\rfloor,&\text{for the zero run},\\
+  P_q(1+\lfloor X/P_q\rfloor),&\text{for the $(q-1)$ run}.
+ \end{cases}
+\end{equation}
+The first case has $0\le X-u_q<L_q$ and the second has
+$1\le u_q-X\le L_q$. The use of the true word gives $P_q\le qX$.
+If $\max L_q>X/2$ then \eqref{eq:depth} follows from $P_q\le qX$.
+Otherwise both $u_q\asymp X$ are positive. If $u_2=u_3$, then their
+common value is divisible by $P_2P_3$ and is $O(X)$.
+
+If they are distinct, use the $S$-adic Subspace Theorem
+\cite{Schlickewei,Evertse} at $S=\{\infty,2,3\}$, with forms
+$(U-V,V)$ at infinity and $(U,V)$ at the finite places. For
+$(U,V)=(u_2,u_3)$ the product of the values of these forms is at most
+\[
+   \frac{|u_2-u_3|\,|u_3|}{P_2P_3}.
+\]
+Dividing $U,V$ by their common divisor can only decrease the product,
+since it multiplies it by the inverse square of the part of the
+divisor prime to $6$. Thus a product $\ll X^{-\delta}$ leads to
+finitely many rational lines, by using exponent $\delta/2$ in the
+primitive version of the theorem. The diagonal and coordinate axes
+are excluded. On any other such line $|u_2-u_3|\gg X$, which
+already gives \eqref{eq:depth} from $P_2P_3\ll X^2$ and
+$|u_2-u_3|\le 2\max L_q$. Away from these lines the product lower
+bound and the same bound on $|u_2-u_3|$ prove \eqref{eq:depth}.
+\end{proof}
+
+Thus with $\alpha_q=\log_X L_q$ and $\beta_q=\log_X P_q$ no
+fixed positive excess in $\beta_2+\beta_3-1-\max\alpha_q$ is
+possible. This applies in particular to simultaneous long free
+middle bands of the type obtained by freezing only two short ends
+for the local distribution theorem of \cite{Short}. As a separate
+effective bound, Stewart's theorem in the form quoted in
+\cite[Theorem~2.2]{ChowYu} gives
+\[
+  F_2+F_3\gg\frac{\log\log X}{\log\log\log X}
+\]
+for the total numbers $F_q$ of fixed positions in two true records.
+Indeed a target digit change between two positions forces a fixed
+position at one of the two. Use alternate Stewart bands
+$[\theta^{j-1},\theta^j]$, with $\theta\asymp\log K_2$, to avoid
+counting a change twice. Neither restriction forces a positive
+proportion of digit changes in a specified retained window.
+
+\section{The relative three-arm statement}
+
+Fix a bulk constant $c>0$ and a class $r\bmod 6$ with
+$(r(N-r),6)=1$. Let $w_2,w_3$ be two true carry boxes in the physical
+variable $x$, and let $w$ be their intersection in this class and
+in a fixed bulk interval $I\subset[cX,(1-c)X]$. We use $w_q,w$
+also for their indicators. Put $M=\sum_xw(x)$. The Fourier cost of
+each box is denoted by
+\[
+  \mathcal A_q=\int_0^1\left|\sum_{x\in\mathbb Z}
+     w_q(x)\e(-x\theta)\right|\,d\theta,
+  \qquad \e(t)=\exp(2\pi i t).
+\]
+If at most $\rho K_q$ positions are fixed, the digit-box estimate
+of \cite[(2)--(3)]{Boxes} gives
+$\mathcal A_q\ll X^{C_q\rho\log(2/\rho)}$. A physical interval
+factor costs at most $O(\log X)$ by Fourier convolution, and the
+fixed class costs at most one.
+
+Use $v=21/2$, $z=X^{1/v}$, $Y_0=X^{1/3-.005}$ and
+$D_A=X^{.495},D_B=X^{.490}$. The two switched sequences are the
+indicators of the original ordered regions
+\begin{align*}
+ \mathcal R_2&=\{p_1p_2p_3<X:z\le p_1<Y_0\le p_2\le p_3\},\\
+ \mathcal R'_2&=\{p_1p_2p_3<X:Y_0\le p_1\le p_2\le p_3\}.
+\end{align*}
+For primes the mask is $w(p)$ and $p\equiv N\bmod d$. For both
+switches it is $w(N-m)$ and $m\equiv N\bmod d$. The sieve divisors
+are squarefree and prime to $6N$, with the original thresholds
+$(D_A,Y_0)$ and $(D_B,1)$ for factorability. Throughout we use
+the original fixed divisor bounds and physical product endpoints.
+
+Denote the minor arc saving of \cite{Boxes,Nath} by
+$\nu=\nu(\epsilon/2)>0$ and the signed digit saving in
+\cite[Theorem~1]{Multiplier} for bases $2,3$, guard $6$ and phases
+$1/2,1/4$ by $\eta_{\rm dig}>0$. We take the smaller saving for
+the two orientations and the finitely many phase choices. Write
+\[
+ Q_0=6^\ell\asymp X^{\alpha_0},\quad
+ \alpha_0=10^{-4},\quad U=X^\epsilon,\quad H=X/U,
+ \qquad 0<\epsilon\le 10^{-6}.
+\]
+The $2,3$ part of every denominator $\le U$ divides $Q_0$.
+Set $c_2=.002$, the saving of \cite[(6)]{Boxes}, and fix
+$0<\eta<1/8$. For $0<\beta<1$ define
+$h_q=\lceil \beta\log_q X\rceil$. The parameter conditions are
+\begin{align}
+ \kappa+\lambda&<\min(\nu,\eta_{\rm dig}), & \kappa&<1/v,
+                       \label{eq:budgeta}\\
+ \kappa&<\beta-\alpha_0-(5/2+\eta)\epsilon,
+   &\beta&<1-(5/2+\eta)\epsilon,
+   &\alpha_0+(7/2+\eta)\epsilon&<c_2 . \label{eq:budgetb}
+\end{align}
+
+\begin{theorem}\label{thm:main}
+Suppose $M\ge X^{1-\kappa}$, $\mathcal A_2\mathcal A_3\ll X^\lambda$,
+and all positions $[\ell,h_q)$ are free in the base $q$ carry box
+for $q=2,3$. Assume \eqref{eq:budgeta}--\eqref{eq:budgetb}.
+Prescribe $s_2(x),s_2(N-x)\bmod2$ and
+$s_3(x),s_3(N-x)\bmod4$. Take the ternary residues odd and the
+pair in each base compatible with the actual box's carry sum.
+Then the number $D$ of joint integer splittings in $w$ is
+$M/4+O(MX^{-\omega})$ for some $\omega>0$. The prime and the two
+genuine switched sequences admit the relative signed sieve with
+ordinary masses
+\begin{equation}\label{eq:masses}
+  (1+o(1))\frac{3D}{\log X},\qquad
+  (I_3+o(1))\frac{3D}{\log X},\qquad
+  (I'_3+o(1))\frac{3D}{\log X}.
+\end{equation}
+The main terms before density replacement use the exact clipped
+densities. Their signed remainders are $O_A(M(\log X)^{-A})$
+for every fixed $A$. In particular the number of representations
+in these boxes with all four labels is at least
+\begin{equation}\label{eq:main}
+  (\Phi_2-o(1))v\e^{-\gamma_E}\mathfrak S_6(N)
+             \frac{6}{\ph(6)}\frac D{\log^2 X},\qquad
+  \mathfrak S_6(N)=2C_{\rm twin}
+     \prod_{p\mid 6N,\ p>2}\frac{p-1}{p-2}.
+\end{equation}
+Here $C_{\rm twin}=\prod_{p>2}(1-(p-1)^{-2})$.
+All estimates are uniform over the two records and the compatible
+labels. For example $\beta=.001$ is admissible with fixed $\kappa$
+sufficiently small, followed by $\rho$ sufficiently small when
+$F_q\le\rho K_q$ is used to supply $\lambda$.
+\end{theorem}
+
+\begin{proof}
+The carry identity on each box is
+\[
+s_q(x)+s_q(N-x)=s_q(N)+(q-1)\textstyle\sum_j b_{j+1}.
+\]
+Thus on each compatible box pair the labels on $N-x$ follow from
+the labels $s_2(x)\equiv a_2\pmod2$ and $s_3(x)\equiv a_3\pmod4$.
+Since $x$ is odd and $s_3(x)\equiv x\pmod2$, the two retained
+indicators have product
+\begin{equation}\label{eq:harmonics}
+ \tfrac14(1{+}\e((s_2(x)-a_2)/2))
+             (1{+}\e((s_3(x)-a_3)/4)).
+\end{equation}
+In each nonconstant term choose an active base with its single
+digit-sum phase. Expand the mask in that base by Fourier inversion
+on the real circle and retain the other base's whole box as an
+array of bounded digit multipliers. If the other phase is present
+include it in that same array. Theorem 1 of \cite{Multiplier}
+allows the resulting arbitrary real linear phase on the active
+argument and works in the prime class $r$ and switched class
+$N-r$. A switch replaces $\e(\theta x)$ by
+$\e(\theta N)\e(-\theta m)$ and retains the original $p_1,p_2,p_3$
+order and actual product cut. Thus all nonconstant terms, in each
+weighted arm and the integer arm, are
+$O(X^{1-\eta_{\rm dig}+\lambda}(\log X)^{O(1)})$.
+This proves the claim about $D$ and reduces the arithmetic to
+the ordinary function $w$ with coefficient $1/4$.
+
+\paragraph{Minor arcs and the exact projected kernels.}
+Use the expanded arcs of \cite[Section~4]{Boxes} at
+$j/Q_0+a/R$ with $j\bmod Q_0$, $R\le U$, $(R,6)=(a,R)=1$,
+and the convention $a/R=0$ for $R=1$. Their width is $O(1/H)$.
+They are disjoint because $Q_0U^3\ll X$. The circle norm of $w$
+is $O(\mathcal A_2\mathcal A_3\log X)$ by convolution. On the
+complement of the central arcs the signed Nath bounds
+\cite[Lemma~5.5, Corollaries~6.3--6.4 and Proposition~7.1]{Nath},
+in the genuine dyads of \cite[Section~1]{Boxes}, give
+$O(X^{1-\nu+\lambda}(\log X)^{O(1)})$ for each arm. The small
+fixed progression selector can be put in the circle weight.
+For the common arcs use a smooth bump $\psi(H\theta)$ equal to
+one near zero, $\psi(0)=1$, and put
+$k_H(t)=H^{-1}\widehat\psi(t/H)$ with the Fourier sign chosen for
+inversion. The complete $j$ sum is exact. In the class $c_1\bmod Q_0$
+it gives the arithmetic twist $\e(an/R)$ times
+\begin{equation}\label{eq:kernel}
+ W_{c_1,a/R}(t)=Q_0\!!\sum_{x\equiv c_1\ (Q_0)}
+          w(x)\e(-ax/R)k_H(t-x).
+\end{equation}
+For a switch it gives $\e(aN/R)\e(-am/R)W_{c_1,a/R}(N-m)$
+on $m\equiv N-c_1\pmod{Q_0}$. All classes that occur on either
+arm are reduced, by the original strict condition modulo $6$.
+The kernel outside a fixed enlargement of the bulk has arbitrarily
+small power cost from Schwartz decay, since $H=X^{1-\epsilon}$.
+
+\paragraph{The unmatched arcs.}
+In one residue $c_1\bmod Q_0$ the low digits of both boxes below
+$\ell$ are fixed. All other prescribed positions are at least
+$h_q$. Their combined mask is therefore constant between successive
+physical boundaries on the two grids $2^{h_2}\mathbb Z$ and
+$3^{h_3}\mathbb Z$, together with the endpoints of $I$. Partition
+further into pieces of length $\le B=X^\beta$. There are
+$O(X/B)$ pieces and, on each, the class in question is either an
+entire finite progression of step $Q_0$ or empty. For $R>1$ the
+exact geometric bound on every such progression is $O(R)$,
+since $Q_0a$ is a unit modulo $R$.
+
+Partition the arithmetic bulk into intervals $J$ of length at
+most $H$. Taylor-expand $k_H$ on each piece, and apply the same
+comparison to the first derivative for variation on $J$.
+The contribution of a piece $Z$ to one $J$ has the usual factor
+$(1+\operatorname{dist}(J,Z)/H)^{-3}$, summable in $J$. In the
+Taylor error one pays $B/H$ times the actual mass of the piece.
+There are at most $Q_0$ residue classes, so for every $a/R$ we get
+\begin{equation}\label{eq:variation}
+ \sum_{c_1,J}(\sup_J|W_{c_1,a/R}|+\Var_J W_{c_1,a/R})
+ \ll \frac{Q_0}{H}
+        \left(Q_0\frac XB R +\frac BH M\right).
+\end{equation}
+The crude triangle bound $\ll Q_0M/H$ also holds and will be
+used with the second arithmetic error. These bounds apply to
+the actual reflected intervals without changing $H$.
+
+Use Abel summation with the classical estimate
+\cite[(6)]{Boxes}, at fixed base $6$ and preferred modulus $Q_0$.
+For each unit class, each actual interval or subinterval $J$ of
+reference length $H$, and each coprime phase $a/R$ it gives a total
+$d$-weighted bound at most a constant times
+\begin{equation}\label{eq:arith}
+   \frac{H}{\ph(Q_0)}R^{-1/2+\eta}(\log X)^C
+              +X^{1-c_2}R^{1/2+\eta}.
+\end{equation}
+This input includes the small-conductor zero terms and the
+large-conductor errors. In the switch it first fixes the two least
+primes for the small-conductor term and uses the true clipped
+largest-prime interval. It keeps the original prime-times-ordered
+semiprime split for large conductors. The estimate allows each
+original divisor-bounded sieve coefficient after absolute values in
+the progression remainder, and the divisors have the required
+support prime to $6N$.
+
+Combining the first term of \eqref{eq:arith} with
+\eqref{eq:variation}, and summing at most $R$ numerators per $R$,
+gives, with a fixed logarithmic factor,
+\begin{equation}\label{eq:firsterror}
+  X^{1-\beta+\alpha_0+(5/2+\eta)\epsilon}
+       +M X^{\beta-1+(5/2+\eta)\epsilon}.
+\end{equation}
+The second term of \eqref{eq:arith} and the crude kernel bound
+give $O(MX^{\alpha_0-c_2+(7/2+\eta)\epsilon})$. Both are
+power-small relative to $M$ by \eqref{eq:budgetb}. The first term
+of \eqref{eq:firsterror} is an absolute bound. Comparing it to $M$
+uses the joint mass assumption, as do the digital and minor arc
+errors.
+
+\paragraph{The matching arc and Chen's inequality.}
+For $R=1$ use the crude kernel bound and the classical relative
+short-interval theorem \cite[Theorem~1]{Short} with fixed base
+$6$, preferred modulus $Q_0$, $\alpha=2\alpha_0$ and
+$\xi=2\epsilon$. Its strict condition $\alpha+\xi<.005$ holds.
+This gives $O_A(M(\log X)^{-A})$ for the weighted errors. The
+exact ordinary densities are those of the usual prime and sorted
+product models, with the largest-prime cutoff maintained in each
+model. As in \cite[Section~5]{Boxes}, in the physical bulk these
+densities equal $(1+o(1))/\log X$ and $(I_3+o(1))/\log X$,
+$(I'_3+o(1))/\log X$ uniformly. For the switched densities the
+reciprocal sum over the two least primes has an extra upper limit
+$p_1p_2^2\le t$. Changing $t\asymp X$ to $X$ in this limit
+alters the reciprocal prime sum by $O(1/\log X)$ at fixed $p_1$,
+by restriction to a bounded-ratio prime interval. The remaining
+$p_1$ reciprocal sum is bounded. This is why replacement by
+constant densities is only claimed with relative $o(1)$.
+
+The integral of $W_{c_1,0}$ is $Q_0$ times the exact integer
+mass in that class. The integral of its absolute value is
+$O(Q_0)$ times that mass. The same integrals occur after true
+reflection in the two switched arms. Therefore the local mass
+factor is $Q_0/\ph(Q_0)=6/\ph(6)=3$, and \eqref{eq:harmonics}
+contributes $1/4$, giving \eqref{eq:masses}. The loss from the
+usual exceptional square factors is $O(X/z)$, negligible relative
+to $M/\log^2 X$ by \eqref{eq:budgeta}. The original lower and two
+subtracted upper linear sieves of \cite{II}, in the guard class
+modulo $6$ as in \cite{Double}, now give \eqref{eq:main}. This
+uses the usual positive $\Phi_2$ without changing either order
+cutoff or sieve level.
+\end{proof}
+
+\begin{corollary}\label{cor:union}
+Fix the labels and a strict class. Suppose a disjoint collection
+of candidate pairs of true carry records has $O(X^\tau)$ members,
+and each satisfies the free-band and Fourier hypotheses in
+Theorem~\ref{thm:main}. If the total true labeled support in those
+pairs is at least $X^{1-\kappa'}$ with $\kappa'+\tau<\kappa$,
+then \eqref{eq:main} holds for that total support.
+\end{corollary}
+\begin{proof}
+Pairs of unsigned mass below $X^{1-\kappa}$ contain at most
+$O(X^{1-\kappa+\tau})$ joint labeled integers in total. Delete
+them and sum the uniform relative bounds over the retained pairs.
+\end{proof}
+
+The count of records with at most $\rho K_q$ fixed digits is at most
+\[ \sum_{j\le\rho K_q}\binom{K_q}{j}q^j. \]
+Thus the record-count exponent $\tau$ can be made small along with
+the Fourier exponent. The
+support hypothesis in Corollary~\ref{cor:union} is still a joint
+integer assertion. Separate positive support estimates in each base
+do not assert this joint mass.
+
+\section{Unbounded geometric examples and the remaining input}
+
+Take $N=2^a3^b$ with $2^a\asymp3^b$ and $a,b\to\infty$. The
+true zero runs leave $[1,a)$ and $[1,b)$ free in the two records
+on $x\equiv1\pmod6$. In fact $x=N/2+t$ with
+$1\le t\le\min(2^{a-2},3^{b-1})$ and $t\equiv1\pmod6$ has the
+same higher digits in both bases, and its borrow into the first
+free position is one. Hence all these points belong to the same
+pair of actual B3 records. They give $\gg X^{1/2}$ strict integer
+splittings and verify the short free-band geometry at unbounded
+targets. The low intervals can also be used to give both possible
+first labels on each base, jointly with positive proportion. In
+these cells the first-leg digit sums differ by constants from
+$s_2(t)$ and $s_3(t)$. Apply the integer arm of
+\cite[Theorem~1]{Multiplier} with an auxiliary target divisible
+by $6$ and of size comparable to the maximum $t$, so that the
+class $t\equiv1\pmod6$ is strict. Only the argument $t$ is used
+in each digit phase. This preserves the fixed prefix constants.
+Their corresponding second labels are fixed by the true carry sum.
+This last statement concerns integers in the displayed geometric
+interval. The theorem on primes assumes the larger mass
+and the Fourier budget at the radial scale $X=N$.
+
+The exponent boundary in Theorem~\ref{thm:obstruction} is attained
+by these zero runs. It is attained with maximal digits as well.
+Take $N=2^a3^b-2$ and $x\equiv29\pmod{36}$. In base $2$ the target
+has lowest digit zero and then ones up to $a-1$, and $x_0=1,x_1=0$
+forces the borrow to reset at position $1$. In base $3$ the target
+has lowest digit one and then twos up to $b-1$, and $x_0=2,x_1=0$
+forces the same reset. These are strict-unit splittings with
+true free bands $[2,a)$ and $[2,b)$, for any such witness in the
+bulk. Both upper multiples in \eqref{eq:multiple} are $N+2$.
+
+Without a free-band or a different jump-count hypothesis, the
+minor and signed digit arms still follow from the norm budget
+and the matching arc still has its exact relative density.
+For the remaining ordinary unmatched arcs a sufficient input is a
+bound of size $O(M(\log X)^{-A})$ for every fixed $A$ on
+\begin{equation}\label{eq:frontier}
+ \frac{H}{\ph(Q_0)}
+ \sum_{\substack{1<R\le U\\(R,6)=1}} R^{-1/2+\eta}
+ \sum_{a\bmod R}^{*}\sum_{c_1,J}
+       (\sup_J |W_{c_1,a/R}|+\Var_J W_{c_1,a/R}).
+\end{equation}
+The additional fixed logarithmic powers in \eqref{eq:arith} can
+then be absorbed. A different signed estimate across the
+unmatched centres could also suffice. The present results do not
+supply an intersection mass theorem for all supported labels in
+the double-bad regime of \cite{Double}.
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{II} Z. Shen, \emph{Goldbach problems for automatic sequences II},
+v2.0.2, Section 8, Theorems 8.4--8.5.
+\bibitem{IV} Z. Shen, \emph{Goldbach problems for automatic sequences IV},
+v1.7.0, source section \texttt{ts:sec:B3}.
+\bibitem{Short} Z. Shen, \emph{A fixed growing power factor in
+short-interval distribution and the two-ended Chen sieve}, v166.
+\bibitem{Boxes} Z. Shen, \emph{Chen's sieve in sparse carry boxes},
+v169.
+\bibitem{Multiplier} Z. Shen, \emph{Reflected digit multipliers in
+Chen's sieve}, v271.
+\bibitem{Double} Z. Shen, \emph{Two active reflections in the
+mixed-base Chen sieve}, v272.
+\bibitem{Nath} K. Nath, \emph{Primes with a missing digit:
+distribution in arithmetic progressions and an application in sieve
+theory}, J. London Math. Soc. 109 (2024), e12837.
+\href{https://doi.org/10.1112/jlms.12837}{DOI}.
+\bibitem{Schlickewei} H. P. Schlickewei, \emph{The $p$-adic
+Thue--Siegel--Roth--Schmidt theorem}, Arch. Math. 29 (1977), 267--270.
+\bibitem{Evertse} J.-H. Evertse, \emph{The $p$-adic Subspace Theorem},
+Theorem 1.1. \href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{Lecture notes}.
+\bibitem{ChowYu} S. Chow and H. Yu, \emph{On a conjecture of Velani},
+Theorem 2.2. \href{https://arxiv.org/html/2610.28839v2}{arXiv:2610.28839v2}.
+\end{thebibliography}
+\end{document}
