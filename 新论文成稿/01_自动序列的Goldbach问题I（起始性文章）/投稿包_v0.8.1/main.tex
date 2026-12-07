@@ -74,7 +74,7 @@ $N$ as $p+p'$ with primes $p,p'$, $a(p)=c$ and $b(p')=c'$. We prove that for eve
 equals an explicit main term up to $o(\pi(N))$ (Theorem~A), and that with both summands prime the expected count holds up to
 $o(X/\log^2X)$ for all $N\le X$ outside a set of density zero (Theorem~B); with three prime summands it holds for every large $N$ (Theorem~C).
 The main terms count the digital conditions and the small
-primes jointly, and their zero sets, the digital local obstructions, are computed by finite automata. We conjecture that outside these
+primes jointly; in the binary problem their zero sets, the digital local obstructions, are computed by finite automata. We conjecture that outside these
 obstructions, up to a thin set, every large $N$ is represented with the expected asymptotic. For $a=b\equiv1$ this conjecture is the
 binary Goldbach conjecture itself, which this paper does not address.
 \rootmsc
@@ -152,8 +152,8 @@ R_3(N)=M^{(3)}_w(N)+o\Bigl(\frac{N^2}{\log^3N}\Bigr).
 \end{resultbox}
 
 This is Theorem~\ref{tern:thm:C}, proved in Section~\ref{root:sec:tern}. In contrast to the binary problem, the size of the ternary main term is
-governed by ($k$-adic) congruences and the position of $N$ relative to leading-digit intervals: the ternary local obstructions are
-congruence and Archimedean obstructions, and rigid families such as $N=2^K$ for the Thue--Morse sequence do not occur
+governed, up to a small error, by ($k$-adic) congruences and the position of $N$ relative to leading-digit intervals, and rigid
+families such as $N=2^K$ for the Thue--Morse sequence do not occur
 (\S\ref{tern:sec:obs}).
 
 \subsection{Conjectures}\label{root:ssec:conj}
@@ -194,19 +194,19 @@ Goldbach conjecture with the Hardy--Littlewood asymptotic; Theorems~A and~B are 
 
 \subsection{Method}\label{root:ssec:principle}
 \emph{Every $N$ means uniformity in shifts.} For a single $N$ the binary problem is a prime number theorem with a shift. In base $k$, with
-$k^L>N$ and $h=k^L-1-N$,
+$L$ minimal such that $k^L>N$ and $h=k^L-1-N$,
 \[
 N-p=(k^L-1)-(p+h),
 \]
 so the $L$-digit word of $N-p$ is the digit complement of the word of $p+h$, and complementing digits is a relabelling of an automaton
 (\S\ref{A:sec:complement}). So $a(N-p)$ is the output of another automaton read on $p+h$, and counting the primes $p<N$ with $a(N-p)=c$
-for one $N$ is a prime number theorem for $p\mapsto b(p+h)$ that must hold \emph{uniformly in a shift $h$ of size $\asymp N$}. This uniformity is
+for one $N$ is a prime number theorem for $p\mapsto b(p+h)$ that must hold \emph{uniformly in a shift $h$ with $0\le h\le(k-1)N$}. This uniformity is
 exactly what the Sarnak conjecture asks for, and M\"ullner's estimates are designed with it. Appendix~\ref{A:app:matrix} gives a complete proof
 of the uniform version that we need.
 
 \emph{Digits and small primes are counted together.} The expected number of representations is not ``digital density times the
 classical singular series''. For $s_q(n)\bmod m$ the congruence $s_q(n)\equiv n\pmod{q-1}$ ties the digit condition to residues modulo
-$\gcd(m,q-1)$, and a product formula predicts representations where there are none. So we count the digit conditions \emph{and} the
+$\gcd(m,q-1)$, and a product formula predicts many representations where there are at most boundedly many. So we count the digit conditions \emph{and} the
 coprimality to the small primes $\ell\le w$ together, in one local count $Z_N(w)$ (\S\ref{root:sec:defs}); only the primes $\ell>w$ enter
 through classical local factors. The local count is computed by an automaton driven by the digits of $N$ (\S\ref{root:sec:struct}). Its
 zero set $\cE_0(w)$, the \emph{digital local obstruction set}, is an automatic set, and it is either of positive upper density or thin.
@@ -254,7 +254,7 @@ the number of pairs $(n,N-n)\in A\times B$ expected if the two conditions were i
 \[
 \#(A\cap[1,X])\ge X^{\sigma_A}\quad\text{and}\quad\#(B\cap[1,X])\ge X^{\sigma_B}\quad\text{for large }X,\qquad\text{with }\sigma_A+\sigma_B>1 .
 \]
-Then $F_N\ge N^{\sigma_A+\sigma_B-1}$. This excludes sets of logarithmic size (powers of $q$, repunits, generalised Fermat numbers),
+Then $F_N\gg N^{\sigma_A+\sigma_B-1}$. This excludes sets of logarithmic size (powers of $q$, repunits, generalised Fermat numbers),
 for which the questions below are of a different nature.
 
 \subsection{The product automaton and the local count}\label{cj:sec:prod}
@@ -269,7 +269,7 @@ prime sides.
 Let $w\ge2$, $\mathfrak p$ be as above, and $0<\theta<\frac12(\sigma_A+\sigma_B-1)$.
 \begin{itemize}
 \item The \emph{local obstruction set} is $\cE_0(w)=\cE_0^{\mathfrak p}(w)=\{N:\ Z_N(w)=0\}$: there is no locally admissible pair.
-\item The \emph{thin obstruction set} is $\cE_\theta(w)=\{N:\ Z_N(w)<N^{-\theta}F_N\}\supseteq\cE_0(w)$: the admissible pairs are too few for
+\item The \emph{thin obstruction set} is $\cE_\theta(w)=\{N:\ Z_N(w)<N^{-\theta}F_N\}$, which contains every large $N\in\cE_0(w)$: the admissible pairs are too few for
 any prediction.
 \item The \emph{main term} is
 \[
@@ -284,20 +284,21 @@ the sum over the $n$ with $2\le n\le N-2$ counted in $Z_N(w)$ (for $n=1$ the wei
 
 \emph{Two checks.}
 \begin{itemize}
-\item For $a=b\equiv1$ and $\mathfrak p=\{1,2\}$, $Z_N(w)=N\prod_{\ell\le w}(1-\nu_\ell(N)/\ell)+O_w(1)$. So $M_w(N)\sim\fS(N)N/\log^2N$ for every
+\item For $a=b\equiv1$ and $\mathfrak p=\{1,2\}$, $Z_N(w)=N\prod_{\ell\le w}(1-\nu_\ell(N)/\ell)+O_w(1)$. So $M_w(N)=0$ for odd $N$, and for even $N$, $M_w(N)\sim\fS(N)N/\log^2N$ for every
 $w\ge2$, with $\fS(N)=2C_2\prod_{\ell\mid N,\ \ell>2}\frac{\ell-1}{\ell-2}$: the Hardy--Littlewood main term.
 \item For $\mathfrak p=\{1\}$, $a\equiv1$ and $W_w$ divisible by $M_0(b)$, $M_w(N)$ is the model $M_c(N;W_w)$ of Theorem~A (\eqref{A:eq:model}, with $b$
-for $a$).
+for $a$) up to $O_w(1)$, the term $m=1$ (Lemma~\ref{root:lmm:bridge}(a)).
 \end{itemize}
 For sets of density zero, such as the integers with a missing digit, $M_w(N)=o(N/\log^2N)$ for every $N$; this is why the thin
-set $\cE_\theta(w)$ is measured against $F_N$ and not against $N/\log^2N$. In general $M_w(N)$ is ``singular series times digital density''. The primes $\ell\le w$ and the digits are counted \emph{jointly} in $Z_N(w)$;
-the primes $\ell>w$ enter through the classical local factors.
+set $\cE_\theta(w)$ is measured against $F_N$ and not against $N/\log^2N$. In general $M_w(N)$ is ``singular series times digital density'' only in the following sense: the primes $\ell\le w$ and the digits are counted \emph{jointly} in $Z_N(w)$, and
+the primes $\ell>w$ enter through the classical local factors (Remark~\ref{cj:rmk:joint}).
 
 \begin{remark}[joint, not product]\label{cj:rmk:joint}
 The main term must not be a product of a digital density and the classical singular series.
 \begin{itemize}
 \item For $s_q$ the correlation with residues is exact. Since $s_q(n)\equiv n\pmod{q-1}$, the condition $s_q(n)\equiv c\pmod m$ forces
-$n\equiv c\pmod g$, where $g=\gcd(m,q-1)$. A product formula would predict representations of $N$ with $\gcd(N-c,g)>1$, which have none.
+$n\equiv c\pmod g$, where $g=\gcd(m,q-1)$. A product formula would predict representations of $N$ with $\gcd(N-c,g)>1$, which have at most $\omega(g)$, since
+the other summand must then be a prime factor of $g$.
 The degenerate representations of \S\ref{A:sec:examples} behave in the same way.
 \item For the Thue--Morse sequence $t$ the correlation is of lower order, but large at accessible sizes. By Newman's phenomenon
 (Newman, Proc.\ Amer.\ Math.\ Soc.\ \textbf{21} (1969); Coquet, Invent.\ Math.\ \textbf{73} (1983)), $\sum_{n<x,\ 3\mid n}t(n)\asymp x^{\log3/\log4}$.
@@ -357,12 +358,13 @@ of $q$ in (c).
 borrows $\beta_0=0$ and $\beta_{i+1}=[n_i+\beta_i>N_i]$. A state records:
 \begin{itemize}
 \item the state of the automaton of $a$ on the digits of $n$ read so far, and that of $b$ on the digits of $N-n$;
-\item the borrow;
+\item the borrow, and whether a non-zero digit of $N-n$ has been read;
 \item for each $\ell\le w$ with $\ell\nmid q$, the residues modulo $\ell$ of the parts of $n$ and of $N-n$ read so far, and $q^i\bmod\ell$.
 \end{itemize}
 The primes $\ell\mid q$ only constrain the last digits $n_0$ and $(N_0-n_0)\bmod q$; a flag in the state marks the first step, and $u$ starts
-with the flag set. The transition on the digit $N_i$ sums over the $q$ choices of $n_i$, which gives $T_{N_i}$. The vector $v$ accepts exactly when $\beta_K=0$, the outputs are $c$ and $c'$, and the residues on the prime sides are
-non-zero. This proves the formula, and (a).
+with the flag set. The transition on the digit $N_i$ sums over the $q$ choices of $n_i$, which gives $T_{N_i}$. The vector $v$ accepts exactly when $\beta_K=0$, a non-zero digit of $N-n$ has been read, the outputs are $c$ and $c'$, and the residues on the prime sides are
+non-zero; so $n=N$ is not counted, and $n=0$ is not counted since $1\in\mathfrak p$. (The automata of $a$ and $b$ are taken insensitive
+to leading zeros, as they may be.) This proves the formula, and (a).
 
 (b) $Z_N(w)=0$ iff there is no accepting path; the subset construction on supports turns this into a deterministic automaton.
 
@@ -416,10 +418,10 @@ $t(n)t(N-n)=(-1)^{K+1}$, and the sign pairs with $\epsilon_1\epsilon_2=(-1)^K$ n
 \end{proof}
 
 \begin{remark}[the shape of $\cE_0$]\label{cj:rmk:shape}
-$\cE_0(w)$ always contains the congruence obstructions: unions of residue classes modulo $W_w$, of positive density, coming from the
+$\cE_0(w)$ always contains the congruence obstructions: unions of residue classes modulo a fixed integer, of positive density, coming from the
 periodic structured parts and the degenerate components. It may also contain \emph{Archimedean} pieces. Take $a=b=$ ``the leading decimal
 digit is $1$''; then no $N\in[5\cdot10^K,10^{K+1})$ is a sum of two such numbers. So $\cE_0$ has positive upper density and is not periodic.
-This is the two-sided version of the oscillating main term of \S\ref{A:ex:lead}. By Lemma~\ref{cj:lmm:auto}(c) what remains has positive upper density or is thin; the families exhibited in
+This is the two-sided version of the oscillating main term of \S\ref{A:ex:lead}. By the proof of Lemma~\ref{cj:lmm:auto}(c), which applies to every $q$-automatic set, what remains has positive upper density or is thin; the families exhibited in
 (iv) and (v) are thin.
 \end{remark}
 
@@ -428,7 +430,8 @@ Is $\cE_0(w)$ always, up to a set with $\ll X^{1-\kappa}$ elements in $[X,2X]$, 
 \[
 \{N\equiv r\ (\mathrm{mod}\ W'),\ \text{the top }L\text{ digits of }N\text{ equal }\mathbf u\},
 \]
-with $W'$ and $L$ fixed. This is true in every case above.
+with $W'$ and $L$ fixed. This is true in case~(i), for the examples listed in~(ii), and, by Lemma~\ref{root:lmm:b7}, for the data of that lemma with $w=2$;
+in the cases (iii)--(v) the sets exhibited are of this form.
 \end{remark}
 
 \begin{lemma}[a missing digit on both summands, both summands prime]\label{root:lmm:b7}
@@ -563,10 +566,10 @@ $\sum_{n\le x}\Lambda(n)f_R(n)\e(\vartheta n)\ll x^{1-\sigma}$ uniformly in $x\g
 
 Part~(2) is \cite[Theorem~4.5]{Mu17} as stated: it is stated for the canonical expansions $(uk^\alpha+r)_k$, uniformly in $t$, $q$ and
 $r,\alpha\in\mathbb N$, and there $\mathbb N=\{1,2,\dots\}$, whence $R\ge1$ and $\alpha\ge1$; all applications below have $R\ge1$. The
-norm in \cite[(10)]{Mu17} costs at most a factor $\sqrt d$ against $\|\cdot\|_F$. For $\alpha=0$ write $u=ku_1+v$ as in the proof of
-Proposition~\ref{A:prp:nondeg}. Its reduction
+norm in \cite[(10)]{Mu17} costs at most a factor $\sqrt d$ against $\|\cdot\|_F$. The reduction of \cite[Theorem~4.5]{Mu17} to fixed-length words,
 \cite[Lemma~4.6]{Mu17}, proved in \cite[\S5.3]{Mu17}, uses only the digit expansion of $uk^\alpha+r$, \eqref{A:eq:Tconcat}, unitarity and the
-triangle inequality, and is uniform in $q$ and $r$. Part~(1) is Lemma~\ref{A:lmm:carryuniform} below, a uniform version of
+triangle inequality, and is uniform in $q$ and $r$. For $\alpha=0$ write $u=ku_1+v$ as in the proof of
+Proposition~\ref{A:prp:nondeg}. Part~(1) is Lemma~\ref{A:lmm:carryuniform} below, a uniform version of
 \cite[Lemma~4.11]{Mu17}. Part~(3) follows from (1), (2) and \cite[Theorem~4.3]{Mu17}. That theorem is stated for an arbitrary function
 $f:\mathbb N\to U_d$ satisfying \cite[Definition~4.1]{Mu17} with some $\eta\in(0,1]$ and lying in $\mathcal F_{\gamma,c}$ with $c\ge10$.
 In its proof (\cite[\S5.4]{Mu17}, which adapts \cite[\S\S5--8]{MR15} to matrix values) the function $f$ enters only through the
@@ -614,11 +617,12 @@ $\ell_0\mapsto X\bmod k^\rho$ is a bijection, we count residues of $X$:
 \begin{itemize}
 \item $t\ge\rho-1$ means $X\equiv-1$ or $-2\pmod{k^{\rho-1}}$, which gives at most $2k$ residues;
 \item for fixed $t\le\rho-2$, the digits of $X$ in positions $<t$ take at most $2$ values and the digit in position $t$ at most
-$k$ values, while $S$ avoids $w^*$. This gives $\le2kC_0\sum_{j'\le\rho-1-t}k^{(1-\eta)j'}\ll k^{(1-\eta)(\rho-1-t)}$ residues;
+$k$ values, while $S$ avoids $w^*$. This gives $\le2kC_0\sum_{j'\le\rho-1-t}k^{(1-\eta)j'}\ll k^{(1-\eta)(\rho-1-t)}+\rho$ residues (the term $\rho$ is needed only if
+$\eta=1$, that is, $k=2$ and $|w^*|=1$);
 \item $j\le t+1$ gives at most $2k$ values of $X$ for each $t$.
 \end{itemize}
-Summing over $t\le\rho$, the number of exceptional $\ell$ is $\ll k^{\lambda-\rho}\bigl(1+k\rho+k^{(1-\eta)\rho}\bigr)\ll k^{\lambda-\eta_1\rho}$
-with $\eta_1=\min(\eta,\frac12)$, since $k\rho\ll k^{\rho/2}$; the constants depend only on $k$ and $w^*$. So the lemma holds with the
+Summing over $t\le\rho$, the number of exceptional $\ell$ is $\ll k^{\lambda-\rho}\bigl(1+k\rho+\rho^2+k^{(1-\eta)\rho}\bigr)\ll k^{\lambda-\eta_1\rho}$
+with $\eta_1=\min(\eta,\frac12)$, since $k\rho+\rho^2\ll k^{\rho/2}$; the constants depend only on $k$ and $w^*$. So the lemma holds with the
 exponent $\eta_1$.
 \end{proof}
 
@@ -675,8 +679,8 @@ $\rho'=\lfloor\eta\gamma(2\rho)/10\rfloor$, which is $k^{4\mu+4\nu-\eta^2\gamma(
 $\eta\gamma(2\lfloor\mu/15\rfloor)/5$ there (and hence $\eta\gamma/20$ in \cite[(8)]{Mu17}) should be read with $\eta^2$ in place of $\eta$;
 for $\eta=1$ this is \cite{MR15}. The list of error terms there also omits the term $k^{4\mu+4\nu-2\eta\rho}$ coming from the
 square of the first truncation \cite[Lemma~5.2]{Mu17}; since $\rho'\le\rho$ it is dominated by the last term, so nothing changes (it
-is included in Step~II.9 of Appendix~\ref{A:app:matrix}). Only the value of $\sigma_0$ in Theorem~M(3) is affected; its existence, its effectivity and the
-uniformity in $q$ and $R$ are not. We never use an explicit value of $\sigma_0$.
+is included in Step~II.9 of Appendix~\ref{A:app:matrix}). Only the value of $\sigma$ in Theorem~M(3) is affected; its existence, its effectivity and the
+uniformity in $q$ and $R$ are not. We never use an explicit value of $\sigma$.
 \end{remark}
 
 We also need two counting facts. Let $\mathrm{Syn}(\lambda)$ be the set of $m<k^\lambda$ such that $(m)^\lambda$ is a synchronizing
@@ -994,12 +998,12 @@ into the shift $R$ in Theorem~M, which is uniform in $R$.
 We describe the main term $M_c(N)$ in several examples. The numbers quoted were computed by exact counting; they illustrate the statements and are not used in the proofs.
 
 \subsubsection{Periodic sequences}
-Let $a(m)=\mathbf 1[3\mid m]$ (automatic in every base). Then $\#\{p<N:\ a(N-p)=1\}=\#\{p<N:\ p\equiv N\ (3)\}$. If $3\mid N$ this
+Let $a(m)=\mathbf 1[3\mid m]$ (automatic in every base). Then $\#\{p<N:\ a(N-p)=1\}=\#\{p<N:\ p\equiv N\ (3)\}$. If $3\mid N$ and $N>3$ this
 is $1$ (only $p=3$), and $M_1(N)=0$ for every $M$ divisible by $3$. If $3\nmid N$ it is $\sim\frac12\pi(N)$. Without the factor $3$
 in $M$ the model gives $\frac13\pi(N)$ for every $N$, which is wrong.
 
 \subsubsection{The digit sum in base 3 modulo 2}
-Since $s_3(m)\equiv m\pmod2$, for even $N$ every odd prime $p$ gives an odd value of $s_3(N-p)$: there is exactly one
+Since $s_3(m)\equiv m\pmod2$, for even $N>2$ every odd prime $p$ gives an odd value of $s_3(N-p)$: there is exactly one
 representation with $s_3(m)$ even, namely $p=2$. This is the congruence obstruction of \S\ref{root:ssec:ex} with $q=3$, $r=2$, $g=2$, and in the
 language of Theorem~\ref{A:thm:main} it comes from the degenerate representation $D_1$ with $d'=2$. Here $M=6$ and, for $c=0$, $M_c(N;6)=0$
 for even $N$.
@@ -1021,8 +1025,9 @@ $\sigma_{d}$ over the digits $d$ of $m$, in reading order. Then $a(m)=T(m)$ is $
 with group $S_3$. Since $\sigma_1$ is odd and $\sigma_2$ is even, $\mathrm{sgn}\,T(m)=(-1)^{\#\{\text{digits }1\}}=(-1)^{s_3(m)}=(-1)^m$. So
 the sign is the degenerate representation $D_1$, with $d'=2$, while the two-dimensional representation is non-degenerate. For
 even $N$ and odd $p$, $N-p$ is odd, so $T(N-p)$ is an odd permutation. Theorem~\ref{A:thm:main} gives, for even $N$, about
-$\frac13\pi(N)$ representations for each transposition, and exactly one ($p=2$) for each even permutation. Numerically this holds
-with $M=6$ and with $M=2$. With $M=3$ the model is off by about $0.17\,\pi(N)$, which does not decrease; here $k=3$ is neutral
+$\frac13\pi(N)$ representations for each transposition and $o(\pi(N))$ for each even permutation. In fact, for even $N>2$, among the
+three even permutations exactly one, namely $T(N-2)$, has a representation, contributed by $p=2$; the other two have none. Numerically
+the model agrees with these counts with $M=6$ and with $M=2$. With $M=3$ the model is off by about $0.17\,\pi(N)$, which does not decrease; here $k=3$ is neutral
 but $d'=2$ is not. If instead one records only the state $T(m)(1)\in\{1,2,3\}$, each value has $\sim\frac13\pi(N)$ representations
 for every $N$, because each coset of $A_3$ maps $1$ to each point exactly once.
 
@@ -1113,9 +1118,9 @@ $\mathbf 1[t(n)=\epsilon]$ is the constant $\frac12$ on the odd $n$, and the res
 the even $n$ there is no small part.
 The proof of Theorem~\ref{tb:thm:B} therefore gives $R(N)=\frac14\#\{p+p'=N\}+o(X/\log^2X)$, hence
 $R(N)=(\frac14+o(1))\fS(N)N/\log^2N$, for all even $N\le X$ outside $o(X)$. The exceptions include every $N=2^K$ with $(-1)^K=\epsilon_1\epsilon_2$, for
-which $R(N)=0$ (Proposition~\ref{cj:prp:known}(iv) and Corollary~\ref{tb:cor:B}(b)). The cross term $t(n)t(N-n)$, which is large for these
+which $R(N)=0$ if $K\ge3$ (Proposition~\ref{cj:prp:known}(iv), and $2^K-2$ is not prime). The cross term $t(n)t(N-n)$, which is large for these
 $N$, is small for almost all $N$. At accessible sizes this is slow: for $N$ of size $10^6$ the shares of the sign classes are
-distorted by up to about $25\%$ by Newman's bias modulo~$3$ (Remark~\ref{cj:rmk:joint}), and the distortion decays like $N^{-0.21}$. So
+distorted by up to about $28\%$ by Newman's bias modulo~$3$ (Remark~\ref{cj:rmk:joint}), and the distortion decays like $N^{-0.21}$. So
 $w_0=2$ suffices asymptotically, but numerical comparisons should use $w\ge3$, as in Appendix~\ref{app:numA}.
 \end{example}
 
@@ -1214,7 +1219,7 @@ and trivially $\sum_N|(f*g)(N)|\le\sum_n|f(n)|\sum_n|g(n)|$.
 Let $w\ge w_0(a,b)$ and $\varepsilon>0$, and decompose $\psi_a=\Phi_a+U_a+E_a$, $\psi_b=\Phi_b+U_b+E_b$ by Proposition~\ref{tb:prp:dec}. Put
 $R_j^\Phi=(\omega_j\Phi_a)*(\omega_j\Phi_b)$. Then for large $X$, all $N\le X$ except $O(\sqrt\varepsilon X)$ satisfy
 \[
-|R_1(N)-R^\Phi_1(N)|+|R_2(N)-R^\Phi_2(N)|\le\sqrt\varepsilon\,X/\log^2X .
+|R_j(N)-R^\Phi_j(N)|\le\sqrt\varepsilon\,X/\log^2X\qquad(j=1,2).
 \]
 \end{proposition}
 
@@ -1231,7 +1236,7 @@ So this term exceeds
 $\frac14\sqrt\varepsilon X/\log^2X$ for at most $\ll\varepsilon^{-1}X^{1-2\sigma}(\log X)^4$ values of $N$; the same for $\Phi_a\otimes U_b$, since
 $|\Phi_a|\le1$.
 
-\emph{Small parts.} By~\eqref{tb:eq:parseval} and Proposition~\ref{tb:prp:dec}(iii),
+\emph{Small parts.} By the trivial bound after~\eqref{tb:eq:parseval} and Proposition~\ref{tb:prp:dec}(iii),
 $\sum_N|(\omega_jE_a)*(\omega_j\psi_b)(N)|\le(\varepsilon X/\log X+C)\cdot2X/\log X$. So this term exceeds $\frac14\sqrt\varepsilon X/\log^2X$ for at most
 $\ll\sqrt\varepsilon X$ values of $N$; the same for $\Phi_a\otimes E_b$.
 
@@ -1255,7 +1260,7 @@ The series
 \[
 \fS(N;r_1,r_2)=\sum_{q\ge1}\ \sum_{(a,q)=1}A_{r_1}(q,a)A_{r_2}(q,a)\e(-aN/q)
 \]
-converges absolutely, and
+converges absolutely as a series over $q$, and
 \[
 \fS(N;r_1,r_2)=\fS_w(N)\cdot\Bigl(\frac W{\phi(W)}\Bigr)^2\frac{\rho(N)}{Q^*} .
 \]
@@ -1362,7 +1367,7 @@ $(\log X)^{-\kappa}$ for some $\kappa=\kappa(a,b)>0$. We have not written out th
 Vaughan gives a power saving for the representability of almost all $N$, but not, as far as we know, for the asymptotic in cells. And the small
 part of Proposition~\ref{tb:prp:dec} has relative weight $\theta_0^{\lambda_1}+k^{-\eta\lambda_2}$; a power saving would need $\lambda_i\asymp\log X$, i.e.\
 primes in progressions modulo powers of $k$ of size $X^c$. For strongly connected automata with bounded synchronization the small part is
-absent, but the first obstacle remains. Under the generalized Riemann hypothesis we expect $X^{1-\delta}$, but we have not checked the details.
+absent, but the first obstacle remains. With the Riemann hypothesis for Dirichlet $L$-functions in place of the Siegel--Walfisz theorem we expect $X^{1-\delta}$, but we have not checked the details.
 \item The uniform part never limits the saving: Theorem~M gives a power of $X$.
 \end{itemize}
 \end{remark}
@@ -1605,10 +1610,11 @@ By Proposition~\ref{tern:prp:cells}, up to $O(\sqrt\varepsilon N^2/\log^3N)$ and
 main term depends on $N$ only through the residue of $N$ modulo $Q^*$, via $\rho_3(N;\kappa)$, and through the volumes $\mathcal J(N;\kappa)$ of the sections $\{n_1+n_2+n_3=N\}$ of products of
 leading-digit intervals. Since $Q^*=Q^*(\varepsilon)$ contains the factor $k_i^{\lambda_2}$ of the synchronizing parts, which grows as
 $\varepsilon\to0$, the first dependence is a $k_i$-adic congruence condition, together with congruences modulo $W$. Every term of the cell
-sum in Proposition~\ref{tern:prp:cells} is non-negative, and $M^{(3)}_w(N)=0$ for $N\in\cE^{(3)}_0(w)$; so for such $N$ every triple of
-cells contributes at most $2C_w\sqrt\varepsilon N^2/\log^3N$, and it is cut out either by a congruence ($\rho_3(N;\kappa)=0$) or by the
-Archimedean factor $\mathcal J(N;\kappa)$. In this sense the ternary obstructions are of two kinds only: \emph{($k$-adic) congruence obstructions}, from $\rho_3(N;\kappa)$, and \emph{Archimedean obstructions},
-from $\mathcal J(N;\kappa)$. The rigid digital obstructions of the binary problem, such as $N=2^K$ for the two-sided Thue--Morse problem
+sum in Proposition~\ref{tern:prp:cells} is non-negative, and $M^{(3)}_w(N)=0$ for $N\in\cE^{(3)}_0(w)$; so for such $N$ the whole cell
+sum is $O(\sqrt\varepsilon N^2/\log^3N)$. Up to this error, such $N$ are cut out jointly by the congruence factors $\rho_3(N;\kappa)$ and the
+Archimedean factors $\mathcal J(N;\kappa)$; in this approximate sense the ternary obstructions are \emph{($k$-adic) congruence obstructions}, from $\rho_3(N;\kappa)$, and \emph{Archimedean obstructions},
+from $\mathcal J(N;\kappa)$. This is not an exact dichotomy for single triples of cells: since $\rho_3(N;\kappa)\le(Q^*/Q)^2$, every triple
+contributes $O_w(N^2/(Q^2\log^3N))$ for every $N$, and in general $Q=Q(\varepsilon)$ grows as $\varepsilon\to0$. The rigid digital obstructions of the binary problem, such as $N=2^K$ for the two-sided Thue--Morse problem
 (\S\ref{root:ssec:ex}), come from uniform parts that correlate along $\{N-n\}$; they do not occur, since in the ternary count the uniform
 parts are $O(N^{2-\sigma})$ for every $N$ (proof of Proposition~\ref{tern:prp:red}).
 
@@ -1633,8 +1639,9 @@ product of leading-digit intervals is, up to $O(N)$, a piecewise quadratic funct
 
 \section{Conjectures and outlook}\label{sec:conj}
 
-In the theorems of this paper primes are prescribed by digital conditions. The main term is a classical one multiplied by a
-\emph{digital density}, which depends on the digits of $N$, and it vanishes exactly when a finite-automaton computation on the
+In the theorems of this paper primes are prescribed by digital conditions. The main term is a \emph{local count}, in which the digital
+conditions and the small primes are counted jointly and which depends on the digits of $N$, multiplied by the classical local factors
+at the other primes (Remark~\ref{cj:rmk:joint}); in the binary problem it vanishes exactly when a finite-automaton computation on the
 digits of $N$, together with congruences modulo a few small primes, rules the representations out. This section makes this precise and states the corresponding
 conjectures.
 
@@ -1659,14 +1666,16 @@ In (A2) the parameter $w$ is fixed before $N\to\infty$; equivalently,
 \lim_{w\to\infty}\ \limsup_{\substack{N\to\infty\\ N\notin\cE_\theta(w_0)}}\ \Bigl|\frac{R(N)}{M_w(N)}-1\Bigr|=0 .
 \]
 The exceptional set is the fixed set $\cE_\theta(w_0)$
-of (A1), because only the primes of $M_0(a)M_0(b)$ are expected to interact with the digital conditions; on average over $N$ this is
-Corollary~\ref{tb:cor:B}(c).
+of (A1), because only the primes of $M_0(a)M_0(b)$ are expected to interact with the digital conditions; on average over $N$, at the scale $X/\log^2X$, this is
+Corollary~\ref{tb:cor:B}(c) (which says nothing for data of density zero).
 
 \begin{remark}\label{cj:rmk:A}
 \begin{itemize}
 \item \emph{Goldbach.} For $a=b\equiv1$ this is the binary Goldbach conjecture for large even $N$, with the Hardy--Littlewood asymptotic
 (Proposition~\ref{cj:prp:known}(i)).
-\item \emph{One prime.} The version with $\mathfrak p=\{1\}$, a sum $p+m$ with $m$ arbitrary, is Theorem~A for every $N$.
+\item \emph{One prime.} For the version with $\mathfrak p=\{1\}$, a sum $p+m$ with $m$ arbitrary and no condition on $p$, Theorem~A gives
+the asymptotic for every large $N$ with the error $o(\pi(N))$. So it gives (A1) and (A2) at every large $N$ with $Z_N(w)\ge\delta N$
+(Lemma~\ref{root:lmm:bridge}(d)); for data of density zero it only says that the count is $o(\pi(N))$ (\S\ref{A:sec:examples}).
 \item \emph{The safe form.} The conjecture asserts the existence of a set decidable by a finite automaton, namely $\cE_0(w_0)$, outside which,
 up to a thin set, everything holds. It asserts nothing about the shape of $\cE_0$ beyond Lemma~\ref{cj:lmm:auto}. The explicit sets in the
 known cases are those of Proposition~\ref{cj:prp:known}.
@@ -1675,12 +1684,13 @@ known cases are those of Proposition~\ref{cj:prp:known}.
 \item The density hypothesis makes $M_w(N)$ a power of $N$ outside $\cE_\theta$.
 \item The existence of $w_0$ says that only finitely many primes interact with the digits at the level of main terms. In base $q$ this
 is what the structure theory leads one to expect, with $w_0$ the largest prime factor of $M_0(a)M_0(b)$ (Theorem~A). The structured part is
-periodic modulo $M_0q^R$ times a function of the leading digits; the uniform part is orthogonal to all periodic functions.
+periodic modulo some $Q$ with $\rad Q\mid M_0(a)M_0(b)$ (Proposition~\ref{tb:prp:dec}) times a function of the leading digits; the uniform part
+is orthogonal to all periodic functions.
 \end{itemize}
 \item \emph{Known for almost all $N$.} Theorem~\ref{tb:thm:B} gives (A2) in additive form, with error $o(X/\log^2X)$, for every
 pair of automatic sequences and a fixed $w\ge w_0$, for all $N\le X$ outside a set of size $o(X)$; in relative form it gives (A2)
-where $Z_N(w)\ge\delta N$ (Corollary~\ref{tb:cor:B}(a)), which is empty for data of density zero. The exceptions include the
-$2^K$ of Proposition~\ref{cj:prp:known}(iv).
+where $Z_N(w)\ge\delta N$ (Corollary~\ref{tb:cor:B}(a)), which is empty for data of density zero. The $N$ not covered by the relative form
+include the $2^K$ of Proposition~\ref{cj:prp:known}(iv); they lie in $\cE_0(w)$, where $M_w(N)=0$, and $R(N)=0$ for $K\ge3$ (Example~\ref{tb:ex:TM}).
 \end{itemize}
 \end{remark}
 
@@ -1698,11 +1708,11 @@ every sufficiently large $N\notin\cE_\theta(w_0)$.
 small prime $\ell$, the problem becomes $N=p+\ell p'$. That is a binary problem beyond the sieve, not a local obstruction.
 
 \emph{Grades.} Three grades of Conjecture~\ref{conj:B} are natural: (B1) one digital condition; (B2) conditions on both
-summands, for almost all $N$; (B3) conditions on both summands, for every $N$ outside $\cE$.
+summands, for almost all $N$; (B3) conditions on both summands, for every $N$ outside $\cE_\theta(w_0)$.
 
 \subsection{Why we believe the conjectures, and where we are unsure}\label{cj:sec:why}
 \emph{Heuristic.} Model the primes as the integers prime to $W_w$, with density $\frac{W_w}{\phi(W_w)\log n}$, and otherwise independent.
-Write $a=a_{\rm str}+a_{\rm uni}$ as in the structure theory (\S\ref{A:sec:examples} and \cite{Mu17}).
+Write $a=a_{\rm str}+a_{\rm uni}$ as in the structure theory (Proposition~\ref{tb:prp:dec} and \cite{Mu17}).
 \begin{itemize}
 \item The uniform part is orthogonal to the primes \cite{Mu17}. So it decorrelates from the
 primes and from residue classes.
@@ -1721,7 +1731,8 @@ them on average over $N$.
 
 \emph{Where we are unsure.}
 \begin{itemize}
-\item[(U1)] \emph{Finitely many interacting primes.} In the mean over $N$ this is proved, by Corollary~\ref{tb:cor:B}(c); for
+\item[(U1)] \emph{Finitely many interacting primes.} In the mean over $N$, at the scale $X/\log^2X$, this is proved by
+Corollary~\ref{tb:cor:B}(c), which says nothing for data of density zero; for
 individual $N$ it is open. In Conjecture~\ref{conj:A}(A2) $w$ is large but fixed while $N\to\infty$, so it stays correct if finitely
 many further primes interact; special $N$ at which more and more primes interact would have to lie in $\cE_\theta(w_0)$.
 \item[(U2)] \emph{The thin set.} (A3) is open in general. We do not know whether $\cE_\theta=\cE_0$ for large $N$
@@ -1743,8 +1754,9 @@ that depends on $N$ (\S\ref{A:sec:complement}); this is why M\"ullner's prime nu
 (Appendix~\ref{A:app:matrix}). The local count $Z_N(w)$ counts the digital conditions and the primes $\ell\le w$ jointly; it is computed by
 an automaton reading the digits of $N$, and its zero set $\cE_0(w)$ is an automatic set, either of positive upper density or thin
 (Lemma~\ref{cj:lmm:auto}). Theorem~A gives the one-sided form of the problem for every large $N$, and Theorem~B the two-sided form on
-average over $N$. With a third prime summand, Theorem~C covers every large $N$; its obstruction set has only congruence and
-Archimedean pieces (\S\ref{tern:sec:obs}).
+average over $N$. With a third prime summand, Theorem~C covers every large $N$; there the uniform parts contribute $O(N^{2-\sigma})$
+for every $N$, so there are no rigid digital obstructions, and up to a small error the main term is governed by congruences and by
+the Archimedean factor (\S\ref{tern:sec:obs}).
 
 \paragraph{The picture.}
 The picture suggested by these results is that, in binary additive problems, the primes and automatic structure are independent, the
@@ -1809,7 +1821,7 @@ where $C$ depends only on $k$, and the implied constant only on $k$, $d$ and $C_
 
 For $f_R(n)=D(T(q,(n+R)_k))$, $R\ge1$, the data $d$, $\eta$, $C_f$ do not depend on $q$ and $R$ (Lemma~\ref{A:lmm:carryuniform}), and
 (D2) holds with $\gamma(\ell)=\eta'\ell-c'$ uniformly in $q$, $R$ and $\alpha$, by Theorem~M(2). So Theorem~\ref{A:thm:matrixM} gives
-Theorem~M(3), with $\sigma_0=\eta^2\eta'/800-\varepsilon$.
+Theorem~M(3), with $\sigma=\eta^2\eta'/800-\varepsilon$.
 
 \emph{Road map.} Theorem~\ref{A:thm:matrixM} follows from Lemma~\ref{A:lmm:vaughanred}, whose hypotheses (I) and (II) are
 Propositions~\ref{A:prp:matrixI} and~\ref{A:prp:matrixII} below. Besides the trivial bound $\|f(n)\|_F=\sqrt d$, the function $f$
@@ -1876,7 +1888,7 @@ and $f$ enters linearly. So $S_{\mathrm I}(\vartheta)\le k^{\mu+\nu}\log k^{\mu+
 $S'_{\mathrm I}(\vartheta')=\sum_m\frac1m\sum_{j<m}\|\hat f_{\mu+\nu}(\vartheta'-jk^{\mu+\nu}/m)\|_F$ and
 $\hat f_\lambda(t)=k^{-\lambda}\sum_{u<k^\lambda}f(u)\e(-ut/k^\lambda)$.
 
-\emph{Step I.2 (factorisation, \cite[(33)--(37)]{MR15}).} Let $1\le\kappa\le\frac23(\mu+\nu)$ and $1\le\rho_1\le\mu+\nu-\kappa$. For
+\emph{Step I.2 (factorisation, \cite[(33)--(37)]{MR15}).} Let $1\le\kappa\le\frac23(\mu+\nu)$ and $1\le\rho_1<\mu+\nu-\kappa$. For
 $u<k^\kappa$ and $v<k^{\mu+\nu-\kappa}$, unitarity gives
 \[
 f(u+vk^\kappa)=f(vk^\kappa)\cdot\bigl[f(vk^\kappa)^Hf(u+vk^\kappa)\bigr],
@@ -1913,7 +1925,7 @@ $S_{\mathrm I,1}\ll\sqrt d(\log k)^{3/2}\mu\,k^{\rho_1/2-\gamma((\mu+\nu)/3)}$ f
 $S_{\mathrm I,2}\ll\sqrt{dC_f}(\log k)^{3/2}\mu\,k^{-\eta\rho_1/2}$.
 
 \emph{Step I.5 (balancing).} Take $\rho_1=\lfloor2\gamma(\frac{\mu+\nu}3)/(1+\eta)\rfloor$. It is admissible, since
-$\rho_1\le2\gamma(\frac{\mu+\nu}3)\le\frac{\mu+\nu}3\le\mu+\nu-\kappa$ by (e) and $\kappa\le\frac23(\mu+\nu)$. If $\rho_1=0$ the
+$\rho_1<2\gamma(\frac{\mu+\nu}3)\le\frac{\mu+\nu}3\le\mu+\nu-\kappa$ (if $\rho_1\ge1$, as $\eta>0$) by (e) and $\kappa\le\frac23(\mu+\nu)$. If $\rho_1=0$ the
 proposition is trivial. Then $\rho_1/2-\gamma$ and $-\eta\rho_1/2$ are both
 $\le-\frac\eta{1+\eta}\gamma(\frac{\mu+\nu}3)+1$, and Step~I.1 gives the proposition. Since $\frac\eta{1+\eta}\ge\frac\eta2$, this
 contains \cite[(27)]{Mu17}.
@@ -1967,7 +1979,8 @@ $u_0$,
 Then Cauchy--Schwarz (b) in $h$, Parseval (e) in $w'$, the identity for $V_h$ and the same summation as in \cite[\S7]{MR15} give
 $\sum_j\|G_1(j+t)\|_F^2\ll d^2k^{3\rho_3+2(\mu_1-\mu_0)-2\gamma(\lambda)}(\log k^{\mu_2-\mu_1})^2$, and
 $\sum_j\|G_2(j+t)\|_F^2\le k^{-W}\sum_{w\in \mathcal W_\lambda}4d\le4dC_fk^{-\eta\rho_3}$. Take $\rho_3=\max(1,\lfloor\frac12(\gamma(\lambda)-\mu_1+\mu_0)\rfloor)$; it is
-admissible ($\rho_3\le W-\lambda$) for $\lambda\le\frac45W$, by $\gamma(\lambda)\le\lambda/2$. This proves the lemma.
+admissible ($\rho_3<W-\lambda$) for $\lambda\le\frac45W$, by $\gamma(\lambda)\le\lambda/2$ and $\mu_1-\mu_0\ge2$, and also when $\rho_3=1$, since
+$W-\lambda\ge2$ (the lemma is used only with $\lambda=W-2\rho$, and $W-\lambda=2\rho\ge20$ by Step~II.9). This proves the lemma.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{A:prp:matrixII}]
@@ -2349,11 +2362,13 @@ $\mathcal D_1$ / $\mathcal D_1$ & -- & 0.9994 & 0.052 & 0.76 & 0.9512 & 0.332 & 
 modulus $w=2$. Classes with $I_W\equiv 0$ (pair~3 except $(1,1)$) are omitted.}\label{numA:tab:ratios}
 \end{table}
 
-\emph{Ratios.} On $[10^6,10^7]$ the mean of $r/M_w$ lies between 0.993 and 1.004 in every case (Table~\ref{numA:tab:ratios}), and the mean ratio over the decades $[10^j,10^{j+1})$ approaches $1$ as $N$ grows, from $10^3$ up to $10^8$.
-The dispersion of $r$ about $M_w$ is between 0.76 and 1.41: up to a small excess, the fluctuations are those of independent draws. The product model has the right mean, but for
+\emph{Ratios.} On $[10^6,10^7]$ the mean of $r/M_w$ lies between 0.993 and 1.004 in every case (Table~\ref{numA:tab:ratios}), and over the decades $[10^j,10^{j+1})$, $3\le j\le6$, the mean ratio moves towards $1$, though
+not monotonically (for pair~1, class $(0,0)$: 0.9889, 0.9604, 0.9915, 0.9933); on $[10^7,10^8]$, where $M_w$ was computed for pairs 5 and~6,
+the means are 0.9960 and 1.0012.
+The dispersion of $r$ about $M_w$ is between 0.76 and 1.41: up to a small excess, the fluctuations are those of independent draws. The product model has the right mean for pairs 1--4 (for pairs 5 and~6 it is 0.987 and 0.951), and for
 pairs 1, 2, 5 and~6 its dispersion is 4--61, 29--31, 141 and 118: its error depends on $N$. For the Zeckendorf pair it is about 1, so there the product model is
 adequate. With the wrong modulus $w=2$ the mean is off by up to 7\% for the Thue--Morse pairs. The weights $1/(\log m\log m')$ must stay inside the sum when the digit condition is sparse:
-for pair~6 the version $G(N)I_W(N)/D_W(N)$, with a uniform density, has the means 1.063, 1.055, 1.011, 0.996 on the four decades and a dispersion that grows, 0.64, 0.90, 1.13, 2.34, and 9.25 on $[10^7,10^8]$; for $M_w$ the means are 0.983, 0.999, 0.991, 0.999 and the dispersion stays between 0.55 and 0.76 (0.80 on $[10^7,10^8]$, with mean 1.001). On $[10^7,10^8]$ (every tenth even $N$) the means of $r/(G I_W/D_W)$ for pairs 1 and~2 lie between 0.9992 and 1.0007, with dispersion between 0.93 and 1.05. With $2C(N)N/\log^2N$ in place of $G(N)$ the ratio is about 1.15 for every pair; this is the slow convergence of $N/\log^2N$ in the Goldbach problem itself ($G/(2C(N)N/\log^2N)$ has mean 1.152 on $[10^6,10^7]$, while $G/M_w$ has mean 0.9989).
+for pair~6 the version $G(N)I_W(N)/D_W(N)$, with a uniform density, has the means 1.063, 1.055, 1.011, 0.996 on the four decades and a dispersion that grows, 0.64, 0.90, 1.13, 2.34, and 9.25 on $[10^7,10^8]$; for $M_w$ the means are 0.983, 0.999, 0.991, 0.999 and the dispersion stays between 0.55 and 0.76 (0.80 on $[10^7,10^8]$, with mean 1.001). On $[10^7,10^8]$ (every tenth even $N$) the means of $r/(G I_W/D_W)$ for pairs 1 and~2 lie between 0.9992 and 1.0007, with dispersion between 0.93 and 1.05. With $2C(N)N/\log^2N$ in place of $G(N)$ the ratio is about 1.15 for pairs 1--4 (1.14 and 1.10 for pairs 5 and~6, which also carry the error of the product model); this is the slow convergence of $N/\log^2N$ in the Goldbach problem itself ($G/(2C(N)N/\log^2N)$ has mean 1.152 on $[10^6,10^7]$, while $G/M_w$ has mean 0.9989).
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -2404,9 +2419,9 @@ $2\cdot7^{K-1}\pm2$ are the case $A=7^{K-1}$, $e=\pm1$. There are $2^K$ such $N$
 The computation agrees: up to $10^8$ the zeros with $I_2(N)=0$ are exactly these 2044 numbers.
 The other 9317 zeros up to $10^8$ (the largest at $N=94158298$) lie close to this family:
 those with $I_2(N)>0=I_W(N)$ within distance 66, the others within distance 14568 of a number
-$2A$, with $E(N)\le15.0$. Thus the local obstruction set of pair~6 is not just the set
+$2A$, with $E(N)\le15.04$. Thus the local obstruction set of pair~6 is not just the set
 $\{2\cdot7^{K-1}\pm2\}$; it is the set where $M_w$ vanishes, which here is decided by the digits
-of $N$ together with the parity of both summands. The zeros with $I_W(N)>0$ also occur as often as the model predicts. Let $P_0(N)$ be the probability of $r=0$ for
+of $N$ together with the parity of both summands (and, for $W_w=210$, their residues modulo $3$, $5$ and~$7$). The zeros with $I_W(N)>0$ also occur as often as the model predicts. Let $P_0(N)$ be the probability of $r=0$ for
 independent draws, $P_0=(1-\delta)^{G/2}$ (resp.\ $(1-2\delta)^{G/2}$, $(1-\delta)^G$, as for the dispersion). On $10^4\le N\le10^7$,
 pairs 1, 2, 4 and~5 have no zero with $I_W(N)>0$, and $\sum_NP_0(N)<0.05$ for each of them; for pair~6 there are 2226 such zeros, against $\sum_NP_0(N)=2294.6$. For pair~6, 2 zeros have $P_0(N)<10^{-3}$, against 2.70 expected; the smallest is $P_0=4.8\cdot10^{-5}$ at $N=1917296$, and 0.27 zeros with $P_0<10^{-4}$ are expected. Every other pair has no zero with
 $P_0(N)<10^{-3}$.

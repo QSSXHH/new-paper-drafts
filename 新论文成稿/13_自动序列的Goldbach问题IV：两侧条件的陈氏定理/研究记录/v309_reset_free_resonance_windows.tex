@@ -1,0 +1,463 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\title{Cell windows without the optional reset in a power of the base}
+\author{Zihao Shen}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The local change condition in Paper IV concerns a prescribed
+range inside a cell window without an optional reset position.
+We extend the local resonance inference to this window. The
+physical borrows are kept and the two witnessing paths work
+for every upper automaton state. If all bi-infinite resonance
+labels of the finite resonance graph are \(t\)-periodic, this
+proves the window change condition in base \(q^t\).
+The same finite test identifies which constant segments
+can be resonant. Its count is stable under the bounded
+subtractions used in the anchored sieve, and gaps in
+the selected windows have a single resonant word away
+from bounded ends.
+\end{abstract}
+
+\section{The actual cell and the local inference}
+
+Fix \(q\ge2\), the order \(k\ge2\), and two one-dimensional,
+strongly connected synchronizing components \(T_1,T_2\).
+Their additive labels lie in \(A=m^{-1}\Z/\Z\), for some
+\(m\ge2\). Let \(z_i\) be synchronizing words and put
+\(\zeta=|z_1|+|z_2|+1\). We read the two automata from the
+most significant end and compute the arithmetic carries and
+borrows from the least significant end.
+
+Let \(\Pcal_c\) be the reflected product along a target word
+\(c\) as in \cite[Definition~3.1]{RX3}. Its states are
+\((a,s_0,s_1,\Delta)\) in \(S_1\times S_2^2\times A\).
+The reflection identity of \cite[Lemma~3.2]{RX3} says
+that after a raw word of value \(n\) along a target block
+of value \(C\) and length \(L\), the actual end state of
+track two is \(s'_\beta\) and its label includes the
+correction \(\beta\Delta'\). The bottom borrow is \(\beta\)
+and the top borrow is \(\ind[n+\beta>C]\). In particular
+the reflected word is \([C-\beta-n]_{q^L}\) modulo \(q^L\).
+The canonical word of \cite[Lemma~3.3]{RX3} on any interval
+of length \(\zeta\) synchronizes \(\Pcal_c\). Its last digit
+differs from the target there. These two facts apply without
+any specified state above that interval.
+
+We also use the finite-difference constant \(D_m\) of the
+one-cell test in \cite[labels tg:lmm:fd and tg:lmm:cell]{IV}.
+Write \(D_m=D_qD_\perp\) with \(D_q\) supported on primes of
+\(q\) and \((D_\perp,q)=1\). Let \(e_*\) satisfy
+\(D_q\mid q^{e_*}\) and take \(\ell_D\) least with
+\(q^{\ell_D}\ge D_\perp\). Thus if \(E(n)\ne E(n+D)\)
+for \(D>0\) a multiple of \(D_m\) within one integer interval,
+some multiplicative \(k\)-th difference of \(\e(E)\) along
+unit increments in the interval differs from one.
+
+For a positive integer \(t\) put \(Q=q^t\). A \(Q\)-digit
+reads its \(t\) true \(q\)-digits in each component. A
+synchronizing word in base \(Q\) exists by padding \(z_i\)
+above to a length divisible by \(t\). Strong connectivity is
+preserved by the same padding before a synchronizer followed
+by a path to the desired state. The reflected product on any
+fixed \(Q\)-digit is the composition of its \(q\)-digit
+products. Indeed the reflection identity determines the two
+end states, the label for \(\beta=0\), and then \(\Delta'\)
+from the label for \(\beta=1\). The two modular words and the
+two genuine borrows agree with the unblocked computation.
+
+The \(Q\)-cell is exactly the cell in \cite[before
+Lemma~tg:lmm:cell]{IV}. From the bottom it has \(Z\),
+the two lower synchronization zones \(Y'_2,Y'_1\),
+the free block \(B\), and the upper zones \(Y_2,Y_1\).
+The optional position \(j_r\) is absent. The compulsory
+last position \(j_s\) of \(Z\) remains part of the cell.
+All differences are zero outside \(B\).
+We call the window good in the sense of \cite[labels
+tg:lmm:cell and tg:lmm:window(B)]{IV}.
+
+\begin{proposition}[A local inference without \(j_r\)]\label{prp:inner}
+Suppose \(B\) has \(L\) underlying \(q\)-digits, with
+\(t\mid L\). Put
+\[
+ a=\max(e_*,\zeta),\qquad
+ b=L-2\zeta-\ell_D-2,\qquad
+ L\ge a+3\zeta+2\ell_D+4.
+\]
+If the \(Q\)-cell is not good, the true \(q\)-word of \(B\)
+on \([a,b-\zeta)\) labels a path of the original base-\(q\)
+resonance graph \(\Gcal\) of \cite[Definition~3.1]{RX4}.
+\end{proposition}
+
+\begin{proof}
+Fix the lower arithmetic state \(\sigma\). On \(Z\) the
+first \(\lceil\log_Q(k+1)\rceil\) positions clear the
+addition carries. At \(j_s\) the raw digit zero when the
+target digit is positive, and one otherwise, fixes the
+same borrow at all cube vertices. Choose the raw word
+on \(Y'_2\) so the reflected track reads its synchronizer
+there. Put the first track's synchronizer on \(Y'_1\).
+The outgoing borrow \(\beta\) of these lower zones is
+common to all vertices and independent of the variable
+word on \(B\). The two fixed lower words
+\(\tau_1,\tau_2\) before reaching \(Z\) each synchronize
+their respective automaton when read down from \(B\).
+Thus the labels and states on \(Z\) after reading the
+lower words do not depend on the choice on \(B\), even
+for the digits on \(Z\) that depend on \(\sigma\).
+
+Take the canonical reflected synchronizing word \(Z_{\rm top}\)
+on the highest \(\zeta\) of the \(L\) microdigit positions
+in \(B\). Put \(L_1=L-\zeta\) and let
+\(\mathcal K=q^{L_1}[Z_{\rm top}]+[0,q^{L_1})\) be the
+integer cylinder in the \(q\)-coordinates of \(B\).
+Its fixed prefix differs from that of \(C\).
+For every \(n\in\mathcal K\) the top borrow
+\(\ind[n+\beta>C]\) is therefore constant, even for both
+possible values of \(\beta\). An integer strictly below
+\(C\) has \(n+1\le C\).
+Choose the word on \(Y_2\) with this top borrow so
+its reflected digits are the second synchronizer.
+The first track reads its synchronizer on \(Y_1\).
+This fixes its and the second track's true entry
+states \(p_1^\sharp,p_2^\sharp\) at the top of \(B\).
+
+In this cell the finite-difference test can use
+\[
+ E(n)=\lambda_1(p_1^\sharp,[n]\tau_1)
+  +\lambda_2(p_2^\sharp,[C-\beta-n]_{q^L}\tau_2).
+\]
+If \(E(n+D)\ne E(n)\) at a multiple \(D\) of \(D_m\)
+inside \(\mathcal K\), take the two witnesses over some
+\(n_1,\ldots,n_1+k\) from the finite-difference test.
+They have the same raw base point \(n_1\) on \(B\).
+In one path all \(k\) directions are one on \(B\); in
+the other they are zero. These are the same raw records
+in the \(q\)- and \(Q\)-coordinates. There is no overflow
+from \(B\). Both paths have the same top borrow at every
+vertex, so the upper words and upper carries agree. The
+lower words synchronize the bottom machine states.
+For all upper state tuples the labels outside \(B\)
+and the two lower words cancel from the quotient.
+The remaining quotient is the nontrivial \(m\)-th
+root of unity given by the multiplicative difference
+of \(\e(E)\). This works for each \(\sigma\), with the
+same witness pair for every choice of upper machine
+states. It is exactly Paper IV's goodness test.
+
+Now suppose the cell is not good and choose a lower state
+\(\sigma\) at which the goodness test fails. For the
+corresponding fixed \(\beta\) and lower words it follows that
+\(E(n+D)=E(n)\) on \(\mathcal K\) for every admissible
+\(D_m\)-multiple. Write \(\sigma_*\) for the synchronized
+state after \(Z_{\rm top}\) and \(\gamma\) for the label
+on that fixed prefix. The reflection identity writes,
+for \(n=q^{L_1}[Z_{\rm top}]+u\),
+\[
+ E(n)=\gamma+\Lambda(\sigma_*,[u])
+           +H_\beta(\sigma_*\cdot[u]).
+\]
+Here \(\Lambda\) is the reflected product label and
+\(H_\beta(a',s_0,s_1,\Delta)=
+\beta\Delta+\lambda_1(a',\tau_1)+\lambda_2(s_\beta,\tau_2)\).
+The subscript \(c\) on transitions and labels is
+understood.
+
+For \(a\le v\le b\), decompose \(u=q^v u_1+w\) with
+\(w<q^v\) and write \(s(u_1)=\sigma_*\cdot[u_1]\).
+For every reachable state \(s\) at this level put
+\(\Phi_s(w)=\Lambda(s,[w])+H_\beta(s\cdot[w])\).
+If \(D_\perp\mid u_2-u_1\), the change \(q^v(u_2-u_1)\)
+is a \(D_m\)-multiple. The preceding equality of \(E\)
+makes \(\Phi_{s(u_1)}(w)-\Phi_{s(u_2)}(w)\) independent
+of \(w\). The last \(\zeta\) digits of \(u_2\) can be
+the canonical synchronizer at \(v\): use the congruence
+\(u_2\equiv u_1\bmod D_\perp\), and the invertibility
+of \(D_\perp\) modulo \(q^\zeta\). One representative
+on either side of \(u_1\), within \(q^\zeta D_\perp\),
+lies in \([0,q^{L_1-v})\). This follows from
+\(q^{L_1-v}\ge 2q^\zeta D_\perp\).
+The end state of the new word is a fixed \(\tau_v\).
+Thus \(\Phi_s(w)=K_v(s)+\Phi_{\tau_v}(w)\).
+
+Fix the canonical synchronizer on the lowest \(\zeta\)
+positions of \(B\). It makes the \(H_\beta\) term the
+same for all states when appended. Comparing the relation
+for \(\Phi_s\) at level \(v+1\), on a word starting with
+digit \(x\), to the relation at level \(v\) after reading
+that digit yields
+\[
+ \Lambda_{c_v}(s,x)=\theta_v(x)+K_{v+1}(s)-K_v(s\cdot x),
+ \qquad a\le v<b.
+\]
+Indeed the difference left after subtracting the two
+state terms is independent of the auxiliary suffix
+and of \(s\).
+
+Fix the words above \(b\) and below \(a\). The dependence
+of \(E\) on the middle integer \(Y\) is now precisely
+\(\sum_{i<b-a}\theta_{a+i}(Y_i)\) up to a constant,
+by telescoping and the formula for \(\Phi_s\) at \(a\).
+This sum is periodic with step \(D_\perp\) throughout its
+integer interval since \(q^aD_\perp\) is a \(D_m\)-multiple.
+A positional digit sum of length \(b-a>\ell_D\) with this
+period has digit weights \(\theta_{a+i}(0)+\mu q^i x\),
+\(D_\perp\mu=0\). To see this, regard the sum as a function
+on residues modulo \(D_\perp\) and compare \(w\) to
+\(q^{\ell_D}+w\) for \(0\le w<q^{\ell_D}\).
+The increment is constant, and \(q^{\ell_D}\) generates
+the additive residue group. Evaluating on \(xq^i\) gives
+the claimed digit weight. If \(D_\perp=1\) the claim is
+immediate with \(\mu=0\). All weights and coboundaries
+are in \(A\), and \(\mu\) has order prime to \(q\).
+Finally at \(b-\zeta\) restrict the cochain identity to
+the single state attained by the canonical synchronization
+word on \([b-\zeta,b)\) and the states subsequently
+reachable from it. This gives one coherent path of
+\(\Gcal\) over the required inner word, by
+\cite[Lemma~3.3]{RX4}.
+\end{proof}
+
+\section{A prescribed change and the two orders}
+
+\begin{lemma}[Finite core certificate]\label{lem:core}
+For a finite labelled graph \(\Gcal\) with \(V\) vertices,
+the following are equivalent.
+Every bi-infinite path label is \(t\)-periodic. Every
+label of a \(2t\)-edge path whose start is reachable
+from a directed cycle and whose end can reach a directed
+cycle has two identical halves. Consequently a \(2t\)-digit
+factor with at least \(V\) intervening edges to either
+end of a finite path has two identical halves under
+these conditions.
+\end{lemma}
+
+\begin{proof}
+The two reachability conditions permit extension to
+a bi-infinite path by repeating a cycle at either end.
+Conversely every finite factor of a bi-infinite path
+lies between two cycles since the graph is finite.
+Testing all such factors of length \(2t\) gives the
+period \(t\). For the finite-length assertion each
+length-\(V\) side visits \(V+1\) vertices and thus
+contains a repeated vertex.
+\end{proof}
+
+\begin{theorem}[Prescribed changes in base \(q^t\)]\label{thm:CW}
+Suppose the original base-\(q\) resonance graph satisfies
+the finite core certificate of Lemma~\ref{lem:core}.
+Then the ordered pair satisfies Paper IV's
+\(\mathrm{CW}^\flat\) in base \(Q=q^t\).
+In particular it does so conditional on RX4's
+finite periodic classification, when \(t\) is
+a common multiple of the primitive periods.
+\end{theorem}
+
+\begin{proof}
+For the fixed \(k\) choose
+\(r_a=\lceil(a+V)/t\rceil\), \(r_b=r_a+1\).
+Choose \(L\) a multiple of \(t\) satisfying
+Proposition~\ref{prp:inner} and
+\[
+ t(r_a+2)+V\le L-3\zeta-\ell_D-2 .
+\]
+These are fixed lengths in which the \(Q\)-positions
+\(r_a,r_b\) of \(B\) occupy \(2t\) consecutive
+\(q\)-positions inside \([a,b-\zeta)\), with
+margin \(V\) at both ends. If the cell is not good,
+Proposition~\ref{prp:inner} and Lemma~\ref{lem:core}
+give equality of the two \(Q\)-digits there.
+This proves the required local statement for every
+cell at the prescribed levels.
+\end{proof}
+
+The witnesses used in the proof contract the open average
+before choosing kept data. For each lower arithmetic state
+they share the upper arithmetic state. For each upper
+machine tuple they share the lower machine tuple and
+have the same phase ratio, independent of the tuple.
+The absolute maximum row mass is at most
+\(1-\eta_0 Q^{-(k+1)\ell}\) in a good \(\ell\)-digit window,
+where \(\eta_0=2-2\cos(\pi/m)>0\). The same pair works for
+all upper machine tuples, as required for the
+transfer-mass contraction of \cite[Lemma~tg:lmm:window]{IV}.
+
+\paragraph{Use at a fixed anchor.}
+Apply Theorem~\ref{thm:CW} to each of \((T_1,T_2)\) and
+\((T_2,T_1)\), and to every required pair of components.
+One can take a common \(t\) and choose \(a+V\) and all
+length margins using the maxima over the finite list.
+The same prescribed positions then certify a change
+for every order. The actual paths are chosen for the
+ordered pair under test. The affine symmetry of a fully
+closed kept norm alone does not transport its witness
+at fixed incoming and outgoing states.
+
+There is a useful exact stability fact for this common
+change certificate. If a word on \([0,Q^d)\) is replaced
+by \(C-\kappa\bmod Q^d\) with \(0\le\kappa\le2\) and
+\(\kappa\le Q\), write \(C=a'+QM'\), \(0\le a'<Q\).
+Only the bottom digit changes when \(\kappa\le a'\).
+Otherwise \(M'\) decreases by one. An initial zero run
+in the higher digits becomes a constant \(Q-1\) run.
+Only the edge at the bottom and the two edges adjacent
+to the first nonzero digit above the run can change
+their equality status. This includes the case with
+no higher nonzero digit. Hence a fixed disjoint family
+whose windows are change-certified loses at most three
+witnesses under the subtraction, after retaining the
+windows wholly within any physical clip. Anchor positions
+are kept fixed in this comparison.
+
+The anchored theorem in \cite[Theorem~A]{AS1} also needs
+a bound on the total number of good windows above the
+anchor and a Fourier cost for the anchored decomposition.
+A count of these common change witnesses is a lower
+certificate. It supplies neither of those upper bounds.
+If using the full good-window families for the two
+orders, make the selection and both anchor tests
+separately. Keep the chosen anchor when estimates are
+assembled on its complete physical pieces. In particular
+the shifted pieces of an anchored test must still have
+the common true low word and common reflected low word
+used in \cite[proof of Theorem~tg:thm:anchaut]{IV}.
+The local result supplies a prescribed-window input
+with the original true states.
+
+\section{A window count with resonant gaps}
+
+Let \(\mathcal A\subseteq\{0,\ldots,Q-1\}\) consist of the
+\(Q\)-digits whose underlying \(q\)-word repeated
+bi-infinitely belongs to the resonance language of
+\(\Gcal\). Under Lemma~\ref{lem:core}, \(a'\in\mathcal A\) if and
+only if two consecutive copies of its \(q\)-word label a
+path from a vertex reachable from a cycle to a vertex
+that can reach a cycle. A bi-infinite extension of that
+path has period \(t\) and agrees with the repeated word.
+
+\begin{lemma}[The extreme digits]\label{lem:extreme}
+The all-zero and all-\((q-1)\) bi-infinite words have the
+same set of resonant slope sequences. In particular
+\(0\in\mathcal A\) if and only if \(Q-1\in\mathcal A\).
+\end{lemma}
+
+\begin{proof}
+Write \(D\) for the diagonal transducer on \(S_1\times S_2\)
+with input \(x\) and label
+\[
+ L_D((a,s),x)=\lambda_1(a,x)+\lambda_2(s,q-1-x).
+\]
+Use the projection \(\pi_{q-1}(a,s_0,s_1,\Delta)=(a,s_0)\)
+for target \(q-1\), and \(\pi_0(a,s_0,s_1,\Delta)=(a,s_1)\)
+for target \(0\). The reflection identity with bottom borrow
+\(0\) or \(1\), respectively, shows that these are transition
+maps to \(D\). At one digit the corresponding labels satisfy
+\[
+ L_D\circ\pi_{q-1}=\Lambda_{q-1},\qquad
+ L_D\circ\pi_0=\Lambda_0+\Delta'-\Delta .
+\]
+For either constant target, the reachable sets of
+\cite[Lemma~\texttt{lmm:biinf}]{RX4} are the terminal component
+of its synchronizing transducer, independent of the level.
+The projections of both terminal components are the unique
+terminal component of \(D\): the image is strongly
+connected and closed, and the projection of a synchronizing
+word synchronizes \(D\).
+
+Use the level-wise resonance equation of
+\cite[Lemma~\texttt{lmm:biinf}]{RX4}. For target \(0\) subtract
+\(\Delta\) from its cochain, so in both cases the label on
+the left is the pullback of \(L_D\). At a fixed level take
+two states with the same projection. Read a common
+synchronizing word from them. Its summed labels are equal
+on the projection, and its final states agree in the
+original machine. After telescoping the resonance equation
+this forces the two cochain values at the original level
+to agree. Thus the cochain descends to the diagonal terminal
+component with its slope unchanged. Conversely a cochain on
+\(D\) lifts by the projections, with \(+\Delta\) for
+target \(0\). The characterization in the cited lemma
+proves the equivalence for each slope sequence.
+\end{proof}
+
+\begin{proposition}[Shift stability and resonant interiors]\label{prp:count}
+Choose the two adjacent test positions of
+Theorem~\ref{thm:CW} and let \(p\) be the first of them
+measured from the bottom of the full window. Mark a
+window when these two \(Q\)-digits are unequal or their
+common value is outside \(\mathcal A\). Then:
+\begin{enumerate}
+\item Each marked window is good.
+\item After any truncation to a physical digit interval,
+subtraction of \(0,1,\) or \(2\) modulo its \(Q\)-adic size
+destroys at most three members of a disjoint marked
+family contained in that interval.
+\item If a segment \([A,B)\) of at least \(\ell\) digits
+has no full marked window, where \(\ell\) is the full
+window length, all digits on \([A+p,B-\ell+p+2)\) are
+one digit in \(\mathcal A\). Its \(q\)-word is therefore
+a factor of one resonant periodic word.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For a window that is not good, apply
+Proposition~\ref{prp:inner} to the selected \(2t\) digits.
+The margin of \(V\) on each side extends the corresponding
+path to a bi-infinite path. Its period \(t\) makes the
+two \(Q\)-digits a common value in \(\mathcal A\).
+
+For the second assertion use positions starting at zero
+in the truncated interval. If the subtraction stays in
+digit zero, only the edge above it is affected. Otherwise
+the higher integer decreases by one. A run of zero digits
+from position one becomes a run of \(Q-1\) digits. Edges
+strictly inside this run retain their test status by
+Lemma~\ref{lem:extreme}. Outside the run at most the edge
+above position zero and the two edges incident with the
+first higher nonzero digit can change their status. A
+disjoint family uses each such edge at most once.
+
+For the third assertion, regard each position from \(A\)
+through \(B-\ell\) as the start of a window. Each of its
+selected edges joins two equal digits in \(\mathcal A\).
+The edges are consecutive and give the stated interval.
+\end{proof}
+
+The packing argument of \cite[Lemma~\texttt{lmm:greedy}]{AS1}
+applies to this marked family. Its number below a fixed
+anchor gives a contraction certificate by part (1). Its
+number in a stretch above the anchor yields the gap
+decomposition for the global truncation in
+\cite[Section~3]{AS1}, with a bounded number of digits
+charged at each gap end. Part (2) transports the same
+certificate to the shifted blocks used in the proof.
+The same statements hold for the opposite order with its
+own \(\mathcal A\) and selected family. The lower count
+at the anchor and the upper count in the stretch can
+both use this family.
+
+\begin{thebibliography}{9}
+\bibitem{IV} Z. Shen, \emph{Goldbach-type problems for automatic
+sequences IV}, v1.8.1, the two-track cell-window proofs and
+Definition~cw2:def:flat.
+\bibitem{RX3} \emph{A reflection inverse theorem for the two-track
+problem}, research notes, December 2026, Sections 3--4 and 6.
+\bibitem{RX4} \emph{The resonance language of reflected components},
+research notes, December 2026, Sections 3, 5--7.
+\bibitem{AS1} \emph{Resonance windows and the two-sided Chen
+assembly}, research notes, December 2026, Section 4.
+\end{thebibliography}
+\end{document}

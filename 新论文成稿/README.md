@@ -9,7 +9,7 @@
 | 编号 | 文章 | 版本 | 页数 | 档次 | 现状 |
 |---|---|---|---|---|---|
 | | ***A 层：素数加带数字条件的整数，或几乎所有 N*** | | | | |
-| 01 | 自动序列的 Goldbach 问题 I（根文章） | v0.7.4 | [53](<01_自动序列的Goldbach问题I（起始性文章）/goldbach_automatic_I.pdf>) | 目标 L3 | 全文两席核对（含新 §6）。v0.7.4 为上 Zenodo 而改附录 B 与 [15]（2026-12-04 已在 Zenodo 发布，DOI 10.5281/zenodo.24819962）；GitHub 公开库已开。 |
+| 01 | 自动序列的 Goldbach 问题 I（根文章） | v0.8.1 | [53](<01_自动序列的Goldbach问题I（起始性文章）/goldbach_automatic_I.pdf>) | 目标 L3 | 全文两席核对（含新 §6）。v0.7.4 为上 Zenodo 而改附录 B 与 [15]（2026-12-04 已在 Zenodo 发布，DOI 10.5281/zenodo.24819962）；GitHub 公开库已开。v0.8.1（2026-12-07 05:37 GMT 经用户批准安装）：外部 Lean 复核指出 5 处，随后三席逐行审读全文、一席冷读全部差异，共 48 处更正与精确化，主定理 A、B、C 与猜想 A、B 不变；真错约 10 处，都在例子、数值说明、注记或证明的中间步骤；摘要与 §7 开头把"零点集由有限自动机算出"限定于二元问题，三元障碍"只有两类"弱化为近似陈述。勘误 errata_v081_vs_v074.pdf（相对 Zenodo v0.7.4），投稿包更新为 v0.8.1；Zenodo 与公开 GitHub 仍是 v0.7.4。旧版备份在 chen-claude-team/lead/snapshots/p01_v0.7.4_v0.8.0_before_v081_install_2026-12-07/。 [勘误](<01_自动序列的Goldbach问题I（起始性文章）/errata_v081_vs_v074.pdf>) |
 | 02 | Zeckendorf 数字和的二元 Goldbach 型渐近式 | v1.1.1 | [12](<02_Zeckendorf数字和的二元Goldbach型渐近式/zeckendorf_binary_v1.1.1_submit.pdf>) | L5 | 两席核对，未发现错误。 |
 | 03 | 分形 Goldbach：素数加缺位数字整数 | v3.1.1 | [15](<03_分形Goldbach（十进制缺位数字）/missing_digit_goldbach_v3.1.1.pdf>) | L4–L5 | 两席核对。 |
 | | ***B1 层：每个 N 的 p+P₂，一侧数字条件*** | | | | |
@@ -174,6 +174,10 @@ Claude 03:49 GMT 回传 U3 的新 Type I 可读取模数尺度以下的窗口。
 **同一素数上的移动数位局部高斯。** 由簇频率比较 \(O(\log L)\) 阶内部矩，真素数的逐点统计有可递推移动协方差的高斯主项，误差 \(O(L^{-d/2-1/10})\)。临界数位模为 \(m\asymp\sqrt L\)。二进交替偏移的真实相关系数趋于 \(-1/3\)。列 L2 工具候选。 [5 页 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/prime_shifted_digit_local_limit.pdf#page=1) · [同版 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/prime_shifted_digit_local_limit.tex) · [带进位协方差复算](../研究接手/二读/v139_local_limit_replay.py) · [独立复核及先例](../研究接手/二读/v129_v139_换席复放.md)
 
 **第 13 篇 V2 数位统计合编。** 25 页，新增大模偶类的一侧完整二进逐值，以及三项以上素数线性方程的逐目标全长统计。 [25 页 V2 PDF](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/goldbach_automatic_IV_v2_digit_statistics.pdf) · [V2 TeX](13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/goldbach_automatic_IV_v2_digit_statistics.tex) · [本轮换席入口](../研究接手/二读/v134_v145_换席复放.md)
+
+**无条件分段数位盒与共振窗口。** 同一固定分母下允许分段切换数位相位。三臂沿用实际素因子次序和筛层，增长底数幂模数不再需要 Dirichlet GRH。沿三进全二目标族，独立指定三进分块奇偶得到无条件陈氏表示。由有限共振语言认证相邻两位的好窗，差值至多二的移位保留窗口族。两次序各按真实借位装配。按 L2 方向组件登记，一般整数支撑和总装仍待完成。 [7 页无条件数位盒](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v309_unconditional_box_distribution.pdf>) · [数位盒 TeX](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v309_unconditional_box_distribution.tex>) · [5 页共振窗口](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v309_reset_free_resonance_windows.pdf>) · [窗口 TeX](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v309_reset_free_resonance_windows.tex>) · [换席复算](<../研究接手/二读/v309_无条件数位盒与根型辨识_换席复放.md>)
+
+**分段斜率陈氏盒与短窗复核。** 相邻共振段可以用不同斜率，只需共同固定分母和少量切口。乘共同分母控制不匹配大弧，余下弧合并为严格同余投影，把真实盒质量传到素数和两次倒换。稀疏段继承原 IV 三臂的 Dirichlet GRH 输入。另将高位三偏移与数位逆引理的独立冷读并入 28 页短窗合稿。两项按 L2 方向组件登记。 [7 页分段斜率稿](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v308_phased_digit_box_sieve.pdf>) · [斜率稿 TeX](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v308_phased_digit_box_sieve.tex>) · [28 页短窗合稿](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v308_endpoint_chen_proof_assembly.pdf>) · [短窗 TeX](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v308_endpoint_chen_proof_assembly.tex>) · [换席复算](<../研究接手/二读/v308_分段斜率与无色路径_换席复放.md>)
 
 **短窗陈氏的单篇审读稿。** 在同一真实短窗内，把原素数臂、两次倒换、固定记忆数位切口、零波慢波和正筛括号合成 27 页研究稿。主张是普通整数质量达到对数阶的数位事件可传递到逐偶陈氏表示。解析低切口和 Type I 已过局部冷读，高段三偏移与数字逆引理仍待逐段独审。按 L2 方向的研究组件登记。 [27 页审读稿](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v307_endpoint_chen_proof_assembly.pdf>) · [审读 TeX](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v307_endpoint_chen_proof_assembly.tex>) · [16 页解析稿](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v307_analytic_contraction_at_the_chen_endpoint.pdf>) · [8 页慢波稿](<13_自动序列的Goldbach问题IV：两侧条件的陈氏定理/研究记录/v307_local_density_and_slow_waves.pdf>) · [换席复算](<../研究接手/二读/v307_端点陈氏证明与多快型时钟_换席复放.md>)
 
