@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\e}{\mathrm e}
+\title{Local limits for all reflected binary triple counts}
+\author{Zihao Shen}
+\date{}
+\hypersetup{pdftitle={Local limits for all reflected binary triple counts},
+            pdfauthor={Zihao Shen}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the two full spectra of overlapping binary triples
+in a uniform word and its true reflected word. Each spectrum has
+four integer coordinates once the endpoints are specified.
+For a target of length \(L\) with \(J\) switches, four joint
+variance directions have scale \(L\) and four have scale \(J\).
+As \(J\to\infty\) there is an eight-dimensional lattice local
+limit, with the exact covariance and the actual endpoints.
+We calculate different central constants for typical targets
+and for alternating targets. On a constant target the slow
+coordinates have a discrete law determined by the true repair
+of the initial borrow and the endpoint bits.
+\end{abstract}
+
+\section{The integer coordinates of the spectra}
+
+Let \(L\ge3\), let \(x_0,\ldots,x_{L-1}\) be independent fair bits
+in low-to-high order, and let \(t_0,\ldots,t_{L-1}\) be a fixed
+target. With \(b_0\) independent of the raw word, set
+\[
+ y_j=(t_j-x_j-b_j)\bmod2,\qquad
+ b_{j+1}=\mathbf1_{\{t_j-x_j-b_j<0\}} .
+\]
+For the integers \(C=\sum_j2^jt_j\) and \(x=\sum_j2^jx_j\),
+the resulting word represents \(C-b_0-x\bmod2^L\).
+Its digits are individually and jointly fair for each fixed
+initial borrow, by the reflected bijection.
+For a word \(z\) write \(F(z)=(S(z),P(z),Q(z),T(z))\), where
+\[
+ S(z)=\sum_j z_j,\quad P(z)=\sum_{j\ge1}z_{j-1}z_j,\quad
+ Q(z)=\sum_{j\ge2}z_{j-2}z_j,\quad
+ T(z)=\sum_{j\ge2}z_{j-2}z_{j-1}z_j .
+\]
+All counts are internal to the word. The exact mean of
+\(F=(F(x),F(y))\) consists of two copies of
+\(m_L=(L/2,(L-1)/4,(L-2)/4,(L-2)/8)\).
+
+Let \(n_w\) be the number of occurrences of \(w\in\{0,1\}^3\)
+on one leg. For positions \(I\subseteq\{0,1,2\}\), let \(M_I\)
+be the total of the \(n_w\) whose bits in \(I\) are all one.
+For low pair \(a,b\) and top pair \(c,d\), the eight moments are
+\[
+\begin{array}{c|cccccccc}
+ I&\varnothing&0&1&2&01&12&02&012\\ \hline
+ M_I&L-2&S-c-d&S-a-d&S-a-b&P-cd&P-ab&Q&T .
+\end{array}
+\]
+Integer inclusion--exclusion recovers each \(n_w\).
+Conversely, for a proposed integer edge vector with the
+prescribed endpoints, these equations recover \(S,P,Q,T\).
+To see the full integer chart, regard the triples as edges
+between adjacent pairs. The outgoing and incoming pair
+counts have equal total. Their two first moments differ
+by \(a-c,b-d\), and their product moment by \(ab-cd\).
+These are exactly the four moments of
+\(\delta_{(a,b)}-\delta_{(c,d)}\). This proves the flow
+equations and the converse on their entire affine integer
+lattice. In particular there is no further index in the
+four-coordinate chart at fixed endpoints.
+
+Use \(E\) for the joint boundary record, consisting of the
+first two bits of each leg and \(b_0\), and the last two bits
+of each leg and \(b_L\). Some records can have zero probability.
+Let
+\[
+ A=\begin{pmatrix}
+ -1&0&0&0\\ -2&1&0&0\\ -2&0&1&0\\ -3&2&1&-1
+ \end{pmatrix},\qquad
+ D=F(y)-A F(x)-(L,L-1,L-2,L-2).
+\]
+The change from \(F\) to \((F(x),D)\) is affine unimodular.
+
+\begin{theorem}\label{th:llt}
+Let \(J=\#\{j:t_j\ne t_{j+1}\}\).
+For \(J\ge10\) the eight-coordinate covariance \(V=\Cov(F)\)
+has four eigenvalues of order \(L\) and four of order \(J\).
+The coordinates for the two scales can be taken as \(F(x)\)
+and \(D\), respectively. As \(J\to\infty\), for an
+absolute \(c>0\) one has the uniform local limit
+\begin{equation}\label{eq:llt}
+ \E\bigl[W(E)\mathbf1_{\{F=k\}}\bigr]
+ =\E W(E)\,g_V\bigl(k-(m_L,m_L)\bigr)
+     +O\!\left(\frac{J^{-c}}{L^2J^2}\right)
+\end{equation}
+for \(k\in\Z^8\) and any \(|W|\le1\). Here \(g_V\)
+is the centered Gaussian density with the actual covariance.
+\end{theorem}
+
+For any specified pair of full triple spectra, sum
+\eqref{eq:llt} over the compatible boundary records using
+the corresponding chart values \(k_E\).
+Each record contributes its true probability times the
+Gaussian density at \(k_E\).
+In particular, on any record of probability bounded below,
+every fixed central box of integer chart sites in the scaled
+coordinates has point mass of order \(1/(L^2J^2)\).
+
+\section{Lattice certificates and the two Fourier scales}
+
+A state \((p,q,p',q',b)\) stores the preceding two bits
+of each leg in reading order and the entering borrow.
+A step with inputs \(x,y\) has score
+\[
+ (x,qx,px,pqx,\ y,q'y,p'y,p'q'y)
+\]
+and updates to \((q,x,q',y,b_{\rm next})\).
+The augmented score appends the numerical value of the
+whole raw word. When comparing raw paths, only take
+differences within each common exit class.
+
+\begin{proposition}\label{p:gate}
+For a target of length \(h\ge6\), every entering state
+has augmented lattice \(\Z^9\) if and only if the first
+\(h-3\) target bits are nonconstant. No five-bit target
+has this property at all entrances.
+For \(C=13\) and \(h=6\), the same exit
+\((1,0,1,1,1)\) alone gives the full lattice at all
+32 entrances. Its raw words are \(16\le x\le29-b_0\).
+\end{proposition}
+
+\begin{proof}
+For \(h=6\), enumerate the 64 raw words per entrance.
+In each terminal class subtract the first score from
+all others. Euclidean row operations compute the lattice:
+subtract an integer multiple of the pivot row and exchange
+rows on a nonzero remainder, then move to the next pivot.
+Full rank and pivot product one give \(\Z^9\).
+The finite results are
+\[
+\begin{array}{c|r|r|r}
+ h&\text{targets}&\text{all entries full}&
+           \text{one exit full at all entries}\\ \hline
+ 5&32&0&0\\
+ 6&64&48&4
+\end{array}
+\]
+The 48 are precisely \(C\bmod8\notin\{0,7\}\),
+and the four single-exit targets are \(13,14,49,50\).
+At \(C=13\) the displayed raw interval follows from
+the top two bits on each leg and the final borrow.
+The same integer elimination within just that interval
+gives nine unit pivots for all entries.
+The accompanying exact replay specifies the word recursion
+and verifies each row of this calculation.
+
+For \(h>6\), a switch within the first \(h-3\) bits
+lies among the first three bits of some six-bit subword.
+Prescribe the actual raw prefix to that block. Same-exit
+paths there can be continued by an identical raw suffix.
+This embeds \(\Z^8\times2^j\Z\) where \(j\) is the
+position of the subword. For a displacement one,
+vary just the lowest raw bit, force the true reset
+using the bit \(1-t_1\) at position one, and then
+use two common bits. The final two-bit histories
+and borrow are equal, so this displacement completes
+the full lattice.
+
+If the first \(h-3\) bits are constant, take the stable
+complementary borrow there. Their total ones count
+across both legs is exactly their length.
+The last two raw bits, the last two reflected bits and
+the exit borrow determine the borrow just before those
+two bits by backward substitution. At the first bit of
+the remaining three, the two legs either complement
+each other or agree. In the latter case the raw bit
+equals its exiting borrow, already determined.
+Thus the two-track ones sum is constant on each exit class,
+precluding the full lattice for this entrance.
+\end{proof}
+
+For a full lattice from a six-bit block, the absolute
+row-sum norm is at most \(e^{-c\|(\theta,\alpha)\|_{\T^9}^2}\),
+where \(\theta\) is the score angle and \(\alpha\) the local
+numerical angle. Two paths of probability \(2^{-6}\)
+to the same exit give a loss proportional to
+\(1-\cos(2\pi(\theta,\alpha)\cdot d)\) for their difference \(d\).
+The maximum of these losses has a unique zero, by
+the full lattice, and is quadratic near zero by rank.
+Compactness and the finite number of blocks make the
+constant uniform. The numerical angle for a block
+starting at position \(j\) is \(2^j\alpha\).
+
+In a constant target block of nine bits, force the
+stable borrow with the first raw bit \(1-t\), use
+two raw zeros, then allow four raw bits, followed by
+two zeros. The free raw integers \(0,1,2,3,5,7\) give
+identical exits. The one-track count differences
+include \((1,0,0,0),(2,1,0,0),(2,0,1,0),(3,2,1,1)\).
+The two lone-one words give pure numerical displacement
+\(2^3\), so it can be subtracted off from the other
+variations to keep just the fast scores. The slow
+differences on these variations are zero, since
+the varying portion is complementary and its ends are fixed.
+This proves a quadratic norm deficit in the fast score
+angles, even with an arbitrary numerical angle.
+
+Write \((\phi,\psi)\) for the angles of \((F(x),D)\).
+One can greedily select \(\gg J-O(1)\) disjoint
+six-bit gates, one beginning at each of the selected
+switch positions away from the last four bits.
+Their bound controls \(J\|(\phi,\psi)\|_{\T^8}^2\).
+If \(J\le L/18\), the aligned nine-bit partition has
+\(\gg L\) constant tiles. If \(J>L/18\), the switch
+gates already control \(L\|\phi\|_{\T^4}^2\).
+Combining the bounds gives, for \(J\ge10\),
+\begin{equation}\label{eq:fourier}
+ \|\mathcal T(\phi,\psi)\|_\infty
+ \le \exp\{-c(L\|\phi\|_{\T^4}^2+J\|\psi\|_{\T^4}^2)\}.
+\end{equation}
+The proof also gives this bound in the presence of any
+real linear twist. For the unweighted characteristic
+function, take the second derivative of the comparison
+at zero to obtain a covariance lower bound in the two scales.
+
+\section{The moving covariance and the local limit}
+
+Let \(u_i=2x_i-1\), \(v_i=2y_i-1\), and
+\(v_i=\epsilon_i u_i\) with \(\epsilon_i=(-1)^{t_i+b_i}\).
+Expand every product defining \(S,P,Q,T\) into products
+of centered spins. Assign each nonconstant monomial
+to the largest index \(i\) in it. This is an exact
+martingale difference representation with respect to
+the information before \(x_i\) is read. Its left coefficient
+is a function \(M_i^x\) of the preceding two spins.
+At interior \(i\), with \(u=u_{i-1},w=u_{i-2}\), it is
+\begin{equation}\label{eq:coef}
+ M(u,w)=
+ \left(\tfrac12,\ \tfrac12+\tfrac u4,\ \tfrac12+\tfrac w4,\
+        \tfrac38+\tfrac{2u+w+uw}{8}\right).
+\end{equation}
+At the endpoints use the same expansion with only
+the product terms inside the tested word. The right
+coefficient is \(\epsilon_i M_i^y\) with the reflected
+preceding spins. Thus the exact covariance of \(F\)
+is the sum of expected outer products of these joint
+coefficients. It is computable by the 32-state
+one-bit transition rule.
+
+The slow coefficient is \(\epsilon_i M_i^y-AM_i^x\).
+At an interior position it vanishes if
+\(\epsilon_i=\epsilon_{i-1}=\epsilon_{i-2}=-1\),
+as seen by substituting \((-u,-w)\) in \eqref{eq:coef}.
+Let \(B_i\) be the event that there is an agreement
+\(\epsilon_j=1\) among these three digits or that
+one of the indices is at an endpoint of the expansion.
+The probability of agreement decreases geometrically
+within a constant target run, giving
+\(\sum_i\PP(B_i)\ll J+1\). This proves the upper
+covariance bound at the two scales.
+
+For the variance of the predictable covariance, let
+\(H_i\) be one of its unnormalized entries for the
+transformed score. If it involves a slow coordinate,
+\(|H_i|\ll\mathbf1_{B_i}\). Use the same future raw
+bits to couple different entering states. After one
+reset bit the borrow is shared, and two further bits
+make both histories common. For \(j>i\), the conditional
+expectations of \(H_j\) given the past at \(i\) differ
+uniformly by \(O(2^{-(j-i-2)_+})\).
+It follows that
+\[
+ |\Cov(H_i,H_j)|\ll2^{-(j-i-2)_+}\PP(B_i)
+\]
+when the entry involves a slow coordinate, and with
+\(\PP(B_i)\) replaced by one for a fast-fast entry.
+Thus \(\Var(\sum_iH_i)\ll J+1\) in the first case and
+\(\ll L\) in the second.
+
+Divide the four fast coordinates by \(\sqrt L\) and
+the four slow coordinates by \(\sqrt J\), and let
+\(\Gamma\) be their covariance matrix.
+For the scalar increments \(Y_i\) in a fixed
+Fourier direction \(z\in\mathbb R^8\), put
+\(c_i=\E(Y_i^2\mid\mathcal F_i)\), where \(\mathcal F_i\)
+is the information before the raw bit at \(i\).
+The estimates just proved give
+\[
+ |Y_i|\ll |z|J^{-1/2},\qquad
+ \left\|\sum_i c_i-z^{\mathsf T}\Gamma z\right\|_2
+       \ll |z|^2J^{-1/2}.
+\]
+Stop before the running predictable variance exceeds
+\(C(1+|z|^2)\) for a sufficiently large fixed \(C\).
+This has probability \(O(J^{-1})\).
+Write \(Y_i^{\rm stop}\) for the stopped increments and
+let \(a_i=\E(\exp(iY_i^{\rm stop})\mid\mathcal F_i)\).
+For \(|z|\le\sqrt{\log J}\), the product
+\(\prod_i\exp(iY_i^{\rm stop})/a_i\) is a mean-one martingale
+bounded by \(\exp(O(1+|z|^2))\).
+Taylor expansion and the stopped bracket bound give
+\[
+ \prod_i a_i
+ =\exp\left(-\tfrac12\sum_i c_i^{\rm stop}
+               +O((1+|z|)^3/\sqrt J)\right).
+\]
+Multiply by the mean-one martingale, use bracket
+concentration, and restore the unstopped increments.
+The error against \(\exp(-z^{\mathsf T}\Gamma z/2)\) is
+\[
+ O\!\left(e^{C'(1+|z|^2)}(1+|z|)^3J^{-1/2}\right).
+\]
+
+To include a boundary test \(W(E)\), first couple the
+actual word to the one with initial borrow and first
+two raw bits fixed to zero, driving the remaining
+bits identically. The expected number of changed
+count contributions is bounded by the geometric
+reset estimate. Then delete the last \(r=\lceil4\log_2 J\rceil\)
+normalized increments of this comparison sum.
+The changes cost \(O((1+r)|z|/\sqrt J)\) in the
+characteristic function. The true top record can
+be reconstructed from the last \(r\) raw bits with
+error probability at most \(2^{-(r-2)}\).
+The comparison sum is now independent of the joint
+record formed by the true low end and the reconstructed
+top end. This gives the same characteristic-function
+comparison with the additional errors just listed
+and the multiplicative main weight \(\E W(E)\).
+For Fourier angles outside the low-frequency neighborhood,
+condition on the low record and apply \eqref{eq:fourier}
+to the remaining true word with terminal test. Only
+two positions and at most two switches were fixed.
+
+Finally Fourier inversion in the transformed integer
+coordinates has Jacobian \(L^{-2}J^{-2}\) after scaling
+the angles. On \(|z|\le\sqrt{\delta\log J}\), for a
+small absolute \(\delta>0\), the characteristic-function
+errors give a power saving in \(J\).
+On its complement \eqref{eq:fourier} and the lower
+covariance bound give Gaussian tails in \(z\).
+The inverse phase has modulus one, giving uniform
+pointwise error. This proves Theorem~\ref{th:llt}.
+
+\section{Typical, periodic and constant targets}
+
+In the basis \(1,u,w,uw\) of the two independent
+preceding spins, \eqref{eq:coef} has coefficient matrix
+\[
+ B=\begin{pmatrix}
+ 1/2&0&0&0\\
+ 1/2&1/4&0&0\\
+ 1/2&0&1/4&0\\
+ 3/8&1/4&1/8&1/8
+ \end{pmatrix}.
+\]
+The one-leg covariance per digit is \(\Sigma=BB^{\mathsf T}\),
+up to \(O(1/L)\), and \(\det\Sigma=2^{-16}\).
+For independent fair target bits, each cross entry
+in the \(i\)-th covariance contribution is
+\((-1)^{t_i}\) times a bounded function of earlier
+target bits, for either fixed incoming borrow.
+The current target sign is independent of that past.
+Azuma's inequality implies, for every fixed
+\(0<\delta<1/2\),
+\[
+ V=L\operatorname{diag}(\Sigma,\Sigma)+O(L^{1/2+\delta})
+\]
+off a proportion \(O(e^{-c_\delta L^{2\delta}})\) of all
+targets, uniformly in the incoming borrow law.
+There are at least \(L/3\) switches off a further
+exponentially small exception. The leading central
+prefactor is therefore \(4096/(\pi^4 L^4)\).
+For a fixed boundary record this is multiplied by its
+real probability.
+
+In any fixed nonconstant periodic target \(J\asymp L\).
+The summable coupling error implies a periodic
+covariance average, with an \(O(1)\) boundary error for
+fixed period. In particular the alternating target has
+borrow probabilities \(1/3,2/3\) before target digits
+zero and one, respectively. In its covariance per digit,
+the diagonal blocks are \(\Sigma\) and the cross block is
+\[
+ C_{\rm alt}=\frac1{192}
+ \begin{pmatrix}
+ 16&16&16&8\\16&12&12&2\\16&12&20&6\\8&2&6&-5
+ \end{pmatrix}.
+\]
+Indeed \(\PP(b_{i+1}=1)=(\PP(b_i=1)+1-t_i)/2\).
+For each of the two phases start two positions earlier
+in its invariant borrow law, run the four equally
+likely raw pairs and use \eqref{eq:coef}.
+The resulting eight-dimensional determinant is
+\(2^{-32}7^4/3^8\). The alternating central prefactor is
+\(331776/(49\pi^4 L^4)\). All these rational computations
+are included in the exact replay.
+
+\subsection{The discrete law at a constant target}
+
+For any raw word with endpoint pairs \(a,b\) and \(c,d\),
+the complementary word \(1-x\) gives
+\begin{equation}\label{eq:comp}
+ F(1-x)-A F(x)-(L,L-1,L-2,L-2)
+ =B_0(a,b,c,d),
+\end{equation}
+where
+\[
+ B_0(a,b,c,d)=
+ (0,\ a+d,\ a+b+c+d,\ 2a+b+c+2d-ab-cd).
+\]
+This follows by expanding the complemented monomials,
+keeping the deleted boundary terms. In particular it
+describes a constant target with stable incoming borrow
+\(1-t\).
+
+For the other incoming borrow, choose a geometric mark
+\(j\ge0\) with probability \(2^{-j-1}\), two fair raw
+bits \(w_1,w_2\), and an independent fair final pair \(c,d\).
+Form the short word
+\[
+ u=\underbrace{t\cdots t}_{j\text{ bits}}\,(1-t)w_1w_2,
+ \qquad
+ y^*=\underbrace{t\cdots t}_{j\text{ bits}}\,(1-t)
+                          (1-w_1)(1-w_2).
+\]
+Take \(a,b\) as the first two bits of \(u\), and define the
+discrete slow vector by
+\begin{equation}\label{eq:mark}
+ D_*=B_0(a,b,c,d)+F(y^*)-F(1-u).
+\end{equation}
+The first two reflected bits come from \(y^*\),
+and the last two are \(1-c,1-d\) with exit borrow
+\(1-t\). For stable incoming borrow use two independent
+fair endpoint pairs and the mark \(D_*=B_0\).
+Mix these two constructions according to the initial
+borrow probabilities and denote their boundary record by \(E_*\).
+
+\begin{proposition}\label{p:repdigit}
+For a constant target \(t\), uniformly in integer
+fast sites \(k\in\Z^4\), slow sites \(h\in\Z^4\), and
+\(|W|\le1\), the point mass is
+\[
+ \E[W(E)\mathbf1_{\{F(x)=k,\ D=h\}}]
+ = \E[W(E_*)\mathbf1_{\{D_*=h\}}]\,
+       g_{L\Sigma}(k-m_L)+O(L^{-2-c})
+\]
+for an absolute \(c>0\).
+\end{proposition}
+
+\begin{proof}
+Before the first raw bit \(1-t\), the two tracks agree
+with the constant bit \(t\). They also agree at that bit,
+which repairs the borrow. Thereafter they complement
+each other. All terms comparing the true reflected word
+to the complementary word and touching an unrepaired
+bit are contained in the prefix through two bits beyond
+the repair. This gives the exact difference
+\(F(y^*)-F(1-u)\). It proves \eqref{eq:mark} provided that
+the repair halos and the final two bits are disjoint.
+The exception beyond \(4\log_2 L\) for the geometric
+repair is \(O(L^{-4})\). In particular the first entry
+of \eqref{eq:mark} is \((2t-1)(j-1)\).
+
+Given each of these retained marks the unrestricted raw
+middle remains fair. Its four-score local limit follows
+from the same fast Fourier comparisons and bracket proof:
+use the nine-bit raw comparisons described above without
+reflection, and the four fast coordinates alone.
+The fixed prefix and final pair affect at most
+\(O(1+\log L)\) score contributions, at cost
+\(O((1+\log L)|z|/\sqrt L)\) at scaled low frequencies.
+In the middle there are linearly many intact comparisons
+so the high-frequency bound remains exponential Gaussian.
+The covariance of the unrestricted word of this length
+is \(L\Sigma+O(1+\log L)\), with mean differing from \(m_L\)
+by \(O(1+\log L)\). These shifts are absorbed into the
+same local error with a sufficiently small \(c>0\).
+Sum the geometric and endpoint probabilities to finish.
+\end{proof}
+
+\section*{Comparison}
+
+Reinert--Schbath--Waterman \cite{RSW} describe multivariate
+Gaussian laws and overlap covariances for word counts
+in one stationary sequence. Bender--Kochman \cite{BK}
+give joint limit laws for independent subword counts of
+one Bernoulli word, with local limit results under lattice
+conditions. Flajolet--Szpankowski--Vall\'ee \cite{FSV}
+use de Bruijn transfer matrices for word statistics.
+Sobolewski \cite{S} gives local Gaussian comparison for
+a scalar difference of counts of a fixed binary word under
+addition of a moving shift. Here the phase couples two
+reflected spectra in genuine de Bruijn flow classes.
+The number of target switches determines the four slow
+variance directions, including when its ratio to word
+length tends to zero.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{RSW} G. Reinert, S. Schbath and M. S. Waterman,
+\emph{Probabilistic and statistical properties of words:
+an overview}, J. Comput. Biol. \textbf{7} (2000), 1--46.
+\href{https://www.stats.ox.ac.uk/~reinert/papers/prob-stat.pdf}{Author copy}.
+\bibitem{BK} E. A. Bender and F. Kochman,
+\emph{The distribution of subword counts is usually normal},
+Eur. J. Combin. \textbf{14} (1993), 265--275.
+\href{https://doi.org/10.1006/eujc.1993.1030}{DOI}.
+\bibitem{FSV} P. Flajolet, W. Szpankowski and B. Vall\'ee,
+\emph{Hidden word statistics}, J. ACM \textbf{53} (2006), 147--183.
+\href{https://www.cs.purdue.edu/homes/spa/papers/jacm-paper.pdf}{Author copy}.
+\bibitem{S} B. Sobolewski, \emph{On the behavior of binary
+block-counting functions under addition},
+\href{https://arxiv.org/abs/2412.15851}{arXiv:2412.15851}.
+\end{thebibliography}
+\endgroup
+\end{document}

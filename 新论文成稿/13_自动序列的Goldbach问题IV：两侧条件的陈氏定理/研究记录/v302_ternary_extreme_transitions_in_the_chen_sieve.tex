@@ -1,0 +1,545 @@
+\documentclass[11pt]{article}
+\usepackage[top=.80in,bottom=.80in,left=.87in,right=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf1}
+\title{Reflected ternary 02 and 20 counts in the Chen sieve}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ternary complementation exchanges \(02\) and \(20\).
+For these two transition counts on each leg of a true
+reflected pair, every target triple other than \(000,222\)
+has the full four-dimensional same-exit integer lattice,
+from every entering state. On pure extreme targets,
+the entering borrow decides between the stable rank-two
+lattice and a full lattice with an explicit finite law
+for the two transverse counts. These facts give a
+two-scale local limit, and an exact sparse-mass comparison.
+For every sufficiently large even target, any central
+pair of transition counts can be prescribed on the first
+leg and its exchanged pair on the second in each eligible
+\(N^{.9735}\)-window. We also give pure extreme even
+targets admitting all seven exact transverse values of
+the wrong-borrow law on actual Chen representations.
+\end{abstract}
+
+\section{The true model and main results}
+
+All words are read from low to high. For a ternary
+target word \(t=(t_0,\ldots,t_{m-1})\), the raw digits
+\(x_j\) are independent and uniform. The true reflected
+digits satisfy
+\begin{equation}\label{eq:borrow}
+ y_j=(t_j-x_j-b_j)\bmod3,\qquad
+ b_{j+1}=\ind_{\{t_j-x_j-b_j<0\}},
+\end{equation}
+where the entering borrow is independent of the observed
+raw word. For a word \(w\) let
+\(\mathbf C(w)=(C_{02}(w),C_{20}(w))\) count the ordered
+adjacent transitions entirely inside \(w\).
+Write \(\Pi(a,b)=(b,a)\) and set
+\begin{equation}\label{eq:notation}
+ F=\mathbf C(x),\qquad R=\Pi\mathbf C(y),\qquad T=R-F,\qquad
+ \boldsymbol\mu=((m-1)/9,(m-1)/9).
+\end{equation}
+Thus an equality \(T=0\) is a pair of distinct
+transition constraints on the two actual words.
+Define the number of defects and the initial
+wrong-borrow probability by
+\[
+ J=\#\{j:t_j=1\}+
+          \#\{j\ge1:(t_{j-1},t_j)\in\{(0,2),(2,0)\}\},
+ \qquad
+ \lambda=\Prob((t_0,b_0)\in\{(0,0),(2,1)\}).
+\]
+A bounded true record event \(\mathcal E\) may test
+a fixed number of raw or reflected digits and
+borrow states, including the two ends.
+Positions can depend on the deterministic target.
+
+\begin{theorem}\label{thm:model}
+For \(m\ge3\), the complete same-exit lattice in \((F,T)\),
+for each fixed incoming borrow and the initial padding
+\((1,1)\), is the primitive diagonal lattice \(T=0\)
+if \(t=0^m\) or \(2^m\) and that borrow is stable.
+For every other word and fixed incoming borrow it is
+all of \(\Z^4\).
+
+Uniformly in the true incoming law and all words, for
+\(m\) larger than an absolute constant one has
+\begin{equation}\label{eq:covariance}
+ c\,\operatorname{diag}(m I_2,(J+\lambda)I_2)
+       \preceq \Cov((F,T))
+       \preceq C\,\operatorname{diag}(m I_2,(J+\lambda)I_2).
+\end{equation}
+For \(J\) above an absolute constant put
+\(\Sigma=\Cov((F/\sqrt m,T/\sqrt J))\).
+With a fixed \(c_1>0\) and the centered Gaussian
+density \(\phi_\Sigma\), the local law is
+\begin{equation}\label{eq:llt}
+ \Prob(F=\mathbf k,T=\mathbf d,\mathcal E)
+ =\frac{\Prob(\mathcal E)}{mJ}
+      \phi_\Sigma\!\left(\frac{\mathbf k-\boldsymbol\mu}{\sqrt m},
+                        \frac{\mathbf d}{\sqrt J}\right)
+     +O_{\mathcal R}\bigl(J^{-c_1}/(mJ)\bigr).
+\end{equation}
+The error is uniform in the positions, the full record
+of bounded size \(\mathcal R\), and the target layout.
+
+For \(J=o(\sqrt m/\log m)\), let
+\(\nu(\mathbf d,\mathcal E)=\Prob(T=\mathbf d,\mathcal E)\)
+be the exact discrete mass. If \(\nu\ge m^{-B}\)
+for fixed \(B>0\), then uniformly for
+\(\|\mathbf k-\boldsymbol\mu\|_\infty\le A\sqrt m\),
+\begin{equation}\label{eq:sparse}
+ \Prob(F=\mathbf k,T=\mathbf d,\mathcal E)
+    =(1+o(1))\,\nu(\mathbf d,\mathcal E)
+                        \phi_{V_m}(\mathbf k-\boldsymbol\mu),
+ \qquad
+ V_m=\frac1{81}
+ \begin{pmatrix}
+  6m-4&3m-7\\[1pt]3m-7&6m-4
+ \end{pmatrix}.
+\end{equation}
+In particular the fast normal factor uses the
+unconditioned one-leg covariance \(V_m\).
+\end{theorem}
+
+When \(J=0\) the target is a pure extreme word.
+In the stable entry \(T=0\) identically. In the wrong entry
+the four axial points \(\pm(1,0),\pm(0,1)\) each have
+mass \(1/9\). The two same-sign diagonal points
+\(\pm(1,1)\) each have mass
+\((1-3^{-(m-2)})/18\), and zero has mass
+\(4/9+3^{-m}\), for \(m\ge2\).
+These are all the possible differences, and all
+seven have positive mass at \(m\ge3\).
+
+For the arithmetic setting take \(X=N\) even,
+\(u=\lceil .020\log_3X\rceil\), \(v=\lfloor\beta\log_3X\rfloor\),
+\(.020<\beta<.9735\) fixed, and use the actual \([u,v)\)
+word, with \(m=v-u\). Keep squarefree \(W\) divisible by
+six and a strict class \(a_0\bmod W\) with
+\((a_0(N-a_0),W)=1\). The exact model is the uniform
+\(x\bmod3^v\) with \(x\equiv a_0\pmod3\); in particular
+\begin{equation}\label{eq:enter}
+             b_0=\ind_{\{x\bmod3^u>N\bmod3^u\}}.
+\end{equation}
+Let \(I\) have length comparable to \(H=X^{.9735}\)
+in a fixed bulk \([cX,(1-c)X]\).
+The analytic input \cite[Theorem 1]{oddprime} uses the
+original level \(D=X^{.4732}\), initial cutoff \(X^{.0915}\),
+marking cutoff \(X^{.303}\), and both genuinely
+ordered three-prime switches in \(N-I\).
+
+\begin{theorem}\label{thm:chen}
+For each \(A>0\), every such window at every sufficiently
+large even \(N\) has
+\begin{equation}\label{eq:chen}
+ \gg_A \frac{H}{\varphi(W)(\log X)^2\,m(J+1)}
+\end{equation}
+representations \(p+P_2=N\), with \(p\in I\),
+\(p\equiv a_0\pmod W\), \(\Omega(P_2)\le2\), and
+\(\mathbf C(p)=\mathbf k,\ \mathbf C(P_2)=\Pi\mathbf k\)
+for each preassigned \(\|\mathbf k-\boldsymbol\mu\|_\infty
+\le A\sqrt m\).
+For \(J\) above a fixed threshold, one can instead prescribe
+\(F=\mathbf k,\ T=\mathbf d\) throughout
+\(\|\mathbf k-\boldsymbol\mu\|_\infty\le A\sqrt m\),
+\(\|\mathbf d\|_\infty\le A\sqrt J\), with the same bound.
+The latter assertion permits a fixed positive-mass true record,
+with its own fixed threshold and constant.
+
+In the sparse regime of \eqref{eq:sparse}, for every atom
+of that mass the lower bound with any prescribed record is
+\(\gg_{A,B}H\nu/(\varphi(W)(\log X)^2m)\).
+In particular for \(N=3^{50j}-3^j\) and every large \(j\),
+each of the seven differences of the wrong-borrow law
+can be prescribed together with any such central
+\(\mathbf k\) in every eligible true window and strict class.
+\end{theorem}
+
+We use the stable lattice and two-scale defect criterion
+of \cite{run} and the true short-window comparison
+of \cite{oddprime}. The new feature is the exchanged
+transition statistic and the complete short lattice.
+Hanna \cite[Theorem 1.3 and Section 7]{hanna} treats
+single-prime block-additive phases under propagation
+and Fourier conditions. Sobolewski \cite{sob} studies
+the marginal difference of a fixed binary block count
+under addition of a shift. The present laws concern
+a true two-leg fixed-target word and exact site
+conditions under the original signed Chen comparison.
+
+\section{The complete same-exit lattice}\label{sec:lattice}
+
+Pad both previous digits by \(1\) at the word beginning,
+which contributes no \(02\) or \(20\) edge there.
+For a general entrance \(s=(b,p,q)\), at the next
+target digit \(t\) and raw digit \(a\), write
+\(z=(t-a-b)\bmod3\). In the original order of the
+four score coordinates, the increment is
+\begin{equation}\label{eq:edge}
+ \bigl(\ind_{(p,a)=(0,2)},\ind_{(p,a)=(2,0)},
+        \ind_{(q,z)=(0,2)},\ind_{(q,z)=(2,0)}\bigr).
+\end{equation}
+The next state is \((\ind_{\{t-a-b<0\}},a,z)\).
+Grouping by this full state at the end gives the
+path-difference lattice defined in \cite[Section 2]{run}.
+
+\begin{lemma}\label{lem:tiles}
+Every target triple other than \(000,222\) gives
+a same-exit \(4\times4\) determinant of modulus one
+from every one of the \(18\) entrance states.
+For a pure extreme triple and the padding \((1,1)\),
+the wrong entering borrow also has such a determinant.
+\end{lemma}
+
+\begin{proof}
+Here is an integer certificate for the finite step.
+For each target in the table and each entrance use the
+\(27\) raw words. In each exit bucket form the nonzero
+score differences of its unordered pairs, and normalize
+each sign by making its first nonzero entry positive.
+Let \(V\) be the union of these distinct vectors.
+The table gives the minimum and maximum \(|V|\)
+over the \(18\) entrances. The last column is the
+number of entrances admitting a unit determinant, for
+each target in that row.
+\[
+\begin{array}{c|rr|r}
+ \text{target words}&\min |V|&\max |V|&\text{unit-minor entrances}\\\hline
+ 011,\ 111,\ 211             &9&15&18\\
+ 021,\ 201                   &9&25&18\\
+ 010,\ 012,\ 110,\ 112,\ 210,\ 212 &10&18&18\\
+ 020,\ 202                   &12&25&18\\
+ 022,\ 200                   &12&28&18\\
+ 101,\ 121                   &14&26&18\\
+ 102,\ 120                   &15&25&18\\
+ 002,\ 220                   &15&29&18\\
+ 001,\ 221                   &16&29&18\\
+ 100,\ 122                   &17&28&18
+\end{array}
+\]
+The following recurrence and minor test reproduce all entries
+using only the displayed edge labels. It specifies the
+certificate independently of any numerical Fourier test.
+Starting with a zero score, for each of the three raw
+digits update the full state by \eqref{eq:borrow} and
+add \eqref{eq:edge}.
+For every \(v_1,v_2,v_3,v_4\) distinct in the resulting
+set \(V\), compute
+\[
+  \left|\sum_{i=1}^4(-1)^{i+1}(v_1)_i
+          \det\big[(v_2)_{\widehat i},
+                    (v_3)_{\widehat i},(v_4)_{\widehat i}\big]\right|.
+\]
+Here the determinant is of the three row vectors with
+coordinate \(i\) omitted. Check for a value of one,
+over the unordered quadruples. The table totals \(450\)
+checks of exact bases.
+
+For the pure triple \(222\) with incoming state \((1,1,1)\)
+one can use the following four differences directly:
+\[
+ \begin{array}{c|rrrr}
+ \text{raw pair}&\multicolumn{4}{c}{\text{score of second minus first}}\\\hline
+ 122,\ 212 &0&0&0&1\\
+ 211,\ 101 &0&0&1&-1\\
+ 102,\ 202 &0&1&-1&-1\\
+ 201,\ 021 &1&-1&0&0
+ \end{array}
+\]
+Each pair has the same final borrow and both final digits.
+The four rows have determinant one.
+Complementation of all digits and \(b\mapsto1-b\)
+gives the other pure target.
+\end{proof}
+
+A stable pure word is complementary on its entire length.
+Thus \(T=0\) identically from the actual padding and the
+only fast directions are the diagonal ones.
+They form a primitive copy of \(\Z^2\). In the stable
+de Bruijn graph the raw words \(1111,1021,1201\) have
+common exit and give both primitive one-leg directions.
+For a stable pure word already at \(m=2\), \(12,02\)
+and \(10,20\), respectively, also exhibit the two axes,
+with common full exit within each pair.
+By appending identical raw suffixes the lattice persists.
+For a word with a non-pure triple, take any common prefix
+to that triple. Lemma~\ref{lem:tiles} applies to its
+actual entrance and the matched paths can be continued by
+an identical suffix. This embeds the full lattice.
+The pure wrong-entry triple can be extended likewise.
+The unimodular change \eqref{eq:notation} proves the first
+assertion of Theorem~\ref{thm:model}.
+
+There are \(\gg J\) disjoint non-pure triples for every
+\(m\ge3\) with \(J\ge1\). For an internal mark at \(j\),
+take a triple covering \(j-1,j,j+1\); use the first
+or last triple for the word ends. Each such triple
+is non-pure, and has at most three assigned marks.
+A disjoint greedy choice retains a fixed fraction.
+If \(J\le m/8\) and \(m\) is large, a fixed aligned
+partition also has \(\gg m\) pure extreme four-cells,
+since a non-pure aligned cell contains a mark.
+The stable lattice gives a bound on the fast angles in
+a pure cell, uniformly in the entrance:
+the first step may be chosen to enter the stable
+borrow and the next one to put both preceding digits at
+\(1\). The remaining two steps can use
+\(12,02\) or \(10,20\) as above.
+The variant and its reference give the same complete exit
+and exactly one diagonal axis.
+In the general lattice framework this uses
+Lemma~\ref{lem:tiles} for the non-pure tiles and the
+stable lattice for the pure ones.
+
+For clarity the resulting Fourier estimate without a record
+has leading constant one:
+\[
+ \big|\E e^{i(\theta_F\cdot F+\theta_T\cdot T)}\big|
+             \le \exp\{-c(m\|\theta_F\|^2+J\|\theta_T\|^2)\}
+\]
+on the radian torus when \(J\ge1\).
+For \(J>m/8\) use just the non-pure tiles;
+otherwise combine the pure and non-pure bounds by
+their geometric mean. Each determinant of modulus one
+controls the distance to the origin on the torus.
+For bounded-size records the same estimate loses only
+a fixed prefactor, by removing the tiles meeting them.
+Expanding at zero gives the lower covariance bound up
+to \(J\) when \(J\ge1\). The upper bound of
+\cite[Theorem 2]{run} gives \(O(J+1)=O(J+\lambda)\)
+for the slow covariance here, and \(O(m)\) for the fast
+one. The lattice hypothesis of that theorem is therefore
+fulfilled with \(\Lambda=\Z^4\), so its genuine coset
+test is automatic. This proves \eqref{eq:llt}.
+
+\section{Pure runs and sparse defects}\label{sec:pure}
+
+An extreme target digit has a stable borrow
+(\(0\) for target \(2\) and \(1\) for target \(0\)).
+Then \(y_j=2-x_j\) throughout a stable extreme run.
+If the entrance is wrong it persists precisely while
+the raw digit equals the target extreme.
+These locked digits are equal on both legs and
+contribute no \(02\) or \(20\) internally.
+At the first repair there is one \(1\) and one
+opposite extreme, and the remaining run is stable.
+Thus only the at most two edges adjacent to the
+repair may affect the difference within a pure run.
+If there are \(E\) extreme runs and \(h_1\) target \(1\)'s,
+there are \(E+h_1-1\) further boundary edges.
+Since \(E\le J+1\), \(h_1\le J\), and each edge changes each
+difference by at most one, \(\|T\|_\infty\le4J+2\).
+An exact law for \(T\) with a fixed true record can
+therefore be computed with \(O_{\mathcal R}(m(J+1)^2)\)
+arithmetic operations by the recurrence
+\eqref{eq:edge} and the two integer difference coordinates.
+
+For the pure word \(2^m\) and wrong entry, let \(j\)
+be the first raw digit different from \(2\).
+Each of the two allowed repair choices \(x_j=0,1\)
+has mass \(3^{-j-1}\).
+For \(x_j=0,y_j=1\), the predecessor edge contributes
+\(-\ind_{j>0}\) in the second coordinate of \(T\),
+and the successor edge contributes
+\(-\ind_{\{j+1<m,\ x_{j+1}=2\}}\) in the first.
+For \(x_j=1,y_j=0\), the predecessor contributes
+\(\ind_{j>0}\) in the first coordinate and the successor
+\(\ind_{\{j+1<m,\ x_{j+1}=0\}}\) in the second.
+The no-repair word has \(T=0\).
+Summing these geometric masses gives the law in Section~1.
+The complement operation exchanges the two coordinates,
+and gives the same law for \(0^m\).
+For either pure word, under the original entry law this yields
+\begin{equation}\label{eq:purecov}
+ \Cov(T)=\lambda
+ \begin{pmatrix}
+    1/3-3^{-m}&1/9-3^{-m}\\
+    1/9-3^{-m}&1/3-3^{-m}
+ \end{pmatrix}.
+\end{equation}
+The eigenvalues inside the factor \(\lambda\)
+are bounded above and below absolutely.
+
+The exact covariance \(V_m\) of \(F\) follows by
+expanding pairs of edges.
+Each edge indicator has mean \(1/9\) and variance
+\(8/81\); two adjacent edges of the same type are
+mutually exclusive. For the two different types the
+same-site covariance is \(-1/81\), and each adjacent
+alignment has covariance \(1/27-1/81=2/81\).
+The raw word is uniform irrespective of the entry.
+In the pure wrong-entry case condition on the first
+repair, the raw word through that position, and its
+successor when present. The conditional expectation
+of \(F\) differs from its fixed mean
+by \(O(1+\min(j,m))\), since the remaining raw suffix
+is uniform and there is at most one crossing edge.
+The difference \(T\) is determined and bounded on this
+record, and \(j\) has a truncated geometric tail.
+It follows that \(\|\Cov(F,T)\|\ll\lambda\)
+on a pure target, also under mixed initial laws.
+Since \(V_m\asymp m I_2\), the cross term is absorbed
+for large \(m\) in the two quadratic scales
+\(m,\lambda\). If \(\lambda=0\) it vanishes.
+This completes \eqref{eq:covariance}.
+
+For the sparse assertion freeze the actual initial
+borrow, all target-\(1\) positions, the first \(h+1\)
+and last digit of each extreme run (all of a shorter one),
+and the raw input at every position where either leg's
+digit is tested. Here \(h=\lceil(B+4)\log_3m\rceil+2\).
+Discard a record if a long run remains wrong after
+its first \(h\) digits. The total excluded mass is
+\(O(m3^{-h})\), since keeping a wrong borrow for
+\(h\) positions means specifying those \(h\) raw digits.
+On a retained record all free tails are stable.
+The acceptance check is made successively with the
+true outgoing borrow; no unfrozen tail can affect
+it or the entering borrow of the next run.
+Every edge contributing to \(T\) now lies among frozen
+digits: inside a stable tail both tracks match after
+exchanging the labels, and any edge at a repair or a
+run boundary meets its two fixed inputs.
+Thus \(T,\mathcal E\) are determined, and the free
+raw digits still have the independent uniform law.
+
+Only \(r=O_{B,\mathcal R}((J+1)\log m)=o(\sqrt m)\)
+raw positions have been frozen.
+The central local law of the one raw transition
+vector is uniform under that conditioning.
+To verify it, in a free four-cell use the words
+\(1111,1021,1201\) with their common entrance suppression
+and their common exit. They give the two raw unit axes.
+The aligned cells avoiding the \(r\) fixed positions
+give a bound \(O(e^{-cm|\theta|^2})\).
+The unconditioned one-scale local limit follows by
+the bounded-memory bracket and Fourier argument of
+\cite[Section 2]{run}, with fast covariance \(V_m\).
+Couple the two raw words using every unfrozen input in
+common. At scaled angular frequency \(z=\sqrt m\,\theta\),
+the difference of characteristic functions is bounded by
+\[
+      \min\big(O(r|z|/\sqrt m),\ O(e^{-c|z|^2})\big),
+\]
+because changing a fixed raw digit changes at most
+two edges. Its integral is \(O((r/\sqrt m)^{1/2})\)
+by the geometric mean of the two bounds.
+Thus the local error is \(o(m^{-1})\), uniformly in
+the frozen record, and is relative \(o(1)\)
+on the fixed central range.
+Sum over the retained records of the required difference
+and true markers. Restoring the discarded mass
+\(O(m3^{-h})\) is negligible even relative to
+\(m^{-1}\nu\) when \(\nu\ge m^{-B}\).
+This proves \eqref{eq:sparse}.
+
+\section{A true exchanged-spectrum cylinder and the sieve}
+
+At a stable extreme position one can prescribe
+the pair \((1,1)\). At a nonstable position
+(a wrong extreme or any target \(1\)), one can
+choose either leg to carry the single extreme digit,
+leaving the other leg at \(1\).
+Both choices have the same outgoing borrow:
+they repair a wrong extreme borrow and keep an
+incoming borrow at a target \(1\).
+This follows directly from \eqref{eq:borrow}.
+Here the extreme digit may depend on the target and borrow.
+
+Freeze all target-\(1\) positions and the first two
+and last position of each extreme run,
+with duplicates taking a single position.
+At an unstable position choose one of the two described
+single-extreme options. At consecutive unstable positions
+put the extreme on opposite legs.
+At every frozen stable position choose \((1,1)\).
+The first position of every extreme run is either already
+stable or is repaired by its prescribed choice; all of
+its unfrozen positions are therefore stable.
+The choices, made in order, depend on the entering
+borrow and prior frozen data alone.
+An unstable position can adjoin only another unstable
+position or a frozen stable one.
+Thus each edge meeting an unstable position has at least
+one \(1\) on each leg, so it contributes no transition
+on either leg. Edges with two stable endpoints are
+complementary and have exchanged counts.
+It follows that \(T=0\) for every raw completion
+of these at most \(4J+3\) fixed choices.
+
+For bounded \(J\) this cylinder has fixed positive
+mass in each entering borrow and its fast central
+law has mass \(\gg_A m^{-1}\), by the frozen-raw
+argument of Section~\ref{sec:pure}.
+For large \(J\), \eqref{eq:llt} gives
+\(\gg_A 1/(mJ)\) on every indicated central site
+(with the stated positive record mass, if imposed).
+The two ranges give the uniform all-even diagonal
+model mass \(\gg_A 1/(m(J+1))\).
+The nonnegative tests are exact indicators of finite-memory
+scores and true markers, so all these masses, as well as
+those in \eqref{eq:sparse}, fall in the reciprocal-logarithmic
+range of \cite[Theorem 1]{oddprime}.
+Its three input sums retain the prime-side class and
+the actual switched product interval \(N-I\), with
+the two original orderings
+\[
+ X^{.0915}\le p_1<X^{.303}\le p_2\le p_3,\qquad
+ X^{.303}\le p_1\le p_2\le p_3 .
+\]
+The original positive ordinary bracket then gives
+\eqref{eq:chen} and the sparse relative bound.
+
+On \(N=3^{50j}-3^j\) one has \(u=j\), all observed
+target digits are \(2\), and \(N\bmod3^u=0\).
+In a strict class \(x\bmod3^u\) cannot be zero,
+so the entrance is wrong with probability one.
+The seven exact model differences are all of fixed
+positive mass. The sparse local law and the three-arm
+comparison give their exact arithmetic realization
+in Theorem~\ref{thm:chen}.
+
+There is also genuine thin full-lattice support.
+Take \(N=2\cdot3^k-2\), \(W=6\) and \(a_0=5\).
+The active target is again pure \(2\), and its wrong
+entrance comes only from the single strict residue
+\(x\bmod3^u=3^u-1\), of mass \(3^{1-u}\).
+Every one of the six nonzero differences then has mass
+\(\asymp X^{-.020}\), even though the wrong-entry
+same-exit lattice is full and these sites have central
+fast support. The relative sieve conclusion above uses
+the measured support of the exact atom.
+
+\begin{thebibliography}{9}
+\raggedright\small
+\setlength{\itemsep}{2pt}
+\bibitem{oddprime} Z. Shen, \emph{Odd-prime-base digit tests in short
+Chen windows}, Article IV research record, v299.
+\bibitem{run} Z. Shen, \emph{Lattices of reflected ternary run
+counts in the Chen sieve}, Article IV research record, v301.
+\bibitem{hanna} G. Hanna, \emph{Sur les occurrences des mots dans les
+nombres premiers}, Acta Arith. 178 (2017), 15--42.
+\href{https://arxiv.org/abs/1511.02068}{arXiv:1511.02068}.
+\bibitem{sob} B. Sobolewski, \emph{On the behavior of binary
+block-counting functions under addition}.
+\href{https://arxiv.org/abs/2412.15851}{arXiv:2412.15851}.
+\end{thebibliography}
+\end{document}

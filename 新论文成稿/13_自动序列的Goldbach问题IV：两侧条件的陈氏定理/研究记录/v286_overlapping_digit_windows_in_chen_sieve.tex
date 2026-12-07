@@ -1,0 +1,524 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Digit windows in bases with shared factors in Chen's sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer simultaneous digit windows in finitely many fixed bases
+to the prime arm and both ordered switches of Chen's sieve.
+The bases may share prime factors. The least common multiple of the
+physical block periods controls the smallest nonconstant frequency,
+and the exact constant coefficient supplies the joint integer model.
+We obtain weighted Chen representations on bulk intervals of length
+\(N^{.986}\) with middle-block digit-sum tests in bases \(2,6\),
+in bases \(6,10,15\), and in bases \(12,18\). Each block can have
+length \(.400\log_q N+O(1)\). An ordered Chinese remainder condition
+also gives uniform positive counts for specified shorter words and
+their true reflected words.
+\end{abstract}
+
+\section{The transfer}
+
+Put \(X=N\), with \(N\) even, and \(L=\log X\). Write
+\(\e(t)=\exp(2\pi i t)\). Fix \(0<c<1/2\) and a fixed modulus \(W\)
+with \(6\mid W\). Use a strict class \(b_0\bmod W\), so that
+\((b_0(N-b_0),W)=1\). A bulk interval is contained in
+\([cX,(1-c)X]\). For a nonnegative weight \(w\) on a bulk interval \(J\),
+write
+\[
+ {\cal C}_N(w;J)=
+ \sum_{\substack{p\in J,\ p\ {\rm prime},\ p\equiv b_0\ (W)\\
+                  \Omega(N-p)\le2}}w(p),
+\]
+where \(\Omega\) counts prime factors with multiplicity.
+
+Take a fixed number \(s\) of blocks. Block \(i\) uses base \(q_i\ge2\),
+with no coprimality condition on the bases, and
+\[
+ T_i=q_i^{t_i}\asymp X^{a_i},\qquad
+ K_i=q_i^{\ell_i}\asymp X^{b_i-a_i},\qquad
+ P_i=T_iK_i,\qquad 0<a_i<b_i.
+\]
+The exponents are fixed. Define \(a=\min_i a_i\) and
+\begin{equation}\label{eq:lcm}
+ P=\lcm_i P_i\asymp X^E,\qquad
+ E=\sum_{p\mid \prod_i q_i}
+       \max_i\frac{b_i v_p(q_i)\log p}{\log q_i}.
+\end{equation}
+For an integer \(x\), its low residue and its selected word are
+\(u_i=x\bmod T_i\) and \(v_i=\lfloor x/T_i\rfloor\bmod K_i\).
+The actual borrow at \(T_i\) is
+\[
+ \beta_i(x)=\one_{u_i>N\bmod T_i},\qquad
+ \left\lfloor\frac{N-x}{T_i}\right\rfloor
+ =\left\lfloor\frac N{T_i}\right\rfloor
+  -\left\lfloor\frac x{T_i}\right\rfloor-\beta_i(x).
+\]
+Let \(I_{i,0},I_{i,1}\) be half-open intervals with integer endpoints,
+contained in \([0,N\bmod T_i+1)\) and \([N\bmod T_i+1,T_i)\),
+respectively. Empty intervals are allowed. Put
+\[
+ \sigma_q^2=(q^2-1)/12,\qquad
+ Z_i(v)=
+ \frac{s_{q_i}(v)-\ell_i(q_i-1)/2}{\sigma_{q_i}\sqrt{\ell_i}}.
+\]
+Here \(s_q\) reads the entire \(\ell_i\)-digit word with leading zeroes.
+For each retained \(u_i\in I_{i,\beta}\), let
+\[
+ Y_i(x)=\bigl(Z_i(v_i),Z_i(C_{i,\beta}-v_i)\bigr),\qquad
+ C_{i,\beta}=\lfloor N/T_i\rfloor-\beta\bmod K_i.
+\]
+The second argument is read modulo \(K_i\). For a smooth compactly
+supported real function \(\Psi_X\) on \(\R^{2s}\), define
+\begin{equation}\label{eq:weight}
+ w(x)=\Psi_X((Y_i(x))_{i\le s})
+                 \prod_{i\le s}\one_{u_i\in I_{i,0}\cup I_{i,1}},
+ \qquad
+ \mu=\frac1P\sum_{x\bmod P}w(x).
+\end{equation}
+The weight is zero off the strips. For some fixed \(0<\eta<1/2\)
+assume
+\begin{equation}\label{eq:psi}
+ \|\widehat\Psi_X\|_1=O(1),\qquad
+ \int_{\|\boldsymbol t\|_\infty>L^\eta}
+          |\widehat\Psi_X(\boldsymbol t)|\,\dd\boldsymbol t
+                          \ll_A L^{-A}\quad(A>0).
+\end{equation}
+The mean in \eqref{eq:weight} averages a single \(x\bmod P\), including
+all congruences among the block residues.
+
+Write \({\cal A}_{r,\delta}\) for the open set
+\begin{equation}\label{eq:band}
+ (18\delta,2r-1-8\delta)\ \cup\
+ (.954+2\delta,2r-1-2\delta),\qquad
+ .977<r\le1,\quad 0<\delta<(r-.977)/2.
+\end{equation}
+Omit an interval if its endpoints are reversed. Work at level
+\(D=X^{.477}\), with \(z=X^{2/21}\) and \(Y=X^{.310}\).
+The three arithmetic arms \(f\) are the prime indicator and the
+indicators of ordered products \(n=p_1p_2p_3<X\) in the sets
+\[
+ {\cal R}_2=\{z\le p_1<Y\le p_2\le p_3\},\qquad
+ {\cal R}'_2=\{Y\le p_1\le p_2\le p_3\}.
+\]
+The notation \(J_f,b_f,w_f\) means \(J,b_0,w(n)\) on the prime arm and
+\(N-J,N-b_0,w(N-n)\) on either product arm. Let \(\lambda(d)\) range
+over the coefficients of \cite[Proposition~2.1]{Consolidated}.
+Explicitly, \(d\le D\) is squarefree and coprime to \(WN\).
+At each split \(UV=D\) with \(U\ge Y\) on the prime arm and \(U\ge1\)
+on the switches one has
+\[
+ \lambda(d)=\sum_{\substack{uv=d,\ (u,v)=1\\u\le U,\ v\le V}}
+                 \gamma(u,v),\qquad |\gamma(u,v)|\le \tau(uv).
+\]
+The support may be restricted to allowed products.
+Fixed finite sums of these coefficients are also allowed.
+
+\begin{theorem}\label{th:transfer}
+Suppose \([a,E]\) is compactly contained in \({\cal A}_{r,\delta}\),
+and \(J\) is any bulk interval with \(|J|\asymp H=X^r\).
+For each such coefficient and each of the three arms one has
+\begin{equation}\label{eq:transfer}
+ \left|\sum_d\lambda(d)
+     \sum_{\substack{n\in J_f,\ n\equiv N\ (d)\\ n\equiv b_f\ (W)}}
+                f(n)(w_f(n)-\mu)\right|\ll_A H L^{-A}.
+\end{equation}
+The bound holds uniformly in the strips, under the uniform Fourier
+hypothesis \eqref{eq:psi}. If \(\Psi_X\ge0\) and
+\(\mu\gg L^{-A_0}\) for some fixed \(A_0\), then
+\[
+ {\cal C}_N(w;J)\gg\frac{\mu H}{\ph(W)L^2}.
+\]
+Both conclusions admit any fixed strict class \(b_0\bmod W\).
+\end{theorem}
+
+For a prescribed word version, choose \(v_i^*\bmod K_i\) and one genuine
+branch strip \(I_i\) at each cut, and set
+\[
+ F(x)=\prod_i\one_{x\bmod P_i\in v_i^*T_i+I_i}.
+\]
+The companion word in each base is \(C_{i,\beta}-v_i^*\bmod K_i\)
+on the chosen branch. Let \(\mu_F=P^{-1}\sum_{x\bmod P}F(x)\).
+
+\begin{theorem}\label{th:words}
+Let \(\epsilon,\tau\) be fixed with
+\(0<\tau<\min(\delta,\epsilon)\) and \(0<\epsilon<a/2\).
+Assume \([a-2\epsilon,E]\) is compactly contained in
+\({\cal A}_{r,\delta}\), and let \(J\) be as in Theorem~\ref{th:transfer}.
+For \(w=F\), the left hand side of \eqref{eq:transfer} is
+\[
+        O\bigl(H X^{-\min(\delta,\epsilon)+o(1)}\bigr).
+\]
+If \(\mu_F\gg X^{-\tau}\), this proves
+\({\cal C}_N(F;J)\gg \mu_F H/(\ph(W)L^2)\).
+\end{theorem}
+
+\section{Proof on the physical intervals}
+
+For the arithmetic input, \cite[Proposition~2.1]{Consolidated} bounds the
+sum on the left of \eqref{eq:transfer} with the test \(\e(\theta n)\)
+by \(H X^{-\delta+o(1)}\) whenever the exponent
+\(-\log|\theta|/\log X\) belongs to a fixed compact subset of
+\eqref{eq:band}. This estimate uses the genuine product intervals and
+order restrictions of both switches. Its proof uses the square-modulus
+estimate of Nath \cite[Lemma~5.4]{Nath}. We use the same \(H=X^r\)
+also when subdividing an interval of length \(O(H)\) a bounded number
+of times.
+
+For the digital part, normalized finite Fourier coefficients on
+\(\Z/K\Z\) are denoted by \(\widehat G(k)\). The small-angle estimate
+of \cite[Lemma~2]{Angles}, also \cite[Lemma~5.1]{Consolidated}, gives,
+for \(K=q^\ell\),
+\begin{equation}\label{eq:small}
+  \sum_{k\bmod K}|\widehat{\e(\lambda s_q)}(k)|
+       \ll_q (\ell+1)\exp(C_q\ell\sqrt{|\lambda|})
+       \qquad (|\lambda|\le1).
+\end{equation}
+Finite Fourier inversion in the reflected word maps
+\(v\mapsto C-v\) by a permutation and unit phases of the coefficients.
+For \(\|\boldsymbol t\|_\infty\le L^\eta\), the word function
+\[
+ G_{i,\beta}(v)
+   =\e\big(t_{i,1}Z_i(v)+t_{i,2}Z_i(C_{i,\beta}-v)\big)
+\]
+therefore has Fourier one-norm \(X^{o(1)}\), uniformly in the target
+and both true branches. Indeed the two angles have size
+\(O(L^{\eta-1/2})\), and the convolution estimate from \eqref{eq:small}
+has logarithm \(O(L^{3/4+\eta/2})\).
+For a single prescribed word \(G(v)=\one_{v=v_i^*}\), the finite
+Fourier one-norm is exactly one.
+
+Use a \(P_i\)-periodic function on the real line by pasting a word
+function \(G\) on \(vT_i+I\) in each true cell \(vT_i+[0,T_i)\).
+At frequency \(k/P_i\) its coefficient is exactly
+\begin{equation}\label{eq:lift}
+  \widehat G(k\bmod K_i)\,\frac1{T_i}
+                           \int_I \e(-ku/P_i)\,\dd u .
+\end{equation}
+Summing over the actual \(K_i\) cells gives this identity. With both
+borrow branches, add the two physical lifts using their own \(C_{i,\beta}\).
+The integral divided by \(T_i\) is
+\(O(\min(1,K_i/(1+|k|)))\).
+
+Extend the values on integers constantly to the corresponding unit
+intervals. This agrees with the physical lifts because the strip
+endpoints are integral. Convolve each lift with a smooth nonnegative
+kernel of mass one supported in \([-h_i,h_i]\), where
+\(h_i=T_iX^{-\epsilon}\). The transform of the kernel is
+\(O_M((1+h_i|k|/P_i)^{-M})\). For each residue of \(k\bmod K_i\),
+summing the integral bound times this transform costs
+\(O(1+\log X)\), by the harmonic sum over \(k/K_i\).
+The series beyond \(|k|>K_i X^{2\epsilon}\) has one-norm
+\(O_B(X^{-B})\) for every fixed \(B>0\), using \eqref{eq:small}
+or its indicator version. Each resulting finite lift has one-norm
+\(X^{o(1)}\).
+
+For any interval of length \(O(H)\), the boundary neighbourhoods
+meet \(O(HX^{-\epsilon})\) integers. In each block there are
+\(O(1+H/T_i)\) strip endpoints and \(h_i\gg1\).
+Also \(H\gg T_i\) by a fixed power since \(a_i<b_i\le E<r\).
+On the physical arms \(0<N-n<X\), so the total coefficient cost per
+changed point is bounded by
+\(\sum_{d\mid N-n}\tau(d)^{O(1)}=X^{o(1)}\).
+The two product indicators are bounded by one because the prime
+factors are ordered. The error for smoothing and truncating the
+product of the lifts is thus \(O(HX^{-\epsilon+o(1)})\) after
+summing against any allowed \(\lambda\).
+The change in its normalized mean over \(P\) is \(O(X^{-\epsilon})\)
+by the same boundary length count. The unsmoothed continuous mean
+equals the integer mean by the unit-interval extension.
+
+Every retained product frequency has the form
+\[
+    \theta=\sum_i k_i/P_i=m/P,\qquad
+    m\in\Z,\qquad
+    |\theta|\ll X^{-a+2\epsilon}.
+\]
+If it is nonzero, then \(|\theta|\ge1/P\). By \eqref{eq:lcm},
+its exponent lies in \([a-2\epsilon,E]+O(1/L)\).
+Every tuple producing zero contributes to the single constant
+coefficient of the product. On the switched variables,
+\(\e(\theta(N-n))=\e(\theta N)\e(-\theta n)\), so the same
+frequency bounds hold and the true interval is \(N-J\).
+The total one-norm is \(X^{o(1)}\), since the number of blocks is fixed.
+Applying the signed arithmetic input to every nonzero wave gives
+an error \(HX^{-\delta+o(1)}\).
+\(\mu\) can replace the resulting constant coefficient at an
+additional \(O(HX^{-\epsilon+o(1)})\) cost.
+This proves the signed estimate for words.
+
+For \(\Psi_X\), choose \(\epsilon>0\) small so that
+\([a-2\epsilon,E]\) still lies compactly in \eqref{eq:band}.
+Apply the preceding argument under Fourier inversion for
+\(\|\boldsymbol t\|_\infty\le L^\eta\). Its integrated error is
+bounded by the same power savings using \eqref{eq:psi}.
+For the discarded \(\boldsymbol t\), use
+\[
+ \sum_{d\le D}\tau(d)^{O(1)}(H/d+1)\ll H L^{O(1)} .
+\]
+This counts the actual congruence terms on each arm with a
+divisor-bounded weight. The tail hypothesis in \eqref{eq:psi}
+pays this error and the same error in the mean, proving \eqref{eq:transfer}.
+
+For clarity, the period mean over a fixed residue class \(b_0\bmod W\)
+differs from the full mean by \(O_W(\|w\|_\infty X^{-a})\).
+Use the common period \(\lcm(W,P)\) and compare two classes by a
+translation of size \(<W\). In block \(i\) it alters the weight only
+within \(W\) of a physical strip endpoint. Each endpoint affects
+at most a fixed number of points in the class, and their proportion
+is \(O(W/T_i)\). This applies to any bounded word function pasted
+on the actual strips. The nonzero retained waves in the proof are
+also annihilated by averaging on the complete fixed class, since
+\(0<|\theta|<1/W\).
+
+Finally apply \cite[Proposition~3.1 and \S3]{Consolidated}
+to the ordinary term in each arm. The prime model on \(J\) is
+\(\mu\int_J\dd t/\log t\), and the switch models on \(N-J\)
+are \(\mu\) times their ordinary ordered-product counts.
+The congruence factor is \(1/\ph(Wd)=1/(\ph(W)\ph(d))\).
+The ordinary errors with arbitrary logarithmic savings have the
+same scalar \(\mu\). The unweighted switch-to-prime ratios are the
+two integrals there at \(Y=X^{.310}\). Consequently the
+\(2e^{\gamma_{\rm E}}\)-normalized Chen bracket lies in
+\([.002484541,.002644105]\). The marked half-sum uses the
+\((D,Y)\) prime coefficients above. Both switched upper bounds use
+\((D,1)\) and the same nonnegative prime-side weight reflected to
+\(N-n\).
+For Theorem~\ref{th:transfer}, the signed error is \(o(\mu H/L^2)\)
+by the lower bound on \(\mu\). For Theorem~\ref{th:words}, it is
+\(o(\mu_F H/L^2)\) by \(\tau<\min(\epsilon,\delta)\).
+The Chen losses \(O(X/z+X^{.245}+\log X)\) are negligible at both
+scales. The stated lower bounds follow.
+
+\section{Positive means and shared-prime examples}
+
+\begin{lemma}[Sequential Chinese remainders]\label{lem:crt}
+Let \(B_i\) be an integer interval of residues modulo \(M_i\)
+of length \(|B_i|\). In any fixed order put
+\(D_i=\gcd(M_i,\lcm(W_0,M_1,\ldots,M_{i-1}))\), where \(W_0\)
+is fixed. In a prescribed class modulo \(W_0\), the normalized
+joint mass of \(x\bmod M_i\in B_i\) for all \(i\) is
+\[
+     \prod_i\frac{|B_i|}{M_i}
+       \left(1+O\left(\sum_i D_i/|B_i|\right)\right)
+\]
+if \(D_i=o(|B_i|)\) for every \(i\) and \(s\) is fixed.
+The same conclusion with a factor \(\asymp1\) holds if
+each \(|B_i|\ge2D_i\).
+\end{lemma}
+
+\begin{proof}
+Given any retained residue modulo the preceding least common
+multiple, an \(M_i\)-residue lifts it exactly when it matches
+modulo \(D_i\). There are \(M_i/D_i\) such residues and
+\(|B_i|/D_i+O(1)\) in the specified interval.
+The conditional density estimate holds for every preceding residue.
+Iterating gives the result.
+\end{proof}
+
+For prescribed words, apply the lemma with \(M_i=P_i\) and
+\(B_i=v_i^*T_i+I_i\). If the selected true strips have length
+at least \(\gamma T_i\) with fixed \(\gamma>0\), a sufficient condition
+is
+\begin{equation}\label{eq:crtshort}
+   \gcd(P_i,\lcm(P_1,\ldots,P_{i-1}))=o(T_i)\quad\text{in some order}.
+\end{equation}
+Then \(\mu_F\asymp X^{-\sum_i(b_i-a_i)}\) uniformly in the words.
+The proof also works with a fixed class \(W_0\) included.
+
+For smooth tests with full borrow branches, each of the \(2s\)
+coordinates under uniform \(x\bmod P\) has mean zero and variance
+one. The residue \(x\bmod P_i\) is uniform, and the same holds for
+\((N-x)\bmod P_i\). Thus a smooth bump \(0\le \Psi\le1\) equal
+to one on \([-R,R]^{2s}\) has mass at least \(1-2s/R^2\).
+For one selected thick branch strip at each cut, apply
+Lemma~\ref{lem:crt} with \(M_i=T_i\) and \(B_i=I_i\).
+If the gcd conditions at these starting periods hold, the strips
+have joint mass bounded below. Choose \(R\) depending on
+that lower bound and \(s\), and discard the marginal tails of
+total mass at most \(2s/R^2\). The remaining mean is uniformly
+positive for every even target. The bump is supported on a
+fixed box so the corresponding unweighted count of prime
+representations meeting the box also has order at least \(H/L^2\).
+
+\begin{corollary}\label{cor:examples}
+Take the indicated list of bases with a block in each base. Let
+\(a_i=.100\) and \(b_i=.500\). On every bulk interval of length
+\(\asymp X^{.986}\) the transfer of Theorem~\ref{th:transfer}
+holds, and all the positive mean conclusions just given apply.
+\[
+ \begin{array}{ccl}
+ \text{bases}& E &\text{order for starting periods}\\ \toprule
+ (2,6)      & .8065736\ldots & 2,6\\
+ (6,10,15)  & .8494850\ldots & 15,10,6\\
+ (12,18)    & .6590\ldots & 12,18
+ \end{array}
+\]
+For a prescribed shorter word in each base, take \(b_i=.101\)
+and any thick strip in a true borrow branch. In these same orders,
+there are \(\gg H X^{-.001s}/(\ph(W)L^2)\) Chen
+representations with the specified words and their true
+reflections, uniformly in all such choices.
+\end{corollary}
+
+\begin{proof}
+For \((2,6)\), the exponent \(E\) is
+\(\tfrac12(1+\log3/\log6)\). For \((6,10,15)\), it is
+\(\tfrac12(1+\log5/\log10)\). For \((12,18)\), the maxima
+in \eqref{eq:lcm} give
+\(\log2/\log12+\log3/\log18\).
+Take \(r=.986\), \(\delta=.0044\), and \(\epsilon=.006\).
+The first band is \((.0792,.9368)\) and
+\(a-2\epsilon=.088\). For the shorter words the exponent \(E\)
+scales by \(.101/.500\), and the sum of word length exponents
+is \(\tau=.001s\le.003\).
+At a common endpoint exponent \(b\), the successive nontrivial
+gcd exponents in the three orders are
+\[
+ b\,\frac{\log2}{\log6},\qquad
+ b\,\frac{\log5}{\log15}\ \text{ and }\
+ b\left(\frac{\log2}{\log10}+\frac{\log3}{\log15}\right),\qquad
+ b\left(\frac{\log2}{\log18}+\frac{\log3}{\log12}\right).
+\]
+These are \(<.100\) at \(b=.101\), as well as at \(b=.100\)
+for the starting periods of the long blocks.
+This proves both uses of Lemma~\ref{lem:crt}.
+\end{proof}
+
+Long exact words may be incompatible. For example, in the
+\((2,6)\) long-block choice let the binary word be zero and
+the senary word be \(2^{\ell_6-1}\).
+Then \(G=\gcd(P_2,P_6)=2^{t_6+\ell_6}\), and \(T_2,T_6=o(G)\).
+The binary cell forces its residue modulo \(G\) into \([0,T_2)\).
+The senary cell forces it into
+\([G/2,G/2+T_6)\), since
+\(2^{\ell_6-1}T_6\equiv G/2\bmod G\).
+The intersection is empty even before specifying the borrow
+strips. The exact period mean records such incompatibilities.
+
+\paragraph{Separated groups of shared periods.}
+The two transfer theorems also apply when the blocks are partitioned
+into a fixed ordered list of groups, with \(a_C=\min_{i\in C}a_i\)
+and \(E_C\) the exponent of \(\lcm_{i\in C}P_i\).
+Require \([a_C-2\epsilon,E_C]\) to satisfy the band condition in each
+group and \(E_C<a_{C'}-2\epsilon\) for successive groups.
+The first nonzero group sum of retained frequencies has modulus
+\(\gg X^{-E_C}\), whereas the sum of every later group is
+\(o(X^{-E_C})\). Hence the full frequency exponent is in that group's
+band with the same fixed margins. The zero coefficient continues to
+be compared with the mean over the full least common period.
+For example, retain the \((2,6)\) group at \(.100/.500\) above
+and a base-\(15\) block at \(.830/.900\).
+With \(\epsilon=.006\), the second group starts beyond
+\(.806574\), and the full period has exponent \(1.400\).
+
+\paragraph{Using a joint Gaussian law.}
+With both branches retained, a Gaussian estimate for the actual
+joint law of the scores gives sharper windows through
+Theorem~\ref{th:transfer}. More precisely, suppose its
+bounded-Lipschitz distance to a centered Gaussian with covariance
+\(\Sigma_X\) is \(O(L^{-\nu})\) and \(\|\Sigma_X\|\ll1\), allowing
+singular \(\Sigma_X\).
+The mean of a fixed smooth test is its Gaussian expectation
+with error \(O_\Psi(L^{-\nu})\).
+In dimension \(m=2s\), a nonnegative smooth bump positive near zero
+at scale \(L^{-\kappa}\) has Gaussian expectation
+\(\gg L^{-m\kappa}\). Indeed,
+\(\|\Sigma_X^{1/2}Z\|\le C\|Z\|\) for a standard Gaussian \(Z\)
+in \(\R^m\). The bounded-Lipschitz error is \(O(L^{\kappa-\nu})\).
+Thus \(0<\kappa<\min(1/2,\nu/(m+1))\) implies
+\(\mu\gg L^{-m\kappa}\), and \eqref{eq:psi} holds by taking
+\(\eta\) strictly between \(\kappa\) and \(1/2\).
+
+The actual covariance for these reflected reads is supplied by
+\cite[Theorem~1]{Gauss}. It is exact within each multiplicative
+dependence class of bases and zero between classes.
+In the three examples of Corollary~\ref{cor:examples} the bases
+are pairwise multiplicatively independent, so each base gives
+an independent Gaussian pair. Within a pair, the exact covariance
+is the mixture of its two reflected-word covariances with the true
+borrow probabilities. Both conditional means are zero.
+By \cite[\S2]{PairGauss}, the difference-direction variance is
+uniformly bounded below. The sum-direction variance is bounded
+and may vanish. Every fixed box about \((u_i,-u_i)_{i\le s}\)
+therefore has uniformly positive Gaussian mass for fixed \(u_i\).
+For the aligned-valuation lists \((2,6)\) and \((6,10,15)\),
+\cite[Proposition~3]{Gauss} gives \(\nu=1/8\).
+Boxes of width \(L^{-\kappa}\) about these centers have Gaussian
+mass \(\gg L^{-2s\kappa}\) by the same variance bounds.
+The preceding argument then allows
+\(\kappa<1/(8(2s+1))\) in the Chen test.
+These Gaussian applications retain both entire true branches.
+
+The fixed-test theorem of \cite{Wide} uses a separate harmonic
+separation for polynomial moments and allows longer blocks on
+arbitrary fixed lists of bases. The signed error here applies to
+growing tests with \eqref{eq:psi} and to the prescribed words of
+Theorem~\ref{th:words}, under the common-period or group bounds.
+
+\medskip
+The accompanying script
+\path{v286_overlapping_digit_windows_in_chen_sieve_replay.py}
+checks actual reflected strips, complete common-period aliases,
+sequential joint counts and the exponent bounds using integer
+and rational arithmetic. The physical length in the sieve
+input is \(X^r\) with \(r>.977\). The questions about individual
+physical cells of length \(\asymp X^{1/2}\) in
+\cite[\S7.3]{Consolidated} remain open.
+
+\begin{thebibliography}{9}
+
+\bibitem{Consolidated}
+Z. Shen, \emph{Chen representations with prescribed digit windows},
+Article IV research record, 2026.
+\path{chen_representations_with_digit_windows.tex}.
+
+\bibitem{Angles}
+Z. Shen, \emph{Gaussian digit-sum windows on the two summands of Chen
+representations},
+Article IV research record, v284, 2026.
+\path{v284_gaussian_word_weights_in_chen_sieve.tex}.
+
+\bibitem{PairGauss}
+Z. Shen, \emph{Target-dependent Gaussian laws for reflected digit blocks},
+Article IV research record, v284, 2026.
+\path{v284_target_dependent_gaussian_chen_windows.tex}.
+
+\bibitem{Gauss}
+Z. Shen, \emph{Gaussian laws for reflected digit blocks in several bases},
+Article IV research record, v286, 2026.
+\path{v286_reflected_digit_gaussian_across_bases.tex}.
+
+\bibitem{Wide}
+Z. Shen, \emph{Long digit blocks on both summands of Chen representations},
+Article IV research record, v286, 2026.
+\path{v286_long_digit_blocks_in_chen_representations.tex}.
+
+\bibitem{Nath}
+K. Nath, Primes with a missing digit: distribution in arithmetic
+progressions and an application in sieve theory,
+\emph{J. Lond. Math. Soc.} \textbf{109} (2024), e12837.
+Lemma numbering from
+\href{https://arxiv.org/abs/2108.09212}{arXiv:2108.09212}.
+
+\end{thebibliography}
+
+\end{document}

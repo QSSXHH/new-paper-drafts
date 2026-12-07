@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\Pcal}{\mathcal P_{\mathrm{fac}}}
+\title{The three signed forms and the Chen bracket\\at the physical endpoint}
+\author{Zihao Shen}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give the weighted sieve reduction at
+\(D=X^{.4732}\), \(z=X^{.0915}\), and \(Y=X^{.303}\).
+The pointwise Chen argument transfers a test on the
+prime coordinate to its exact reflected value on two
+ordered triple products. We put every upper sieve in the
+square-root range of its own level. Mertens' ratio preserves
+the leading bracket on the part of the linear-sieve range
+where \(sF(s)\) is constant. All marked coefficients stay
+in the original \((D,Y)\)-factorable class. An outward
+rational certificate proves the required positive margin.
+\end{abstract}
+
+\section{Physical forms and the transfer statement}
+
+Write \(X=N\) for a large even integer, \(L=\log X\), and
+fix
+\[
+ a=.0915,\quad y=.303,\quad \theta=.4732,\quad \omega=.245,
+ \qquad z=X^a,\quad Y=X^y,\quad D=X^\theta,\quad w=X^\omega .
+\]
+Fix a squarefree positive integer \(W\) divisible by \(6\)
+and a class \(b\bmod W\) with \((b(N-b),W)=1\).
+Let \(I\subset[cX,(1-c)X]\) be a consecutive real interval
+containing integers, with a fixed \(c>0\).
+Use \(\mathcal P=\{q:q\text{ prime},q\nmid WN\}\),
+\(P(v)=\prod_{q<v,\ q\in\mathcal P}q\), and
+\[
+ g(d)=\frac{1}{\ph(d)}\quad(d\mid P(v)),\qquad
+ V(v)=\prod_{\substack{q<v\\q\in\mathcal P}}(1-g(q)).
+\]
+Squarefree \(d\) composed of \(\mathcal P\) is implicit in all
+remainder sums. The index on \(g\) can be extended to all such \(d\).
+
+For \(0\le U\le1\) on the integers in \(I\), let \(A\)
+put mass \(U(p)\) at \(N-p\) for every prime \(p\in I\)
+in the class \(b\bmod W\). The switched arrays \(B_1,B_2\)
+put mass \(U(N-m)\) at \(N-m\) for every
+\(m=p_1p_2p_3\in N-I\) in the class \(N-b\bmod W\),
+with prime factors in the respective ordered regions
+\[
+ \mathcal R_1:\ z\le p_1<Y\le p_2\le p_3,\qquad
+ \mathcal R_2:\ Y\le p_1\le p_2\le p_3 .
+\]
+Each integer product is counted once in its ordered region.
+For a positive array \(C\), write \(C_d\) for the total
+mass on multiples of \(d\), and \(S(C,v)\) for the mass
+coprime to \(P(v)\). Every modulus on a switched array is
+the original condition \(m\equiv N\bmod d\) and every
+test is evaluated on the exact prime coordinate \(N-m\).
+
+Let \(\Pcal(D,A_*)\) be the class of coefficients
+\(\Lambda\) supported on the squarefree moduli above up
+to \(D\), with the following splitting property. For every
+\(D_{\rm out}D_{\rm in}=D\) with \(D_{\rm out}\ge A_*\),
+there is a representation
+\[
+ \Lambda(d)=\sum_{uv=d}c(u,v),
+ \qquad |c(u,v)|\le\tau(uv),\quad
+ u\le D_{\rm out},\quad v\le D_{\rm in},\quad (u,v)=1.
+\]
+The right side is supported on the same squarefree allowed moduli.
+In particular every well-factorable coefficient of order one on
+the stated support belongs to \(\Pcal(D,1)\).
+For exact model masses \(M_0,M_1,M_2\ge0\), define signed
+remainder bounds \(E_0,E_1,E_2\) by
+\[
+ \left|\sum_d\Lambda(d)\big(C_d-M_jg(d)\big)\right|\le E_j .
+\]
+Here \(C=A\) for \(j=0\) with all \(\Lambda\in\Pcal(D,Y)\).
+For \(j=1,2\), \(C=B_j\) with
+\(\Lambda\in\Pcal(D,1)\) supported on \(d\mid P(w)\).
+
+\begin{theorem}\label{thm:bracket}
+Assume the prescribed remainder bounds above and
+\[
+ \begin{gathered}
+ M_1=(I_1+o(1))M_0,\qquad M_2=(I_2+o(1))M_0,\\
+ I_1=\int_a^y \frac{\log((1-t-y)/y)}{t(1-t)}\dd t,\qquad
+ I_2=\int_y^{1/3} \frac{\log((1-2t)/t)}{t(1-t)}\dd t .
+ \end{gathered}
+\]
+The \(M_j\)'s in the remainder bounds remain exact.
+Let \(R_z(I;U)\) count the weighted representations
+\(N=p+m\) in \(I,b\bmod W\) with \(m\) having at most two
+prime factors, counted with multiplicity, all at least \(z\).
+Then, for each fixed sieve accuracy \(\epsilon>0\),
+\begin{equation}\label{eq:bound}
+ R_z(I;U)\ge
+ (\Phi-O(\epsilon)-o(1)) M_0V(z)
+      - C_\epsilon(E_0+E_1+E_2)-O(X/z+\log X),
+\end{equation}
+where
+\begin{equation}\label{eq:phi}
+ \frac{\Phi}{2e^{\gamma}}=
+ f_0(\theta/a)
+  -\frac12\int_a^y F_0((\theta-t)/a)\frac{\dd t}{t}
+  - \frac{aI_1}{2\theta}-\frac{aI_2}{\theta}
+ \ \in [0.000249039,\ 0.000331083].
+\end{equation}
+Here \(f_0,F_0\) are the lower and upper linear-sieve
+functions divided by \(2e^\gamma\). The constants are
+uniform in the true interval, class and test for fixed
+bulk and sieve parameters. An effectively fixed small accuracy
+therefore leaves a positive coefficient in \eqref{eq:bound}.
+\end{theorem}
+
+\section{Pointwise inequality and factorization}
+
+For a prime \(p\in I\) with \((N-p,P(z))=1\), put \(m=N-p\).
+The Chen weight at \(m\) is
+\[
+ 1-\frac12\sum_{\substack{z\le q<Y\\q\in\mathcal P,\ q\mid m}}1
+       -\frac12\one_{\mathcal R_1}(m)-\one_{\mathcal R_2}(m).
+\]
+If \(p\nmid N\), then \((m,WN)=1\), by the strict class
+and \((N-p,N)=(p,N)\).
+For squarefree \(m\) in this case all its primes are at
+least \(z\). Two marked primes already give a nonpositive
+weight. With exactly one, the other prime factors are
+at least \(Y\), and \(zY^3>X\) leaves room for at most
+two others. With two others the triple belongs to
+\(\mathcal R_1\) and has weight zero. With no marked
+prime, \(Y^4>X\) allows at most three primes, and an
+ordered triple belongs to \(\mathcal R_2\) and has
+weight zero. The weight is at most one. For the exceptional
+primes dividing \(N\) and complements divisible by a square
+of a prime at least \(z\), its positive contribution is
+\(O(\nu(N)+\sum_{q\ge z}X/q^2)=O(X/z+\log X)\).
+
+For a subtracted ordered triple, keep \(m\) and enlarge
+the condition that \(N-m\) is prime to the condition
+that \(N-m\) survives at any cutoff \(w'\le w\).
+Every prime \(N-m\) in the original bulk is larger than
+\(w\) for sufficiently large \(X\).
+Multiplication by \(U(N-m)\ge0\) makes the enlarged term
+nonnegative. For the marked subtraction allow any
+\(z_q\le z\). It follows that
+\begin{equation}\label{eq:pointwise}
+ R_z(I;U)\ge S(A,z)
+            -\frac12\sum_{\substack{z\le q<Y\\q\in\mathcal P}}
+                    S(A_q,z_q)
+            -\frac12 S(B_1,w')-S(B_2,w')-O(X/z+\log X),
+\end{equation}
+where \(A_q\) denotes the subarray with \(q\mid m\).
+This gives one fixed mathematical input for each ordered switch.
+
+Take
+\begin{equation}\label{eq:cap}
+ w'=\min(w,D^{1/2}),\qquad z_q=\min(z,(D/q)^{1/2}).
+\end{equation}
+Use Iwaniec's well-factorable linear sieve
+\cite{Iw,FI} in the weighted formulation of
+\cite[Lemma A.1]{MS}, with \(2\le u\le\sqrt{\mathcal D}\)
+at level \(\mathcal D\). Use level \(D\) for the lower
+first term and the two unmarked upper switches, and
+level \(D/q\) for \(A_q\).
+Its condition on the Euler product holds uniformly.
+Indeed
+\(\prod_{v\le p<z_1,\ p\in\mathcal P}(1-1/(p-1))^{-1}\)
+is at most the product over the same interval of all
+primes \(p>2\), bounded by \(C\log z_1/\log v\) by Mertens.
+To use the all-prime notation of \cite[Lemma A.1]{MS},
+push an array to its part with all factors in \(WN\)
+stripped off. This preserves its sifting by \(\mathcal P\)
+and every \(C_d\) on the allowed moduli. Set \(g(p)=0\)
+for \(p\mid WN\); every remainder on a modulus with
+such a prime is then zero. The restriction of a
+factorization to the allowed squarefree products
+preserves its factorability. Thus the actual switched
+sets stay exactly as defined in the physical form.
+
+The weighted density input for \(A_q\) is \(M_0g(q)g(d)\)
+since its \(d\)'s divide \(P(z_q)\) and \(q\ge z_q\).
+The exact remainder is \(A_{qd}-M_0g(qd)\).
+
+The finitely many remainder coefficient families in the
+linear sieve are fixed at each accuracy. For the marked
+sum, pad each family with zeros to one common number of
+functions. Write \(\lambda_q\) for one such
+well-factorable coefficient at level \(D/q\), with signs
+absorbed if required. At every split \(D_{\rm out}D_{\rm in}=D\)
+with \(D_{\rm out}\ge Y\), use the split
+\((D_{\rm out}/q,D_{\rm in})\) of \(D/q\), and put \(q\)
+in the outer variable. The combined coefficient of
+\(n=uv\) is a sum over prime divisors \(q\) of \(u\)
+and has size at most \(\nu(u)\le\tau(uv)\).
+Restricting the pairs to squarefree allowed products
+preserves every contributing coefficient, and leaves
+\((u,v)=1\). This proves that the entire \(q\)-average
+uses one fixed finite number of original
+\((D,Y)\)-factorable remainder inputs. The uncapped
+supports \(d\mid P(z)\) in the subsidiary weights and
+\(d\mid P(w)\) in the two switches suffice for the
+new coefficients. The remaining signed remainders
+are controlled with the same \((D,1)\)-factorable
+switch inputs.
+
+\section{Main terms after capping the upper cutoffs}
+
+All thresholds in \eqref{eq:cap} and the original
+\(z,w\) are bounded between fixed positive powers of \(X\).
+For any two such thresholds, Mertens' ratio gives
+\begin{equation}\label{eq:mertens}
+ V(u)/V(v)=(1+o(1))\log v/\log u
+\end{equation}
+uniformly. To see uniformity in \(N\), a deleted prime
+dividing \(WN\) in this range is at least a fixed positive
+power of \(X\). There are a bounded number of them.
+Their effect on the ratio tends to one.
+
+Let \(t=\log q/L\), so the marked level has exponent
+\(\theta-t\). If \(\theta-t\ge2a\), the marked upper
+term is unchanged. Otherwise, by \eqref{eq:mertens}
+and \(F(2)=e^\gamma\),
+\begin{equation}\label{eq:flat}
+ \frac{V(z_q)}{V(z)} F\!\left(\frac{\log(D/q)}{\log z_q}\right)
+   =(1+o(1))\frac{2a}{\theta-t}F(2)
+   =(1+o(1))F((\theta-t)/a).
+\end{equation}
+The last identity uses \(sF(s)=2e^\gamma\) on
+\(1\le s\le3\) and \((\theta-y)/a>1\).
+Thus the original main contribution of the marked sum
+is recovered uniformly. Partial summation over primes
+with \(g(q)=1/(q-1)\), deleting the bounded number
+of large primes dividing \(WN\), gives exactly
+\(\int_a^y F((\theta-t)/a)\dd t/t\).
+The total error from the fixed sieve accuracy is
+\(O(\epsilon)M_0V(z)\), because
+\(\sum_{z\le q<Y}g(q)=O(1)\) and each ratio
+\(V(z_q)/V(z)\) is uniformly bounded.
+
+For the switches \(w'=D^{1/2}\), and the corresponding
+upper factor after normalization by \(V(z)\) is
+\[
+ (1+o(1))\frac{2a}{\theta}F(2)
+     =(1+o(1))\frac{2a e^\gamma}{\theta}.
+\]
+This also equals the leading factor at \(w\), since
+\(\theta/\omega\in(1,2)\). The ordered density integrals
+\(I_1,I_2\) have a common origin. At a prefix with
+logarithms \(t,v\) in units of \(L\), the model for the
+last prime gives \(1/(1-t-v)\); the two prefix
+reciprocal-prime factors are \(\dd t/t\,\dd v/v\).
+The order \(p_2\le p_3\) sets the upper endpoint
+\(v=(1-t)/2\). Its integral with lower endpoint
+\(v=y\) or \(v=t\) gives the stated integrands.
+The hypotheses of Theorem~\ref{thm:bracket} assign these
+model ratios only after the signed errors have been bounded.
+
+For the lower first term the factor is \(f(\theta/a)\).
+Combining with \eqref{eq:pointwise} gives \eqref{eq:bound}
+with the expression for \(\Phi\) in \eqref{eq:phi}.
+For its certified sign, integrate the delay equations on
+the ranges needed here:
+\[
+ sF_0(s)=1+\one_{\{s>3\}}\int_2^{s-1}\frac{\log(u-1)}u\dd u,
+ \qquad
+ (\theta/a)f_0(\theta/a)=
+ \log3+\int_3^{\theta/a-1}F_0(t)\dd t .
+\]
+The \(u\)-integrand is increasing on \([2,16/5]\).
+The two switch integrands decrease on their respective
+intervals, since their log numerators decrease and
+\(t(1-t)\) increases. Bound the marked integrand on each
+short cell using the increasing numerator \(sF_0(s)\)
+and the endpoint denominators.
+An outward \(8192\)-mesh rectangle evaluation at these
+rational arguments gives the following enclosures.
+\[
+\begin{array}{c|cc}
+ &\text{lower}&\text{upper}\\\hline
+ \text{unmarked lower}&.280416143&.280421497\\
+ \text{marked half-sum}&.202298612&.202356729\\
+ \text{first switch}&.074167390&.074185076\\
+ \text{second switch}&.003624410&.003625301\\
+ \Phi/(2e^\gamma)&.000249039&.000331083
+\end{array}
+\]
+The supplied replay uses fixed-point rational bounds
+and the positive atanh series with a geometric upper
+remainder for each logarithm.
+The coefficient in the convention multiplying
+the bracket by \(2/a\) is in \([.005443481,.007236779]\).
+This completes Theorem~\ref{thm:bracket}.
+
+\section{Interface with exact same-interval comparison}
+
+\begin{corollary}\label{cor:transfer}
+Suppose the unweighted ordinary model masses
+\(m_0,m_1,m_2\) have the same ratios as in
+Theorem~\ref{thm:bracket}, with
+\(m_0\asymp |I|/(\ph(W)L)\).
+For each arm and weight class, let \(E_j^{(0)}\) bound
+the signed comparison to \(m_jg(d)\) for \(U=1\).
+If the actual weighted sum differs from \(\mu\) times that
+same unweighted sum by \(E_j^{(U)}\), for the same
+\(\mu\ge0\) in all three arms, then
+\[
+ R_z(I;U)\ \gg\ \mu |I|/(\ph(W)L^2)
+\]
+whenever
+\(\sum_j(E_j^{(U)}+\mu E_j^{(0)})+X/z+\log X
+=o\big(\mu m_0V(z)\big)\).
+\end{corollary}
+
+\begin{proof}
+Take the exact masses \(M_j=\mu m_j\) in
+Theorem~\ref{thm:bracket}. The signed remainder is
+the sum of the weighted difference and \(\mu\) times
+the unweighted remainder. The uniform lower bound
+\(V(z)\gg1/L\) follows by retaining all odd primes in
+the Euler product. In a short-cell application a
+natural \(\mu\) is the ordinary exact mean of \(U\)
+over the strict class. The stated hypotheses for this
+mean concern the three actual arithmetic sums.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Iw} H. Iwaniec, A new form of the error term in the linear sieve,
+\emph{Acta Arith.} 37 (1980), 307--320.
+\href{https://doi.org/10.4064/aa-37-1-307-320}{DOI}.
+\bibitem{FI} J. Friedlander and H. Iwaniec,
+\emph{Opera de Cribro}, American Mathematical Society, 2010,
+Chapter 12.
+\bibitem{MS} K. Matom\"aki and X. Shao, Vinogradov's three primes
+theorem with almost twin primes, Appendix A.
+\href{https://arxiv.org/abs/1512.03213}{arXiv:1512.03213}.
+\end{thebibliography}
+\end{document}

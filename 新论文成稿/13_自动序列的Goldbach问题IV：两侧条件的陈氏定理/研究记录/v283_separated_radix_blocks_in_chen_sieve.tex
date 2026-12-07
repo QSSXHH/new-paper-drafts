@@ -1,0 +1,501 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\Rtwo}{\mathcal R_2}
+\title{Chen representations with separated digit blocks in coprime bases}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let finitely many pairwise coprime bases be given. We prescribe several
+growing words in each base on the two summands of Chen representations
+of every sufficiently large even target. Each reflected word uses its
+physical borrow. Finite inequalities on the word depths control the
+nonzero combined harmonics, while complete periods give positive mass
+when same-base blocks have only a fixed intervening gap. A nonnegative
+smooth minorant transfers the retained words and a joint upper mask to
+the original prime sum and both ordered switches at level \(X^{.477}\).
+We also give a matching near-cancellation bound for one word per base
+and an integer obstruction for short same-base gaps.
+\end{abstract}
+
+\section{The digit data and the depth condition}
+Let \(X=N\) be even. Fix pairwise coprime integers \(q_i\ge2\),
+\(1\le i\le m\), a modulus \(6\mid W\), a class \(r\bmod W\) with
+\((r(N-r),W)=1\), and a bulk constant \(0<c<1/2\).
+There are finitely many prescribed blocks, the number being independent
+of \(X\). A block \(j\) in base \(q_{i(j)}\) has a start position \(t_j\),
+a positive length \(w_j\) and the data
+\[
+ T_j=q_{i(j)}^{t_j}\asymp X^{a_j},\qquad
+ K_j=q_{i(j)}^{w_j}\asymp X^{\beta_j},\qquad
+ P_j=T_jK_j\asymp X^{a_j+\beta_j},
+ \qquad \beta_j>0.
+\]
+The depth exponents are fixed, and the constants in these comparabilities
+are bounded. For each block fix a word \(v_j\bmod K_j\) and a half-open
+strip \(I_j\subset[0,T_j)\) with \(|I_j|\ge\gamma T_j\),
+where \(\gamma>0\) is fixed. Put
+\[
+ F_j(x)=\one_{x\bmod P_j\in v_jT_j+I_j},\qquad
+ F(x)=\prod_j F_j(x),\qquad B=\sum_j\beta_j .
+\]
+The strips may be full genuine borrow branches. If an \(I_j\) is
+contained in branch \(b_j\), defined on integers by
+\(b_j=\one_{x\bmod T_j>N\bmod T_j}\), then the corresponding word
+in \(N-x\) is
+\begin{equation}\label{eq:borrow}
+  \lfloor N/T_j\rfloor-v_j-b_j\pmod{K_j}.
+\end{equation}
+The two branch intervals are
+\([0,N\bmod T_j+1)\) and \([N\bmod T_j+1,T_j)\).
+One always has length at least \(T_j/2\).
+For successive blocks in each base assume the actual gap condition
+\begin{equation}\label{eq:fixedgap}
+                  T_{\rm next}\ge (2/\gamma)\,P_{\rm previous}.
+\end{equation}
+This requires only a fixed number of intervening digits.
+
+Order all blocks by their start exponents and partition the ordered list
+into consecutive nonempty groups \(C\).
+For each base present in a group let
+\[
+ \alpha_i(C)=\min_{j\in C,\,i(j)=i} a_j,\qquad
+ \nu_i(C)=\max_{j\in C,\,i(j)=i}(a_j+\beta_j),\qquad
+ s_i(C)=\nu_i(C)-\alpha_i(C).
+\]
+Let \(\mathcal I(C)\) be
+the set of base indices present and define
+\begin{equation}\label{eq:profile}
+ E(C)=
+ \max_{\emptyset\ne I\subset\mathcal I(C)}
+       \left(\min_{i\in I}\alpha_i(C)+\sum_{i\in I}s_i(C)\right).
+\end{equation}
+The maximum can be calculated by checking
+\(\alpha_i(C)+\sum_{\alpha_j(C)\ge\alpha_i(C)}s_j(C)\) for
+each base index \(i\) in the group. Assume
+\begin{equation}\label{eq:groups}
+ \min_j a_j>.310,\qquad E(C)<.780\quad\text{for all }C,\qquad
+ E(C)<\min_{j\in C'}a_j
+ \quad\text{if \(C'\) immediately follows \(C\)} .
+\end{equation}
+
+\begin{theorem}\label{t:main}
+Let \(0<\rho\le1\) and \(B+(1-\rho)/2<.0114\).
+Let \(0\le g\le1\) be supported in \([cX,(1-c)X]\), be constant
+between \(O(X^{1-\rho})\) jumps and satisfy \(\int g\gg X\).
+Under \eqref{eq:fixedgap} and \eqref{eq:groups}, for every sufficiently
+large even \(N\),
+\[
+ \sum_{\substack{p\ {\rm prime}\\ p\equiv r\ (W)\\ \Omega(N-p)\le2}}
+               g(p) F(p)
+          \gg \frac{X^{1-B}}{\ph(W)(\log X)^2}.
+\]
+The threshold may be ineffective.
+The constants are uniform in the words, the strips and the jump positions,
+with fixed parameters and bounded constants in the hypotheses.
+\end{theorem}
+
+In particular, \(\rho=.990\) permits \(B<.0064\). A step mask on the
+actual upper quotients of both summands in every base at cuts
+\(\asymp X^{.990}\) has the required number of jumps. Such a mask may be
+used when its bulk integral has the stated lower bound.
+The conclusion is over a bulk mask of positive macroscopic mass.
+
+\section{Minorants and same-base folding}
+Fix a small \(\epsilon>0\). For each block \(j\), shrink the strip
+by \(2h_j\) at both endpoints, where \(h_j=T_jX^{-\epsilon}\).
+Convolve its translated periodic indicator with a nonnegative smooth
+probability kernel supported on \([-h_j,h_j]\) on the same circle.
+Denote the result by \(F_j^\flat\).
+Then \(0\le F_j^\flat\le F_j\) and it equals one on a subinterval
+of its strip of length at least \(\gamma T_j/2\), for all sufficiently
+large \(X\). Uniformly in all word and strip choices, its Fourier series
+can be cut at
+\[
+                    |k_j|\le K_j X^{2\epsilon}
+\]
+with a uniform error \(O_A(X^{-A})\) for every fixed \(A>0\).
+The coefficient in the series is the Fourier transform of the
+rescaled kernel times the normalized integral of \(\e(-k_j x/P_j)\)
+over the shrunken strip in the specified cell.
+This gives an absolute coefficient sum \(O(\log X)\) per block,
+using \(\min(T_j/P_j,1/|k_j|)\) before multiplying by the kernel.
+
+Within a group \(C\), combine all blocks from the same base into
+the single periodic function
+\[
+ F_{C,i}^\flat=\prod_{j\in C,\,i(j)=i}F_j^\flat ,
+ \qquad \mu_{C,i}=\frac1{P_{C,i}}\int_0^{P_{C,i}}
+                        F_{C,i}^\flat(x)\dd x ,
+ \qquad P_{C,i}=\max_{j\in C,\,i(j)=i}P_j .
+\]
+Every earlier period in that base divides \(P_{C,i}\).
+The exact mean satisfies
+\begin{equation}\label{eq:mass}
+          \mu_{C,i}\asymp\prod_{j\in C,\,i(j)=i} K_j^{-1}.
+\end{equation}
+In fact, if a nonnegative lower product has period \(P_{\rm previous}\)
+and mean \(\mu_{\rm previous}\), any interval of length \(d\)
+contains \(\lfloor d/P_{\rm previous}\rfloor\) disjoint intervals
+of that period and is contained in at most
+\(1+\lfloor d/P_{\rm previous}\rfloor\) such intervals.
+An interval of length \(P_{\rm previous}\) has the same integral
+regardless of its start. The next core strip of length at least
+\(\gamma T_{\rm next}/2\) contains at least one such interval by
+\eqref{eq:fixedgap}. Its integral against the old product is at least
+\(\mu_{\rm previous}\gamma T_{\rm next}/4\).
+The next full strip gives an upper bound
+\(\mu_{\rm previous}(T_{\rm next}+P_{\rm previous})\).
+Divide by \(P_{\rm next}\) and iterate. Thus aliasing of frequencies
+inside a base changes the mean, while the comparable mass
+\eqref{eq:mass} holds even for adjacent allowed cells and fixed
+intervening gaps. With gaps of a fixed positive depth exponent, the
+same proof by partition into complete periods gives the usual product
+of the individual strip means with a relative power error.
+
+For \(g\), put \(h=X^{\rho-\epsilon}\),
+\(g_\downarrow(x)=\inf_{|y-x|\le h}g(y)\), and
+\(g^\flat=g_\downarrow*\kappa_h\), with the same kind of kernel on
+the real line. Then \(0\le g^\flat\le g\) pointwise,
+\(g_\downarrow\) has \(O(X^{1-\rho})\) jumps, and
+\(\int g^\flat=\int g+O(X^{1-\epsilon})\gg X\).
+The \(L^1\) norm of its real Fourier transform is at most
+\begin{equation}\label{eq:g}
+             \|\widehat{g^\flat}\|_1\ll (X/h)^{1/2}.
+\end{equation}
+This follows by Cauchy--Schwarz from the \(L^2\) norm of
+\(g_\downarrow\). The contribution outside
+\(|\eta|\le X^\epsilon/h\) is \(O_A(X^{-A})\).
+All eroded masks preserve the original constraints by inclusion.
+
+\section{Nonzero combined frequencies}
+In a single group the retained Fourier frequencies have the form
+\(\xi_C=\sum_i k_i/P_{C,i}\).
+Here \(k_i\) is the sum of the retained individual numerators
+\(k_j\) multiplied by \(P_{C,i}/P_j\), and
+\(|k_i|\ll X^{s_i(C)+2\epsilon}\). This description includes the
+same-base zero frequencies contributed by nonzero individual
+numerators.
+
+\begin{lemma}\label{l:separation}
+For a fixed group and fixed positive \(\epsilon\) small enough, a
+retained frequency with active base set \(I=\{i:k_i\ne0\}\ne\emptyset\)
+satisfies, for sufficiently large \(X\),
+\[
+ |\xi_C|\gg X^{-\min_{i\in I}\alpha_i(C)
+                -\sum_{i\in I}s_i(C)-(2m+1)\epsilon}.
+\]
+The only zero frequency has each grouped numerator zero.
+\end{lemma}
+
+\begin{proof}
+Write \(P_I=\prod_{i\in I}P_{C,i}\) and
+\(x_i=k_i P_I/P_{C,i}\).
+For a singleton the claim follows from \(|k_i|\ge1\).
+For larger \(I\) use Schlickewei's \(S\)-adic subspace theorem
+\cite[Theorem~4.1]{Schlickewei}, with \(S\) consisting of the real
+place and the fixed prime supports of the bases.
+As in the common-depth argument of \cite[Lemma~1]{Comparable},
+use the coordinate forms at finite places. At the real place
+replace the coordinate indexed by \(i_0\) with \(\sum_{i\in I}x_i\).
+The local product is at most
+\[
+              |\xi_C|\,P_{C,i_0}\prod_{i\ne i_0}|k_i|.
+\]
+Choose \(i_0\) with minimal \(\alpha_i(C)\).
+The exponent of the factor multiplying \(|\xi_C|\) is at most
+\(\min_i\alpha_i(C)+\sum_{i\in I}s_i(C)+2(m-1)\epsilon\).
+The vector heights are bounded by a fixed power of \(X\).
+Failure of the asserted bound would place the vectors in a fixed
+finite union of proper rational subspaces.
+For any one of their defining integral relations
+\(\sum_i c_i x_i=0\), choose \(i\) with \(c_i\ne0\).
+Reducing modulo \(P_{C,i}\) forces \(P_{C,i}\mid c_i k_i\),
+which is impossible for large \(X\) since
+\(0<|k_i|\ll P_{C,i}X^{-\alpha_i(C)+2\epsilon}\).
+The same modular test with every \(c_i=1\) excludes exact zero
+whenever \(I\ne\emptyset\).
+\end{proof}
+
+For the product over all groups, take the earliest group with a
+nonzero frequency. Its lower bound from Lemma~\ref{l:separation}
+uses \(E(C)\) in \eqref{eq:profile}.
+Every later group contributes at most
+\(O(X^{-\min_{j\ {\rm later}} a_j+2\epsilon})\).
+The last inequality in \eqref{eq:groups} makes this smaller by a
+fixed power for sufficiently small \(\epsilon\). It follows that
+each nonzero total frequency lies in the band
+\begin{equation}\label{eq:band}
+                 X^{-.780}\ll|\xi|\ll X^{-.310}.
+\end{equation}
+It also follows that zero can occur only when each group's
+frequency is zero. In each group all its base numerators then vanish.
+Consequently the zero Fourier coefficient of the truncated product
+is
+\begin{equation}\label{eq:mu}
+        \mu_*+O_A(X^{-A}),\qquad
+        \mu_*=\prod_C\prod_{i\in\mathcal I(C)}\mu_{C,i}
+                \asymp X^{-B}.
+\end{equation}
+The error in \eqref{eq:mu} comes from replacing each truncated
+same-base product mean by its integral. This argument treats the
+same-base cancellations and the inter-group frequencies separately.
+
+These estimates also give a joint true integer mass
+\(\asymp X^{1-B}/W\) on the class \(r\bmod W\) with weight \(g\).
+For the lower bound, each nonzero Fourier term contributes at most
+\(O(X^{.780}(1+J_g))\) on the progression by summation by parts,
+where \(J_g=O(X^{1-\rho})\) controls the variation of \(g^\flat\).
+The progression frequency is \(W\xi\), which tends uniformly to
+zero while \(W\) is fixed.
+This is power-small relative to \(X^{1-B}\). The constant term
+has mass \((\mu_*/W)\int g^\flat+o(X^{1-B})\).
+For the upper bound use the smooth majorants obtained by enlarging
+each strip before convolving, and leave \(g\) unchanged. Their
+same-base means are \(O(\prod K_j^{-1})\) by the same complete-period
+upper bound, and their coefficient and variation estimates are
+unchanged. Thus the minorant retains a fixed fraction of the
+order of magnitude of the true physical mask.
+
+\section{Transfer to Chen's sieve}
+The following band enlargement uses the same level and the same
+marked weights as \cite[Proposition~2]{Factorable}.
+
+\begin{lemma}\label{l:weighted}
+For every \(\theta\) satisfying \eqref{eq:band},
+the bound \(X^{1-.0114+o(1)}\) in
+\cite[Proposition~2]{Factorable} holds on each of its three
+physical sequences, uniformly in the bulk endpoints and in \(N\).
+\end{lemma}
+
+\begin{proof}
+Use the exact row completion of \cite[Lemma~3]{Factorable},
+based on Nath's square-modulus bound \cite[Lemma~5.4]{Nath}.
+Write \(\theta=\operatorname{sgn}(\theta)/q+\beta\) with
+\(q\) nearest to \(1/|\theta|\). Then
+\(q(1+|\beta|X)\) is between constant multiples of
+\(X^{.310}\) and \(X^{.780}\). This suffices in the prime
+Type~I estimate and in the large-modulus bilinear estimate.
+In the intermediate range take
+\(X^{.093}\le d<X^{.285}\), one modulus factor, and use
+\(.093/8=.011625>.0114\) in the bilinear term.
+For \(d<X^{.093}\) expand the actual class modulo \(Wd\)
+additively with absolute coefficient sum one.
+Use a Dirichlet approximant to \(\theta+j/(Wd)\) with
+denominator \(l\le X^{.785}\).
+If \(l<X^{.210}\), a rational different from \(j/(Wd)\)
+has spacing \(\gg X^{-.303}\), which exceeds the shift and
+the approximation error. Equality of the rationals is also
+impossible by \(|\theta|\gg X^{-.780}\).
+Thus \(l\gg X^{.210}\), and
+\(l(1+X|\theta+j/(Wd)-a/l|)\ll X^{.785}\).
+The elementary bilinear estimate \cite[Lemma~5.3]{Nath}
+gives a saving .105 before summing these moduli and .012 afterwards.
+The true ordered switching gates and the short variables in both
+switches are those of \cite[Proposition~2]{Factorable}.
+\end{proof}
+
+Let \(w^\flat(x)=g^\flat(x)\prod_j F_j^\flat(x)\).
+For each switch the weight is \(w^\flat(N-n)\) on its actual
+product variable and the fixed class is \(N-r\bmod W\).
+Reflection conjugates the frequencies and multiplies their
+coefficients by unit phases. On applying \eqref{eq:g} and
+Lemma~\ref{l:weighted}, the total signed error from nonzero
+frequencies is at most
+\[
+                X^{1-.0114+(1-\rho)/2+O(\epsilon)}.
+\]
+The retained periodic series cost \(X^{o(1)}\), and the
+\(g^\flat\) frequency is smaller than the lower edge of the band,
+since \(\rho>.9772\). By the strict hypothesis on \(B\),
+this is \(O_A(\mu_* X/(\log X)^A)\) for any fixed \(A>0\).
+All uniform Fourier tails can be counted in the true sums before
+division into moduli, because their coefficient weight at a physical
+integer \(n\) is bounded by a fixed divisor power of \(N-n\)
+throughout the bulk.
+
+For the zero coefficient, use the three ordinary relative estimates of
+\cite[Theorem~1]{Short} at interval reference length
+\(H=X^{.977+\epsilon_0}\), with \(0<\epsilon_0<\rho-.977\).
+The two ordered switching regions with \(Y=X^{.310}\) are as in
+\cite[\S3]{Middle}. Subdivide the \(O(X^{1-\rho})\) step pieces
+of each translate of \(g_\downarrow\) into intervals of length at
+most \(H\). There are \(O(X/H+X^{1-\rho})=O(X/H)\) intervals.
+The relative interval errors sum to \(O_A(X/(\ph(W)(\log X)^A))\).
+Integrate over the translations defining \(g^\flat\) and multiply
+by \(\mu_*\). This gives the exact ordinary scalar models for
+the three sequences and their usual principal mass ratios.
+
+The sieve assembly of \cite[\S4]{Factorable} now applies to the
+nonnegative weight \(w^\flat\). Use \(z=X^{2/21}\), \(Y=X^{.310}\),
+\(w_*=X^{.245}\), \(D=X^{.477}\) and the original marked half-sum.
+Its normalized bracket is at least .002484541 by
+\cite[\S3]{Middle}. Every marked prime in the prime arm is
+placed in the outer factor, which exceeds \(Y\) in the bilinear
+split. The same unmarked signed coefficients bound the two
+ordered switches \(\Rtwo,\Rtwo'\).
+The loss \(O(X/z+w_*)\) is \(o(X^{1-B}/(\log X)^2)\).
+Since \(w^\flat\le gF\) and \(\int g^\flat\gg X\),
+this proves Theorem~\ref{t:main}.
+
+\begin{corollary}[A fixed physical interval]\label{c:local}
+Let \(J\) be any actual interval in the fixed bulk with
+\(|J|\asymp H=X^{.986}\). Keep the digit and gap data of
+Theorem~\ref{t:main}, put \(B<.0044\), and use
+\(.080,.936\) in place of \(.310,.780\) in \eqref{eq:groups}.
+Then
+\[
+ \sum_{\substack{p\in J,\ p\ {\rm prime}\\
+                  p\equiv r\ (W),\ \Omega(N-p)\le2}} F(p)
+       \gg \frac{HX^{-B}}{\ph(W)(\log X)^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Keep the same periodic minorants on the unaltered \(J\).
+The spectral argument gives \eqref{eq:mu} and places every nonzero
+frequency in the first band of \cite[Theorem~1]{Local} at
+\(r=.986,\delta=.0044\). The local signed error is
+\(H X^{-.0044+o(1)}\), with no real-line smoothing factor for \(J\).
+The zero coefficient uses the ordinary model on this actual interval
+for all three arms. The same positive bracket proves the lower bound.
+The interval can in particular lie in a prescribed intersection of
+actual upper quotient cells when that intersection has the indicated
+physical length.
+\end{proof}
+
+\section{Examples and limitations}
+
+\paragraph{Several macroscopic depths and fixed gaps.}
+The conclusion applies to any fixed number of coprime bases and
+any fixed number of blocks per base. One may allocate the blocks into
+a finite list of strictly separated subintervals of \((.310,.780)\).
+If a group lies in \([d,d+\eta]\) in start and end exponents, then
+\(E(C)\le d+(m+1)\eta\). The intervals can be chosen narrow enough
+to satisfy \eqref{eq:groups}, with a positive width for each block.
+
+For example, each row of the following table gives two starting
+exponents in a base, first in one group and then in the next.
+Every block width exponent is .0004.
+\[
+ \begin{array}{c|cc|cc}
+ q_i &\multicolumn{2}{c|}{C_1}&\multicolumn{2}{c}{C_2}\\
+ \hline
+ 2   & .3460&.3464&.6250&.6740\\
+ 3   & .3462&.3480&.6500&.6510\\
+ 25  & .3459&.3470&.6285&.6290
+ \end{array}
+\]
+At the repeated first-base endpoint .3464 take the second start
+four binary digits above the actual end of the first block.
+Take \(\gamma=.4\) and choose any available thick true borrow
+branch at each block. Here \(B=.0048\), \(E(C_1)=.3504\), and
+\(E(C_2)=.6767\). Every word on the prime side and the compatible
+reflected words in the chosen branches occur in Chen representations
+for all sufficiently large even targets. The example includes a
+composite base, interlaced depths and both fixed and growing gaps.
+Using widths .00035 and moving the second binary start of \(C_1\)
+to the corresponding endpoint plus four digits also gives
+Corollary~\ref{c:local} with twelve blocks and \(B=.0042\).
+
+\paragraph{Size of a combined harmonic.}
+Consider one word in each of at least two bases in a single group,
+and choose the index \(i_0\) of earliest start. For all other
+indices take \(O(K_i)\) small nonnegative harmonics. The pigeonhole
+principle applied to the fractional parts of their contributions
+multiplied by \(P_{i_0}\) gives a nonzero difference vector whose
+distance to an integer is \(O(\prod_{i\ne i_0} K_i^{-1})\).
+The integer can be removed by the harmonic \(k_{i_0}\), with
+\(|k_{i_0}|\le K_{i_0}/4\) if the tested boxes were small enough.
+This uses \(P_{i_0}K_i/P_i\ll K_{i_0}\).
+All chosen harmonics have magnitude at most \(K_i/4\) and
+correspond to nonzero Fourier coefficients of the true interval
+strips. Indeed the length of a strip is at most \(T_i\), so the
+finite geometric numerator for such a nonzero harmonic cannot
+vanish. The coprime periods make the resulting frequency nonzero.
+It has size
+\[
+           O\left(X^{-(\min_i a_i+\sum_i\beta_i)}\right).
+\]
+Thus the width term of \eqref{eq:profile} is already attained,
+up to the subspace-theorem power loss, by true masks with one
+word in each base.
+
+\paragraph{Local thickness without compatibility.}
+Fix any integer gap \(G\ge1\). Let \(n\) be a large odd integer,
+\(X=N=2^{10n}+2^{5n-2}\), and \(P=2^{5n}\).
+Take \(w=\max(2,\lfloor n/400\rfloor)\) binary digits in each block.
+The first block ends at depth \(5n\), and its largest word forces
+the residue modulo \(P\) into \([3P/4,P)\).
+Choose its own thick borrow branch. Take a later block starting
+at depth \(5n+G\) with word zero, and use the complete borrow-zero branch
+\([0,P/4+1)\) in that cell. Each constraint individually has
+positive mass in the same physical bulk, even on \(x\equiv1\bmod6\),
+and the second branch has a fixed positive fraction of its cell.
+But every point in that branch has residue modulo \(P\le P/4\).
+Hence the joint integer support is empty.
+This illustrates the need for a compatibility or mass condition
+if the gap is small relative to the chosen strip fractions.
+The two width exponents are .00025 and both blocks lie inside
+the spectral depth band of Theorem~\ref{t:main}.
+
+Nath's primary missing-digit result \cite{Nath} uses the
+square-modulus estimate for a restriction in one base.
+M\"ullner and Shubin discuss simultaneous digit-sum residues on
+the same prime in several bases \cite{MS}.
+The depth inequalities here concern prescribed blocks with two
+physical summands and both true switched products.
+
+\begin{thebibliography}{9}
+\bibitem{Nath}
+K. Nath, Primes with a missing digit: distribution in arithmetic
+progressions and an application in sieve theory,
+\emph{J. Lond. Math. Soc.} \textbf{109} (2024), e12837.
+Lemma numbers refer to \href{https://arxiv.org/abs/2108.09212}{arXiv:2108.09212}.
+
+\bibitem{Schlickewei}
+H. P. Schlickewei, Die \(p\)-adische Verallgemeinerung des Satzes
+von Thue--Siegel--Roth--Schmidt,
+\emph{Acta Arith.} \textbf{31} (1976), 389--398.
+\href{https://doi.org/10.4064/aa-31-4-389-398}{DOI}.
+
+\bibitem{MS}
+C. M\"ullner and A. Shubin, \emph{Primes in several bases},
+CIRM talk, 2025.
+\href{https://www.cirm-math.fr/RepOrga/3213/Slides/Shubin-slides_8.pdf#page=21}
+{Slides, p.~21}.
+
+\bibitem{Short}
+Z. Shen, \emph{Short Chen switches and conditional Fourier estimates
+on the actual rows}, Article IV research record, v200, 2026.
+
+\bibitem{Middle}
+Z. Shen, \emph{Additive middle-digit conditions in short Chen windows},
+Article IV research record, v204, 2026.
+
+\bibitem{Comparable}
+Z. Shen, \emph{Comparable radix words in short Chen windows},
+Article IV research record, v215, 2026.
+
+\bibitem{Factorable}
+Z. Shen, \emph{Chen representations with binary and ternary words at
+comparable depths}, Article IV research record, v282, 2026.
+
+\bibitem{Local}
+Z. Shen, \emph{Localized Chen estimates for words at separated depths},
+Article IV research record, v283, 2026.
+\end{thebibliography}
+\end{document}

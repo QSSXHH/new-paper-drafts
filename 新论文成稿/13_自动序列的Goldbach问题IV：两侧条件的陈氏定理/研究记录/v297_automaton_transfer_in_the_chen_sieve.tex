@@ -1,0 +1,706 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calN}{\mathfrak N}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Synchronizing digit readers in the signed Chen sieve}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer exact sums of integer outputs from synchronizing readers
+of the binary words of \(x,N-x\) to all three original signed Chen
+forms on bulk intervals of length \(N^{.9735}\). The readers operate
+from depth \(.020\log_2N\) to \(\beta\log_2N\) for any fixed
+\(.020<\beta<.9735\), with their actual
+states and borrows. A finite boundary record can be prescribed.
+The Fourier argument keeps the exact state on reset-rich inputs
+and bounds the remaining mass by independent tile exceptions.
+A same-exit path criterion also gives a uniform joint local limit
+with prescribed states. For a density-one set of even targets
+this yields Chen representations with two central exact run-parity
+occupancies and a specified actual interior state.
+\end{abstract}
+
+\section{Readers and the original signed forms}
+
+Write \(X=N\) for the even target, \(K=\log_2 X\), \(L=\log X\).
+Fix \(.020<\beta<r=.9735\) and put
+\(u=\lceil .020K\rceil,\ v=\lfloor\beta K\rfloor\).
+At position \(j\) the target bit is \(t_j\), the raw bit is \(x_j\),
+and the reflected bit \(y_j\) and borrow \(b_{j+1}\) satisfy
+\[
+                x_j+y_j+b_j=t_j+2b_{j+1},\qquad b_j,b_{j+1}\in\{0,1\}.
+\]
+A joint state \(s\) records \(b_j\) and a fixed finite internal
+state. Its deterministic transition may use \(t_j,x_j,y_j,s\).
+A bounded integer vector reward at that step may use the same
+data and the new state. The reward tables may vary with position and
+target. The finite transition rule is fixed. Start the internal
+state at a prescribed value at \(u\), with the genuine entering
+borrow. Every reader here runs from low to high.
+
+Assume there is a fixed integer \(b_*>0\) such that every
+target word of length \(b_*\) admits a raw word sending every
+allowed joint entry state to one joint exit. We use all possible
+entry borrow and internal states, with the resulting state space
+closed under transitions. This condition includes any fixed
+collection of individually synchronizing readers on the two
+legs. Indeed use one digit different from the target digit
+to make the borrow common. Then concatenate reset words for
+the raw-leg readers. With the current borrow common,
+choose the raw digits to give reset words to the other readers
+in turn. Every merged state remains merged. The same condition
+holds after exchanging the two legs, with a one-digit longer
+reset if needed. The displayed borrow identity is symmetric.
+After making the borrow common with one input digit of the
+new raw leg, choose that leg's remaining digits to deliver
+the original raw reset word.
+
+Let \(S\) denote the total score in \([u,v)\) and \(E\) a record
+of the states at a fixed number of cuts there. We also allow
+a fixed number of actual bits or borrows in \(E\).
+Cut positions may depend on \(N\).
+The model is uniform odd \(x\bmod 2^v\), with \(y=N-x\bmod 2^v\).
+
+Use the original forms of \cite[Section 1]{cut}, denoted by
+\(\mathcal T_f\). The prime arm is on a bulk \(J\) of length
+\(\asymp H=X^{.9735}\), the switched arms are on \(N-J\)
+with the ordered conditions
+\[
+ z\le p_1<Y_0\le p_2\le p_3,\qquad
+ Y_0\le p_1\le p_2\le p_3,\qquad z=X^{.0915},\quad Y_0=X^{.303}.
+\]
+The level is \(D=X^{.4732}\). Keep the original squarefree
+factorable weights, coprime to \(NW\), and the congruence
+\(n\equiv N\bmod d\). Here \(W\) is fixed squarefree with \(6\mid W\),
+and \(a_0\bmod W\) is strict, namely \((a_0(N-a_0),W)=1\).
+The fixed class for \(n\) is \(a_0\) on the prime arm and
+\(N-a_0\) on the switches. The phase \(w\) is evaluated at
+\(n\) or \(N-n\) respectively.
+
+\begin{theorem}\label{th:transfer}
+Let \(w(x)=F(S(x),E(x))\), with \(|F|\le1\), and let \(\mu\)
+be its exact odd model mean. Then for every fixed \(A>0\),
+\[
+                         \mathcal T_f(w-\mu)\ll_A H L^{-A}
+\]
+on all three arms, uniformly in the described data.
+If \(w\ge0\) and \(\mu\gg L^{-C}\) for a fixed \(C\), there are
+\(\gg_C H\mu/(\varphi(W)L^2)\) weighted representations \(p+P_2=N\)
+in the given \(J\) and strict class.
+\end{theorem}
+
+The reset condition is distinct from fixed memory. For instance,
+the reader that resets to zero on \(0\) and toggles on \(1\)
+outputs the parity of the complete current run of ones. The last
+\(R\) digits can all be ones for any fixed \(R\), with the two
+possible current outputs.
+
+\section{Near-unit rows and exact truncated Fourier mass}\label{sec:inverse}
+
+For a target tile of length \(h\) and entry \(s\), write \(S_s(x)\)
+and \(s'(x)\) for its score and exit on the input \(0\le x<2^h\).
+For a scalar function \(g\) on words of length \(h\), define
+\[
+ \calA_\lambda(g)=\sum_{a\bmod 2^h}
+       \left|2^{-h}\sum_{x<2^h}g(x)\e(-(a+\lambda)x/2^h)\right|,
+    \qquad \lambda\in[0,1].
+\]
+The shifted row norm is the maximum over entries and shifts
+of the sum of the \(\calA_\lambda\) norms over exits.
+For products of tile matrices this norm submultiplies, by
+splitting the Fourier index across the low and high tiles and
+summing over their common state as in \cite[Section 2]{finite}.
+An arbitrary bounded transition on a tile has row norm
+\(O(2^{h/2})\). A specified low-digit cylinder has ordinary
+Fourier one-norm one.
+
+Fix \(k\ge2\). For the cyclic cube of order \(k\), retain the
+addition carries for \(x+\omega\cdot\mathbf h\) and the joint
+reader state of each of the \(2^k\) vertices. This gives the
+open cube row norm \(\calN_k\) of \cite[Section 2]{finite}.
+It is the maximal absolute row sum of the cube transition
+matrix with alternating score phase \(\e(\theta\cdot S)\).
+Each input has weight \(2^{-(k+1)h}\), and the row norms
+submultiply and are at most one. From the prescribed common
+initial state and zero addition carries they bound the
+\(2^k\)-th power of the cyclic \(U^k\) norm with any
+terminal weight bounded by one.
+
+\begin{lemma}\label{lem:tile}
+For fixed \(k\), reader, dimension and reward bound there
+are \(c,C>0\), and for each \(h\) a threshold \(\eta_h>0\)
+depending only on these data, with the following property.
+For every \(1\le m<h/3\) and sufficiently large \(h\)
+there is a good set \(A_h\) depending only on the raw tile
+word and its target, such that
+\[
+  2^{-h}|A_h^c|\ll e^{-cm},\qquad
+  \calN_k\ge 1-\eta_h \ \Longrightarrow\
+  \calA\bigl(\mathbf1_{A_h}\e(\theta S)\bigr)
+                    \ll (h+1)^C 2^{2m}.
+\]
+Here \(\calA\) on a tile is the shifted row norm, retaining
+the exact exit state.
+\end{lemma}
+
+\begin{proof}
+Fix a constant prefix length \(c_*\), depending on \(k,b_*\).
+First take all cube input digits zero long enough to clear
+the addition carries. Next use zero increments and the
+common base word which resets all joint states for that
+target portion. At the end of this prefix every vertex
+has the same reference state and zero addition carry.
+The prefix fits in \(c_*\) positions and can use exactly
+that length by fixed extra digits. Its actual choice may
+depend on the target, as allowed by the reset hypothesis.
+
+Require a resetting word in each of the first and last
+\(m\) positions of the tail after that prefix. Specifically,
+each of these parts is scanned on disjoint \(b_*\)-blocks
+and is good if at least one chosen resetting input for
+its actual target block occurs. This predicate makes no
+reference to either a phase angle or an entering state.
+The exceptional fraction is \(O(e^{-cm})\) because each
+disjoint search has success probability \(2^{-b_*}\) on
+a uniform raw tile. Fixed short tiles can be absorbed into
+a choice of constants.
+
+Suppose first that the maximal row has norm one.
+Let \(\Lambda\subset\Z^d\) be the lattice of differences
+of integer cube scores for pairs with the same exit in
+that particular row. Equality in the triangle inequality
+gives \(\theta\cdot\Lambda=0\bmod1\).
+Use the reference state just constructed for the tail.
+On any interval of tail inputs with specified last \(m\)
+bits in reading order, those bits are the most significant
+bits and thus define an integer interval. If they satisfy
+the suffix reset condition, the exit is constant on that
+interval. For \(x,x+1,\ldots,x+k\) in the interval, compare
+the tail cube with increments all one to the tail cube
+with increments all zero. The fixed prefix of the full
+cube is the same, and the tail cube additions do not wrap.
+The full exits agree, so
+\(\Delta^k S_{\rm ref}(x)\in\Lambda\) on the interval.
+
+The integer interpolation argument of
+\cite[Lemma 2]{finite} is recalled briefly. A nonzero
+maximal minor of lattice generators has size
+\(D_*\ll(h+1)^d\) and annihilates the torsion of the saturation
+modulo \(\Lambda\). The integer linear forms cutting out its
+span have coefficients \(O((h+1)^d)\).
+Their values on the score have vanishing \(k\)-th difference,
+hence are polynomials of degree \(<k\) on the interval.
+They are integer and bounded by \(O((h+1)^{d+1})\).
+A nonconstant such polynomial takes each value at most
+\(k-1\) times, so on longer intervals the forms are constant.
+The binomial formula for a shift by \(D_* k!\) now gives
+score differences in \(\Lambda\), using
+\(D_*\mid\binom{D_*k!}{j}\) for \(1\le j<k\).
+Thus the phase on each long interval is periodic with
+period at most \(O((h+1)^d)\). Sum short intervals
+by their points. The geometric series formula
+bounds the shifted Fourier one-norm by a polynomial
+in \(h\) per such interval. The rank-zero case uses
+\(D_*=1\). There are at most \(2^m\) suffix intervals.
+
+On each prefix-good tail cylinder (the low \(m\) bits fixed),
+every entering state merges with the reference before the
+end of that cylinder. On a fixed cylinder the two prefix
+scores differ by a constant and the exits of the entire
+tail agree. Split the reference estimate over at most
+\(2^m\) such cylinders, each of unshifted Fourier norm one,
+and restore the first \(c_*\) input bits by splitting into
+their \(2^{c_*}=O(1)\) actual cylinders. The reference reset
+prefix is used only for the difference identity. Each original
+prefix has its own score and tail entry state, and the cylinder
+comparison covers them all. The factor \(2^{-c_*}\) in a
+normalized coefficient is canceled by repetitions of the tail
+frequency on such a cylinder. This gives the claim for the
+exact row with the true individual exits.
+
+For a near-unit row, two same-exit inputs with score difference
+\(\ell\) give a norm deficit
+\(\gg 2^{-(k+1)h}\|\theta\cdot\ell\|_{\T}^2\).
+Choose independent generators and adjust the corresponding
+pivot coordinates of \(\theta\) so these evaluations are integral.
+Its move is \(O((h+1)^{d-1}\delta_h)\) where
+\(\delta_h\ll 2^{(k+1)h/2}\sqrt{\eta_h}\).
+Every generator at the adjusted angle has evaluation in
+\(D_*^{-1}\Z\), within \(O((h+1)^d\delta_h)\) of an integer.
+Take \(\eta_h=c_0(h+1)^{-4d-4}2^{-(k+2)h}\)
+with sufficiently small \(c_0\). Then all these evaluations
+are integral. Returning to the original angle costs
+\(O(2^{h/2}(h+1)\|\theta-\theta'\|)\) in shifted row norm by
+Parseval and the pointwise phase difference, also on the
+good set. This is bounded. The exact argument therefore
+proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:piece}
+Take a macroblock of length \(\asymp K\) and a fixed
+small Fourier budget \(\epsilon>0\). Choose a fixed tile
+length \(h\) and positive constants \(\delta,c_\epsilon\)
+depending only on the budget and fixed data.
+At any angle, either the macroblock contains \(\gg K\)
+disjoint contracting tiles for the open cube row norm,
+or its exact phase transition can be replaced by a
+bounded transition of shifted row norm \(O(X^\epsilon)\).
+In the latter case the replacement is exact for every
+entry and exit except on a raw-word set of fraction
+\(O(X^{-c_\epsilon})\).
+\end{lemma}
+
+\begin{proof}
+For concreteness split the budget into three small parts.
+Choose a small fixed \(m/h\), then take \(h\) sufficiently
+large with \(m=\lfloor \gamma h\rfloor\), so
+\((h+1)^C 2^{2m}\le 2^{\epsilon h/4}\) and the exceptional
+probability \(p\ll e^{-cm}\) is arbitrarily small.
+Use fixed-length disjoint tiles, with a bounded remainder.
+A contracting tile has \(\calN_k<1-\eta_h\).
+If at least a fixed small fraction \(\delta\) of the
+tiles contract, their product saves a power of \(X\).
+
+Otherwise keep those few tiles without modification.
+Split each remaining transition into its good and bad
+pieces on \(A_h\) and \(A_h^c\). Expand the matrix product
+but keep only terms with at most \(\delta\) times the number
+of tiles in the bad choice. On a given raw word only one
+of these terms can occur, for any entry. The truncated
+transition is bounded and exact unless too many good-set
+failures occur. The events depend on disjoint raw tiles,
+so the exception has probability \(e^{-c'K}\) when \(h\)
+was chosen with \(p\) sufficiently small for \(\delta\).
+This follows, for example, by summing the binomial
+upper bound. The crude row norm for each of the bad and
+contracting tiles is \(O(2^{h/2})\), while the good norm is
+at most \(2^{\epsilon h/4}\). The choice count is at most
+\(2^{O(K/h)}\). Take \(\delta\) small against \(\epsilon\),
+then \(h\) large for the probability and the choice count.
+The sum of these norm bounds is \(O(X^\epsilon)\).
+\end{proof}
+
+A periodic error supported on a raw-word set of model
+fraction \(p\) may be charged directly in the original
+forms. Each integer's absolute coefficient is bounded
+by \(\tau(N-n)^{O(1)}\). By the short divisor moment used
+in \cite[Section 4]{short} and Cauchy--Schwarz, the cost is
+\begin{equation}\label{eq:periodicerror}
+       \ll H L^{O(1)}(p+2^v/H)^{1/2}.
+\end{equation}
+The same claim holds for subwords, for their true reflection,
+and for the fixed strict guard. Indeed the exceptional count is
+\(O(Hp+2^v)\) on the bulk interval before imposing the guard.
+The denominator \(2^v/H\le X^{-.0135}\) permits all the
+power-small periodic replacements below.
+
+\section{Reader states on the actual Chen rows}\label{sec:rows}
+
+We give the extension of the fixed-cut arithmetic in
+\cite[Sections 2--4]{cut} and \cite[Section 3]{short}.
+The arithmetic parameters, moduli, order separations and
+all physical endpoints are identical. At any fixed upper
+cut \(j\le v\), the original argument retains a collar of
+fixed positive width in units of \(K\), with only a fixed
+number of lower deletion steps. The degree of the final
+cube can be taken from a fixed finite set. We require a
+power saving of the collar open cube norm at a fixed order
+at least these degrees. The following changes treat the
+joint states.
+
+Write \(a\) for the lower edge of a deletion block and \(d\)
+for its upper edge. In the high-cut argument of \cite{cut}
+the increment in each original form is an integer multiple
+of \(2^d\) plus \(O(2^a X^{-\zeta})\) with fixed \(\zeta>0\).
+In the low-cut two-form argument it is a multiple of
+\(2^d\) plus \(O(2^{a+\rho-\sigma})\) where
+\((\sigma-\rho)/K\) has a positive lower bound after retuning
+the widths as in \cite[Section 3]{short}.
+The first exact shifts require no extra guard.
+The one-form argument has the same deletion property
+\cite[Sections 3 and 5]{type}.
+Fix \(\ell=\lfloor \xi K\rfloor\) with \(\xi>0\) small
+against these margins. In each pair of opposite cube
+vertices, avoid the actual raw and reflected endpoints of
+mesh \(2^{\max(u,a-\ell)}\).
+On the resulting good vertices the relevant raw input digits
+in the entire extended block agree. When \(a-\ell\ge u\),
+require a joint reset in the length-\(\ell\) input just
+before \(a\). Both vertices then have the same complete
+state at \(a\), including the borrow. If this interval
+reaches \(u\), retain all inputs from \(u\)
+and keep the branch entering \(u\) by the true borrow
+endpoints. This gives exact cancellation of the
+lower rewards, with their actual states.
+
+For an affine form with slope \(\alpha\) in a reference
+counter of length \(B_*\), a missing reset in a collar
+ending at depth \(a\) costs at most
+\begin{equation}\label{eq:strip}
+       O(e^{-c\ell})+O(2^\ell D_{B_*}(\alpha/2^a)).
+\end{equation}
+Its Haar fraction follows by testing disjoint resetting
+blocks. The bad words are a union of at most \(2^\ell\)
+integer-grid intervals modulo \(2^a\).
+This bound is uniform in the starting point, in another
+vertex's offset, and after reflection of the raw orientation.
+The endpoint strips grow by at most a factor \(2^\ell\).
+All these errors are power small on the same positive
+envelopes by the one-coordinate discrepancy in the
+respective fixed-cut proof.
+
+For the high cuts of \cite{cut}, condition on the actual
+paired CRT row and the physical subdivision of its first
+product, preserving the full original difference range.
+On the true subdivision the reciprocal replacement has
+error \(O(1+X^{.94697})\) and the retained start \(s\) has
+\(s/K\ge .946984+o(1)\). Require the guard at \(s-\ell\)
+and a reset in \([s-\ell,s)\) on the replaced copy.
+Then the upper entry state and every upper reward in
+the replacement are exact. The cost is \eqref{eq:strip},
+the coordinate discrepancy of \cite[(8)]{cut}, and the
+new strip width \(O(X^{.94697}2^{-s+\ell})\).
+The bounded error is paid on the actual clipped physical
+row before completion, just as in that proof.
+When rounding the final digit directions to multiples
+of \(2^s\), use the same guard and reset test on each
+of the four first-difference faces. The exact uniform
+top residues selected in \cite[Lemma 3]{cut} are unchanged.
+In the low-cut argument and on the single-form prime
+Type I terms put this last guard at their own retained
+start. The old physical and floor errors again only
+gain a factor \(O(2^\ell)\).
+
+Here are the completion details for the varying histories.
+On a lower fractional circle at the retained start,
+the top \(\ell\) lower bits, after the first shift and
+the reciprocal shift where applicable, have \(O(2^\ell)\)
+thresholds. On the reset set they determine the true
+entry states. If the retained start is within \(\ell\)
+of \(u\), the finite initial state and the entering
+borrow instead determine the true entry from the whole
+short lower prefix, with \(O(2^\ell)\) thresholds as
+well. If the retained start precedes \(u\), propagate
+only the borrow until the described initial state is
+set at \(u\). For a fractional bin count \(2^\gamma\)
+from the original proof, remove all bins meeting one
+of the new thresholds. On each coordinate the added
+cost is \(O(2^\ell(2^{-\gamma}+D_{B_*}))\).
+On remaining bins the now fixed entry states add only
+a constant number of choices. The interval and
+rectangle counts for the original first-shift floor
+and reciprocal translation stay unchanged. In particular
+no discrepancy conditioned on a fixed automaton state
+is required. Enlarge the nonnegative completed cube
+over the finite state choices exactly as for the fixed
+histories in the cited proofs. Keep the actual terminal
+test on the resulting complete top word.
+
+The old completion sizes and valuation cutoffs are
+chosen against the given collar cube saving first.
+Then choose \(\xi\) sufficiently small so \(2^\ell\)
+fits all the strict powers, including \(2^\gamma\).
+The widths and cube orders of the two overlapping
+ranges of cuts in \cite{cut} were fixed before the
+size of the saving, so the available collar width
+is unchanged. Formula \eqref{eq:strip} gives a fixed
+positive saving once \(\xi\) is chosen. We obtain the
+same fixed-cut conclusion as \cite[Proposition 4]{cut}
+and its low-cut analogue, with arbitrary external
+real linear twist and with the true joint reader
+in the retained collar.
+
+For fixed \(\beta>.960\) use the retuned arithmetic of
+\cite[Sections 3--4]{depth} in place of the original high
+and low cutoffs. With \(\Delta_\beta=r-\beta\) and
+\(\chi=\min(.00006,\Delta_\beta/16)\), its cut is
+\((.947-\chi/2)K\). The upper subdivision reduces the
+reciprocal error to \(O(1+X^{.947-\chi})\) and its collar
+starts at or above \((.947-\chi/2-\rho_0)K+O(1)\),
+where \(\rho_0<\chi/8\). Use the reset strip at
+depth \(s-\ell\) after the true lower cube cancellation
+in that proof. Its positive margin is \(\chi/2-\rho_0\)
+before choosing \(\xi\). Both mixed-orbit and reciprocal
+discrepancies save fixed powers there. The prime Type I
+reference length has exponent
+\(\min(.0003,\Delta_\beta)-o(1)>0\), and the old two-slope
+lower cuts retain their margin at the new cutoff.
+The same reset and bin choices thus work for every fixed
+\(\beta<r\). If \(\beta\le .960\) one may apply the preceding
+proof as stated up to depth \(\beta K\).
+
+\begin{proof}[Proof of Theorem~\ref{th:transfer}]
+First take an angle of the score. Choose a fixed tiling
+of \([u,v)\) by macroblocks narrower than the smallest
+available collar. Use Lemma~\ref{lem:piece} from bottom to top
+as in \cite[Section 4]{finite}. For each block choose its
+Fourier budget smaller than the already determined
+arithmetic savings for every lower block, divided by the
+fixed number of blocks. Tile length and the contracting
+tile threshold are chosen after that budget. If a
+macroblock has enough contracting tiles, its open cube
+norm gives a fixed power, with the true seam state
+carried into the top word. It determines its own
+arithmetic saving. The construction uses a fixed cube
+order and fixed macro widths.
+
+If some block contracts in this sense, cut at the top of
+the highest such block. Each higher block is replaced
+by its bounded low-norm approximation from
+Lemma~\ref{lem:piece}. Formula \eqref{eq:periodicerror} pays
+the replacement, including the maximum over seam states
+because the exceptional sets are independent of those
+states. Expand over the finite genuine seam states.
+The upper additive coefficients become external twists
+for the lower comparison of this section. In the model the
+upper harmonics can contribute only if they descend to the
+cut period. The collar norm bounds these descended linear
+tests after conditioning below the collar. The accumulating
+shifted Fourier budgets are smaller than the arithmetic and
+model savings. Take the budgets small for both at each
+fixed stage.
+
+If no block contracts, the product approximation has
+\(\calA\ll X^\epsilon\) for an arbitrarily small fixed
+\(\epsilon>0\) chosen in the budgets, and remains bounded.
+Apply the true two-borrow-strip paste and bounded Fej\'er
+comparison of \cite[Sections 3--4]{short}. Every physical
+nonzero harmonic is in the regular or grouped slow range
+proved there, with the retuned wave split of
+\cite[Section 2]{depth} if \(\beta>.960\).
+The periodic error \(2^v/H\le X^{-(r-\beta)}\) uses
+the fixed gap. The comparison uses the exact odd model mean
+up to \(O(2^{-u})\), since the lengths of the lower borrow
+strips give the odd branch weights with this accuracy.
+The periodic errors are paid by \eqref{eq:periodicerror}.
+
+For clarity, the fixed record \(E\) is handled in both cases
+by its own short-prefix approximation. At a recorded cut,
+recompute the joint state from the last \(m_X=\lfloor\xi_E K\rfloor\)
+raw inputs using a fixed initial state. This agrees with
+the true state whenever that input has a joint reset.
+If the cut is closer than \(m_X\) to \(u\), use the actual
+prescribed state and borrow at \(u\) and all intervening inputs.
+The union of the exceptional events has fraction \(O(e^{-c m_X})\).
+By \eqref{eq:periodicerror} it can be paid before all expansions.
+Each approximating indicator is a union of
+\(O(2^{m_X})\) intervals on its local period, or such a test
+on each true lower branch if it reaches \(u\).
+It costs \(O(2^{m_X}L^{O(1)})\) shifted Fourier mass.
+Bits and literal borrow strips have the same bound.
+Take \(\xi_E\) after the minimum of the finitely many
+arithmetic and Fourier margins. Thus this finite family of
+record indicators may be inserted as external characters,
+or in the word Fourier budget in the all-small case.
+
+The comparison at each angle is uniform. Sum over the fixed
+number of possible records and invert each score angle.
+The possible integer scores number only \(O(L^d)\) in fixed
+dimension \(d\), so the arbitrary logarithmic savings are
+preserved. The ordinary input and positive original Chen
+bracket at the stated parameters are \cite[Sections 2 and 4]{short}.
+This gives the asserted relative lower bound.
+\end{proof}
+
+
+\section{Exact conditional counts from same-exit paths}\label{sec:local}
+
+Let \(n=v-u\) and \(\Sigma_n=\Var(S)/n\). Suppose the
+target word contains \(\gg n\) disjoint cells of bounded
+length with the following property. For each entering
+state, the differences between the scores of raw words
+with the same exit generate \(\Z^d\). The exit can vary
+between pairs. The joint reset hypothesis is as before.
+
+\begin{theorem}\label{th:local}
+Under these conditions the eigenvalues of \(\Sigma_n\) lie
+in a fixed compact subinterval of \((0,\infty)\).
+For every integer \(\mathbf k\in\Z^d\) and every test
+\(\Psi(E)\) bounded by one, uniformly in the model data,
+\begin{equation}\label{eq:llt}
+\begin{split}
+ \E[\Psi(E)\mathbf1_{\{S=\mathbf k\}}]
+  &=
+ \frac{\E\Psi(E)}
+      {(2\pi n)^{d/2}\sqrt{\det\Sigma_n}}\,
+ \exp\!\left(-\frac{(\mathbf k-\E S)^{t}
+                \Sigma_n^{-1}(\mathbf k-\E S)}{2n}\right)
+       +o(n^{-d/2}).
+\end{split}
+\end{equation}
+A fixed record event of probability \(\gg1\) can therefore
+accompany any central exact site
+\(|\mathbf k-\E S|\le A\sqrt n\) for fixed \(A\).
+\end{theorem}
+
+\begin{proof}
+The raw digits are independent fair bits and independent of
+the entering borrow. For \(\vartheta\in[-\pi,\pi]^d\), the
+one-step state matrix has entries given by the average of
+\(\exp(i\vartheta\cdot R)\) with its actual next state, where
+\(R\) is the step reward. Its absolute row norm is at most one.
+In a certified cell, group two raw words with the same exit
+before taking the triangle inequality. The row loses at least
+\(c|1-\exp(i\vartheta\cdot\ell)|^2\) for their score difference
+\(\ell\), since the cell lengths are bounded. The finite
+difference lists generate \(\Z^d\), so they have no common
+annihilator except zero in the torus. Near zero they span
+\(\mathbb R^d\). Compactness away from zero gives a row bound
+\(1-c|\vartheta|^2\) after decreasing \(c\), uniformly in the
+finite set of possible bounded integer score lists. At a
+record time insert a state or transition indicator of norm
+at most one. Drop \(O(1)\) cells touched by recorded positions.
+Expanding the bounded test over its finite set of records gives
+\begin{equation}\label{eq:tail}
+       |\E[\Psi(E)\exp(i\vartheta\cdot S)]|
+                         \ll \exp(-c n|\vartheta|^2).
+\end{equation}
+In the unweighted case the constant can be one.
+Taking \(\vartheta\to0\) there shows
+\(\Var(S)\succeq 2c n I\), by the second-order expansion
+of the modulus of the characteristic function.
+
+Two different starts with the same later raw digits fail to
+coalesce in \(r\) steps with probability \(O(e^{-c' r})\).
+This follows from the chosen resetting inputs on disjoint
+parts of that suffix. Recomputing a later reward from a
+fixed state just after an early reward makes the later
+reward independent of the earlier one, with error bounded
+by the coalescence failure. Thus individual reward
+covariances are \(O(e^{-c'|i-j|})\), and the variance of
+the score on any position set \(B\) is \(O(|B|)\).
+
+Split the word into chunks of length \(\lceil n^{1/3}\rceil\).
+Use the first \(\lceil C\log n\rceil\) inputs of each chunk
+to reset a calculation from a fixed state. Keep the later
+scores in the chunk. Remove also every chunk meeting a
+recorded position or the \(\lceil C\log n\rceil\) inputs
+immediately before its cut. The latter removes only
+\(O(n^{1/3})\) further positions for the fixed number of marks.
+The approximating retained chunks are independent and agree
+with the original scores on those positions except with
+probability \(O(n^{-3})\), for sufficiently large fixed \(C\).
+The centered omitted score has variance
+\(O(n^{2/3}\log n)=o(n)\). The two centered totals differ
+by \(o(\sqrt n)\) in \(L^2\) and their rescaled covariances
+differ by \(o(1)\).
+
+Recompute the record using the reserved short raw prefixes,
+or use the true starting state and borrow when a cut is
+within that length of the word start. Include the recorded
+step for a digit or transition test. The approximating
+record depends on no retained chunk input, is independent
+of their scores, and has chance \(O(n^{-3})\) of disagreement.
+A centered chunk score has magnitude \(O(n^{1/3})\), so
+the sum of its third absolute moments over chunks is
+\(O(n^{1/3})\) times the total variance, hence \(O(n^{4/3})\).
+Taylor expansion of the product of their characteristic
+functions now gives, uniformly on bounded \(t\)-sets,
+\[
+ \E[\Psi(E)\exp(i\,t\cdot(S-\E S)/\sqrt n)]
+      =\E\Psi(E)\exp(-t^{t}\Sigma_n t/2)+o(1).
+\]
+Use \eqref{eq:tail} with \(\vartheta=t/\sqrt n\) to dominate
+the expanded integration region by an integrable Gaussian.
+The moving Gaussian on the right is uniformly integrable
+by the covariance bounds. Fourier inversion yields
+\eqref{eq:llt}, uniformly in the site because its inversion
+factor has modulus one.
+\end{proof}
+
+\begin{corollary}\label{cor:toggles}
+For a density-one set of even targets there is a cut of the
+whole word where the joint state can be prescribed as
+\((0,0,0)\) while prescribing both central exact run-parity
+occupancies. There are \(\gg_A H/(\varphi(W)L^3)\)
+such Chen representations in each given bulk \(J\) and strict
+class for sites within \(A\sqrt{v-u}\) of the exact model mean.
+\end{corollary}
+
+\begin{proof}
+Use two readers that reset on \(0\) and toggle on \(1\).
+The first reads \(x\), the second the bitwise complement
+of \(N-x\). Reward their new states, so the joint state
+is \((b,s_1,s_2)\). For the low-to-high target word \(010101\)
+the following raw paths have the stated differences from
+every entry, as in \cite[Section 5]{gauss}.
+\[
+\begin{array}{c|c|c}
+\text{raw word pair}&\text{common exit within the pair}
+                  &\text{score of second minus first}\\ \hline
+000000,\ 000100 &(0,0,0)&(1,0)\\
+011101,\ 011111 &(1,1,0)&(0,1)
+\end{array}
+\]
+On each dyadic interval of even targets, the fixed disjoint
+aligned six-bit cells strictly inside the common word window
+have independent uniform target words. The probability of
+\(010101\) is \(1/64\) per cell, so all but a fraction
+exponentially small in \(K\) have a positive proportional
+number of certified cells. Record the state just after the
+highest such cell. The path \(000000\) forces the prescribed
+state from every entry, so the event has probability
+at least \(2^{-6}\). Theorem~\ref{th:local} gives mass
+\(\gg_A n^{-1}\) for each central exact pair with that
+record. Apply Theorem~\ref{th:transfer}.
+\end{proof}
+
+Drmota, Mauduit and Rivat obtain central exact sum-of-digits
+asymptotics for primes \cite{dmr}. M\"ullner proves a prime
+number theorem for outputs of a fixed strongly connected
+automatic reader under its stated leading-zero condition
+\cite{mull}. Spiegelhofer's shift and floor method gives
+a level of distribution for Thue--Morse \cite{spi}.
+Menon's power \(U^s\) estimate concerns primes with a
+fixed digit-sum residue. His Theorem 1.4 assumes pairwise
+linearly independent linear parts, whereas the coefficients
+of \(x,N-x\) are \(1,-1\) \cite{menon}.
+Here the finite reader can have position-dependent integer
+rewards coupled by the target's actual borrow, on both
+original switched forms and the prime form. The same-exit
+argument supplies exact sites and finite records for this
+common physical word.
+
+\begin{thebibliography}{10}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{cut} Z. Shen, \emph{Continuous digit words on shorter
+Chen sieve intervals}, Article IV research record, v296.
+\bibitem{depth} Z. Shen, \emph{The sharp digital depth of short
+Chen windows}, Article IV research record, v297.
+\bibitem{short} Z. Shen, \emph{Shorter physical windows in the
+signed Chen sieve}, Article IV research record, v293.
+\bibitem{finite} Z. Shen, \emph{Finite-memory digit tests in the
+signed Chen sieve}, Article IV research record, v292.
+\bibitem{type} Z. Shen, \emph{Reflected binary phases in the prime
+Type I terms at the Chen level}, Article IV research record, v290.
+\bibitem{gauss} Z. Shen, \emph{Gaussian laws for reflected
+synchronizing automata}, Article IV research record, v287.
+\bibitem{dmr} M. Drmota, C. Mauduit and J. Rivat, \emph{Primes
+with an average sum of digits}, Compos. Math. \textbf{145} (2009),
+271--292. \href{https://doi.org/10.1112/S0010437X08003898}{DOI}.
+\bibitem{mull} C. M\"ullner, \emph{Automatic sequences fulfill the
+Sarnak conjecture}, Duke Math. J. \textbf{166} (2017), 3219--3290.
+\href{https://arxiv.org/abs/1602.03042}{arXiv:1602.03042}.
+\bibitem{spi} L. Spiegelhofer, \emph{The level of distribution
+of the Thue--Morse sequence}, Compos. Math. \textbf{156} (2020),
+2560--2587. \href{https://doi.org/10.1112/S0010437X20007563}{DOI}.
+\bibitem{menon} S. Menon, \emph{Gowers uniformity of primes with
+sum-of-digits restrictions}, 2026.
+\href{https://arxiv.org/html/2611.37382v1#Thmtheorem1.4}{arXiv:2611.37382}.
+\end{thebibliography}
+\end{document}

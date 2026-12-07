@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Short Chen switches at the curvature scale\\
+A positive-square obstruction and a signed upper-word comparison}
+\author{}
+\date{v293 research note, 6 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Setting.}
+Let \(X=N\) be even and let \(J\) have length comparable to \(H\) in
+\([cX,(1-c)X]\), with \(0<c<1/2\) fixed. Fix a squarefree \(W\) with \(6\mid W\)
+and a class \(b_0\) such that \((b_0(N-b_0),W)=1\).
+The two original Chen switches have \(n=p_1p_2p_3\) in \(N-J\) and
+\(n\equiv N-b_0\pmod W\). Their supports are
+\[
+  \mathcal R_2:\quad X^{2/21}\le p_1<X^{.310}\le p_2\le p_3,\qquad
+  \mathcal R_2':\quad X^{.310}\le p_1\le p_2\le p_3 .
+\]
+At each supporting sieve modulus \(d\), keep \(n\equiv N\pmod d\) and
+\((d,WN)=1\). A test of the prime coordinate is evaluated at \(N-n\).
+The grouped switch variables are \((a,b)=(p_2,p_1p_3)\) and
+\((a,b)=(p_1,p_2p_3)\), respectively. All boxes below are within these
+original supports.
+
+Put \(P=2^{\lfloor\beta\log_2 X\rfloor}\). For \(AB\asymp X\), a physical
+rectangle has side lengths \(A_*\asymp H/B\) and \(B_*\asymp H/A\).
+The real paired CRT row is \(b=b_1+\mathfrak m j\).
+Write \(U\asymp A_*\), \(M\asymp\mathfrak m\). On splitting \(j\bmod t\)
+for any positive odd \(t\), the envelope period span is \(UtM/P\).
+The envelope row length is \(H/(AtM)\). Their product is
+\begin{equation}\label{eq:v293-lift-budget}
+ \frac{UtM}{P}\,\frac{H}{AtM}
+ \asymp \frac{H^2}{XP}.
+\end{equation}
+Hence requiring both quantities to exceed \(X^{\epsilon_1}\) and
+\(X^{\epsilon_2}\), respectively, at \(H=X^r\) requires
+\(\beta+\epsilon_1+\epsilon_2\le 2r-1+o(1)\).
+In particular, for the established word end \(\beta=.960\) one needs
+\(r>.980\) to get both margins by this argument. At \(r=.978\)
+the product budget is \(X^{-.004+o(1)}\). The old modulus and diagonal
+constraint \(r>.977\) is already satisfied there.
+These formulae track the split in v290 \cite[Section 2]{v290switch}
+and its fixed-top version \cite[the row counter split]{v290long}.
+
+\section{Positive row energy with actual primes}
+
+\begin{theorem}\label{thm:v293-true-switch-energy}
+Take \(.94<\beta<1\), \(H/P\to\infty\), \(H/X\to0\), and
+\(H^2/(XP)=O(1)\). In either original switch, inside every such bulk
+\(N-J\), there is a rectangle of the above side lengths with
+\[
+ \begin{array}{c|ccc}
+ &a&s&t\\ \hline
+ \mathcal R_2 &p_2\asymp X^{.340}&p_1\asymp X^{.100}&p_3\asymp X^{.560}\\
+ \mathcal R_2'&p_1\asymp X^{.320}&p_2\asymp X^{.330}&p_3\asymp X^{.350}
+ \end{array}
+ \qquad b=st .
+\]
+One may use \(d=1\), or any other fixed \(d\) coprime to \(WN\), and
+retain a single admissible unit class for each prime factor with their
+product in the required CRT class. Let \(\mathcal A,\mathcal B\)
+be the resulting prime and semiprime sets in the rectangle.
+Write its lower corners \(A_0,B_0\), its lengths \(a_*,b_*\), and put
+\(\Lambda_X=a_*b_*/P\). For a bounded Riemann-integrable \(f\) on \(\T\), set
+\(F(n)=f((N-n)/P)\). Then
+\begin{align}
+ &\E_{a,a'\in\mathcal A}
+       \left|\E_{b\in\mathcal B}F(ab)\overline{F(a'b)}\right|^2
+   = \sum_{h\in\Z}|\widehat f(h)|^4
+                 J(h\Lambda_X)+o(1),\label{eq:v293-energy}\\
+ &J(\lambda)=2\int_0^1(1-x)
+       \left|\frac{\sin(\pi\lambda x)}{\pi\lambda x}\right|^2dx,
+       \qquad J(0)=1 .\nonumber
+\end{align}
+The \(o(1)\) is uniform in the physical endpoints, admissible classes and
+bounded \(\Lambda_X\), for a fixed \(f\) and bounded \(d\).
+In particular, for \(f(t)=(-1)^{\lfloor 2\{t\}\rfloor}\), the test is
+the actual bit at position \(\log_2P-1\) of the reflected prime coordinate.
+It is allowed with every fixed memory in v292 \cite{v292}.
+One can assign the raw current bit at this position and zero reward
+everywhere else, then test the parity of the single score.
+The left side in \eqref{eq:v293-energy} tends to \(1/3\) if
+\(H^2/(XP)\to0\). It is bounded below by a positive constant if
+\(H\asymp\sqrt{XP}\). Both assertions remain lower bounds, up to \(o(1)\),
+after partitioning each true row and averaging the squared subrow
+means with their actual counting weights. The diagonals can be omitted.
+The same limit holds if \(\mathcal B\) is enlarged to the entire
+compatible integer progression in the rectangle.
+\end{theorem}
+
+\begin{proof}
+Choose \(A_0=\lfloor X^\alpha\rfloor\) with the indicated prime exponent,
+and choose \(B_0\) within one of the quotient of the central point of
+\(N-J\) by \(A_0\). The rounding error is \(O(A_0)=o(H)\).
+Take \(a_*,b_*\) to be small fixed multiples of \(H/B_0,H/A_0\),
+respectively. The whole rectangle lies in \(N-J\).
+Take \(s\) prime in \([X^\sigma,2X^\sigma]\) with the indicated exponent.
+For every such \(s\), cut the prime \(t\) by \(st\in[B_0,B_0+b_*)\).
+All ordering and size constraints hold with strict power margins and
+each \(b\) has a unique factorization of this kind.
+If \(q=Wd\), the congruences specify a unit class \(C\bmod q\).
+For example, use \(a,s\equiv1\pmod q,\ t\equiv C\pmod q\).
+All four products formed from two values of each variable meet the
+same true guard.
+
+Use the short-interval prime theorem in \cite[(2) and Theorem]{PPS}
+with fixed \(\theta=4/5\), which in particular applies to any fixed
+unit progression. Put \(\gamma=1-\alpha-\sigma\).
+On every fixed positive fraction of the \(a\)-interval, the preimages
+of a fixed circular arc of fixed positive length under
+\[
+ u_a=\frac{B_0(a-A_0)}P\bmod1
+\]
+have complete periods of length \(P/B_0\asymp X^{\alpha+\beta-1}\).
+The arc preimages have that size up to fixed constants. Since
+\(\alpha+\beta-1>4\alpha/5\), the prime theorem compares each complete
+preimage with its length times \((\varphi(q)\log A_0)^{-1}\) with
+relative \(o(1)\). At most two partial periods have total prime mass
+\(O(P/(B_0\varphi(q)\log X))\), by covering them by full periods.
+There are \(\asymp H/P\) periods on any fixed positive fraction of
+the interval.
+
+For each \(s\), make the same calculation on \(t\) with
+\[
+ v_b=\frac{A_0(b-B_0)}P\bmod1,\qquad b=st.
+\]
+The preimage periods have length \(P/(A_0s)\asymp X^{\gamma+\beta-1}\).
+Here \(\gamma+\beta-1>4\gamma/5\), uniformly in \(s\).
+The error is uniform, and summation over the primes \(s\) with the
+positive \(1/s\) factors keeps the same relative error, including
+the mass lost to the end periods. Applying the same prime theorem
+to \(s\) verifies that the sets have sizes
+\(\asymp a_*/\log X\) and \(\asymp b_*/(\log X)^2\), respectively,
+with constants for the fixed modulus.
+In these applications a microinterval longer than \(Z^{4/5}\) in a
+dyad of size \(Z\) is split into intervals of length at most \(Z^{4/5}\).
+The maximum in (2) of \cite{PPS} gives an additive error
+\(O((L+Z^{4/5})(\log Z)^{-A})\) on length \(L\).
+Prime powers and partial summation preserve the asserted comparison.
+
+Consequently the variables
+\[
+ \big((a-A_0)/a_*,u_a\big),\qquad
+ \big((b-B_0)/b_*,v_b\big)
+\]
+each converge to uniform measure on \([0,1]\times\T\); the rectangle
+gives independence between the two sets. Convergence on rectangles
+with intervals of fixed lengths is uniform in the arc endpoints.
+For the enlarged progression the same convergence follows by
+counting each microinterval of length \(\asymp P/A_0\) with
+error at most one after division by the fixed step \(q\).
+For four corners, put \(x=(a-A_0)/a_*\), \(y=(b-B_0)/b_*\).
+The exact argument of the first \(f\) is
+\[
+       c_X-u_a-v_b-\Lambda_Xxy\bmod1,
+       \qquad c_X=(N-A_0B_0)/P\bmod1 .
+\]
+The same identity holds on each corner. With bounded \(\Lambda_X\),
+the replacement by the product of Lebesgue measures gives \(o(1)\).
+One can first use continuous test functions and a finite grid in
+\(c_X,\Lambda_X\). For a bounded Riemann-integrable \(f\), continuous
+upper and lower approximations to its real and imaginary parts
+have arbitrarily small integral gap. Each corner has a uniform circle
+coordinate in the limiting calculation, so the sum of the four gaps
+controls this step, uniformly in \(c_X,\Lambda_X\).
+
+In the limit integrate first against the uniform \(v_b\).
+For fixed \(x,x',u_a,u_{a'}\) the row correlation becomes
+\[
+  \int_0^1 C_f\big(u_{a'}-u_a+\Lambda_X(x'-x)y\big)\,dy,
+  \qquad C_f(s)=\int_{\T}f(t)\overline{f(t-s)}\,dt.
+\]
+Its squared mean over \(u_a,u_{a'}\) is, by Parseval,
+\[
+ \sum_{h\in\Z}|\widehat f(h)|^4
+  \left|\int_0^1\e^{2\pi i h\Lambda_X(x'-x)y}\,dy\right|^2 .
+\]
+Integrating in \(x,x'\) gives \eqref{eq:v293-energy}.
+For the top bit, \(C_f(s)=1-4\dist(s,\Z)\), so
+\(\int_{\T}|C_f(s)|^2ds=1/3\).
+Also \(|\widehat f(1)|=2/\pi\), and integrating only over
+\(0<x<1/(2(1+|\lambda|))\) shows \(J(\lambda)\gg(1+|\lambda|)^{-1}\).
+This proves the stated positive lower bounds.
+For any row partition \(\mathcal B=\coprod_i\mathcal B_i\), the full
+row mean is the weighted mean of the subrow means with weights
+\(|\mathcal B_i|/|\mathcal B|\). Convexity of squared absolute value
+gives the asserted bound for every partition, and hence for any
+further average over odd counter steps. The two diagonal proportions
+are \(O(|\mathcal A|^{-1}+|\mathcal B|^{-1})=o(1)\).
+\end{proof}
+
+\begin{corollary}\label{cor:v293-curvature-lower-tail}
+Use the same construction of the genuine prime sets and the top-bit test.
+Assume
+\(H/P\to\infty\) and \(H/X\to0\), with arbitrary \(H^2/(XP)\).
+The positive row energy, also after any weighted row partition,
+is \(\gg (1+H^2/(XP))^{-1}\).
+\end{corollary}
+
+\begin{proof}
+For each \(a\) in the central half of its interval, restrict \(a'\)
+to \([a,a+c a_*/(1+\Lambda_X)]\) with a small absolute \(c>0\).
+Keep those whose \(u_{a'}-u_a\) has distance at most \(1/32\)
+from an integer. This interval has
+\(\asymp H/(P(1+\Lambda_X))\) rotation periods, a number tending to
+infinity by the two assumptions on \(H\). The microinterval
+comparison in the theorem therefore gives a proportion
+\(\gg(1+\Lambda_X)^{-1}\) of \(a'\). For \(c\le 1/32\) the true
+two top-bit arguments then differ by at most \(1/16\) on the circle
+for every \(b\) in the box. The phase \((N-ab)/P\) is uniformly
+distributed in \(b\) to \(o(1)\) on any fixed arc, by the same
+prime-in-short-interval argument with period \(P/(as)\) on \(t\).
+The top bits agree except on a set contained in two arcs of total
+length \(1/4\). The row correlation is therefore at least \(1/2-o(1)\)
+for this proportion of pairs. The positivity and partition assertion
+follow as above.
+\end{proof}
+
+The deterministic source of this example is the exact mixed difference
+\((a'-a)(b'-b)\). On every physical rectangle it is \(O(H^2/X)\);
+subdivision of the true row leaves this bound intact. In particular
+the opposing first pair of top frequencies, after factoring out its
+phase at one \(b\), has absolute row mean at least
+\(1-O((H^2/(XP))^2)\) whenever \(H^2/(XP)=o(1)\).
+The double average in Theorem~\ref{thm:v293-true-switch-energy} verifies
+the effect on many true prime pairs, with an actual finite-memory
+test. In the same example the single signed mean tends to zero,
+by integration in one circle variable. The square is a constraint
+on a proof which discards the relative starts before combining
+frequencies. The top-bit test has small shifted Fourier mass and can
+use the separate clause in v292. The sign of the sum at the original
+full sieve level lies outside this square calculation.
+
+\section{A signed comparison for arbitrary upper words}
+
+\begin{theorem}\label{thm:v293-signed-upper-band}
+Fix \(0<\nu<\beta<r<1\), \(H=X^r\), \(j=\lfloor\nu\log_2 X\rfloor\),
+\(Q=2^j\), and \(P=2^{\lfloor\beta\log_2 X\rfloor}\).
+Let \(w(x)\), bounded by one, be any function of the two genuine
+upper words of \(x,N-x\) in positions \([j,\log_2 P)\).
+Write
+\[
+ \mu=P^{-1}\sum_{x\bmod P}w(x),\qquad
+ w_f(n)=\begin{cases}w(n)&\text{on the prime arm},\\
+                      w(N-n)&\text{on a switch}.
+       \end{cases}
+\]
+In each switched arm we may impose an extra lower bound \(p_3\gg X^\gamma\)
+with fixed \(1/3\le\gamma\le1\); use \(\gamma=1\) on the prime arm.
+In the full two switches one may use \(\gamma=(1-.310)/2\) in
+\(\mathcal R_2\) and \(\gamma=1/3\) in \(\mathcal R_2'\).
+Assume
+\begin{equation}\label{eq:v293-signed-parameters}
+       \nu>1-\frac{2\gamma}{5},\qquad
+       0\le\delta<\nu-1+\frac{\gamma}{2}.
+\end{equation}
+For every fixed \(A,C>0\) and all \(|\lambda(d)|\ll\tau(d)^C\)
+supported on squarefree \(d\le X^\delta\), \((d,WN)=1\), one has
+\begin{equation}\label{eq:v293-signed-mean}
+ \sum_d\lambda(d)
+     \sum_{\substack{n\in J_f\\ n\equiv N\ (d)\\n\equiv b_f\ (W)}}
+         f(n)\bigl(w_f(n)-\mu\bigr)
+     \ll_{A,C} H(\log X)^{-A}.
+\end{equation}
+Here \(f\) is the prime indicator, or the corresponding genuine
+ordered triple-product indicator on the original support including
+the stated optional lower bound. The fixed parameters and the
+constant in the bound for \(\lambda\) are permitted in the implicit
+constant. The estimate is uniform in the true endpoints, guards,
+test table and supporting coefficients, for each even \(N\).
+It applies termwise to the original signed weights truncated at
+the displayed level.
+\end{theorem}
+
+\begin{proof}
+Use the right-continuous step extension \(w_f^*(t)=w_f(\lfloor t\rfloor)\).
+Its singularities lie on two grids \(Q\Z\) and \(N+1+Q\Z\).
+Its integral over every complete period of length \(P\) is exactly
+\(P\mu\), on all three arms. The restriction to \(J_f\) has
+\(O(H/Q+1)\) pieces of length at most \(Q\), any one of which may be
+short. On a switch freeze \(p_1,p_2\) and put \(B=p_1p_2\);
+on the prime arm put \(B=1\). The remaining prime variable \(t=n/B\)
+is of size \(T=X/B\), up to fixed factors. The bounds on \(p_3\)
+give \(T\gg X^\gamma\). In the first switch the full assertion
+\(p_3\gg X^{(1-.310)/2}\) follows from \(p_1<X^{.310}\), \(p_2\le p_3\)
+and \(p_1p_2p_3\asymp X\). In the second switch \(p_3^3\ge n\).
+The true product, ordering and optional \(p_3\)-bound cut a single
+real interval in \(t\), including the original integer endpoints
+with their actual inclusion. If \((B,Wd)>1\), the corresponding
+congruence is impossible. Otherwise \(t\) is in a single
+unit class modulo \(Wd\). In each piece its allowable interval
+has length at most \(Q/B\).
+
+Choose a fixed \(\theta\) satisfying
+\[
+       \max(3/5,\,1/2+\delta/\gamma)<\theta<
+                              1-(1-\nu)/\gamma .
+\]
+The strict inequalities follow from \eqref{eq:v293-signed-parameters}.
+On any dyad of size \(T'\asymp T\), the moduli \(Wd\) lie within the
+short-interval range of \cite[(2) and Theorem]{PPS}, with a fixed
+power margin beyond its logarithmic denominator. Also
+\(Q/B\gg (T')^\theta X^{c_1}\) for a fixed \(c_1>0\).
+Partition any actual prime interval of length at most \(Q/B\) into
+at most \(O(1+(Q/B)/(T')^\theta)\) segments at this fixed short length.
+The maximal estimate, even for the clipped final segment, gives
+for the sum over \(d\) of the unweighted Mangoldt discrepancy a bound
+\(O_A((Q/B)(\log X)^{-A})\).
+When the discrepancy is multiplied by \(\tau(d)^C\), use
+Cauchy--Schwarz with the trivial arithmetic bound
+\[
+   E_d\ll \left(\frac{Q}{Bd}+1+\frac{Q}{B\varphi(Wd)}\right)
+                                   (\log X)^{O(1)}.
+\]
+Indeed \(Q/B\gg X^\delta\) by a fixed power and
+\(\sum_{d\le X^\delta}\tau(d)^{2C}/\varphi(d)\ll(\log X)^{O_C(1)}\).
+The latter follows, for the squarefree \(d\) in question, from its
+Euler product. Thus the second, divisor-weighted first moment is at
+most \(O((Q/B)(\log X)^{O_C(1)})\), and one raises the logarithmic
+saving in the original unweighted estimate.
+Prime powers, summed trivially over all \(d\), cost
+\(O(X^{\delta+o(1)}T^{1/2})\) in a whole piece.
+Since \(\delta<\nu-1+\gamma/2\), this is smaller than \(Q/B\) by a
+fixed power. The cost of changing endpoint conventions,
+\(O(X^{\delta+o(1)})\), is also admissible. Partial summation, using
+the same maximal estimate on prefixes, passes to the prime indicator
+with the density \(dt/(\varphi(Wd)\log t)\).
+The resulting error is \(O_A((Q/B)(\log X)^{-A})\) per piece,
+including pieces of arbitrarily short actual length.
+
+Multiply each piece by its exact value of \(w_f^*-\mu\) and sum.
+The errors have total size
+\[
+ O_A\!\left((H+Q)(\log X)^{-A}\sum_{p_1,p_2}B^{-1}\right),
+\]
+where the sum is replaced by \(1\) on the prime arm. The harmonic
+sum over the frozen primes is \(O((\log X)^2)\).
+For the principal terms, combine the pieces before estimating them.
+The function \(w_f^*(Bt)-\mu\) has zero mean on every complete
+period \(P/B\), and its primitive on any interval has magnitude
+\(O(P/B)\). Partial summation against \(1/\log t\) on the exact
+prime interval bounds the integral by \(O(P/(B\log X))\).
+After summing over \(d,p_1,p_2\) this costs
+\(O(P(\log X)^{O_C(1)})\), which is a power smaller than \(H\).
+This proves \eqref{eq:v293-signed-mean}.
+\end{proof}
+
+For instance, at \((r,\nu,\beta)=(.978,.957,.960)\), the upper
+strip starts strictly above the mixed-difference scale \(.956\).
+Theorem~\ref{thm:v293-signed-upper-band} applies to all three arms
+with \(\delta=.120\), to the prime arm at any fixed \(\delta<.457\),
+and to the actual first-switch subbox with \(p_3\asymp X^{.560}\)
+at any fixed \(\delta<.237\).
+The full level \(.477\) and simultaneous testing of the lower word
+require additional estimates. In particular, freezing the upper
+word on its true cells does not by itself supply the lower-word
+estimate at the scale \(Q\). Conversely, replacing a row's relative
+starting phase by a supremum after the two differences cannot
+deduce a uniform power contraction at the curvature endpoint
+from \eqref{eq:v293-lift-budget}.
+
+\section{Retuning the full finite-memory theorem above the cutoff}
+
+\begin{corollary}\label{cor:v293-long-memory-window}
+Fix \(.980<r<1\). Theorem 1 of \cite{v292}, with its fixed but
+arbitrary memory, vector dimension, reward bound, actual boundary
+record and original sieve level \(D=X^{.477}\), holds with
+\(H\asymp X^r\) and the same observed word
+\([\lceil .020\log_2 X\rceil,\lfloor .960\log_2 X\rfloor)\).
+The saving may depend on \(r\).
+\end{corollary}
+
+\begin{proof}
+We list the changes to the two arithmetic inputs of \cite[Section 4]{v292}.
+First use the fixed-period arithmetic of \cite[Sections 2--5]{v290switch}
+at any word cut \(b\) with \(.020\log_2 X\le b\le .960\log_2 X\),
+with period \(P_b=2^b\). The pre-lift paired column and row have
+a power margin from \(r-.977>0\). The odd split gives the
+positive margin \(2r-1-.960>0\) in \eqref{eq:v293-lift-budget}.
+Choose the span power \(\eta\) small against both margins, then the
+transition and common-gcd cut exponents small against \(\eta\).
+The second possible split near \(S R\asymp P_b\) costs at most
+an arbitrarily small fixed power. The prime arm also allows the
+outer split \(U=\min(D,A X^{-.023})\ge X^{.310}\) on its marked
+Type II boxes, since \(A\gg X^{1/3-\epsilon_0}\) with
+\(\epsilon_0<1/3000\).
+For the prime Type I rows the lifted slope is at most a fixed
+multiple of \(\max(X^{.477+1/3},P_b X^\eta)\).
+Thus \(H\) divided by that slope has a power margin uniformly in \(b\).
+The one-column completion of \cite[Section 5]{v290switch} applies.
+
+In both row arguments increase the fixed differencing order \(J_0\)
+until all \(2^{O(\mu)}\) terms fit these margins. Here
+\(\mu=\lfloor b/(J_0+1+c_1/8)\rfloor\) and
+\(\rho=b-(J_0+1)\mu\), so \(\rho/\log_2 X\) is bounded below
+by a positive constant depending on \(r\).
+The memory-\(R\) change in the lower guards of
+\cite[Section 4]{v292} replaces a guard for one preceding bit by
+the guard for \(R\) preceding bits. For the \(i\)-th removed band
+the grid is \(2^{i\mu-R}\) on each of the two true legs.
+It has the same normalized discrepancy bound with fixed \(R\).
+The crossing widths divided by this mesh are
+\(O_R(2^{\rho-\sigma})\). At the final cut, fixing the two
+histories, the borrow and the first-shift quotient introduces
+only \(O_R(1)\) thresholds to the fractional partition.
+Thus the completed mixed cube is again bounded by its open
+upper-word norm, with arbitrary entering states and terminal masks.
+The fixed frequencies used to impose the lower masks and the
+additive characters from the upper block remain external real
+linear twists on all three arms. After taking the first difference
+each contributes a scalar of modulus one. The largest required
+cube order is fixed before the digital tile argument.
+
+For the small shifted Fourier mass input take a fixed
+\(\delta_0<\min(10^{-3},(r-.977)/2,(2r-1-.960)/16)\).
+The first wave band in \cite[Proposition 2.1]{waves} then has strict
+space on both ends of \([.019,.960]\).
+The Fej\'er degree in \cite[Section 4]{v292} is
+\(2^{v-u}X^{\epsilon'}\) with \(\epsilon'>0\) chosen sufficiently
+small. Hence every nonzero retained additive harmonic has exponent
+between \((u/\log_2 X)-\epsilon'\) and
+\(v/\log_2 X\le .960\). There is no need for the wider upper
+numerical endpoint \(.964\) at this step.
+The smoothed error is still power-small against \(H\), since
+\(P/H\) is power-small and the divisor bounds cost \(X^{o(1)}\).
+This gives each of the two inputs to the macroblock selection in
+\cite[Section 5]{v292}, with new fixed budgets depending on \(r\).
+That selection and finite-memory inversion preserve the
+comparison with the exact periodic mean.
+The ordinary short-interval input and the same positive Chen bracket
+of \cite[Sections 2--3]{waves} apply because \(r>.977\). This proves
+also the stated \(p+P_2\) consequence of the v292 theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{PPS} A. Perelli, J. Pintz and S. Salerno,
+\emph{Bombieri's theorem in short intervals},
+Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{11} (1984), 529--539.
+Original estimate (2), p.~529, and theorem, p.~530.
+\href{https://www.numdam.org/item/ASNSP_1984_4_11_4_529_0/}{Numdam}.
+
+\bibitem{v290switch} Article IV research record,
+\emph{Local switches for prescribed reflected counts}, v290,
+\texttt{v290\_local\_switches\_for\_exact\_reflected\_counts.tex}.
+
+\bibitem{v290long} Article IV research record,
+\emph{Exact long word counts in the Chen sieve}, v290,
+\texttt{v290\_exact\_long\_word\_counts\_in\_chen.tex}.
+
+\bibitem{v292} Article IV research record,
+\emph{Finite memory tests in the Chen sieve}, v292,
+\texttt{v292\_finite\_memory\_tests\_in\_the\_chen\_sieve.tex}.
+
+\bibitem{waves} Article IV research record,
+\emph{Chen representations with prescribed digit windows},
+\texttt{chen\_representations\_with\_digit\_windows.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Rcal}{\mathcal R}
+\DeclareMathOperator{\e}{e}
+\title{A reflected four-score law on the full Chen sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer the joint law of two binary digit sums and two
+adjacent \(11\) counts at a fixed target to the three signed
+inputs of Chen's sieve. The comparison holds for every target
+and every bounded function of these four scores, on a common
+binary window of length \( .940\log_2 N+O(1)\).
+Its digital input distinguishes a two-dimensional resonance
+torus of long complementary words from the full lattice
+created by target switches. A short same-exit lattice test
+and a finite-difference argument control all fixed cube orders.
+Adaptive cuts transfer the remaining angles close to the
+resonance torus. The arithmetic window and level are
+\(N^{.986}\) and \(N^{.477}\), respectively.
+\end{abstract}
+
+\section{The signed distribution theorem}
+
+Let \(N=X\) be even, \(K=\log_2 X\), \(u=\lceil .020K\rceil\),
+\(v=\lfloor .960K\rfloor\), and \(m=v-u\). Define
+\[
+  Z_N(x)=(A_x,A_{N-x},R_x,R_{N-x}),
+\]
+where \(A_a\) counts ones on the actual \([u,v)\) word of \(a\)
+and \(R_a\) counts internal occurrences of adjacent \(11\).
+In particular the lower boundary contributes no adjacent pair.
+All four counts are periodic with common period \(P=2^v\). Write
+\(\e(t)=\exp(2\pi i t)\).
+
+We allow a product \(M(x)\) of any of the following
+tests, with the empty product equal to one. It can fix
+the true borrow into \(u\), the bit of either leg at \(u\),
+and the terminal state at \(v\). The latter comprises the
+two top bits, one on each leg, and the outgoing borrow in
+the subtraction \(N-x\). Each test may be omitted. The
+borrow into \(u\) is
+\[
+     \one_{\{x\bmod 2^u>N\bmod 2^u\}}.
+\]
+These masks and the period mean use the actual integer period.
+At any cut \(j\), the borrow is symmetric in \(x,y=N-x\):
+\((x\bmod 2^j)+(y\bmod 2^j)=(N\bmod 2^j)+2^j b_j\).
+On each entering borrow strip the first bit of \(y\) is the
+first bit of \(x\) plus \(t_u+b_u\) modulo two. Thus a reflected
+first-bit test on a switched arm is a first raw-bit test on
+each of its two borrow strips.
+
+Fix a bulk interval \(J\subset[cX,(1-c)X]\) of length
+comparable to \(H=X^{.986}\), a fixed squarefree \(W\)
+divisible by \(6\), and a strict admissible class \(a_0\bmod W\)
+for both summands. Denote by \(\mathcal T_f\) the three
+original signed sieve sums of \cite[Section~1]{previous}.
+Thus \(d\le X^{.477}\) is squarefree and coprime to \(WN\),
+the actual input variable satisfies \(n\equiv N\bmod d\),
+and the prime arm and the two ordered switches use the
+original \((D,Y)\)- and \((D,1)\)-factorable sieve weights.
+On each switch evaluate the test at \(N-n\), with physical
+interval \(N-J\) and strict class \(N-a_0\bmod W\).
+The factorability thresholds are \(D=X^{.477}\) and
+\(Y=X^{.310}\).
+
+\begin{theorem}\label{thm:transfer}
+There is a fixed \(c_1>0\) such that for every \(|F|\le1\)
+on \(\Z^4\), for all the masks above and all three signed
+weights one has
+\[
+ \left|\mathcal T_f(M F(Z_N)-\mu)\right|\ll H X^{-c_1},
+ \qquad
+       \mu=\E_{x\bmod P}M(x)F(Z_N(x)).
+\]
+The assertion is uniform in the even target and the admissible
+weights. If \(0\le F\le1\) and \(\mu\gg(\log X)^{-C}\)
+for a fixed \(C\), the true \(p+P_2\) weighted count in
+the specified interval and strict class is
+\(\gg_C H\mu/(\varphi(W)(\log X)^2)\).
+\end{theorem}
+
+In particular, the result uses the actual point masses on
+targets where \(Z_N\) has lower-dimensional support. On
+targets with at least a fixed positive proportion of changes
+in the observed target word, the lattice local limit in
+\cite{local} gives \(\asymp m^{-2}\) at every central
+four-coordinate site. The resulting pointwise Chen lower
+bound is of order \(H/(\varphi(W)(\log X)^4)\).
+More generally, if the switch count \(s\) tends to infinity,
+there are two variance scales \(m\) and \(s\), and a central
+site has mass of order \(1/(ms)\) in the anisotropic coordinates.
+The complementary case has an exact lower-dimensional constraint.
+See \cite{local,application} for these model laws and their
+pointwise arithmetic consequences.
+
+Gowers estimates for the Thue--Morse and Rudin--Shapiro
+sequences, and digit removal for Thue--Morse distribution,
+appear in \cite{Kon,Spi}. Translation local limits for scalar
+block-count differences are studied in \cite{blocks,sob}.
+Menon \cite{menon} treats fixed sum-of-digits congruences on
+prime linear systems whose homogeneous forms are pairwise
+linearly independent. The fixed-target pair \(x,N-x\) has
+dependent homogeneous forms. Here we estimate exact joint
+integer counts on the signed sieve and treat their resonances
+uniformly in the target.
+
+\section{Exact score lattices}
+
+Write a binary target word \(t=(t_0,\ldots,t_{l-1})\)
+from low to high. The subtraction on raw digits \(x_j\)
+has initial state \(s=(p,q,b)\in\{0,1\}^3\), where
+\(p,q\) are the preceding bits and \(b\) is the borrow.
+At step \(j\) set
+\[
+ d=t_j-x_j-b,\qquad y_j=d\bmod 2,\qquad
+      s_{\rm next}=(x_j,y_j,\one_{\{d<0\}}).
+\]
+The reward is \((x_j,y_j,p x_j,q y_j)\).
+For a pair of raw words with the same ending state,
+take their reward difference and their integer raw
+displacement. The lattice generated by all these
+vectors is the augmented lattice for this entry row.
+
+\begin{lemma}\label{lem:gate}
+For \(l\ge5\), every entry row has augmented lattice
+\(\Z^5\) if and only if the first \(l-2\) target
+bits are nonconstant.
+\end{lemma}
+
+\begin{proof}
+For \(l=5\), take the differences from one representative
+of each terminal class. The resulting integer lattice
+has index one for all eight rows exactly for the
+24 targets \(t\bmod 8\notin\{0,7\}\). Here \(t\) is
+the integer represented by the five bits. This is a
+finite elimination with only 32 words per row.
+The companion replay \cite{replay} gives the gate
+recursion and integer elimination for all 256 rows.
+For example, at \(t=2\) and exit \((0,1,1)\), the raw
+numbers \(4,9,10,11,13,14\) for incoming \(b=0\),
+or \(4,6,9,11,13,15\) for incoming \(b=1\), give
+determinant of absolute value one for every \(p,q\).
+
+For \(l>5\), a switch among the first \(l-2\) bits
+lies in the first three bits of some five-bit subword.
+Fix the raw prefix and append the same raw suffix to
+two paths of that subword with equal ending state.
+Its full lattice embeds with the displacement multiplied
+by the corresponding power \(2^a\). Thus the larger
+lattice contains \(\Z^4\times2^a\Z\).
+There is also a same-end pair of raw numbers differing
+only in bit zero, with displacement one. Choose their
+common bit one to be \(1-t_1\), which merges the
+borrows, and choose the later raw bits identically.
+The next output pair is then identical, so the exits
+are equal. Combining the two lattices gives \(\Z^5\).
+
+If the first \(l-2\) bits are constant \(t_0\), start
+in stable borrow \(1-t_0\). All their reflected bits
+are complementary. In the next bit either the
+complementary relation persists or the two bits agree.
+In the latter case the outgoing borrow determines the
+raw bit at that step. It is in turn determined by the
+final target bit, the final two output bits and the
+final borrow. It follows that \(A_x+A_y\) is constant
+on each same-exit class. This row cannot have full rank.
+\end{proof}
+
+Let
+\[
+ a=(1,-1,0,-2),\qquad d=(0,0,1,1),\qquad
+ \Lambda=\Z a+\Z d,\qquad
+ \Rcal=\{\theta\in\T^4:\theta\cdot a=\theta\cdot d=0
+                                  \pmod 1\}.
+\]
+This is a connected two-dimensional torus. Indeed its
+equations solve for \(\theta_1,\theta_3\) in terms of
+\(\theta_2,\theta_4\). An embedded interval of constant
+target can contribute all of \(\Lambda\) in the score
+coordinates, while under stable complement its
+same-end score differences lie in \(\Lambda\).
+For the latter assertion, write the adjacent count
+with a preceding bit \(p\) and complementary preceding
+bit \(1-p\). In stable complement,
+\[
+    A_y=l-A_x,\qquad R_y=R_x+l-p-2A_x+x_{l-1}.
+\]
+Different initial preceding bits only affect the first edge.
+In the single-track score \((A_x,R_x)\), the three-bit
+raw words \(0,1,2,3\), all ending at bit zero, have
+differences from word zero given by
+\((1,p,1),(1,0,2),(2,p+1,3)\) in the augmented
+coordinates. Their determinant has absolute value one.
+A constant block with five or more bits can force
+a repair, then a complementary common preceding bit,
+then this three-bit generator block.
+
+\begin{lemma}[Linear Fourier decay]\label{lem:linear}
+For every target, initial state, bounded terminal
+test and real linear twist \(\xi\), the absolute
+normalized sum of the phase
+\(\e(\theta\cdot Z_t(x)+\xi x)\) is at most
+\[
+     C\exp\{-c(l\,\operatorname{dist}(\theta,\Rcal)^2
+                    +s(t)\|\theta\|_{\T^4}^2)\},
+\]
+where \(s(t)\) counts target switches. One may include
+or omit the incoming adjacent pair according to the
+stated initial previous bits.
+\end{lemma}
+
+For the proof, a row of the transfer matrix for a fixed
+block loses a quadratic amount whenever its phase
+distinguishes two paths with equal exit. The loss also
+holds after multiplying by any terminal test bounded by
+one. In seven-bit blocks, either the first five bits
+have a switch, or they allow the complementary
+three-bit certificate after two prescribed raw bits.
+In both cases the augmented lattice contains
+\(\Lambda\times\{0\}\).
+It gives a uniform quadratic deficit away from \(\Rcal\),
+for all linear twists. For the other term select
+disjoint five-bit gates at target switches, ignoring at
+most a bounded number near the word ends. Greedy
+selection gives \(\gg s(t)-O(1)\) gates, each with
+full augmented lattice by Lemma~\ref{lem:gate}.
+Hence its deficit is quadratic in \(\|\theta\|_{\T^4}\)
+even with a real linear twist. Use the geometric mean
+of the two resulting bounds. This proves the lemma.
+
+\section{Higher-order decay from the certificates}
+
+For a fixed order \(k\ge2\), we use the ordinary cyclic
+cube with arguments \(x+\omega\cdot h\) for
+\(\omega\in\{0,1\}^k\). At each digit feed the \(k+1\)
+raw input bits for \(x,h_1,\ldots,h_k\).
+The cube transfer carries the appropriate addition
+carry, subtraction borrow, and previous two bits at
+each vertex. It has a constant finite state set at
+fixed \(k\). Initial cube rows may be arbitrary;
+every addition carry is at most \(k\). The cube reward
+is the alternating sum of the vertex rewards. Write
+\(\mathfrak N_k(t,\theta)\) for the maximal absolute
+row sum of this complex transfer, without a terminal
+constraint. It bounds the \(2^k\)-th power of the
+\(U^k\) norm with any bounded terminal test.
+
+\begin{theorem}\label{thm:gowers}
+For every fixed \(k\ge2\) there are \(c_k,C_k>0\)
+such that, uniformly over target words,
+\[
+ \mathfrak N_k(t,\theta)\le
+ C_k\exp(-c_k l\,\operatorname{dist}(\theta,\Rcal)^2).
+\]
+For every fixed \(\eta>0\) there are also \(c_{k,\eta},C_{k,\eta}>0\)
+such that whenever \(s(t)\ge\eta l\),
+\[
+ \mathfrak N_k(t,\theta)\le
+ C_{k,\eta}\exp(-c_{k,\eta}l\|\theta\|_{\T^4}^2).
+\]
+The second estimate holds on a subinterval with this
+switch density even if arbitrary other target bits
+are retained outside it.
+\end{theorem}
+
+\begin{proof}
+We detail the finite-difference criterion. A fixed prefix
+with all raw digits zero first clears the cube addition
+carries. One prescribed common raw bit \(1-t_j\)
+merges the subtraction borrows at its position. The next
+common bit merges the previous pairs. This is a reset of
+fixed length and positive raw probability. For the
+single-track score \((A_x,R_x)\) only the addition and
+previous-bit steps are needed.
+
+After the reset, on a block of length \(s\) put \(Q=2^s\).
+For a single input word \(x\) the terminal classes in
+\([0,Q)\) are intervals. They are specified by the top
+raw and reflected bits and the outgoing borrow. There
+are at most four intervals because the reflected word
+is \(C-b-x\bmod Q\), decreasing on each borrow branch.
+The one-track case has two. On one such interval
+compare the cube with base \(x\) and increments all
+equal to one to the cube with base \(x\) and increments
+all zero. If \(x,\ldots,x+k\) lie in that interval,
+the two complete cubes have equal ending states,
+including the addition carries, which are zero.
+If the tested row has absolute sum one, its phases
+agree at every common exit. Thus with \(g(x)\) the
+single-word score phase measured in cycles one has
+\(\Delta^k g(x)=0\bmod1\) within that interval.
+
+For a rational angle of denominator \(q\), set
+\(D=qk!\). For \(1\le j<k\), \(q\mid\binom Dj\).
+The binomial shift identity then gives
+\(g(x+D)=g(x)\bmod1\) whenever the two arguments and
+all intermediate points lie in the interval. Take the longest terminal interval, of length at least
+\(Q/4\). For \(Q\) sufficiently large its phase has a
+\(D\)-periodic extension. On its longest aligned
+dyadic subinterval some linear Fourier coefficient
+has magnitude at least \(D^{-1/2}\), since the
+extension on \(\Z/D\Z\) has Fourier mass at most
+\(\sqrt D\) and equals the tested phase there.
+The dyadic subinterval has a free low word with all
+but \(O(1)\) of the block's bits. The preceding fixed
+prefix and the frozen high bits change only the
+initial state and terminal selection. In the reflected
+four-score case Lemma~\ref{lem:linear} therefore
+contradicts the bound \(D^{-1/2}\) for every nonzero
+rational angle of denominator \(q\) once the
+block has sufficiently many switches in proportion
+to its length. The single-track three-bit lemma
+does so at every nonzero rational two-coordinate
+angle on a sufficiently long block.
+
+Here is how to make the block length uniform in real
+angles. Fix \(\eta\). Select a length \(s_0\) so that
+any reflected subword of that length with at least
+\(\eta s_0/4\) switches excludes all nonzero
+denominator-three angles by the rational test.
+Then its same-exit cube difference lattice has rank
+four. A rank-deficient integer lattice has a nonzero
+perpendicular character modulo three, which would
+give no row deficit. Its index is bounded by a
+constant \(B_0\) using four independent bounded
+integer differences from this fixed length. A longer
+block with at least \(\eta s/2\) switches contains a
+whole \(s_0\)-block of the specified density, once
+\(s_0\) is large and \(s\) is much larger. Its lattice
+contains the small-block lattice: use a common raw
+prefix into the small block, its reset, and a common
+suffix out of the common exit. Thus its rational
+annihilators have denominators at most \(B_0\).
+Use the rational test on this finite set at a single
+larger fixed block size \(s_1\). Every row with
+at least \(\eta s_1/2\) switches at this size has
+lattice \(\Z^4\), and its deficit is quadratic in
+\(\|\theta\|_{\T^4}\). Disjoint \(s_1\)-blocks in a
+word with \(s(t)\ge\eta l\) give a fixed positive
+proportion of such tests. This proves the dense
+estimate. The identical bootstrap in dimension two
+using the single-track certificate gives full lattice
+\(\Z^2\) at a fixed length for that score.
+
+For the first estimate choose a fixed tile size
+as follows. If its target has a constant subblock
+long enough for the preceding single-track cube test
+after a reset to stable complement, the lattice of
+the whole tile contains \(\Lambda\).
+Indeed same-end one-track cube paths on that piece
+give the two generators above and the boundary
+terms cancel. Otherwise every constant run has
+bounded length. Thus the tile has a fixed positive
+proportion of switches, and its length may be chosen
+to use the dense cube test. In both cases the tile's
+lattice contains \(\Lambda\). Since the quotient
+frequencies \((\theta\cdot a,\theta\cdot d)\)
+measure distance to \(\Rcal\) up to fixed constants,
+its row deficit is quadratic in this distance.
+Multiplying over the fixed tiles proves the claim.
+\end{proof}
+
+\section{Uniform angular transfer}
+
+At \(\theta=0\), a transition-matrix entry for any
+fixed \(h\)-bit target word is the indicator of its
+terminal class. Such a class is a union of a bounded
+number of integer intervals. Its shifted Fourier
+one-norm, namely the sum of normalized Fourier
+magnitudes on a unit translate of the frequency
+grid, is \(O(h+1)\) by geometric summation.
+These row-sum one-norms submultiply in concatenation,
+because splitting the full frequency into low and
+high pieces samples the low piece on a shifted grid.
+Choosing a large fixed \(h\), and then a sufficiently
+small fixed neighborhood of zero, gives word one-norm
+at most \(X^\epsilon\) for any previously chosen
+\(\epsilon>0\), uniformly in the target and the
+boundary states.
+
+The same conclusion holds close to \(\Rcal\) on a
+word with at most \(\delta_\epsilon K\) switches,
+where \(\delta_\epsilon>0\) is sufficiently small.
+In a constant \(h\)-block at \(\theta\in\Rcal\) the
+bulk phase after repair is constant. The position of
+the first repair determines the entire preceding
+unstable word. Fixed endpoint bits determine the
+remaining phase in the complementary portion,
+including the two seams. Each repair choice gives
+a fixed number of literal interval or digit masks.
+The shifted matrix one-norm is therefore at most
+\((h+2)^C\), with fixed \(C\). For fixed \(h\) the
+same estimate with an extra factor two holds in a
+neighborhood of the entire compact torus \(\Rcal\).
+A nonconstant block costs \(O(2^{h/2})\) by
+Parseval. There are at most \(s(t)\) such blocks,
+apart from one possible final incomplete block.
+Multiply the bounds after choosing \(h\) and
+\(\delta_\epsilon\) in that order. This also allows
+boundary masks or a fixed first raw bit in the
+initial block.
+
+Apply the physical Fej\'er lift of \cite[proof of Theorem~2]{parity}
+to the small-one-norm words on the actual lower
+borrow strips. All physical jumps are along the two
+word-cell grids. The degree can be taken to be
+\(\lfloor 2^m X^{\epsilon'}\rfloor\) for fixed small
+\(\epsilon'>0\). The discrete mean remains exact;
+the nonconstant frequencies lie in the allowed
+wave band of \cite[Proposition~2.1]{waves}.
+The doubled-grid mean-square smoothing error is a
+fixed power and the one-norm costs only \(O(\log X)\)
+in the lift. The mean in the theorem is the full period
+mean. To compare it with a strict class, put
+\(T=2^u\), \(A=N\bmod T\), and let \(\mu_0,\mu_1\)
+be the word means with the respective entering borrow,
+including the permitted masks. The weight of the zero
+borrow branch is \((A+1)/T\) in the full period and
+\(A/T\) along odd inputs, since \(A\) is even. Thus the
+mean changes by \((\mu_1-\mu_0)/T\). The odd part of
+\(W\) is coprime to the period, and reflection permutes
+the odd words. This discrepancy times
+\(|\mathcal T_f(1)|\ll HX^{o(1)}\) is power small.
+Consequently the centered comparison saves a fixed
+power near zero for every target, and
+near \(\Rcal\) for the sparse-switch case. This argument
+includes all the masks \(M\) of Theorem~\ref{thm:transfer}.
+
+Outside a fixed neighborhood of \(\Rcal\), the
+first estimate of Theorem~\ref{thm:gowers} on the
+fixed top collar supplies the fixed-period arithmetic
+criterion of \cite[Lemma~2 and the paragraph
+on other local rewards]{previous}. This criterion
+applies to the present rewards of memory one,
+including the one-bit counts. It retains arbitrary
+terminal tests, the fixed sharp cutoff and each
+external real additive twist. On either borrow branch the
+first-bit test fixes one raw bit. The lower masks are
+therefore sums of a bounded number of interval indicators
+at period \(2^{u+1}\), with Fourier one-norm
+\(O((\log X)^2)\). The model mean in this region
+is small by Lemma~\ref{lem:linear}, conditional on
+the specified entering borrow and optional first bit.
+
+It remains to consider angles outside the zero
+neighborhood but near \(\Rcal\), when the target
+has at least \(\delta_\epsilon K\) switches.
+Choose a fixed partition of the active word into
+blocks of lengths between \(c_*K\) and \(2c_*K\),
+with \(c_*>0\) so small that each proposed final
+block lies in the guaranteed arithmetic top collar.
+For the last \(O(1)\) seam changes one may leave
+them out of the internal switch counts.
+Index the blocks from top to bottom. Assign
+thresholds \(d_i>0\) from bottom to top with
+\(\sum_i d_i<\delta_\epsilon/4\). For each block
+\(j\) with at least \(d_j K\) switches, the second
+estimate of Theorem~\ref{thm:gowers} gives, at
+the cut just above that block, a power saving
+\(X^{-\tau_j}\) in the fixed-period arithmetic,
+uniformly outside the zero neighborhood. In
+assigning an earlier threshold \(d_i\), require
+that it be less than \(\delta_{\tau_j/4}\) divided
+by four times the number of blocks, for every
+\(j>i\). These are finite conditions, and the
+actual sizes of the thresholds do not depend on
+\(X\). Choose one neighborhood of \(\Rcal\)
+which satisfies all these suffix estimates.
+
+Take the highest qualifying block. The target
+word above its top is sufficiently sparse for
+its lifted Fourier mass to be \(O(X^{\tau_j/4}\log X)\).
+Expand the exact whole-word phase over the finite
+terminal states at the selected cut. The upper
+factor starts with those two preceding bits and
+the true borrow, so its first pair includes the
+crossing edge. The upper terminal test is also
+included there. Apply the fixed-period arithmetic
+to each lower-phase factor, testing that genuine
+cut state, with the Fourier twists from the upper
+factor and the low masks. This gives power saving,
+while the model mean is small by the linear
+estimate with the actual positive number of
+switches. The estimates are uniform in the angles within
+each of finitely many cases, giving one positive exponent in
+\(\mathcal T_f(M\e(\theta\cdot Z_N)-\mu_\theta)\).
+
+Finally invert in \(\theta\) for each exact site.
+There are at most \((m+1)^4\) sites, so the
+power saving also holds for any bounded test.
+The ordinary model and positive Chen bracket
+from \cite[Proposition~3.1]{waves} and
+\cite[Section~1]{parity} give the claimed weighted
+lower bound. This proves Theorem~\ref{thm:transfer}.
+
+\begin{thebibliography}{9}
+\bibitem{previous} Z. Shen, \emph{Exact long binary word counts
+in Chen representations}, Article IV research record, v290.
+\bibitem{waves} Z. Shen, \emph{Chen representations with prescribed
+digit windows}, Article IV research record, 2026.
+\bibitem{parity} Z. Shen, \emph{Sparse-target parity and exact
+counts in Chen's sieve}, Article IV research record, v289.
+\bibitem{local} Z. Shen, \emph{Anisotropic local limits for
+reflected binary counts}, companion research record, v291.
+\bibitem{application} Z. Shen, \emph{Four digital counts in short
+Chen windows}, companion research record, v291.
+\bibitem{replay} \texttt{v291\_four\_vector\_resonance\_replay.py},
+exact certificate and physical-mask replay, 2026.
+\bibitem{Kon} J. Konieczny, Gowers norms for the Thue--Morse and
+Rudin--Shapiro sequences, Ann. Inst. Fourier \textbf{69} (2019),
+1897--1913, \href{https://doi.org/10.5802/aif.3285}{DOI}.
+\bibitem{Spi} L. Spiegelhofer, The level of distribution of the
+Thue--Morse sequence, Compos. Math. \textbf{156} (2020), 2560--2587,
+\href{https://doi.org/10.1112/S0010437X20007563}{DOI}.
+\bibitem{blocks} B. Sobolewski and L. Spiegelhofer, \emph{Block
+occurrences in the binary expansion},
+\href{https://arxiv.org/abs/2309.00142}{arXiv:2309.00142}.
+\bibitem{sob} B. Sobolewski, \emph{On the behavior of binary
+block-counting functions under addition},
+\href{https://arxiv.org/abs/2412.15851}{arXiv:2412.15851}.
+\bibitem{menon} S. Menon, \emph{Gowers uniformity of primes with
+sum-of-digits restrictions},
+\href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}.
+\end{thebibliography}
+\end{document}

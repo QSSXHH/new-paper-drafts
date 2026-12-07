@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\title{Continuous digit words on shorter Chen sieve intervals}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every sufficiently large even \(N\), the three signed forms of
+Chen's sieve transfer bounded finite-memory tests of the two actual
+binary words of \(x,N-x\) from depth \(.020\log_2N\) through depth
+\(.960\log_2N\) to a physical interval of length \(N^{.9735}\).
+The original level is \(N^{.4732}\). At the curvature scale, we
+subdivide one physical product after the outer Cauchy--Schwarz
+step. The reciprocal translation then has smaller error with the
+original range of slope differences intact. Short shifts of varying
+length cancel the rewards at lower positions on both actual rows.
+In particular, central exact adjacent-\(11\) counts of both long
+words occur on \(\gg N^{.9735}/(\log N)^3\) Chen representations
+in each bulk interval and each fixed strict unit class.
+\end{abstract}
+
+\section{Signed forms and digit tests}
+
+Write \(X=N\), \(K=\log_2X\), \(L=\log X\), and use
+\[
+ r=.9735,\quad H=X^r,\quad D=X^{.4732},\quad
+ z=X^{.0915},\quad Y_0=X^{.303},\quad w_*=X^{.245}.
+\]
+The even target is arbitrary. Let \(J\) have length \(\asymp H\)
+in \([cX,(1-c)X]\) for fixed \(c>0\), and fix a squarefree
+\(W\) divisible by six and \(a_0\bmod W\) with
+\((a_0(N-a_0),W)=1\). Let \(f\) be either the prime indicator on
+\(J_f=J\) or one of the two ordered triple indicators on
+\(J_f=N-J\) with the original conditions
+\[
+ z\le p_1<Y_0\le p_2\le p_3,\qquad
+ Y_0\le p_1\le p_2\le p_3 .
+\]
+For the three respective arms put \(a_f=a_0,N-a_0,N-a_0\bmod W\).
+Let \(w_f(n)=w(n)\) or \(w(N-n)\) in the prime or switched
+arms respectively. The forms in this paper are
+\begin{equation}\label{eq:arms}
+ \mathcal T_f(w)=\sum_d\lambda(d)
+    \sum_{\substack{n\in J_f\\n\equiv N\bmod d\\n\equiv a_f\bmod W}}
+       f(n)\,w_f(n).
+\end{equation}
+Here \(d\) is squarefree, \(d\le D\), \((d,NW)=1\), and \(\lambda\)
+belongs to the original factorable class of \cite[Section 1]{short}.
+The prime-arm split has outer level \(\ge Y_0\), including the
+marked prime when required. The two switched arms allow all
+splittings. The associated convolution coefficients are divisor bounded.
+
+Set \(u=\lceil .020K\rceil\) and \(v=\lfloor .960K\rfloor\).
+On the full interval of positions \([u,v)\), take bounded
+integer vector rewards of the current and previous \(R\) digits
+on both actual legs \(x,N-x\), with zero padding at the start
+of the word. The bounds, dimension and \(R\) are fixed. The local
+tables can vary arbitrarily with the target and position. Write
+\(S(x)\) for their total. A bounded mask \(M(x)\) may read the
+entering and outgoing borrows, first and last \(R\) digits on
+each leg, and a fixed number of other actual digits or borrows
+in the word. The locations of these extra marks may vary.
+These tests are functions of \(x\bmod 2^v\).
+
+\begin{theorem}\label{thm:main}
+Put \(w=M F(S)\) with \(|M|,|F|\le 1\), and put
+\(\mu=\E_{x\bmod 2^v,\ x\ {\rm odd}}w(x)\).
+On each of the original forms \eqref{eq:arms}, uniformly in the
+described data,
+\[
+                    \mathcal T_f(w-\mu)\ll_C H L^{-C}
+                    \quad(C>0).
+\]
+For nonnegative \(w\) with \(\mu\gg L^{-C_0}\) at fixed \(C_0\),
+there are \(\gg_{C_0}H\mu/(\varphi(W)L^2)\) weighted
+representations \(p+P_2=N\) in \(J\) and the strict class.
+Here \(P_2\) has at most two prime factors counted with multiplicity.
+\end{theorem}
+
+\begin{corollary}\label{cor:counts}
+Any prescribed pair of central integer values of the two
+adjacent-\(11\) counts in the true word \([u,v)\) occurs on
+\(\gg H/(\varphi(W)L^3)\) representations in the same \(J\)
+and strict class. Here central means that the standardized values
+lie in a fixed bounded set around the means.
+\end{corollary}
+
+The word length is \(.940K+O(1)\). The shorter-window estimate
+of \cite{short} allows unrestricted rewards up to \(.945K\) and
+fixed upper marks. The two-band estimate of \cite{bohr} permits
+arbitrary rewards on separated low and high bands at this window
+length. We close the intervening interval at the same levels and
+with the same sieve weights.
+
+\section{Physical subdivision of paired rows}\label{sec:physical}
+
+We use the original Type II factorization and row coordinates of
+\cite[Section 3]{short} and \cite[Section 2]{bohr}. In a factor
+dyad \(AB\asymp X\), \(A\le B\), put \(U=H/B\) and
+\[
+ D_o=\min(D,UX^{-.00020}),\qquad I_0=D/D_o .
+\]
+For prime Type II, \(A\gg X^{1/3-\epsilon_0}\) with fixed small
+\(\epsilon_0\), so \(D_o\ge Y_0\). The two switched groups are
+\((p_2,p_1p_3)\) and \((p_1,p_2p_3)\), with their ordering
+conditions separated by the original half-integer logarithmic
+completion. Throughout we keep the actual two product cuts.
+The fixed class modulo \(W\) is imposed by its finite additive
+expansion, and the factors are odd.
+
+After outer Cauchy--Schwarz over the outer factor and \(b'\), an
+off-diagonal row has the two original forms
+\begin{equation}\label{eq:row}
+ a'=a+\Delta,\quad \Delta=gm_o y,\qquad
+ b'=b_0+\mathfrak m n,\quad \mathfrak m=gm_o e_1e_2,\qquad
+ x=ab',\quad x'=a'b'.
+\end{equation}
+The true CRT class for \(b'\) is retained, with the intersection
+of \(x,x'\in J_f\). Write \(m_o\asymp O,\ e_i\asymp E_i\),
+\(M_0=gOE_1E_2\), and \(Z=U/(gO)\). Then \(|y|\ll Z\).
+The family volume and reference row length before any division
+are bounded by
+\begin{equation}\label{eq:envelope}
+ \mathcal D_0\asymp AOE_1E_2 Z,\quad L_0\asymp H/(AM_0),
+ \qquad \mathcal D_0 L_0\asymp HU/(g^2O).
+\end{equation}
+The factor in the original square is \(OBX^{o(1)}\).
+The actual diagonal and \(g>X^{.000005}\) have power-small
+normalized mass by \cite[Section 3]{short}. In the remainder
+\(Z\gg X^{.000195}\).
+Discard \(|y|<ZX^{-.00001}\) and
+\(2^{v_2(y)}>X^{.000005}\). The fractions lost from the positive
+envelope are \(O(X^{-.00001}+X^{-.000005}+Z^{-1})\).
+We may dyadically divide \(|y|\asymp Z_1\) and fix \(v_2(y)=\nu\).
+
+Use a fixed upper cut \(j\) with
+\begin{equation}\label{eq:cut}
+                  .946985K\le j\le v,\qquad P=2^j .
+\end{equation}
+At this cut we average odd counter subdivisions at scale
+\(\max(1,PX^{.00006}/(AM_0))\). Splitting \(n\) into classes modulo
+an odd \(t\) enlarges \(\mathfrak m\) by \(t\) and retains the
+same two physical products and CRT constraints. Absorb \(t\)
+into \(e_1\) in the positive envelope, as in \cite[Section 2]{bohr}.
+Averaging over the odd \(t\)'s with divisor multiplicity
+multiplies reference family and length by reciprocal factors.
+Write \(M=gOE_1E_2\), \(\mathcal D\), \(L_0\), and \(\mathfrak m\)
+for the resulting scales. Uniformly,
+\begin{equation}\label{eq:span}
+ AM\gg PX^{.00006},\qquad
+ L_0\asymp H/(AM)\gg X^{.00019},\qquad
+ \mathcal D L_0\asymp HU/(g^2O).
+\end{equation}
+Indeed the original reference length is
+\(\gg X^{.0002-o(1)}\) by \cite{short}, and when the lift is needed
+the new length is \(\asymp H/(PX^{.00006})\).
+The difference range \(Z=U/(gO)\) is unchanged, since the
+odd subdivision does not change \(a'-a\).
+For these lifted slopes set
+\[
+        \alpha=a\mathfrak m,\qquad
+        Y=\Delta\mathfrak m=g^2m_o^2e_1e_2 y,\qquad
+        \alpha'=\alpha+Y .
+\]
+
+We now partition only the first physical constraint \(x\in J_f\)
+into \(S\asymp X^\chi\) intervals of comparable length \(H/S\),
+where \(\chi=.00003\). Write \(c_\omega\) for their physical
+centers. On each shard of the true row the second product
+still satisfies \(x'\in J_f\). Its reference length is
+\(L_\omega\asymp L_0/S\gg X^{.00016}\). The sum over shards of
+the reference family volumes is \(O(\mathcal D L_0)\).
+The independent controls on \(y\) and \(M\) above concern the
+original interval, so the range of \(y\) is still \(Z\).
+Define
+\begin{equation}\label{eq:recip}
+  m_\omega(a)=\lfloor\Delta c_\omega/a\rfloor,\qquad
+  x'=x+m_\omega(a)+O(1+H^2/(XS)).
+\end{equation}
+This is the exact identity \(x'-x=\Delta x/a\) followed by
+\(|x-c_\omega|\ll H/S\), \(|\Delta|\ll U\), and \(AB\asymp X\).
+Its error exponent is \(2r-1-\chi=.94697\).
+Meanwhile \(|\Delta c_\omega|/A\gg HX^{-.00001}\) in the retained
+\(y\)-ranges for every center.
+
+Choose a small fixed \(\rho_0>0\), below \(10^{-6}\), let
+\(\rho=\lfloor\rho_0K\rfloor\), \(s=j-\rho\), and \(Q=2^\rho\).
+Split the phase across position \(s\). Rewards below \(s\) stay
+on both original products, and the two high phases read \([s,j)\)
+with the actual lower histories. A bounded terminal factor may
+be included in the high phase. Replace the \(x'\) argument of
+this high phase by \(x+m_\omega(a)\) on the true shard. Both
+raw and reflected grids for its input have mesh at least
+\(2^{s-R}\). The reflected integer grid has endpoints
+\(N+1\bmod 2^{s-R}\).
+If their exact positions agree through the guard at this depth,
+every digit and high endpoint record is preserved. The lost
+fraction is
+\begin{equation}\label{eq:freeze}
+ O_R\!\left(X^{.94697}2^{-s+R}\right)+X^{-c_1}
+\end{equation}
+for some fixed \(c_1>0\) in the positive row average.
+To see the second term, complete the products
+\(a m_o e_1e_2\) and \(a'm_o e_1e_2\) modulo the mesh.
+Their size \(AM/g\gg PX^{.000055}\) allows period completion,
+with divisor multiplicity and \(O(Z)\) partners.
+The averaged discrepancy on a length-\(L_\omega\) reference
+interval of either affine form modulo \(2^h\), uniformly in
+its start, is
+\begin{equation}\label{eq:coord}
+          \ll X^{o(1)}(L_\omega^{-1}+2^{-h}),\qquad h\le j .
+\end{equation}
+This is the elementary geometric-progression bound and
+\cite[Lemma 4.4]{spi}. The same bound applies when the start
+includes \(m_\omega(a)\). As \(s/K\ge .946984+o(1)\),
+\eqref{eq:freeze} is power small. Bound the discrepancy on
+the full reference interval by a positive envelope for the
+actual shard. The high replacement is made on that actual
+intersection first. Shorter intervals are then completed on the
+reference counter, at logarithmic cost in an external real
+linear twist. The affine expressions used in completion are
+the original two slopes below \(s\) and the common slope
+\(\alpha\) with starts separated by \(m_\omega(a)\) above \(s\).
+
+\section{Selecting shifts at different depths}\label{sec:adapt}
+
+For \(V\ge1\) define \(G_V(t)=\min(1,(V\|t\|)^{-1})\), with
+value one at integers. Let \(D_V(\boldsymbol\omega)\) be the
+box discrepancy of the orbit \(k\boldsymbol\omega\), \(1\le k\le V\).
+Put
+\[
+ T=\lfloor X^{.00005}\rfloor,\qquad
+ \epsilon_* = .00001,\qquad W_Y=UM .
+\]
+For a block of positions \([c_i,d_i)\subseteq [u,s)\), write
+\(P_i=2^{d_i}\) and
+\(\delta_i=2^{c_i-d_i}X^{-\zeta}\), where \(\zeta>0\) is fixed
+and small. For this section the block length is at most
+\(\mu_0 K+1\) with \(\mu_0+\zeta<\epsilon_*/4\), to be reduced
+further below. Put \(\delta_s=X^{-\zeta}\).
+
+\begin{lemma}\label{lem:short}
+There are fixed \(\rho_0,\mu_0,\zeta>0\) satisfying the above
+bounds with the following property. Outside a power-small
+fraction of the positive row envelope, for every block \(i\) and
+each \(h\bmod Q\) there is an integer \(1\le k_i(h)\le T\) such that
+\begin{equation}\label{eq:chosen}
+ \frac{\alpha k_i(h)}P\in
+   \frac hQ+[-\delta_s/Q,\delta_s/Q]\pmod 1,\quad
+ \big\|\alpha k_i(h)/P_i\big\|\le\delta_i,\quad
+ \big\|Y k_i(h)/P_i\big\|\le\delta_i .
+\end{equation}
+The number of blocks may be any fixed number. The estimates are
+uniform in the shard and in the allowed cut.
+\end{lemma}
+
+\begin{proof}
+The positive envelope is averaged over the full \(a\)-dyad, the
+fixed \(g\), the modulus dyads, and the surviving \(y\)-dyads.
+Each \(\nu\) and \(Z_1\) subdivision uses its own envelope length
+\(O(Z_1/2^\nu)\). Sum these volumes back into \eqref{eq:envelope}.
+
+First take \(P_i\le W_Y X^{\epsilon_*}\).
+Use \(T\) and the orbit
+\((\alpha/P_i,Y/P_i,\alpha/P)\). The Fourier terms involving
+\(\alpha\) are controlled as in \cite[Section 3]{bohr}, with
+\(Y/P_i\) merely a fixed offset during the \(a\) average.
+For specificity, \(W_Y\ll H^2/(XL_0)\), hence
+\begin{equation}\label{eq:alias-gap}
+  P_i\ll X^{.947-.00019+\epsilon_*}=X^{.94682}
+  \quad\text{in this case}.
+\end{equation}
+With Erd\H os--Tur\'an frequencies \(|h_0|,|h_1|\le X^\varpi\)
+for small fixed \(\varpi>0\), the coefficient
+\(h_0+h_1P/P_i\) has the valuation of \(h_0\) if \(h_0\ne0\).
+If \(h_0=0,h_1\ne0\), take the denominator \(P_i\).
+After a second small cutoff the reduced dyadic denominator
+\(q\) of a nonzero term is a fixed power of \(X\), since
+\(P_i\gg X^{.020}\). Averaging the geometric kernel at length
+\(V=T\) over \(a\) with such an offset gives
+\[
+   O\bigl(V^{-1}\log(2V)+D_A(\theta)\bigr),\qquad
+    \theta=\ell g m_o e_1e_2/P'
+\]
+with \(P'=P_i\) or \(P\). Apply Erd\H os--Tur\'an also to
+\(D_A\) and group \(m_o e_1e_2\) with divisor multiplicity.
+Completion of that product modulo the reduced dyadic
+denominator gives, for each retained harmonic, the bound
+\[
+ X^{o(1)}
+ \left(q^{-1}+\frac{\log X}{A}
+        +\frac{1+(q/A)\log X}{M/g}\right).
+\]
+Here \(q\le P\) and \(AM/g\gg PX^{.000055}\). Also
+\(M/g\gg PX^{.000055}/A\) is a fixed power of \(X\).
+These bounds give positive power-saving discrepancy after
+choosing small cutoff powers. They hold for any dyad-fixed
+\(V\ge X^{\epsilon_*/2}\) and also for the one-coordinate orbit.
+
+For a pure \(Y\) term with \(0<|h|\le X^\varpi\), write
+\(y=2^\nu y_1\) and fix the sign of \(y_1\). Group the odd
+inner product \(e_1e_2|y_1|\) with divisor multiplicity at size
+\(L_1=E_1E_2 Z_1/2^\nu\), and use \(m_o\asymp O\) as the
+outer quadratic variable. The reduced denominator is
+\(q=P_i/2^{\nu+v_2(h)}\), with \(g\) odd. If
+\(O^2L_1\ge q X^{.001}\), the quadratic geometric-kernel estimate
+of \cite[Section 4, quadratic average]{central} applies with
+kernel length \(T\) and gives a fixed power.
+Otherwise put
+\[
+  V_Y=|h|g^2 O^2E_1E_2Z_1/P_i .
+\]
+This is the real size of the frequency on the dyads. We have
+\begin{equation}\label{eq:drift}
+       T V_Y\gg X^{.00005-\epsilon_*-.00001}=X^{.00003},
+       \qquad
+       V_Y\ll X^{.001+\varpi+.00001}.
+\end{equation}
+For the lower bound use \(Z_1\gg ZX^{-.00001}\) and
+\(g^2 O^2E_1E_2Z=W_Y\).
+For the upper use the exact reduced denominator and
+\(g^2\le X^{.00001}\).
+If \(V_Y\) is below a sufficiently small fixed constant, every
+real phase has distance from the nearest integer comparable to
+\(V_Y\), and \(G_T\ll (TV_Y)^{-1}\).
+In the other case \(O^2L_1\gg P_i/(|h|g^2 2^\nu)\), giving
+\(M_*=\max(O,L_1)\gg X^{.006}\) for small \(\varpi\).
+Fix the other variable and sweep the interval of size \(M_*\).
+The phase, either quadratic or linear, has derivative of
+magnitude \(\asymp V_Y/M_*\) there. For \(0<\eta'<1/2\) the number
+of integers in the sweep with phase within \(\eta'\) of an
+integer is
+\[
+       \ll (1+V_Y)(1+\eta'M_*/V_Y).
+\]
+This follows by bounding the number and length of the real
+preimage intervals. Divide by \(M_*\) and use
+\(\eta'=T^{-1/2}\) and the upper bound in \eqref{eq:drift}.
+Outside these intervals \(G_T\le T^{-1/2}\).
+Thus the pure \(Y\) term has a power-saving average also in the
+small-span range. Divisor multiplicities cost \(X^{o(1)}\).
+
+If \(P_i> W_Y X^{\epsilon_*}\), instead use a dyad-fixed length
+\[
+  T_i=\left\lfloor\min\left(T,\frac{\delta_i P_i}{C_* W_Y}\right)
+       \right\rfloor ,
+\]
+where \(C_*\) dominates the absolute dyad constants in \(|Y|\ll W_Y\).
+Then \(T_i\gg X^{\epsilon_*/2}\), and
+\(|Y k/P_i|\le\delta_i\) for every \(1\le k\le T_i\).
+Use just the orbit \((\alpha/P_i,\alpha/P)\).
+The preceding nonvertical estimate applies if \(P/P_i>2X^\varpi\).
+For the possible aliases \(J_i=P/P_i\le2X^\varpi\),
+use the one-coordinate discrepancy of \(\alpha/P\).
+The admissible set for this coordinate is the arc at \(h/Q\)
+from \eqref{eq:chosen}, intersected with
+\(\{t:\|J_i t\|\le\delta_i\}\).
+Since \(d_i\le s\), \(Q\mid J_i\). The intersection therefore
+has measure \(\gg\delta_i\delta_s/Q\), uniformly in \(h\),
+and is a union of \(O(X^\varpi)\) intervals. The measure
+bound follows by centering the first interval at \(h/Q\)
+and counting full inner periods or using the central subarc.
+
+More precisely, take the cutoff for the one-coordinate orbit
+first, obtaining some power-saving discrepancy uniformly for
+\(V\ge X^{\epsilon_*/2}\). Choose \(\varpi\) below a small multiple
+of this saving, then obtain a positive saving for the two- and
+three-coordinate orbits. These bounds do not depend on
+\(\rho_0,\zeta,\mu_0\) under the stated length restrictions.
+After Markov the requisite discrepancies are power small on
+each good row, simultaneously over the fixed number of blocks.
+In the nonalias cases the selection sets have measure
+\(\gg \delta_i^2\delta_s/Q\) or \(\gg\delta_i\delta_s/Q\).
+In the alias case multiply the discrepancy by \(O(X^\varpi)\).
+Take \(2\mu_0+3\zeta+\rho_0\) smaller than all the resulting
+saving exponents, and reduce \(\rho_0\) below \(10^{-6}\).
+Subarcs of fixed relative size still contain orbit points.
+This proves \eqref{eq:chosen} in every upper residue class.
+\end{proof}
+
+\section{The continuous word comparison}
+
+\begin{proposition}\label{prop:high}
+For every cut in \eqref{eq:cut}, suppose the phase retained in
+the collar \([s,j)\) has a fixed positive power saving in
+the open-row cube norm of \cite[Section 2]{finite}, at every
+entering state and with bounded terminal factors. It suffices
+to take one fixed cube order \(k_*\) depending on the vector
+and memory bounds and on the deletion widths above.
+Then the signed sum of the whole phase in \([u,j)\), with an
+arbitrary external real linear twist, is \(O(HX^{-c_2})\)
+in each arm, for some fixed \(c_2>0\).
+\end{proposition}
+
+\begin{proof}
+Make the shard replacement \eqref{eq:recip} on the upper
+collar, as in \eqref{eq:freeze}. Complete each true clipped
+row in its own reference interval and take a usual first
+van der Corput difference with \(1\le r_0\le X^{.00001}\),
+which eliminates the external linear twist up to constant
+unit factors. Partition all positions \([u,s)\) into blocks
+of widths at most \(\mu_0 K+1\). Their number \(l\) is bounded.
+Use Lemma~\ref{lem:short} and take a van der Corput step for
+each block with directions \(k_i(h)-k_i(h')\), \(h,h'\) independently
+uniform modulo \(Q\). The elementary inequality is
+\[
+  |\E_n B(n)|^2\le
+    \E_{h,h'}\big|\E_n B(n+k_i(h)-k_i(h'))\overline{B(n)}\big|
+         +O(T/L_\omega)
+\]
+for \(|B|\le1\). It follows by translating the row by \(k_i(h)\),
+applying Cauchy--Schwarz, then restoring its endpoints.
+Iterate with Cauchy--Schwarz in the earlier direction choices.
+The errors are power small since \(L_\omega\gg X^{.00016}\).
+
+For the block \([c_i,d_i)\), the actual increment in either
+form is a multiple of \(2^{d_i}\) plus \(O(2^{c_i}X^{-\zeta})\),
+by \eqref{eq:chosen}. Pair vertices in this block's direction.
+Every reward in the block cancels off the raw and reflected
+boundary strips of mesh \(2^{c_i-R}\).
+Their total averages are power small by \eqref{eq:coord}; the
+vertex offsets are fixed before the counter average.
+In particular the cancellations hold on the original
+second slope even for blocks where \(T_i<T\).
+
+The remaining collar directions on the common slope have
+increments \(2^s(h-h')+O(2^s\delta_s)\pmod P\).
+After guarding the collar histories at mesh \(2^{s-R}\)
+on both raw and reflected tracks, round to the integer
+multiple of \(2^s\). The estimate \eqref{eq:coord} pays these errors.
+The upper residues of all the selected differences are
+exactly independent uniform residues modulo \(Q\).
+Their uniformity follows directly from the independent input
+labels \(h,h'\), for every good row. At this step the original
+reciprocal shift \(m_\omega(a)\) and the first difference
+\(r_0\alpha\) both remain.
+
+We give the final completion to specify the dependence on
+the shard. For fixed \(y,\mathfrak m,r_0,\omega\), the pair
+\begin{equation}\label{eq:joint}
+       \left(m_\omega(a)/P,\ r_0\alpha/P\right)\bmod1
+\end{equation}
+has box discrepancy \(O(X^{-.000009})\) on the full
+\(a\)-dyad by \cite[Lemma 3]{recip}. For a nonzero reciprocal
+frequency \(h_1\) and \(|h_i|\le X^{.00001}\), the second derivative
+has size \(\asymp |h_1||\Delta c_\omega|/(P A^3)\).
+The usual second-derivative bound, normalized by \(A\), is
+\[
+ O\left(A^{-1}\sqrt{|h_1|\,|\Delta c_\omega|/(AP)}
+           +\sqrt{AP/(|h_1|\,|\Delta c_\omega|)}\right).
+\]
+We have \(X^{.946985}\le P\le X^{.960}\) and
+\(|\Delta c_\omega|/A\gg HX^{-.00001}\), leaving the same
+fixed margin as in that lemma. With zero reciprocal
+frequency use the small linear step and span \(AM/P\) from
+\eqref{eq:span}. Taking a floor in the first coordinate
+moves it by at most \(1/P\).
+These estimates are uniform in the physical center.
+
+Write \(x=2^s(w+z_1)\), \(0\le z_1<1\), and divide \(z_1\)
+into \(2^{\lfloor\gamma K\rfloor}\) equal bins for fixed small
+\(\gamma>0\). On each shard discard the \(O_R(1)\) bins meeting
+a threshold for the four entering histories and borrows,
+the carry from \(m_\omega(a)\) on each face, or the first
+shift floor. By \eqref{eq:coord} these bins are power small.
+Complete \(w,z_1\) on the circle of slope \(\alpha/P\),
+at discrepancy cost \(O(Q2^{\lfloor\gamma K\rfloor}
+D_{L_\omega}(\alpha/P))\). For a fixed bin and fixed states,
+the two remaining indices are the first shift floor
+\(\lfloor z_1+r_0\alpha/2^s\rfloor\bmod Q\)
+and \(\lfloor m_\omega(a)/2^s\rfloor\bmod Q\). Each pair is
+measured by a rectangle of area \(Q^{-2}\) in \eqref{eq:joint}.
+After taking the absolute cube, enlarge each nonnegative
+summand to the full \(a\)-dyad. The resulting bound is a constant
+times the uniform mean over the two indices, plus
+\(O(Q^2 X^{-.000009})\). No uniformity in \eqref{eq:joint}
+conditioned on states, bin or CRT cuts is needed. The
+bin weights sum to one.
+
+On each of the two first-difference faces the retained function
+is \(G_1(w)\overline{G_2(w+h+\nu)}\), where \(G_i\) use the
+true collar states, \(h\) is the uniform translation index, and
+\(\nu\in\{0,1\}\) is the now fixed carry.
+Cauchy--Schwarz in the upper directions and the mixed Gowers
+inequality reduce the absolute cube to finitely many means of
+\[
+ \E_h\|G_1\overline{G_2(\cdot+h+\nu)}\|_{U^{l+2}}^{2^{l+2}}
+     \le \|G_1\|_{U^{l+3}}^{2^{l+2}}\|G_2\|_{U^{l+3}}^{2^{l+2}} .
+\]
+The inequality follows by independent cube origins after
+averaging \(h\), then Cauchy--Schwarz in the directions.
+The open-row hypothesis gives the requisite bound for the
+terminal tests and all these states. Summing the reference
+volumes of all shards using \eqref{eq:span} and restoring the
+original outer square proves power saving on Type II.
+The shards partition a sum after the outer square, so no extra
+Cauchy factor in the number of shards occurs.
+
+The prime Type I fixed-cut proof is the one of
+\cite[Section 5]{typeone} with the v293 grouping. Its largest
+progression step is \(Wdm\le X^{.9732+o(1)}\), its reference
+length at least \(X^{.0003-o(1)}\), and the smallest fixed
+collar there can be taken larger than \(\rho\).
+This one-slope estimate already treats the full phase
+and arbitrary external additive twists. All bounded
+lower records may be expanded outside the difference
+argument with logarithmic Fourier cost. It suffices to
+fix \(k_*\) also at least as large as the one-slope order.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Proposition~\ref{prop:high} with the original
+fixed-cut two-slope comparison of \cite[Section 3]{short}.
+That comparison works uniformly for \(j/K\le .94699\),
+where \(2r-1-j/K\ge .00001\).
+In its odd lift take the power \(.000002\) with a transition
+subdivision of exponent at most \(.000002\) and choose the
+large-\(g\) and digit shift thresholds smaller, as in
+\cite[Section 2]{oldcut}. This leaves a reference length at
+least \(X^{.000006-o(1)}\) by the fixed-cut reference-length test
+and a fixed positive retained collar proportion.
+The Type I one-slope argument has the same fixed margin at
+every \(j\). The two cut ranges overlap. Thus there are finitely
+many fixed cube orders and a positive minimum collar proportion
+for the full range of cuts, with the first collar clipped at \(u\)
+when needed.
+
+Use the tile inverse and bottom-to-top parameter choice of
+\cite[Sections 2--4]{finite}. At each angle in the character
+inversion of \(F(S)\), partition \([u,v)\) into a fixed number
+of consecutive macroblocks narrower than the minimum collar.
+In each block either there is a fixed positive density of
+contracting tiles, giving a fixed power in the retained
+open cube, or its shifted Fourier mass is \(O(X^{\epsilon_i})\).
+Take the budgets of the higher blocks after the positive
+arithmetic savings of the lower blocks have been fixed.
+If a block contracts, place the cut at the top of the
+highest such block. Condition on the true states at the
+seams and expand the upper Fourier factors as external
+linear twists. The lower fixed-cut input or
+Proposition~\ref{prop:high} applies. The periodic model mean
+in this case is power small too, by the same collar norm
+after conditioning the lower bits. A Fourier harmonic of
+the upper phase can contribute to the model only if it
+descends to the period of the cut.
+
+If no block contracts, make the total shifted Fourier mass
+\(O(X^\epsilon)\) with the small fixed budget in
+\cite[Sections 3--4]{short}. Paste the two genuine entering
+borrow strips and apply the single bounded physical Fej\'er
+approximation there. Both regular waves and the grouped
+slow waves of that reference preserve an arbitrary logarithmic
+saving on \eqref{eq:arms} after subtracting the exact mean.
+In both cases the boundary masks and fixed additional marks
+cost at most a power of \(L\). Each bit is a periodic interval
+test, each actual borrow at \(j\) is
+\(x\bmod 2^j>N\bmod 2^j\), and their finite Boolean combinations
+expand in those interval masks. In the small-mass case the
+higher marks are word masks after fixing the incoming borrow,
+with the same shifted Fourier bound. The odd-residue branch
+weights differ from the unguarded ones by \(O(2^{-u})\).
+The odd part of \(W\) is coprime to the word period, so the
+strict-class model is precisely the odd-residue model at the
+stated accuracy.
+
+The resulting estimate is uniform at every angle. Each
+integer coordinate of \(S\) takes \(O(L)\) values, so
+Fourier inversion and summation over sites gives the first
+assertion. The ordinary short-interval calculation and
+positive bracket of \cite[Sections 2 and 4]{short} apply
+to the same three forms at the same levels. Their normalized
+bracket is enclosed in \([.004751701,.007974595]\). The
+logarithmic error is negligible relative to \(\mu\gg L^{-C_0}\),
+giving the asserted Chen lower bound.
+\end{proof}
+
+For Corollary~\ref{cor:counts}, the uniform reflected
+binary local limit \cite[Theorem 1]{local} gives probability
+\(\gg L^{-1}\) at each such pair on either true incoming
+borrow. Average these probabilities with the actual odd
+branch weights and apply Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{10}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{short} Z. Shen, \emph{Shorter physical windows in the
+signed Chen sieve}, Article IV research record, v293.
+\bibitem{recip} Z. Shen, \emph{Reciprocal translation on short
+Chen sieve rows}, Article IV research record, v294.
+\bibitem{bohr} Z. Shen, \emph{Simultaneous low and high digit
+tests on short Chen rows. Choosing short counter shifts with
+prescribed upper residues}, Article IV research record, v295.
+\bibitem{finite} Z. Shen, \emph{Finite-memory digit tests in the
+signed Chen sieve}, Article IV research record, v292.
+\bibitem{oldcut} Z. Shen, \emph{Exact long binary word counts in
+Chen representations}, Article IV research record, v290.
+\bibitem{typeone} Z. Shen, \emph{Reflected binary phases in the
+prime Type I terms at the Chen level}, Article IV research
+record, v290.
+\bibitem{central} Z. Shen, \emph{Bilinear estimates on long digit
+blocks and a central Chen theorem}, Article IV research record,
+v262.
+\bibitem{local} Z. Shen, \emph{A uniform local limit for reflected
+binary word counts}, Article IV research record, v288.
+\bibitem{spi} L. Spiegelhofer, The level of distribution of the
+Thue--Morse sequence, Compositio Math. \textbf{156} (2020),
+2560--2587. \href{https://doi.org/10.1112/S0010437X20007563}{DOI}.
+\end{thebibliography}
+\end{document}

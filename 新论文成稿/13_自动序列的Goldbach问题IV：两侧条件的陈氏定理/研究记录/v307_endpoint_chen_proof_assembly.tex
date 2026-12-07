@@ -1,0 +1,2543 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\anaZ}{\mathbb Z}
+\newcommand{\anaT}{\mathbb T}
+\newcommand{\anae}{\mathrm e}
+\newcommand{\anaform}{\mathcal T}
+\newcommand{\anaCj}{\mathcal C}
+\newcommand{\anaE}{\mathbb E}
+\newcommand{\anaTV}{\operatorname{TV}}
+\newcommand{\anadisc}{\mathscr D}
+\newcommand{\anaone}{\mathbf 1}
+\newcommand{\densT}{\mathcal T}
+\newcommand{\densZ}{\mathbb Z}
+\newcommand{\dense}{\mathrm e}
+\newcommand{\densTV}{\operatorname{Var}}
+\newcommand{\densph}{\varphi}
+\newcommand{\densone}{\mathbf 1}
+\newcommand{\brkone}{\mathbf 1}
+\newcommand{\brkdd}{\,\mathrm d}
+\newcommand{\brkph}{\varphi}
+\newcommand{\brkPcal}{\mathcal P_{\mathrm{fac}}}
+
+\title{Finite-memory digit selection in the short Chen sieve}
+\author{Zihao Shen}
+\date{Review manuscript, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a review manuscript for finite-memory digit selection
+in the original short Chen sieve. The analytic input is attached
+to the same three signed forms from the exact digital cuts through
+the original two switches. The ordinary model is frozen on the
+common physical window. The final sieve uses true ordered
+products and a positive linear-sieve bracket at level
+\(X^{.4732}\).
+\end{abstract}
+
+\section{Statement and common notation}
+
+Let \(X=N\) be even, \(K=\log_2X\), \(L=\log X\) and
+\(H=X^s\), where \(.9732<s<.9735\) is fixed.
+Fix squarefree \(W\) divisible by six and \(a_0\bmod W\)
+with \((a_0(N-a_0),W)=1\). Write
+\(\mathcal S_J=J\cap(a_0+W\mathbb Z)\) for a consecutive set
+\(J\) of integers. Fix a common window of length \(O(H)\)
+in a fixed bulk \([cX,(1-c)X]\), with \(c>0\), and use
+its fixed reference point \(x_*\). The analytic comparisons
+below are on intervals \(J\) of length at most \(H\).
+Set \(u=\lceil.020K\rceil\) and \(t=\lfloor sK\rfloor\).
+
+Let \(\mathbf S(x)\) be any fixed number of bounded-increment
+integer scores accumulated over the positions \([u,t)\) in
+the actual binary words of \(x,N-x\). In each update, the
+table can depend on the position, the target and both true
+last \(R\) bits together with the current pair, where \(R\)
+is fixed. Fixed genuine boundary records can also be included.
+For each possible score \(v\), let \(B_v:J\longrightarrow[0,1]\)
+have variation bounded by \(L^{C_0}\), with \(C_0\) fixed.
+Put \(U(x)=B_{\mathbf S(x)}(x)\) and
+\[
+   \mu_J=\frac{1}{|\mathcal S_J|}
+                   \sum_{x\in\mathcal S_J} U(x)
+\]
+when the denominator is positive.
+The sieve parameters are
+\(D=X^{.4732}\), \(z=X^{.0915}\), \(Y=X^{.303}\),
+and \(w_*=X^{.245}\).
+Each arm uses the same strict physical class. A switch
+acts on the product coordinate \(n=N-x\), tests \(U(N-n)\)
+and uses respectively
+\[
+ z\le p_1<Y\le p_2\le p_3,\qquad
+ Y\le p_1\le p_2\le p_3.
+\]
+Both switches keep their own original allowed moduli.
+
+\begin{theorem}\label{thm:master}
+For each one of the three forms \(\mathcal T_{f,J}\) with
+the permitted factorable coefficients described in
+Part~\ref{part:analytic}, for every \(A>0\),
+\[
+  \mathcal T_{f,J}(U)=
+  Wc_f\sum_{x\in\mathcal S_J}U(x)+O_A(HL^{-A}).
+\]
+The signed scalar \(c_f\) is given by \eqref{dens:eq:c}
+and is fixed across the clips in the common window.
+For the original sieve, assume \(|J|\ge H/L^{C_1}\) and
+\(\mu_J\ge L^{-C_2}\) for fixed \(C_1,C_2\).
+For sufficiently large \(X\) the weighted count of
+\(N=p+m\) in the prescribed class and clip, with \(p\)
+prime and \(m\) having at most two prime factors, all at
+least \(z\), satisfies
+\[
+ R_z(J;U)\gg \frac{\mu_J|J|}{\varphi(W)L^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{ana:prop:waves} gives the regular-wave
+hypothesis \eqref{dens:eq:regular} at \(r=s\) and \(r=\gamma\)
+on the original forms. Apply Corollary~\ref{dens:cor:clip}
+on their common bulk envelope. This proves the comparison
+interface \eqref{ana:eq:input} with the scalar \eqref{dens:eq:c}.
+The analytic proof in \S\ref{ana:sec:choice} then gives the
+comparison for each character of the score vector, uniformly
+on all prefixes of \(J\). Fourier inversion on the
+\(L^{O(1)}\) possible score values gives the comparison for
+each score test. For each such test, summation by parts
+against \(B_v\) costs at most \(1+\operatorname{Var}(B_v)\).
+The analytic estimates hold for arbitrary log savings, so
+the costs are absorbed. The result includes \(U=1\).
+
+For the positive count use the exact unweighted model masses
+\[
+  m_f=\varphi(W)^{-1}\int_{J_f}\rho_f(t)\,\mathrm dt
+\]
+from Part~\ref{part:density}. The unweighted absolute bound
+\eqref{dens:eq:absordinary} controls the signed error for
+these masses and their original moduli. The ordinary
+ratios in \S\ref{dens:sec:ratios} match Theorem~\ref{brk:thm:bracket}.
+For the weighted differences, subtract \(\mu_J\) times the
+weight-one comparison. The exact strict means cancel
+the common \(Wc_f\). The absolute error stays \(O_A(HL^{-A})\).
+The coefficient classes of the bracket are included in
+Part~\ref{part:analytic} at the required splits, by the sieve
+construction in Part~\ref{part:bracket}. Apply
+Corollary~\ref{brk:cor:transfer} with exact masses \(\mu_Jm_f\).
+By the lower bounds on \(|J|\) and \(\mu_J\), a sufficiently
+large \(A\) absorbs the logarithmic errors, and
+\(X/z=X^{.9085}\) is smaller by a fixed power than \(|J|\).
+\end{proof}
+
+\paragraph{Reading the proof.}
+Part~\ref{part:analytic} handles the genuine bit cuts and
+the regular waves. Part~\ref{part:density} gives the
+fixed model density, its raw zero mode and the whole slow
+packet. Part~\ref{part:bracket} applies the original Chen
+inequality, including the marked term and the two true
+switches. The cited mean-value, zero-density and linear-sieve
+results are the external analytic inputs. The final
+positive count assumes a lower bound for the ordinary
+integer mass of the requested event.
+
+
+\part{Analytic contraction and true cuts}\label{part:analytic}
+\setcounter{section}{0}
+\renewcommand{\thesection}{\thepart.\arabic{section}}
+\section{The signed forms and the cut criterion}
+
+Let \(X=N\) be even, \(K=\log_2 X\), \(L=\log X\), and fix
+\(.9732<s<.9735\), with physical reference length \(H=X^s\).
+Write \(u=\lceil .020K\rceil\), \(t=\lfloor sK\rfloor\).
+All actual intervals \(J\) are contained in a fixed bulk
+\([c_bX,(1-c_b)X]\), \(c_b>0\), and have length at most \(H\).
+Fix squarefree \(6\mid W\) and a class \(b_0\bmod W\) with
+\((b_0(N-b_0),W)=1\).
+Use the parameters
+\[
+ D=X^{.4732},\qquad z=X^{.0915},\qquad Y=X^{.303},
+ \qquad w_*=X^{.245},\qquad \delta=s-.9732.
+\]
+Let \(f\) be the prime indicator, or either ordered-product
+indicator \(n=p_1p_2p_3\) in
+\[
+ z\le p_1<Y\le p_2\le p_3
+       \qquad\text{or}\qquad Y\le p_1\le p_2\le p_3.
+\]
+On the prime form put \(x=n,\ b_f=b_0,\ J_f=J\).
+On a product form put \(x=N-n,\ b_f=N-b_0,\ J_f=N-J\).
+For a test \(F\) write
+\begin{equation}\label{ana:eq:form}
+ \anaform_{f,J}(F)=
+ \sum_{\substack{d\le D\\d\ {\rm squarefree}\\(d,WN)=1}}
+ \lambda(d)
+ \sum_{\substack{n\in J_f\\ n\equiv N\ (d)\\ n\equiv b_f\ (W)}}
+                 f(n)F(x).
+\end{equation}
+We use the following factorability interface for these coefficients.
+At every split \(D_o I_0=D\) with \(D_o\ge Y\) on the
+prime form and \(D_o\ge1\) on the switches, one can write
+\(\lambda(d)=\sum_{ov=d}\lambda_o(v)\), with \(o\le D_o\),
+\(v\le I_0\), \((o,v)=1\) and
+\(|\lambda_o(v)|\ll\tau(ov)^C\) for fixed \(C\).
+The split is supported on the same allowed products.
+It may be a fixed number of such decompositions.
+This interface includes a prime marked factor in the outer
+factor when the marked lower cutoff is at most \(Y\).
+Further restrictions on the original allowed products are
+permitted. We only use this coefficient interface.
+The unsigned Chen inequality and the ordinary positive bracket
+associated to a particular choice of weights are separate inputs
+to the final lower bound.
+
+A local reward table reads the current bit and the preceding
+\(R\) bits, in both true words of \(x,N-x\), where \(R\) is fixed.
+It is bounded, integer valued, and may depend on position and
+target. One can take a fixed finite number of such coordinates.
+A phase means \(\anae(\theta\cdot\mathbf S)\) for a real torus
+character, where \(\anae(v)=e^{2\pi i v}\).
+At a cut \(j\), the phase below \(j\), optionally multiplied
+by a function of modulus at most one on the actual exit
+histories and borrow at \(j\), is \(F_{<j}\).
+The entire phase on the observed word is \(F\).
+Fixed boundary records can be included as unit phases of
+bounded local rewards. For instance the incoming binary
+borrow at bit \(i\) is the residue modulo two of the target
+bit minus the two output bits. The last update also gives the
+outgoing borrow from the last output pair.
+
+On a retained collar \([c,j)\), for each genuine entering
+history and borrow, read the upper integer coordinate on
+\(\anaZ/2^{j-c}\anaZ\) with the actual target digits and state.
+Denote the resulting bounded function, including any specified
+terminal test of modulus at most one, by \(G_{\mathrm{st}}\).
+Equivalently the normalized \(2^k\)-power of its \(U^k\) norm
+is a cyclic cube average over independent uniform initial
+point and \(k\) increments.
+A bound for the absolute row norm of the open digit cube
+transfer implies this norm bound for every entering state
+and terminal test. The open matrix groups the independent
+raw cube digits by their truthful exit addition carries,
+two digit histories and subtraction borrow. Its absolute
+row norm is at most one, and it submultiplies under
+concatenation.
+
+\begin{theorem}\label{ana:thm:cut}
+Fix small \(\zeta_0>0\) and, for the full phase assertion,
+a constant \(\beta_0>.9732\) with \(\beta_0<s-\zeta_0\).
+There are \(\rho_0>0\) and an integer \(k_0\), depending
+only on the fixed bounds, with the following property.
+Assume that a subblock of
+\([\max(u,j-\lfloor\rho_0 K\rfloor),j)\)
+has open \(k_0\)-cube row norm at most
+\(X^{-\sigma}\) for a fixed \(\sigma>0\).
+Uniformly for every actual \(J\), even target, and real
+linear twist \(\xi\), one has
+\[
+     |\anaform_{f,J}(F_{<j}\anae(\xi x))|\ll H X^{-c}
+ \quad
+ \left(u<j\le (s-\zeta_0)K\right)
+\]
+on all three forms, with fixed \(c>0\).
+If \(\beta_0 K\le j\le(s-\zeta_0)K\) the same estimate
+holds with \(F\) in place of \(F_{<j}\).
+\end{theorem}
+
+The estimates below use only the stated power saving on
+the genuine collar functions. They do not require an
+angular classification or any parity symmetry.
+The collar width and all difference orders are chosen
+before the power-saving exponent in the hypothesis is
+used. In the full phase estimate a final small lift
+parameter is chosen after that exponent.
+
+\section{Exact rows and their size}\label{ana:sec:rows}
+
+Heath--Brown's identity of fixed order at least four
+reduces the logarithmically weighted prime form to
+divisor-bounded convolutions. If one unrestricted smooth
+factor exceeds \(X^{1/2}\), the complementary product
+\(m\ll X^{1/2}\) gives Type I, the free coefficient being
+\(1\) or a logarithm. All truncated M\"obius factors have
+size at most \(X^{1/4}\).
+In every other dyadic box one can group into \(a\sim A\),
+\(b\sim B\), with \(AB\asymp X,\ A\le B\) and
+\(A\gg X^{1/3-\vartheta}\) for arbitrarily small fixed
+\(\vartheta>0\). Indeed either a single factor lies between
+\(X^{1/3-\vartheta}\) and a constant times \(X^{1/2}\),
+or take the first product of smaller factors crossing
+\(X^{1/3-\vartheta}\). Its size is at most
+\(X^{2/3-2\vartheta+o(1)}\), and its complement is large
+enough. The prime-power correction is \(O(X^{1/2+o(1)})\)
+on \eqref{ana:eq:form}, by the divisor bound at \(N-n\ne0\).
+Partial summation at the actual endpoints removes the
+logarithm. On a switch use
+\((a,b)=(p_2,p_1p_3)\) or \((p_1,p_2p_3)\)
+respectively. Here \(A\gg Y\) and \(A\ll X^{1/2}\).
+The gate \(p_i\le p_j\) can be separated by a one-variable
+Fourier integral in \(\log(p_j+1/2)-\log p_i\).
+Use a compact interval of length \(O(L)\) and a smooth
+transition of width \(X^{-2}\). No integral pair is in
+the transition, and one integration by parts on each
+side of the inverse transition scale gives Fourier mass
+\(O(L)\). The coefficients on each factor then remain
+divisor-bounded. The original product interval itself
+stays in the arithmetic form.
+
+For a Type II box put \(U=H/B\),
+\(\kappa_{\mathrm{o}}=\delta/4\), and choose
+\[
+       D_o=\min(D,U X^{-\kappa_{\mathrm{o}}}),\qquad
+       I_0=D/D_o.
+\]
+On the marked prime form \(D_o\ge Y\), since
+\(s-2/3-\vartheta-\kappa_{\mathrm{o}}>.303\) if
+\(\vartheta\) is small. At an outer dyad \(o\asymp O\),
+Cauchy--Schwarz in \(o,b\) costs \(O(BX^{o(1)}O)\).
+In its square write the two inner moduli as \(g e_1,g e_2\),
+with \((e_1,e_2)=1\), \(e_i\asymp E_i\).
+The unit congruences
+\[
+ ab\equiv N\pmod{og e_1},\qquad
+ a'b\equiv N\pmod{og e_2}
+\]
+make \(b\) a unit for those moduli, so
+\[
+ a'=a+\Delta,\quad\Delta=go y,\quad
+ |y|\ll Z=U/(gO).
+\]
+Conversely, for unit slopes satisfying this relation
+the two \(b\)-classes agree modulo \(og\); the CRT then
+gives exactly one progression of step
+\(\mathfrak m=go e_1e_2\). Denote its actual start by \(b_*\).
+The allowed integers in its counter form one interval
+from the two product cuts and the \(b\)-dyad.
+Any fixed strict \(W\)-conditions can be imposed by
+finite separation of the factor classes. Alternatively,
+expand those class indicators and retain the allowed
+linear twists. Since \(2\mid W\), all actual moduli
+\(o,g,e_1,e_2\) are odd.
+After taking absolute values of these completed rows, no
+progression count with incompatible original congruences
+has been introduced into a signed expression.
+
+Let \(M\asymp gOE_1E_2\) be the step scale.
+The reference count in the row is \(H/(AM)\).
+The positive family contains at most
+\(O(A O E_1E_2 Z)\) members, and its product with the
+reference length is
+\begin{equation}\label{ana:eq:volume}
+                    \ll HU/(g^2O).
+\end{equation}
+Here and below \(A\) in such bounds denotes the size of
+the full \(a\)-dyad, even when the allowed \(a\)'s are
+further cut. The diagonal \(a=a'\) is at most
+\(H X^{o(1)}\) before the factor \(OBX^{o(1)}\):
+enumerate the product and divisors of \(N-ab\ne0\).
+Since \(O\le D_o\le UX^{-\kappa_{\mathrm{o}}}\), this
+diagonal saves a power after division of the square by
+\(H^2\). By \eqref{ana:eq:volume}, \(g>X^{\eta_g}\) costs
+a power for any fixed small \(\eta_g>0\).
+The actual unlifted scale satisfies
+\begin{equation}\label{ana:eq:raw}
+ AM_{\rm raw}\ll X^{.9732+o(1)},\qquad
+ H/(AM_{\rm raw})\gg X^{\delta-o(1)}.
+\end{equation}
+For a capped split use \(M_{\rm raw}\ll D\) and
+\(A\ll X^{1/2}\). Otherwise
+\(AM_{\rm raw}\ll AD^2/D_o\ll X^{.9732-\delta+\kappa_{\mathrm{o}}}\).
+
+An odd lift of size \(b\) means subdividing the existing
+counter into its \(b\) classes modulo \(b\).
+Choose the integer \(b\) uniformly among the odd integers
+on a fixed dyad (or use \(b=1\) at bounded scale).
+The total reference lengths over the \(b\) subrows are
+the old reference length, up to fixed rounding constants
+when each new reference length is at least one.
+For a positive error independent of the free starting
+point, the map \((e_1,b)\mapsto be_1\) after this averaging
+costs only \(X^{o(1)}\) divisor multiplicity in a full
+dyad of length \(\asymp bE_1\). The same applies to
+\(b_1b_0e_1\) for two lifts. Whenever an old physical
+displacement is used, \(b_0,b_1\) are fixed separately for
+the corresponding estimate. There is no new unit assumption
+on products after lifting. The original CRT row and its
+prime supports precede all of these positive enlargements.
+
+We will freely use the following absolute completion convention.
+A clipped row can be made a prefix after starting at its
+first genuine point. Expand its prefix indicator on a row of
+the stated reference length; its Fourier mass is \(O(L)\).
+The resulting frequencies are arbitrary real linear twists
+in the counter. The extension beyond the prefix is only of
+the bounded digital phase. The same applies to intersections
+with both true product intervals or with a shorter physical
+strip. An empty row contributes zero. We never divide an
+error by the length of a clipped row.
+
+\section{Two geometric estimates on the row envelope}
+
+Write \(G_C(v)=\min(1,(C\|v\|)^{-1})\), with value one
+at integers. Classical discrepancy inequalities with a
+frequency cutoff \(F\) in any fixed dimension bound
+box discrepancy by \(O(F^{-1})\) plus the geometric
+kernels of its nonzero linear phases, weighted by
+\(\prod_i(1+|h_i|)^{-1}\). We use intervals on the
+circle and true starting points. The geometric kernel
+bound is independent of those starts.
+
+\begin{lemma}\label{ana:lem:geom}
+In the row envelope above retain a dyad \(|y|\asymp Z_1\)
+and \(y=2^v y_1\) with \(y_1\) odd, where \(Z_1/2^v\)
+is at least a fixed power of \(X\).
+After any of the allowed odd lifts let
+\[
+  \alpha=a\mathfrak m,\quad
+  B_y=\Delta\mathfrak m,\quad
+  \alpha'=\alpha+B_y,\quad
+  \Lambda=g^2O^2 E_1E_2 Z_1.
+\]
+Here \(E_1\) is the lifted size and \(\Lambda\asymp|B_y|\).
+The following estimates allow the divisor losses from the
+positive family.
+\begin{enumerate}
+\item A nonvertical frequency has the form
+\(\mathfrak m a H_a/P_d+C_0\) modulo one, where
+\(P_d\) is a dyadic period at most \(P\), and \(C_0\) is
+fixed when \(a\) is varied. Suppose that for a fixed
+small frequency cutoff the further reduced denominators
+\(q\) from this \(a\)-coefficient are in
+\([X^{.019},P]\) and \(AM/g\gg P X^\omega\)
+for fixed \(\omega>0\).
+Then its averaged \(G_C\) is power-small for \(C\) a
+fixed power of \(X\).
+\item For a pure difference frequency, write it modulo one as
+\(A_0 o^2 e_1 e_2 y_1/q\), with \(q\) a power of two
+and \((A_0,q)=1\). Put \(V_1=E_1E_2 Z_1/2^v\).
+If \(q\gg X^{.019}\), \(C\gg X^\omega\), and
+\(O^2V_1/q\gg X^\omega\) for some fixed \(\omega>0\),
+then its averaged \(G_C\) is power-small.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first assertion, split \(G_C\) at
+\(\|v\|\le X^{-\epsilon_1}\), where
+\(\epsilon_1>0\) is sufficiently small.
+Off this interval it is \(O(X^{\epsilon_1}/C)\).
+If \(M/g<X^{\omega/4}\), then \(A\gg P X^{3\omega/4}\).
+For fixed modulus products, their odd multiplier is
+a unit at the reduced dyadic denominator. Complete \(a\)
+directly at that denominator, allowing the arbitrary
+translation. The near-zero fraction is at most
+\(O(X^{-\epsilon_1}+q^{-1}+q/A)\), which saves a power.
+If \(M/g\ge X^{\omega/4}\), use one further
+Erd\H os--Tur\'an inequality in the
+\(a\)-interval (normalized by \(A\)).
+The arbitrary offset changes each character by a scalar.
+Each of the resulting sums is bounded by
+\(G_A(h\mathfrak m H_a/P_d)\).
+Combine \(o e_1e_2\) into a variable of size \(M/g\)
+and discard restrictions only on this absolute kernel.
+The divisor loss is \(X^{o(1)}\).
+On a whole reduced period of size \(q\) its average is
+\(O(q^{-1}+(\log X)/A)\).
+Thus the bound on the product interval is
+\[
+ X^{o(1)}
+ \left(q^{-1}+\frac{\log X}{A}
+                 +\frac{1+(q/A)\log X}{M/g}\right).
+\]
+The assumptions supply a power in every term, as well as
+in the cutoffs and their reciprocal. For \(\alpha'\)
+one can equally use \(a'\) as the variable, extending its
+dyad by a fixed factor in a positive sum.
+
+For the second assertion group \(e_1e_2|y_1|\) as a
+variable of size \(V_1\), with divisor multiplicity.
+Changing the sign of \(y_1\) has no effect on the kernel.
+If \(O<X^{\omega/4}\), then \(V_1\gg q X^{\omega/2}\).
+Complete this variable modulo \(q\). The multiplier
+\(o^2 A_0\) is a unit because \(o,A_0\) are odd.
+The complete period has mean \(O(q^{-1}+C^{-1}\log(2q))\).
+If \(O\ge X^{\omega/4}\), use the square-modulus bound
+of Matom\"aki in the form of \cite[Lemma 5.4]{ana:nath},
+with exact rational parameter \(A_0/q\) and reference
+\(X_0'\asymp C O^2 V_1\). All its length bounds and
+\(q<X_0'\) hold by hypothesis.
+The minimum in that lemma majorizes a constant times
+\(C G_C(A_0 o^2 n/q)\) throughout the two dyads.
+After dividing by \(C O^2V_1\) the bound is
+\[
+ X^{o(1)}
+ \left(C^{-1}+
+       \left(O^{-1}+\frac{q}{C O^2 V_1}+q^{-1}\right)^{1/4}\right),
+\]
+which saves a power. This use does not need a hypothesis
+on a distribution of odd factor products at modulus \(q\).
+\end{proof}
+
+For either column and for every depth \(h\) with
+\(u-R\le h\le j\), Lemma~\ref{ana:lem:geom} also gives
+power-small mean one-coordinate discrepancy on a reference
+row whenever \(AM/g\gg P X^\omega\) and the reference
+length is a fixed power. The same conclusion holds
+for the short shift orbits used below.
+Indeed, a nonzero frequency of height \(X^{o(1)}\)
+at a dyadic denominator \(2^h\) has reduced denominator
+at least \(X^{.019}\) after the fixed small cutoffs.
+The same argument applies to \(x+m_I(a)\) with the first
+slope and an arbitrary row start.
+
+
+\section{Selectors on the true rows}
+
+Choose once and for all
+\begin{equation}\label{ana:eq:params}
+ 0<\tau<10^{-4}\min(\delta,\zeta_0,.001),\quad
+ \eta=4\tau,\quad \xi_0=32\tau,\quad \chi=4\tau .
+\end{equation}
+Delete \(g>X^{\tau/32}\), \(|y|<Z X^{-\tau/32}\),
+and \(2^{\operatorname{ord}_2(y)}>X^{\tau/32}\).
+The last deletion is made after treating \(y=0\) separately.
+Each cost is power-small by the positive normalization and
+\(Z\gg X^{\delta/4-\tau/32}\).
+Partition the remaining \(y\)'s into dyads with fixed valuation.
+Each has an odd span \(Z_1/2^v\gg X^{\delta/4-3\tau/32}\)
+before original restrictions. We work with precisely this span
+in the positive completion, not with \(Z_1\).
+
+There are two selector regimes in a fixed top period \(P=2^j\).
+
+\subsection*{The two-column regime below curvature}
+
+For \(j\le (2s-1-\chi/2)K\), make an odd lift of
+size
+\[
+       \asymp\max(1,P X^{\tau/2}/(UM_{\rm raw})).
+\]
+The new step scale \(M\) satisfies \(UM\gg P X^{\tau/2}\).
+The new physical step satisfies
+\[
+ AM\ll X^{.9732+o(1)}+P X^{1-s+\tau/2}
+      \ll H X^{-3\tau/2+o(1)}.
+\]
+Thus the reference length is \(\gg X^{3\tau/2-o(1)}\);
+\(AM/g\gg P X^{\tau/2-\tau/32}\).
+For the surviving \(y\)-families
+\(\Lambda/P\gg X^{\tau/2-\tau/32}\).
+Use a short orbit of length \(S=\lfloor X^{\tau/4}\rfloor\).
+For any lower mesh \(P_i=2^{d_i}\le P\) with
+\(u\le d_i\), and \(P/P_i>2F_*\), the orbit in four coordinates
+\begin{equation}\label{ana:eq:four}
+ k\bigl(\alpha/P_i,\ B_y/P_i,\ \alpha/P,\ B_y/P\bigr),
+          \qquad 1\le k\le S ,
+\end{equation}
+has power-small averaged box discrepancy for a sufficiently
+small fixed \(F_*=X^\varpi\).
+The same assertion holds for the two top coordinates
+alone on the short orbit and on the long reference row.
+
+For verification, the two combined numerators on denominator
+\(P\) are \(h_3+h_1P/P_i\) and \(h_4+h_2P/P_i\),
+where \(|h_i|\le F_*\). Each either is nonzero with the
+valuation of its nonzero high coefficient, or descends to
+its low period \(P_i\) with a small numerator.
+An exact cancellation between high and low is impossible
+when \(P/P_i>2F_*\). In the nonvertical case
+Lemma~\ref{ana:lem:geom}(1) applies. The cutoffs, including
+the second frequency cutoff there, can be chosen so the
+reduced denominator is \(\gg X^{.019}\).
+For a pure difference, after removing \(2^v\),
+\(O^2V_1/q\gg(\Lambda/P)/g^2\gg X^{\tau/3}\)
+with an absolute-factor change if a smaller period is
+used. Its reduced denominator is still \(\gg X^{.019}\).
+Apply Lemma~\ref{ana:lem:geom}(2).
+The top orbit on \((\alpha/P,\alpha'/P)\) obeys the same
+bound: the integral change of coordinates adds at most a
+factor two to the Fourier cutoff.
+All assertions concern an averaged absolute discrepancy
+over the stated positive row envelope, and all offsets
+are free.
+
+\subsection*{The one-column regime at higher cuts}
+
+For \(j\ge(2s-1-\chi)K\), the truncated argument
+first lifts to
+\(
+ AM_1\asymp \max(AM_{\rm raw},P X^\eta)
+\).
+For the full phase, \(j\ge\beta_0 K\), and the lift
+to \(M_1\) is done in two stages below.
+In either case \(AM_1/g\gg P X^{\eta-\tau/32}\).
+Let \(\mathfrak m_1\) be the actual lifted step and use
+\(\alpha=a\mathfrak m_1,\ \alpha'=(a+\Delta)\mathfrak m_1\).
+The upper bounds are
+\begin{equation}\label{ana:eq:Lambda}
+ AM_1\ll X^{.9732+o(1)}+P X^\eta,\qquad
+ \Lambda\ll X^{2s-1-\delta+o(1)}+P X^{\eta-(1-s)}.
+\end{equation}
+Indeed \(|\Delta|\ll U\) and \(U/A\asymp H/X\).
+In particular \(\Lambda/P\ll X^{-100\tau}\).
+Use the short orbit of length \(X^\tau\) at a lower
+mesh \(P_i\ge\Lambda X^{2\tau}\). Then the
+difference-slope displacement at that mesh is at most
+\(O(P_i X^{-\tau})\) for all these shifts.
+It is enough to estimate the orbit in
+\((\alpha/P_i,\alpha/P)\), or only the top coordinate
+when \(P/P_i\le2F_*\).
+
+At other meshes use orbit length \(X^{4\tau}\).
+There \(P/P_i>2F_*\), and use
+\((\alpha/P_i,B_y/P_i,\alpha/P)\).
+The nonvertical modes use Lemma~\ref{ana:lem:geom}(1)
+by the same combined numerator identity.
+For the pure difference modes with \(\Lambda/P_i\ge X^\tau\),
+one has \(O^2V_1/q\gg X^{\tau-2\tau/32}\)
+and uses part (2). In the remaining range
+\(X^{-2\tau}\ll\Lambda/P_i<X^\tau\), fix all
+modulus factors and use the linear sweep in \(y_1\).
+For \(0<|w|\le F_*\) its total range is
+\(V\asymp |w|\Lambda/P_i\). If \(V\) is below a
+sufficiently small constant, there are no nonzero
+integer crossings and the geometric kernel is
+\(O(X^{-4\tau}/V)\ll X^{-2\tau}\).
+Otherwise the fraction within \(X^{-\tau}\) of an integer
+is at most
+\[
+ C\left(\frac{1+V}{Z_1/2^v}
+                      +X^{-\tau}(1+V^{-1})\right).
+\]
+The interval has \(O(1+V)\) crossings. Each preimage
+contains \(O(1+X^{-\tau}(Z_1/2^v)/V)\) integers. Off these neighborhoods the kernel is
+\(O(X^{-3\tau})\). This gives a fixed power because
+\(\varpi\ll\tau\) and the odd span is at least
+\(X^{\delta/4-3\tau/32}\).
+
+\subsection*{Selecting and removing a block}
+
+In each regime choose a preliminary fixed small frequency
+cutoff in the one- or two-coordinate top orbit, obtaining
+a saving \(X^{-\sigma_1}\). Then use a possibly smaller
+\(\varpi<\min(\sigma_1/100,\tau/100)\) in the mixed orbits
+above. Their averaged discrepancy is power-small with some
+saving \(X^{-\sigma_2}\). Markov's inequality gives a
+positive exceptional fraction saving a power and makes all
+the finitely many discrepancies power-small on the
+remaining rows. The cutoff and this exceptional fraction
+are chosen before selecting the dimensions below.
+
+Choose a fixed small \(\rho>0\), set
+\(c=\max(u,j-\lfloor\rho K\rfloor)\), and \(Q=P/2^c\).
+There are no lower deletions when \(c=u\).
+Otherwise partition \([u,c)\) into a fixed
+number \(\ell_{\mathrm B}\) of blocks \([c_i,d_i)\),
+each of length at most \(\mu_0 K+1\), with
+\(\mu_0>0\) small. At a block put
+\[
+  P_i=2^{d_i},\quad
+  \delta_i=2^{c_i-d_i}X^{-\zeta_1},\quad
+  \delta_{\rm top}=X^{-\zeta_1},
+\]
+where \(\zeta_1>0\) is small as well.
+In the first regime prescribe two top residues
+\((h_1,h_2)\bmod Q\) for \(\alpha k,\alpha' k\).
+In \eqref{ana:eq:four} prescribe the two lower coordinates
+within \(\delta_i/10\) of zero, and the upper coordinates
+within \(\delta_{\rm top}/(10Q)\) of
+\((h_1/Q,(h_2-h_1)/Q)\).
+This ensures the desired top constraints for both slopes.
+In the second regime prescribe only \(h_1\) for the
+first slope. Use the corresponding three arcs for the
+large orbit, and the two arcs for the small orbit.
+There the untested difference satisfies the stated
+deterministic bound if \(\mu_0+\zeta_1<\tau/10\).
+
+For the near-alias meshes \(P/P_i\le2F_*\), each top
+center \(h/Q\) is an integral multiple of \(P_i/P\).
+Indeed \(P_i\le 2^c\). The small lower condition on its
+top arc is the additional condition
+\(\|(P/P_i)z\|\le\delta_i/10\).
+It cuts an arc of radius \(\delta_{\rm top}/(10Q)\)
+to a union of \(O(1+F_*)\) intervals containing
+at least a constant times \(\delta_i\) of its length.
+To see this, work about the centered zero, complete all
+full subperiods within the arc, and use the centered part
+when no subperiod fits.
+In the low regime this argument on both top coordinates
+costs \(O((1+F_*)^2)\) rectangles, in the high regime
+\(O(1+F_*)\) intervals. After choosing
+\(\rho,\mu_0,\zeta_1\) small relative to
+\(\sigma_1,\sigma_2,\tau\), all these prescribed set
+volumes exceed the corresponding discrepancy errors by a
+fixed power. This is uniform for all desired residues
+on each good row, since the discrepancy is uniform over
+translated boxes. One can take one chosen shift for each
+top label.
+
+For any one of these block choices, translating a
+reference counter by \(k\) changes its interval average by
+\(O(S_{\max}/L_{\rm row})\), where \(S_{\max}\) is the
+largest short-orbit length and \(L_{\rm row}\) the true
+reference length. Cauchy--Schwarz after averaging these
+translates gives the average difference between two
+independent uniform labels. Repeating for the fixed
+number of blocks bounds an appropriate fixed power of
+the original normalized row by the averaged absolute
+cube, with error \(O_{\ell_{\mathrm B}}(S_{\max}/L_{\rm row})\).
+Any external linear twist is a scalar in the first
+difference. The difference of the two labels in each
+direction is exactly uniform, either on
+\((\anaZ/Q\anaZ)^2\) or on \(\anaZ/Q\anaZ\), as appropriate.
+
+For each original slope the selected increment, at the mesh
+of its own block, is a multiple of \(2^{d_i}\) plus
+\(O(2^{c_i}X^{-\zeta_1})\). Pair the cube vertices
+in that direction. The true local rewards in that block
+agree except when the perturbed input crosses the
+grid at depth \(c_i-R\). This is necessary both for the
+raw input and for \(N\) minus that input.
+The two perturbations have opposite signs on these tracks.
+Each forbidden set is an interval of width
+\(O_R(X^{-\zeta_1})\) on the appropriate normalized
+circle, or two intervals if it wraps. The one-coordinate
+reference-row discrepancy proved above pays all these
+strips even after arbitrary translations from the other
+vertices. Pairing is performed on the original slopes.
+Thus the lower rewards are removed before any
+replacement of the second slope. The selected differences
+themselves have uniform prescribed top displacement.
+On the first slope, or on both in the low regime, replacing
+their offsets by exact multiples of \(2^c\) costs at most
+\(O_R(\ell_{\mathrm B}X^{-\zeta_1})\) in relative strip width
+at the deeper guard \(c-R\), and the same discrepancy.
+
+\section{The two-column completion}
+
+In the low regime, the exact uniform top increments
+after the last guard have separate coordinates on the
+two slopes. Their lower coordinates no longer change,
+so the actual entering time-\(c\) states are fixed on
+each slope by its own low residue.
+Partition the two low fractional coordinates into
+\(T_*=\lfloor X^{\zeta_2}\rfloor\) equal bins.
+The actual preceding raw and reflected bits and the
+entry borrow for each slope have at most \(O_R(1)\)
+breakpoints in its fractional coordinate.
+Discard the bins meeting these breakpoints. Each point
+belongs to at most two bad bins per boundary, and the
+one-coordinate discrepancy gives total error
+\(O_R(T_*^{-1})\) plus a power-small error on average.
+On each retained bin complete the two top residues and
+the two fractional bins in the two-dimensional reference
+orbit at period \(P\).
+There are \((T_*Q)^2\) cells, each a genuine rectangle
+in \((x/P,x'/P)\). The joint discrepancy of the long
+orbit, proved with \eqref{ana:eq:four}, pays the sum of their
+errors for small fixed \(\zeta_2,\rho\).
+The bin masses sum to at most one in the completed law.
+
+On each bin the two collar functions have fixed true
+entering states, and the two independent complete top
+coordinates and their increments give the product of
+their respective cube averages in the top origins.
+To bound the mean absolute cube in the increments,
+apply Cauchy--Schwarz. In each origin a second
+independent copy gives one extra uniform displacement,
+so the mixed Gowers inequality bounds the result by
+a fixed power of the maximum \(U^{\ell_{\mathrm B}+1}\)
+norm of a collar function. If no lower blocks were
+needed, take one direction with no low condition
+and use the same proof. The assumed open-row saving
+applies after concatenating the preceding part of this
+collar, whose open norm is at most one.
+Taking the fixed roots, summing the unchanged original
+reference lengths and using \eqref{ana:eq:volume} proves
+the truncated-phase Type II bound in this regime.
+
+
+\section{High cuts and the third offset}
+
+For a truncated phase use the higher-cut lift already
+specified. For the full phase choose \(0<\epsilon\ll\tau\)
+after selecting the cube order and digital saving,
+and make a first odd lift to \(AM_0\asymp P X^{-\epsilon}\).
+This is an enlargement for all original dyads by
+\eqref{ana:eq:raw} and \(j\ge\beta_0K\), if
+\(\epsilon<(\beta_0-.9732)/4\).
+Call its actual step \(\mathfrak m_0\).
+On this true row the first van der Corput difference
+uses \(1\le r_0<R_0=\lfloor X^{\epsilon/4}\rfloor\).
+Retain the old increments
+\(r_0 a\mathfrak m_0\) and \(r_0a'\mathfrak m_0\).
+The zero difference costs \(O(R_0^{-1})\).
+For a reference length \(L_0\asymp H/(AM_0)\), the
+proportion hitting a seam of the original four words is
+\begin{equation}\label{ana:eq:high-guard}
+          O_R(R_0 AM_0/P+R_0/L_0).
+\end{equation}
+Each affine track has \(O_R(1+L_0 AM_0/P)\) potential
+grid points at depth \(j-R\), each crossed at most
+\(r_0+1\) times. This proves \eqref{ana:eq:high-guard},
+including either sign on the reflected tracks.
+Off the union of seams every reward with current
+bit at least \(j\) agrees across this difference.
+Thus the phase above the cut is erased on the
+actual two copies, before the next lift or any
+approximation of a slope. A real additive twist
+becomes a constant of modulus one in the difference.
+
+Now make the second odd lift by a factor
+\(\asymp P X^\eta/(AM_0)\), only in this correlation.
+Its step is \(\mathfrak m_1\) of scale \(M_1\).
+For a truncated phase there was no initial lift-difference
+and there is only the single lift of the preceding section.
+In both cases subdivide the first physical product
+\(x=ab\) into intervals of length at most
+\(H_1=HX^{-\xi_0}\), with centers \(x_I\).
+This happens after the paired square, and after the old
+difference when present. No subdivision of the allowed
+\(y\)-range is made. The new reference count and its
+sum over physical pieces satisfy
+\begin{equation}\label{ana:eq:high-reference}
+ L_1\asymp H_1/(AM_1)\gg
+ X^{\min(\delta,\zeta_0-\eta)-\xi_0-o(1)},\qquad
+                  \sum_I L_1\ll H/(AM_1).
+\end{equation}
+All the fixed number of later shifts, of size
+\(O(X^{4\tau})\) in this counter, move a physical
+product by \(o(H_1)\). If present the old increments
+have size \(O(PX^{-3\epsilon/4})=o(H_1)\) as well.
+Thus every vertex of a reference cube based on this
+piece is still within \(O(H_1)\) of its same center
+on the first track. Keep the original intersection of
+the two actual row cuts up to any reference completion.
+
+Use an ordinary first difference of the new counter
+with \(1\le r_1<R_1=\lfloor X^\tau\rfloor\) on this
+row and take the chosen deletion directions of the
+higher-cut regime. For a truncated phase this difference
+also removes the original linear twist. The error from
+the zero new difference is \(O(R_1^{-1})\).
+Use the actual two slopes for all lower cancellations,
+with the actual shifts \(r_0 a\mathfrak m_0\),
+\(r_0 a'\mathfrak m_0\) retained in their original
+positions whenever present.
+This gives the lower cancellations of the selector proof
+at every face. In particular the old displacements add
+only fixed offsets to the two arithmetic progressions;
+they do not alter the discrepancy bounds for the
+selectors, nor the prescribed top difference from each
+pair of selected labels.
+
+Only now make the reciprocal substitution
+\begin{equation}\label{ana:eq:reciprocal}
+ m_I(a)=\lfloor\Delta x_I/a\rfloor,\qquad
+ x'=x+m_I(a)+O(1+HH_1/X).
+\end{equation}
+At every actual vertex, \(x'=a'b_{\mathrm v}\)
+and \(x=ab_{\mathrm v}\) use the same
+shifted counter value \(b_{\mathrm v}\).
+Hence \(x'-x=\Delta x/a\) exactly, including the
+difference \(r_0\Delta\mathfrak m_0\) of the old
+increments. Replacing \(x\) by \(x_I\) in this last
+factor costs at most \(C|\Delta|H_1/A+1\), which proves
+\eqref{ana:eq:reciprocal}. It is needed only on retained
+collar data. The perturbation changes such data only
+at raw or reflected guards of depth \(c-R\); its
+relative width is
+\[
+ O_R((1+HH_1/X)/2^c)
+        \ll X^{-\xi_0+\chi+\rho+o(1)}+O_R(2^{-c}).
+\]
+Use the first actual slope with translated start for
+these strip discrepancies. On the retained collar
+replace the \(\ell_{\mathrm B}\) selected directions by
+their exact multiples of \(2^c\) using their uniform
+prescribed displacements on the first slope, now on both
+copies by \eqref{ana:eq:reciprocal}.
+The guard width for these replacements is
+\(O_R(\ell_{\mathrm B}X^{-\zeta_1})\).
+A conservative bound for the number of forbidden
+intervals and history breakpoints used across these
+operations, excluding the later meshing multiplicities,
+is \(16(\ell_{\mathrm B}+3)2^{\ell_{\mathrm B}+2}(2^R+2)\).
+It follows by taking both faces of each of the at most
+\(\ell_{\mathrm B}+3\) deletions or replacements, at
+all vertices, on each of the two raw and two reflected
+tracks. A history of \(R\) bits has at most \(2^R\)
+cutpoints in the fractional coordinate and the borrow
+adds a threshold. Thus the old direction only
+multiplies the union bound by a fixed factor.
+
+\subsection*{The three offsets without a conditional CRT hypothesis}
+
+In the full-phase argument the three offsets in a
+completed low cell have integer indices
+\begin{equation}\label{ana:eq:three}
+ U_0(a)=\lfloor r_0 a\mathfrak m_0/2^c\rfloor,\qquad
+ h(a)=\lfloor m_I(a)/2^c\rfloor\bmod Q,\qquad
+ v_1(a)=\lfloor r_1a\mathfrak m_1/2^c\rfloor\bmod Q.
+\end{equation}
+For the truncated phase omit \(U_0\).
+Fix all modulus factors and lifts individually, the
+nonzero \(y\), the shifts \(r_0,r_1\), and the physical
+center \(x_I\). The function \(U_0(a)\) is monotone and
+has no wrap modulo \(Q\) for large \(X\), since
+\(r_0 AM_0/P\ll X^{-3\epsilon/4}\).
+Each inverse cell is an interval with proportion at most
+\(O(X^\epsilon/(r_0 Q)+A^{-1})\) in the full \(a\)-dyad.
+It suffices to estimate the other two coordinates on
+arbitrary subintervals of this full dyad, with
+discrepancy in units of its full length \(A\).
+
+Put \(V_y=|\Delta|x_I/A\).
+Then \(V_y\gg H X^{-\tau/32}\) for the kept \(y\)'s.
+For a nonzero reciprocal frequency \(k_1\), the second
+derivative test for the phase
+\[
+ k_1\Delta x_I/(aP)+k_2r_1a\mathfrak m_1/P
+\]
+gives, divided by \(A\), the bound
+\[
+ O\!\left(A^{-1}\sqrt{|k_1|V_y/P}
+                    +\sqrt{P/(|k_1|V_y)}\right)
+\]
+on any subinterval; use its length at most \(A\) in the
+first term. Both powers save uniformly up to a small
+fixed frequency cutoff, by \(A\gg X^{.303}\),
+\(j\ge(2s-1-\chi)K\), and \(P\le H X^{-\zeta_0}\).
+For a pure linear frequency the nonzero real step is
+\(o(1)\), since
+\(X^{\tau+o(1)} AM_1/(A P)=o(1)\).
+Its full \(a\)-dyad span is at least \(X^\eta\).
+The geometric estimate therefore saves a power in the
+same absolute normalization. Replacing the reciprocal
+by its integer floor enlarges the relevant interval
+tests by \(O(1/P)\).
+The box discrepancy inequality now bounds the error for
+two fractional intervals by \(O(X^{-\sigma_0})\), with
+\(\sigma_0>0\) independent of the final \(\epsilon\).
+Thus each triple in \eqref{ana:eq:three} has proportion at
+most
+\begin{equation}\label{ana:eq:three-bound}
+              O(X^\epsilon Q^{-3}+X^{-\sigma_0}).
+\end{equation}
+Use the genuine \(U_0\) inverse interval and the two
+arcs of length \(1/Q\); the \(A^{-1}Q^{-2}\) term is
+smaller than the error. For the truncated argument, the
+two-index bound is \(O(Q^{-2}+X^{-\sigma_0})\).
+Both permit fixed bin-dependent translations and
+arbitrary further interval cuts of the corresponding
+reference \(a\)-dyad.
+
+To see exactly how the arithmetic completion uses
+\eqref{ana:eq:three-bound}, write \(x=2^c(w+z_c)\),
+\(0\le z_c<1\). The eight low displacements before
+the selected exact top shifts are
+\[
+       i r_0 a\mathfrak m_0+j' m_I(a)+k r_1a\mathfrak m_1,
+                  \qquad i,j',k\in\{0,1\}.
+\]
+Split each of the three terms divided by \(2^c\) into its
+integer and fractional parts.
+The extra carries in the top word lie in \(\{0,1,2,3\}\).
+The exact previous bits and borrow at each face are
+functions of the corresponding fractional coordinate.
+For example the true reflected borrow is
+\(\anaone_{x\bmod 2^c>N\bmod 2^c}\).
+Partition \(z_c\) into \(T_*=\lfloor X^{\zeta_2}\rfloor\)
+equal bins and omit those meeting any of these cutpoints
+at the current row data.
+Only \(O_R(1)\) bins are omitted per choice of the
+actual offsets. Their cost is the normalized width
+\(O_R(T_*^{-1})\) plus a power-small discrepancy.
+Complete \(z_c\) and \(w\bmod Q\) using the one-coordinate
+reference discrepancy at top period \(P\), with total
+multiplicity \(T_* Q\).
+The surviving weights \(1/T_*\) sum to at most one.
+
+For each bin and each of the boundedly many possible
+carry and history assignments, the completed expression
+is now a nonnegative function of the three indices,
+after taking its absolute value.
+One can enlarge its \(a\)-set for that assignment to the
+full dyad with those indices fixed. No assertion of
+equidistribution conditional on a CRT row is required.
+Apply \eqref{ana:eq:three-bound} while keeping both odd lifts
+separate. The accumulated discrepancy costs
+\(O(Q^3X^{-\sigma_0})\), and in the two-index case
+\(O(Q^2X^{-\sigma_0})\). These save a fixed power by
+decreasing the fixed \(\rho\). In the estimates without
+old displacements, combining the lifted products merely
+used the positive divisor bounds proved in Section~\ref{ana:sec:rows}.
+
+\subsection*{The last cube}
+
+On one fixed carry and history assignment let
+\(G_{i,j',k}\) be the original collar functions at the
+eight actual faces. Fixed translates of a \(G\) have
+the same \(U^d\) norm.
+For fixed old index \(v\) and reciprocal index \(h\),
+the new first direction has a uniform top shift after
+the completion. Its functions are of the form
+\[
+ A_{j',k,v}(w)
+   =G_{0,j',k}(w)\overline{G_{1,j',k}(w+v+\nu_{j',k})},
+ \qquad
+ B_{k,h,v}(w)
+   =A_{0,k,v}(w)\overline{A_{1,k,v}(w+h+\nu_k)} ,
+\]
+where all carry shifts are fixed. In the truncated case
+there is no \(A\)-pair: use its single \(G\) in place of
+\(A_{j',k,v}\).
+The \(\ell_{\mathrm B}\) chosen directions and the new
+first direction are uniform. Cauchy--Schwarz in them
+introduces a second independent origin and bounds the
+squared mean absolute cube by a constant times
+\(\sum_k\|B_{k,h,v}\|_{U^{\ell_{\mathrm B}+2}}^{2^{\ell_{\mathrm B}+2}}\).
+
+For completeness, with normalized averages on any cyclic
+group and bounded \(F_0,F_1\),
+\begin{equation}\label{ana:eq:product}
+ \anaE_h\|F_0\overline{F_1(\cdot+h)}\|_{U^d}^{2^d}
+       \le\|F_0\|_{U^{d+1}}^{2^d}
+          \|F_1\|_{U^{d+1}}^{2^d}.
+\end{equation}
+In the \(U^d\) expansion the two origins \(w,w+h\)
+are independent uniform. Taking Cauchy--Schwarz in the
+\(d\) shared increments gives the result, since the
+square of each averaged \(d\)-cube introduces one
+further independent origin difference.
+Use \eqref{ana:eq:product} first in \(h\), and for the full
+phase use Cauchy--Schwarz and \eqref{ana:eq:product} again
+in \(v\). This needs \(U^{\ell_{\mathrm B}+3}\)
+in the truncated case and \(U^{\ell_{\mathrm B}+4}\)
+in the full case. Choose \(\epsilon\) small after the
+resulting digital power, to absorb the factor
+\(X^\epsilon\) in \eqref{ana:eq:three-bound}.
+It was independent of the earlier discrepancy errors.
+All other discarded terms save powers, including
+\eqref{ana:eq:high-guard} and \eqref{ana:eq:high-reference}.
+The fixed roots and the sum over physical reference
+lengths restore \eqref{ana:eq:volume}. Since \(BU=H\),
+the original \(OBX^{o(1)}\) factor in the paired square
+then gives the assertion on both product arms and on
+the prime Type II terms.
+
+
+\section{Type I with a true prescribed cut}
+
+For a prime Type I term the original short product
+\(m\ll X^{1/2}\) is fixed. The actual congruences force
+\((m,Wd)=1\), giving one progression of step
+\(q=Wdm\ll X^{.9732+o(1)}\) in the product variable.
+The free coefficient \(1\) or logarithm is removed by
+partial summation on actual prefixes. Step multiplicity
+and remaining divisor bounds cost \(X^{o(1)}\).
+It is enough to save a power on the slope average in
+each dyadic input family, with absolute normalization
+equal to reference count times the size of the family.
+
+For a truncated phase of period \(P=2^j\), lift all
+smaller slope dyads to slopes of size \(P\) by averaging
+over odd factors \(b\asymp P/q\) and splitting the
+original counter modulo \(b\). On larger dyads keep the
+actual counter and use the slope residue modulo \(P\)
+in the digital phase. Each compatible row has reference
+count comparable to \(H/q\) after the appropriate lift.
+The number of resulting steps times that count is
+\(O(H)\) at divisor multiplicity. The lifted dyads, or
+the full repetitions of residues for larger dyads,
+allow complete averaging of nonnegative kernels
+modulo \(P\).
+
+For the full phase, \(j\ge\beta_0K\), lift every input
+dyad into steps of size \(P X^{-\epsilon}\), with
+\(\epsilon>0\) chosen last as before. The exact
+odd-counter split is possible by \eqref{ana:eq:raw}
+with \(mW d\) in place of \(AM_{\rm raw}\).
+The reference count \(B_{\rm row}\) is
+\(\gg X^{\min(\delta,\zeta_0)-o(1)}\) in both cases.
+For the full phase the positive comparison to complete
+slope periods costs \(O(X^\epsilon)\).
+First take a van der Corput difference
+\(1\le r_0<R_0=\lfloor X^{\epsilon/4}\rfloor\)
+on the genuinely lifted row. The high rewards are
+erased from the two actual tracks outside the grids
+at depth \(j-R\), with relative loss
+\[
+ O_R(R_0^{-1}+R_0 P^{-1}q + R_0/B_{\rm row}).
+\]
+This uses the same crossing count as \eqref{ana:eq:high-guard}.
+The old offset in the retained phase is \(r_0q\).
+In the truncated phase this initial difference is
+not necessary.
+
+We use a simpler one-column choice of shifts here.
+For a reduced dyadic denominator \(P_d\ge 2^{u-R}\)
+and any nonzero small Fourier numerator \(h\),
+the mean of \(G_C(hq/P_d)\) over \(q\bmod P\) is
+\[
+ O\bigl(q_{\rm red}^{-1}+C^{-1}\log(2P)\bigr),
+ \qquad q_{\rm red}=P_d/(h,P_d).
+\]
+This follows by completing a reduced period and summing
+the geometric majorant in order of distance from zero.
+For this formula \(P_d\le P\); in particular
+\(q_{\rm red}\gg X^{.019}\) at our fixed small
+cutoffs. The same holds for numerator
+\(h_0+h_1 P/P_i\) when \(P/P_i>2F_*\):
+if \(h_0\ne0\) its valuation is that of \(h_0\),
+otherwise use the smaller period \(P_i\).
+The one-coordinate top and the mixed
+\((q/P_i,q/P)\) short orbits, with length \(X^\tau\),
+therefore have power-small averaged discrepancy.
+So do the one-coordinate reference orbits of length
+\(B_{\rm row}\) at every necessary guard.
+All estimates hold for an arbitrary translation,
+and the only extra density in the full-phase case
+is \(O(X^\epsilon)\), which can be absorbed by
+choosing \(\epsilon\) afterward.
+
+Now take \(c=j-\lfloor\rho K\rfloor\), increasing it
+to \(u\) if needed, and \(Q=2^{j-c}\).
+Select for each lower block and each residue
+\(h\bmod Q\) a shift \(k\le X^\tau\) with
+\(kq/P_i\) within \(\delta_i/10\) of an integer
+and \(kq/P\) in the top arc of radius
+\(\delta_{\rm top}/(10Q)\) at \(h/Q\).
+Use the same near-alias arc intersection proved in
+Section 4 when \(P/P_i\le2F_*\).
+The state and guard bounds use the single-reference
+discrepancy just proved.
+The lower block pairing only uses equality of its
+local bits and the \(R\) preceding bits on \(x,N-x\).
+The external linear twist is a unit scalar after the
+first differencing, whether this is the old difference
+or the first selected one. The paired selected
+directions give exact independent uniform top increments
+after the \(c-R\) guards. With no lower blocks one
+selects a single top direction with no lower condition.
+
+For the truncated phase, complete the low fractional
+coordinate and the top origin of the single progression.
+As in the two-column proof, mesh the fractional coordinate
+and exclude its finitely many actual history and borrow
+cutpoints. The sum of uniform bin weights is at most
+one after completion. The mean absolute cube is controlled
+by the \(U^{\ell_{\mathrm B}+1}\) norm after doubling the
+origin. For the full phase in the same fractional
+coordinate \(z_c\), also exclude the first-shift carry
+cutpoint and the translated history and borrow cutpoints
+of the shifted phase. These add \(O_R(1)\) cutpoints. The first-shift top increment
+on a retained bin is
+\[
+             \lfloor r_0q/2^c+z_c\rfloor\bmod Q
+\]
+with constant floor on that bin. For a fixed bin
+representative, each specified residue at that coordinate
+is attained by \(O(2^c)\) of the slopes \(q\bmod P\):
+there are at most \(r_0+1\) inverse intervals of length
+at most \(2^c/r_0+1\), and \(r_0\le 2^c\).
+For each bin and each fixed genuine state assignment,
+this bounds the corresponding positive envelope in
+the prescribed slope dyad by \(O(X^\epsilon/Q)\).
+The bin weights still sum to at most one.
+After completing this old increment the mixed Gowers
+inequality uses \(U^{\ell_{\mathrm B}+2}\).
+All associated reference widths, meshing costs and
+\(O_{\ell_{\mathrm B}}(X^\tau/B_{\rm row})\)
+differences save fixed powers, while \(X^\epsilon\)
+is absorbed by the digital power by choosing
+\(\epsilon\) last.
+The slope input here is complete geometric averaging.
+It plays the role of the integer shift selection in
+the Thue--Morse level of distribution argument
+\cite[Section 5]{ana:spiegelhofer}.
+
+Take \(\rho_0\) in Theorem~\ref{ana:thm:cut} smaller than
+all the fixed collar widths used in the one- and
+two-column estimates, and \(k_0\) at least the resulting
+fixed Gowers orders. Norm monotonicity and
+submultiplication apply to the shared terminal subblock.
+The estimates prove Theorem~\ref{ana:thm:cut}.
+
+\section{Regular waves with the same product intervals}
+
+\begin{proposition}\label{ana:prop:waves}
+Let \(0<c_*<.020\) be fixed and let
+\(\omega_*=2s-1-\epsilon_w\),
+where \(\epsilon_w=\min(\delta/100,10^{-5})\).
+For \(X^{-\omega_*}\le|\alpha|\le X^{-c_*}\) and
+all allowed \(J\),
+\(\anaform_{f,J}(\anae(\alpha x))=O(H X^{-c_w})\)
+on each of \eqref{ana:eq:form}, for some fixed \(c_w>0\).
+\end{proposition}
+
+\begin{proof}
+Here subdivide the short variable \(a\) first.
+Put \(P_0=X/H,\ X_0=H^2/X\); split the \(a\)-dyad
+into \(O(P_0)\) intervals of length \(O(A/P_0)\).
+In each, the condition \(ab\in J_f\) forces \(b\)
+into an interval of length \(O(B/P_0)\).
+Keep the exact product interval inside the square.
+Cauchy--Schwarz over these boxes, then over the outer
+factor and \(b\), gives, for an outer dyad \(D_1\)
+and the two inner factors of size at most a constant
+times \(D_2\), a normalized square bounded by
+\[
+ X^{o(1)}\frac{D_1}{X_0}
+ \sum_{o\asymp D_1}\sum_{v_1,v_2\asymp D_2}
+ \sum_{|y|\ll A/(P_0 o(v_1,v_2))}
+ \min\left(1+\frac{B}{P_0o[v_1,v_2]},
+              \frac{1}{\|\alpha o^2v_1v_2y\|}\right).
+\]
+Dyadic factors on distinct sizes can use the larger
+\(D_2\) with positive enlargement.
+Indeed at a fixed signed difference there are
+\(O(A/P_0)\) short variables in each box, and the
+long CRT counter has the stated progression step.
+The elementary squared prefactor is
+\(P_0^2(D_1 B/P_0)(A/P_0)/H^2\asymp D_1/X_0\).
+The phase step is
+\(\alpha (o(v_1,v_2)y)o[v_1,v_2]=\alpha o^2v_1v_2y\).
+For the fixed strict class one can separate \(a,a'\)
+and \(b\) modulo \(W\) first. The latter restriction
+then multiplies the CRT step by \(W\), so the
+displayed calculation uses \(W\alpha\) in place
+of \(\alpha\), harmless in all exponent bounds.
+The \(y=0\) terms give
+\(X^{o(1)}(P_0D_1/A+(D_1D_2)^2/X_0)\).
+
+For nonzero \(y\) group \(k=v_1v_2y\), with divisor
+multiplicity. Its allowed size is
+\(O(D_2^2 A/(P_0D_1))\). The first argument of the
+minimum is \(O(1+X_0/(o^2|k|))\).
+Take \(q\) the nearest integer to \(1/|\alpha|\),
+\(\beta=\alpha-\operatorname{sgn}(\alpha)/q\) and
+\(\mathcal Q=q(1+|\beta|X_0)\).
+The square-modulus bound \cite[Lemma 5.4]{ana:nath},
+on each positive \(|k|\)-dyad, adds the terms
+\[
+ X^{o(1)}
+  \left(\frac{P_0D_1D_2^2 A}{X}
+       +(D_1^{-1}+\mathcal Q/X_0+\mathcal Q^{-1})^{1/4}\right).
+\]
+For \(d\ge X^{.274}\) choose the original split
+\(D_o=\min(D,U X^{-\delta/4})\) with \(U=H/B\).
+The \(k\)-range is \(O(X_0)\) as required, since
+\(D_2\ll X^{.1972+o(1)},\ D_1\gg X^{.0768-o(1)}\).
+The first three terms of the square bound save
+powers at least \(\delta/4,2\delta,2\delta-\delta/4\)
+in the uncapped case, and the last of these three
+saves at least \(\delta\) when capped.
+For \(X^{\ell_0}\le d<X^{.274}\), with
+\(\ell_0=\min(.001,c_*/4)\), use \(o=d,v_1=v_2=1\).
+The volume terms save as well, and \(D_1^{-1}\)
+is \(O(X^{-\ell_0})\).
+Writing \(\omega=-\log|\alpha|/\log X\), the frequency
+terms are \(O(X^{\omega-(2s-1)}+X^{-\omega})\) in both cases.
+Here \(q<X_0\) and \(|\beta|<q^{-2}\).
+
+For \(d<X^{\ell_0}\) keep \(o=d,v_1=v_2=1\).
+Approximate \(\alpha o^2\) by its rounded reciprocal,
+of denominator \(\asymp1/(|\alpha|o^2)\); consecutive
+blocks of half its denominator have separated residues.
+Summing the geometric kernel over the true \(y\)-range
+by these blocks gives
+\[
+  X^{o(1)}\left(D_1^2|\alpha|+(X_0|\alpha|)^{-1}
+             +P_0D_1/A+P_0 A D_1/X\right).
+\]
+One way to obtain the four terms is to use the bound
+\((1+S/q_o)(M+q_o\log(2q_o))\) with
+\(S\asymp A/(P_0 D_1)\), \(M\asymp B/(P_0 D_1)\) and
+\(q_o\asymp (|\alpha|D_1^2)^{-1}\) in each \(o\)-row.
+The first term pays \(X^{2\ell_0-c_*}\) and all others
+save fixed powers. For the prime form use Vaughan's
+identity with \(X^{1/3}\) cutoffs in this regular-wave
+calculation. Terms with nonsmooth leg greater than
+\(X^{1/3}\) and at most \(O(X^{2/3})\) are Type II.
+For its small-free-partner Type I terms, grouping by
+the true \(Wdm\) and applying
+\cite[Corollary 5.2]{ana:nath} to the geometric sums
+at reference \(H\) gives, normalized by \(H\),
+\[
+       X^{o(1)}(X^{.4732+1/3-s}+X^{-\omega}+X^{\omega-s}).
+\]
+The constants from the fixed \(W\) and the logarithmic
+partial summation do not change the powers.
+No real product cutoff or congruence was changed
+in forming these geometric estimates.
+\end{proof}
+
+
+\section{From a contracting collar to an endpoint comparison}\label{ana:sec:choice}
+
+We give the digital alternative used to choose the cut.
+For a word of length \(h\) let its shifted Fourier row mass
+be the maximum over a true incoming state and a real shift
+\(\alpha\in[0,1]\) of the sum over its finitely many exit
+states and over \(k\bmod 2^h\) of the absolute coefficients
+\[
+ 2^{-h}\sum_{x<2^h}F(x)\anaone_{\mathrm{exit}(x)=z}
+                  \anae(-(k+\alpha)x/2^h).
+\]
+This is at most \(C2^{h/2}\) by Parseval.
+It submultiplies across blocks: for lengths \(Q_1,Q_2\)
+in integer coordinates put \(x=x_1+Q_1x_2\) and
+\(k=k_2+Q_2k_1\). Sum first over \(k_1\) with its shift
+\((k_2+\alpha)/Q_2\), then over \(k_2\) with its shift
+\(\alpha\), and sum over actual intermediate states.
+
+\begin{lemma}\label{ana:lem:inverse}
+Fix the memory, the number and bounds of the integer
+rewards, and the cube order \(k\). There are \(C_0,C_1>0\)
+and a positive \(\eta_h\) for each \(h\) such that if an
+open cube row on a length-\(h\) block has absolute sum
+at least \(1-\eta_h\), the shifted Fourier row mass is
+\(\le C_0(h+1)^{C_1}\), uniformly in the actual target
+block and its position.
+\end{lemma}
+
+\begin{proof}
+For a row of absolute sum one, let \(\mathcal L\subseteq
+\anaZ^d\) be generated by differences of the integer cube
+scores of two raw inputs with that row and the same exit,
+where \(d\) is the number of rewards.
+Equality in the triangle inequality says that the phase
+annihilates \(\mathcal L\).
+Prepend a fixed bounded comparison prefix within the block:
+take enough zero raw cube digits to clear all addition
+carries, then one common raw digit different from the
+target to reset the reflected borrows, then \(R\) fixed
+digits to match the two histories.
+This gives a single true entering state for the remaining
+word at every cube vertex. Shorter blocks have the
+claimed bound by Parseval.
+For that remaining word, the set of inputs with a fixed
+exit is a union of boundedly many intervals. Indeed its
+raw upper bits specify an interval, while its reflected
+word is an integer reflection modulo the word length,
+with two actual borrow branches. The upper histories
+and final borrow impose only a fixed number of extra cuts.
+Compare the input cube of base \(x\) with all \(k\)
+increments one to the cube with all increments zero.
+Inside each such interval, if \(x,\ldots,x+k\)
+belong to it there is no wrap and the final cube state
+is the same. Hence the single-word score satisfies
+\(\Delta^k S(x)\in\mathcal L\) there.
+
+The generators have integer coordinates \(O(h+1)\).
+Take a nonzero maximal-rank pivot minor of independent
+generators of the row lattice, of determinant of
+absolute value \(D'\ll(h+1)^d\), or \(D'=1\) in rank
+zero. By Cramer's rule \(D'\operatorname{Sat}\mathcal L
+\subseteq\mathcal L\), where the saturation is the
+rational span intersected with \(\anaZ^d\).
+The same minors give integer linear forms of polynomial
+size whose joint kernel is this saturation.
+Applied to \(S(x)\), the forms are bounded integer
+polynomials in \(x\) of degree less than \(k\)
+on the interval, by finite differences.
+A value of a nonconstant such polynomial has at most
+\(k-1\) distinct inverse images. Thus on all intervals
+longer than a fixed power of \(h+1\) these forms are
+constant, so all differences of their scores belong
+to \(\operatorname{Sat}\mathcal L\).
+The step identity for \(D'k!\) now gives
+\(S(x+D'k!)-S(x)\in\mathcal L\) whenever both points
+are in the interval: terms of order \(<k\) have
+coefficients divisible by \(D'\), and all higher
+differences already lie in the lattice.
+The phase on each long interval is therefore periodic
+of period dividing \(D'k!\). Its finite expansion,
+multiplied by the interval, has polynomial shifted
+Fourier mass by the geometric sum.
+Short intervals can be counted by singleton masks.
+
+For any other entrance on the remaining word, compare
+it with the reference entrance on the same raw input.
+If the borrows differ, the only digit keeping them
+different is the target digit itself. Fix the first
+deviation from that literal prefix and the next \(R\)
+raw digits. The borrows merge at the deviation and the
+histories then merge in \(R\) positions. On each resulting
+lower digit cylinder the score difference is constant
+and the exits are equal. The never-deviating prefix or a
+deviation too close to the end can instead fix the entire
+word. There are polynomially many such cylinders. A lower
+digit cylinder has ordinary Fourier mass one.
+If the borrows initially agree only \(R\) digits
+need be fixed. The resulting polynomial bound for every
+entrance of the remaining word extends across the fixed
+initial prefix by submultiplication.
+
+Finally if a row has deficit at most \(\eta_h\), the
+phase of every generator is within
+\(O(2^{(k+1)h/2}\eta_h^{1/2})\) of an integer.
+Each pair of raw cube inputs has individual mass
+\(2^{-(k+1)h}\), and the two-term triangle deficit is
+at least a fixed constant times this mass times the
+squared distance of their phase difference to an integer.
+Move only the pivot coordinates of the phase to make
+the independent generator evaluations integers.
+Cramer's rule bounds this displacement by a polynomial in
+\(h+1\) times the preceding residual. Every generator now
+has evaluation in \(D'^{-1}\anaZ\) and within the same
+polynomial residual of an integer. Take
+\(\eta_h=c_1(h+1)^{-4d-4}2^{-(k+2)h}\), with \(c_1\)
+sufficiently small. All those evaluations are integers.
+The change of the shifted Fourier row norm is at most
+\(C(h+1)2^{h/2}\) times the displacement, by Parseval
+and the bounded score. This is bounded, so the exact
+argument applies with a uniform polynomial bound.
+\end{proof}
+
+\paragraph{The zero-frequency input to this last step.}
+Here is the remaining slow-wave input as an explicit
+interface. At either of the fixed reference exponents
+\(r\) used below, \(.9732<r\le s\), let
+\(P_r=2^{\lfloor rK\rfloor}\).
+For each signed form with the same coefficients and
+fixed physical and product cutoffs, require the following
+absolute comparison on a common bulk envelope of
+length \(O(H)\). There is a common signed scalar \(c_f\)
+with \(|c_f|\ll L^{O(1)}\). On every consecutive interval
+\(J\) of at most \(P_r\) integers,
+\begin{equation}\label{ana:eq:input}
+ \anaform_{f,J}(G)=Wc_f
+       \sum_{\substack{x\in J\\x\equiv b_0\ (W)}}G(x)
+              +O_A(P_r L^{-A})
+\end{equation}
+for every \(P_r\)-periodic \(G\) with \(|G|\le1\),
+Fourier mass \(\le X^{a_r}\), and cyclic variation
+\(O(P_r X^{-.020})\), where \(a_r>0\) is fixed
+and sufficiently small.
+It is enough to prove the comparison on complete
+reference intervals and the common coefficient for
+those intervals. Pad the given actual \(J\) to a
+complete interval, multiply \(G\) by its cyclic interval
+indicator, and reserve a fixed part of the Fourier
+budget. This costs \(O(L)\) in Fourier mass and only
+two additional jumps in variation. A complete interval
+contains \(P_r/W+O_W(1)\) strict points.
+The stated error remains absolute at scale \(P_r\).
+Proposition~\ref{ana:prop:waves} supplies the regular
+nonzero modes of this input. Corollary~\ref{dens:cor:clip}
+supplies the remaining slow packet and the common density
+on the two genuine ordered product supports.
+
+\paragraph{The highest and interior cut choices.}
+With \eqref{ana:eq:input}, the arithmetic conclusion
+now holds for every character of the finite-memory
+word on \([u,t)\), at scale \(H\).
+For clarity, choose \(.9732<\beta<\gamma<s\).
+Use the full-phase part of Theorem~\ref{ana:thm:cut}
+at exponent \(s\) for the mid-band from depth
+\(\beta K\) to \(\gamma K\), and the truncated
+part at reference exponent \(\gamma\) for any cut at
+most \(\beta K\). Fix the common \(k\) at least the
+orders in these applications.
+Partition the lower positions up to \(\beta K\) into
+a fixed number of macroblocks each shorter than half
+the widest allowable shared terminal width in
+Theorem~\ref{ana:thm:cut}. In each macroblock select a small
+Fourier budget first. Use tiles of a sufficiently large
+fixed length \(h\) so that the polynomial bound in
+Lemma~\ref{ana:lem:inverse} costs at most half the budget
+per digit. If few tiles have a row norm below
+\(1-\eta_h\), their \(O(2^{h/2})\) bound fits the
+remaining budget by a sufficiently small fixed density
+threshold. At or above that threshold the macroblock
+gives a power saving for its open cube.
+Choose these budgets from bottom to top, each below
+a fixed fraction of all previously fixed contraction
+and ordinary completion savings. Choose the mid-band
+budget last. The choices are finite and independent
+of the tested angle, target and actual reward tables.
+
+If the mid-band contracts, a fixed subdivision into
+intervals shorter than the common full-phase collar
+finds one interval with a positive multiple of \(K\)
+contracting positions on entire tiles. Take its top
+as the common prescribed cut. Theorem~\ref{ana:thm:cut}
+pays the original untruncated phase. For the ordinary
+comparison fix the low residue modulo \(2^u\), thus
+fixing the true histories and borrow. On the resulting
+complete higher word the open contraction gives a
+small \(U^2\) norm and hence small additive coefficients.
+Complete the physical interval and finite strict-class
+characters at logarithmic cost. Both arithmetic and
+ordinary means are power-small for this character.
+
+If the mid-band has small shifted mass, cut the physical
+interval at the two true upper grids
+\(P_\gamma\anaZ,\ N+1-P_\gamma\anaZ\).
+Both upper words are fixed on each piece, of length at
+most \(P_\gamma\).
+Conditional on the genuine histories and borrow at
+\(\lfloor\gamma K\rfloor\), the upper phase is constant
+on the piece, including boundary-crossing rewards.
+The terminal state mask is a union of boundedly many
+cyclic intervals of the low period. Its integer borrow
+threshold is
+\(x\bmod P_\gamma>N\bmod P_\gamma\).
+If no lower macroblock contracts, the low phase
+with this exit mask has small Fourier mass, including
+the logarithmic costs of the genuine low strips.
+It has \(O_R(P_\gamma/2^u)\) jumps per period.
+Use \eqref{ana:eq:input} on each actual piece.
+
+Otherwise take the top of the highest contracting lower
+block. Fix its true exit label. The quotient phase above
+it up to depth \(\gamma K\) has small shifted mass by
+the reserved higher budgets, and its lift to the
+physical period costs only \(O(L)\) by the interval
+geometric sum in each replicated low cell. All these
+frequencies can be used as external linear twists in
+the truncated estimate of Theorem~\ref{ana:thm:cut}.
+The arithmetic error is power-small in units of
+\(P_\gamma\), including for a short clipped piece.
+For its ordinary counterpart, fix \(x\bmod2^u\).
+The lower contracting word has small additive
+coefficients by \(U^2\). Completing the full lower
+period \(2^j\) and a clipped prefix or suffix with
+their arbitrary real twists costs at most a logarithm
+times \(|J|+2^j\), with \(2^j\ll P_\gamma\)
+by the strict gap. Pay the reserved higher mass in
+both estimates. Thus in this case the same comparison
+\eqref{ana:eq:input} for the actual piece holds because
+both of its leading sides are power-small.
+
+The common signed density, and the sum over
+\(O(1+H/P_\gamma)\) pieces with absolute error
+at scale \(P_\gamma\), recover the strict-class
+mean in the original physical window. The weight-one
+comparison fixes its normalization by
+\(\anaform_{f,I}(1)\). Fourier inversion on each exact
+score, followed by summing \(L^{O(1)}\) possible
+integer values, gives the endpoint comparison for
+any bounded score test and the finite records.
+This conclusion uses \eqref{ana:eq:input};
+the true positive Chen count additionally uses the
+original nonnegative bracket and positive ordinary
+integer mass of the event being tested.
+
+\part{Ordinary density and slow waves}\label{part:density}
+\setcounter{section}{0}
+\renewcommand{\thesection}{\thepart.\arabic{section}}
+\section{The original forms and the main comparison}
+
+Let \(X=N\) be a large even integer, \(L=\log X\), and set
+\[
+ D=X^{.4732},\quad z=X^{.0915},\quad Y=X^{.303},
+ \quad w_*=X^{.245}.
+\]
+Fix squarefree \(6\mid W\), a strict residue \(a\bmod W\)
+with \((a(N-a),W)=1\), and a bulk
+\([cX,(1-c)X]\) with \(c>0\) fixed.
+Let \(\mathcal J\) be an interval in that bulk of length
+at most \(C X^{.9735}\), and select \(x_*\in\mathcal J\).
+Fix \(.9732<r\le .9735\) and \(H=X^r\).
+Every test interval \(J\subseteq\mathcal J\) has length
+at most \(H\), unless a different reference length is
+explicitly indicated. Real intervals are half-open.
+
+On the prime arm \(J_f=J\), \(a_f=a\), and \(f(n)\) is the
+prime indicator. On a switched arm \(J_f=N-J\), \(a_f=N-a\),
+and \(f(n)\) is the indicator of \(n=p_1p_2p_3\) in one of
+the two respective original regions
+\begin{equation}\label{dens:eq:orders}
+ z\le p_1<Y\le p_2\le p_3,\qquad
+ Y\le p_1\le p_2\le p_3 .
+\end{equation}
+These ordered products have multiplicity at most one.
+Define \(F_f(n)=F(n)\) on the prime arm and \(F_f(n)=F(N-n)\)
+on the switched arms. For each arm we keep its own coefficients
+\(\lambda_d\), supported on squarefree \(d\le D\) coprime to
+\(WN\), with \(|\lambda_d|\ll\tau(d)^C\) for a fixed \(C\).
+The original factorable and marked weights are included.
+Write
+\begin{equation}\label{dens:eq:form}
+  \densT_{f,J}(F)=
+  \sum_d\lambda_d
+      \sum_{\substack{n\in J_f\\n\equiv N\ (d)\\
+                         n\equiv a_f\ (W)}}f(n)F_f(n).
+\end{equation}
+Restriction to a subinterval leaves these coefficients fixed.
+
+Define \(\rho_0(t)=1/\log t\) for the prime arm. For a switch
+let \(\mathscr P_f\) be its actual ordered prefix pairs
+\((p_1,p_2)\) from \eqref{dens:eq:orders} with \(p_1p_2^2\le X\),
+and set
+\begin{equation}\label{dens:eq:density}
+ \rho_f(t)=\sum_{(p_1,p_2)\in\mathscr P_f}
+        \frac{\densone_{\{p_1p_2^2\le t\}}}
+             {p_1p_2\,\log(t/(p_1p_2))}.
+\end{equation}
+Only active summands are evaluated. Let \(t_f^*=x_*\) on
+primes and \(t_f^*=N-x_*\) on switches, and put
+\begin{equation}\label{dens:eq:c}
+        c_f=\rho_f(t_f^*)\sum_d \frac{\lambda_d}{\densph(Wd)} .
+\end{equation}
+In particular the sign of the coefficient sum stays in
+the main term.
+
+\begin{theorem}\label{dens:thm:slow}
+Put \(\Delta=r-.9732\), \(\eta=\min(\Delta/100,10^{-5})\)
+and \(\omega=2r-1-\eta\).
+Let \(0<a_1\le\eta\) be fixed and let \(\dense(u)=e^{2\pi i u}\).
+For any finite slow polynomial
+\begin{equation}\label{dens:eq:packet}
+ F(x)=\sum_{|\alpha|\le X^{-\omega}} c_\alpha\dense(\alpha x),
+ \qquad \sum_\alpha |c_\alpha|\le X^{a_1},
+ \qquad \int_J|F(x)|\,dx\ll H L^{C_1}
+\end{equation}
+with a fixed \(C_1\), one has, for every \(B>0\),
+\begin{equation}\label{dens:eq:main}
+ \densT_{f,J}(F)=
+   Wc_f\!\!\sum_{\substack{x\in J\cap\densZ\\x\equiv a\ (W)}} F(x)
+                      +O_B(HL^{-B}) .
+\end{equation}
+The estimate is uniform in the clip, including at its
+actual integer endpoints. At \(F=1\) the corresponding
+per-modulus errors satisfy
+\begin{equation}\label{dens:eq:absordinary}
+ \sum_{\substack{d\le D\\d\ {\rm squarefree}\\(d,WN)=1}}
+  \tau(d)^C
+ \left|
+ \sum_{\substack{n\in J_f\\ n\equiv N\ (d)\\n\equiv a_f\ (W)}}f(n)
+ -\frac{1}{\densph(Wd)}\int_{J_f}\rho_f(t)\,dt
+ \right|
+    \ll_{B,C} H L^{-B}.
+\end{equation}
+In the switched case one may replace the logarithmic
+integral in \eqref{dens:eq:absordinary} by the ordinary count
+of the same ordered products on \(J_f\).
+\end{theorem}
+
+\section{The two switched densities}
+
+Write \(m=p_1p_2\). Every contributing \(m\) is at most
+\(X^{2/3}\), because the last prime is at least \(n^{1/3}\).
+At fixed \(m\), its physical interval is exactly
+\((J_f/m)\cap[p_2,\infty)\). Thus the logarithmic integral
+for the last prime has product-coordinate density
+\(\densone_{\{p_1p_2^2\le t\}}/(m\log(t/m))\).
+The equality case \(p_3=p_2\) is included for integer
+points. The corresponding continuous boundary has measure
+zero. An interval containing only its boundary point
+still uses the same absolute reference error.
+
+\begin{lemma}\label{dens:lem:freeze}
+On the entire common product window, the density
+\(\rho_f(t)\) differs from \(\rho_f(t_f^*)\) by a fixed
+power saving, up to powers of \(L\).
+In particular \(|c_f|\ll L^{O(1)}\). The same choice of
+\(c_f\) works for every reference length and clip in that
+common window.
+\end{lemma}
+
+\begin{proof}
+The derivative of an active summand in \eqref{dens:eq:density}
+has magnitude \(O((XL^2p_1p_2)^{-1})\), since
+\(t\asymp X\) and \(\log(t/(p_1p_2))\asymp L\).
+Sum over the prefixes with
+\(\sum_{p_1,p_2}1/(p_1p_2)\ll L^2\).
+For the summands that cross their order threshold, let
+\(K_0\) denote the entire common product window of length
+\(H_0\ll X^{.9735}\). A crossing \(p_1p_2^2\in K_0\)
+has \(p_1\ll X^{1/3}\), and for fixed \(p_1\) the admissible
+\(p_2\) lie in an interval of length
+\(O(H_0/\sqrt{Xp_1})\) near \((X/p_1)^{1/2}\).
+Counting even all integers \(p_2\), including both
+endpoints, gives
+\begin{equation}\label{dens:eq:cross}
+ \sum_{p_1p_2^2\in K_0}\frac{1}{p_1p_2}
+ \ll\sum_{p_1\ll X^{1/3}}
+   \left(\frac{H_0}{Xp_1}+\frac{1}{\sqrt{Xp_1}}\right)
+ \ll \frac{H_0L}{X}+X^{-1/3}.
+\end{equation}
+Each such reciprocal weight is multiplied by \(O(L^{-1})\)
+in the density. For primes the freezing bound follows
+from the derivative of \(1/\log t\).
+Finally \(\sum_d|\lambda_d|/\densph(Wd)\ll L^{O(1)}\),
+by the squarefree Euler product.
+\end{proof}
+
+\section{Character induction and the high conductors}
+
+The two congruences in \eqref{dens:eq:form} define a unit class
+modulo \(Wd\). Expand its indicator by characters of that
+modulus. A primitive character of conductor \(e\mid Wd\)
+is induced with the residual condition \((n,\ell)=1\),
+where \(\ell=Wd/e\). The factors \(e,\ell\) are coprime.
+In upper bounds we use the cost
+\begin{equation}\label{dens:eq:harmonic}
+  \frac{\tau(d)^C}{\densph(Wd)}
+       \ll_W\frac{\tau(e)^C}{\densph(e)}
+                         \frac{\tau(\ell)^C}{\densph(\ell)},
+ \qquad
+  \sum_{\substack{\ell\le WX\\\ell\ {\rm squarefree}}}
+                   \frac{\tau(\ell)^C}{\densph(\ell)}\ll_C L^{O(1)}.
+\end{equation}
+The last estimate follows by bounding the sum by the
+Euler product with local factor \(1+2^C/(p-1)\).
+We use the cutoff \(R=X^{.027}\) for primitive conductors.
+
+\paragraph{Separating the true cutoffs.}
+Integer product cutoffs can be encoded as steps in
+\(\log(ab/(v+1/2))\), for integer \(v\), using the
+appropriate sign. The gate \(p_1\le p_2\) is the positive
+step in \(\log((p_2+1/2)/p_1)\). On ranges of integers
+at most \(O(X)\), the relevant logarithms miss zero by
+\(\gg X^{-1}\), including equality of two integers in
+the order gate. They have size \(O(L)\).
+A compactly supported smooth cutoff in this real
+logarithmic variable, equal to the step outside that
+gap on the required range, can have
+\(\|g\|_1\ll L\), \(\|g'\|_1\ll1\),
+and \(\|g''\|_1\ll X\).
+Fourier inversion costs \(O(L)\) in absolute transform
+mass, by the bounds
+\(\min(O(L),O(1/|t|),O(X/t^2))\).
+This gives exact separated factors with a logarithmic
+cost. In the split \(p_1\) versus \(p_2p_3\),
+\(p_2\) is the smaller prime of the unique ordered pair
+on the second factor, so its gate remains a one-factor
+multiplier. The internal order \(p_2\le p_3\) remains
+in that factor. All separations permit the original
+physical endpoint and its reflection.
+
+\paragraph{A high-conductor harmonic.}
+Use first a single \(\dense(\alpha n)\) on \(J_f\).
+At a centre \(n_*\) of this clip, approximate by the
+multiplicative phase \(n^{it}\), \(t=2\pi\alpha n_*\).
+The residual factor \(\dense(\alpha n)n^{-it}\) has supremum
+one and discrete or continuous total variation
+\(O(1+|\alpha|H^2/X)\ll X^\eta\).
+Partial summation therefore reduces to multiplicative
+twists of arbitrary real height on prefixes of the same
+clip, at this cost.
+
+On a switch group \(p_1\) and \(p_2p_3\).
+For fixed \(\ell\), apply the character large sieve to
+both factors on dyadic ranges of lengths \(A,B\) with
+\(AB\asymp X\), \(A\le B\), \(A\gg z\).
+Keep their \(\ell\)-unit tests and the separated real
+phase weights. The primitive Gauss identity and
+orthogonality over the unit residues bound the sum of
+the character squares at modulus \(e\) by
+\(\densph(e)/e\) times the sum of the additive squares at
+its reduced fractions. The spacing of these fractions
+in \(e\le2E\) is \(\gg E^{-2}\).
+The additive large sieve \cite[Theorem~1]{dens:ls} then
+gives the primitive large sieve. Cauchy--Schwarz on
+\(e\asymp E\) gives
+\begin{equation}\label{dens:eq:high}
+ X^{o(1)} E^{-1}
+        \sqrt{(A+E^2)(B+E^2)AB}
+  \ll X^{o(1)}\bigl(X/E+X/\sqrt A+E\sqrt X\bigr).
+\end{equation}
+Here the factor \(E^{-1}\) comes from \(1/\densph(e)\)
+relative to the sieve weights \(e/\densph(e)\).
+The dyadic coefficient norms are bounded by divisor
+moments. Sum the \(E\)-dyads above \(R\) and the
+harmonic lifts \eqref{dens:eq:harmonic}. The bound is
+\(X^{o(1)}(X/R+X/\sqrt z+D\sqrt X)\).
+
+On primes use the order-four Heath--Brown identity
+\cite[Lemma~1]{dens:hb} for \(\Lambda\), then partial summation
+to remove the logarithm. The Möbius variables are
+\(\ll X^{1/4}\). In each nonempty original dyadic box
+the product of the lengths is comparable to \(X\).
+If some variable has scale between \(X^{.06}\) and
+\(X^{1/2}\), use it as a short group. If all scales are
+smaller than \(X^{.06}\), multiply them until crossing
+that bound. If a single scale exceeds \(X^{1/2}\),
+either the complementary group is at least \(X^{.06}\)
+or it is small. Thus one has either two factors
+\(\gg X^{.06}\) for \eqref{dens:eq:high}, or an unrestricted
+\(1\)- or \(\log\)-weighted variable with a complementary
+factor \(\ll X^{.06}\). Fixed dyadic constants are harmless.
+In the unrestricted case, for each short factor keep
+the actual clipped interval on the free variable.
+Expand its residual unit test by Möbius inversion and
+use P\'olya--Vinogradov for \(\chi^*\).
+On division by each such residual divisor, the ratio
+of interval length to position is still \(O(H/X)\).
+Partial summation of the multiplicative twist costs
+\(O(L^{O(1)}(1+|t|H/X))\).
+Summing the short factor, the lifts and the conductors
+gives
+\[
+    X^{.06+o(1)}D^{3/2}(1+H|\alpha|)
+                                     \ll X^{.797+o(1)} .
+\]
+For the bilinear boxes the middle term in
+\eqref{dens:eq:high} is at most \(X^{.970+o(1)}\).
+Prime powers are subtracted once on the original
+progressions, since their total contribution with the
+divisor-bounded weights is \(O(X^{1/2+o(1)})\) per
+bounded harmonic.
+
+In particular the high part of the log-weighted prime
+expansion and of both true switch expansions is
+\(O(X^{.9732+\eta+o(1)})\) for a slow harmonic.
+Multiplication by the mass \(X^{a_1}\) in
+\eqref{dens:eq:packet} still gives a fixed power saving
+relative to \(H\). Below, for primes, the low part of the
+same expansion is treated with \(1/\log n\) inside its
+zero integral. The direct original prime-power
+subtraction is then made just once.
+
+\section{The low-conductor packet}
+
+On a switch fix its actual prefix \(m=p_1p_2\), keeping
+\((m,\ell)=1\). On the prime arm use \(m=1\).
+Put \(Z=X/m\) and \(Y_m=H/m\).
+Use the true last-prime interval
+\(\mathcal A=(J_f/m)\cap [p_2,\infty)\) on a switch
+and \(\mathcal A=J_f\) on primes. It is in a fixed
+dyadic scale at \(Z\), with length at most \(Y_m\),
+and \(Z\ge X^{1/3}\).
+Dropping the \(\ell\)-unit restriction on the last
+prime loses \(O(L)\) primes per prefix and per lift.
+For the log-weighted prime powers on the prime arm
+this costs \(L^{O(1)}\).
+Passing to \(\Lambda/\log\) on the switches adds
+\(O(Z^{1/2}L^{O(1)})\) prime powers per prefix.
+On primes the direct original subtraction was
+described above. Summed over the true prefixes and
+the low lifts, the unit and power errors are at most
+\[
+  X^{.027+a_1+o(1)}
+       \sum_{m\le X^{2/3}} (1+\sqrt{X/m})
+    \ll X^{.027+5/6+a_1+o(1)} .
+\]
+An adjustment of an integer tie at an endpoint has
+the same bound. The prefix character factor
+\(\chi^*(m)\) has modulus at most one.
+
+\subsection*{A common truncated formula on a real clip}
+
+Take \(T_0=X^{.081}\).
+For each primitive \(\chi^*\) with \(e\le R\) use a
+single \(T_\chi\in[T_0,T_0+1]\), separated from both
+positive and negative ordinates by \(\gg L^{-1}\).
+The standard local zero count and partial fraction
+formula give \(|L'/L|\ll L^2\) on both horizontal
+lines over \(-1/2\le \Re s\le 1+1/L\)
+\cite[Chapters~10 and 12]{dens:mv}.
+The height is fixed across the endpoints, prefixes,
+and harmonics for that character.
+For \(z_1,z_2\asymp Z\) and \(z_1\le z_2\), the formula is
+\begin{equation}\label{dens:eq:expl}
+\begin{split}
+ \psi(z_2,\chi^*)-\psi(z_1,\chi^*)
+ ={}&\densone_{e=1}(z_2-z_1)\\
+ &-\sum_{|\gamma|\le T_\chi}
+                      \frac{z_2^\rho-z_1^\rho}{\rho}
+       +O\!\left((Z/T_0)L^{O(1)}\right).
+\end{split}
+\end{equation}
+For clarity, apply truncated Perron inversion directly
+with the kernel \((z_2^s-z_1^s)/s\) and shift to
+\(\Re s=-1/2\). Its singularity at \(s=0\) is removable.
+If \(L(s,\chi^*)\) vanishes at zero, the logarithmic
+derivative residue there contributes \(O(1)\).
+The horizontal integrals are \(O(ZL^2/T_0)\)
+and the left integral is \(O(Z^{-1/2}L^2)\) by the
+functional equation and absolute convergence on \(3/2\).
+In the truncated Perron error at either endpoint,
+the summands with \(n\asymp Z\) are bounded using
+\(\min(1,Z/(T_0|n-z_i|))\). The one or two closest
+integers cost \(O(L)\), and the others cost
+\(O((Z/T_0)L^2)\) in total. Outside that dyad use
+absolute convergence on \(1+1/L\).
+Thus \eqref{dens:eq:expl} applies also at real endpoints
+arbitrarily close to integers. In particular it has
+no character-dependent constant left to bound.
+
+Use \eqref{dens:eq:expl} on the true last-prime clip with
+the packet \(F_f(mt)/\log t\).
+For the truncation remainder only, apply partial
+summation harmonic by harmonic. After the low
+conductors and lifts, the error for the prefix is
+\begin{equation}\label{dens:eq:trunc}
+ \ll R\,\frac{Z}{T_0}\,(1+H X^{-\omega})
+                   X^{a_1+o(1)}
+ \ll Y_m X^{.027-.081+2(1-r)+\eta+a_1+o(1)} .
+\end{equation}
+Indeed \(\sum_{\chi^*\ (e)}1/\densph(e)\le1\) for each
+\(e\), and the low divisor weights cost \(X^{o(1)}\)
+in this fixed-power estimate. The exponent in
+\eqref{dens:eq:trunc} is at most \(-.00038\).
+Summing with \(\sum_{m\in\mathscr P_f}m^{-1}\ll L^2\)
+preserves the saving.
+
+\subsection*{The zero integral keeps the entire packet}
+
+For a fixed zero \(\rho=\beta+i\gamma\) use the product
+coordinate \(y=mt\). The zero term is
+\[
+ \int_{m\mathcal A} F_f(y)y^{i\gamma}\,A_\rho(y)\,dy,
+ \qquad
+ |A_\rho(y)|\ll \frac{Z^{\beta-1}}{m},
+\]
+where one may take
+\(A_\rho(y)=m^{-i\gamma}(y/m)^{\beta-1}/(m\log(y/m))\).
+Reflection preserves the local \(L^1\) assumption in
+\eqref{dens:eq:packet}, so its absolute value is
+\begin{equation}\label{dens:eq:zero}
+             \ll Y_m L^{C_1} Z^{\beta-1}.
+\end{equation}
+The same zero and height apply to each harmonic,
+and the estimate is for their sum inside the integral.
+No power Fourier-mass factor is used in \eqref{dens:eq:zero}.
+
+Here is the full conductor-weighted zero budget. The
+Montgomery density theorem \cite[Theorem~1]{dens:mont},
+in the form stated in \cite[Lemma~1]{dens:inoue}, gives
+\begin{equation}\label{dens:eq:density-input}
+ \sum_{e\le 2E}\ \sum_{\chi^*\ (e)}
+ N(\sigma,2T_0,\chi^*)
+ \ll (E^2T_0)^{3(1-\sigma)/(2-\sigma)}L^{O(1)}
+             \qquad(1/2\le\sigma\le1).
+\end{equation}
+We use only primitive characters and the symmetric
+height range. For the conductor-one zeta term the
+classical Ingham bound also suffices.
+For \(\beta<1/2\) the total zero count and
+\(E^2T_0\ll X^{.135}\) give a power saving against
+\(Z^{-1/2}\). For \(E\le X^{.014}\), the exponent
+scale \(3\log_X(E^2 T_0)\) is at most \(.327<1/3\).
+Integration of the density bound against \(Z^{\beta-1}\)
+therefore gives \(L^{O(1)}\) before the reciprocal
+conductor. For larger \(E\le R\) put \(u=1-\sigma\).
+Uniformly in \(u\ge0\) the exponent before that reciprocal
+weight is at most
+\[
+ u\left(\frac{.405}{1+u}-\frac13\right)
+ \le \frac34\left(.405-\frac13\right)^2<.004 .
+\]
+For the inequality, where the left side is positive
+drop its denominator \(1+u\) and maximize the remaining
+quadratic. The factor
+\(\tau(e)^C/\densph(e)\ll_C E^{-3/4}\)
+more than absorbs this excess for \(E>X^{.014}\).
+This handles all dyads above a sufficiently large
+power \(L^{C_2}\), and absorbs the logarithms from
+\eqref{dens:eq:harmonic} and \eqref{dens:eq:zero}.
+
+For \(e\le L^{C_2}\), use the Vinogradov--Korobov
+region of \cite[(2.4)]{dens:tz}, and Siegel's bound
+for a possible real exceptional zero \cite[Chapter~11]{dens:mv}.
+With \(\log Z\gg L\), these leave
+\(1-\beta\gg L^{-3/4}\) for all the zeros in
+\eqref{dens:eq:expl} once \(X\) is large, with an ineffective
+threshold from Siegel's bound. One chooses a fixed
+Siegel exponent less than \(1/(8C_2)\).
+Insert this upper cutoff on \(\beta\) in
+\eqref{dens:eq:density-input}. The fixed positive difference
+between \(\log_X Z\) and \(.327\) gives an
+\(\exp(-cL^{1/4})\) factor, up to logarithms.
+The fixed conductor zeta term uses its usual zero-free
+region and \(3\log_X T_0=.243<1/3\).
+It follows that \eqref{dens:eq:zero} summed over the low
+conductors with \eqref{dens:eq:harmonic}, and then over the
+prefixes, is \(O_B(HL^{-B})\).
+
+\section{The principal integral and strict integer mean}\label{dens:sec:ratios}
+
+The principal term keeps the same full slow packet
+and the actual clip \(m\mathcal A\) in the last prime.
+Its only remaining prefix restriction is \((m,Wd)=1\).
+For large \(X\) the fixed primes of \(W\) cannot occur
+in a switched prefix. A prime \(p\mid d\) in that
+prefix is at least \(z\), and
+\[
+ \sum_{\substack{m\in\mathscr P_f\\p\mid m}}m^{-1}
+      \ll L^{O(1)}/p,\qquad
+ \sum_{\substack{d\le D\\p\mid d}}\frac{|\lambda_d|}{\densph(Wd)}
+      \ll_W L^{O(1)}/p .
+\]
+The two factors \(p^{-1}\) yield a total cost
+\(O(H X^{a_1}z^{-1}L^{O(1)})\) for removing the prefix guard.
+The prime arm has \(m=1\).
+We obtain the principal term
+\[
+       \left(\sum_d\frac{\lambda_d}{\densph(Wd)}\right)
+                         \int_{J_f}\rho_f(y)F_f(y)\,dy .
+\]
+By Lemma~\ref{dens:lem:freeze}, reflection back to the
+prime coordinate and \(\|F\|_\infty\le X^{a_1}\)
+give \(c_f\int_J F(x)\,dx\) to power-small error.
+Here \(a_1\le10^{-5}\) is below the margin in
+\eqref{dens:eq:cross}. On any actual subinterval,
+comparison with the progression \(a+W\densZ\) by integration
+over cells of length \(W\) gives
+\[
+ \left|\int_J F(x)\,dx-
+        W\!\!\sum_{\substack{x\in J\cap\densZ\\x\equiv a\ (W)}}F(x)\right|
+ \ll_W \|F\|_\infty+\int_J|F'(x)|\,dx
+ \ll_W X^{a_1}(1+H X^{-\omega}).
+\]
+Boundary cells may equivalently use an enlargement
+by \(O_W(1)\). This completes \eqref{dens:eq:main}.
+
+All the estimates before summing with \(\lambda_d\)
+bound the modulus terms in absolute value. For \(F=1\)
+the same proof with no density freezing gives
+\eqref{dens:eq:absordinary}. In the ordinary switched model,
+apply \eqref{dens:eq:expl} at conductor one to each of the
+actual last-prime clips with weight \(1/\log t\).
+The zeta part of the zero budget, the same prefix
+sum and the prime-power estimate just proved replace
+the integral of \(\rho_f\) by the true unweighted
+ordered-product count with error \(O_B(HL^{-B})\).
+The harmonic \(d\)-sum absorbs its factor
+\(1/\densph(Wd)\). This proves Theorem~\ref{dens:thm:slow}.
+
+\paragraph{The two ordinary ratios.}
+Write \(z_0=.0915\) and \(y_0=.303\).
+Uniformly for \(t\) in the fixed bulk, one has
+\begin{equation}\label{dens:eq:ratios}
+\begin{split}
+ L\rho_0(t)&=1+o(1),\\
+ L\rho_1(t)&= I_1+o(1),\qquad
+ I_1=\int_{z_0}^{y_0}\frac{du}{u}
+         \int_{y_0}^{(1-u)/2}\frac{dv}{v(1-u-v)},\\
+ L\rho_2(t)&= I_2+o(1),\qquad
+ I_2=\int_{y_0}^{1/3}\frac{du}{u}
+         \int_u^{(1-u)/2}\frac{dv}{v(1-u-v)}.
+\end{split}
+\end{equation}
+Indeed the reciprocal-prime measures on the exponent
+coordinates \(u=\log p_1/L,\ v=\log p_2/L\) converge
+weakly to \(du/u\) and \(dv/v\) on any fixed positive
+exponent interval, by the prime number theorem and
+partial summation. The exact order gate is
+\(u+2v\le 1+\log(t/X)/L\), and the last-prime
+logarithm divided by \(L\) is
+\(1-u-v+\log(t/X)/L\), bounded below by a fixed
+positive constant on the active region.
+The moving strip along the gate has vanishing limiting
+measure, uniformly in \(t\), by enclosing it in strips
+of fixed width and then letting that width tend to zero.
+The other boundaries in \eqref{dens:eq:orders} have zero
+limiting measure. This proves \eqref{dens:eq:ratios}.
+Integrating \(v\) gives the original one-variable
+integrands \(\log((1-u-y_0)/y_0)/(u(1-u))\)
+and \(\log((1-2u)/u)/(u(1-u))\).
+The ratios can be used in any positive sieve bracket
+with a fixed margin. The signed comparison
+\eqref{dens:eq:main} retains the exact densities
+\eqref{dens:eq:c} at its logarithmic precision.
+
+\section{Periodic weights and arbitrary clips}
+
+We specify the additional regular-wave input for this
+section. For the original factorable coefficients
+assume the regular-wave bound
+\begin{equation}\label{dens:eq:regular}
+     |\densT_{f,J}(\dense(\alpha x))|
+        \ll H X^{-\delta_r}
+       \quad\bigl(X^{-\omega}\le|\alpha|\le X^{-.019}\bigr)
+\end{equation}
+with \(\delta_r>0\). The proof of \eqref{dens:eq:regular}
+uses the separate original row estimates.
+For the padding argument it is enough to know it on
+intervals comparable in length to \(H\).
+
+\begin{proposition}\label{dens:prop:period}
+Let \(X^{.020}\le P\le X^{C_3}\) be an integer,
+and \(G\) a \(P\)-periodic function on the integers
+with \(|G|\le1\) and normalized Fourier mass at
+most \(X^b\), where \(b>0\) is sufficiently small.
+For \(P\le H\) assume
+\(\densTV_{\rm cyc}G\ll P X^{-.020}\).
+For \(P>H\) it suffices to have
+\(\densTV_A G\ll 1+|A|X^{-.020}\) on all integer intervals
+\(A\) of length at most \(3H+O(1)\).
+On the intervals where \eqref{dens:eq:regular} applies,
+\eqref{dens:eq:main} holds with \(G\) in place of \(F\).
+\end{proposition}
+
+\begin{proof}
+Smooth on the discrete period by the Fej\'er kernel with
+\(M=\lfloor P X^{-.019}\rfloor\) and degree \(M-1\).
+Its weights are \(K_M(j)/P\), bounded by
+\(P^{-1}\min(M,P^2/(Mj^2))\) for a nonzero shortest
+representative \(j\). For \(P\le H\), the absolute
+change summed over the interval is bounded by the
+complete-period bound \(O(P\densTV_{\rm cyc}G\,L/M)\)
+times \(O(1+H/P)\). For \(P>H\) and \(|j|\le H\),
+the summed absolute difference under translation is
+\(\ll |j|(1+H X^{-.020})\).
+The first absolute moment of the kernel is
+\(O(PL/M)\), and its tail on \(|j|>H\) has mass
+\(O(P/(MH))\). Thus in either range the total smoothing
+cost on the clip is \(O(HX^{-.001+o(1)})\).
+In the arithmetic this is multiplied by \(X^{o(1)}\)
+at most, since all moduli divide the nonzero integer
+\(N-n\), and the true ordered product is unique.
+
+Retain the modes \(|k|/P\le X^{-\omega}\) as the slow
+packet of the smoothed weight. For \(P\le H\) Parseval
+on a continuous period bounds its squared norm there
+by \(P\), and the interval \(J\) uses \(O(1+H/P)\)
+periods. Consequently its local \(L^1\) norm is
+\(O(H)\). For \(P>H\), the full Fej\'er
+interpolant is bounded by one at every real point:
+the \(P\) translated kernels sum to \(P\) since their
+degree is less than \(P\). The contiguous projection
+onto the slow frequencies has Dirichlet-kernel
+\(L^1\) norm \(O(\log(2P))\).
+Thus the slow packet now has local \(L^1\) norm
+\(O(HL)\), as required in \eqref{dens:eq:packet}.
+
+The regular modes cost \(O(HX^{b-\delta_r})\) by
+\eqref{dens:eq:regular}. In the strict progression their
+geometric sums are each \(O_W(X^\omega)\) because
+\(W\) is fixed and \(0<|\alpha|\le X^{-.019}\).
+Then \(X^{b+\omega}=o(H)\) by a power.
+The remaining comparison is Theorem~\ref{dens:thm:slow}
+provided \(b\le a_1\). Restore the smoothed weight by
+the first estimate. This proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{dens:cor:clip}
+Take \(Q=2^{\lfloor r\log_2 X\rfloor}\asymp H\).
+Assume \eqref{dens:eq:regular} for the \(Q\)-point pads
+in a common bulk window. Then for each consecutive
+set \(J\) of at most \(Q\) integers in that window,
+\begin{equation}\label{dens:eq:clip}
+     \densT_{f,J}(G)
+       =Wc_f\sum_{\substack{x\in J\\x\equiv a\ (W)}}G(x)
+                             +O_B(HL^{-B})
+\end{equation}
+for the small Fourier mass and cyclic variation of
+Proposition~\ref{dens:prop:period}, reserving a fixed
+portion of the mass budget. The comparison includes
+any fixed number of specified true terminal digits
+or borrows at the cut. The error stays absolute at
+the same reference \(H\), also for singleton or empty
+clips.
+\end{corollary}
+
+\begin{proof}
+Complete \(J\) to a consecutive set \(I_J\) of \(Q\)
+integers. An \(O(H)\) enlargement of the common window
+accommodates all pads, keeping \(x_*\) fixed and
+weakening the fixed bulk constant if necessary.
+The pad elements represent the residue circle
+bijectively. The image of \(J\) is a cyclic interval,
+whose indicator has Fourier mass \(O(\log(2Q))\)
+and cyclic variation at most two. Apply
+Proposition~\ref{dens:prop:period} to the product of this
+indicator with \(G\) on \(I_J\).
+The arithmetic product on \(I_J\) restricts exactly to
+the original form on \(J\), with identical coefficients,
+actual product order and reflection. Its strict sum is
+also the one on \(J\). The same \(c_f\) holds for all
+pads by Lemma~\ref{dens:lem:freeze}. Alternatively a comparison
+normalized by the unweighted \(\densT_{f,I_J}(1)\) gives
+the same formula after using
+\(\#(I_J\cap(a+W\densZ))=Q/W+O_W(1)\).
+
+The last fixed number of raw digits determines an interval
+on the residue circle. The reflected digits use its
+preimage under \(x\mapsto N-x\bmod Q\).
+The true outgoing borrow is
+\(\densone_{\{x\bmod Q>N\bmod Q\}}\).
+A fixed selection introduces a bounded number of cyclic
+jumps and costs at most a fixed logarithmic power of
+Fourier mass. This proves the assertion with records.
+In particular, fixed upper words on both legs are cut
+on the two actual integer grids \(Q\densZ\) and
+\(N+1-Q\densZ\). Their common refinement on a larger window
+of length \(H_0\) has \(O(1+H_0/Q)\) cells.
+Their errors in \eqref{dens:eq:clip} sum in the common
+normalization, even when neighboring cuts are one
+integer apart. For a bounded-variation physical weight
+on a clip, discrete Abel summation of its prefix
+comparisons costs \(O_B(H(1+\densTV_J)L^{-B})\), where
+\(\densTV_J\) is the variation of that weight.
+\end{proof}
+
+The zero and slow comparisons here use only divisor
+bounds on the signed coefficients. The full Fourier
+lift additionally uses \eqref{dens:eq:regular} on the original
+factorable coefficients. A relative representation
+count also requires the actual main term to dominate
+the absolute reference error in \eqref{dens:eq:clip}.
+The cutoff \(w_*\) and the two original switched
+regions are unchanged in this comparison.
+
+\part{The original positive sieve bracket}\label{part:bracket}
+\setcounter{section}{0}
+\renewcommand{\thesection}{\thepart.\arabic{section}}
+\section{Physical forms and the transfer statement}
+
+Write \(X=N\) for a large even integer, \(L=\log X\), and
+fix
+\[
+ a=.0915,\quad y=.303,\quad \theta=.4732,\quad \omega=.245,
+ \qquad z=X^a,\quad Y=X^y,\quad D=X^\theta,\quad w=X^\omega .
+\]
+Fix a squarefree positive integer \(W\) divisible by \(6\)
+and a class \(b\bmod W\) with \((b(N-b),W)=1\).
+Let \(I\subset[cX,(1-c)X]\) be a consecutive real interval
+containing integers, with a fixed \(c>0\).
+Use \(\mathcal P=\{q:q\text{ prime},q\nmid WN\}\),
+\(P(v)=\prod_{q<v,\ q\in\mathcal P}q\), and
+\[
+ g(d)=\frac{1}{\brkph(d)}\quad(d\mid P(v)),\qquad
+ V(v)=\prod_{\substack{q<v\\q\in\mathcal P}}(1-g(q)).
+\]
+Squarefree \(d\) composed of \(\mathcal P\) is implicit in all
+remainder sums. The index on \(g\) can be extended to all such \(d\).
+
+For \(0\le U\le1\) on the integers in \(I\), let \(A\)
+put mass \(U(p)\) at \(N-p\) for every prime \(p\in I\)
+in the class \(b\bmod W\). The switched arrays \(B_1,B_2\)
+put mass \(U(N-m)\) at \(N-m\) for every
+\(m=p_1p_2p_3\in N-I\) in the class \(N-b\bmod W\),
+with prime factors in the respective ordered regions
+\[
+ \mathcal R_1:\ z\le p_1<Y\le p_2\le p_3,\qquad
+ \mathcal R_2:\ Y\le p_1\le p_2\le p_3 .
+\]
+Each integer product is counted once in its ordered region.
+For a positive array \(C\), write \(C_d\) for the total
+mass on multiples of \(d\), and \(S(C,v)\) for the mass
+coprime to \(P(v)\). Every modulus on a switched array is
+the original condition \(m\equiv N\bmod d\) and every
+test is evaluated on the exact prime coordinate \(N-m\).
+
+Let \(\brkPcal(D,A_*)\) be the class of coefficients
+\(\Lambda\) supported on the squarefree moduli above up
+to \(D\), with the following splitting property. For every
+\(D_{\rm out}D_{\rm in}=D\) with \(D_{\rm out}\ge A_*\),
+there is a representation
+\[
+ \Lambda(d)=\sum_{uv=d}c(u,v),
+ \qquad |c(u,v)|\le\tau(uv),\quad
+ u\le D_{\rm out},\quad v\le D_{\rm in},\quad (u,v)=1.
+\]
+The right side is supported on the same squarefree allowed moduli.
+In particular every well-factorable coefficient of order one on
+the stated support belongs to \(\brkPcal(D,1)\).
+
+For exact model masses \(M_0,M_1,M_2\ge0\), define signed
+remainder bounds \(E_0,E_1,E_2\) by
+\[
+ \left|\sum_d\Lambda(d)\big(C_d-M_jg(d)\big)\right|\le E_j .
+\]
+Here \(C=A\) for \(j=0\) with all \(\Lambda\in\brkPcal(D,Y)\).
+For \(j=1,2\), \(C=B_j\) with
+\(\Lambda\in\brkPcal(D,1)\) supported on \(d\mid P(w)\).
+
+\begin{theorem}\label{brk:thm:bracket}
+Assume the prescribed remainder bounds above and
+\[
+ \begin{gathered}
+ M_1=(I_1+o(1))M_0,\qquad M_2=(I_2+o(1))M_0,\\
+ I_1=\int_a^y \frac{\log((1-t-y)/y)}{t(1-t)}\brkdd t,\qquad
+ I_2=\int_y^{1/3} \frac{\log((1-2t)/t)}{t(1-t)}\brkdd t .
+ \end{gathered}
+\]
+The \(M_j\)'s in the remainder bounds remain exact.
+Let \(R_z(I;U)\) count the weighted representations
+\(N=p+m\) in \(I,b\bmod W\) with \(m\) having at most two
+prime factors, counted with multiplicity, all at least \(z\).
+Then, for each fixed sieve accuracy \(\epsilon>0\),
+\begin{equation}\label{brk:eq:bound}
+ R_z(I;U)\ge
+ (\Phi-O(\epsilon)-o(1)) M_0V(z)
+      - C_\epsilon(E_0+E_1+E_2)-O(X/z+\log X),
+\end{equation}
+where
+\begin{equation}\label{brk:eq:phi}
+ \frac{\Phi}{2e^{\gamma}}=
+ f_0(\theta/a)
+  -\frac12\int_a^y F_0((\theta-t)/a)\frac{\brkdd t}{t}
+  - \frac{aI_1}{2\theta}-\frac{aI_2}{\theta}
+ \ \in [0.000249039,\ 0.000331083].
+\end{equation}
+Here \(f_0,F_0\) are the lower and upper linear-sieve
+functions divided by \(2e^\gamma\). The constants are
+uniform in the true interval, class and test for fixed
+bulk and sieve parameters. An effectively fixed small accuracy
+therefore leaves a positive coefficient in \eqref{brk:eq:bound}.
+\end{theorem}
+
+\section{Pointwise inequality and factorization}
+
+For a prime \(p\in I\) with \((N-p,P(z))=1\), put \(m=N-p\).
+The Chen weight at \(m\) is
+\[
+ 1-\frac12\sum_{\substack{z\le q<Y\\q\in\mathcal P,\ q\mid m}}1
+       -\frac12\brkone_{\mathcal R_1}(m)-\brkone_{\mathcal R_2}(m).
+\]
+If \(p\nmid N\), then \((m,WN)=1\), by the strict class
+and \((N-p,N)=(p,N)\).
+For squarefree \(m\) in this case all its primes are at
+least \(z\). Two marked primes already give a nonpositive
+weight. With exactly one, the other prime factors are
+at least \(Y\), and \(zY^3>X\) leaves room for at most
+two others. With two others the triple belongs to
+\(\mathcal R_1\) and has weight zero. With no marked
+prime, \(Y^4>X\) allows at most three primes, and an
+ordered triple belongs to \(\mathcal R_2\) and has
+weight zero. The weight is at most one. For the exceptional
+primes dividing \(N\) and complements divisible by a square
+of a prime at least \(z\), its positive contribution is
+\(O(\nu(N)+\sum_{q\ge z}X/q^2)=O(X/z+\log X)\).
+
+For a subtracted ordered triple, keep \(m\) and enlarge
+the condition that \(N-m\) is prime to the condition
+that \(N-m\) survives at any cutoff \(w'\le w\).
+Every prime \(N-m\) in the original bulk is larger than
+\(w\) for sufficiently large \(X\).
+Multiplication by \(U(N-m)\ge0\) makes the enlarged term
+nonnegative. For the marked subtraction allow any
+\(z_q\le z\). It follows that
+\begin{equation}\label{brk:eq:pointwise}
+ R_z(I;U)\ge S(A,z)
+            -\frac12\sum_{\substack{z\le q<Y\\q\in\mathcal P}}
+                    S(A_q,z_q)
+            -\frac12 S(B_1,w')-S(B_2,w')-O(X/z+\log X),
+\end{equation}
+where \(A_q\) denotes the subarray with \(q\mid m\).
+This gives one fixed mathematical input for each ordered switch.
+
+Take
+\begin{equation}\label{brk:eq:cap}
+ w'=\min(w,D^{1/2}),\qquad z_q=\min(z,(D/q)^{1/2}).
+\end{equation}
+Use Iwaniec's well-factorable linear sieve
+\cite{brk:Iw,brk:FI} in the weighted formulation of
+\cite[Lemma A.1]{brk:MS}, with \(2\le u\le\sqrt{\mathcal D}\)
+at level \(\mathcal D\). Use level \(D\) for the lower
+first term and the two unmarked upper switches, and
+level \(D/q\) for \(A_q\).
+Its condition on the Euler product holds uniformly.
+Indeed
+\(\prod_{v\le p<z_1,\ p\in\mathcal P}(1-1/(p-1))^{-1}\)
+is at most the product over the same interval of all
+primes \(p>2\), bounded by \(C\log z_1/\log v\) by Mertens.
+To use the all-prime notation of \cite[Lemma A.1]{brk:MS},
+push an array to its part with all factors in \(WN\)
+stripped off. This preserves its sifting by \(\mathcal P\)
+and every \(C_d\) on the allowed moduli. Set \(g(p)=0\)
+for \(p\mid WN\); every remainder on a modulus with
+such a prime is then zero. The restriction of a
+factorization to the allowed squarefree products
+preserves its factorability. Thus the actual switched
+sets stay exactly as defined in the physical form.
+
+The weighted density input for \(A_q\) is \(M_0g(q)g(d)\)
+since its \(d\)'s divide \(P(z_q)\) and \(q\ge z_q\).
+The exact remainder is \(A_{qd}-M_0g(qd)\).
+
+The finitely many remainder coefficient families in the
+linear sieve are fixed at each accuracy. For the marked
+sum, pad each family with zeros to one common number of
+functions. Write \(\lambda_q\) for one such
+well-factorable coefficient at level \(D/q\), with signs
+absorbed if required. At every split \(D_{\rm out}D_{\rm in}=D\)
+with \(D_{\rm out}\ge Y\), use the split
+\((D_{\rm out}/q,D_{\rm in})\) of \(D/q\), and put \(q\)
+in the outer variable. The combined coefficient of
+\(n=uv\) is a sum over prime divisors \(q\) of \(u\)
+and has size at most \(\nu(u)\le\tau(uv)\).
+Restricting the pairs to squarefree allowed products
+preserves every contributing coefficient, and leaves
+\((u,v)=1\). This proves that the entire \(q\)-average
+uses one fixed finite number of original
+\((D,Y)\)-factorable remainder inputs. The uncapped
+supports \(d\mid P(z)\) in the subsidiary weights and
+\(d\mid P(w)\) in the two switches suffice for the
+new coefficients. The remaining signed remainders
+are controlled with the same \((D,1)\)-factorable
+switch inputs.
+
+\section{Main terms after capping the upper cutoffs}
+
+All thresholds in \eqref{brk:eq:cap} and the original
+\(z,w\) are bounded between fixed positive powers of \(X\).
+For any two such thresholds, Mertens' ratio gives
+\begin{equation}\label{brk:eq:mertens}
+ V(u)/V(v)=(1+o(1))\log v/\log u
+\end{equation}
+uniformly. To see uniformity in \(N\), a deleted prime
+dividing \(WN\) in this range is at least a fixed positive
+power of \(X\). There are a bounded number of them.
+Their effect on the ratio tends to one.
+
+Let \(t=\log q/L\), so the marked level has exponent
+\(\theta-t\). If \(\theta-t\ge2a\), the marked upper
+term is unchanged. Otherwise, by \eqref{brk:eq:mertens}
+and \(F(2)=e^\gamma\),
+\begin{equation}\label{brk:eq:flat}
+ \frac{V(z_q)}{V(z)} F\!\left(\frac{\log(D/q)}{\log z_q}\right)
+   =(1+o(1))\frac{2a}{\theta-t}F(2)
+   =(1+o(1))F((\theta-t)/a).
+\end{equation}
+The last identity uses \(sF(s)=2e^\gamma\) on
+\(1\le s\le3\) and \((\theta-y)/a>1\).
+Thus the original main contribution of the marked sum
+is recovered uniformly. Partial summation over primes
+with \(g(q)=1/(q-1)\), deleting the bounded number
+of large primes dividing \(WN\), gives exactly
+\(\int_a^y F((\theta-t)/a)\brkdd t/t\).
+The total error from the fixed sieve accuracy is
+\(O(\epsilon)M_0V(z)\), because
+\(\sum_{z\le q<Y}g(q)=O(1)\) and each ratio
+\(V(z_q)/V(z)\) is uniformly bounded.
+
+For the switches \(w'=D^{1/2}\), and the corresponding
+upper factor after normalization by \(V(z)\) is
+\[
+ (1+o(1))\frac{2a}{\theta}F(2)
+     =(1+o(1))\frac{2a e^\gamma}{\theta}.
+\]
+This also equals the leading factor at \(w\), since
+\(\theta/\omega\in(1,2)\). The ordered density integrals
+\(I_1,I_2\) have a common origin. At a prefix with
+logarithms \(t,v\) in units of \(L\), the model for the
+last prime gives \(1/(1-t-v)\); the two prefix
+reciprocal-prime factors are \(\brkdd t/t\,\brkdd v/v\).
+The order \(p_2\le p_3\) sets the upper endpoint
+\(v=(1-t)/2\). Its integral with lower endpoint
+\(v=y\) or \(v=t\) gives the stated integrands.
+The hypotheses of Theorem~\ref{brk:thm:bracket} assign these
+model ratios only after the signed errors have been bounded.
+
+For the lower first term the factor is \(f(\theta/a)\).
+Combining with \eqref{brk:eq:pointwise} gives \eqref{brk:eq:bound}
+with the expression for \(\Phi\) in \eqref{brk:eq:phi}.
+For its certified sign, integrate the delay equations on
+the ranges needed here:
+\[
+ sF_0(s)=1+\brkone_{\{s>3\}}\int_2^{s-1}\frac{\log(u-1)}u\brkdd u,
+ \qquad
+ (\theta/a)f_0(\theta/a)=
+ \log3+\int_3^{\theta/a-1}F_0(t)\brkdd t .
+\]
+The \(u\)-integrand is increasing on \([2,16/5]\).
+The two switch integrands decrease on their respective
+intervals, since their log numerators decrease and
+\(t(1-t)\) increases. Bound the marked integrand on each
+short cell using the increasing numerator \(sF_0(s)\)
+and the endpoint denominators.
+An outward \(8192\)-mesh rectangle evaluation at these
+rational arguments gives the following enclosures.
+\[
+\begin{array}{c|cc}
+ &\text{lower}&\text{upper}\\\hline
+ \text{unmarked lower}&.280416143&.280421497\\
+ \text{marked half-sum}&.202298612&.202356729\\
+ \text{first switch}&.074167390&.074185076\\
+ \text{second switch}&.003624410&.003625301\\
+ \Phi/(2e^\gamma)&.000249039&.000331083
+\end{array}
+\]
+The supplied replay uses fixed-point rational bounds
+and the positive atanh series with a geometric upper
+remainder for each logarithm.
+The coefficient in the convention multiplying
+the bracket by \(2/a\) is in \([.005443481,.007236779]\).
+This completes Theorem~\ref{brk:thm:bracket}.
+
+\section{Interface with exact same-interval comparison}
+
+\begin{corollary}\label{brk:cor:transfer}
+Suppose the unweighted ordinary model masses
+\(m_0,m_1,m_2\) have the same ratios as in
+Theorem~\ref{brk:thm:bracket}, with
+\(m_0\asymp |I|/(\brkph(W)L)\).
+For each arm and weight class, let \(E_j^{(0)}\) bound
+the signed comparison to \(m_jg(d)\) for \(U=1\).
+If the actual weighted sum differs from \(\mu\) times that
+same unweighted sum by \(E_j^{(U)}\), for the same
+\(\mu\ge0\) in all three arms, then
+\[
+ R_z(I;U)\ \gg\ \mu |I|/(\brkph(W)L^2)
+\]
+whenever
+\(\sum_j(E_j^{(U)}+\mu E_j^{(0)})+X/z+\log X
+=o\big(\mu m_0V(z)\big)\).
+\end{corollary}
+
+\begin{proof}
+Take the exact masses \(M_j=\mu m_j\) in
+Theorem~\ref{brk:thm:bracket}. The signed remainder is
+the sum of the weighted difference and \(\mu\) times
+the unweighted remainder. The uniform lower bound
+\(V(z)\gg1/L\) follows by retaining all odd primes in
+the Euler product. In a short-cell application a
+natural \(\mu\) is the ordinary exact mean of \(U\)
+over the strict class. The stated hypotheses for this
+mean concern the three actual arithmetic sums.
+\end{proof}
+\begin{thebibliography}{99}
+\bibitem{ana:spiegelhofer}
+L. Spiegelhofer, The level of distribution of the Thue--Morse
+sequence, Compos. Math. \textbf{156} (2020), 2560--2587.
+\href{https://arxiv.org/abs/1803.01689}{arXiv:1803.01689}.
+\bibitem{ana:nath}
+K. Nath, Primes with a missing digit: distribution in arithmetic
+progressions and an application in sieve theory,
+J. Lond. Math. Soc. \textbf{109} (2024), e12837.
+\href{https://doi.org/10.1112/jlms.12837}{DOI}.
+\bibitem{ana:slow}
+Z. Shen, Local densities and slow Fourier waves for the short
+Chen sieve, companion to this note.
+
+\bibitem{dens:hb} D. R. Heath-Brown, \emph{Prime numbers in short
+intervals and a generalized Vaughan identity},
+Canad. J. Math. 34 (1982), 1365--1377.
+\href{https://doi.org/10.4153/CJM-1982-095-9}{DOI}.
+\bibitem{dens:ls} H. L. Montgomery and R. C. Vaughan,
+\emph{The large sieve}, Mathematika 20 (1973), 119--134.
+\href{https://doi.org/10.1112/S0025579300004708}{DOI}.
+\bibitem{dens:mv} H. L. Montgomery and R. C. Vaughan,
+\emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge University Press, 2007.
+\href{https://doi.org/10.1017/CBO9780511618314.014}{Explicit formulae}.
+\bibitem{dens:mont} H. L. Montgomery, \emph{Zeros of \(L\)-functions},
+Invent. Math. 8 (1969), 346--354.
+\href{https://doi.org/10.1007/BF01404638}{DOI}.
+\bibitem{dens:inoue} S. Inoue, \emph{Some explicit formulas for
+partial sums of M\"obius functions}, J. Th\'eor. Nombres
+Bordeaux 33 (2021), 273--315.
+\href{https://doi.org/10.5802/jtnb.1162}{DOI}.
+\bibitem{dens:tz} J. Thorner and A. Zaman,
+\emph{Refinements to the prime number theorem for arithmetic
+progressions}. \href{https://arxiv.org/abs/2108.10878}{arXiv:2108.10878}.
+
+\bibitem{brk:Iw} H. Iwaniec, A new form of the error term in the linear sieve,
+\emph{Acta Arith.} 37 (1980), 307--320.
+\href{https://doi.org/10.4064/aa-37-1-307-320}{DOI}.
+\bibitem{brk:FI} J. Friedlander and H. Iwaniec,
+\emph{Opera de Cribro}, American Mathematical Society, 2010,
+Chapter 12.
+\bibitem{brk:MS} K. Matom\"aki and X. Shao, Vinogradov's three primes
+theorem with almost twin primes, Appendix A.
+\href{https://arxiv.org/abs/1512.03213}{arXiv:1512.03213}.
+\end{thebibliography}
+\end{document}

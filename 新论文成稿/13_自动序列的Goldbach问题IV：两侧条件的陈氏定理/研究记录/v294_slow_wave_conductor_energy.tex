@@ -1,0 +1,527 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Z}{\mathbb Z}
+\title{Slow digital waves and the high-conductor remainder\\
+in the Chen short-window comparison}
+\author{Zihao Shen}
+\date{v294 research note, 6 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Setting.}
+Use the three original arithmetic arms of \cite{short} at an even target
+\(N=X\), with \(H=X^{.9735}\), level \(D=X^{.4732}\),
+\(z=X^{.0915}\) and \(Y=X^{.303}\).
+The prime arm is on a bulk physical interval \(J\) of length
+\(\asymp H\). The two switched arms are on \(N-J\), with ordered products
+\(p_1p_2p_3\) in \(z\le p_1<Y\le p_2\le p_3\) and
+\(Y\le p_1\le p_2\le p_3\), respectively. Write \(f,J_f,b_f\) for the
+arithmetic indicator, actual interval and guard class on an arm.
+Fix the squarefree \(W\), divisible by six, and the strict unit guard
+of \cite{short}. We keep exactly \(n\equiv N\bmod d\) and
+\(n\equiv b_f\bmod W\). Write \(\lambda(d)\) for a divisor-bounded
+sieve coefficient supported on the squarefree \(d\le D\) coprime to \(WN\).
+The main signed forms use the original coefficients of \cite{short}.
+A function of the prime coordinate \(w(x)\) is read at \(w(n)\) on
+the prime arm and \(w(N-n)\) on a switch.
+
+Let \(P=2^{\lfloor .960\log_2 X\rfloor}\), let \(\omega_*=.94690\), and
+put \(K=\lfloor P X^{-\omega_*}\rfloor\). We divide the unit character
+expansion of the actual congruence by primitive conductor.
+For \(q=Wd\), let \(C_d\bmod q\) be its actual unit class.
+The primitive-conductor coefficient at \(n\) is
+\begin{equation}\label{eq:v294-conductor-projection}
+ C_e(n)=\sum_{\substack{d\le D\\e\mid Wd}}
+    \frac{\lambda(d)\boldsymbol{1}_{(n,Wd)=1}}{\ph(Wd)}
+       \sum_{\chi\bmod e}^{*}\chi(n)\overline{\chi(C_d)}.
+\end{equation}
+This includes \(e=1\), with the trivial primitive character.
+All intervals and congruences in this definition are the actual ones.
+
+\section{Which primitive conductors need a new estimate}
+
+\begin{theorem}\label{thm:v294-slow-reduction}
+Let \(G(n)=\sum_{0<|k|\le K}c_k\e^{2\pi i kn/P}\)
+with \(\sum_k|c_k|^2\le1\). On each of the three arms,
+\begin{equation}\label{eq:v294-slow-remainder}
+ \T_f(G)=\sum_{0<|k|\le K}c_k
+   \sum_{n\in J_f}f(n)\e^{2\pi i kn/P}
+                    \sum_{e>X^{.4668}}C_e(n)
+              +O_A(H(\log X)^{-A})
+\end{equation}
+for every fixed \(A>0\). The weight on the left is written in the
+product variable. Reflecting it multiplies each coefficient by a unit
+and reverses its index. The theorem is uniform in the endpoints,
+allowed coefficients and the guard.
+
+On a dyadic frequency band with at most \(O(B)\) indices and
+\(|k|\le 2B\), the conductor lower limit in the displayed remainder
+can be enlarged to
+\begin{equation}\label{eq:v294-adaptive-conductor}
+ E_B=\frac{X^{.4735-\epsilon}}
+             {\sqrt B(1+B H^2/(XP))}
+\end{equation}
+for any fixed \(0<\epsilon<1/40000\).
+A conductor cutoff above \(WD\) means a vanishing remainder.
+\end{theorem}
+
+\begin{proof}
+Write \(R_0=X^{.034}\), \(T_0=X^{.094}\). The harmonic lift to
+imprimitive moduli has cost
+\[
+ \sum_{\substack{d\le D\\e\mid Wd}}
+      \frac{\tau(d)^{O(1)}}{\ph(Wd)}
+  \ll_W \frac{\tau(e)^{O(1)}(\log X)^{O(1)}}{\ph(e)} .
+\]
+For high conductors one retains the unit condition on the complementary
+modulus \(\ell=Wd/e\) before its harmonic summation.
+
+\paragraph{The low conductors.}
+Freeze \(B'=p_1p_2\) on a switch and \(B'=1\) on the prime arm. Write
+\(Z=X/B'\) and \(Y'=H/B'\), with \(Z\gg X^{1/3}\) by the true order
+constraint. The remaining variable is a real clipped prime interval
+at scale \(Z\). Deleting excluded primes dividing \(\ell\) costs
+\(O(\log X)\) per character and prefix. Prime powers cost
+\(O(Z^{1/2}(\log X)^{O(1)})\). The prime-power and unit-deletion costs
+over all low conductors, prefixes and harmonics are
+\(O(X^{.034+5/6+.00655+o(1)})\); here
+\(\sum_{B'\le X^{2/3}}(X/B')^{1/2}\ll X^{5/6}\),
+and \(\sum_k|c_k|\le \sqrt{2K}\ll X^{.00655}\).
+The same bound applies if the switched interval is clipped at \(p_2\).
+
+Take the difference of the truncated explicit formula at the two actual
+endpoints, choosing a good height for each character in
+\([T_0,2T_0]\), uniform in the real endpoint and the harmonic.
+Apply partial summation with the real phase
+\(\e^{2\pi i k B't/P}/\log t\). On a conductor dyad \(e\asymp E\), summing
+the truncation errors after the harmonic lift costs
+\[
+ \frac{E Z}{T_0}X^{.00655}(1+X^{.9735-.94690})(\log X)^{O(1)}
+      \ \ll\  Y' X^{-.00035+o(1)} .
+\]
+The exponent uses \(E\le X^{.034}\), and the logarithm in the
+prime density only improves it. Summing over the actual prefixes
+costs at most \(\sum_{p_1,p_2}(p_1p_2)^{-1}\ll(\log X)^2\).
+
+The zeros still enjoy the harmonic grouping of \cite[Section 2]{short}.
+For a zero \(\rho=\sigma+i t_\rho\), in the physical variable \(y=B't\)
+the phase derivative is \(2\pi k/P+t_\rho/y\).
+The stationary index moves by \(O(PH X^{-1-\omega_*})=o(1)\)
+if \(|t_\rho|\ll X^{1-\omega_*}\). Use length \(H\) for the
+\(O(1)\) indices nearest it and \(O(P/(1+\text{distance}))\)
+for the others, after partial summation. Above this range the
+derivative has size \(\gg|t_\rho|/X\) at every retained harmonic,
+with the threshold constant depending on the bulk. Since
+\(|c_k|\le1\), the grouped contribution of this zero is
+\[
+ O\!\left(\frac{Z^{\sigma-1}}{B'}(H+P\log(2P))\right)
+       \ll Y' Z^{\sigma-1}.
+\]
+This bound is uniform for every clipped interval. The principal
+integral has no stationary index and costs
+\(O(P\log(2P)/B')\), since \(k=0\) is absent.
+
+For completeness let \(j=\log_X E\). Montgomery's theorem
+\cite[Theorem 1, (4)--(5)]{mont} gives both exponents
+\((5/2)(1-\sigma)\) for \(1/2\le\sigma<1\), and
+\(3(1-\sigma)/(2-\sigma)\) when \(1/2\le\sigma\le .7\), on
+\(E^2T_0\), with fixed logarithmic losses.
+If \(j\le .019\), \((E^2T_0)^{5/2}\le X^{.330}\), below \(Z\)
+by a fixed power. Stieltjes summation is logarithmic before division by
+\(\ph(e)\). For \(E\) below a fixed power of \(\log X\) one inserts the
+Vinogradov--Korobov region \cite[(2.4)]{tz} and Siegel's bound
+for a possible exceptional real zero. The same sum then gives
+arbitrary logarithmic saving. For higher \(E\) up to \(X^{.019}\),
+the reciprocal conductor absorbs all logarithms and the fixed divisor
+powers (for instance \(\tau(e)^C\ll_C e^{1/2}\)).
+For \(.019\le j\le .027\), and for \(.027\le j\le .034\),
+split at \(\sigma=.7\).
+If \(\sigma\ge .7\), the unnormalized weighted exponent is at most
+\[
+       .3\max\bigl(0,(5/2)(2j+.094)-1/3\bigr).
+\]
+It is at most \(.011\) and \(.0215\) in the two ranges, respectively.
+For \(\sigma\le .7\), use \(3/(2-\sigma)\le30/13\) and
+\(1-\sigma\le1/2\). The resulting bounds are smaller.
+In both ranges the reciprocal conductor leaves a power, even with the
+fixed divisor weights bounded by \(X^{o(1)}\).
+The total zero count below \(1/2\) costs at most
+\(E^2T_0 Z^{-1/2}(\log X)^{O(1)}\), already a power saving
+since \(.162<1/6\).
+These estimates and the principal integral prove the assertion for
+the whole low-conductor range.
+
+\paragraph{The paid high conductors.}
+Use the multiplicative approximation of \cite[Section 2]{short}.
+For one mode \(\alpha=k/P\) at physical center \(x_*\), put
+\(t_\alpha=2\pi\alpha x_*\).
+The multiplier \(\e^{2\pi i\alpha n}n^{-it_\alpha}\) has
+supremum one and total variation \(O(1+|\alpha|H^2/X)\).
+In a switch group \(p_1,p_2p_3\).
+The real product interval and the order conditions are kept by
+logarithmic separation. The twist on a product splits with
+unit modulus. For fixed \(\ell\), apply the primitive character
+large sieve to the two factors, keeping their \(\ell\)-unit restrictions.
+At a cutoff \(R_0<e\le E_1\) the resulting first moment, before
+the residual multiplier, is
+\[
+ X^{o(1)}(X/R_0+X/\sqrt z+E_1\sqrt X).
+\]
+Indeed the bound on a conductor dyad \(E\) and factor dyad
+\(A_1 A_2\asymp X\) is
+\(X^{o(1)}E^{-1}((A_1+E^2)(A_2+E^2)A_1 A_2)^{1/2}\).
+The order and product completions work for each subinterval, which
+allows the indicated partial summation.
+
+For the prime arm use a fixed Heath--Brown identity of order at least
+four. In each factor box put the smallest accepted size at \(X^{.067}\).
+A first product crossing this size and its complement are both
+admissible if the factors are small. If the largest factor is used
+alone and its complement is smaller than \(X^{.067}\), the largest
+has a free coefficient \(1\) or \(\log\), since it exceeds the
+square-root scale. The two-group estimate thus replaces \(z\) by
+\(X^{.067+o(1)}\). In the free long-factor case retain its actual
+short interval and expand the \(\ell\)-unit restriction by divisors.
+P\'olya--Vinogradov with partial summation in the long factor costs
+\(e^{1/2}(\log X)^{O(1)}(1+|\alpha|H)\) times \(\tau(\ell)\)
+per short factor. The length-to-location ratio remains \(O(H/X)\)
+after imposing any of those divisibilities. The high-conductor
+summation is bounded by
+\(X^{.067+o(1)}E_1^{3/2}(1+|\alpha|H)\).
+Prime powers and removing the external prime logarithm cause the
+same small errors as in \cite[Section 2]{short}.
+
+In the entire slow range, the residual multiplier and the coefficient
+one-norm together cost at most \(X^{.00665}\).
+The terms \(X/R_0\) and \(X/\sqrt{X^{.067}}\) now have exponents at most
+\(.97265\) and \(.97315\); the free long-factor bound is much smaller.
+The last term \(E_1\sqrt X\) has exponent at most \(.97345\)
+for \(E_1=X^{.4668}\). This proves \eqref{eq:v294-slow-remainder}.
+On a dyadic frequency band use the sharper cost
+\(O(\sqrt B(1+B H^2/(XP)))\). The same calculation gives
+\eqref{eq:v294-adaptive-conductor}.
+\end{proof}
+
+\section{A true full-level consequence for masks with few jumps}
+
+\begin{corollary}\label{cor:v294-jump-mask}
+Fix \(0<\epsilon<.0006\). Let \(w\) be any \(P\)-periodic function on
+the integers with \(|w|\le1\) and at most \(X^{.0006-\epsilon}\) jumps
+on the cyclic period. Let \(\mu\) be its exact odd-residue mean.
+Each original signed arm has discrepancy
+\(\T_f(w-\mu)\ll_A H(\log X)^{-A}\) for every fixed \(A>0\).
+The physical arguments of the tests on the switches are \(N-n\).
+In particular this covers any bounded test of both true top words
+whose length is at most \((.0006-\epsilon)\log_2X-O(1)\),
+including their entering borrow. For \(w\ge0\) with
+\(\mu\gg(\log X)^{-C}\), the positive v293 bracket gives
+\(\gg_C H\mu/(\ph(W)(\log X)^2)\) weighted \(p+P_2\) representations.
+\end{corollary}
+
+\begin{proof}
+Convolve \(w\) on the actual integer period with the positive discrete
+Fej\'er kernel of degree \(M=\lfloor X^{.0006-\epsilon/2}\rfloor\).
+If \(w\) has \(J_0\) jumps, the squared normalized translation
+difference by \(s\) is at most
+\(4\min(1,J_0\|s/P\|)\).
+The Fej\'er bounds \(K_M(t)\ll\min(M+1,((M+1)\|t\|^2)^{-1})\)
+then give a squared approximation error
+\(O(J_0\log(2M)/M)\).
+The actual interval contains \(H/P\gg X^{.0135}\) periods up to
+a bounded endpoint loss, so the normalized squared error stays
+power-small. On every point of either arm, the original outer
+coefficient is bounded by a fixed divisor power of \(N-n\),
+which is \(X^{o(1)}\) in the bulk. Cauchy--Schwarz pays the replacement.
+
+The smoothed function has coefficient two-norm at most one.
+Its nonzero modes are all slow. Their residual multiplicative
+variation is bounded, since \(M H^2/(XP)=o(1)\).
+The high-conductor factor \(WD\sqrt X=X^{.9732+o(1)}\)
+now pays the coefficient one-norm \(O(\sqrt M)\).
+Its exponent is \(.9735-\epsilon/4\). Theorem
+\ref{thm:v294-slow-reduction} with the band bound, or its proof with
+\(E_1=WD\), pays all remaining modes.
+The zero coefficient is the discrete mean of \(w\),
+which differs from the odd mean by \(O((J_0+1)/P)\)
+by alternating sums on the constant pieces.
+For the double top words there are only two grids, at a distance
+of \(N+1\) from each other after reflection, and their spacings
+are \(2^j\) where \(j\) is the start of the word. The entering
+borrow adds only endpoints on these same grids.
+Thus \(J_0\le2P/2^j+O(1)\). The signed Chen bracket
+\cite[Section 4]{short} applies to its actual nonnegative test.
+\end{proof}
+
+\begin{corollary}\label{cor:v294-joint-upper-marks}
+The conclusion of Theorem 1 in \cite{short} also holds with an
+arbitrary true top word of length \(\xi\log_2X+O(1)\), ending at
+the same \(v=\lfloor .960\log_2X\rfloor\), on each of the two legs.
+Here \(\xi>0\) can depend on the fixed memory, dimension and reward
+bound of the lower block. A bounded test may depend jointly on that
+whole upper word, its entering borrow, the lower score and the
+finite record of \cite{short}. In particular one may place additional
+arbitrary fixed-memory rewards on the top word.
+\end{corollary}
+
+\begin{proof}
+Keep the original lower block from \(.020\) to \(.945\) and its
+macroblock proof of \cite[Section 4]{short}. Fix the finite boundary
+record and a site of the lower score vector, whose indicator is
+inserted by Fourier inversion. The additional mark for that record
+and site is a bounded function of the true two top words.
+It has \(O(X^\xi)\) jumps in the integer period, including the
+entering borrow. Reading a fixed number of preceding bits changes
+the jump bound by a fixed constant. Discrete summation by parts
+on its jump measure gives
+\(\|\widehat M\|_1\ll X^\xi\log(2P)\), since for nonzero \(k\) one
+divides the jump coefficient by \(1-\e^{-2\pi i k/P}\).
+Extra fixed upper flags still cost only a logarithmic Fourier power.
+
+In a contracting lower block the upper mark can therefore be
+inserted as a sum of external real twists and absorbed by choosing
+\(\xi\) smaller than the finitely many fixed lower-collar savings in
+\cite[Section 4]{short}. The same insertion gives a power-small
+periodic model mean on this branch.
+In the small-mass branch its multiplication costs
+\(X^\xi(\log X)^{O(1)}\) in physical Fourier one-norm.
+Take \(\xi\) and the lower-block Fourier budget small enough that
+the total stays within the combined slow and regular input of
+\cite[Sections 2--3]{short}. The product still has
+\(O(P/2^u+X^\xi)\) actual jumps, with
+\(u=\lceil .020\log_2 X\rceil\). Use the same discrete Fej\'er
+approximation at degree \(2^{v-u}X^{\epsilon'}\) and the same
+true harmonic cutoffs. Replacing the mean by its odd version
+costs \(O(2^{-u}+X^\xi/P)\), by alternating sums on the constant
+pieces. Summing over the polynomial number of lower score sites
+and finitely many boundary records keeps the arbitrary logarithmic
+saving and the same positive bracket.
+\end{proof}
+
+\section{A signed two-copy remainder at large conductor}
+
+\begin{proposition}\label{prop:v294-signed-energy-remainder}
+For an integer \(B\le K\), put
+\[
+ C^{(B)}(n)=\sum_{e>E_B}C_e(n),\qquad
+ S_B(k)=\sum_{n\in J_f} f(n) C^{(B)}(n)\e^{2\pi i kn/P}.
+\]
+Here \(E_B\) can be \eqref{eq:v294-adaptive-conductor} or \(X^{.4668}\).
+The sharp interval in \(n\) is part of the definition.
+Fix \(0<\epsilon_1<.0002\), take \(B\ge X^{2\epsilon_1}\), and
+write \(m(n,n')\) for a nearest integer to \((n-n')/P\), with a
+fixed convention at ties. Put
+\[
+ L_B=X^{\epsilon_1}P/B,\qquad
+ M_0=(H/P)X^{-\epsilon_1},\qquad
+ \mathcal K_B(t)=\sum_{|k|\le4B}
+                \left(1-\frac{|k|}{4B+1}\right)\e^{2\pi i kt}.
+\]
+Then, for a fixed \(\sigma_1>0\), the positive energy
+\(\sum_{|k|\le4B}(1-|k|/(4B+1))|S_B(k)|^2\) differs by
+\(O(H^2 X^{-\sigma_1})\) from the signed sum
+\begin{equation}\label{eq:v294-reduced-energy}
+\begin{split}
+ \sum_{\substack{n,n'\in J_f\\ |m(n,n')|>M_0\\
+             |n-n'-m(n,n')P|\le L_B}}
+   f(n)f(n')\mathcal K_B((n-n')/P)
+   \sum_{\substack{e,e'>E_B\\(e,e')\le B X^{\epsilon_1}}}
+                   C_e(n)\overline{C_{e'}(n')}.
+\end{split}
+\end{equation}
+All modulus, interval and prime-product conditions in the weights
+remain those of \eqref{eq:v294-conductor-projection}.
+A power-saving bound for \eqref{eq:v294-reduced-energy}, on the remaining
+dyadic bands in each arm, suffices for the entire slow comparison
+with coefficient two-norm at most one.
+\end{proposition}
+
+\begin{proof}
+On units the primitive character identity is
+\[
+ \sum_{\chi\bmod e}^{*}\chi(n)\overline{\chi(C_d)}
+   =\sum_{a\mid e}\mu(e/a)\ph(a)\boldsymbol{1}_{n\equiv C_d\ (a)} .
+\]
+It follows by inclusion-exclusion from full character orthogonality.
+In particular, when \(e>1\) this equation keeps the principal
+subtractions on the right. We only use the corresponding absolute
+bounds when deleting the indicated parts of the square.
+Over \(n\in J_f\), counting each progression yields
+\begin{equation}\label{eq:v294-projection-norms}
+ \sum_{n\in J_f}|C_e(n)|\ll X^{o(1)}(H/e+1),
+ \qquad \sum_e |C_e(n)|\ll X^{o(1)}\quad(n\in J_f).
+\end{equation}
+For the first estimate use the harmonic lift and
+\(\sum_{a\mid e}\ph(a)=e\). For the second, sum over \(e\mid Wd\);
+this adds at most another divisor power. Write \(a=a_W a_0\) with
+\(a_W\mid W\), \(a_0\mid d\). The congruence requires \(a_0\mid N-n\).
+The harmonic \(d\)-sum over \(a_0\mid d\) is
+\(O(\tau(a_0)^{O(1)}(\log X)^{O(1)}/\ph(a_0))\), which cancels
+the factor \(\ph(a_0)\). The remaining sum is divisor bounded at
+\(N-n\ne0\), giving the second estimate.
+
+Expanding the energy first in \(e,e'\) and applying the first bound
+in \eqref{eq:v294-projection-norms}, the part with
+\((e,e')>B X^{\epsilon_1}\) has absolute value at most
+\[
+ H^2 X^{o(1)} B
+       \sum_{\substack{e,e'\le WD\\(e,e')>B X^{\epsilon_1}}}\frac1{ee'}
+   \ll H^2 X^{-\epsilon_1+o(1)} .
+\]
+The last step sums \(a^{-2}(\log X)^2\) over the common divisors
+\(a>B X^{\epsilon_1}\). In particular the primitive-conductor
+diagonal is paid in this part.
+
+For the other pairs use the second pointwise bound in
+\eqref{eq:v294-projection-norms}. A single integer period-lag \(m\)
+costs \(O(H P X^{o(1)})\) in the positive envelope, because
+\(\sum_{|\Delta-mP|\le P/2}\mathcal K_B(\Delta/P)=O(P+B)\)
+and \(B\ll P\). Summing over the excluded lags
+\(|m|\le M_0\) gives \(O(H^2 X^{-\epsilon_1+o(1)}+HP X^{o(1)})\).
+On each remaining lag the tail \(|\Delta-mP|>L_B\) costs only
+\(O(P X^{-\epsilon_1})\) per starting point, by the inverse
+square Fej\'er bound. There are \(O(H/P+1)\) lags.
+These deletions prove \eqref{eq:v294-reduced-energy}.
+Its asserted sufficiency follows from the lower bound
+\(1-|k|/(4B+1)\ge1/2\) for \(|k|\le2B\) and Cauchy--Schwarz
+in the actual Fourier coefficients of the test.
+When \(B<X^{2\epsilon_1}\), ordinary first moments already pay
+all conductors by \eqref{eq:v294-adaptive-conductor} with a
+sufficiently small \(\epsilon\).
+\end{proof}
+
+\paragraph{An exact transfer interface above \(.94690\).}
+For a fixed \(\nu>\omega_*\), any bounded function of the two
+true words in \([\lfloor\nu\log_2X\rfloor,v)\), with their
+entering borrow, has \(O(X^{.960-\nu})\) jumps.
+A discrete Fej\'er cutoff at
+\(X^{.960-\nu+\eta}\) for \(0<\eta<\nu-\omega_*\) approximates
+the original mask with power-small normalized error and coefficient
+two-norm at most one. All its nonzero frequencies are slow.
+A uniform power-saving bound for \eqref{eq:v294-reduced-energy}
+therefore gives the full signed comparison for this entire family
+on every original arm. This preserves the exact odd mean and the
+positive Chen bracket for masks of polylogarithmic mass.
+For joint tests with lower rewards or with active positions
+in \([.945,.94690]\), the regular-mode comparison must also be paid
+at the larger Fourier mass, or replaced by another argument.
+
+\section{A memory-one slow-spectrum obstruction}
+
+\begin{theorem}\label{thm:v294-flat-slow-spectrum}
+Take \(j=\lceil .9471\log_2X\rceil\), \(T=2^j\),
+\(Q=P/T\), and let \(D_{11}(m)\) count adjacent \(11\)'s in the
+length-\(\log_2Q\) binary expansion of \(m\bmod Q\).
+Then
+\[
+ w(x)=(-1)^{D_{11}(\lfloor x/T\rfloor)}
+\]
+is a genuine memory-one reward on the prime-side top word
+and is admissible for any fixed larger memory.
+Let \(\widehat w(k)\) be its normalized Fourier coefficients on
+the integer period \(P\), and \(S=\{k:0<|k|\le Q/2\}\), taking one
+of the two endpoint representatives. For large \(X\),
+\[
+ S\subset \{0<|k|\le K\},\qquad
+ \sum_{k\in S}|\widehat w(k)|^2\gg 1,\qquad
+ \max_{k\in S}|\widehat w(k)|\ll Q^{-1/2},\qquad
+ \sum_{k\in S}|\widehat w(k)|\gg Q^{1/2}.
+\]
+The same estimates hold on the true odd period and for the reflected
+test. The sign on the high word has interval discrepancy
+\(O(\sqrt L)\) on every interval of \(L\) word integers in a period.
+In particular, a decomposition with a slow part of Fourier one-norm
+\(o(Q^{1/2})\) and a part supported on the other harmonics has
+a positive normalized \(L^2\) approximation error.
+\end{theorem}
+
+\begin{proof}
+Let \(P_s(z),Q_s(z)\) be the two generating polynomials for signs on
+\(s\) bits, with incoming more significant bit \(0\) and \(1\),
+respectively. Reading the internal adjacent pairs in either direction
+gives the same score. From the leading bit,
+\[
+ P_0=Q_0=1,\qquad
+ P_{s+1}=P_s+z^{2^s}Q_s,\qquad
+ Q_{s+1}=P_s-z^{2^s}Q_s.
+\]
+These are the classical polynomials of \cite{rudin}.
+On the unit circle their squared moduli sum to \(2^{s+1}\).
+Thus for the sign \(f(m)=(-1)^{D_{11}(m)}\) on \(Q=2^s\) words,
+\(\|\widehat f\|_\infty\le\sqrt{2/Q}\) and
+\(\sum_{\ell\bmod Q}|\widehat f(\ell)|^2=1\).
+Any full dyadic interval of \(2^t\) word integers corresponds to
+a fixed high prefix followed by \(t\) free bits, so its sum is
+\(\pm P_t(1)\) or \(\pm Q_t(1)\).
+The dyadic decomposition of an arbitrary interval uses at most
+two intervals at each size. Summing the resulting geometric series
+gives \(O(\sqrt L)\).
+
+For the physical population of the word,
+\[
+ \widehat w(k)=\widehat f(k\bmod Q)\frac1T
+                  \sum_{0\le a<T}\e^{-2\pi i ka/P}.
+\]
+On the central representatives \(|k|\le Q/2\), the last modulus is
+between \(2/\pi\) and one by the sine formula.
+Except for the \(k=0\) term of size \(O(Q^{-1/2})\), these first
+representatives see all the discrete word energy.
+On the odd population the corresponding factor is
+\(\e^{-2\pi i k/P}(2/T)\sum_{0\le a<T/2}\e^{-2\pi i(2ka)/P}\);
+it has the same lower bound there. The odd part of \(W\) is coprime
+to the period, so the same exact population is obtained when the
+fixed strict class is taken over their common period. Reflection
+only reverses \(k\) and multiplies by a unit.
+Here \(Q=X^{.0129+o(1)}\), and \(K\asymp X^{.0131}\).
+The coefficient one-norm bound from below follows by dividing the
+positive energy by the coefficient maximum.
+
+For an arbitrary proposed replacement \(g\) on slow frequencies,
+\(\big|\langle\widehat w,\widehat g\rangle_{S}\big|
+\le \|\widehat w\|_{\ell^\infty(S)}\|\widehat g\|_{\ell^1(S)}\).
+If the latter one-norm is \(o(Q^{1/2})\), the inner product is \(o(1)\),
+and the squared distance on \(S\) is bounded below.
+This argument also shows that removing \(o(Q)\) slow frequencies
+cannot remove the positive energy.
+\end{proof}
+
+Theorem 1 of \cite{reciprocal} estimates the centered signed response
+to the sign in Theorem~\ref{thm:v294-flat-slow-spectrum} by
+\(O_A(H(\log X)^{-A})\) on each original arm. Its reciprocal
+translation has a strict margin at the fixed start \(.9471>2r-1=.947\).
+The sign uses memory one and a constant lower mask. More generally,
+that theorem allows bounded fixed-memory upper rewards and lower
+masks with branchwise shifted Fourier one-norm \(X^{o(1)}\), including
+any fixed polynomial in \(\log X\). The one-norm obstruction above
+concerns the slow Fourier approximation. The large-conductor
+interface \eqref{eq:v294-reduced-energy} remains relevant to general
+upper-cell masks and unrestricted joint lower-layer rewards.
+The residue model uses the shorter v293 theorem \cite{short}
+and the actual switch geometry in \cite{curvature}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{short} Article IV research record,
+\emph{Shorter physical windows in the signed Chen sieve}, v293.
+\bibitem{curvature} Article IV research record,
+\emph{Short Chen switches at the curvature scale}, v293.
+\bibitem{reciprocal} Z. Shen, \emph{Reciprocal translation on short
+Chen sieve rows}, Article IV research record, v294.
+\bibitem{mont} H. L. Montgomery, Zeros of \(L\)-functions,
+Invent. Math. \textbf{8} (1969), 346--354.
+\href{https://www.mathnet.ru/eng/mat564}{Full translated original}.
+\bibitem{tz} J. Thorner and A. Zaman,
+\emph{Refinements to the prime number theorem for arithmetic
+progressions}, \href{https://arxiv.org/abs/2108.10878}{arXiv:2108.10878}.
+\bibitem{rudin} W. Rudin, Some theorems on Fourier coefficients,
+Proc. Amer. Math. Soc. \textbf{10} (1959), 855--859.
+\href{https://doi.org/10.1090/S0002-9939-1959-0116184-5}{DOI}.
+\end{thebibliography}
+\end{document}

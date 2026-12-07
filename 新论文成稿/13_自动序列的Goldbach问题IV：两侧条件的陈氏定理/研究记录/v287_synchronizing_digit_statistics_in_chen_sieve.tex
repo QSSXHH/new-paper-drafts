@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\title{Local digit statistics and synchronizing automata in Chen's sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer fixed polynomial moments of nonlinear digit statistics
+on both summands of a Chen representation to the true periodic
+integer model. The observables can read \(o(\log N)\) consecutive
+digits at each position, and the bases may share arbitrary factors.
+For bounded rewards of a synchronizing digit automaton, a
+\(C\log\log N\)-digit approximation also controls the original
+uncut state histories. Both ordered switches and the prime arm
+retain their signed sieve coefficients at level \(N^{.477}\).
+The moment comparisons give lower bounds for fixed positive
+windows of the exact model. In particular one can jointly control
+adjacent-digit counts and occupancies of automata with unbounded
+memory across blocks of \(.940\log_q N+O(1)\) positions in a
+physical interval of length \(\asymp N^{.986}\).
+\end{abstract}
+
+\section{Digit scores and arithmetic estimates}
+
+Put \(X=N\), with \(N\) even, \(L=\log X\), and
+\(\e(t)=\exp(2\pi i t)\). Fix \(0<c<1/2\), a modulus \(W\)
+divisible by \(6\), and a strict class \(b_0\bmod W\) with
+\((b_0(N-b_0),W)=1\).
+Let \(J\subset[cX,(1-c)X]\) be a physical interval with
+\(|J|\asymp H=X^r\). Use fixed exponents and margins
+\begin{equation}\label{eq:band}
+ .977<r\le1,\qquad 0<\delta<(r-.977)/2,\qquad
+ 18\delta<a<b<2r-1-8\delta.
+\end{equation}
+For digit statistics choose a fixed number of coordinates.
+Coordinate \(i\) has fixed integer base \(q_i\ge2\), sign
+\(\varepsilon_i\in\{-1,1\}\), integer offset \(A_i\), and
+digit interval \(I_i=[u_i,v_i)\cap\Z\) of length
+\(\ell_i\ge1\), with
+\begin{equation}\label{eq:depth}
+ q_i^{u_i}\ge X^a,\qquad q_i^{v_i}\le X^b.
+\end{equation}
+The digit of \(y\in\Z\) at position \(j\) is
+\(d_{q,j}(y)=\lfloor y/q^j\rfloor\bmod q\) in
+\(\{0,\ldots,q-1\}\). In particular, \(y=x\) and \(y=N-x\)
+give the ordinary digits with their true carries.
+
+We allow either of the following bounded real rewards \(U_{i,j}(x)\)
+at every \(j\in I_i\). The absolute bound \(B_0\) is fixed.
+\begin{enumerate}
+\item A table reads a contiguous word of length at most \(h_X\)
+containing the position \(j\) in \(\varepsilon_i x+A_i\), with a
+prescribed \(h_X=o(L)\). The table and word may vary with \(i,j,X\).
+Positions have nonnegative indices.
+\item A fixed deterministic finite-state digit automaton has a word
+that sends all states to one state. The reward is a bounded function
+of the entering state and the digit \(j\). In particular it can
+read the state immediately after the transition.
+The reward may vary with \(j,X\). A read towards higher indices starts
+at position zero in a fixed initial state. A read towards lower
+indices uses a fixed padded word length \(M_i\ge v_i\) and a fixed
+initial state. The length \(M_i\) may vary with \(X\).
+\end{enumerate}
+In the second case the word of length \(M_i\) is read modulo
+\(q_i^{M_i}\). For the first case let the individual period
+correspond to the highest digit read by any of its rewards.
+For the second use \(q_i^{v_i}\) or \(q_i^{M_i}\), according to
+the direction. Let \(P_X\) denote the least common multiple of these
+individual periods. Use uniform \(x\bmod P_X\) for the finite model.
+Set
+\begin{equation}\label{eq:score}
+ Z_i(x)=\frac1{s_i}\sum_{j\in I_i}
+     \left(U_{i,j}(x)-\E_{P_X}U_{i,j}\right),
+                    \qquad s_i\ge\sqrt{\ell_i}.
+\end{equation}
+Write \(\pi_X\) for the joint law of \(Z(x)\) in this model, which
+retains all correlations due to shared factors and reflections.
+The upper bound on rewards gives \(\|Z\|_\infty\ll\sqrt L\).
+
+As in \cite[\S\S2--3]{Waves}, let
+\[
+ D=X^{.477},\quad z=X^{2/21},\quad Y=X^{.310},\quad w_*=X^{.245}.
+\]
+The three \(f\)'s are the prime indicator and the indicators
+of ordered prime products \(n=p_1p_2p_3<X\) in the two regions
+\[
+ {\cal R}_2:\ z\le p_1<Y\le p_2\le p_3,\qquad
+ {\cal R}'_2:\ Y\le p_1\le p_2\le p_3.
+\]
+Use the intervals \(J_f=J,N-J,N-J\) and strict residues
+\(b_f=b_0,N-b_0,N-b_0\bmod W\), respectively. Write \(Z^f(n)=Z(n)\)
+on the prime arm and \(Z^f(n)=Z(N-n)\) on either switch.
+The signed coefficients \(\lambda(d)\) are supported on squarefree
+\(d\le D\) coprime to \(WN\). At every split \(UV=D\) they admit
+\[
+ \lambda(d)=\sum_{\substack{uv=d,\ (u,v)=1\\u\le U,\ v\le V}}
+            \gamma(u,v),\qquad |\gamma(u,v)|\le\tau(uv)
+\]
+when \(U\ge Y\) on the prime arm and \(U\ge1\) on the switches.
+As in the cited arithmetic input one may use fixed finite sums of
+these coefficients. The prime-arm convention includes the marked
+half-sum, with its marked prime in the outer factor.
+
+\begin{theorem}[Signed transfer of moments]\label{th:transfer}
+For each fixed real polynomial \(F\) of the tested scores, every
+allowed coefficient \(\lambda\), and each of the three arms,
+\begin{equation}\label{eq:transfer}
+ \left|\sum_d\lambda(d)
+       \sum_{\substack{n\in J_f,\ n\equiv N\ (d)\\n\equiv b_f\ (W)}}
+         f(n)\left(F(Z^f(n))-\int F\,\dd\pi_X\right)\right|
+                     \ll_A H L^{-A}\qquad(A>0).
+\end{equation}
+The estimates are uniform in strict classes, offsets, windows,
+table values, and reward functions under the fixed bounds above.
+The threshold may be ineffective.
+\end{theorem}
+
+For the positivity statement let
+\[
+ V_N(z)=\prod_{\substack{p<z,\ p\ {\rm prime}\\p\nmid WN}}
+                 \left(1-\frac1{p-1}\right),\qquad
+ B_N=\frac{V_N(z)}{\ph(W)}\int_J\frac{\dd t}{\log t}.
+\]
+Thus \(B_N\gg H/(\ph(W)L^2)\). Form the positive measure
+\begin{equation}\label{eq:chenmeasure}
+ \nu_X=\frac1{B_N}
+ \sum_{\substack{p\in J,\ p\ {\rm prime},\ p\equiv b_0\ (W)\\
+                  p\nmid N,\ \Omega(N-p)\le2\\
+                  \text{all prime factors of }N-p\text{ are }\ge z}}
+                       \delta_{Z(p)} .
+\end{equation}
+Here \(\Omega\) counts prime factors with multiplicity.
+
+\begin{theorem}[Positive windows]\label{th:positive}
+Suppose the model satisfies
+\(\int\exp(\eta_0\|z'\|^2)\,\dd\pi_X(z')\ll1\)
+with fixed \(\eta_0>0\).
+There are uniform constants \(c_1,C_1>0\) such that for each fixed
+nonnegative continuous compactly supported \(\psi\),
+\begin{equation}\label{eq:positive}
+      c_1\int\psi\,\dd\pi_X-o(1)
+       \ \le\ \int\psi\,\dd\nu_X\
+       \le\ C_1\int\psi\,\dd\pi_X+o(1).
+\end{equation}
+In particular a fixed window of uniformly positive model mass
+under a continuous minorant yields \(\gg H/(\ph(W)L^2)\)
+true Chen representations. The exponential-moment hypothesis holds
+for bounded window width \(h_X\) in case 1 and for all the
+synchronizing occupancies in case 2 at \(s_i=\sqrt{\ell_i}\).
+For arbitrary \(h_X=o(L)\) in case 1 it holds with
+\(s_i=\sqrt{\ell_i h_X}\).
+\end{theorem}
+
+\section{Separation with subpower numerators}
+
+In the argument below the orders of the polynomial moments are
+fixed, while the degree of an individual Fourier approximation
+can exceed every power of \(\log X\). The following version of the
+rational separation in \cite[Lemma~2]{Moments} handles this.
+
+\begin{lemma}\label{lem:separation}
+Fix a set of primes \(S\), an integer \(m\ge1\), and \(\beta,\eta>0\).
+There is \(e_m>0\) such that, for all sufficiently large \(X\),
+if \(P_i\le X^\beta\) is a positive integer supported on \(S\)
+and \(k_i\in\Z\)
+with \(|k_i|\le X^{e_m}\) for \(1\le i\le m\), then
+\[
+           \theta=\sum_i k_i/P_i\ne0
+                 \quad\Longrightarrow\quad
+           |\theta|\ge X^{-\beta-\eta}.
+\]
+\end{lemma}
+
+\begin{proof}
+The induction is for sums of at most \(m\) nonzero terms.
+The one-term case follows immediately. Choose \(e_m\le1\),
+\(m e_m\le\eta/4\) and \(2e_m\) no larger than the
+\((m-1,\eta/2)\) allowance. This already handles shorter sums.
+Put \(y_i=k_i/P_i\), and scale to a primitive integral vector \(w\).
+Its height satisfies \(H(w)\le X^{m\beta+e_m}\).
+The \(S\)-free part of \(w_i\) is at most \(|k_i|\), since we clear
+denominators by an \(S\)-integer and then divide by the gcd.
+At the \(S\)-adic places use the coordinate forms.
+At infinity replace a largest coordinate form by the sum of
+all coordinates. The product of absolute values of all these
+forms is at most
+\[
+ X^{m e_m}\frac{|\theta|}{\max_i|y_i|}.
+\]
+If \(0<|\theta|<X^{-\beta-\eta}\), the product is at most
+\(X^{-3\eta/4}\), hence less than \(H(w)^{-\kappa}\) for a fixed
+\(\kappa>0\). The form systems comprise a fixed finite list.
+The \(S\)-adic subspace theorem \cite{Schlickewei} places \(w\)
+in a finite union of proper rational subspaces. On each one
+eliminate a coordinate using a fixed integral equation
+\(\sum_i c_i y_i=0\) with some \(c_j\ne0\).
+A fixed nonzero multiple of \(\theta\) then has at most \(m-1\)
+terms with the same denominators and numerators \(O(X^{e_m})\).
+For large \(X\) the induction hypothesis applies to this sum at
+\(\eta/2\), contradicting \(0<|\theta|<X^{-\beta-\eta}\).
+\end{proof}
+
+\section{Physical digit approximations}
+
+We first work with the table rewards. More generally, let an individual
+reward be a bounded step function of \((\varepsilon_i x+A_i)/P'\)
+on the unit circle. Suppose its step endpoints lie on the
+\(1/P'\)-grid, \(X^a\le P'\le X^{b+o(1)}\) is a power of its base,
+and the number of boundaries is at most \(Q_*^{h_X}\), where
+\(Q_*\) bounds the fixed bases.
+A table of a contiguous digit word has these properties.
+The period runs to one position past the highest digit in the word,
+and the step count is at most the number of words.
+The upper end of a word may exceed the anchor by at most \(h_X\).
+
+Choose \(R=\lceil Q_*^{2h_X} L^B\rceil=X^{o(1)}\) with \(B\)
+as large as needed. Convolve the bounded step function with the
+degree-\(R\) Fej\'er kernel. For a real translation \(t\bmod1\)
+the proportion of grid points whose values change is
+\(O(Q_*^{h_X}(\|t\|_{\R/\Z}+1/P'))\).
+The first absolute moment of the kernel is \(O(\log(2R)/R)\).
+By averaging the displacement bound, and using boundedness to
+pass from mean absolute to mean square error, we get
+\begin{equation}\label{eq:grid}
+ \frac1{P'}\sum_{x\bmod P'}
+       |U(x)-\widetilde U(x)|^2
+       \ll Q_*^{h_X}\left(\frac{\log(2R)}R+\frac1{P'}\right).
+\end{equation}
+The same estimate holds after any integer offset or reflection,
+which permutes the grid. Taking whole periods to cover \(J_f\)
+makes the right-hand bound valid for the sum on \(J_f\)
+after multiplication by \(O(H)\). Here \(P'\ll H\) by
+\eqref{eq:band}.
+
+In forming \(\widetilde Z_i\) keep the exact centering constants
+of \eqref{eq:score}. Summing the square-root errors by the
+triangle inequality costs at most \(O(\sqrt L)\) in each
+coordinate, since \(\ell_i/s_i\le\sqrt{\ell_i}\).
+For a fixed polynomial the difference
+\(F(Z)-F(\widetilde Z)\) is bounded by a fixed power of \(L\)
+times \(\|Z-\widetilde Z\|\) on the common cube of side \(O(\sqrt L)\).
+The same square-mean comparison holds in the full periodic model,
+because each approximating period divides its period.
+In the physical arithmetic sum the total absolute coefficient
+at \(n\) is \(O(\tau(N-n)^C)\) for some fixed \(C\).
+Shiu's short-interval bound \cite{Shiu} gives
+\[
+             \sum_{n\in J_f}\tau(N-n)^{2C}\ll H L^{C'}
+\]
+with fixed \(C'\). It applies on the bulk interval \(N-J_f\)
+to the nonnegative multiplicative function \(\tau^{2C}\).
+The ordered products and the prime indicator are bounded by one.
+Cauchy--Schwarz and \eqref{eq:grid} therefore discard the
+approximation error for the polynomial at cost \(O_A(H L^{-A})\).
+One can take \(B\) arbitrarily large for fixed \(F,A\).
+The unweighted grid comparison pays the error in the exact model
+mean even after the total divisor weight \(O(HL^{C'})\).
+
+Expand \(F(\widetilde Z)\) into real frequencies.
+The sum of absolute Fourier coefficients is \(X^{o(1)}\):
+each approximant has at most \(2R+1\) terms, \(O(L)\)
+digit positions occur, and the degree of \(F\) is fixed.
+Every frequency involves a bounded number of \(k/P'\)'s
+with \(|k|\le R\), and hence is at most \(X^{-a+o(1)}\)
+in absolute value. The union of the prime factors of the
+bases is fixed. By Lemma~\ref{lem:separation}, for every fixed
+\(\eta>0\) its nonzero frequencies are at least \(X^{-b-\eta}\)
+in absolute value for all large \(X\).
+Take \(\eta\) smaller than the fixed spare margin in \eqref{eq:band}.
+The zero-frequency coefficient is exactly the full periodic mean
+of \(F(\widetilde Z)\), since a nonzero retained frequency has
+absolute value less than one and its denominator divides that
+period.
+The true signed wave bound of \cite[Proposition~2.1]{Waves}
+is \(O(HX^{-\delta+o(1)})\) for each nonzero term.
+This estimate permits the signs and phase factors introduced by
+reflection to \(N-n\) and arbitrary integer offsets.
+After the subpower Fourier cost and the approximation errors we
+obtain \eqref{eq:transfer}.
+
+\section{Retaining the exact automaton state}
+
+Fix a synchronizing word \(w_0\) of length \(m_0\) for the
+automaton in question, in its reading order.
+To evaluate the reward at \(j\), start from any one fixed state
+and read only its latest \(h\) digits, including the current
+digit. If fewer digits have been read, read the whole available
+prefix from the actual initial state.
+When the retained digits before the current one contain \(w_0\),
+this gives the same entering state as reading the full input.
+An exception is contained in the set of words avoiding \(w_0\)
+at each of the \(\lfloor(h-1)/m_0\rfloor\) disjoint prior locations.
+Its fraction among
+uniform words is at most
+\begin{equation}\label{eq:reset}
+             \left(1-q_i^{-m_0}\right)^{\lfloor(h-1)/m_0\rfloor}.
+\end{equation}
+The counting event has a period no greater than \(q_i^{v_i+h}\),
+even when the entire padded input has a larger period.
+With \(h=\lceil C_2\log L\rceil\), every such period is
+\(X^{b+o(1)}\ll H\). Whole periods cover the actual intervals,
+so on each true arithmetic arm the union of these exceptions
+contains \(O(H L\exp(-c_2h))\) integers for some \(c_2>0\).
+Its model probability is \(O(L\exp(-c_2h))\).
+
+The exact and truncated scores keep the same centering and are
+bounded by \(O(\sqrt L)\). For any fixed polynomial their
+difference is supported on this exceptional set and is bounded
+by a fixed power of \(L\).
+Shiu's estimate and Cauchy--Schwarz again pay the signed
+divisor weight there. Choose \(C_2\) large in terms of \(F,A\)
+to pay any requested logarithmic error, in the physical
+sums and in the period mean. The truncated observables are
+bounded tables on \(O(\log L)\) consecutive digits, already covered.
+The parameter \(C_2\) is part of the comparison proof and the
+statistics in \eqref{eq:transfer} use the exact full states.
+
+For the canonical most-significant-digit read of \(x\) or \(N-x\)
+in the physical bulk, one can use a fixed padded reference length
+whose word contains the entire input. Every tested position is
+below the canonical start by more than \(h\) digits for large
+\(X\), by \(b<1\). Both inputs to the comparison have identical
+latest \(h\) digits at that position. The same exceptions
+\eqref{eq:reset} control the comparison, so canonical physical
+reads have the estimate with the padded reference model mean.
+They have the same window comparison as well, with the physical
+scores centered by that model.
+
+The synchronizing hypothesis gives a meaningful distinction
+between state rewards and arbitrary old histories. For example,
+over binary digits let \(0\) act as the identity and \(1\)
+flip the two states. Once there is at least one omitted iid
+digit, the true state is uniform even conditional on all
+retained digits. Choosing an initial state for a shorter
+suffix then makes a mistake with probability \(1/2\) for the
+state indicator. The exceptional-set estimate in this section
+uses the actual coalescence of the two states.
+
+\section{Fixed windows and concrete occupancies}
+
+For fixed \(F\), apply Theorem~\ref{th:transfer} with \(F^2\).
+The ordinary models and the positive sieve bracket of
+\cite[Proposition~3.1 and \S3]{Waves} use the same scalar
+\(\int F^2\,\dd\pi_X\) on the prime arm and both switched arms.
+The signed errors are \(o(B_N)\).
+The weight \(F^2\) is nonnegative, and its supremum is a fixed
+power of \(L\). The squareful and small-prime errors
+\(O((X/z+w_*)L^{O_F(1)})\) and the loss for \(p\mid N\)
+are \(o(B_N)\). The ordinary relative errors give absolute
+\(o(B_N)\) by the fixed moment bound on \(\pi_X\).
+The lower pointwise sieve comparison and the upper bound on
+the \(z\)-sifted prime set thus give
+\begin{equation}\label{eq:squares}
+ c_1\int F^2\,\dd\pi_X-o(1)
+       \le \int F^2\,\dd\nu_X
+       \le C_1\int F^2\,\dd\pi_X+o(1).
+\end{equation}
+Here \(B_N\) retains the local factor \(V_N(z)\).
+The true product regions, the marked prime placement, and the
+positive bracket are exactly those of the cited proof.
+
+To pass to a fixed \(\psi\), take any sequence and then a subsequence
+on which both positive measures converge weakly.
+The model has a uniform exponential moment.
+The arithmetic measures are tight by \eqref{eq:squares}
+with the constant and coordinate polynomials.
+All fixed polynomial moments pass to the two limits, by the
+higher-moment bounds in \eqref{eq:squares}. Applying the upper
+bound to monomial squares and using the power series for
+\(\exp(\eta\|z'\|^2)\) gives a finite exponential-square moment
+for the limit of \(\nu_X\) for some \(\eta>0\).
+Denote the sum of the two limit measures by \(\rho\).
+Polynomials are dense in \(L^2(\rho)\).
+Indeed, if \(g\in L^2(\rho)\) is orthogonal to all polynomials,
+then \(g\,\dd\rho\) has an entire Fourier transform, by
+Cauchy--Schwarz with the exponential-square moment.
+Its Taylor coefficients vanish by orthogonality. Uniqueness of the
+Fourier transform gives \(g=0\).
+Approximate the square root of \(\psi\) in this \(L^2\) space.
+The resulting polynomial squares converge to \(\psi\) in
+\(L^1(\rho)\), and \eqref{eq:squares} yields \eqref{eq:positive}
+on the subsequence. The countersequence argument gives the uniform
+\(o(1)\) assertion.
+
+For the requisite moment bounds in case 1, the digits of each
+coordinate's individual input are iid in the model, since
+\(\varepsilon_i x+A_i\) permutes its residue grid.
+Sort anchors into \(2h_X\) residue classes, within each of which
+the tested words are disjoint. Bounded centered rewards from one
+class therefore satisfy the usual exponential-moment bound for
+a sum of independent bounded variables. H\"older across the classes
+gives
+\[
+     \E_{P_X}\exp(t Z_i)\le
+           \exp\!\left(C t^2 \ell_i h_X/s_i^2\right).
+\]
+This yields a uniform exponential-square moment at the stated
+normalizations, first for each coordinate and then for the
+vector by H\"older in the fixed dimension.
+
+For case 2, feed the automaton the uniform digits in reading order.
+Couple any two initial states with the same future digits.
+Their rewards agree after the first synchronizing word.
+By \eqref{eq:reset} the expected time to agreement is uniformly
+bounded. Consequently the conditional expectations of the sum
+of any remaining rewards from two different states differ by
+\(O(1)\), uniformly in the horizon and position-dependent rewards.
+The entering state and the successive \(\ell_i\) digits define a
+Doob martingale for the sum of rewards. The entering state is
+independent of these next digits in the individual uniform model.
+The bounded current reward and the coupling give a uniform bound
+on every martingale increment, since a transition changes the
+expected future reward by \(O(1)\).
+The bounded-increment exponential-moment inequality thus gives
+\(\E_{P_X}\exp(t Z_i)\le\exp(Ct^2)\) when \(s_i=\sqrt{\ell_i}\).
+The vector again has a uniform exponential-square moment.
+This proves Theorem~\ref{th:positive}.
+
+On the prime arm alone, the choice \(\lambda(d)=\one_{d=1}\)
+and the ordinary interval estimate give equality of every fixed
+polynomial moment with that of \(\pi_X\), up to \(o(1)\).
+With the same exponential-moment hypothesis, the subsequence
+argument gives equality up to \(o(1)\) for each fixed continuous
+compactly supported test, using the normalized prime measure
+in \(J\) and the strict class.
+
+\begin{corollary}\label{cor:example}
+Fix any finite list of integer bases, possibly with shared factors.
+For each base use both \(x\) and \(N-x\) and take the digit block
+from depth \(.020\log_q X+O(1)\) to depth \(.960\log_q X+O(1)\)
+with \eqref{eq:depth}. In any bulk interval of length
+\(\asymp X^{.986}\), every sufficiently large even \(N\) has
+\(\gg H/(\ph(W)L^2)\) true Chen representations in the strict class
+for which the following counts simultaneously lie within
+\(R\sqrt{\ell_i}\) of their model means, for a fixed \(R\):
+\begin{enumerate}
+\item the number of adjacent pairs \(11\) ending at the tested
+digit positions,
+\item the time spent in state \(1\) by the automaton that flips
+its state on digit \(1\) and sends both states to \(0\) on every
+other digit.
+\end{enumerate}
+The time in state \(1\) uses the whole actual history of the
+automaton in the direction specified above.
+\end{corollary}
+
+\begin{proof}
+Use \(r=.986,\delta=.001,a=.020,b=.960\).
+The first band in \eqref{eq:band} is \((.018,.964)\).
+The adjacent-word table uses width two, and the second automaton
+has a one-digit synchronizing word. The exponential-moment
+bounds just proved and a union bound put uniformly positive
+model mass in a fixed compact box around zero, with a fixed
+continuous minorant. Apply \eqref{eq:positive}.
+\end{proof}
+
+Both examples fluctuate at square-root scale in the individual
+periodic models. For adjacent \(11\)'s, write \(p_q=1/q\).
+Their mean is \(\ell_i p_q^2\). Only neighbouring indicators
+overlap, giving variance
+\[
+             \ell_i(p_q^2+2p_q^3-3p_q^4)+O_q(1).
+\]
+For the state indicator, the stationary probability of state \(1\)
+is \(1/(q+1)\), and the two-state transition has other eigenvalue
+\(-1/q\). In particular
+\(\operatorname{Cov}(S_j,S_k)=(-1/q)^{k-j}\operatorname{Var}(S_j)\)
+for \(k\ge j\) in the reading order.
+The approach to stationarity is geometric from any initial state,
+so its occupation mean is \(\ell_i/(q+1)+O_q(1)\) and its
+variance is \(\ell_i q(q-1)/(q+1)^3+O_q(1)\).
+A run of arbitrarily many digit \(1\)'s remembers the state before
+the run, giving an example with no fixed literal memory length.
+
+\begin{corollary}[Above-mean counts on both summands]\label{cor:offcentre}
+Take a common binary digit block of length \(m\) within
+\eqref{eq:depth}, where \(m\to\infty\), and count its \(m-1\)
+internal adjacent \(11\)'s on each summand.
+For every fixed nonempty open rectangle \(U\subset\R^2\),
+there are \(\gg H/(\ph(W)L^2)\) true Chen representations
+whose two counts, centered by \((m-1)/4\) and divided by
+\(\sqrt m\), lie in \(U\).
+For example, one can take \(U\subset(0,\infty)^2\).
+\end{corollary}
+
+\begin{proof}
+Use the two-state automaton that records the previous bit and resets
+to the current bit at each transition. The reward is one exactly
+when both bits are one. This realizes the count as a
+synchronizing edge statistic with the first bit excluded as a
+reward position. The matched Gaussian law of
+\cite[Theorem~1]{SyncGauss} applies to its exact finite model.
+The covariance at the normalization in the statement has
+smallest eigenvalue at least \((m-2)/(16m)\) by
+\cite[Theorem~1 and \S1]{Variance}.
+Thus a continuous minorant of a closed box inside \(U\) has
+uniformly positive model expectation, and
+Theorem~\ref{th:positive} applies.
+\end{proof}
+
+More generally the joint Gaussian of \cite{SyncGauss} has
+independent blocks for distinct multiplicative dependence classes
+and uses the actual covariance within each class. Consequently
+one may use the repeated-word pairs in \cite[Theorem~2]{Variance}
+at once in multiplicatively independent bases, testing arbitrary
+fixed rectangles in their normalized counts. For example, count
+\(11\) in the same true windows on both legs of bases \(2,6,10,15\).
+For a general family of state rewards, exact covariances and any
+singular support are retained when verifying positive mass.
+The comparison here is for fixed tests on the physical scales
+in \eqref{eq:band}.
+
+The accompanying script
+\path{v287_synchronizing_digit_statistics_in_chen_sieve_replay.py}
+checks finite nonlinear word periods, both directions of state
+truncation, reset exceptions on physical reflected intervals,
+and the explicit occupancy fluctuations.
+
+\begin{thebibliography}{9}
+
+\bibitem{Schlickewei}
+H. P. Schlickewei, On linear forms with algebraic coefficients and
+diophantine equations, \emph{J. Number Theory} \textbf{9} (1977),
+381--392. \href{https://doi.org/10.1016/0022-314X(77)90073-7}{DOI}.
+
+\bibitem{Shiu}
+P. Shiu, A Brun--Titchmarsh theorem for multiplicative functions,
+\emph{J. Reine Angew. Math.} \textbf{313} (1980), 161--170.
+\href{https://doi.org/10.1515/crll.1980.313.161}{DOI}.
+
+\bibitem{Waves}
+Z. Shen, \emph{Chen representations with prescribed digit windows},
+Article IV research record, 2026.
+\path{chen_representations_with_digit_windows.tex}.
+
+\bibitem{Moments}
+Z. Shen, \emph{Long digit blocks on both summands of Chen representations},
+Article IV research record, v286, 2026.
+\path{v286_long_digit_blocks_in_chen_representations.tex}.
+
+\bibitem{SyncGauss}
+Z. Shen, \emph{Gaussian laws for reflected synchronizing automata},
+Article IV research record, v287, 2026.
+\path{v287_synchronizing_automata_and_reflected_gaussians.tex}.
+
+\bibitem{Variance}
+\emph{Uniform covariance for word counts under digital reflection},
+Article IV research record, v287, 2026.
+\path{v287_reflected_patterns_and_uniform_variance.tex}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{A uniform local limit for reflected binary word counts}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an arbitrary binary target we prove a two-dimensional lattice
+local limit for adjacent \(11\) counts on reflected summands.
+Four-bit path comparisons restrict the Fourier peaks to zero and
+one parity frequency. The parity contribution is negligible
+uniformly in the target, including targets with arbitrarily long
+constant stretches. Via a signed sieve comparison, the model yields
+true Chen representations with two prescribed integer word counts
+on a positive proportion of their middle digits. On a much
+longer block the prescribed counts can be met with bounded error.
+\end{abstract}
+
+\section{Integer model and result}
+
+Let \(t_0,\dots,t_{L-1}\) be an arbitrary binary word read from
+the low end. Let \(x_j\), \(0\le j<L\), be independent fair bits.
+An incoming borrow \(b_0\) has any law on \(\{0,1\}\), independent
+of the \(x_j\). Define the reflected bits and subsequent borrows by
+\begin{equation}\label{eq:sub}
+ w_j=t_j-x_j-b_j,\qquad y_j=w_j\bmod2,\qquad b_{j+1}=\mathbf
+ 1_{\{w_j<0\}} .
+\end{equation}
+Write
+\[
+ S=\left(\sum_{j=1}^{L-1}x_{j-1}x_j,\
+          \sum_{j=1}^{L-1}y_{j-1}y_j\right),\qquad
+ \mu=((L-1)/4,(L-1)/4),\qquad V=\Cov(S).
+\]
+Here \eqref{eq:sub} can be the restriction of actual subtraction
+\(N-x\) to any digit interval. Its initial borrow can incorporate
+arbitrary fixed lower bits. The end of the digit interval is
+unconditioned. Each individual digit stream is uniform on
+\(\{0,1\}^L\) by the digit bijection.
+
+For a positive definite matrix \(V\) let
+\[
+ g_V(z)=\frac{\exp(-z^{\mathsf T}V^{-1}z/2)}
+                    {2\pi\sqrt{\det V}}\qquad(z\in\R^2).
+\]
+
+\begin{theorem}\label{thm:local}
+For \(L\geq3\), the eigenvalues of \(V\) are between \(cL\)
+and \(CL\) for absolute positive constants. Uniformly in the
+target word, the incoming borrow law and \(k\in\Z^2\), as
+\(L\to\infty\),
+\[
+ \Prob(S=k)=g_V(k-\mu)+O\!\left(
+       L^{-3/2}(1+\log L)^{5/2}\right).
+\]
+In particular, for each fixed \(M\) every integer pair with
+\(\|k-\mu\|\le M\sqrt L\) has probability \(\asymp_M L^{-1}\).
+\end{theorem}
+
+\section{Four-bit comparisons}
+
+Use the state \((b,p,q)\) before a bit, where \(b\) is the
+borrow and \(p,q\) are the two preceding bits. From a state
+with target digit \(t\) and raw bit \(x\), the next state is
+\((\mathbf 1_{\{t-x-b<0\}},x,y)\) with \(y=(t-x-b)\bmod2\).
+Its reward is \((px,qy)\). Start the first state with \(p=q=0\).
+For \(\omega\in\R^2/(2\pi\Z^2)\) let \(K_t(\omega)\) be the
+transition matrix with each of these edges weighted by
+\(\frac12\exp(i\omega\cdot(px,qy))\). We use the absolute
+row-sum norm \(\|\cdot\|_\infty\). Each of these matrices has
+norm at most one.
+
+For a four-letter target \(t\) and an entry state, record each
+of the \(16\) raw paths by its end state and its integer reward.
+Form the integer span of reward differences within each
+end-state class, combining the classes. The counts of the eight
+entry states with each possible span are
+\[
+\begin{array}{c|rr}
+ \text{target word (low to high)} & \Z^2 & \{r:r_1+r_2\ {\rm even}\}\\
+ \hline
+ 0000,\ 1111 &6&2\\
+ \text{each of the other fourteen words}&8&0 .
+\end{array}
+\]
+This is a finite check of \(16\cdot8\cdot16\) paths.
+The replay groups the pairs by end state and computes the
+gcd of the two-by-two determinants of reward differences.
+In every index-two row all differences have even sum. The
+replay also checks the last constant transition and the exit
+transition at the parity frequency \cite{replay}.
+
+Let \(\varpi=(\pi,\pi)\) and
+\(\mathcal D=\{(0,0),\varpi\}\) on the torus. The norm of a
+four-letter product is at most
+\(1-c\,\operatorname{dist}(\omega,\mathcal D)^2\) for some
+absolute \(c>0\). For a nonconstant word one can replace
+\(\mathcal D\) by \(\{0\}\).
+Indeed, two equal-end paths contributing phases with difference
+\(\omega\cdot d\) decrease the row sum by at least a constant times
+\(1-\cos(\omega\cdot d)\). This follows by squaring the modulus of
+the average of the at most sixteen phases contributing to that end
+state. For each of the finitely many rows the maximum of these
+deficits vanishes exactly on the annihilator of its span.
+The differences have real rank two, so the maximum is bounded
+below by a constant times squared distance to that annihilator,
+locally by Taylor expansion and globally by compactness. Applying
+this to disjoint blocks gives, for
+\(\Phi(\omega)=\E e^{i\omega\cdot S}\),
+\begin{equation}\label{eq:global}
+ |\Phi(\omega)|\ll \exp(-c L\,\operatorname{dist}(\omega,\mathcal D)^2).
+\end{equation}
+
+\begin{lemma}\label{lem:parity}
+There is a fixed neighborhood of \(\varpi\) in which, for every
+fixed \(A>0\),
+\[
+ |\Phi(\varpi+\delta)|\ll_A
+ (|\delta|+L^{-A})\exp(-c' L|\delta|^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose \(G=\lceil C_A\log(2L)\rceil\). If no constant run has
+length \(G\), there are \(\gg L/G\) changes in the target for
+large \(L\). Over the four phases of a partition into blocks of
+length four, every change away from the ends is internal to
+three blocks. A block accounts for at most three such changes.
+One phase gives \(\gg L/G\) nonconstant blocks. Near \(\varpi\)
+each has norm at most a fixed number below one; using half the
+resulting exponential estimate and half of \eqref{eq:global}
+gives the asserted bound.
+
+Suppose a maximal constant run has length at least \(G\). Use
+its last \(G\) bits. For a constant digit \(t\), the borrow
+\(1-t\) is absorbing and makes the two emitted bits
+complementary. From the other borrow, a raw bit has probability
+\(1/2\) of moving to the absorbing borrow. Thus the probability
+of not being absorbed by the last two constant bits is
+\(\le2^{-(G-2)}\), uniformly in the entering state.
+After the first of those two bits the previous pair is
+complementary. Its subsequent constant transition at
+\(\omega=\varpi\), indexed by the first bit of that pair, is
+\[
+ A_\varpi=\tfrac12
+       \begin{pmatrix}-1&1\\1&-1\end{pmatrix}.
+\]
+It kills the terminal ones if the run ends the observation.
+Otherwise the next target flips, so the next pair has equal
+bits \(a,a\). Its parity reward for a complementary previous
+pair \(p,1-p\) is \((-1)^a\), independent of \(p\).
+The next borrow and pair depend only on \(a\) and the
+absorbing borrow. Hence the two outgoing rows at the flip
+agree, and the product with \(A_\varpi\) vanishes. The
+transition product of these last two or three steps changes
+by \(O(|\delta|)\) in absolute row-sum norm when the frequency
+is moved to \(\varpi+\delta\). The whole chosen segment,
+including the exit bit when present, consequently supplies
+a factor \(O(|\delta|+2^{-(G-2)})\).
+The remaining bits leave \(L-O(G)\) positions for disjoint
+four-bit blocks. Their Gaussian envelope from the preceding
+estimate proves the lemma. The same argument permits an
+arbitrary incoming distribution as long as the last bits are
+unconditioned.
+\end{proof}
+
+\section{Low frequencies and Fourier inversion}
+
+We give a smooth comparison at low frequencies to account for
+the moving covariance. Let \(\xi_j=2x_j-1\),
+\(\eta_j=2y_j-1=s_j\xi_j\), with
+\(s_j=(-1)^{t_j+b_j}\). Set \(\F_j\) to be the information
+before revealing \(x_j\), including the initial borrow.
+The centered pair counts have an exact martingale
+decomposition. At each interior index its unnormalized
+difference vector has entries
+\[
+  (1/2+\xi_{j-1}/4)\xi_j,\qquad
+  (1/2+\eta_{j-1}/4)\eta_j .
+\]
+At the first position the coefficient is \(1/4\) and at the
+last it is \(1/4+\xi_{j-1}/4\) or \(1/4+\eta_{j-1}/4\).
+Each interior variance contribution is \(5/16\). The cross
+contribution, averaged over bit \(j-1\) conditional on
+\(\F_{j-1}\), is \(s_j(3/16)\) if \(s_{j-1}=-1\) and
+\(-(-1)^{t_j}(4/16)\) if \(s_{j-1}=1\).
+Indeed, in the first case the new borrow is fixed, whereas
+in the second it is \(x_{j-1}\). Thus the absolute cross
+contribution is at most \(4/16\), proving the stated
+covariance bounds by summing interior matrices. The endpoint
+matrices are positive semidefinite and bounded.
+
+Write \(D_j\) for the same increments divided by \(\sqrt L\),
+\(\Sigma_j=\E D_jD_j^{\mathsf T}\), and
+\(B_j=\E(D_jD_j^{\mathsf T}\mid\F_j)-\Sigma_j\).
+For any threshold \(k<j\) the conditional expectation of the
+diagonal entries depends only on the fair bit \(j-1\) through
+its uniform marginal, and the cross term only on the
+conditional probability of a match \(s_{j-1}=1\).
+The match probabilities satisfy
+\[
+ p_j=\tfrac12p_{j-1}
+       +(1-p_{j-1})\mathbf1_{\{t_j\ne t_{j-1}\}},
+\]
+whose coefficient of the previous probability has absolute
+value \(1/2\). The endpoint coefficients satisfy the same
+bounds by replacing \(1/2\) by \(1/4\) or \(0\). Hence
+\(\|\E(B_j\mid\F_k)\|_\infty\ll
+   L^{-1}2^{-\max(j-k-1,0)}\) for \(j\ge k\).
+Set \(U_j=\sum_{\ell\ge j}\E(B_\ell\mid\F_j)\).
+Then \(\|U_j\|_\infty\ll L^{-1}\) and
+\(B_j=U_j-\E(U_{j+1}\mid\F_j)\).
+
+Take independent centered Gaussians \(G_j\) with covariances
+\(\Sigma_j\). Replace increments by these Gaussians in a hybrid
+with true past and Gaussian future. Taylor expansion of a
+smooth \(F\) about the hybrid with the current step omitted
+has zero first-order term. The sum of third-order errors is
+\(O(\|D^3 F\|_\infty/\sqrt L)\). The second-order errors sum
+to \(\frac12\sum_j\E\langle B_j,H_j\rangle\), where \(H_j\)
+is the Hessian averaged over the Gaussian future at step \(j\).
+The potential identity telescopes this sum against
+\(H_j-H_{j-1}\), each with sup norm
+\(O(\|D^3F\|_\infty/\sqrt L)\). Indeed one true increment is
+added and one Gaussian increment removed between the two
+arguments. The initial term has expectation zero because
+\(H_0\) is deterministic and \(\E U_0=0\).
+With \(F(z)=e^{i u\cdot z}\), this gives
+\begin{equation}\label{eq:char}
+ \left|\E e^{i u\cdot(S-\mu)/\sqrt L}
+          -\exp\left(-\tfrac12u^{\mathsf T}V u/L\right)\right|
+           \ll |u|^3 L^{-1/2}.
+\end{equation}
+
+Apply Fourier inversion on the torus. Outside neighborhoods
+of radius \(D\sqrt{\log L/L}\) of \(0\) and \(\varpi\),
+\eqref{eq:global} gives an error \(O(L^{-2})\) for fixed
+sufficiently large \(D\). The neighborhood of \(\varpi\)
+has integral \(O(L^{-3/2})\) by Lemma~\ref{lem:parity}.
+Near zero put \(\omega=u/\sqrt L\) and use \eqref{eq:char}.
+The integral of its error over this neighborhood is
+\(O(L^{-3/2}(1+\log L)^{5/2})\). The full Gaussian inverse
+integral equals \(g_V(k-\mu)\), and its tail is negligible
+by the covariance lower bound. Every bound is uniform
+in the inverse Fourier phase \(e^{-i\omega\cdot k}\).
+This completes the proof of Theorem~\ref{thm:local}.
+
+\section{Exact scores in Chen representations}
+
+\begin{corollary}\label{cor:chen}
+Fix \(M>0\) and let \(N\) be a large even integer. Take the
+binary digit interval starting at
+\(\lceil .10\log_2N\rceil\) with
+\(L=\lfloor .008\log_2N\rfloor\) digits. For each integer
+pair \(k\) with \(\|k-\mu\|\le M\sqrt L\), each bulk interval
+\(J\subset(0,N)\) of length \(\asymp N^{.986}\), with both
+summands of size \(\asymp N\), contains
+\[
+                    \gg_M \frac{|J|}{(\log N)^3}
+\]
+primes \(p\) for which \(N-p\) has at most two prime factors
+counted with multiplicity and the two adjacent \(11\) counts
+on the specified digit interval equal \(k\).
+\end{corollary}
+
+\begin{proof}
+Use the exact integer selector at \(k\) in the signed
+three-arm Chen comparison \cite{sieve}. The least individual
+period in that comparison can be taken as \(2^{u+L}\) for
+both reflected strings, with \(u=\lceil .10\log_2 N\rceil\).
+The selector is constant on intervals cut out by the two
+shifted grids of width \(2^u\), including the true lower
+borrow branch. The comparison keeps its uniform periodic
+mean \(\gg_M 1/L\) by Theorem~\ref{thm:local}, and transfers
+this positive mass to true Chen representations with the
+usual factor \(\gg|J|/(\log N)^2\).
+\end{proof}
+
+
+\begin{corollary}\label{cor:long}
+With the same \(M,N,J\), use positions from
+\(\lceil .020\log_2 N\rceil\) up to
+\(\lfloor .960\log_2 N\rfloor-1\), and let \(L\) be their
+number. For any central pair \(k\) as in
+Corollary~\ref{cor:chen} there are
+\(\gg_M |J|/(\log N)^3\) Chen representations with each
+count within \(C_M\) of its prescribed value. The bound
+\(C_M\) is independent of \(N\) and of the target word.
+\end{corollary}
+
+\begin{proof}
+The bounded-bandwidth comparison in \cite{sieve} uses
+nonnegative band-limited weights on the actual positive
+Chen measure. Apply its lower weight and its broader upper
+weight at a fixed scale centered at \(k\). Theorem~\ref{thm:local}
+gives a lower bound \(\gg_M L^{-1}\) for the mean of the
+lower weight by testing the point \(k\). The model's maximum
+atom is \(O(L^{-1})\), and summability of the broader weight
+over the lattice gives an upper mean \(O(L^{-1})\). Outside
+a bounded box the lower weight is at most a fixed small
+fraction of the upper weight. Subtracting that multiple
+of the upper estimate leaves a positive mass \(\gg_M L^{-1}\)
+inside the box. Multiplication by the unweighted sieve scale
+\(\gg |J|/(\log N)^2\) proves the result.
+\end{proof}
+
+Sobolewski and Spiegelhofer prove a local Gaussian law for
+the change in \(11\) count under addition of a shift with
+many blocks of ones \cite{SS}. The present exact probability
+is for two reflected counts, with a uniform bound even on
+repdigit targets. A modular obstruction can persist for
+other synchronized rewards or for fixed endpoints. For
+example, on a fully complemented string the sum of the two
+counts is congruent to \(L-1-x_0-x_{L-1}\) modulo two.
+Conditioning on both endpoints can therefore retain a
+parity constraint. The two possible peaks, their cancellation
+with free end, and the signed sieve input are used separately.
+
+\begin{thebibliography}{9}
+\bibitem{replay} \emph{Four-bit paths and exact modular checks},
+companion replay, 6 December 2026.
+\bibitem{sieve} \emph{Exact counts and shrinking windows in Chen representations},
+companion note, 6 December 2026.
+\bibitem{SS}
+B.~Sobolewski and L.~Spiegelhofer, \emph{Block occurrences in the
+binary expansion}, \href{https://arxiv.org/abs/2309.00142}{arXiv:2309.00142}.
+\end{thebibliography}
+\end{document}

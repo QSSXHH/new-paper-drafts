@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[top=.76in,bottom=.76in,left=.87in,right=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Deciding the support of reflected synchronizing automata}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For two automatic conditions read by synchronizing
+least-significant-digit automata, we give a finite test
+for the dichotomy that their reflected integer count
+vanishes or is a fixed positive proportion of the target.
+The test handles fixed congruences, rational linear
+physical cuts, and regular restrictions on the target.
+One decides whether certain exact Boolean suffix
+languages are finite. Every failure has a single
+periodic family of genuine targets with positive
+power-thin counts. The underlying carry process is
+leaktight, which also gives an extended Markov-monoid
+test for any reflected chain satisfying that hypothesis.
+An unbounded-memory ternary pair has both a thick
+class and, for a different pair of labels, a unique
+locally admissible split along infinitely many even targets.
+\end{abstract}
+
+\section{The integer problem}
+
+Fix \(q\ge2\). Two deterministic finite automata with output
+\(\mathcal A,\mathcal B\) read the digits from low to high.
+They compute given automatic sequences \(a,b\), with outputs
+unchanged by padding a representation by zeros at its high end.
+An automaton is synchronizing if some finite input word
+sends every state to the same state. The assumption in our
+main result concerns these low-to-high automata. Its truth
+is decidable by the ordinary subset construction.
+
+Fix outputs \(a_*,b_*\).
+For \(N\ge1\) count the actual integers \(0<x<N\) with
+\(a(x)=a_*\), \(b(N-x)=b_*\), subject to a fixed condition
+on \((x,N)\bmod M\) and finitely many fixed inequalities
+\begin{equation}\label{eq:cut}
+                  A_iN+B_ix+C_i\ge0
+                  \qquad (A_i,B_i,C_i\in\Z).
+\end{equation}
+Call the count \(Z(N)\). The target is restricted to a
+specified regular language \(\mathcal L\) of canonical
+low-to-high words \(w\): the final digit is nonzero.
+For example \(N\) may be even, in a fixed residue class,
+and \(x,N-x\) may both be units modulo a fixed product of
+primes. Rational inequalities between \(x\) and a fixed
+multiple of \(N\) are instances of \eqref{eq:cut}.
+Any inequality with \(B_i=0\) is a regular condition on
+the target alone and may be put in \(\mathcal L\).
+
+Write (U) for \(Z(N)=0\) or \(Z(N)\ge\kappa N\) for
+all sufficiently large \(N\) in \(\mathcal L\),
+with a fixed \(\kappa>0\). In the local count of
+\cite[Definition~2.1]{root}, the normalization \(F_N\)
+is comparable to \(N\) when both prescribed one-track
+sets have positive lower density. In that case this
+is also the dichotomy with \(F_N\).
+This density hypothesis is a finite check in the
+synchronizing class. Each uniform-digit automaton has
+a unique closed communicating class, since a reset
+word from every state enters the same state. The
+uniform-digit rows converge by the common reset column.
+A label appearing in the closed class has positive
+lower density by counting on the largest complete
+base-\(q\) period below \(N\). A label confined to
+transient states has probability tending to zero on
+complete periods.
+For fixed \(M\) the arithmetic above includes the joint
+digit and small-prime obstruction set of that definition.
+
+\begin{theorem}\label{thm:main}
+Assume that both low-to-high automata are synchronizing.
+Under the guards above, (U) is decidable.
+A positive decision gives an effective \(\kappa\).
+If (U) fails, the algorithm produces fixed words \(p,r,s\),
+with \(r\) nonempty, and some \(\epsilon>0\), such that
+the true targets \(N_j=[p r^j s]_q\) belong to
+\(\mathcal L\), tend to infinity, and satisfy
+\begin{equation}\label{eq:thin}
+                      0<Z(N_j)\ll N_j^{1-\epsilon}.
+\end{equation}
+Thus for these chains the single-period test (P) of the
+support-exponent framework in \cite[Section~5]{se} suffices.
+Their exact zero set in \(\mathcal L\) is effectively
+regular.
+\end{theorem}
+
+\section{Exact transfer matrices}
+
+Write an input target word \(w=d_0\cdots d_{K-1}\) in
+low-to-high order. At a digit use a uniform raw digit
+\(e\in\{0,\ldots,q-1\}\), and set
+\[
+   y=(d-e-\beta)\bmod q,\qquad
+   \beta'=\mathbf 1_{\{d-e-\beta<0\}} .
+\]
+The state tracks the borrow \(\beta\), the two automatic
+states fed by \(e,y\), and flags for a nonzero digit on
+each leg. At the end require borrow zero and both flags.
+Thus the accepted raw words give exactly \(0<x<N\),
+with the second leg equal to \(N-x\). A real cut in
+\eqref{eq:cut} is tracked by a bounded signed carry
+\[
+  c_i'= \left\lfloor\frac{c_i+A_id+B_ie}{q}\right\rfloor,
+  \qquad c_i(0)=C_i .
+\]
+After \(K\) digits \(c_i=\lfloor(C_i+A_iN+B_ix)/q^K\rfloor\),
+so the end test is \(c_i\ge0\).
+The residue of \(x\) is updated by \(q^j e\bmod M\),
+and a deterministic target controller reads \(w\) to
+enforce \(\mathcal L\) and any target residues.
+Let \(u\) be the initial row, \(v\) the indicator column
+of the accepted final states, and \(P_d\) the finite row
+stochastic transition matrix for target digit \(d\).
+All nonzero entries in \(P_d\) are at least \(q^{-1}\).
+By reading the actual raw words,
+\begin{equation}\label{eq:exact}
+           uP_wv=q^{-K}Z(N)\qquad (w\in\mathcal L).
+\end{equation}
+For words off the target language the accepted weight is
+zero. The product \(P_w=P_{d_0}\cdots P_{d_{K-1}}\)
+is in physical reading order. The Boolean support of
+this product computes the zero set for arbitrary input
+automata, whether or not the synchronization hypothesis
+holds. The restriction to canonical targets makes
+\(q^{K-1}\le N<q^K\). Allowing arbitrary extra high
+zero padding in this normalization would change (U).
+
+\section{A uniform reset within the deterministic fibres}
+
+Factor \(M=M_\parallel M_\perp\), where every prime
+factor of \(M_\parallel\) divides \(q\) and
+\((M_\perp,q)=1\). Choose \(h\ge0\) with
+\(M_\parallel\mid q^h\). After \(h\) digits the value
+\(x\bmod M_\parallel\) is fixed. Use a finite initial
+depth counter stopping at \(h\).
+At depths at least \(h\) use fibres of states with fixed
+\(x\bmod M_\parallel\), fixed unit clock \(q^j\bmod M_\perp\),
+and fixed deterministic target controller. This fibre
+index then evolves deterministically with the target word.
+The whole prefix row \(uP_p\) has mass at least \(q^{-h}\)
+in each fibre that it meets. Indeed each such fibre
+contains all raw paths with a specified admissible
+\(M_\parallel\)-residue, before applying any final tests,
+and the first \(h\) raw digits already assign that residue.
+
+\begin{lemma}\label{lem:reset}
+There is an effective block length \(L\) such that for
+every target block of length \(L\) and every fibre at
+depth at least \(h\), all the rows of the block matrix
+in that fibre have a common column of mass at least
+\(q^{-L}\). Consequently, for any suffix \(w\), the
+total variation distance between two rows from the
+same fibre is at most
+\((1-q^{-L})^{\lfloor |w|/L\rfloor}\).
+\end{lemma}
+
+\begin{proof}
+Use first a raw prefix of length \(\ell\), with
+\(Q=q^\ell\). Write \(D\) for the actual target prefix
+and \(E\) for the free raw prefix as integers in \([0,Q)\).
+Every linear comparison ends this block at
+\(\lfloor(c_i+A_iD+B_iE)/Q\rfloor\).
+Include the negative borrow as another such carry with
+coefficients \(A=1,B=-1\) and initial values \(-1,0\).
+For each comparison the initial carry ranges over a
+fixed bounded set. Only \(O(1)\) values of \(E\)
+are within that fixed distance, after applying
+\(A_iD+B_iE\), of a multiple of \(Q\).
+There are \(O(1)\) cut points, uniformly in \(D,Q\).
+The \(B_i=0\) comparisons were put in the target controller.
+Remove the exceptional values and split at all remaining
+cuts. One resulting interval has \(\gg Q\) consecutive
+raw integers on which all final comparison carries and
+the borrow are independent of both the entering state
+and the raw integer chosen in that interval.
+Choose \(\ell\) so its length is at least \(M_\perp\).
+For every entering residue \(\rho=x\bmod M_\perp\),
+choose \(E\) in this same interval with
+\(\rho+(q^j\bmod M_\perp)E\equiv0\bmod M_\perp\).
+The unit clock makes this possible. The primary residue
+is frozen already. Thus all comparison and residue states
+are now merged inside the fibre.
+
+On the next target positions feed the raw automaton its
+fixed synchronizing word. The borrow was merged, so
+all reflected digits on that portion also agree.
+Then feed the reflected automaton its synchronizing word.
+To realize any desired digit \(y\) use the unique
+\(e\equiv d-\beta-y\bmod q\), updating the actual borrow.
+The raw automaton, already merged, remains merged.
+On two further positions require one nonzero raw digit
+and one nonzero reflected digit, so the two flags become
+one. All comparisons, residues and both automata now end
+at the same state inside the deterministically specified
+outgoing fibre. For each starting state at least one raw
+word of this fixed length \(L\) realizes it. This gives
+the common column bound. Subtract the common point mass
+on each full block and iterate the usual total variation
+contraction. A final partial block is nonexpansive.
+\end{proof}
+
+\section{The Boolean suffix test}
+
+Use the exact prefix supports
+\(\mathcal U=\{\supp(uP_p): |p|\ge h\}\).
+This is a finite collection, computable by forward subset
+transitions with the clipped depth counter.
+For a suffix \(w\) put
+\[
+        Q_w=\{s:(P_wv)(s)>0\}.
+\]
+Starting from the final set, \(Q_w\) is computed by
+reading the letters of \(w\) in reverse and taking
+Boolean preimages. Fix \(U\in\mathcal U\).
+Call a suffix admissible for the test at \(U\) if
+\begin{equation}\label{eq:test}
+  U\cap Q_w\ne\varnothing,\qquad
+  \text{each fibre meeting \(U\) contains a state outside \(Q_w\)}.
+\end{equation}
+Each such suffix language is regular by the reverse subset
+automaton. State membership in \(Q_w\) uses exact support,
+while being outside it means the final probability is
+exactly zero for that state. The state outside \(Q_w\)
+can be anywhere in its fibre.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If \(w\) passes \eqref{eq:test}, an initial row with
+support \(U\) gives positive acceptance. In each of its
+fibres, compare every starting state with a state giving
+zero acceptance on \(w\). Lemma~\ref{lem:reset} bounds the
+acceptance from above by \((1-q^{-L})^{\lfloor |w|/L\rfloor}\),
+uniformly over the initial row. If some suffix language is
+infinite, choose a fixed prefix witnessing its \(U\).
+Pump a productive cycle in the reverse subset automaton.
+Reversing the pumped word and appending it to the fixed
+prefix gives \(p r^j s\) for fixed words with \(|r|>0\).
+Every target is accepted with positive probability, so is a
+genuine canonical target of the required parity and guards.
+The upper bound is exponentially small in the word length.
+Equation \eqref{eq:exact} proves \eqref{eq:thin}.
+
+If every suffix language is finite, take \(T\) greater
+than their maximum word length. In a positive word of
+length at least \(h+T\), split off its last \(T\) digits.
+The prefix support lies in \(\mathcal U\). The suffix
+cannot pass \eqref{eq:test}. Since acceptance is positive,
+one fibre meeting the prefix support lies entirely in
+\(Q_w\). The mass in this fibre is at least \(q^{-h}\).
+From each of its states at least one exact accepting path
+has probability \(q^{-T}\). The positive acceptance is
+therefore at least \(q^{-h-T}\). Shorter positive words
+also satisfy this bound by integrality.
+One can take \(T=2^{|\Sigma|}\) when all suffix languages
+are finite, where \(\Sigma\) is the actual finite
+state space. The test for finiteness is the search for a
+productive directed cycle. This proves the decision and
+the uniform lower bound.
+
+For the relation with (P), replace the pumping word by a
+power if needed to make its Boolean matrix idempotent,
+and choose a fixed residue of the repetition exponent.
+The positive exponentially small acceptance in
+\eqref{eq:thin} excludes a heavy recurrent route for
+that periodic family. Conversely (U) excludes any such
+periodic leak. Thus the implication from (P) follows
+for this class. The multi-phase condition (MP) of
+\cite[Section~5]{se} then gives the same decision, since
+(U) implies (MP) and (MP) implies (P).
+\end{proof}
+
+\section{The leaktight extension}
+
+For any finite family of exact carry matrices, write an
+extended Markov-monoid element as \((L,S)\), with Boolean
+coordinates for persistent support and exact support.
+Start with the identity and \((\supp P_d,\supp P_d)\).
+Use componentwise Boolean products and the operation
+\((L,S)^\#=(L^\#,S)\) on idempotent pairs.
+Here \(L^\#\) deletes transitions whose terminal state
+is transient in \(L\). This is the extended monoid of
+\cite[Definition~3.7]{fgko}.
+
+\begin{proposition}\label{prop:fgko}
+For an arbitrary exact reflected chain with a regular
+canonical-target guard, an element \((L,S)\) with
+\(uSv=1\) and \(uLv=0\), in Boolean notation, certifies
+failure of (U). If the guarded chain is leaktight,
+absence of such an element is sufficient for (U).
+The synchronized class of Theorem~\ref{thm:main}, with
+the deterministic fibres above, is leaktight.
+\end{proposition}
+
+\begin{proof}
+By \cite[Lemma~3.8]{fgko}, each extended pair is
+represented by a sequence of true words with support
+exactly \(S\) and limiting support exactly \(L\).
+The stated certificate gives positive acceptance tending
+to zero. The lengths must be unbounded and the exact
+acceptance enforces the canonical guard.
+Conversely, \cite[Lemma~3.15]{fgko} gives a constant
+\(\delta>0\) and for every word such a pair with its
+second coordinate the exact support, and every edge of
+its first coordinate realized with probability at least
+\(\delta\). If there is no certificate, each positive
+word has acceptance at least \(\delta\).
+
+For the last assertion, a leak in the sense of
+\cite[Definition~3.4]{fgko} requires two states recurrent
+in a limiting chain, with a positive transition in every
+word but with limiting probability zero. Bounded length
+words cannot do this. Pass to unbounded lengths.
+Every state of the limiting chain is sent to depth
+at least \(h\), so its recurrent states have saturated
+depth. After a subsequence, the deterministic action
+on the fibres is fixed. The idempotent support of the
+words makes this fibre action idempotent, so all
+recurrent states are in fixed fibres. A possible edge
+between two recurrent states must stay in one fibre.
+Lemma~\ref{lem:reset} makes all their limiting rows equal.
+A recurrent state in such a fibre has strictly positive
+mass in the common row, since it lies on a return path
+and the fibre is fixed. This precludes a leak.
+\end{proof}
+
+The general leaktight test uses a nested stabilization
+closure. The flat (MP) test only applies stabilization
+to uncoloured word supports before assembling the
+multi-phase family. In the synchronized class the direct
+suffix argument proves completeness already at (P).
+For unrestricted stochastic matrices the decision is
+undecidable, by the value-one problem of \cite{go}.
+Indeed exact attainment of probability one is regular
+and decidably testable by supports. If no word attains
+one, changing the final set to its complement gives a
+positive acceptance on every word, with infimum zero
+exactly when the original value is one.
+This reduction concerns arbitrary stochastic matrices.
+
+\section{Unbounded memory on genuine ternary targets}
+
+Use states \(0,1\) with start \(0\) in base \(3\).
+Digit \(0\) is the identity, digit \(1\) resets to \(0\),
+and digit \(2\) toggles the state. The output \(a(n)\)
+is its final state. This is a synchronizing LSD machine
+and is unaffected by high zero padding.
+Its output cannot be computed by a position-independent
+abelian finite-memory table, even with fixed end corrections
+and after passing to a fixed power of the base.
+To see this, put two isolated symbols \(1,2\) far
+apart in zero buffers, with a common isolated top \(2\).
+Swap the first two isolated symbols.
+The words have the same length, end symbols over any
+fixed width, and local block counts over any fixed
+radius, but the significant input strings \(122\)
+and \(212\) give different outputs.
+For a fixed grouped base put the swapped positions
+at the same phase modulo its block length, and extend
+the zero buffers. The same calculation applies.
+
+\paragraph{A thick pair of labels.}
+Take \(a(x)=a(N-x)=0\). Any word whose leading digit is
+\(1\) has this label. Write \(N=dP+r\), where
+\(P\) is a power of \(3\), \(d=1,2\) and \(0\le r<P\).
+For \(d=2,r\ge P/2\), both legs can be in
+\([P,2P)\) on an interval of length \(r+O(1)\).
+For \(d=2,r<P/2\), use \(P/2\le x<2P/3\), so
+that \(P\le N-x<2P\).
+For \(d=1,r\le P/6\), both legs can be in
+\([P/3,2P/3)\) on an interval of length at least
+\(P/6+O(1)\).
+For \(d=1,r>P/6\), use \(P/9\le x<P/6\), so
+\(P<N-x<2P\). In all cases both leading digits are
+one, and the interval has length \(\gg N\).
+Every allowable fixed strict residue class thus has
+\(\gg_M N\) such splits on the full integer interval.
+
+\paragraph{A unique strict split.}
+First take \(N_0=4\cdot3^k\), and require both labels
+to equal \(1\). For \(x=3^k t+r\) with \(0<r<3^k\)
+the upper words of the two legs encode \(t\) and
+\(3-t\), \(0\le t\le3\). One of them has leading
+digit \(1\), so at least one label is zero. If \(r=0\)
+the upper words are \(t\) and \(4-t\) with \(1\le t\le3\).
+Both have label \(1\) exactly when \(t=2\).
+Now use \(a'(x)=a(\lfloor x/3\rfloor)\) on both legs.
+Its automaton skips its first digit, then uses the same
+synchronizing table. On the even target \(N=3N_0+2\)
+the three possible splits have \(x=6\cdot3^k+e\),
+\(e=0,1,2\). The low digit \(2\) gives no residual
+borrow into the quotient for any \(e\).
+Requiring both legs odd and prime to \(3\) leaves just
+\(x=N-x=6\cdot3^k+1\).
+For every fixed prime product \(W\) divisible by \(6\),
+choose \(k+1\) a multiple of the order of \(3\) modulo
+the part of \(W\) prime to \(3\). The surviving point
+is \(3\bmod\ell\) for every prime \(\ell\mid W\),
+\(\ell\ne3\), and \(1\bmod3\).
+It is a strict unit in a genuine bulk interval.
+Both one-track sets for the value \(1\) have positive
+lower density, for example by forcing the two highest
+digits to be \(21\) in high-to-low order.
+The accepted joint count is exactly one on these
+infinitely many even targets. For each such fixed \(W\)
+these targets leave the zero obstruction set in
+\cite[Definition~2.1]{root} and belong to its thin
+obstruction set for every allowed fixed \(\theta\).
+
+The example is a direct guarded version of the bounded
+ternary support in \cite[Section~4]{se}. The highly
+uniform abelian example in Part IV
+\cite[Remark \texttt{tg:rmk:fmthin}]{iv} independently
+shows failure of (U) among one-dimensional components.
+Theorems on fixed finite-memory tables in Part IV
+\cite[Theorems \texttt{tg:thm:fmsupp}, \texttt{nc:thm:supp}]{iv}
+have different hypotheses and give a positive dichotomy.
+RX3 \cite[Theorem~8.2 and Conjecture~8.4]{rx} concerns
+the angular change bound and resonant partner machines
+for cocycles. The present test answers the positive
+integer mass question for its stated LSD class.
+It supplies that input to a Chen argument when the
+required signed sieve comparisons are available.
+
+\begin{thebibliography}{9}
+\bibitem{root} Z. Shen, \emph{Goldbach problems for automatic
+sequences I}, local obstruction definition and Conjecture B.
+\bibitem{iv} Z. Shen, \emph{Goldbach problems for automatic
+sequences IV}, v1.8.0, Problem 6.1.
+\bibitem{se} SE1, \emph{The exponent spectrum of the reflected
+automatic support}, research note, 2026.
+\bibitem{rx} RX3, \emph{Reflection along arbitrary digit words},
+research note, version 2.1, 2026.
+\bibitem{fgko} N. Fijalkow, H. Gimbert, E. Kelmendi and Y. Oualhadj,
+\emph{Deciding the value 1 problem for probabilistic leaktight
+automata}, LMCS 11 (2015), 2:12.
+\href{https://arxiv.org/abs/1504.04136}{arXiv:1504.04136}.
+\bibitem{go} H. Gimbert and Y. Oualhadj,
+\emph{Probabilistic automata on finite words: decidable and
+undecidable problems}, ICALP (2), 527--538, 2010.
+\href{https://doi.org/10.1007/978-3-642-14162-1_44}{DOI}.
+\end{thebibliography}
+\end{document}

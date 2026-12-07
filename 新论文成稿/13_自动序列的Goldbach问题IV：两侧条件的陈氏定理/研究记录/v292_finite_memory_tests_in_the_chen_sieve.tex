@@ -1,0 +1,478 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Sat}{\operatorname{Sat}}
+\title{Finite-memory digit tests in the signed Chen sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer the full joint law of bounded finite-memory digit
+statistics of \(x\) and \(N-x\) to each of the three signed
+Chen sieve inputs. The local integer rewards can vary with
+the digit position. The level is \(N^{.477}\), the physical
+interval has length \(\asymp N^{.986}\), and the observed
+block covers \(.940\log_2 N+O(1)\) binary positions.
+The digital input is a dichotomy on finite words. A cube
+transfer row with nearly no cancellation forces polynomial
+shifted Fourier mass at that frequency, uniformly over the
+entrance and exit records. The proof passes through a
+bounded integer lattice and its torsion quotient. Cuts chosen
+using this dichotomy preserve the original weighted sieve
+estimate at every angle.
+\end{abstract}
+
+\section{The distribution theorem}
+
+Fix integers \(R,d,B\ge1\). Put \(X=N\), where \(N\) is even,
+\(K=\log_2 X\), \(u=\lceil .020K\rceil\), \(v=\lfloor .960K\rfloor\),
+\(m=v-u\), and \(P=2^v\).
+Read the two actual \([u,v)\) binary words of \(x\) and \(N-x\)
+from low to high. At each position \(j\) take a vector reward
+\[
+ g_j:\{0,1\}^{R+1}\times\{0,1\}^{R+1}\longrightarrow\Z^d,
+ \qquad \|g_j\|_\infty\le B.
+\]
+The two arguments are the current digit and its \(R\) lower digits
+in the observed block. At the lower boundary use specified
+zero padding. One can also set the first \(R\) rewards to zero.
+The tables \(g_j\) may be set independently for each \(j\) and \(N\).
+Let \(S_N(x)\) be the vector sum of all these rewards.
+
+The permitted boundary record consists of the borrow into \(u\),
+the first \(R\) digits on each side, the last \(R\) digits on each
+side, and the borrow out of \(v\). Let \(M(x)\), bounded by one,
+be any function of this record. All scores and marks have period \(P\).
+Take an interval \(J\subset[cX,(1-c)X]\), with \(c>0\) fixed,
+of length \(H\asymp X^{.986}\). Use each of the three original
+signed forms \(\mathcal T_f\) in \cite[Section~1]{arithmetic} with
+a fixed squarefree \(W\), \(6\mid W\), a strict admissible class
+modulo \(W\), and level \(D=X^{.477}\). The sieve weights are the
+original factorable weights with switch threshold \(Y=X^{.310}\).
+On each switch, the test is evaluated on the reflected prime
+coordinate on \(N-J\) in its reflected strict class.
+
+\begin{theorem}\label{th:chen}
+There is \(c_1>0\), uniform in the targets and reward tables, such
+that for any \(F:\Z^d\to\mathbb C\) bounded by one,
+\[
+ \left|\mathcal T_f(MF(S_N)-\mu)\right|\ll HX^{-c_1},
+ \qquad
+ \mu=\E_{x\bmod P}M(x)F(S_N(x)).
+\]
+For nonnegative \(F,M\), if \(\mu\gg(\log X)^{-C}\) with \(C\)
+fixed, the true weighted count of \(N=p+P_2\)
+in the selected interval and strict class is
+\(\gg_C H\mu/(\varphi(W)(\log X)^2)\).
+Here \(P_2\) has at most two prime factors counted with multiplicity.
+\end{theorem}
+
+For example, one can record all overlapping words of any fixed
+length on both legs, or any fixed collection of joint patterns
+incorporating both legs. Positive-mass statements may use the
+exact finite-word law, including its endpoint restrictions and
+its singular cases. The complete three-letter binary profile
+and its pointwise applications are analyzed in
+\cite{model,application}.
+
+Konieczny \cite{kon} gives high-order decay for classical digit
+sequences. The structured and uniform decomposition in \cite{bkm}
+concerns an individual automatic sequence. Work on translated
+block counts \cite{sob} gives a scalar local limit for a fixed block
+under addition of an integer shift. Menon \cite{menon} treats
+a fixed sum-of-digits congruence for prime systems with pairwise
+linearly independent homogeneous forms. The fixed target here
+couples dependent forms and requires a uniform conclusion for
+position-dependent rewards and for signed sieve weights.
+
+\section{Cube transfer and shifted Fourier mass}
+
+This section works in any fixed integer base \(q\ge2\).
+A block has length \(h\), target digits \(t_j\), and a prescribed
+table at each position. Track a borrow \(b\) and \(R\) preceding
+digits for each leg. A raw digit \(x_j\) gives
+\[
+ y_j=t_j-x_j-b_j\bmod q,\qquad
+ b_{j+1}=\mathbf 1_{\{t_j-x_j-b_j<0\}}.
+\]
+For an entry state \(s\), let \(S_s(x)\) and \(s'(x)\)
+be its score and exit state on the length-\(h\) word of \(x\).
+Set \(Q=q^h\). For a function \(f\) on \(0,\ldots,Q-1\) write
+\[
+ \Acal_\alpha(f)=\sum_{a\bmod Q}
+ \left|\frac1Q\sum_{x<Q} f(x)
+           \e\big(-(a+\alpha)x/Q\big)\right|,
+ \qquad \e(z)=\exp(2\pi i z).
+\]
+For a block \(\mathcal B\) use the row norm
+\[
+ \Acal(\mathcal B,\theta)=
+    \max_s\sup_{\alpha\in[0,1]}
+          \sum_z \Acal_\alpha\!
+          \left(\mathbf 1_{\{s'(x)=z\}}\e(\theta\cdot S_s(x))\right).
+\]
+This is at most \(Cq^{h/2}\) by Parseval. It submultiplies
+over successive blocks. To see this, write \(x=x_1+Q_1x_2\)
+and put \(a=a_2+Q_2a_1\) for the corresponding frequency
+index at size \(Q_1Q_2\). The low block is sampled with shift
+\((a_2+\alpha)/Q_2\), and the high block with shift \(\alpha\).
+Sum first over \(a_1\), then over \(a_2\), and sum over the
+common intermediate states. The ordinary inequality
+\(\Acal_\alpha(ff')\le\Acal_\alpha(f)\Acal_0(f')\) also follows
+by expanding the second factor. The indicator of a fixed
+low-digit cylinder has ordinary Fourier mass one.
+
+For the order-\(k\) cyclic cube, \(k\ge2\) fixed, the independent
+input digits at each position are those of \(x,h_1,\ldots,h_k\).
+At vertex \(\omega\in\{0,1\}^k\), track the addition carry for
+\(x+\omega\cdot h\), the subtraction borrow, and the two sets
+of preceding digits. The addition carries belong to
+\(\{0,\ldots,k\}\). The score is the alternating sum over
+vertices. Denote the maximal absolute row-sum norm of the
+complex cube matrix by \(\mathfrak N_k(\mathcal B,\theta)\).
+A transition's probability is \(q^{-(k+1)h}\) per full raw cube
+input. Each row has norm at most one. The matrices multiply
+on concatenation, so the row bound submultiplies. For any fixed
+single-word entry and terminal test of modulus at most one, it
+bounds the \(2^k\)-power of the \(U^k\) norm on the complete
+cyclic word. The terminal products in the cube are functions
+of the cube's terminal state.
+
+\begin{lemma}[Fourier mass of a near-unit cube row]
+\label{lem:inverse}
+For fixed \(q,R,d,B,k\) there are constants \(C_0,C_1,c_0>0\).
+For every length-\(h\) block \(\mathcal B\) and
+\(\theta\in\T^d\) one has
+\[
+ \mathfrak N_k(\mathcal B,\theta)\ge1-\eta_h
+ \quad\Longrightarrow\quad
+ \Acal(\mathcal B,\theta)\le C_0(h+1)^{C_1},\qquad
+ \eta_h=c_0(h+1)^{-4d-4}q^{-(k+2)h}.
+\]
+The constants are independent of the target and the position
+of the block.
+\end{lemma}
+
+\begin{proof}
+First suppose that a particular cube entrance row has norm
+one. Let \(L\subset\Z^d\) be the subgroup generated by all
+differences of its integer cube scores between raw cube
+inputs with the same exit. Equality in the triangle
+inequality gives \(\theta\cdot L=0\bmod1\). Its generators
+have coordinates \(O(h+1)\).
+
+Fix a cube prefix of constant length. A run of zero raw
+cube input digits clears all addition carries. Next
+choose a common raw digit different from the target digit
+at that position. Both possible borrows then give the same
+next borrow. Follow with \(R\) fixed common raw digits so the
+two digit histories agree across all vertices. At the end
+of the prefix each vertex has a common state \(s_*\) and
+zero addition carry. If \(h\) is smaller than this prefix
+length, the claimed bound follows by Parseval with a fixed
+constant. Work on the remaining word with the common entry.
+
+On the remaining block the integer input words producing a given
+single-word exit form a union of a bounded number of intervals.
+Indeed the raw word is \(x\), the reflected word is
+\(C-b-x\bmod q^{h'}\), and the borrow branch separates this
+decreasing map into two intervals, where \(h'\) is the remaining
+length. The last \(R\) digits are the most significant digits
+of these words, so their tests cut the resulting intervals only
+a bounded number of times. On any of the constituent intervals
+\(I\), for \(x,x+1,\ldots,x+k\in I\), compare the two
+cubes with base \(x\) and increments all equal to one or all
+equal to zero. Each ends with the same vertex states, since
+there is no wrap and all vertices have the single-word exit
+specified by \(I\). The fixed prefix gives the same score in
+the two cubes. Thus the remaining single-word score \(S(x)\)
+satisfies
+\begin{equation}\label{eq:fd}
+             \Delta^k S(x)\in L .
+\end{equation}
+
+We spell out the integer estimate on \(I\).
+Choose independent generators of \(L\) and a nonzero maximal
+minor \(\Delta\) of their row matrix. Its absolute value
+\(D\) is at most \(C(h+1)^d\). Use \(D=1\) if the rank is zero.
+For any integer vector in
+\(\Sat L=(\operatorname{span}_{\mathbb R} L)\cap\Z^d\),
+Cramer's rule shows that \(D\) times the vector belongs to \(L\).
+The same minors give integer linear forms with coefficients
+\(O((h+1)^d)\) whose joint kernel on \(\Z^d\) is \(\Sat L\).
+For example, subtract the linear combination of the chosen rows
+matching the pivot coordinates, and multiply the remaining
+coordinates by \(\Delta\). Each form on \(S(x)\) is bounded
+by \(C(h+1)^{d+1}\). Equation \eqref{eq:fd} makes these
+sequences polynomials of degree \(<k\) on \(I\) by Newton
+interpolation on consecutive integers. A nonconstant
+polynomial of degree \(<k\) takes each integer value at
+most \(k-1\) times. If \(|I|>C'(h+1)^{d+1}\), all these
+sequences are therefore constant. On such intervals
+\(S(x)-S(a)\in\Sat L\) for fixed \(a\in I\).
+
+Let \(D'=Dk!\). The binomial identity for a shift by \(D'\)
+and \eqref{eq:fd} show
+\[
+                S(x+D')-S(x)\in L
+             \quad(x,x+D'\in I).
+\]
+For \(1\le j<k\), the coefficient \(\binom{D'}{j}\)
+is divisible by \(D\) and \(\Delta^j S(x)\in\Sat L\).
+For \(j\ge k\) the respective difference already belongs
+to \(L\). Hence the phase on a long \(I\) extends to a
+\(D'\)-periodic function bounded by one. This works also
+when less than one period is present. Expand that periodic
+function in its \(D'\)-point Fourier series, whose coefficient
+one-norm is at most \(\sqrt{D'}\). An interval times a real
+linear phase has shifted Fourier mass \(O(\log(2Q))\) by
+the geometric sum formula. A short \(I\) can instead be
+split into \(O((h+1)^{d+1})\) singleton masks. This proves
+a polynomial Fourier bound for the reference entry \(s_*\)
+with any exit test.
+
+For another entry of the remaining block, compare on the
+same raw input. If the borrows differ, the sole digit that
+keeps them different is \(x_j=t_j\). Split by the first
+deviation from this literal prefix, then fix that digit
+and the next \(R\) raw digits. After the first deviation
+the borrows agree, and after the additional \(R\) digits
+the histories agree. The score difference is constant
+on each such low-digit cylinder and the exits agree.
+When the first deviation is too late to merge the histories,
+the cylinder fixes the entire word. The same is true for
+the never-deviating word. If the initial borrows agree,
+only the first \(R\) digits need be fixed. Thus the reference
+bound extends to all entries at a cost \(O_{q,R}(h+1)\)
+using the cylinder inequality. The original prefix has
+fixed length, so submultiplicativity extends the bound to
+the whole block. Summing over exits costs a fixed factor.
+
+Now let a row have norm at least \(1-\eta_h\). Two raw cube
+inputs of the same exit, with score difference \(l\),
+give a deficit at least
+\(c q^{-(k+1)h}\|\theta\cdot l\|_\T^2\)
+by grouping those two terms before the triangle inequality.
+Thus all its generators have residual at most
+\(\delta_h=C q^{(k+1)h/2}\eta_h^{1/2}\).
+Move the \(r\) pivot coordinates of a real lift of \(\theta\)
+to make its evaluations on \(r\) independent generators
+exact integers, using the same nonzero minor \(D\).
+The move is \(O((h+1)^{r-1}\delta_h)\).
+At the resulting \(\theta'\) each generator has evaluation
+in \(D^{-1}\Z\) within \(O((h+1)^r\delta_h)\) of an integer.
+For the stated \(\eta_h\) with small \(c_0\), this is
+less than \(1/(2D)\). Hence \(\theta'\) annihilates the row
+lattice, so the exact argument applies at \(\theta'\).
+At rank zero use \(\theta'=\theta\). Finally, for every
+entry and exit, the change of shifted Fourier mass is at
+most \(Cq^{h/2}(h+1)\|\theta-\theta'\|\) by Parseval and the
+pointwise phase difference. This costs at most a fixed
+constant. Enlarging \(C_0,C_1\) proves the lemma.
+\end{proof}
+
+For example, taking the raw-bit coefficient at position \(j\)
+to be \(2^j\bmod5\) gives the linear phase \(\e(x/5)\),
+even with additional rewards divisible by five and a
+boundary coboundary. The order-two cube row can
+have norm one at this nonzero phase. The exact replay
+\cite{replay} checks actual rows with lattice \(5\Z\times\{0\}\)
+and gives a separate noncyclic torsion example.
+
+\section{From digital estimates to the original signed forms}
+
+We state precisely how the two arithmetic estimates are used.
+The fixed-cut estimates of \cite[Section~2]{arithmetic} and
+\cite[Section~5]{typeone} allow every external real linear
+twist on the original physical intervals. They keep a top
+collar of at least \(c_{\rm top}K\) positions at every cut
+in \([u,v]\), except where the active word starts later.
+After cutting, the functions in the last mixed cube are
+the local phase on the free collar word, with arbitrary
+fixed histories and borrow and with bounded terminal tests.
+The order is one of a bounded list of fixed orders:
+\(J_*+2\) for the double rows and at most a fixed order for
+the single rows. Choose \(k\) at least all these orders and
+at least two. The collared mixed cube estimates follow
+from the ordinary \(U^k\) bounds, by monotonicity and mixed
+Gowers--Cauchy--Schwarz. Fourier coefficients for the pure
+mean and for real linear phases are bounded using \(U^2\)
+and ordinary completion. Thus a subinterval of the activity
+in the retained collar, on which the open row norm
+\(\mathfrak N_k\) saves \(X^{-\sigma}\) with fixed \(\sigma>0\),
+suffices for \(O(HX^{-\tau})\) for some \(\tau>0\).
+Earlier and later free positions have row norm at most one.
+One may drop \(O_R(1)\) boundary positions before applying the
+digital estimate.
+
+The fixed-memory guard extension in \cite[Section~2,
+Other fixed local rewards]{arithmetic} keeps \(R\) preceding
+positions at each deletion cutoff, and uses the two genuine
+digit grids at the deeper guards. Its cancellations require
+only equality of the local input digits at each cancelled
+position. Therefore the same estimates hold with the tables
+position dependent. All discarded phase factors are bounded
+by one. In the last cube fix the finite low residue classes
+and pass the actual two histories through the retained
+collar. It is enough to have the above norm bound for every
+entry state, which is the content of the open row norm.
+The retained collar lengths and fixed cube orders are chosen
+before the digital saving. The small smoothing and
+completion parameters in the row proof may be set after it.
+
+The other arithmetic input is the small-mass physical
+Fej\'er comparison of \cite[proof of Theorem~2]{waves}.
+For a binary word phase whose shifted mass is \(\ll X^\epsilon\)
+for a sufficiently small fixed \(\epsilon>0\), paste the
+two entering borrows on their true low strips. With
+\(T=2^u\) and \(Q=2^{v-u}\), the harmonic at \(a/P\)
+is the word harmonic at \(a\bmod Q\) multiplied by a
+strip integral of size \(O(\min(1,Q/|a|))\), for \(a\ne0\).
+Truncate by Fej\'er at \(QX^{\epsilon'}<P\) with small fixed
+\(\epsilon'>0\). The Fourier mass costs an additional
+\(O(\log X)\). The exponents \(-\log|\alpha|/\log X\) of the retained
+nonconstant frequencies lie in the fixed wave band
+\((.018,.964)\).
+The discrete mean is exact. The two physical grids are
+\(2^u\Z\) and \(N+1-2^u\Z\), so the squared smoothing
+cost before the divisor-weight comparison is
+\(O(Q\log(2QX^{\epsilon'})/(QX^{\epsilon'})+Q/P)\).
+The wave estimate and divisor moment argument of \cite{waves}
+give a fixed power saving in each signed form after centering.
+
+At every cut \(j\) the genuine borrow is symmetric in the two legs:
+\[
+ (x\bmod 2^j)+((N-x)\bmod 2^j)
+       =(N\bmod 2^j)+2^j b_j .
+\]
+Once the lower borrow branch is fixed, each test of the first
+\(R\) digits on either leg is a test on the first \(R\) raw bits,
+by \(y=C-b-x\bmod 2^R\). Joint boundary weights are finite sums
+of products of a lower-strip mask, a low word cylinder, and a
+terminal mask. In the Fourier comparison the cylinder has
+ordinary word mass one. In the high-collar comparison the
+physical lower tests are periodic modulo \(2^{u+R}\), a union
+of a fixed number of intervals, and cost \(O_R(\log X)\)
+additive Fourier mass. These facts hold also after the two
+legs are exchanged. For the full-period mean and the mean
+along the strict class, the only difference in the word
+law is the branch weight: with \(A=N\bmod 2^u\) even, the
+zero borrow weight is \((A+1)/2^u\) in the full period
+and \(A/2^u\) in the odd residues. The odd part of \(W\)
+is coprime to the physical period. This discrepancy times
+\(|\mathcal T_f(1)|\ll H X^{o(1)}\) is power small.
+
+\section{Choosing the cut at each angle}
+
+Partition the active word into a fixed number \(M_0\) of consecutive
+macroblocks of lengths \(\asymp K\) each smaller than
+\(c_{\rm top}K/2\). Order them from high to low. We now fix
+parameters for all possible rewards and angles, starting with
+the lowest block and working upward.
+
+In macroblock \(i\), choose a fixed target Fourier budget
+\(\epsilon_i>0\). If there are lower blocks \(j>i\), require
+\(\epsilon_i<\tau_j/(4M_0)\) for each already chosen arithmetic
+saving \(\tau_j\). Also require
+\(\epsilon_i<\epsilon/(2M_0)\), where \(\epsilon\) is an admissible
+whole-word Fourier budget from the preceding section.
+Choose a fixed tile size \(h_i\) large enough so that the
+logarithm of the polynomial bound in Lemma~\ref{lem:inverse},
+divided by \(h_i\), is smaller than a fixed small multiple of
+\(\epsilon_i\). Use aligned, disjoint \(h_i\)-tiles and drop
+a terminal remainder of bounded length when counting them.
+
+A tile at a given angle either satisfies the conclusion of
+Lemma~\ref{lem:inverse}, or has row contraction by \(1-\eta_{h_i}\).
+For a definitive test call it contracting when the hypothesis
+of that lemma fails. Choose a small fixed density threshold
+\(\delta_i>0\). If there are fewer than \(\delta_i K/h_i\)
+contracting tiles, the cost \(O(2^{h_i/2})\) per such tile,
+the polynomial bound for the others, and the fixed remainder
+give
+\[
+                  \Acal(\mathcal B_i,\theta)\ll X^{\epsilon_i}.
+\]
+Choose \(\delta_i\) small enough for this inequality.
+If there are at least \(\delta_i K/h_i\) contracting tiles,
+their product gives \(X^{-\sigma_i}\) with \(\sigma_i>0\) fixed,
+even after removing a bounded number of tiles. Apply the
+fixed-collar arithmetic at the top of this macroblock.
+The entire macroblock fits inside the retained collar for
+both row arguments, so this determines a fixed saving
+\(\tau_i>0\). This completes the parameter construction
+for step \(i\). In particular the upper Fourier budgets
+are chosen only after the lower savings are fixed.
+
+If no macroblock meets its contraction density, multiply the
+Fourier bounds and use the physical comparison on the whole
+word. Otherwise let \(i\) be the highest macroblock meeting
+its density. At the cut just above it expand over the finite
+true intermediate states. The top factor starts with the
+histories and borrow furnished by the bottom factor, so its
+first \(R\) rewards include precisely the seam terms. Its
+shifted word mass is \(O(X^{\tau_i/4})\) and its physical
+mass at most \(O(X^{\tau_i/4}\log X)\). Insert the top
+Fourier characters, and the additive characters of the lower
+masks, as external twists in the low factor's signed estimate.
+For each of the three forms this is power small. Its full
+period model mean is also power small. Indeed the same tile
+contraction on the entire word controls its
+\(U^k\) norm and hence its mean. To insert a low cylinder,
+sum over the first \(R\) raw cube input digits in all
+\(k+1\) streams before using the bound on the remaining
+transfer. This fixes the cylinder factor at every vertex
+and loses only a bounded number of contracting tiles.
+Terminal tests are already allowed.
+Then average the two genuine low borrow strips.
+
+This proves the centered comparison for every angle with
+one fixed positive power, since the finite parameter
+construction holds at all angles. Character inversion
+proves it at any specified integer site. Each coordinate
+takes \(O(\log X)\) values, so summing over all possible
+sites gives the stated estimate after shrinking the power.
+Finally insert the nonnegative test into the usual lower
+Chen bracket in \cite[Section~1]{arithmetic}; the unsigned
+model input is the ordinary short interval calculation
+used there. The main term with \(\mu\gg(\log X)^{-C}\)
+dominates the power error. This proves Theorem~\ref{th:chen}.
+
+\begin{thebibliography}{9}
+\bibitem{arithmetic} Z. Shen, \emph{Exact long binary word counts
+in Chen representations}, Article IV research record, v290.
+\bibitem{typeone} Z. Shen, \emph{Reflected binary phases in
+the prime Type I terms at the Chen level}, Article IV research record, v290.
+\bibitem{waves} Z. Shen, \emph{Sparse-target parity and exact
+counts in Chen's sieve}, Article IV research record, v289.
+\bibitem{model} Z. Shen, \emph{Local limits for all reflected
+binary triple counts}, companion research record, v292.
+\bibitem{application} Z. Shen, \emph{Exact three-bit profiles
+in short Chen windows}, companion research record, v292.
+\bibitem{kon} J. Konieczny, \emph{Gowers norms for the
+Thue--Morse and Rudin--Shapiro sequences}, Ann. Inst. Fourier
+\textbf{69} (2019), 1897--1913.
+\href{https://doi.org/10.5802/aif.3285}{DOI}.
+\bibitem{bkm} J. Byszewski, J. Konieczny, and C. M\"ullner,
+\emph{Gowers norms for automatic sequences}, Discrete Analysis
+2023:4. \href{https://arxiv.org/abs/2002.09509}{arXiv:2002.09509}.
+\bibitem{sob} B. Sobolewski, \emph{On the behavior of binary
+block-counting functions under addition},
+\href{https://arxiv.org/abs/2412.15851}{arXiv:2412.15851}.
+\bibitem{menon} S. Menon, \emph{Gowers uniformity of primes with
+sum-of-digits restrictions},
+\href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}.
+\bibitem{replay} \texttt{v292\_finite\_memory\_transfer\_replay.py},
+exact finite-word and integer-quotient checks, 2026.
+\end{thebibliography}
+\end{document}

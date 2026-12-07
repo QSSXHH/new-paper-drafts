@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\F}{\mathcal F}
+\title{Uniform covariance for word counts under digital reflection}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize when two real labels on adjacent binary digits have
+a uniformly positive covariance matrix under reflection about an
+arbitrary integer target. The criterion is a nonzero bilinear form
+in their Walsh coefficients after removal of boundary terms.
+Repeated-digit words of arbitrary fixed length give a wider class
+of positive examples. These bounds permit two-sided off-center
+windows in prime--almost-prime representations of each large even
+integer, simultaneously in several multiplicatively independent
+bases.
+\end{abstract}
+
+\section{A criterion for binary adjacent pairs}
+
+Take \(x\) uniformly modulo \(2^K\), let \(y=(N-x)\bmod 2^K\),
+and write \(\xi_j=2d_{2,j}(x)-1\), \(\eta_j=2d_{2,j}(y)-1\).
+The two streams are each individually independent and uniform.
+Let \(f,g\) be fixed real labels on \(\{-1,1\}^2\). Over any
+common digit interval of length \(L\) in \([0,K)\), let \(S_f(x)\)
+and \(S_g(y)\) be the corresponding sums over adjacent pairs.
+Write
+\[
+ f(r,s)=\mu_f+\alpha_f r+\beta_f s+b_f rs,\qquad
+ a_f=\alpha_f+\beta_f ,
+\]
+and define \(\mu_g,\alpha_g,\beta_g,a_g,b_g\) in the same way.
+The mean of \(S_f\) is \((L-1)\mu_f\).
+
+\begin{theorem}\label{thm:walsh}
+The smallest eigenvalue of \(L^{-1}\Cov(S_f(x),S_g(y))\) is
+bounded below by a positive constant for all sufficiently large
+\(L\), uniformly in \(K,N\) and the interval, if and only if
+\[
+ B=a_f b_g+b_f a_g\ne0.
+\]
+For a common label \(f=g\) this is equivalent to \(a_f b_f\ne0\).
+In the degenerate case there are even targets \(N=2^K\) on which
+the odd splits have normalized fluctuations confined to
+\(O(L^{-1/2})\) of a fixed linear subspace whenever the window
+excludes bit \(0\).
+\end{theorem}
+
+\begin{proof}
+Write \(t_j=d_{2,j}(N)\) and let \(b_j\) be the borrow entering bit
+\(j\) in subtraction. Put \(s_j=(-1)^{t_j+b_j}\), so
+\(\eta_j=s_j\xi_j\). The sigma field \(\F_j\) reveals the input
+below bit \(j\). Thus \(s_j\) is \(\F_j\)-measurable and
+\(\xi_j\) is independent of \(\F_j\). If \(s_j=1\), then
+\(b_{j+1}=d_{2,j}(x)\). If \(s_j=-1\), then \(b_{j+1}=b_j\).
+For \(p_j=\Prob(s_j=1)\) this gives \(p_{j+1}\le1-p_j/2\).
+
+The centered word sum has one martingale difference at each bit.
+For an interior index \(j\) these two differences are
+\[
+ (a_f+b_f\xi_{j-1})\xi_j,\qquad
+ (a_g+b_g\eta_{j-1})\eta_j .
+\]
+The first and last differences use the boundary coefficients
+\(\alpha_f\) and \(\beta_f+b_f\xi_{j-1}\) on the first stream,
+with the analogous rule on the second. By orthogonality of
+martingale differences at different indices, the endpoints
+contribute \(O_{f,g}(1)\) to the covariance matrix. Each interior
+diagonal is \(V_f=a_f^2+b_f^2\) or \(V_g=a_g^2+b_g^2\).
+
+Put \(A=a_f a_g-b_f b_g\). On \(s_{j-1}=1\), averaging the
+cross term over bit \(j-1\) gives \(-(-1)^{t_j}B\), since
+\(s_j=-(-1)^{t_j}\xi_{j-1}\). On \(s_{j-1}=-1\) the sign \(s_j\)
+is fixed by the lower prefix and the average is \(s_j A\).
+On an interval of \(m\) such indices, summing
+\(p_j+p_{j-1}/2\le1\) gives
+\(\sum_j p_{j-1}\le 2m/3+2/3\). The absolute value of the
+normalized off-diagonal entry is therefore at most
+\[
+ \max\{|A|, (|A|+2|B|)/3\}+O_{f,g}(L^{-1}).
+\]
+As \(A^2+B^2=V_f V_g\), the bound stays a fixed distance below
+\(\sqrt{V_f V_g}\) when \(B\ne0\). The determinant and trace of
+the matrix give the required lower bound.
+
+For \(N=2^K-1\), the second bit string complements the first.
+On the interior the two sums are linear combinations of the same
+sums of \(\xi_j\) and \(\xi_{j-1}\xi_j\), with coefficient rows
+\((a_f,b_f)\) and \((-a_g,b_g)\). Their determinant is \(B\).
+At \(B=0\) a nonzero linear combination of the centered sums is
+bounded by their endpoints. For the even target \(N=2^K\)
+and odd \(x=2z+1\), the higher bits of \(y=2^K-x\) are the
+complement of those of \(z\). This gives the same dependence on
+any window above bit \(0\).
+\end{proof}
+
+The label of \(11\) has \(a_f=1/2\) and \(b_f=1/4\). In this case
+the two variances at each interior index are \(5/16\), and the
+absolute cross term is at most \(4/16\). In a common window the
+smallest eigenvalue after division by \(L\) is at least
+\((L-2)/(16L)\), since the endpoint matrices are positive
+semidefinite. An independent covariance analysis sharpens the
+asymptotic constant to \(1/8+O(L^{-1})\) in the worst common
+window \cite{audit}. The \(00\) label also passes the uniform
+criterion. The labels of \(01\) and \(10\) have \(a_f=0\).
+On a complemented window the count of \(01\) on one side is
+the count of \(10\) on the other, and these counts differ by
+at most one on any single string. This obstructs simultaneous
+windows that are separated from the diagonal by a fixed
+positive distance after normalization.
+
+\section{Repeated words in general bases}
+
+Let \(q\ge2\) be fixed and take \(x\) uniformly modulo \(q^K\),
+\(y=(N-x)\bmod q^K\). Let \(U\) count words \(a^m\) on \(x\)
+and \(V\) count words \(c^n\) on \(y\), always counting only
+words wholly inside the common \(L\)-digit interval.
+
+\begin{theorem}\label{thm:repeat}
+The matrices \(L^{-1}\Cov(U,V)\) are bounded and uniformly
+positive definite for large \(L\) in each of the following cases.
+\begin{enumerate}
+\item \(q\ge3\), \(m,n\ge1\), and \(a+c\not\equiv q-1\pmod q\).
+\item \(q=2\), \(a=c\), and \(m,n\ge2\).
+\end{enumerate}
+All constants may depend on the fixed labels and lengths.
+\end{theorem}
+
+\begin{proof}
+Reveal raw digits from low to high. Given the revealed lower
+digits, every future unrevealed suffix of \(y\) is uniform,
+since the map from the corresponding suffix of \(x\) to that of
+\(y\) is a bijection. Thus at a fully interior bit \(j\), the Doob
+difference for \(U\) is
+\[
+ H_j\bigl(\mathbf1_{\{d_{q,j}(x)=a\}}-q^{-1}\bigr),
+ \qquad
+ H_j=\sum_{r=0}^{m-1}q^{-(m-1-r)}
+          \prod_{h=1}^r\mathbf1_{\{d_{q,j-h}(x)=a\}} .
+\]
+The formula sums all words containing \(j\). The analogous
+coefficient \(J_j\) applies to \(V\). They satisfy
+\(q^{-(m-1)}\le H_j\le2\) and \(q^{-(n-1)}\le J_j\le2\).
+All differences, including the \(O(m+n)\) boundary differences,
+are bounded independently of depth, giving the upper bound.
+
+For \(q\ge3\), the two current events correspond to raw digits
+\(a\) and \(r_j=(d_{q,j}(N)-b_j-c)\bmod q\), where \(b_j\) is the
+incoming borrow. If \(r_j\ne a\), the conditional covariance
+matrix of their unweighted centered indicators has diagonal
+\((q-1)/q^2\) and cross entry \(-1/q^2\). Its smallest eigenvalue
+is \((q-2)/q^2>0\). If \(r_j=a\), the value \(d_{q,j}(N)-b_j\)
+lies in \(\{0,\ldots,q-2\}\) by the congruence assumption, since
+among values in \([-1,q-1]\) it cannot be either endpoint.
+Consequently both outgoing borrow values occur with conditional
+probability at least \(1/q\), and at most one can make
+\(r_{j+1}=a\). The expected fraction of mismatches among the
+interior indices is at least \(1/(q+1)-O_{m,n}(L^{-1})\), by
+summing \(\Prob(r_{j+1}\ne a)\ge\Prob(r_j=a)/q\). The lower
+bounds on \(H_j,J_j\) complete this case.
+
+In base two put \(\alpha=2^{-(m-1)}\) and \(\beta=2^{-(n-1)}\).
+At an interior \(j\), condition on the input below \(j-1\).
+Write the two coefficients as
+\[
+ H_j=\alpha+h X,\qquad J_j=\beta+kY ,
+ \qquad
+ X=\mathbf1_{\{d_{2,j-1}(x)=a\}},\
+ Y=\mathbf1_{\{d_{2,j-1}(y)=a\}} .
+\]
+The quantities \(h,k\) depend on the earlier lower prefixes and
+satisfy \(h\ge2\alpha\), \(k\ge2\beta\).
+The Doob difference vector is a centered sign, divided by two,
+times \((H_j,s_j J_j)\). If \(s_{j-1}=1\), then \(Y=X\) and
+the two choices of \(X\) give vectors
+\((\alpha,t\beta)\), \((\alpha+h,-t(\beta+k))\) for a sign \(t\).
+Their determinant has absolute value at least \(2\alpha\beta\).
+If \(s_{j-1}=-1\), then \(Y=1-X\) and \(s_j=t\) is fixed.
+The vectors are \((\alpha,t(\beta+k))\), \((\alpha+h,t\beta)\),
+with determinant of absolute value \(\alpha k+\beta h+hk\).
+The Gram matrix of either equally weighted pair has a uniform
+positive lower eigenvalue by its determinant and bounded trace.
+Summing over interior indices proves the claim.
+\end{proof}
+
+\section{Two-sided windows in Chen representations}
+
+The reflected synchronizing-automata theorem supplies a uniform
+Gaussian approximation with the finite model covariance and
+asymptotic independence across multiplicative dependence classes
+\cite{automata}. It applies to finite word indicators by storing
+the last \(m-1\) symbols and evaluating the label on the current
+transition. If the bases belong to distinct
+multiplicative dependence classes the limiting comparison is
+with the product of their reflected Gaussian pairs. Theorems
+\ref{thm:walsh} and \ref{thm:repeat} put all the eigenvalues
+of the relevant finite covariances in a fixed compact subset of
+\((0,\infty)\). This gives a uniform positive lower bound on the
+mass of any fixed open rectangle, by testing a smaller closed box
+on which the Gaussian densities are uniformly positive.
+
+For physical representations choose, in each selected base,
+the digit positions from just above \(N^{.02}\) to just below
+\(N^{.96}\) in place value. Count only words contained in the
+selected interval. The number of retained digits \(L_q\) is
+\((.94+o(1))\log_q N\). The signed fixed-moment comparison and
+positive polynomial-square sieve for synchronizing statistics
+transfer the positive model mass to actual Chen representations
+\cite{sieve}.
+
+\begin{corollary}
+Fix finitely many bases in distinct multiplicative dependence
+classes and one pair of labels per base satisfying the positive
+hypotheses of
+Theorem~\ref{thm:walsh} or Theorem~\ref{thm:repeat}.
+Fix a nonempty open interval for each centered word count divided
+by \(\sqrt{L_q}\). For every sufficiently large even integer \(N\)
+and each bulk interval \(J\subset(0,N)\) of length \(\asymp
+N^{.986}\) with both summands \(\asymp N\), there are
+\(\gg |J|/(\log N)^2\) representations \(N=p+P_2\) with \(p\in J\)
+satisfying all those intervals. Here \(P_2\) has at most two
+prime factors counted with multiplicity.
+\end{corollary}
+
+For example, in bases \(2,6,10\) count the adjacent word \(11\),
+and require the count on \emph{each} summand to exceed its
+unconditioned mean by between one and two units of
+\(\sqrt{L_q}\). The same-sign constraints work for all even
+targets. In a high window of an even power-of-two target the
+two binary digit sums, centered at half the window length, are
+exact negatives on all odd splits.
+
+The additive-shift local limit of Sobolewski and Spiegelhofer
+concerns the difference of \(11\) counts with many blocks in the
+shift \cite{ss}. Sobolewski treats general words under addition
+\cite{sob}. The condition here is in terms of two labels under
+reflection, with arbitrary target digits and an exact even
+obstruction in the singular case. The use of occupancy windows
+on both summands also differs in hypotheses and conclusion
+from the digit-frequency laws on single primes of Martin,
+Mauduit and Rivat \cite{mmr}.
+
+\section{Exact phase locking with a nonsingular real limit}
+
+A computation on the base-five transducer pair in the Claude RX3
+handoff gives a test of the distinction between real fluctuations
+and modular phase \cite{rx3}. Read digits from most to least
+significant, using the given initial states \(2,0\).
+For \(K\) two-digit blocks let \(c_K=(14)^K_5\), sample \(x\)
+uniformly modulo \(25^K\), and use \(y=(c_K-x)\bmod25^K\).
+Write \(R_1,R_2\) for the sums of the two output labels, treated
+as ordinary integers. The parity identity and the real limit are
+\[
+ R_1+R_2\equiv K \pmod2,\qquad
+ \frac{(R_1,R_2)-K(7/10,1)}{\sqrt K}
+ \ \Longrightarrow\
+ \mathcal N\left(0,
+   \begin{pmatrix}177/400&0\\0&7/20\end{pmatrix}\right).
+\]
+
+Here is the finite calculation and its reduction to a stationary
+variance. A block state consists of the two automaton states and
+the borrow \(e\in\{0,1\}\) leaving the block on its upper side.
+Given raw two-digit word \(u\) and lower-side borrow \(e'\),
+the reflected word is \(v=(9-u-e')\bmod25\), and the edge is
+allowed precisely when \(e=\mathbf1_{\{9-u-e'<0\}}\).
+Update the automaton states with \(u,v\) and attach the vector \(r\)
+of their two label totals. Before conditioning on the lowest
+borrow being zero, give each edge probability
+\(h(e')/(25h(e))\), where \(h(0)=3/8\) and \(h(1)=5/8\).
+These rows sum to one by counting the allowed pairs \((u,e')\).
+Start the upper borrow with law \(h\). Each named raw word with
+lowest borrow zero has probability \(25^{-K}h(0)\) by telescoping.
+The conditioned law is consequently the uniform real digit model.
+
+There are ten reachable states and one state reachable in one
+step from every row. The resulting stochastic matrix \(Q\) has
+exponential mixing. The parity defect \(r_1+r_2-1\bmod2\)
+is the difference of a state potential at the two ends of the
+edge. The potential is zero at both starts and at every state
+with borrow zero. This proves the first assertion for every
+\(K\). For the real calculation, let \(\pi\) be the stationary
+law, \(m(s)\) the conditional mean vector of the outgoing reward,
+and \(\mu=\pi m\). Solve \(u-Qu=m-\mu\) with \(\pi u=0\).
+The conditional mean of the corrected reward
+\(r-\mu+u(s')-u(s)\) is zero. Its stationary second-moment
+matrix is the displayed covariance. All entries of \(Q,\pi,u\)
+and the second moment can be computed over the rationals by
+the accompanying replay. The bounded martingale differences
+give the Gaussian limit under the unconditioned law. To impose
+lowest borrow zero, first remove the last \(\lceil\log K\rceil\)
+blocks. The distribution of the retained prefix changes in total
+variation by \(o(1)\) by the uniform mixing of \(Q\). The removed
+rewards have size \(O(\log K)\), negligible after normalization.
+
+The product of the two modular phases remains deterministic,
+while the real occupancy theorem gives two independent normal
+limits for these very automata. The example ties the two
+properties to the same explicit periodic target.
+
+
+For an explicit check, the table gives the stationary mass, the
+solution of the centered Poisson equation, and the parity potential
+\(v\) at every reachable state. The common successor \((0,0,0)\)
+has positive transition mass in every row.
+\[
+\begin{array}{c|r|rr|r}
+ (s_1,s_2,e)&\pi&u_1&u_2&v\\
+ \hline
+ (2,0,0)&21/160&-37/108&-3/8&0\\
+ (2,0,1)&11/32&11/36&17/40&0\\
+ (2,1,0)&3/40&-37/108&-3/8&0\\
+ (3,0,0)&9/160&-37/108&-3/8&0\\
+ (3,0,1)&1/8&-1/36&17/40&1\\
+ (0,0,0)&3/40&-37/108&-3/8&0\\
+ (0,1,1)&1/8&43/180&-3/8&1\\
+ (3,1,0)&3/160&-37/108&-3/8&0\\
+ (1,0,0)&3/160&-37/108&-3/8&0\\
+ (1,1,1)&1/32&-17/180&-3/8&0
+\end{array}
+\]
+
+\begin{thebibliography}{9}
+\bibitem{automata} \emph{Gaussian laws for reflected synchronizing automata},
+companion note, 6 December 2026.
+\bibitem{sieve} \emph{Local digit statistics and synchronizing automata in Chen's sieve},
+companion note, 6 December 2026.
+\bibitem{rx3} Claude RX3, \emph{Reflection inverse theorem}, version 2.0,
+Theorem 8.2 and data \texttt{cand716\_pair.txt}, 6 December 2026.
+\bibitem{audit} \emph{Binary adjacent-pattern audit and exact replay},
+independent companion audit, 6 December 2026.
+\bibitem{ss} B.~Sobolewski and L.~Spiegelhofer,
+\emph{Block occurrences in the binary expansion},
+\href{https://arxiv.org/abs/2309.00142}{arXiv:2309.00142}.
+\bibitem{sob} B.~Sobolewski,
+\emph{On the behavior of binary block-counting functions under addition},
+\href{https://arxiv.org/abs/2412.15851}{arXiv:2412.15851}.
+\bibitem{mmr} B.~Martin, C.~Mauduit and J.~Rivat,
+\emph{Nombres premiers avec contraintes digitales multiples},
+Bull.~Soc.~Math.~France \textbf{147} (2019), 259--381.
+\end{thebibliography}
+\end{document}

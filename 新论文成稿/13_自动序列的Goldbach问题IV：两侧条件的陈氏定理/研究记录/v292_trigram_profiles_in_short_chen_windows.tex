@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=24mm,vmargin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\e}{\mathrm e}
+\title{Exact three-bit profiles in short Chen windows}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the overlapping three-bit counts of two reflected binary
+words, we give an integer reduction to four coordinates per
+leg and an exact six-bit same-exit lattice test. An observed
+target block of length at least six has full augmented lattice
+for every entrance exactly when its digits before the last
+three are nonconstant. This supplies a uniform eight-dimensional
+local limit when the target has a positive density of switches,
+including every fixed nonconstant periodic target word.
+Using the finite-memory signed Chen transfer, we obtain
+prescribed complete central profiles on both summands at once,
+with fixed actual boundary states and the original short
+window and sieve level. A power-of-two target gives a
+complementary rank-four obstruction.
+\end{abstract}
+
+\section{Integral profile coordinates}
+
+All words are read from low to high. For a binary word
+\(x_0,\ldots,x_{m-1}\) write \(c_w(x)\) for the number
+of internal copies of \(w\in\{0,1\}^3\), with overlaps.
+Let \(s=x_0x_1\) and \(e=x_{m-2}x_{m-1}\) be the actual
+first and last pairs. Put \(\Delta_v=\one_{\{v=s\}}-\one_{\{v=e\}}\)
+for \(v\in\{0,1\}^2\).
+The profile is the flow of the de Bruijn walk from \(s\)
+to \(e\), of length \(m-2\).
+Use the four coordinates
+\begin{equation}\label{eq:coordinates}
+              U=(c_{001},c_{011},c_{101},c_{111}).
+\end{equation}
+Write \(u_1,u_2,u_3,u_4\) for their entries. The other
+coordinates follow from
+\begin{equation}\label{eq:flow}
+\begin{split}
+ c_{100}&=u_1-\Delta_{00},\qquad
+ c_{110}=u_2+\Delta_{11},\\
+ c_{010}&=u_1+u_3-u_2+\Delta_{01},\\
+ c_{000}&=m-2-3u_1-u_2-2u_3-u_4+
+                     \Delta_{00}-\Delta_{11}-\Delta_{01}.
+\end{split}
+\end{equation}
+Indeed the balance at each state is outgoing minus incoming
+flow, and the fourth balance follows from the first three.
+Together with the length equality these equations give an
+integer affine parametrization with no additional denominator.
+Thus the lattice of allowed homogeneous profile differences
+is \(\Z^4\) in these coordinates. The digit sum and the
+adjacent \(11\) count are given by
+\[
+ A=x_0+x_1+u_1+u_2+u_3+u_4,\qquad
+ R_{11}=x_0x_1+u_2+u_4.
+\]
+Equivalently the four integer coordinates can be taken to
+be \(A,R_{11},R_{111},R_{101}\) on fixed first pairs.
+The chart in \cite{Model} uses
+\((A,R_{11},R_{101}+R_{111},R_{111})\), an
+integer affine change of determinant of magnitude one.
+
+For the second leg let \(t_j\) be the current target bit and
+\(\beta_j\) the actual incoming borrow. The raw bit \(x_j\)
+gives
+\[
+ y_j=(t_j-x_j-\beta_j)\bmod2,\qquad
+ \beta_{j+1}=\one_{\{t_j-x_j-\beta_j<0\}}.
+\]
+The state is the most recent pair on each leg and the borrow.
+There are 32 formal states. When a bit \(1\) is output,
+the new \(U\)-reward is the unit vector indexed by the
+preceding pair on that leg. A zero output has zero
+\(U\)-reward. This also applies on a subblock with genuine
+previous pairs already present.
+
+\section{The shortest all-entry lattice certificate}
+
+For a target block of length \(l\) and fixed entry state,
+take differences of the eight accumulated rewards and the
+raw displacement between paths with identical exit states.
+Let \(L\subseteq\Z^9\) be the lattice they generate.
+
+\begin{theorem}[Exact all-entry test]\label{th:gate}
+For \(l\ge6\) the lattice \(L\) is \(\Z^9\) for every
+entry state if and only if the first \(l-3\) target
+bits are nonconstant. No target of length at most five
+has the full lattice for every entry. This minimal
+length remains six if only arithmetically realizable
+entry states are tested.
+\end{theorem}
+
+\begin{proof}
+The elementary integer calculation at lengths five and
+six is displayed below. Each table entry counts targets.
+Within an entry the number of full lattices is taken
+over all 32 entrance rows.
+\[
+\begin{array}{c|l|rrr}
+l&\text{target's first three bits}
+        &0\ \text{full rows}&16\ \text{full rows}&32\ \text{full rows}\\ \hline
+4&\text{all targets}&16&0&0\\
+5&\text{all targets}&0&32&0\\
+6&\text{constant}&0&16&0\\
+6&\text{nonconstant}&0&0&48
+\end{array}
+\]
+Here is an exact verification of the table. Enumerate
+the \(2^l\) raw words for a target and an entry, with
+the digit rule and reward above. For each exit, subtract
+the augmented reward of its first raw representative
+from every subsequent row. Apply integer elimination
+to the resulting list. At each column replace two rows
+by the second row and the Euclidean remainder of the
+first on division by the second, until entries under
+the pivot disappear. A full lattice is equivalent to
+nine pivots with absolute product one, since the row
+operations preserve the lattice. At length five,
+restricting to the 20 entry states generated by two
+prior true raw bits, two target bits, and an initial
+borrow, each target has exactly ten full rows.
+At lengths below four even the number of raw words
+is less than nine. The exact replay implements these
+integer tests.
+
+For a direct six-bit determinant take target \(100000\),
+in reading order, and entry \((00,11,1)\). This entry
+is realized by two preceding zero raw bits on a stable
+zero target. The raw integers
+\[
+                  1,2,3,4,6,7,8,9,10,13
+\]
+have common exit \((00,11,1)\). Subtract the augmented
+reward of word 1. In the order \((U_x,U_y,x)\) the
+nine resulting rows are
+\[
+\begin{pmatrix}
+ 0&0&0&0&0&1&1&-3&1\\
+ 0&1&0&0&0&1&1&-3&2\\
+ 0&0&0&0&1&1&0&-4&3\\
+ 0&1&0&0&0&1&2&-5&5\\
+ 0&1&0&1&1&1&0&-4&6\\
+ 0&0&0&0&1&1&0&-5&7\\
+ 1&0&0&0&0&1&1&-3&8\\
+ 0&0&1&0&0&2&2&-6&9\\
+ 0&1&1&0&1&1&0&-4&12
+\end{pmatrix}.
+\]
+Its determinant has absolute value one.
+
+For \(l>6\) a switch within the first \(l-3\) bits
+lies among the first three bits of a six-bit subblock.
+Fix a raw prefix and append the same suffix on each
+same-exit path pair of that subblock. If it starts at
+position \(a\), this embeds \(\Z^8\times2^a\Z\).
+There is also a pair differing only in raw bit zero
+with the same exit and displacement one. Set their
+common bit one to \(1-t_1\), which merges the borrow,
+and the following two bits equal, which merges the two
+memories. Combining the embedded score basis with
+this pair gives \(\Z^9\).
+
+Conversely suppose the first \(l-3\) bits are constant
+with value \(d\), and enter with the stable borrow
+\(1-d\). The two outputs complement each other
+throughout those bits. In the last three positions,
+the exit fixes both final pairs and the outgoing borrow.
+The identity
+\(\beta_j=t_j-x_j-y_j+2\beta_{j+1}\)
+then recovers the incoming borrow at the last two
+positions. At the first of the last three positions
+the incoming borrow was stable and the outgoing one
+has just been recovered. Hence \(x_j+y_j=t_j-\beta_j+
+2\beta_{j+1}\) is fixed there too. The entire joint
+ones count is fixed on each exit. With fixed initial
+and final pairs, it is a nonzero linear functional
+of the eight score differences, by \eqref{eq:coordinates}.
+This row is rank deficient. Its stable entrance
+is a realizable state.
+\end{proof}
+
+If a common terminal state is desired, append a three-bit
+raw reset to a certified test. Its first bit \(1-t_j\)
+merges all borrows, and the next two fixed raw bits merge
+both histories. Appending it to pairs with an earlier
+common exit preserves their score differences.
+This realizes the full lattice on a single true terminal
+fibre of the extended test.
+
+For a certified block, let \(\theta\in\T^8\) be the
+score phase and \(\alpha\in\T\) the local additive phase.
+Its complex row sum in absolute value is at most
+\[
+            \exp(-c\|(\theta,\alpha)\|_{\T^9}^2).
+\]
+Indeed a pair of paths in the same exit, each of
+probability \(2^{-6}\), incurs a deficit bounded below
+by a constant times the squared torus distance of the
+phase of its difference. The finite difference set
+generates all of \(\Z^9\), so the largest deficit
+controls the distance to the integer lattice.
+In a word with \(j\) switches one can pack
+\(\gg j-O(1)\) disjoint such gates.
+Consequently a fixed nonconstant periodic target word
+gives linearly many full gates. Real additive phases
+near integers may have little pure additive loss, as
+usual. The certificate controls every nonintegral score
+phase independently of an added linear twist.
+
+\section{An eight-dimensional local limit with actual endpoints}
+
+\begin{lemma}\label{lem:llt}
+Suppose a length-\(m\) target has at least \(c m\) switches
+for fixed \(c>0\).
+Take either fixed incoming borrow, any fixed first two
+raw bits, and any fixed last three raw bits.
+Make the other bits independent and fair.
+The joint vector \((U_x,U_y)\) has exact mean \(\mu\),
+with every component \((m-2)/8+O(1)\), and exact
+covariance \(\Sigma\), with all eight eigenvalues
+\(\asymp_c m\).
+Uniformly for integer \(k\in\Z^8\), its point mass is
+\[
+ \frac{\exp(-(k-\mu)^{T}\Sigma^{-1}(k-\mu)/2)}
+      {(2\pi)^4\sqrt{\det\Sigma}}+O_c(m^{-9/2}).
+\]
+\end{lemma}
+
+\begin{proof}
+The free raw interval is a uniform word.
+The reflected portion on this interval is uniform by
+the affine subtraction permutation with the incoming
+borrow determined by the fixed lower bits.
+Only \(O(1)\) literal triples touch either frozen end.
+This proves the mean assertion.
+
+Under the unweighted transition rule three independent
+raw bits have a common exit atom of probability at least
+\(1/8\), by the repair reset used above.
+Thus the unweighted three-step transition contracts
+zero-sum complex row vectors in one-norm by a factor
+at most \(7/8\). Tilt the rewards by a small complex
+vector \(\zeta\) and after each three-step matrix product
+divide the propagated row by its total mass.
+The normalized row differs from the corresponding
+unweighted row by \(O(\|\zeta\|)\) uniformly in position.
+Indeed on a fixed small polydisk its difference
+satisfies the \(7/8\) contraction plus an
+\(O(\|\zeta\|)\) perturbation, because the rewards
+in each block are bounded. The normalizing
+denominator is \(1+O(\|\zeta\|)\).
+The fixed starting and ending bits change only
+boundedly many stochastic factors.
+Summing the analytic logarithms of the normalizers
+gives the log moment-generating function, bounded by
+\(O(m)\) on this fixed polydisk. Cauchy's estimates
+give a Taylor expansion with the exact \(\mu,\Sigma\)
+and a cubic error \(O(m\|\zeta\|^3)\).
+
+The free interior retains linearly many disjoint full
+gates, so its normalized characteristic function is
+bounded by \(\exp(-c' m\|\theta\|_{\T^8}^2)\).
+At zero this implies the lower eigenvalue bound for
+\(\Sigma\). The analytic estimate gives the upper bound.
+In Fourier inversion keep
+\(\|\theta\|\le m^{-1/2}\log m\), using the Gaussian
+Taylor expansion there. The remaining integral
+has error smaller than any inverse power of \(m\).
+The integrated cubic error in eight dimensions
+is \(O_c(m^{-9/2})\), which proves the formula.
+\end{proof}
+
+\section{A true short-window Chen consequence}
+
+Set \(X=N\) even, \(H=X^{.986}\),
+\(u=\lceil .020\log_2 X\rceil\), \(v=\lfloor .960\log_2 X\rfloor\),
+\(m=v-u\), and take a physical bulk interval \(J\)
+of length \(\asymp H\).
+Let \(W\) be fixed and squarefree, \(6\mid W\),
+with a strict class \(a_0\bmod W\), so that
+\((a_0(N-a_0),W)=1\).
+The words of both summands are their actual bits
+in positions \([u,v)\); the first pair is at \(u,u+1\).
+Let \(T=2^u\), and \(C=\lfloor N/T\rfloor\bmod 2^m\).
+The low residue \(x\bmod T\) fixes the true borrow at \(u\)
+by comparison with \(N\bmod T\). The reflected word
+is \(C-\beta-x_{\rm word}\bmod 2^m\).
+
+\begin{theorem}[Both complete profiles]\label{th:chen}
+Suppose the observed target word has at least \(c m\)
+switches. Choose either true lower borrow strip with
+period density \(\xi\gg(\log X)^{-C_0}\) and fix the
+first raw pair arbitrarily.
+Select a terminal state on both legs by the real
+three-bit raw reset
+\[
+                    (1-t_{m-3},0,0).
+\]
+For each pair of integer profiles satisfying the two
+start-to-end flow conditions and of total length \(m-2\),
+whose eight entries \eqref{eq:coordinates} lie within
+\(M\sqrt m\) of \((m-2)/8\), there are
+\[
+                   \gg \frac{\xi H}{\varphi(W)(\log X)^6}
+\]
+representations \(N=p+P_2\) with \(p\in J\),
+\(p\equiv a_0\bmod W\), having those two complete
+profiles and the chosen boundary data.
+The conclusion applies to a density-one set of targets.
+It also applies, for example, to every sufficiently
+large member of \(N=2(2^{2j}-1)/3\).
+\end{theorem}
+
+\begin{proof}
+On the period \(2^v\) choose the true lower strip,
+the first raw pair, and the terminal state.
+The first pair on the second leg is already determined
+by the real borrow. The terminal state test includes the
+subcylinder fixing the three raw reset bits. This
+subcylinder has mass \(\xi/32\) and fixes the actual
+terminal pair on each leg and outgoing borrow.
+Conditional on it, Lemma~\ref{lem:llt} gives mass
+\(\asymp m^{-4}\) for every specified central
+eight-coordinate site. The endpoints and
+\eqref{eq:flow} then give the whole profile on each leg.
+This uses the terminal-state mask in the sieve and the
+more restrictive reset only in its model mass lower bound.
+
+Apply the general finite-memory angular comparison
+of \cite[Theorem 1]{Transfer} to the 8-component
+bounded transition reward in \eqref{eq:coordinates}
+and this product of actual boundary tests.
+It retains the original \(D=X^{.477}\) coefficients
+and all three signed comparison forms, including both
+ordered switched products in the physical interval
+\(N-J\). On a switch the lower borrow is unchanged
+under reflection, the terminal pairs are exchanged,
+and the first pair can be rewritten using the fixed
+true lower borrow. The original prime-coordinate
+class is transformed to \(N-a_0\bmod W\) as required.
+The exact integer site indicator is covered by the
+comparison against its period mean.
+The mean lower bound \(\gg \xi m^{-4}\) is
+inverse-logarithmic, so the positive Chen bracket
+gives the claimed lower bound at the original level.
+
+For each fixed pair of cuts, fair target bits in a
+complete period give linearly many disjoint certified
+six-bit blocks except for a power-small proportion,
+by a binomial deviation bound. The parity restriction
+does not affect the observed bit positions.
+The cuts take a bounded number of values on a dyadic
+range of targets, and the remnants of the periods have
+length \(O(X^{.960})\). This proves the density-one
+assertion, with a power-small exceptional proportion.
+The displayed explicit even family has alternating
+target bits throughout the observed block for large \(j\).
+\end{proof}
+
+\begin{corollary}[Sites on two variance scales]\label{cor:aniso}
+Suppose the observed switch count \(j_N\) tends to
+infinity. Use the same true borrow strip and boundary
+conditions. Translate the two profiles with these
+endpoints into the chart of \cite{Model}. Require that
+this site lie in any fixed central covariance ellipsoid
+of the model in that chart with the chosen incoming
+borrow and no endpoint mask. Then the lower bound is
+\[
+                \gg \frac{\xi H}{\varphi(W)(\log X)^4j_N^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+The anisotropic local limit in \cite[Theorem 1]{Model}
+has four variances of order \(m\) and four of order
+\(j_N\), in affine unimodular coordinates adapted to
+complementation. Its model statement includes weights
+on the true initial and terminal states. Here the
+boundary event has probability at least \(1/32\)
+under the fixed incoming borrow by the explicit
+three-bit reset. Its central site mass is therefore
+\(\asymp m^{-2}j_N^{-2}\) in the model with the
+boundary weight, since the uniform error is smaller
+than this central main term. Multiplying by the true
+strip density and applying the same signed comparison
+proves the result.
+\end{proof}
+
+\paragraph{A true constant-period obstruction.}
+For \(N=2^k\) and an odd prime coordinate the true
+lower borrow is one and the observed target word is zero.
+The two observed words are exact complements.
+Thus for each \(w\in\{0,1\}^3\) the right
+count equals the left count of its bitwise complement.
+With the boundary pairs fixed, the joint profile then
+has at most four affine degrees of freedom. Its precise
+rank is four on long free words: already the one-leg
+three-bit internal statistics have a full-rank
+four-coordinate lattice with endpoints fixed, by the
+one-leg projection of the full gate above and a suffix
+reset. In a stable complementary run the score
+annihilator is exactly the graph relation for the
+complement transformation in \eqref{eq:flow}.
+This genuine degeneration persists after the ordinary
+flow constraints, since those constraints operate on
+one leg at a time.
+
+\begin{corollary}[Complementary spectra on powers of two]
+\label{cor:power}
+For a sufficiently large power of two \(N\), fix the
+first and last raw pairs on the prime leg arbitrarily.
+Every central left profile satisfying the length and
+flow conditions, together with the uniquely determined
+right complementary profile, occurs in
+\(\gg H/(\varphi(W)(\log X)^4)\) true Chen
+representations on the same window and strict class.
+\end{corollary}
+
+\begin{proof}
+In the model choose the true stable strip, of density
+\(1-2^{-u}\), and fix the first and last two raw bits.
+The interior raw bits are independent and fair.
+The four-dimensional version of Lemma~\ref{lem:llt}
+now uses the one-track projection of the six-bit
+certificate. That projection only reads the raw leg,
+so it is full for every preceding raw pair, irrespective
+of the ambient target. Its Fourier decay and covariance
+give central model mass \(\asymp m^{-2}\), including
+the fixed-probability raw boundary event.
+The reflected profile and its boundary data are then
+identical to the bitwise complement.
+The finite-memory Chen comparison with the stable
+borrow and the two actual boundary tests yields the
+stated lower bound.
+\end{proof}
+
+\paragraph{Comparison with block local laws.}
+Sobolewski \cite[Theorem 1.2]{Sob} gives a one-dimensional
+local limit for the difference of occurrences of a fixed
+binary pattern under addition of a shift. We use a joint
+finite-word reflection with two complete profiles, actual
+boundary pairs, and the fixed-target Chen comparison
+on both genuine switches.
+
+\begin{thebibliography}{9}
+\bibitem{Transfer} Z. Shen, \emph{Finite-memory digit tests in the
+signed Chen sieve}, companion Article IV research record,
+v292, 2026. \path{v292_finite_memory_tests_in_the_chen_sieve.tex}.
+\bibitem{Model} Z. Shen, \emph{Local limits for all reflected
+binary triple counts}, companion Article IV research record,
+v292, 2026. \path{v292_reflected_triple_spectrum_model.tex}.
+\bibitem{Sob} B. Sobolewski, \emph{On the behavior of
+binary block-counting functions under addition}, 2024.
+\href{https://arxiv.org/abs/2412.15851}{arXiv:2412.15851}.
+\bibitem{Replay} Exact replay
+\path{v292_trigram_profiles_in_short_chen_windows_replay.py}.
+\end{thebibliography}
+\end{document}

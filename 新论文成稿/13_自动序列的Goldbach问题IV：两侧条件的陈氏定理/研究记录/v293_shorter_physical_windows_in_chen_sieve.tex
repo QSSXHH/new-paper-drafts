@@ -1,0 +1,773 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype,url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Rtwo}{\mathscr R_2}
+\title{Shorter physical windows in the signed Chen sieve}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer position-dependent finite-memory tests of both summands to
+Chen representations in every bulk interval of length comparable to
+\(N^{.9735}\). Arbitrary rewards can be supported between binary
+depths \(.020\) and \(.945\). A fixed number of genuine higher
+digits and borrow tests can be retained up to depth \(.960\).
+The proof uses a positive original Chen bracket with reset sieve
+parameters. A slowly varying additive wave can be replaced by a
+multiplicative twist for high primitive conductors. At low conductors
+we group the physical harmonics before bounding the contribution of
+each zero. This gives signed estimates beyond the span of the
+usual two-slope completion.
+\end{abstract}
+
+\section{Statement}
+
+Write \(X=N\) for an even target, \(K=\log_2 X\), \(L=\log X\),
+and set
+\[
+ r=.9735,\quad H=X^r,\quad
+ d_0=.4732,\quad D=X^{d_0},\quad
+ z=X^{.0915},\quad Y=X^{.303},\quad w_*=X^{.245}.
+\]
+All physical intervals lie in a fixed bulk \([cX,(1-c)X]\).
+Fix a squarefree \(W\) divisible by six and a class \(a_0\bmod W\)
+with \((a_0(N-a_0),W)=1\).
+The first sequence is the prime indicator on \(J\).
+The other two are the ordered triple indicators on \(N-J\),
+\[
+ \Rtwo:\ z\le p_1<Y\le p_2\le p_3,\qquad
+ \Rtwo':\ Y\le p_1\le p_2\le p_3,\qquad n=p_1p_2p_3 .
+\]
+Write \(J_f=J\) or \(N-J\) and \(a_f=a_0\) or \(N-a_0\bmod W\)
+according to the arm. For a test \(w\) on the prime coordinate
+define \(w_f(n)=w(n)\) or \(w(N-n)\) accordingly, and put
+\begin{equation}\label{eq:arm}
+ \T_f(w)=\sum_d\lambda(d)
+       \sum_{\substack{n\in J_f\\ n\equiv N\ (d)\\n\equiv a_f\ (W)}}
+                         f(n)w_f(n).
+\end{equation}
+The weights are supported on squarefree \(d\le D\) with \((d,WN)=1\).
+The prime-arm weights are \((D,Y)\)-factorable and the two
+switched weights are \((D,1)\)-factorable in the sense of
+\cite[Section 2]{waves}. Thus a permitted split \(UV=D\)
+represents the coefficient as a sum over \(d=uv\), \(u\le U\),
+\(v\le V\), with joint divisor-bounded coefficients. A fixed
+finite sum of such weights is allowed.
+
+Let \(u=\lceil .020K\rceil\) and \(b=\lfloor .945K\rfloor\).
+Read the two actual binary words in \([u,b)\). At each position
+use any bounded integer vector reward of the current and the
+previous \(R\) bits on both sides, with fixed memory \(R\),
+dimension and reward bound. The reward tables may vary with the
+target and the position. Denote the vector sum by \(S_N\),
+using zero padding at the start of the active block.
+A mark \(M\), bounded by one, may depend on the entering
+borrow, the first and last \(R\) bits of both active words, and
+the active outgoing borrow. It may also read a fixed number
+of bits of either true summand and true binary borrows at
+arbitrary positions between \(b\) and
+\(v=\lfloor .960K\rfloor\), with all bit positions \(<v\).
+Let \(P=2^v\). These tests are functions of \(x\bmod P\).
+
+\begin{theorem}\label{thm:main}
+Let \(J\) have length comparable to \(H\). For \(F\) bounded
+by one on the score lattice and
+\(\mu=\E_{x\bmod P,\ x\ {\rm odd}}M(x)F(S_N(x))\),
+each original signed form \eqref{eq:arm} satisfies
+\[
+                    \T_f(MF(S_N)-\mu)\ll_A H L^{-A}
+                    \qquad(A>0).
+\]
+The estimates are uniform in all the test data described above.
+When \(M,F\ge0\) and \(\mu\gg L^{-C}\) for a fixed \(C\), the
+weighted count of \(p+P_2=N\) is
+\(\gg_C H\mu/(\ph(W)L^2)\) in \(J\) and the strict class.
+Here the factors of \(P_2\) are counted with multiplicity.
+\end{theorem}
+
+With all higher marks removed, the arbitrary-reward block has
+length \(.925K+O(1)\), compared with \(.940K+O(1)\) in
+\cite{finite}. The same theorem also applies to tests on the
+full block \([u,v)\) if, at every score angle and after fixing
+each entering borrow, the word phase has shifted Fourier mass
+\(\ll X^{10^{-6}}\). This second assertion follows from
+Proposition~\ref{prop:slow} and the physical paste below.
+It permits more upper read positions when the phase spectrum
+is sufficiently small.
+
+\begin{corollary}\label{cor:example}
+In the shorter physical interval one can prescribe central
+integer values of the two adjacent-\(11\) counts in \([u,b)\)
+and any values of a fixed number of raw prime-side bits
+between \(b\) and \(v-1\). For standardized sites in any fixed
+bounded box there are \(\gg H/(\ph(W)L^3)\) representations,
+uniformly in the even target.
+\end{corollary}
+Indeed, the ordinary reflected local limit \cite[Theorem 1]{counts}
+gives mass \(\gg L^{-1}\) for the two counts in the lower word on
+each incoming branch. The upper raw bits are independent of the
+lower \(b\) bits in the model. The prescribed bits cost only a
+fixed factor. The odd-residue lower word uses its true two
+borrow-strip masses. Theorem~\ref{thm:main} also accepts any of
+the eight-dimensional profile sites from \cite{trigrams} whose
+integer mass satisfies its hypothesis at this cut.
+
+\section{The ordinary and slow signed estimates}
+
+For any one of the intervals \(J_f\), write its center as
+\(x_*\asymp X\). We use intervals of length at most \(H\),
+with the same reference \(H\) in all comparisons.
+For the next statement a harmonic polynomial is evaluated
+in the actual product variable \(n\). Reflection just multiplies
+its coefficients by unit phases and reverses their indices.
+
+\begin{proposition}\label{prop:slow}
+Let \(\omega_*=.94690\) and \(P\le X^{.960}\). Suppose
+\[
+ G(n)=\sum_{0<|k|/P\le X^{-\omega_*}} c_k\e(kn/P),
+ \qquad |c_k|\le1,\qquad \sum_k |c_k|\le X^{10^{-5}}.
+\]
+Then the sum in \eqref{eq:arm} with \(w_f=G\)
+is \(O_A(HL^{-A})\) for each \(A\). Here it suffices that
+\(\lambda\) be divisor bounded.
+At the zero wave the ordinary discrepancy satisfies
+\begin{equation}\label{eq:ordinary}
+ \sum_{d\le D}\tau(d)^C
+ \left|\sum_{\substack{n\in J_f\\n\equiv N\ (d)\\n\equiv a_f\ (W)}} f(n)
+       -\frac{M_f(J_f)}{\ph(Wd)}\right|
+        \ll_{A,C} HL^{-A}.
+\end{equation}
+The prime model \(M_f\) is \(\int_{J_f}dt/\log t\).
+For the two switches it is the ordinary number of the
+indicated products in \(J_f\).
+\end{proposition}
+
+\begin{proof}
+Use the unit character expansion modulo \(q=Wd\), and write a
+character at its primitive conductor \(e\mid q\) with the residual
+unit restriction modulo \(\ell=q/e\). Take \(R_0=X^{.027}\).
+An induced primitive conductor has harmonic cost
+\[
+ \sum_{\substack{q=Wd\\ e\mid q}}\frac{\tau(d)^C}{\ph(q)}
+       \ll_W\frac{\tau(e)^{O(C)}L^{O(C+1)}}{\ph(e)}.
+\]
+This follows from \(\ph(e\ell)\ge\ph(e)\ph(\ell)\) and the
+harmonic divisor bound. The character factors of the target
+class have modulus one.
+
+\paragraph{High conductors.}
+On a nonzero mode write \(\alpha=k/P\),
+\(t_\alpha=2\pi\alpha x_*\). The residual multiplier
+\(\e(\alpha n)n^{-it_\alpha}\) has supremum one and variation
+\(O(1+|\alpha|H^2/X)\) on \(J_f\). This is at most \(O(X^{.00010})\).
+Use partial summation and bound the high primitive first moment
+uniformly on subintervals with the multiplicative twist
+\(n^{it_\alpha}\). At \(\alpha=0\) the same bound holds.
+
+For the two switches group \(p_1\) and \(p_2p_3\).
+In a dyad \(AB\asymp X\), \(A\ge z\), \(A\le B\).
+Keep the order gates and the clipped product interval by
+the half-integer logarithmic separation in \cite[Sections 2--3]{waves}.
+For fixed \(\ell\) retain its unit condition on each factor.
+The twist splits on the two factors and has modulus one.
+Cauchy--Schwarz and the ordinary primitive character large sieve
+give a first moment on a conductor dyad \(e\asymp E\) bounded by
+\[
+ X^{o(1)} E^{-1}\big((A+E^2)(B+E^2)AB\big)^{1/2}.
+\]
+After harmonic summation in \(\ell\) and dyadic summation in \(E\)
+this is \(O(X^{o(1)}(X/R_0+X/\sqrt z+D\sqrt X))\).
+
+For primes use a fixed Heath--Brown identity on \(\Lambda\)
+and remove prime powers. Group the identity factors in each
+dyadic term. Either two groups each have length at least
+\(X^{.06+o(1)}\), or a single unrestricted factor exceeds
+\(X^{.5+o(1)}\) and the product of all other factors is
+at most \(X^{.06+o(1)}\). Indeed, if all factors are
+below \(X^{.06}\), a first partial product across \(X^{.06}\)
+stays below \(X^{.12+o(1)}\). If a factor exceeds the
+square-root scale the complementary product decides.
+Use order four or larger so the large factor has coefficient
+\(1\) or \(\log\). In the first case apply the same large sieve
+with \(A\gg X^{.06}\), so the middle loss is \(X^{.970+o(1)}\).
+In the second case retain the actual short interval on the free
+factor. For each \(e>R_0\), P\'olya--Vinogradov and partial
+summation, after M\"obius expansion of its \(\ell\)-unit
+restriction, give a bound
+\[
+ \tau(\ell)L^{O(1)}\,e^{1/2}(1+|t_\alpha|H/X)
+\]
+per short factor. For each divisor of \(\ell\), the ratio of
+the free interval length to its location is \(O(H/X)\).
+The harmonic sum in \(\ell\) and the primitive first moment cost
+at most
+\[
+ X^{.06+o(1)}D^{3/2}(1+|t_\alpha|H/X)
+       \ll X^{.7964+o(1)} .
+\]
+The test \(1/\log n\) which converts the log-weighted prime
+sum is absorbed by partial summation on the product.
+The maximum of the high powers on all arms, before the
+residual multiplier and the harmonic mass, is \(.9732\).
+Their total cost is \(X^{.00011}\). This gives a power saving.
+
+\paragraph{Low conductors.}
+On a switch fix the actual prefix \(b'=p_1p_2\), so
+\(b'\le X^{2/3}\). On the prime arm take \(b'=1\).
+Write \(Z=X/b'\), \(Y_{b'}=H/b'\). The interval of the last
+prime is \(J_f/b'\), clipped at \(p_2\) on the switches.
+Remove the \(\ell\)-unit restriction on the last prime by
+deleting its prime divisors. A fixed prefix loses at most
+\(O(L)\) such primes. After the harmonic lift and all prefixes
+its cost, including the Fourier mass, is
+\(X^{.027+2/3+.00001+o(1)}\). The prefix unit condition
+can remain in the positive bounds.
+For the principal term in the ordinary regime,
+dropping the unit condition costs \(O((H/z+1)L^{O(1)})\).
+Indeed a bad prime \(p\mid d\) is at least \(z\) on a switch.
+It costs \(O(H/p+1)\) possible products and its harmonic
+weight over multiples \(d\) is \(O(L^{O(1)}/p)\).
+The prime arm has no nonunit primes in the bulk.
+In the oscillatory regime it suffices to bound the retained
+principal integrals in absolute value.
+
+On each last-prime interval with left endpoint \(a\), first
+apply the ordinary truncated explicit formula to
+\(\psi(t,\chi)-\psi(a,\chi)\) using the same height
+in \([T_0,2T_0]\), \(T_0=X^{.081}\), at both endpoints.
+The character-dependent constant cancels in this difference.
+The cutoff is fixed for all harmonics.
+Partial summation of the resulting remainder against
+\(\e(kb't/P)/\log t\) costs
+\(O(1+|\alpha|H)\) up to logarithms, so the dyadic remainder
+after normalization has size at most
+\[
+ \frac{E Z}{T_0}(1+X^{r-\omega_*})X^{.00001}L^{O(1)}
+        \ll Y_{b'}X^{-.00089+o(1)}.
+\]
+Prime powers and unit deletions in the last prime cost at most
+\(X^{.027+5/6+.00001+o(1)}\) in all prefixes, using
+\(\sum_{b'\le X^{2/3}}(X/b')^{1/2}\ll X^{5/6}\).
+The same bounds with the wave costs set to one apply at zero.
+
+Each zero \(\rho=\beta+i\gamma\) now has an integral on a
+physical subinterval \(I\subset J_f\) with phase derivative
+\(2\pi k/P+\gamma/y\) in the variable \(y=b't\).
+The smooth amplitude has size and total variation
+\(O(Z^{\beta-1}/b')\) on that interval. We claim
+\begin{equation}\label{eq:zerointegral}
+ \sum_k |c_k|
+   \left|\int_{I/b'}\e(kb't/P)\frac{t^{\rho-1}}{\log t}\,dt\right|
+       \ll \frac{Z^{\beta-1}}{b'}(H+P\log(2P)).
+\end{equation}
+For \(|\gamma|\le C_1 X^{1-\omega_*}\), the stationary index
+\(-\gamma P/(2\pi y)\) moves by at most
+\(O(PH X^{-1-\omega_*})=O(X^{-.0134})\) on \(J_f\).
+There are \(O(1)\) integer indices within distance two of its
+value at \(x_*\). For these use the length \(H\).
+All other indices are bounded by the first derivative test
+and partial summation, giving
+\(O(P/|k+\gamma P/(2\pi x_*)|)\) after taking out the amplitude.
+The harmonic sum proves \eqref{eq:zerointegral}.
+For \(|\gamma|>C_1 X^{1-\omega_*}\), choose \(C_1\) large
+in terms of the bulk. The derivative has constant sign and
+size \(\gg|\gamma|/X\) on every retained harmonic.
+There are \(O(PX^{-\omega_*})\) indices, so their sum
+costs \(O(P X^{1-\omega_*}/|\gamma|)=O(P)\).
+This proves the claim also at large heights.
+The principal integrals, corresponding to \(\gamma=0\) and
+\(\beta=1\), have no stationary index in the nonzero sum
+and cost \(O(P\log(2P)/b')\).
+For the zero wave the per-zero bound is simply
+\(O(Y_{b'}Z^{\beta-1})\), and the principal integrals are kept.
+
+It remains to sum zeros with weight \(1/\ph(e)\).
+Montgomery's density estimate \cite[Theorem 1]{mont} bounds
+their number with \(\beta\ge s\ge1/2\) on \(e\asymp E\) by
+\((E^2 T_0)^{(5/2)(1-s)} L^{O(1)}\).
+For \(E\le X^{.024}\) its scale to the power \(5/2\)
+is at most \(X^{.3225}<Z\) by a fixed power.
+Thus before division by \(\ph(e)\) the sum of
+\(Z^{\beta-1}\) is polylogarithmic. On
+\(E>X^{.024}\), the scale to the power \(5/2\) is at most
+\(X^{.3375}\). Its excess above \(X^{1/3}\), multiplied by
+\(1-s\le1/2\), costs at most \(X^{.002084}\).
+The reciprocal conductor absorbs this with power to spare.
+Zeros below \(1/2\) use the total zero count and
+\(E^2T_0\le X^{.135}\). For \(E\ge L^{C_1'}\), with
+\(C_1'\) sufficiently large, the reciprocal conductor absorbs
+any required logarithms, including the harmonic lifts
+and fixed divisor weights. For \(e<L^{C_1'}\) use the
+Vinogradov--Korobov zero-free region for small conductors,
+in the form recorded in \cite[(2.4)]{tz}, and Siegel's
+bound for a possible real exceptional zero.
+They give more than arbitrary logarithmic saving.
+Here \(P\log(2P)=o(H)\).
+Summing over the prefixes costs
+\(\sum_{p_1,p_2}(p_1p_2)^{-1}\ll L^{O(1)}\).
+This proves the slow assertion.
+
+At zero, the same calculation proves \eqref{eq:ordinary},
+with the retained principal integrals as models.
+For the switched model the identical last-prime calculation
+at conductor one replaces these clipped principal integrals
+by the actual ordinary counts within \(O_A(HL^{-A})\).
+\end{proof}
+
+\section{Regular waves and the fixed upper cut}
+
+\begin{lemma}\label{lem:regular}
+On the three forms \eqref{eq:arm}, each individual harmonic
+with \(X^{-.94690}\le|\alpha|\le X^{-.019}\) is
+\(O(HX^{-10^{-5}+o(1)})\). The interval may have any length at most
+the reference length \(H\).
+\end{lemma}
+
+\begin{proof}
+Use the completed-row bound of \cite[Proposition 2.1]{waves},
+with the following substitutions. Put \(P_0=X/H\) and
+\(X_0=H^2/X=X^{.947}\). In a bilinear dyad \(AB\asymp X\)
+put the shorter leg at \(A\). The prime Type II legs from
+Vaughan's identity have \(A\gg X^{1/3}\).
+For the two switches use \(a=p_2\) and \(a=p_1\), respectively,
+so that \(A\gg X^{.303}\).
+The product cut remains inside the square.
+A pair of compatible progressions with outer factor \(u_0\)
+and inner factors \(v_1,v_2\) has difference
+\(a-a'=u_0(v_1,v_2)s\) and actual step \(u_0[v_1,v_2]\).
+The phase step is \(\alpha u_0^2v_1v_2s\).
+The true diagonal and the nonzero row bound at dyadic
+\(u_0\asymp D_1\), \(v_i\asymp D_2\) give the following
+terms in the normalized square:
+\[
+ \frac{P_0D_1}{A},\qquad
+ \frac{(D_1D_2)^2}{X_0},\qquad
+ \frac{P_0D_1D_2^2 A}{X},\qquad
+ \left(D_1^{-1}+\frac{\mathcal Q}{X_0}
+                   +\mathcal Q^{-1}\right)^{1/4}.
+\]
+Here \(q\) is the nearest integer to \(1/|\alpha|\),
+\(\left|\alpha-\operatorname{sgn}(\alpha)/q\right|\ll q^{-2}\),
+and \(\mathcal Q=q(1+X_0|\alpha-\operatorname{sgn}(\alpha)/q|)\).
+The last term and the volume term are Nath's square-modulus
+bound \cite[Lemma 5.4]{nath} applied to \(v_1v_2s\).
+Its unweighted integer parameter has length
+\(O(D_2^2 A/(P_0D_1))\ll X_0\) in the splits below.
+
+For \(d\ge X^{.274}\), choose \(U=\min(D,A X^{-.0267})\),
+\(V=D/U\). For prime Type II, \(U\ge Y\).
+Here \(D_2\ll X^{.1969}\) and \(D_1\gg X^{.0771}\).
+In the uncapped case the first three terms are bounded by
+\(X^{-.0002}\), \(X^{-.0006}\), and \(X^{-.0004}\),
+respectively, up to constants. When capped, \(D_2=1\)
+and the third is at most \(X^{-.0003}\).
+For \(X^{.001}\le d<X^{.274}\), use \(u_0=d,v_1=v_2=1\).
+One can put all the coefficient on this outer factor.
+The same terms have a power saving since
+\(.0265+.274-.303=-.0025\).
+In both ranges
+\(\mathcal Q/X_0+\mathcal Q^{-1}
+ \ll X^{\omega-.947}+X^{-\omega}\), with
+\(\omega=-\log|\alpha|/\log X\).
+For \(d<X^{.001}\) use the single-factor completion in
+\cite[Section~2, the two frequency bands]{waves},
+or sum the geometric row over \(s\) in reciprocal-period pieces.
+Its squared terms are
+\[
+ D_1^2|\alpha|+\frac1{X_0|\alpha|}
+       +\frac{P_0D_1}{A}+\frac{P_0AD_1}{X}.
+\]
+They have the stated margin throughout the frequency range.
+For prime Type I the free geometric progression on the actual
+interval gives
+\(X^{o(1)}(X^{d_0+1/3-r}+X^{-\omega}+X^{\omega-r})\)
+after normalization. This is the single-factor sum
+\cite[Corollary 5.2]{nath}, grouping by the true \(dm\).
+The fixed guard \(W\), prime powers, ordering gates, and
+prime indicator are handled as in \cite[Section 2]{waves}.
+After taking the square root where required, all the
+terms are \(O(X^{-10^{-5}+o(1)})\).
+\end{proof}
+
+We also need the actual fixed-cut comparison of
+\cite[Section 2]{exact} and \cite[Section 5]{typeone}.
+Its parameter checks at the new length are given here to
+separate it from the slow-wave argument.
+Write \(P_b=2^j\) for a cut \(u<j\le b\).
+On the true Type II dyad put \(U_0=H/B\) and
+\[
+ D_o=\min(D,U_0 X^{-\kappa}),\qquad I_0=D/D_o,\qquad
+ \kappa=.00020 .
+\]
+For the prime terms with a marked factor,
+\(D_o\ge Y\), since the smaller group has
+\(A\gg X^{1/3-\varepsilon_0}\) and
+\(r-2/3-\kappa-.303>.0036\) for small \(\varepsilon_0\).
+For the two switched arms the same split is allowed without
+a marked cutoff. In the notation of \cite[Section 2]{exact}
+the outer dyad is \(O\), the true large row step has scale
+\(M_0=gOEE'\le D_o I_0^2\), and the difference variable has
+span \(U_0/(gO)\). For \(g\le X^{\delta_g}\) with
+\(\delta_g<\kappa/4\), this span is a fixed power.
+The true row length \(H/(AM_0)\) is at least a fixed power.
+In the uncapped case its exponent is bounded below by
+\(2r-1-2d_0-\kappa=.0004\).
+In the capped case it is bounded below by
+\(r-1/2-d_0=.0003\). Its genuine diagonal costs \(HX^{o(1)}\)
+before the Cauchy factor, since both moduli divide \(N-ab\ne0\).
+The normalized diagonal is \(O(X^{-\kappa+o(1)})\).
+The fixed-\(g\) row volume costs \(O(g^{-2}X^{o(1)})\)
+in the normalized square. Summing over \(g>X^{\delta_g}\)
+gives \(O(X^{-\delta_g+o(1)})\).
+
+As in \cite[Section 2]{exact}, average over an odd step enlargement
+at scale \(\max(1,P_bX^\eta/(U_0M_0))\).
+The progression is partitioned in its existing row counter.
+Both congruences and both product cuts are retained.
+The enlarged step \(\widetilde M_0\) satisfies
+\[
+ U_0\widetilde M_0\gg P_bX^\eta,\qquad
+ \frac{H}{A\widetilde M_0}\gg
+ \min\left(X^{.0002},\frac{H^2}{XP_bX^\eta}\right).
+\]
+Here \(2r-1-.945=.002\).
+Take \(\eta\) and the extra transition enlargement small
+compared with \(.0002\).
+The true row length and the two column spans now obey
+the fixed-cut hypothesis. The same discrepancy, last-floor
+and two-column valuation tests in \cite[Section 2]{exact}
+apply. Their shift lengths \(2^{O(\mu)}\) fit the row by
+taking the fixed number of deletion blocks large enough,
+where \(\mu\) is the elementary deletion width there.
+The retained upper collar has a smaller fixed positive
+length at every cut \(j\ge u\).
+
+For prime Type I, the step \(Wdm\) is at most
+\(X^{.9732+o(1)}\) under the Heath--Brown grouping with
+a free factor at least of square-root size.
+The single-form fixed-top proof in \cite[Section 5]{typeone}
+allows the shift-size parameter to be reset.
+At cut \(j\), take \(l+1=\lceil j/(.00002K)\rceil\) and
+\(\mu=\lfloor j/(l+1+1/8)\rfloor\).
+There are only finitely many possible deletion counts \(l\),
+and \(.000019K\le\mu\le .00002K\) for sufficiently large \(X\).
+The shifts bounded by \(2^{3\mu}\) fit the rows of reference
+length at least \(X^{.0003-o(1)}\).
+Indeed steps below \(P_b\) are enlarged to a fixed multiple
+of \(P_b\), and larger steps stay at their own scale.
+The largest step is \(X^{.4732+.5+o(1)}\), so the available
+reference exponent is \(.9735-.4732-.5=.0003\).
+Any shorter actual clipped row is treated as a prefix of a
+reference row by interval completion.
+The discrepancy of the completed slopes is unchanged,
+and the final collar length
+\(\rho=j-(l+1)\mu\) is at least \(.000002K\).
+This collar and the finite averaging order are fixed before
+the small final completion loss is chosen.
+Thus the original fixed-cut conclusion at each of the
+three forms remains valid for every fixed positive saving
+in the collared digital cube norm.
+It permits an arbitrary external real additive twist.
+Keeping \(R\) lower bits at a cutoff as in
+\cite[Section 3, Other fixed local rewards]{exact} preserves arbitrary bounded
+position-dependent rewards and actual terminal tests.
+
+\section{The digital comparison and the Chen bracket}
+
+For a finite reward angle use the tile inverse lemma and
+the bottom-up choice of thresholds in \cite[Sections 2--4]{finite}
+on the active block \([u,b)\).
+The number of macroblocks is fixed once the shortened
+arithmetical collar is fixed.
+When a macroblock contracts with positive tile density,
+put the cut above the highest such block.
+The noncontracting upper factors have shifted Fourier mass
+small relative to the saving on the retained lower collar.
+The fixed upper marks in Theorem~\ref{thm:main} cost only
+\(L^{O(1)}\) additional additive Fourier mass.
+A raw bit or its reflection is a periodic half-interval.
+A borrow flag at position \(j\) is a residue interval
+\(x\bmod2^j>N\bmod2^j\).
+An indicator of any record of a fixed number of these
+flags and bits is a finite product of such indicators.
+Their Fourier masses are \(O(\log X)\) per factor,
+also allowing a shifted Fourier norm by ordinary completion.
+Expand the marks and use their harmonics as external
+twists in the contracted lower phase.
+On the model side any high-period harmonic averages to
+zero against a lower-period function unless it descends
+to the lower period. A descended harmonic is controlled
+there by the same digital uniformity, with the odd guard
+of bounded Fourier mass. The contracting case therefore
+saves a fixed power.
+
+In the remaining case the full word phase has shifted
+mass \(O(X^\epsilon)\), where \(\epsilon\) is as small
+a fixed constant as desired before selecting the tile lengths.
+This includes the stated small-mass criterion for a
+longer arbitrary block. Paste the two actual incoming
+borrow strips, putting \(T=2^u\) and \(Q=P/T\).
+If \(x=Tw+r'\), \(0\le r'<T\), and \(\beta\) is the true
+entering borrow, the reflected upper word is
+\(\lfloor N/T\rfloor-w-\beta\bmod Q\).
+For every \(j\ge u\) the borrow out of the first \(j\) bits is
+given by the test
+\[
+ w\bmod 2^{j-u}+\beta>
+                       \lfloor N/T\rfloor\bmod 2^{j-u}.
+\]
+Thus higher borrow marks are word functions on the fixed
+incoming strip.
+For each strip the harmonic of the physical paste is
+the word harmonic at \(k\bmod Q\) times a strip integral
+of magnitude \(O(\min(1,Q/|k|))\) when \(k\ne0\).
+Take a single Fej\'er convolution of the complete physical
+paste \(G\), of degree \(D_F=\lfloor QX^{\epsilon'}\rfloor\)
+with small fixed \(\epsilon'>0\).
+The function \(G\) includes both disjoint strips and the
+entire mark, so \(|G|\le1\) on its full period.
+In the convolved polynomial the coefficient at \(k\) is
+\[
+ \left(1-\frac{|k|}{D_F+1}\right)_+
+             \frac1P\int_0^P G(t)\e(-kt/P)\,dt .
+\]
+Its absolute value is at most one.
+The total one-norm costs \(O(\log X)\) times the word norm.
+The nonzero harmonics lie between \(1/P\) and \(X^{-.019}\).
+Apply Lemma~\ref{lem:regular} above \(X^{-.94690}\),
+and Proposition~\ref{prop:slow} at all lower nonzero harmonics.
+Choose \(\epsilon<10^{-6}\) in the tile argument.
+The same estimates hold for the stated long test with
+one-norm \(O(X^{10^{-6}})\).
+
+For clarity, the physical step function uses the two grids
+\(T\mathbb Z\) and \(N+1-T\mathbb Z\).
+There are \(O(Q)\) jumps per period. For the Fej\'er
+degree \(QX^{\epsilon'}\), summing the kernel tail at
+integer distances from each jump gives the normalized
+squared approximation error
+\(O(X^{-\epsilon'}\log X+T^{-1})\).
+Since \(H/P\) tends to infinity by a power,
+the same error bound holds in the true interval after
+division by \(H\).
+The coefficient on any bulk point is bounded by
+\(\sum_{d\mid N-n}|\lambda(d)|=X^{o(1)}\).
+Cauchy--Schwarz thus makes the approximation error
+power small in \eqref{eq:arm}.
+The mean of the physical paste equals its discrete mean.
+Replacing it by the odd-residue mean costs \(O(T^{-1})\),
+because within each \(T\)-cell the two strip proportions
+differ by at most \(O(T^{-1})\) under that restriction.
+The odd part of \(W\) is coprime to \(P\).
+Reflection preserves both sets of cuts and the size of
+every Fourier coefficient.
+
+The two regimes give centered comparison with arbitrary
+logarithmic saving uniformly in the score angles.
+Fourier inversion gives the bound at exact integer sites.
+There are \(O(L^d)\) sites in fixed dimension \(d\),
+so summing over them gives the first assertion of
+Theorem~\ref{thm:main} for every bounded \(F\).
+
+Use the usual signed Chen lower inequality as in
+\cite[Section 3]{waves}. The complement is first \(z\)-sifted.
+A prime divisor in \([z,Y)\) is charged one half.
+The switches on \(\Rtwo,\Rtwo'\) are charged one half and
+one, respectively. These are the actual three terms
+because \(.0915+3(.303)>1\) and \(4(.303)>1\).
+The discarded squareful terms cost \(O(X/z)\), and
+the small switched primality exceptions cost \(O(w_*)\).
+Each is power small compared with \(H\).
+The marked prime divisor enters the outer factor of the
+remainder weight, since all splits used above have \(U\ge Y\)
+when a marked prime factor is required.
+The two switched upper weights relax prime status to
+sifting at \(w_*\), keeping the same nonnegative test
+on the reflected first summand.
+At \(s=d_0/.245<2\) their linear upper sieve function is
+\(2e^{\gamma_{\rm E}}/s\).
+The ratio of the two sifting products contributes
+\((1+o(1))\log z/\log w_*\), with the same strict local
+factor on all three arms.
+
+In the normalization of \cite[Section 2]{bracket} let
+\(a=\log z/\log X\), \(y=\log Y/\log X\),
+and write \(f_0,F_0\) for the linear sieve functions divided
+by \(2e^{\gamma_{\rm E}}\). The bracket is
+\[
+ \frac2a\left(
+ f_0(d_0/a)-\frac12\int_a^y
+           \frac{F_0((d_0-t)/a)}{t}\,dt\right)
+      -\frac{I_3(a,y)+2I'_3(y)}{d_0},
+\]
+where
+\[
+ I_3(a,y)=\int_a^y\frac{\log((1-t-y)/y)}{t(1-t)}\,dt,\qquad
+ I'_3(y)=\int_y^{1/3}
+                   \frac{\log((1-2t)/t)}{t(1-t)}\,dt .
+\]
+The ordinary switched densities on the clipped intervals are
+\(I_3/L\) and \(I'_3/L\) up to \(o(L^{-1})\).
+This follows by partial summation in the two prefix primes,
+as in \cite[Section 3]{waves}, after the ordinary result
+\eqref{eq:ordinary} in the true last-prime interval.
+The prefix pairs for which the clip changes within a
+fixed-ratio range have reciprocal mass \(O(L^{-1})\).
+The required fixed sieve accuracy can now be chosen at
+the bracket margin.
+The rational enclosure in the accompanying replay is
+\([.004751701,.007974595]\) for
+\((a,y,d_0)=(.0915,.303,.4732)\).
+If one keeps \((a,y)=(2/21,.310)\) and only reduces the
+common level to \(.4735\), the bracket lies in
+\([-.005779542,-.002813895]\).
+Thus the new length uses a genuine change of the original
+weight regions together with the shorter analytic bounds.
+With the positive bracket, the main weighted measure is
+\(\gg H\mu/(\ph(W)L^2)\) as asserted.
+
+\section{Limits of the two-row comparison}
+
+The two physical row lengths in the fixed-cut method cannot
+be made independently large by multiplying the counter step.
+They obey the exact scale identity
+\[
+ (U_0\widetilde M_0)\,\frac{H}{A\widetilde M_0}
+       =\frac{H^2}{AB}\asymp\frac{H^2}{X}.
+\]
+Consequently the requirement that the first span exceed
+\(P_b\) by a power and the second have a power length
+forces \(P_b<X^{2r-1-\eta_1}\) for some \(\eta_1>0\).
+This condition is independent of the sieve level.
+At the length here it prevents this argument from retaining
+arbitrary active rewards through depth \(.960\).
+The slow-wave argument estimates the low Fourier-mass part
+at that depth using the actual arithmetic coefficients.
+
+There is also a physical obstruction to extending the slow-wave
+argument with arbitrary factor coefficients in place of those
+arithmetic inputs. Put \(x_*=N/2\), take
+\(J_f=[x_*,x_*+H]\), and \(P=2^{\lfloor .960K\rfloor}\).
+In a valid first-switch dyad one can take exponent scales
+\((.092,.450,.458)\) for \((p_1,p_2,p_3)\) and group
+\(a=p_2,b'=p_1p_3\).
+In a valid second-switch dyad take
+\((.331,.333,.336)\) and group \(a=p_1,b'=p_2p_3\).
+In either case let \(a_j\) be real anchors in a fixed-ratio
+interval at the \(a\)-scale, separated by a sufficiently
+large fixed multiple of \(H/B\). Put \(b_j=x_*/a_j\).
+Use rectangles at \((a_j,b_j)\) of side lengths
+a small fixed multiple of \(H/B,H/A\).
+Every matched rectangle lies in the genuine product interval.
+Every cross rectangle misses it, by the separation.
+Inside a matched rectangle the phase \(ab'/P\) has the
+two one-factor linear terms and a remainder
+\(O(H^2/(XP))=o(1)\).
+As in \cite{product}, keep narrow arcs in the two linear terms
+so that all matched products lie in a fixed positive arc
+of the same top binary bit, and
+\(\operatorname{Re}(-i\e(ab'/P))>1/2\).
+A change of the arc center treats reflection.
+
+These restrictions are bounded selectors on the actual prime
+and semiprime factors. Each retained one-factor arc is a union
+of intervals of length comparable to \(P/B\) or \(P/A\).
+On fixing the smaller prime of the semiprime factor, a
+\(b'\)-interval is an actual last-prime interval divided
+by that same prime.
+For the designated prime at any exponent \(\beta\) on which
+an arc is imposed the physical prime intervals have scale
+\(X^{\beta-.040+o(1)}\), and
+\((\beta-.040)/\beta>.87\) in both dyads.
+The fixed-class short prime estimate here follows by the
+same explicit formula with cutoff \(Z^{1/4}\) at prime scale \(Z\).
+The remainder is \(O(Z^{3/4}(\log Z)^{O(1)})\) and the
+unweighted zero sum saves arbitrary logarithms by
+the density bound and zero-free region of Section~2.
+This gives \(\gg H/L^3\) surviving ordered products
+summed over the matched rectangles, already at \(d=1\),
+in any fixed strict product class modulo \(W\).
+The order follows from the strict exponent inequalities.
+The two factors can be placed in suitable fixed unit classes
+to produce that product class.
+In particular a general divisor-bounded bilinear extension
+of the individual slow harmonic estimate would fail even
+on these ordered prime supports. This count concerns
+specified factor selectors, whose uniform estimate is a
+stronger assertion than the signed estimate for the
+unmodified Chen sequences.
+
+At square-root cell length the scale identity is stronger
+still, since \(H^2/X\) is bounded.
+The averaged signed cell target in \cite[Section 6]{waves}
+is a different estimate and remains open here.
+The comparable-base quotient-cell inputs in \cite{cells}
+have lower sieve levels on the ordered products.
+The ordinary short-interval results of Cai and Lu
+\cite{cailu} and Wu \cite[Theorem 5]{wu} concern the existence
+and lower count without these digit selections.
+The present gain is the three-arm signed comparison and
+positive digit-conditioned count at the stated lengths.
+
+\begin{thebibliography}{12}
+\bibitem{finite}
+Z. Shen, \emph{Finite-memory digit tests in the signed Chen sieve},
+Article IV research record, v292.
+\bibitem{exact}
+Z. Shen, \emph{Exact long binary word counts in Chen representations},
+Article IV research record, v290.
+\bibitem{typeone}
+Z. Shen, \emph{Reflected binary phases in the prime Type I terms at
+the Chen level}, Article IV research record, v290.
+\bibitem{counts}
+Z. Shen, \emph{A uniform local limit for reflected binary word counts},
+Article IV research record, v288.
+\bibitem{trigrams}
+Z. Shen, \emph{Exact three-bit profiles in short Chen windows},
+Article IV research record, v292.
+\bibitem{waves}
+Z. Shen, \emph{Chen representations with digit windows},
+Article IV research record, v285.
+\bibitem{bracket}
+Z. Shen, \emph{The weighted Chen interface for quotient words},
+Article IV research record, v282.
+\bibitem{product}
+Z. Shen, \emph{Square-coset averaging in the true short Chen rows},
+Article IV research record, v209, and its true-product phase note.
+\bibitem{cells}
+Z. Shen, \emph{Arithmetic inputs for the two-grid carry masks in
+Chen's sieve}, Article IV research record, v275.
+\bibitem{mont}
+H. L. Montgomery, Zeros of \(L\)-functions,
+\emph{Inventiones Mathematicae} \textbf{8} (1969), 346--354.
+\href{https://doi.org/10.1007/BF01404638}{DOI}.
+\bibitem{tz}
+J. Thorner and A. Zaman, Refinements to the prime number theorem for
+arithmetic progressions, \href{https://arxiv.org/abs/2108.10878}
+{arXiv:2108.10878}.
+\bibitem{nath}
+K. Nath, Primes with a missing digit: distribution in arithmetic
+progressions and an application in sieve theory,
+\emph{J. Lond. Math. Soc.} \textbf{109} (2024), e12837.
+\href{https://arxiv.org/abs/2108.09212}{arXiv:2108.09212}.
+\bibitem{cailu}
+Y. C. Cai and M. G. Lu, Chen's theorem in short intervals,
+\emph{Acta Arith.} \textbf{91} (1999), 311--320.
+\href{https://bibliotekanauki.pl/articles/1216105.pdf}{Paper}.
+\bibitem{wu}
+J. Wu, Chen's double sieve, Goldbach's conjecture and the twin
+prime problem, \emph{Acta Arith.} \textbf{114} (2004), 215--273.
+\href{https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/114/3/82961/chen-s-double-sieve-goldbach-s-conjecture-and-the-twin-prime-problem}{Paper}.
+\end{thebibliography}
+\end{document}

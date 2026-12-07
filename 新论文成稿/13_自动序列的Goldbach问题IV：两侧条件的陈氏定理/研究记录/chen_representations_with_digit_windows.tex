@@ -1,0 +1,1400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\Rtwo}{\mathcal R_2}
+\newcommand{\Ad}{\mathcal A}
+\title{Chen representations with prescribed digit windows}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We obtain weighted Chen representations of each sufficiently large
+even integer with middle-digit conditions on both summands. The
+conditions can prescribe words in finitely many pairwise coprime bases
+at different depths, or impose smooth windows on digit sums over long
+blocks. We keep the two true borrow branches and both ordered Chen
+switches. The signed sieve errors at level \(X^{.477}\) are estimated
+on the actual physical product intervals. A depth criterion from the
+\(S\)-adic subspace theorem controls mixed frequencies. For smooth
+tests, a small-angle Fourier estimate allows binary and ternary words
+of length \(.400\log_q X+O(1)\) in a physical interval of length
+\(\asymp X^{.986}\). The paper specifies the remaining signed estimates
+for physical cells of length \(\asymp X^{1/2}\).
+\end{abstract}
+
+\tableofcontents
+
+\section{Statements and sample parameters}\label{s:intro}
+
+We write \(X=N\) for an even target, \(L=\log X\), and
+\(\e(t)=\exp(2\pi i t)\). Fix \(0<c<1/2\) and the bulk
+\(\calB=[cX,(1-c)X]\). Fix \(6\mid W\) and a strict residue
+\(b_0\bmod W\), meaning that \((b_0(N-b_0),W)=1\).
+For an interval \(J\subset\calB\) and a nonnegative weight \(w\), let
+\[
+ {\cal C}_N(w;J)=
+ \sum_{\substack{p\in J,\ p\ \mathrm{prime},\ p\equiv b_0\ (W)\\
+                          \Omega(N-p)\le2}} w(p).
+\]
+The notation \(\Omega\) includes multiplicity.
+
+Let \(q_i\ge2\) be finitely many fixed pairwise coprime integer bases.
+A fixed number of blocks, indexed by \(j\), is tested, with block \(j\)
+in base \(q_{i(j)}\). Use powers of that base
+\[
+  T_j=q_{i(j)}^{t_j}\asymp X^{a_j},\qquad
+  K_j=q_{i(j)}^{\ell_j}\asymp X^{\beta_j},\qquad
+  P_j=T_jK_j .
+\]
+Start and length exponents \(a_j,\beta_j>0\) are fixed. The word
+of \(x\) is \(\lfloor x/T_j\rfloor\bmod K_j\).
+For \(x\in\Z\) the actual borrow at this cut is
+\begin{equation}\label{eq:borrow}
+ b_j(x)=\one_{x\bmod T_j>N\bmod T_j},\qquad
+ \left\lfloor\frac{N-x}{T_j}\right\rfloor
+   =\left\lfloor\frac N{T_j}\right\rfloor
+     -\left\lfloor\frac x{T_j}\right\rfloor-b_j(x).
+\end{equation}
+We use the half-open branch intervals
+\([0,N\bmod T_j+1)\) and \([N\bmod T_j+1,T_j)\) for integer
+residues. A strip will mean an integer-endpoint half-open subinterval of
+one of these branches. Whole branches are allowed.
+
+Order the blocks by start exponent and partition this list into nonempty
+consecutive groups \(C\). For each base appearing in \(C\), define
+\[
+ a_i(C)=\min_{j\in C,\,i(j)=i}a_j,\qquad
+ \nu_i(C)=\max_{j\in C,\,i(j)=i}(a_j+\beta_j),\qquad
+ a(C)=\min_{j\in C}a_j.
+\]
+Write \(\mathcal I_C=\{i(j):j\in C\}\), and set
+\begin{equation}\label{eq:reach}
+ E_C=\max_{\emptyset\ne I\subset\mathcal I_C}
+      \left(\min_{i\in I}a_i(C)+\sum_{i\in I}(\nu_i(C)-a_i(C))\right).
+\end{equation}
+We require \(E_C<a(C')\) for consecutive groups \(C,C'\).
+This is a finite test on the displayed exponents. Within each group,
+including multiple blocks in one base, no comparison between
+individual harmonics is required.
+
+The signed estimates will use, for \(.977<r\le1\) and
+\(0<\delta<(r-.977)/2\), the open set
+\begin{equation}\label{eq:bands}
+ \mathcal L_{r,\delta}
+   =(18\delta,2r-1-8\delta)
+       \ \cup\  (.954+2\delta,2r-1-2\delta).
+\end{equation}
+An interval with reversed endpoints is omitted. A group is admissible
+for \((r,\delta)\) when \([a(C),E_C]\) is compactly contained in
+\(\mathcal L_{r,\delta}\). A frequency of exponent \(\omega\) is a
+real \(\theta\ne0\) for which \(|\theta|=X^{-\omega}\).
+The first band contains \([.080,.936]\) when \(r=.986\) and
+\(\delta=.0044\). At \(r=1,\delta=.0114\), it contains
+\([.310,.780]\).
+
+\begin{theorem}[Prescribed words]\label{t:words}
+For each block choose a word \(v_j\bmod K_j\) and a strip \(I_j\)
+of length \(\ge\gamma T_j\) in its chosen true branch, with
+\(\gamma>0\) fixed. Let
+\[
+ F(x)=\prod_j
+       \one_{x\bmod P_j\in v_jT_j+I_j},\qquad B=\sum_j\beta_j .
+\]
+Assume that successive tested blocks in the same base obey
+\(T_{\rm next}\ge (2/\gamma)P_{\rm previous}\).
+The corresponding words on \(N-x\) are the ones given by
+\eqref{eq:borrow}.
+\begin{enumerate}
+ \item If the groups are admissible for \((r,\delta)\), \(B<\delta\),
+ and \(|J|\asymp X^r\) in the fixed bulk, then
+ \[
+                 {\cal C}_N(F;J)\gg
+                         \frac{|J|X^{-B}}{\ph(W)L^2}.
+ \]
+ \item Suppose the groups are admissible for \((1,\delta)\) and
+ \(0\le g\le1\) is a step weight supported in \(\calB\), with
+ \(O(X^{1-\rho})\) jumps for a fixed \(0<\rho\le1\) and
+ \(\int g\gg X\). If \(B+(1-\rho)/2<\delta\), then
+ \[
+                {\cal C}_N(gF;\calB)\gg
+                          \frac{X^{1-B}}{\ph(W)L^2}.
+ \]
+\end{enumerate}
+The conclusions hold for every sufficiently large even \(N\),
+uniformly in the words and strips with fixed bounds in the hypotheses.
+The threshold may be ineffective.
+\end{theorem}
+
+For smooth tests, write \(\sigma_q^2=(q^2-1)/12\) and
+\[
+ Z_j(v)=
+  \frac{s_{q_{i(j)}}(v)-\ell_j(q_{i(j)}-1)/2}
+       {\sigma_{q_{i(j)}}\sqrt{\ell_j}},
+\]
+reading exactly \(\ell_j\) digits including leading zeroes in
+\(0\le v<K_j\). Choose a strip \(I_{j,b}\), possibly empty, in each
+branch \(b=0,1\). On a retained strip set
+\[
+ Y_j(x)=\bigl(Z_j(v),Z_j(C_{j,b}-v)\bigr),\qquad
+ C_{j,b}=\lfloor N/T_j\rfloor-b\bmod K_j,\qquad
+ v=\lfloor x/T_j\rfloor\bmod K_j .
+\]
+For a compactly supported smooth real test \(\Psi_X\) on
+\(\R^{2d}\), where \(d\) is the number of blocks, define
+\[
+ \mathcal W_X(x)=\Psi_X((Y_j(x))_j)
+       \prod_j\one_{x\bmod T_j\in I_{j,0}\cup I_{j,1}}.
+\]
+Its finite mean \(\mu_X\) is its average over a full integer period
+\(\operatorname{lcm}_j P_j\). With one block per base the model is the
+product of the uniform word averages and the strip measures
+\(|I_{j,b}|/T_j\), with the correct \(C_{j,b}\) in each branch.
+For its real Fourier transform assume that for some fixed
+\(0<\eta<1/2\),
+\begin{equation}\label{eq:test}
+ \|\widehat\Psi_X\|_1=O(1),\qquad
+ \int_{\|\mathbf t\|_\infty>L^\eta}
+                 |\widehat\Psi_X(\mathbf t)|\dd\mathbf t\ll_A L^{-A}
+         \quad\text{for every fixed }A>0.
+\end{equation}
+
+\begin{theorem}[Smooth reflected digit-sum tests]\label{t:tests}
+Suppose the groups are admissible for \((r,\delta)\),
+\(|J|\asymp H=X^r\) in the fixed bulk, and \eqref{eq:test} holds.
+In each of the three original sieve sums, replacing
+\(\mathcal W_X\) by its finite mean costs \(O_A(HL^{-A})\)
+against the signed coefficients at level \(X^{.477}\).
+In the notation of Proposition~\ref{p:local}, this is
+\begin{equation}\label{eq:testtransfer}
+ \sum_d\lambda(d)
+   \sum_{\substack{n\in J_f\\ n\equiv N\ (d),\ n\equiv b_f\ (W)}}
+      f(n)\bigl(\mathcal W_{X,f}(n)-\mu_X\bigr)
+                         \ll_A H L^{-A}.
+\end{equation}
+Here the actual interval and weight are \(J,\mathcal W_X(n)\)
+on the prime arm and \(N-J,\mathcal W_X(N-n)\) on each ordered
+switched product.
+If \(\Psi_X\ge0\) and \(\mu_X\gg L^{-A_0}\) for a fixed \(A_0\), then
+\[
+                 {\cal C}_N(\mathcal W_X;J)
+                    \gg \frac{\mu_X H}{\ph(W)L^2}.
+\]
+\end{theorem}
+
+\begin{corollary}[Uniform positive windows]\label{c:gauss}
+In Theorem~\ref{t:tests}, suppose each block retains strips of total
+length at least \(\gamma T_j\). Require the same fixed-gap condition
+as in Theorem~\ref{t:words} for successive blocks in each base.
+Fix real centers \(u_j\) and take a product of nonnegative
+smooth bumps positive near \((u_j,-u_j)\) on the indicated pairs.
+Then \(\mu_X\gg1\) uniformly in the even target. For a fixed
+\(0<\kappa<1/24\), one may instead use the bumps
+\(\psi_j(L^\kappa(y_j-(u_j,-u_j)))\) for fixed smooth
+\(\psi_j\ge0\) positive near zero. Then \(\mu_X\gg L^{-2d\kappa}\).
+Both full borrow branches may be used.
+\end{corollary}
+
+In particular, take one block in each of bases \(2,3\) with
+\(a_j=.100,\beta_j=.400\). Then \(E_C=.900\), and
+Theorem~\ref{t:tests} and Corollary~\ref{c:gauss} apply on
+any physical bulk interval of length \(\asymp X^{.986}\).
+Each side of a representation has two tested words, each of length
+\(.400\log_q X+O(1)\). The shrinking windows still have raw
+digit-sum width \(O(L^{1/2-\kappa})\).
+For exact words above comparable depths, one block in each of bases
+\(2,3\) with \(a_j=.500,\beta_j=.002\) has \(E_C=.504\).
+Theorem~\ref{t:words}(2) applies with
+\(\rho=.990,\delta=.0114\) and \(B=.004\).
+We give more examples in Section~\ref{s:examples}.
+
+The proof uses Nath's square-modulus estimate for the nonzero
+frequencies and classical short-interval distribution for the ordinary
+term. Schlickewei's subspace theorem supplies the mixed-frequency
+lower bound. Section~\ref{s:fourier} states that external input
+explicitly. The associated ineffectivity is independent of the sieve.
+Drmota--Mauduit--Rivat \cite{DMR} treat a single prime's digit sum
+and Menon \cite{Menon} treats fixed residue restrictions on prime
+digit sums. Here the arguments are the fixed-target pair
+\((x,N-x)\), with both original Chen switches.
+
+\section{The signed estimate on physical intervals}\label{s:arithmetic}
+
+Put
+\[
+ D=X^{.477},\quad z=X^{2/21},\quad Y=X^{.310},\qquad w_*=X^{.245}.
+\]
+The three sequences \(f\) are the prime indicator and the indicators of
+the two sets of ordered prime products \(p_1p_2p_3<X\)
+\begin{align}
+ \Rtwo &: z\le p_1<Y\le p_2\le p_3,\nonumber\\
+ \Rtwo'&: Y\le p_1\le p_2\le p_3. \label{eq:arms}
+\end{align}
+Write \(b_f=b_0\) on the prime arm and \(b_f=N-b_0\bmod W\)
+on both switches.
+For a weight \(\lambda\) on squarefree \(d\le D\) coprime to \(WN\),
+we call \(\lambda\) \((D,Y_*)\)-factorable if at every split
+\(UV=D\), \(U\ge Y_*\), it can be written as
+\[
+ \lambda(d)=\sum_{uv=d}\gamma(u,v),\qquad
+ u\le U,\quad v\le V,\quad (u,v)=1,\quad
+ |\gamma(u,v)|\le \tau(uv).
+\]
+The coefficients \(\gamma\) may depend on the pair jointly.
+One may restrict to the allowed products, including an interval for \(d\).
+The required weights are \((D,Y)\)-factorable on the prime arm
+and \((D,1)\)-factorable on either switch.
+
+For any \(J\subset\calB\) define the true signed wave
+\[
+ \mathcal T_f(J,\lambda;\theta)=
+ \sum_d\lambda(d)
+ \sum_{\substack{n\in J\\ n\equiv N\ (d),\ n\equiv b_f\ (W)}}
+                                    f(n)\e(\theta n).
+\]
+We use the same interval notation on a switched arm because \(N-J\)
+is itself a bulk interval.
+
+\begin{proposition}\label{p:local}
+Let \(.977<r\le1\), \(H=X^r\), \(0<\delta<(r-.977)/2\).
+If \(J\subset\calB\) has length at most \(H\) and the exponent
+of \(\theta\) lies in a fixed compact subset of
+\(\mathcal L_{r,\delta}\), then on all three arms,
+\[
+                  |\mathcal T_f(J,\lambda;\theta)|
+                         \ll H X^{-\delta+o(1)} .
+\]
+The estimate is uniform in the bulk endpoints and the growing target
+\(N\). It also holds for fixed finite sums of the allowed coefficients.
+\end{proposition}
+
+\subsection{The completed congruence rows}
+
+We prove the needed version of the two-factor estimate in
+Nath \cite[Lemma~6.2 and (6.4)--(6.6)]{Nath}.
+Take a bilinear dyad \(a\asymp A,b\asymp B\), \(AB\asymp X\),
+with \(X^{.310}\ll A\le B\), and divisor-bounded coefficients in
+\(a,b\). Set \(P=X/H\) and \(X_0=X/P^2\).
+Partition \(a\) into \(O(P)\) subintervals of length \(O(A/P)\).
+In each such subinterval the condition \(ab\in J\) confines \(b\)
+to an interval of length \(O(B/P)\), by the extreme values of
+\(t/a\) for \(t\in J\). Split the fixed \(W\)-guard into coefficient
+residue pairs. In the rectangle apply Cauchy--Schwarz in \(u,b\),
+with \(u\asymp D_1,v\asymp D_2\) the modulus dyads.
+After removing the \(b\)-coefficient, the nonnegative sum of
+squares may be enlarged to all \(b\) in the rectangle.
+
+In the resulting square the two congruences are
+\(ab\equiv N\bmod uv\), \(a'b\equiv N\bmod uv'\).
+Their unit rows are compatible exactly when
+\(a-a'=u g_0 s\), \(g_0=(v,v')\). This uses only that \(N\)
+is a unit on the common modulus. The progression for \(b\) has step
+\(u[v,v']\). Its retained points are the intersection with \(J/a\)
+and \(J/a'\) inside the actual \(b\)-interval. The phase step in
+that true progression is \(\theta u^2vv's\), independently of
+its starting representative. The difference range is
+\(|s|\ll A/(Pu g_0)\). For each \(s,u,v,v'\) the number
+of \(a\)'s in one short rectangle is \(O(A/P)\).
+Taking each geometric row in absolute value, then adding the
+rectangle bounds and normalizing by \(H\), gives the bound for
+the normalized square
+\begin{equation}\label{eq:rows}
+ X^{o(1)}\frac{D_1}{X_0}
+ \sum_{u\asymp D_1}\sum_{v,v'\asymp D_2}
+ \sum_{|s|\ll A/(Pu g_0)}
+   \min\left(1+\frac{B}{P u[v,v']},
+             \frac1{\|\theta u^2vv's\|}\right).
+\end{equation}
+The norm is distance to the nearest integer, and its reciprocal is
+infinite at an integer. Here the removed squared coefficient in a
+rectangle costs \(D_1 B/P\). With the count \(A/P\) this gives
+\(D_1 X_0\) before the normalization for one rectangle.
+Summing \(O(P)\) square roots gives exactly the displayed factor.
+
+The \(s=0\) contribution to \eqref{eq:rows} is bounded by
+\begin{equation}\label{eq:diag}
+ X^{o(1)}
+ \left(\frac{P D_1}{A}+\frac{(D_1D_2)^2}{X_0}\right),
+\end{equation}
+using \(\sum_{v,v'\le 2D_2}[v,v']^{-1}\ll L^3\).
+Otherwise set \(k=vv's\). For fixed \(u,k\) its multiplicity is at
+most \(2\tau_3(|k|)\), and
+\begin{equation}\label{eq:k}
+       |k|\ll D_2^2 A/(P D_1),\qquad
+       \frac B{P u[v,v']}\ll\frac{X_0}{u^2|k|}.
+\end{equation}
+When \(q\) is nearest to \(1/|\theta|\), write
+\(\theta=\pm1/q+\beta\), \(|\beta|<q^{-2}\),
+and \(\mathcal Q_0=q(1+|\beta|X_0)\).
+If \(q<X_0\) and the upper \(k\) bound is \(O(X_0)\),
+Nath's square-modulus estimate
+\cite[Lemma~5.4, based on Matom\"aki]{Nath}, with exponent
+parameter \(1/4\) and reference \(X_0\), bounds the nonzero
+contribution to \eqref{eq:rows} by
+\begin{equation}\label{eq:square}
+ X^{o(1)}\left[
+   \frac{P D_1D_2^2 A}{X}
+   +\left(\frac1{D_1}+\frac{\mathcal Q_0}{X_0}
+                       +\frac1{\mathcal Q_0}\right)^{1/4}\right].
+\end{equation}
+This follows by summing its volume term \(D_1^2 K\) over dyadic
+\(K\) in \eqref{eq:k} and dividing by \(X_0\).
+If the \(k\)-range is empty, the nonzero term is absent.
+Fixed scale constants can be absorbed by replacing \(X_0\) by
+a fixed multiple. These reductions retain both original congruences
+and the short physical intervals.
+
+\subsection{The two frequency bands}
+
+Write \(|\theta|=X^{-\omega}\).
+In the first band choose \(\ell_0>8\delta\) near \(8\delta\)
+so that \(2\ell_0+2\delta<\omega\) uniformly.
+For \(d<X^{\ell_0}\) take \(u=d,v=1\).
+The angle \(\theta u^2\) has reciprocal scale
+\(q_u\asymp1/(|\theta|u^2)\) tending to infinity.
+Among at most \(q_u/2\) consecutive multiples the torus separation
+is \(\gg1/q_u\), by rounding \(1/(|\theta|u^2)\).
+For \(S,M\ge1\) this bounds the row envelope over \(|s|\le S\) by
+\[
+ \sum_{|s|\le S}\min(M,\|\theta u^2 s\|^{-1})
+        \ll (1+S/q_u)(M+q_u\log(2q_u)).
+\]
+Using \(S\ll1+A/(Pu)\), \(M\ll1+B/(Pu)\) in \eqref{eq:rows}
+gives the squared normalized bound
+\begin{equation}\label{eq:low}
+ X^{o(1)}\left(
+    D_1^2|\theta|+\frac1{X_0|\theta|}
+            +\frac{P D_1}{A}+\frac{P A D_1}{X}\right).
+\end{equation}
+The condition \(\omega<2r-1-8\delta\) and the choice of
+\(\ell_0\) make this \(O(X^{-2\delta+o(1)})\).
+
+For \(X^{\ell_0}\le d<X^{.285}\) use \(u=d,v=1\)
+and \eqref{eq:diag}--\eqref{eq:square}.
+For \(d\ge X^{.285}\) use factorability at
+\begin{equation}\label{eq:split}
+                  U=\min(D,A X^{-.023}),\qquad V=D/U.
+\end{equation}
+When the prime arm needs a marked factor, \(A\gg X^{1/3}\) and
+\(U\ge Y\), since \(1/3-.023>.310\).
+In the high range \(D_2\ll X^{.190}\) and \(D_1\gg X^{.095}\),
+and \eqref{eq:k} is within the scale \(X_0\).
+The three volume terms in \eqref{eq:diag} and \eqref{eq:square}
+are \(O(X^{-(r-.977)+o(1)})\).
+For the third one this follows from \(UV=D\) when uncapped and
+\(A\ll X^{1/2}\) when \(U=D\).
+The corresponding intermediate-range terms are no larger.
+Moreover
+\(\mathcal Q_0/X_0+\mathcal Q_0^{-1}\ll
+X^{\omega-(2r-1)}+X^{-\omega}\).
+Together with \(D_1\gg X^{\ell_0}\) in the intermediate range, this
+proves the \(X^{-\delta+o(1)}\) bound after taking the square root.
+
+In the second band choose \(\epsilon_1>0\) small and use
+\[
+ U=\min(D,A X^{-(1-r+2\delta+\epsilon_1)}),\qquad V=D/U.
+\]
+The exponent subtracted from \(A\) is \(<.023\), so the marked
+prime factor is still allowed. The diagonal \eqref{eq:diag} is
+\(O(X^{-2\delta+o(1)})\). In the uncapped case the true
+constraints give \(u^2|k|\ll X^{.954+2\delta+\epsilon_1}\).
+Take \(\epsilon_1\) small enough for the phase steps in
+\eqref{eq:rows} to have absolute value \(<1/2\).
+Thus their norms equal their absolute values.
+Using the multiplicity bound in \eqref{eq:k} and summing the
+harmonic \(k\)-sum makes the normalized nonzero part
+\[
+       \ll\frac{X^{o(1)}}{|\theta|X_0}
+             \ll X^{-2\delta+o(1)}.
+\]
+In the capped case \(V=1\) and \(A/(PD)\ge X^{2\delta+\epsilon_1}\).
+Use \eqref{eq:low} for each \(d\le D\):
+\(|\theta|d^2\ll X^{.954-\omega}\), and its last term is at most a
+constant times \(PD_1/A\). Each term has the required saving.
+This treats both branches of the actual split in this band.
+
+\subsection{The three sequences}
+
+For primes use Vaughan's identity with both cutoffs \(X^{1/3}\).
+Writing \(U_0=V_0=X^{1/3}\), the terms are
+\(\mu_{\le U_0}*\log\), \(-\mu_{\le U_0}*\Lambda_{\le V_0}*1\),
+\(\Lambda_{>V_0}*(\mu_{>U_0}*1)\) and \(\Lambda_{\le V_0}\).
+The last term is absent in the bulk.
+In the first two terms, when the variable with bounded convolution
+coefficient \(m\) exceeds \(X^{1/3}\), both variables have scale
+\(\gg X^{1/3}\) on the physical support since \(m\le X^{2/3}\).
+The remaining bilinear term has the same lower scales.
+When \(m\le X^{1/3}\) the other variable is free with weight 1 or
+\(\log\), and the congruence step is \(Wd\). Group by \(t=dm\)
+with divisor multiplicity. Keeping the actual endpoint,
+the geometric Type~I bound from \cite[Corollary~5.2]{Nath}
+gives after division by \(H\)
+\[
+       X^{o(1)}(X^{.477+1/3-r}+X^{-\omega}+X^{\omega-r}).
+\]
+For the free logarithm use partial summation.
+The two ranges in \eqref{eq:bands} make the bound sufficient.
+Prime powers cost \(X^{1/2+o(1)}\) since \(d\mid N-n\ne0\).
+Partial summation in the actual endpoints converts to prime indicators.
+
+For \(\Rtwo\) take \(a=p_2,\ b=p_1p_3\), so
+\(Y\le a\le (X/z)^{1/2}\). For \(\Rtwo'\) take
+\(a=p_1,\ b=p_2p_3\), so \(Y\le a\le X^{1/3}\).
+Each uses the shorter scale selected above.
+A weak order gate \(p_i\le p_j\) is Fourier-separated using a smooth
+positive half-line cutoff applied to
+\(\log(p_j+\tfrac12)-\log p_i\).
+Use a transition of width \(X^{-2}\) and a smooth cutoff outside
+\([-2L,2L]\). No integer pair lies in the transition.
+Bounded variation and integration by parts give Fourier one-norm
+\(O(L^{O(1)})\), and the separated phases are absorbed in the
+individual prime coefficients. Cutoffs at \(z,Y\) stay in their
+own prime supports. The product interval remains \(ab\in J\).
+Thus the two true ordered indicator sequences have the claimed
+signed bounds, proving Proposition~\ref{p:local}.
+
+\section{Ordinary models and the positive sieve bracket}\label{s:sieve}
+
+For each arm define \(M_f(J)\) as \(\int_J \dd t/\log t\) on
+the prime arm, and as the ordinary number of its ordered products
+in \(J\) on the switches. For squarefree \(d\le D\) coprime to \(WN\)
+and every \(J\subset\calB\), let
+\[
+ E_{f,d}(J)=
+ \sum_{\substack{n\in J\\n\equiv N\ (d),\ n\equiv b_f\ (W)}} f(n)
+                   -\frac{M_f(J)}{\ph(Wd)}.
+\]
+
+\begin{proposition}[Ordinary interval input]\label{p:ordinary}
+Fix \(\epsilon_0>0\) and \(H\ge X^{.977+\epsilon_0}\).
+Uniformly over \(J\subset\calB\) of length at most \(H\), for any
+fixed \(A_0,C_0>0\),
+\[
+       \sum_{d\le D}\tau(d)^{C_0}|E_{f,d}(J)|
+                       \ll \frac{H}{\ph(W)L^{A_0}} .
+\]
+Only the indicated squarefree permitted moduli are summed.
+For \(f=\one_{\Rtwo}\), \(\one_{\Rtwo'}\), respectively,
+\(M_f(J)=I_f |J|/L+o(H/L)\), where the two constants are
+\begin{align}
+ I_3&=\int_{2/21}^{.310}\!
+      \frac{\log((1-a-.310)/.310)}{a(1-a)}\dd a,\nonumber\\
+ I'_3&=\int_{.310}^{1/3}\!
+      \frac{\log((1-2a)/a)}{a(1-a)}\dd a. \label{eq:integrals}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+This is the short ordinary input of \cite{Short,Middle}.
+We include its three-arm reduction to separate it from
+Proposition~\ref{p:local}. For the prime arm, the
+Perelli--Pintz--Salerno short-interval Bombieri--Vinogradov theorem
+\cite[Theorem, p.~530]{PPS} applies at \(D W\):
+the exponent \(.477\) is strictly below the reference interval
+exponent minus \(1/2\). Use finitely many comparable bulk dyads.
+The prime-power error summed at this level is
+\(O(D\sqrt X X^{o(1)})\), and partial summation gives the prime
+indicator model. The trivial bound
+\(O(H/\ph(Wd)+1)\) and \(\sum_{d\le D}\tau(d)^K/d\ll_K L^{O_K(1)}\)
+permit arbitrary fixed divisor weights by Cauchy--Schwarz interpolation.
+
+For either product arm write \(q=Wd\), expand characters, and lift
+each to its primitive conductor \(e\).
+The principal character initially counts only unit products.
+Discarding its unit restriction costs
+\(O((H/z+1)L^{O(1)})\) after summing with
+\(\tau(d)^{C_0}/\ph(q)\). In fact, a common prime divisor
+with \(q\) is at least \(z\), while \(W\) is fixed. A prime
+\(p\mid d\) costs \(O(H/p+1)\) interval points, with harmonic
+coefficient \(O(L^{O(1)}/p)\).
+
+For \(e\le R=X^{.024}\), fix the prefix \(b=p_1p_2\), for which
+\(b\le X^{2/3}\), and write \(Z=X/b\), \(Y_b=H/b\).
+The true remaining interval is \(J/b\) clipped at \(p_3\ge p_2\).
+We use the relative zero-density argument of \cite[Theorem~1]{Short}
+with cutoff \(T=X^{.051}\) in the explicit formula.
+For a primitive conductor dyad \(E\le R\) the endpoint remainder,
+after the \(1/\ph(e)\) normalization, is
+\(O(EZL^{O(1)}/T)\), a power smaller than
+\(Y_b\ge Z X^{-.023+\epsilon_0}\).
+The two endpoints are subtracted before a zero of real part
+\(\sigma\) is estimated by \(O(Y_b Z^{\sigma-1})\).
+Montgomery's density estimate \cite[Theorem~1]{Montgomery}
+is bounded by
+\((E^2T)^{3(1-\sigma)} L^{O(1)}\) for \(\sigma\ge1/2\).
+Here \((R^2T)^3=X^{.297}\), while \(Z\ge X^{1/3}\).
+It follows by partial summation that the dyad of zero sums before
+the \(1/\ph(e)\) normalization is \(O(Y_b L^{O(1)})\).
+The zeros with \(\sigma<1/2\) can use the elementary zero count.
+For \(E\ge L^{C_1}\) the reciprocal conductor supplies any
+prescribed logarithmic saving, allowing \(\tau(e)^{C_0}\)
+by the divisor bound and sufficiently large \(C_1\).
+For \(e\ll L^{C_1}\) use the Iwaniec zero-free region in the form
+\cite[(3.1)]{TZ}, and Siegel's bound for any exceptional real zero.
+At these conductors they give a power of \(L\) in the saving
+exponent, which also suffices. The classical short prime estimate
+handles conductor 1. This proves the low primitive bound directly
+on the relative interval \(Y_b\). Partial summation and removal
+of prime powers preserve it. In the lifting from \(e\) to \(Wd\),
+the harmonic cost is
+\(O_W(\tau(e)^{C_0}L^{O(1)}/\ph(e))\).
+Removing the restriction \(p_3\nmid q\) costs
+\(O(R X^{2/3+o(1)})\) after this lift, since a fixed prefix
+loses \(O(L)\) primes at each \(q\).
+The unit restriction on the prefix can be dropped in the
+positive bounds. Summing the prime interval errors over all prefixes
+uses \(\sum_b b^{-1}\ll L^{O(1)}\).
+
+For \(e>R\), keep \(q=e l\) and fix \(l\) before using the
+character large sieve. Group the least prime into one coefficient
+of scale \(A\ge z\), and the other two into scale \(B\),
+with \(AB\asymp X\) and \(A\le B\).
+The \(l\)-unit restrictions are absorbed into the two coefficients,
+and the primitive characters enforce the \(e\)-unit restrictions.
+The product boundaries and the ordering can be separated by the
+logarithmic half-integer gates used in Section~\ref{s:arithmetic}.
+This costs only powers of \(L\) and keeps the exact product
+indicator after inversion. In a conductor dyad \(E\) the
+large sieve and Cauchy--Schwarz bound the normalized first
+moment of the two character polynomials by
+\[
+ X^{o(1)}E^{-1}\sqrt{(A+E^2)(B+E^2)AB}.
+\]
+Using \(\ph(el)\ge\ph(e)\ph(l)\) and summing the harmonic
+\(l\)-weights gives
+\(O(X^{o(1)}(X/R+X/\sqrt z+D\sqrt X))\).
+Its maximum power is .977, which leaves a positive margin.
+
+For the switch main term use the ordinary short-interval
+prime estimate in the last prime, still clipped at \(p_2\).
+The reciprocal weight of prefix pairs with \(cX<p_1p_2^2\le X\)
+is \(O(L^{-1})\), since for each \(p_1\) the possible \(p_2\)'s
+lie in a fixed-ratio interval at polynomial height, and
+\(\sum_{p_1}1/p_1=O(1)\) in the allowed power range.
+The clip is inactive for all other contributing prefixes.
+Their logarithmic main term is
+\(\int_J \dd t/(p_1p_2\log(t/(p_1p_2)))\).
+Partial summation of the prime number theorem in \(p_1,p_2\)
+now gives the integral of \(1/[a b(1-a-b)]\)
+over the respective regions
+\(2/21\le a<.310,\ .310\le b\le(1-a)/2\) and
+\(.310\le a\le1/3,\ a\le b\le(1-a)/2\).
+This is \eqref{eq:integrals} and proves the assertion on the models.
+\end{proof}
+
+We record precisely how the signed estimates enter Chen's inequality.
+For a bounded nonnegative prime-side weight \(w\), define the prime
+sequence on \(J\) and the two switches on \(N-J\) with weight
+\(w(N-n)\) on their product variable \(n\). Suppose their arithmetic
+counts have models \(Y_f/\ph(d)\) plus remainders, where
+\(Y_{\Rtwo}/Y_{\mathrm{prime}}\to I_3\) and
+\(Y_{\Rtwo'}/Y_{\mathrm{prime}}\to I'_3\).
+Assume each signed remainder is \(o(Y_{\mathrm{prime}}/L)\)
+for all the permitted factorable coefficients.
+The two switches act on the original prime side \(N-n\) with
+the same \(w\), so the nonnegative weight passes through the
+upper bound that relaxes primality to sifting at \(w_*\).
+
+Discarding \(p\mid N\) changes the prime sum by \(O(L)\).
+Outside the squareful and small-prime exceptions, the pointwise
+Chen weight on a \(z\)-sifted complement \(n=N-p\) is
+\[
+       1-\frac12\#\{p_0\mid n:z\le p_0<Y\}
+               -\frac12\one_{\Rtwo}(n)-\one_{\Rtwo'}(n).
+\]
+If two primes below \(Y\) occur it is nonpositive.
+If one occurs, \(zY^3>X\) forces at most two other primes,
+and the three-factor case is in \(\Rtwo\).
+If none occurs, \(Y^4>X\) leaves only \(\Rtwo'\) to remove.
+The contribution of the exceptions is \(O(X/z+w_*)\) for weights
+bounded by a constant. These are the usual physical Chen
+inequalities in \cite[\S4]{II}.
+
+Use the well-factorable linear sieve
+\cite[Theorem~12.20]{FI}, \cite{Iwaniec}.
+Its dimension-one upper product axiom holds uniformly for the local
+density \(1/(p-1)\) on primes \(p\nmid WN\), since the inverse
+sieve product can only decrease when deleting primes from the
+full set \(p>2\). At each fixed sieve accuracy the upper and
+lower remainder weights are finite sums of well-factorable weights.
+In the marked half-sum the weight for \(p_0\in[z,Y)\) has level
+\(D/p_0\). At every split \(UV=D\) with \(U\ge Y\), split this
+weight at \((U/p_0,V)\) and attach \(p_0\) to \(u\).
+Summing the marked primes costs at most the number of divisors
+of \(u\). The remainders thus use the \((D,Y)\)-factorability
+specified for the prime arm. The two switched upper bounds use
+the unmarked \((D,1)\)-factorability.
+All the signed estimates apply at these exact coefficients.
+
+Writing \(v=21/2\), \(\vartheta=.477\), the bracket divided by
+\(2e^{\gamma_{\rm E}}\) is
+\begin{equation}\label{eq:bracket}
+ \frac{f_{\rm lin}(\vartheta v)}{2e^{\gamma_{\rm E}}}
+ -\frac12\int_{1/v}^{.310}\!
+       \frac{F_{\rm lin}((\vartheta-a)v)}{2e^{\gamma_{\rm E}}}
+                       \frac{\dd a}{a}
+ -\frac{I_3}{2\vartheta v}
+ -\frac{I'_3}{\vartheta v}.
+\end{equation}
+Here \(f_{\rm lin},F_{\rm lin}\) are the linear-sieve functions.
+The last two terms use \(F_{\rm lin}(s)=2e^{\gamma_{\rm E}}/s\)
+at \(s=\log D/\log w_*\), and
+\(V(w_*)/V(z)=(1+o(1))\log z/\log w_*\).
+The fixed strict guard makes the same local factors valid on
+all three arms even when \(W\) shares primes with the bases.
+Section~\ref{s:certificate} records the rational enclosure
+\([.002484541,.002644105]\) for \eqref{eq:bracket}.
+Choosing the sieve accuracy sufficiently small, the weighted lower
+bound is \(\gg Y_{\mathrm{prime}}/L\) whenever the stated errors
+and combinatorial loss are smaller than this scale.
+
+\section{Grouped periodic spectra and exact words}\label{s:fourier}
+
+\begin{lemma}[The depth estimate]\label{l:depth}
+Suppose block \(j\) contributes harmonics \(k_j/P_j\) with
+\(|k_j|\le K_j X^{2\epsilon}\).
+In any one group \(C\), combine the harmonics in each base into
+\(k_i/P_{C,i}\), where \(P_{C,i}\) is the largest of its periods
+in that group. Then a nonzero group frequency has absolute value
+between \(X^{-E_C-O(\epsilon)}\) and \(O(X^{-a(C)+2\epsilon})\)
+for all sufficiently large \(X\).
+If the groups satisfy the strict inter-group depth condition,
+the exponent of a nonzero total frequency lies, up to \(O(\epsilon)\),
+in \([a(C),E_C]\) for its earliest nonzero group \(C\).
+\end{lemma}
+
+\begin{proof}
+The combined numerator in base \(i\) is
+\(O(X^{\nu_i(C)-a_i(C)+2\epsilon})\).
+Let \(I=\{i:k_i\ne0\}\) and
+\(x_i=k_i P_I/P_{C,i}\), where \(P_I=\prod_{i\in I}P_{C,i}\).
+For a singleton use \(|k_i|\ge1\). Otherwise apply the
+\(S\)-adic subspace theorem in the all-integer form
+\cite[Theorem~4.1 and (4.1)]{Schlickewei}.
+The finite places are primes dividing the fixed bases.
+Use coordinate forms there and replace the real coordinate indexed
+by \(i_0\) with \(\sum x_i\), for \(i_0\) of smallest \(a_i(C)\).
+The local product is at most
+\[
+ \left|\sum_{i\in I}\frac{k_i}{P_{C,i}}\right|\,
+                P_{C,i_0}\prod_{i\ne i_0}|k_i|.
+\]
+The height of the vector is at most a fixed power of \(X\).
+Failure of the indicated lower bound with a sufficiently large
+constant in \(O(\epsilon)\) would place it in a fixed finite union
+of proper rational subspaces. On each, choose a nonzero defining
+integral relation \(\sum_i c_i x_i=0\) and a coordinate with
+\(c_i\ne0\). Reducing modulo \(P_{C,i}\) forces
+\(P_{C,i}\mid c_i k_i\). This is impossible for large \(X\) since
+\(0<|k_i|/P_{C,i}\ll X^{-a_i(C)+2\epsilon}\).
+The same test excludes exact zero unless all the combined
+numerators vanish. Within a base the individual \(k_j\)'s can
+cancel and are always combined before this argument.
+
+In the product of the groups, pick the earliest group with a
+nonzero frequency. The upper bound for later groups is smaller
+than its lower bound by a positive power since
+\(E_C<a(C')\). Thus the later groups do not change the size
+of the total except by \(1+o(1)\). All powers may be made
+strict by taking \(\epsilon>0\) small once the data are fixed.
+\end{proof}
+
+For each exact word strip form a smooth nonnegative minorant
+\(F_j^\flat\le F_j\) by eroding both ends by
+\(2h_j\), \(h_j=T_jX^{-\epsilon}\), and convolving its periodic
+indicator by a smooth probability kernel supported in
+\([-h_j,h_j]\). It equals one on a strip of length
+\(\ge\gamma T_j/2\) for large \(X\).
+The finite interval Fourier bound gives one-norm \(O(L)\), and the
+tail above \(|k_j|>K_j X^{2\epsilon}\) is arbitrarily power-small.
+Indeed the unsmoothed coefficient is
+\[
+  \frac{\e(-k_j v_j/K_j)}{P_j}
+            \int_{I_j^\mathrm{eroded}}\e(-k_j u/P_j)\dd u ,
+\]
+whose modulus is \(O(\min(1,1/(1+|k_j|)))\).
+The rescaled kernel multiplier decays rapidly beyond the stated cutoff.
+
+At a fixed base within a group, previous masks have period \(P\)
+and mean \(m\). Any length-\(P\) interval has integral exactly
+\(Pm\). The core of the next strip has length \(d'\ge\gamma T/2\)
+and \(d'\ge P\), so its intersection integral with the previous
+product is at least \(m d'/2\). The full strip has integral
+at most \(m(T+P)\). After dividing by the new period \(TK\),
+the new mean is comparable to \(m/K\).
+Thus the same-base grouped means have order
+\(\prod K_j^{-1}\). This works at bounded digit gaps and
+allows same-base Fourier aliases at zero.
+Lemma~\ref{l:depth} says that zero in the whole truncated
+series requires zero in every group and base. Its constant term
+\(\mu_*\) is the product of those grouped means, up to an
+arbitrarily small power tail, and \(\mu_*\asymp X^{-B}\).
+
+For Theorem~\ref{t:words}(1) place this minorant on the
+actual \(J\) and use Proposition~\ref{p:local} on every retained
+nonzero mode. Their total is \(H X^{-\delta+o(1)}\) because
+there are a fixed number of \(O(L)\) one-norm factors.
+Reflect the weight for the switches, conjugating its frequencies
+and adding unit phases. At the constant use
+Proposition~\ref{p:ordinary} with the exact interval models.
+Because \(B<\delta\), the errors are \(O_A(\mu_* H L^{-A})\).
+The exception \(X/z+w_*\) is negligible since
+\(r-B>.977-\delta>1-2/21\).
+Section~\ref{s:sieve} now proves the desired lower bound.
+The true factor \(F\) dominates the minorant pointwise.
+
+For Theorem~\ref{t:words}(2) use a real minorant of \(g\).
+At \(h=X^{\rho-\epsilon}\), put
+\(g_-(x)=\inf_{|y-x|\le h}g(y)\) and \(g^\flat=g_-*\kappa_h\),
+where \(\kappa_h\) is a smooth probability kernel of radius \(h\).
+Then \(0\le g^\flat\le g\), \(\int g^\flat=\int g+O(X^{1-\epsilon})\)
+and \(g_-\) has \(O(X^{1-\rho})\) step pieces.
+By Plancherel and Cauchy--Schwarz,
+\(\|\widehat{g^\flat}\|_1\ll (X/h)^{1/2}\).
+Its Fourier tail beyond \(|\eta|>X^\epsilon/h\) is arbitrarily
+power-small. This added frequency is negligible relative to any
+nonzero periodic mode in use. Indeed \(\rho>1-2\delta>.977\),
+while all the frequency exponents are in a compact subset of
+\(\mathcal L_{1,\delta}\). In the first band the exponent upper edge
+is \(1-8\delta<\rho\). For the second band the assumption
+\(B+(1-\rho)/2<\delta\) gives \(\rho>1-2\delta\), strictly above
+its upper edge. Thus the signed nonzero error is
+\(X^{1-\delta+(1-\rho)/2+O(\epsilon)}=o_A(\mu_*X L^{-A})\).
+Here the sieve is applied only on a fixed enlarged bulk interval
+containing the retained smoothed weight.
+The zero periodic mode has the exact ordinary model for
+\(g^\flat\). Partition each translate of \(g_-\) into step pieces
+of length at most \(H_0=X^{.977+\epsilon_0}\),
+with \(\epsilon_0>0\) chosen so that \(H_0<X^\rho\).
+There are \(O(X/H_0)\) pieces. Integrate their ordinary model
+over the kernel. This gives the needed exact scalar parameters and
+\(\int g^\flat\gg X\). The sieve conclusion follows as in the
+interval case.
+
+The same periodic estimates give true integer mass comparable to
+\(X^{1-B}/W\) on the strict class for the macroscopic weight,
+or \(H X^{-B}/W\) on \(J\) in the local regime. For the lower
+bound use the same minorants, and for the upper bound enlarge
+strips before smoothing. The upper grouped means are bounded by the
+same complete-period estimate. The geometric sum on the fixed
+progression has size \(O(\min(H,|\xi|^{-1}))\) at the
+nonzero frequencies \(\xi\). In the macroscopic case it costs
+the extra factor \(1+O(X^{1-\rho})\) by partial summation against
+\(g\) or \(g^\flat\). The band inequalities and the strict width
+bounds make these errors power-small relative to the corresponding
+constant term in either case. This also confirms true support
+independently of the sieve.
+
+\section{Small-angle phases and smooth digit sums}\label{s:smooth}
+
+\begin{lemma}\label{l:small}
+Let \(K=q^\ell\) and \(F(v)=\e(\lambda s_q(v))\) on \(\Z/K\Z\).
+With normalized finite Fourier coefficients and \(|\lambda|\le1\),
+\[
+ \sum_{k\bmod K}|\widehat F(k)|
+             \ll_q(\ell+1)\exp(C_q\ell\sqrt{|\lambda|}).
+\]
+The same bound holds after translating and negating the word argument.
+\end{lemma}
+
+\begin{proof}
+Write \(D_q(t)=q^{-1}\sum_{j=0}^{q-1}\e(jt)\).
+The digit expansion gives \(\widehat F(k)=\prod_{j=1}^\ell
+D_q(\lambda-k/q^j)\). For the positive operator
+\[
+       (T_\lambda f)(x)=
+       \sum_{d=0}^{q-1}|D_q(\lambda-(x+d)/q)|f((x+d)/q),
+              \qquad 0\le x\le1,
+\]
+the Fourier one-norm is \((T_\lambda^\ell 1)(0)\).
+Let \(m=q^h\). The inverse digit paths telescope at \(\lambda=0\)
+to \(T_0^h1(x)=\sum_{k=0}^{m-1}|D_m((x+k)/m)|\).
+The geometric formula for \(D_m\) bounds this sum by \(O_q(h+1)\),
+uniformly in the shift \(x\). Since \(T_0\) is positive,
+this is also an operator bound on \(L^\infty\).
+The fixed \(q\) derivative bound gives
+\(\|T_\lambda-T_0\|\ll_q|\lambda|\).
+Writing \(A_n=\|T_\lambda^n\|\) and telescoping the difference of
+powers gives
+\[
+ A_n\le C_q(n+1)+C_q|\lambda|\sum_{j<n}(n-j)A_j .
+\]
+Put \(u=C'_q\sqrt{|\lambda|}+(\ell+1)^{-1}\).
+Choose \(C'_q\) large enough to make
+\(C_q|\lambda|\sum_{k\ge1} k\exp(-uk)\le1/2\),
+using \(\sum k\exp(-uk)\le u^{-2}\).
+Taking the maximum of \(\exp(-un)A_n\) for \(0\le n\le\ell\)
+proves the asserted bound. Translation and negation permute
+the Fourier magnitudes.
+\end{proof}
+
+For a test Fourier variable \(\mathbf t\) with
+\(\|\mathbf t\|_\infty\le L^\eta\), a pair of standardized
+word scores uses angles \(O(L^{\eta-1/2})\).
+For each true branch its word function is the product of a
+single-word phase and a translated and negated one.
+Lemma~\ref{l:small} and convolution give a word one-norm at most
+\begin{equation}\label{eq:subpower}
+                    \exp(O(L^{3/4+\eta/2}))=X^{o(1)}.
+\end{equation}
+The centering terms contribute constant phases.
+
+If a word function \(F\) is pasted on a strip
+\(I\subset [0,T)\) in each cell \(vT+[0,T)\), its physical
+Fourier coefficient at \(k/(TK)\) is exactly
+\begin{equation}\label{eq:lift}
+           \widehat F(k\bmod K)\,\frac1T
+                                \int_I\e(-ku/(TK))\dd u.
+\end{equation}
+This follows by summing over the \(K\) actual translates.
+The integral factor is \(O(\min(1,K/(1+|k|)))\).
+For both borrow branches add their expressions \eqref{eq:lift}
+with the corresponding reflected offsets \(C_{j,b}\).
+
+Smooth these periodic functions at physical width
+\(h_j=T_jX^{-\epsilon}\). For each residue of \(k\bmod K_j\)
+the sum of the integral bound times the kernel transform is
+\(O(L)\), and the tail at \(|k|>K_jX^{2\epsilon}\) is
+arbitrarily power-small after using \eqref{eq:subpower}.
+The retained physical one-norm is \(X^{o(1)}\).
+On a physical interval of length \(O(H)\), smoothing changes
+only \(O(H X^{-\epsilon})\) integer points, since the endpoints
+are \(O(1+H/T_j)\) per block and \(H/T_j,h_j\) grow by powers.
+At each changed point, only \(d\mid N-n\ne0\) occurs in the
+signed sum. The total divisor-bounded coefficient at that point
+is \(X^{o(1)}\), so the smoothing error has a power saving.
+The analogous full-period length estimate gives
+\(O(X^{-\epsilon})\) error in the mean. Before smoothing the
+integer strip endpoints make the continuous period mean equal
+to the exact finite model.
+
+Lemma~\ref{l:depth} controls every nonzero frequency after
+multiplication of the retained block series. The first band in
+\eqref{eq:bands} suffices by group admissibility. All same-base
+zero aliases enter the full period constant. Apply
+Proposition~\ref{p:local} to the nonzero frequencies, integrating
+over retained test frequencies using \eqref{eq:test}.
+The joint error is \(H X^{-\delta+o(1)}\), along with the
+power-small smoothing and truncation errors.
+In the reflected arm, \(n\mapsto N-n\) negates the waves,
+adds unit phases and replaces \(J\) by the actual \(N-J\).
+For the omitted test Fourier tail, use the total term count
+\[
+     \sum_{d\le D}\tau(d)^C(H/d+1)\ll H L^{O_C(1)}.
+\]
+Thus the arbitrary power of \(L^{-1}\) in \eqref{eq:test}
+is sufficient for the tail even with the sieve coefficients.
+This proves replacement by \(\mu_X\) with error \(O_A(HL^{-A})\).
+
+For the constant use Proposition~\ref{p:ordinary} and the exact
+scalar models on \(J,N-J,N-J\) multiplied by \(\mu_X\).
+If \(\Psi_X\ge0\) and \(\mu_X\gg L^{-A_0}\),
+the signed errors are \(o(\mu_X H/L^2)\).
+The sifted models have the prescribed ratios and
+\(Y_{\rm prime}\asymp\mu_X H/(\ph(W)L)\).
+The loss \(X/z+w_*\) is also negligible.
+The bracket \eqref{eq:bracket} proves Theorem~\ref{t:tests}.
+
+\section{The reflected Gaussian model and positivity}\label{s:gaussian}
+
+We give the Gaussian calculation at the accuracy used for
+Corollary~\ref{c:gauss}. Fix \(q,\ell\), write \(K=q^\ell\),
+and let \(U\) be uniform modulo \(K\). For \(C\bmod K\),
+the literal cyclic reflected word is \(U'=(C-U)\bmod K\).
+Let \(Z_{\ell,C}\) be the pair of centered digit sums divided by
+\(\sqrt\ell\), before division by \(\sigma_q\).
+Write \(c_j\) for the digits of \(K-1-C\) from low to high.
+When adding that number to \(U\), use incoming carry
+\(\kappa_j\), starting at \(\kappa_0=0\), and set
+\[
+ p_j=\Pr(\kappa_j=1),\qquad
+ p_{j+1}=(c_j+p_j)/q,\qquad w(a)=a(q-a),\qquad
+ m_\ell=\frac1\ell\sum_{j<\ell}\mathbb E\,w(c_j+\kappa_j).
+\]
+
+\begin{proposition}\label{p:gaussian}
+The exact covariance of \(Z_{\ell,C}\) is
+\[
+ \Sigma_{\ell,C}=
+  \begin{pmatrix}
+   \sigma_q^2 &-\sigma_q^2+m_\ell/2\\
+   -\sigma_q^2+m_\ell/2 &\sigma_q^2
+  \end{pmatrix}.
+\]
+Uniformly in \(C\), its bounded-Lipschitz distance to
+\(N(0,\Sigma_{\ell,C})\) is \(O_q(\ell^{-1/8})\).
+This includes singular covariance matrices.
+\end{proposition}
+
+\begin{proof}
+Let \(U_j\) be the independent digits of \(U\).
+Set \(V_j=(U_j+c_j+\kappa_j)\bmod q\).
+The reflected digit is \(q-1-V_j\), including the last digit,
+by cyclic complementation. Conditionally on the past, both
+\(U_j,V_j\) are uniform, and their digits centered in the pair
+\((U_j-(q-1)/2,(q-1)/2-V_j)\) are bounded martingale increments.
+For \(a=c_j+\kappa_j\), the difference \(U_j-V_j\) has variance
+\(w(a)\). This gives the covariance formula by orthogonality,
+and the uniform digit yields the displayed recursion for \(p_j\).
+
+For the approximation divide the digits into blocks of length
+\(M=\max(1,\lfloor\ell^{1/4}\rfloor)\), with the last possibly
+shorter. The carry probability contracts by \(1/q\) at each digit.
+Thus a block sum, scaled by \(1/\sqrt\ell\), has conditional
+covariance within \(O_q(\ell^{-1})\) of its unconditional one,
+uniformly in the incoming state. Its conditional third absolute
+moment is \(O_q((M/\ell)^{3/2})\) by the bounded-increment
+martingale tail bound. An independent Gaussian with its
+unconditional covariance has the same third moment bound.
+Smooth a bounded Lipschitz test at radius \(h\).
+The error is \(O(h)\), and the second and third derivatives
+are \(O(h^{-1})\), \(O(h^{-2})\), respectively.
+Replace blocks from the right by the corresponding independent
+Gaussians. In each Taylor comparison the past is fixed and
+the already replaced future is independent. The first moments
+cancel, the total covariance error is \(O(h^{-1}/M)\), and
+the total Taylor error is \(O(h^{-2}\sqrt{M/\ell})\).
+Take \(h=\ell^{-1/8}\).
+The sum of the Gaussian covariances is the exact covariance
+because the original increments are martingale differences.
+\end{proof}
+
+The eigenvalues in the sum and difference directions are
+\(m_\ell/2\) and \(2\sigma_q^2-m_\ell/2\), respectively.
+The latter is uniformly positive for large \(\ell\).
+For \(q\ge3\), \(m_\ell\le q^2/4\) gives the lower bound
+\((q^2-4)/24\). For \(q=2\), write
+\(e_j=\mathbb E w(c_j+\kappa_j)\).
+Then \(e_{j+1}=e_j/2\) when the target digit stays the same,
+and \(e_{j+1}=1-e_j/2\) at a change.
+Summation gives \(m_\ell\le 2/3+1/(3\ell)\) and a lower
+variance bound \((1-1/\ell)/6\) in the difference direction.
+
+For a center \((u,-u)\) in the standardized coordinates, a ball
+of radius \(a\) has Gaussian mass \(\gg a^2\), uniformly in the
+offset \(C\). The difference coordinate has its variance between
+two fixed positive constants, and the sum coordinate is centered
+at zero with bounded variance, including zero variance.
+For a fixed positive bump near the center the finite word
+expectation is therefore bounded below.
+For a rescaled bump with \(a=L^{-\kappa}\) the BL error is
+\(O(L^{\kappa-1/8})=o(L^{-2\kappa})\).
+Estimate each block first, so this condition is independent of the
+number of tested blocks. The Fourier \(L^1\) norm is invariant
+under the rescaling, and the tail in \eqref{eq:test} follows from
+Schwartz decay by taking \(\kappa<\eta<1/2\).
+
+In one base with several tested blocks the lower product is periodic
+with period \(P_{\rm previous}\mid T_{\rm next}\).
+A branch with strip length \(\ge\gamma T_{\rm next}/2\) contains
+complete lower periods of total length \(\ge\gamma T_{\rm next}/4\)
+in every upper word cell. The old mean is retained there,
+independently of the new word. Multiply its contribution by the
+just-proved upper word average on that branch. Iterate in each base
+and use CRT across different bases. This proves
+\(\mu_X\gg1\) or \(\mu_X\gg L^{-2d\kappa}\) and establishes
+Corollary~\ref{c:gauss}.
+
+\paragraph{Nondegenerate and sparse target directions.}
+The finite covariance in Proposition~\ref{p:gaussian} also
+describes other centers. Let \(M_\ell(C)\) count the interior
+digits \(0<c_j<q-1\) and the indices \(j>0\) at which an extreme
+digit differs from the preceding digit.
+Then
+\[
+             (q-1)M_\ell(C)/q\ \le\ \ell m_\ell\
+                           \ll_q M_\ell(C)+1.
+\]
+An interior digit contributes at least \(q-1\). At an extreme
+digit immediately after a different digit the probability of the
+contributing carry is at least \(1/q\). Inside an extreme run
+the contribution decays geometrically by the carry recursion.
+Thus a positive proportion of these digits yields a uniform
+two-direction variance lower bound, which permits arbitrary fixed
+two-coordinate centers on the retained branches.
+
+There is also an individually normalized limit when
+\(M_\ell(C)\to\infty\), as proved in \cite{Gauss}.
+Divide the centered sum and difference of the two raw block scores
+by \(\sqrt{\ell m_\ell}\) and
+\(\sqrt{\ell(4\sigma_q^2-m_\ell)}\), respectively.
+Their conditional covariance is zero. The sum-direction conditional
+variance contribution is \(w(c_j+\kappa_j)\), and the other is
+its complement in \(4\sigma_q^2\).
+The contraction gives
+\(\operatorname{Cov}(\kappa_j,\kappa_k)
+=q^{-(k-j)}\operatorname{Var}(\kappa_j)\) for \(k>j\).
+Since \(\operatorname{Var}(\kappa_j)\ll_q\mathbb E w(c_j+\kappa_j)\)
+and \(w(c_j+\kappa_j)\) is affine in \(\kappa_j\),
+the variance of the total predictable sum-direction variance is
+\(O_q(\ell m_\ell)\). The normalized predictable covariance
+therefore tends to the identity, and the normalized maximal
+increments tend to zero. The martingale central limit theorem
+gives the independent standard two-coordinate Gaussian.
+For fixed smooth nonnegative tests of these individually normalized
+coordinates, the same three-arm proof applies whenever each tested
+offset has \(M_\ell\gg\ell^{\rho_0}\) for a fixed \(\rho_0>0\).
+One takes \(|t|\le L^\eta\) with \(\eta<\rho_0/2\).
+The resulting word angles still tend to zero and
+Lemma~\ref{l:small} gives subpower norm.
+This yields weighted Chen lower bounds for fixed positive Gaussian
+windows in those anisotropically normalized coordinates whenever
+the finite model mass is bounded below by a fixed negative power
+of \(L\). This holds for a product of positive Gaussian bumps on
+thick retained strips and with the stated period gaps.
+
+\section{Examples, compatibility and square-root cells}\label{s:examples}
+
+\subsection{Three worked parameter choices}
+
+\paragraph{Comparable cut depths and thick words.}
+Take \(T_2=2^{t_2},T_3=3^{t_3}\asymp X^{.500}\) and
+\(K_i\asymp X^{.002}\). In a single group, \(E_C=.504\).
+Both prescribed words and their compatible reflected words can be
+retained at these depths. At each cut a true branch has width
+at least half the cell. Higher quotient conditions above cuts of
+size \(\asymp X^{.990}\), evaluated on both summands and both bases,
+lead to \(O(X^{.010})\) jumps. They can be retained as \(g\)
+when their true joint bulk mass is positive on the macroscopic scale.
+With \(\rho=.990,\delta=.0114,B=.004\), the width budget is
+\(.009<.0114\). The result is a Chen bound of order
+\(X^{.996}/(\ph(W)L^2)\), with the physical mass condition on
+the upper mask as in Theorem~\ref{t:words}(2).
+
+\paragraph{Several depths and fixed gaps.}
+Each row of the following table gives two starting exponents in
+each of two groups. Every word has width exponent .0004.
+\[
+ \begin{array}{c|cc|cc}
+ q_i &\multicolumn{2}{c|}{C_1}&\multicolumn{2}{c}{C_2}\\
+ \hline
+ 2& .3460&.3464&.6250&.6740\\
+ 3& .3462&.3480&.6500&.6510\\
+ 25& .3459&.3470&.6285&.6290
+ \end{array}
+\]
+For the second binary word of \(C_1\) use the stated endpoint
+plus four actual unused binary digits. Take \(\gamma=.4\).
+Then \(E_{C_1}=.3504\), \(E_{C_2}=.6767\), and \(B=.0048\).
+The macroscopic step-mask theorem applies.
+Using widths .00035 and moving that second binary start to
+the corresponding endpoint plus four digits gives \(B=.0042\)
+and the same data fit \(H=X^{.986}\), \(\delta=.0044\).
+A prescribed intersection of upper cells can be used when it
+contains a true interval of this length.
+The example uses a composite base as well as interlaced depths.
+
+The second band of \eqref{eq:bands} is usable in the bulk with no
+extra jump weight. At \(r=1,\delta=.0044\) the two bands overlap
+to give \((.0792,.9912)\). Five separate periods with end exponents
+\(.10,.29,.51,.75,.987\), each with width .0008, have \(B=.004\).
+Each group has one period, and the last uses the second band.
+
+\paragraph{Long blocks and Gaussian windows.}
+Use \(H=X^{.986}\), \(\delta=.0044\), and one word in each
+of bases \(2,3\) with start .100 and width .400.
+The grouped bound is \(E_C=.900\). By Corollary~\ref{c:gauss},
+both true branches may be kept and all four standardized scores
+tested near prescribed opposite pair centers. The word lengths are
+\(.400\log_q X+O(1)\) on each summand. For shrinking bumps the
+raw widths are \(O(L^{1/2-\kappa})\).
+The same method also allows two blocks in each base with
+start exponents \(.100,.450\) and widths \(.150,.200\),
+in two groups with bounds \(.400,.850\). A fixed strict
+progression is allowed in every example.
+
+\subsection{Two integer boundaries}
+
+A small fixed digit gap does not itself ensure positive joint
+mass for all strip fractions. Fix \(G\ge1\), take odd large \(n\)
+and \(X=N=2^{10n}+2^{5n-2}\), and write \(P=2^{5n}\).
+Set the binary word length \(w=\max(2,\lfloor n/400\rfloor)\).
+The first word ends at depth \(5n\) and is the largest word,
+so it forces \(x\bmod P\ge3P/4\).
+Choose a thick true branch at its start.
+The second word starts at depth \(5n+G\). Prescribe word zero
+on its full borrow-zero strip \([0,P/4+1)\).
+That interval is a fixed positive fraction of its cell and
+forces \(x\bmod P\le P/4\). Each constraint alone has positive
+mass on the strict class \(x\equiv1\bmod6\) in the bulk.
+The joint integer support is empty.
+The two width exponents are .00025, within the spectral range,
+so the obstruction is real compatibility of the strips.
+The fixed-gap condition in Theorem~\ref{t:words} prevents this
+failure by the full-period mass argument.
+
+There are also actual small nonzero mixed harmonics.
+For one word per base in one group, choose the index \(i_0\) of
+smallest start exponent. Pigeonhole the fractional parts of
+\(P_{i_0}\sum_{i\ne i_0} k_i/P_i\) over a small positive
+fraction of each range \(0\le k_i\le K_i\).
+A difference and an integer correction \(k_{i_0}\) give a
+nonzero frequency of size
+\[
+              O\!\left(X^{-\min_i a_i-\sum_i\beta_i}\right).
+\]
+The correction stays \(|k_{i_0}|\le K_{i_0}/4\) after shrinking
+the tested boxes by a fixed factor, because
+\(P_{i_0}K_i/P_i\ll K_{i_0}\).
+All the other harmonics can also be kept below \(K_i/4\).
+A nonzero harmonic that small has a nonzero geometric numerator
+on any nonempty actual integer strip, since its length is at most
+\(T_i\). Exact zero is excluded by the coprime periods.
+This explains the width sum in \eqref{eq:reach}.
+
+For smooth scores the exact model also records locked targets.
+If \(P_j\mid N\) in base \(2\) or \(3\), a strict class has
+\(x\bmod T_j>0\). The word on \(N-x\) is then the digitwise
+complement of that on \(x\). Its standardized sum is the negative
+of the first. A test supported in the strictly positive quadrant
+of that pair has zero mass. The centers in Corollary~\ref{c:gauss}
+are chosen to retain a positive mass even in this case.
+
+\subsection{Square-root physical cells}
+
+Comparable cut depths and comparable physical cell lengths
+are distinct scales in the preceding theorems.
+For example, \(P=2^a\), \(Q=3^b\asymp X^{1/2}\) give two
+physical grids. The common intervals cut out by their boundaries
+can have length \(\asymp X^{1/2}\), and the grid can have
+\(\asymp X^{1/2}\) jumps. Fixing upper words on both summands in
+a true cell of this length is a local arithmetic problem even when
+its integer support is nonempty.
+
+There are two explicit limitations of the present estimates.
+In Section~\ref{s:arithmetic} the local square needs
+\(X_0=H^2/X\). At \(H\asymp X^{1/2}\) this scale is bounded,
+outside the power-saving range of the argument, and its diagonal
+term \((D_1D_2)^2/X_0\) gives no saving at the claimed sieve level.
+The real smoothing bound for a macroscopic
+step mask needs \(h\) at most the physical cell scale if general
+cell selections are to survive. The available bound
+\(\|\widehat{g^\flat}\|_1\ll (X/h)^{1/2}\) then allows a
+power loss \(X^{1/4}\), far above the current raw wave saving.
+Actual two-grid masks have structured square-root frequency mass
+and positive Mellin energy in the configurations of \cite{Grid}.
+A bound on each individual wave and the real one-norm estimate
+together do not supply the required three-arm signed estimates.
+
+For a precise sufficient arithmetic target, let \(C_i\) be
+disjoint actual cells in the fixed bulk with lengths
+\(O(X^{1/2})\), and let \(M_f^{\rm cell}(C_i)\) be the proposed
+ordinary interval model on the relevant physical variable.
+For each allowed sieve coefficient and each arm define
+\[
+ \Delta_{f,i}(\lambda)=
+ \sum_d\lambda(d)
+   \left[
+    \sum_{\substack{n\in C_i,\ n\equiv N\ (d)\\n\equiv b_f\ (W)}} f(n)
+                   -\frac{M_f^{\rm cell}(C_i)}{\ph(Wd)}
+   \right].
+\]
+Use reflected cells in the two switches.
+For arbitrary bounded cell selections of macroscopic mass, one
+sufficient input is
+\begin{equation}\label{eq:cells}
+                  \sum_i|\Delta_{f,i}(\lambda)|
+                            \ll_A X L^{-A}
+        \qquad\text{on each of the three arms at its sieve level.}
+\end{equation}
+Indeed this is equivalent, by choosing the separate signs or phases,
+to the bound for \(\sum_i c_i\Delta_{f,i}(\lambda)\) uniformly
+over all \(|c_i|\le1\), for fixed \(\lambda\).
+The moduli inside each \(\Delta_{f,i}\) retain their actual signs.
+A theorem for a single prescribed cell would require the corresponding
+relative error with \(X\) replaced by its actual length.
+A particular structured union might be estimated without the uniformity in
+\eqref{eq:cells}. Positive models for the three arms would still
+have to give the density ratios in the Chen bracket.
+The squareful exception by itself is smaller than the desired
+scale on such a cell. For a square prime factor \(p^2\mid n\)
+with \(z\le p\le X^{1/3}\) count \(O(H/p^2+1)\) points.
+For \(p>X^{1/3}\) write \(n=p^2 m\), \(m\ll X^{1/3}\).
+For each \(m\) the \(p\)-interval has length \(O(H/\sqrt{m X})\).
+The resulting total \(O(H/z+X^{1/3})\) is
+\(o(H/L^2)\) when \(H\asymp X^{1/2}\).
+
+Earlier work in this series gives bounded almost-prime order for
+some comparable mixed carry masks \cite{Carry}, a quarter-level
+hybrid bound for the ordered switches \cite{Hybrid}, and a stronger
+bound on the portion of the first switch with a short least prime
+\cite{ShortFirst}. Those statements have different modulus or
+weight ranges. A Chen lower bound inside arbitrary compatible
+physical cells of length \(\asymp X^{1/2}\), and a full
+three-arm estimate such as \eqref{eq:cells} for general selections
+of these cells, remain open in this work.
+
+\appendix
+\section{The bracket certificate and reproducibility}\label{s:certificate}
+
+For completeness we give the numerical certificate for the unchanged
+Chen weights. Put \(f_0=f_{\rm lin}/(2e^{\gamma_{\rm E}})\),
+\(F_0=F_{\rm lin}/(2e^{\gamma_{\rm E}})\), and
+\(s_0=.477\cdot21/2=5.0085\).
+The delay equations give, on the required range,
+\[
+ F_0(s)=\frac{1+\int_2^{\max(2,s-1)}
+                         \log(t-1)\dd t/t}{s},\qquad
+ f_0(s_0)=\frac{\log3+\int_3^{s_0-1} F_0(s)\dd s}{s_0}.
+\]
+The integrands defining \(I_3,I'_3\) are decreasing on their
+respective intervals. The primitive of \(\log(t-1)/t\) is
+enclosed on the \(1/4096\) mesh of the relevant range in
+\([2,3.01]\), where its integrand is increasing.
+The positive numerator of \(F_0(s)\) increases with \(s\).
+Thus on \(a\le s\le b\) one can divide the numerator bounds
+by \(b,a\), respectively. These bounds enclose all four terms
+in \eqref{eq:bracket} by rectangles.
+For a rational \(x\ge1\), use the first 24 terms of
+\(2\sum_{j\ge0}u^{2j+1}/(2j+1)\), \(u=(x-1)/(x+1)\),
+for \(\log x\), with remaining tail between 0 and
+\(2u^{49}/(49(1-u^2))\).
+Outward rounding with denominator \(2^{64}\), followed by
+\(4096\) rectangles on each final integral, gives
+\[
+\begin{array}{lrr}
+ \toprule
+  \text{term in the normalized bracket} & \text{lower} & \text{upper}\\
+ \midrule
+ f_0(s_0) & .280243006&.280251375\\
+ \text{marked half-sum} & .206371263&.206486776\\
+ I_3/(2\vartheta v) & .069027306&.069061906\\
+ I'_3/(\vartheta v) & .002208700&.002209784\\
+ \midrule
+ \text{normalized bracket} & .002484541&.002644105\\
+ \bottomrule
+\end{array}
+\]
+The rational implementation is the
+\path{v200_short_chen_bracket_certificate.py} certificate with
+endpoint \(31/100\) set by
+\path{v204_additive_middle_digits_replay.py}.
+Additional finite replays are retained with the research notes
+\cite{Factorable,Separated,Local,GaussianWeights,Gauss}.
+They check true cut rows, folded masks, exact branch means and
+the finite reflected covariances. The asymptotic estimates use
+the analytic arguments above.
+
+\begin{thebibliography}{99}
+\bibitem{Brown}
+B. M. Brown, Martingale central limit theorems,
+\emph{Ann. Math. Statist.} \textbf{42} (1971), 59--66.
+\href{https://doi.org/10.1214/aoms/1177693494}{DOI}.
+
+\bibitem{DMR}
+M. Drmota, C. Mauduit and J. Rivat, Primes with an average sum
+of digits, \emph{Compos. Math.} \textbf{145} (2009), 271--292.
+\href{https://doi.org/10.1112/S0010437X08003898}{DOI}.
+
+\bibitem{FI}
+J. Friedlander and H. Iwaniec, \emph{Opera de Cribro},
+AMS Colloquium Publications 57, 2010.
+\href{https://doi.org/10.1090/coll/057}{DOI}.
+
+\bibitem{Iwaniec}
+H. Iwaniec, A new form of the error term in the linear sieve,
+\emph{Acta Arith.} \textbf{37} (1980), 307--320.
+\href{https://doi.org/10.4064/aa-37-1-307-320}{DOI}.
+
+\bibitem{Montgomery}
+H. L. Montgomery, Zeros of \(L\)-functions,
+\emph{Invent. Math.} \textbf{8} (1969), 346--354.
+\href{https://doi.org/10.1007/BF01404638}{DOI}.
+
+\bibitem{Nath}
+K. Nath, Primes with a missing digit: distribution in arithmetic
+progressions and an application in sieve theory,
+\emph{J. Lond. Math. Soc.} \textbf{109} (2024), e12837.
+Lemma numbering is from
+\href{https://arxiv.org/abs/2108.09212}{arXiv:2108.09212}.
+
+\bibitem{PPS}
+A. Perelli, J. Pintz and S. Salerno, Bombieri's theorem in short
+intervals, \emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.} (4)
+\textbf{11} (1984), 529--539.
+\href{https://www.numdam.org/item/ASNSP_1984_4_11_4_529_0/}{Numdam}.
+
+\bibitem{Schlickewei}
+H. P. Schlickewei, On products of special linear forms with algebraic
+coefficients, \emph{Acta Arith.} \textbf{31} (1976), 389--398,
+Theorem~4.1. \href{https://doi.org/10.4064/aa-31-4-389-398}{DOI}.
+
+\bibitem{Menon}
+S. Menon, Gowers uniformity of primes with sum-of-digits restrictions,
+\href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}, 2026.
+
+\bibitem{TZ}
+J. Thorner and A. Zaman, Refinements to the prime number theorem for
+arithmetic progressions, \href{https://arxiv.org/abs/2108.10878}
+{arXiv:2108.10878}. Equation~(3.1) states the form of Iwaniec's
+zero-free region used here.
+
+\bibitem{II}
+Z. Shen, \emph{The Goldbach problem for automatic sequences II:
+Chen's theorem}, v2.0.2, \S\S3--4.
+
+\bibitem{Short}
+Z. Shen, \emph{Short Chen switches and conditional Fourier estimates
+on the actual rows}, Article IV research record, v200, 2026.
+
+\bibitem{Middle}
+Z. Shen, \emph{Additive middle-digit conditions in short Chen windows},
+Article IV research record, v204, 2026.
+
+\bibitem{Carry}
+Z. Shen, \emph{Joint carry BV and almost-prime complements},
+Article IV research record, v275, 2026.
+File \path{v275_joint_carry_bv_prime_sieve.tex}.
+
+\bibitem{Hybrid}
+Z. Shen, \emph{Hybrid sieve estimates for quotient switches},
+Article IV research record, v276, 2026.
+File \path{v276_hybrid_sieve_for_quotient_switches.tex}.
+
+\bibitem{Grid}
+Z. Shen, \emph{Two-grid folding and a hybrid barrier},
+Article IV research record, v277, 2026.
+File \path{v277_two_grid_folding_and_hybrid_barrier.tex}.
+
+\bibitem{ShortFirst}
+Z. Shen, \emph{Short first-prime conductor dispersion},
+Article IV research record, v279, 2026.
+File \path{v279_short_first_prime_conductor_dispersion.tex}.
+
+\bibitem{Factorable}
+Z. Shen, \emph{Chen representations with binary and ternary words at
+comparable depths}, Article IV research record, v282, 2026.
+
+\bibitem{Separated}
+Z. Shen, \emph{Chen representations with separated digit blocks in
+coprime bases}, Article IV research record, v283, 2026.
+
+\bibitem{Local}
+Z. Shen, \emph{Localized Chen estimates for words at separated depths},
+Article IV research record, v283, 2026.
+
+\bibitem{GaussianWeights}
+Z. Shen, \emph{Gaussian digit-sum windows on the two summands of Chen
+representations}, Article IV research record, v284, 2026.
+
+\bibitem{Gauss}
+Z. Shen, \emph{Target-dependent Gaussian laws for reflected digit blocks},
+Article IV research record, v284, 2026.
+\end{thebibliography}
+\end{document}

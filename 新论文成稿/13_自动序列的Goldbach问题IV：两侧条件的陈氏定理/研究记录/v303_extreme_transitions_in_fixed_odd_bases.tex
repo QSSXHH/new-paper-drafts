@@ -1,0 +1,753 @@
+\documentclass[11pt]{article}
+\usepackage[top=.80in,bottom=.80in,left=.85in,right=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ph}{\varphi}
+\newcommand{\e}{\mathrm e}
+\title{Reflected extreme transitions in fixed odd bases}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In every fixed odd base we count short-window Chen representations
+whose two reflected digit words have prescribed numbers of both
+oriented transitions between the two extreme digits.
+A five-type borrow graph certifies the full four-dimensional
+same-exit lattice in every base at least five. Appending a common
+raw suffix lifts its witnesses to exact digit histories for any
+fixed memory. The relevant fluctuation scales are the word length
+and the number of interior target digits or adjacent extreme
+swaps. For pure extreme targets we give the exact second,
+possibly singular, scale. We also extend the signed comparison
+from odd prime bases to arbitrary fixed odd bases, with the
+original three sieve forms and their original levels.
+\end{abstract}
+
+\section{Result on the physical interval}
+
+Fix an odd integer \(q\ge3\) and let \(d=q-1\), \(q_0=\rad(q)\).
+Take \(X=N\) even, \(H=X^{.9735}\), sieve level \(D=X^{.4732}\),
+and a physical interval \(\mathcal J\) of length \(\asymp H\) in
+a fixed bulk \([cX,(1-c)X]\).
+Fix a squarefree multiple \(W\) of \(\operatorname{lcm}(6,q_0)\)
+and \(a_0\bmod W\) with \((a_0(N-a_0),W)=1\).
+For fixed \(.020<\beta<.9735\) read the actual words of \(x,N-x\)
+at positions
+\[
+  u=\lceil .020\log_q X\rceil,\qquad
+  v=\lfloor\beta\log_q X\rfloor,\qquad m=v-u.
+\]
+Read positions from low to high and count only adjacent pairs
+inside the word. Write \(C_{ab}\) for the count of the pair
+\((a,b)\). The coordinates used below are
+\begin{equation}\label{eq:coordinates}
+ F=(C_{0d}(x),C_{d0}(x)),\qquad
+ R=(C_{d0}(N-x),C_{0d}(N-x)),\qquad T=R-F.
+\end{equation}
+Write \(t_0,\ldots,t_{m-1}\) for the corresponding digits of \(N\)
+and define
+\begin{equation}\label{eq:defect}
+ J=\#\{i:0<t_i<d\}
+       +\#\{i:(t_i,t_{i+1})\in\{(0,d),(d,0)\}\}.
+\end{equation}
+The model is uniform \(x\bmod q^v\) in the class
+\(a_0\bmod q_0\). The raw active digits are then independent
+uniform digits, independent of the true incoming borrow.
+The reflected active word also has uniform marginal law.
+In particular
+\(\mu_m=\E F=((m-1)/q^2,(m-1)/q^2)\) and \(\E T=0\).
+
+\begin{theorem}\label{thm:arithmetic}
+For each fixed \(A\) and all sufficiently large even \(N\),
+every pair of integers \(k=(k_1,k_2)\) with
+\(\|k-\mu_m\|_\infty\le A\sqrt m\) has
+\begin{equation}\label{eq:lower}
+ \gg_{q,A}\frac{H}{\ph(W)(\log X)^2\,m(J+1)}
+\end{equation}
+representations \(p+P_2=N\) with \(p\in\mathcal J\),
+\(p\equiv a_0\bmod W\), and \((F,R)=(k,k)\).
+For \(J\) exceeding a fixed threshold depending on \(q,A\),
+the same bound holds at every exact site
+\[
+       (F,T)=(k,s),\qquad
+       \|k-\mu_m\|_\infty\le A\sqrt m,\quad
+       \|s\|_\infty\le A\sqrt J.
+\]
+In this latter assertion one may impose any fixed number of
+actual digit or borrow records when their joint model
+probability is bounded below by a fixed positive constant.
+The threshold and implied constant may also depend on that
+bound, the number of records, and the fixed window parameters.
+Here \(P_2\) has at most two prime factors with multiplicity.
+\end{theorem}
+
+\section{A universal same-exit certificate}
+
+Use raw digits \(x_i\), reflected digits \(y_i\), and incoming
+borrows \(b_i\). The turn is
+\begin{equation}\label{eq:borrow}
+ y_i=t_i-b_i-x_i+q b_{i+1},\qquad
+ b_{i+1}=\mathbf1_{\{t_i-b_i-x_i<0\}}.
+\end{equation}
+At a pure extreme digit the stable borrow is \(0\) for \(t_i=d\)
+and \(1\) for \(t_i=0\). The stable turn gives \(y_i=d-x_i\)
+and preserves the borrow. At a wrong entrance the borrow
+stays wrong exactly for \(x_i=t_i\), when also \(y_i=t_i\).
+Thus repair has a geometric waiting time with failure
+probability \(q^{-h}\) in \(h\) positions.
+
+For \(q\ge5\), replace each actual digit by its class \(0,1,2\)
+according as it is zero, interior, or \(d\). Put the target in
+one of five types
+\[
+ \tau=0,1,2,3,4
+ \quad\Longleftrightarrow\quad
+ t=0,\quad t=1,\quad 2\le t\le q-3,\quad t=q-2,\quad t=q-1.
+\]
+The following table lists all turns, an entry \(\hat bXY\)
+meaning outgoing borrow \(\hat b\) and raw and reflected
+classes \(X,Y\).
+\begin{center}
+\begin{tabular}{c@{\qquad}l@{\qquad}l}
+\toprule
+\(\tau\) & \(b=0\) & \(b=1\)\\
+\midrule
+0 & 000, 112, 111, 121 & 102, 111, 120\\
+1 & 001, 010, 112, 111, 121 & 000, 112, 111, 121\\
+2 & 001, 011, 010, 112, 121 & 001, 010, 112, 111, 121\\
+3 & 001, 011, 010, 122 & 001, 011, 010, 112, 121\\
+4 & 002, 011, 020 & 001, 011, 010, 122\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the unstable turns \(c=t-b\) lies in \([0,d-1]\).
+If \(\hat b=0\), the digit sum on the turn is \(c\).
+Both digits are zero at \(c=0\). One zero and one interior
+digit are possible for \(c\ge1\), and two interior digits
+for \(c\ge2\). If \(\hat b=1\), the sum is \(c+q\).
+Two upper extremes occur at \(c=d-1\), an upper extreme
+and an interior digit for \(c\le d-2\), and two interiors
+for \(c\le d-3\). The two stable rows follow by complementation.
+This proves that each listed turn can be realized at each
+actual target of its type.
+
+\begin{proposition}\label{prop:lift}
+Consider any fixed integer vector of rewards depending on
+the classes of the present and the previous \(r_0\) digits on
+both legs, with possibly position-dependent tables.
+Every same-exit reward difference in the type graph ending
+at least \(r_0\) positions before the true word ends is a
+same-exit difference with exact digit histories. The entrance
+may be any fixed true state of the specified classes.
+\end{proposition}
+
+\begin{proof}
+Choose an actual raw digit for each graph turn using the table.
+The two paths at their common graph exit have the same borrow
+and the same two class histories. Append the same \(r_0\) actual
+raw digits to both paths at the next actual targets. Their
+reflected suffixes agree by \eqref{eq:borrow}. During those
+steps their class histories agree as well, so these rewards
+cancel. The full exits now agree. Each witness of length \(h\),
+including the suffix, has probability \(q^{-h}\).
+\end{proof}
+
+\begin{proposition}\label{prop:full}
+For \(q\ge5\), every three-position target tile other than
+\(0^3\) or \(d^3\), followed by one actual guard digit,
+has the full same-exit lattice \(\Z^4\) for \((F,T)\) from
+every entrance. A pure tile of four positions supplies the
+primitive lattice \(\Z^2\times\{0\}\) from every entrance.
+For a full tested word of length \(m\ge5\), with only internal
+edges scored, the following are exact.
+
+\begin{enumerate}
+\item A nonpure word has lattice \(\Z^4\) from each fixed
+      incoming borrow, even when the only defect is in the
+      final target position.
+\item A pure word at stable entrance has exactly the primitive
+      fast lattice. A pure word at wrong entrance has
+      lattice \(\Z^4\).
+\end{enumerate}
+The same statements in base three hold by the corresponding
+ternary certificates in \cite[Sections 2--3]{ternary}, with
+the terminal argument below.
+\end{proposition}
+
+\begin{proof}
+Here is the complete finite determinant certificate used for
+the nonpure triple. Its state is \(s=(b,X_-,Y_-)\).
+For each entrance \(s_0\), initialize \(A_0(s_0)=\{0\}\) and
+the other sets to empty. With the table above, update
+\[
+ A_{j+1}(\hat b,X,Y)
+  =\!\!\bigcup_{(b,X_-,Y_-)\to(\hat b,X,Y)}
+       \bigl(A_j(b,X_-,Y_-)+
+              (\mathbf1_{02}(X_-,X),\mathbf1_{20}(X_-,X),
+               \mathbf1_{02}(Y_-,Y),\mathbf1_{20}(Y_-,Y))\bigr).
+\]
+Form \(V\) from the nonzero differences within each single
+final set, identifying a vector with its negative. For each
+target triple other than \(000,444\) and each of the 18
+entrances, choose four vectors of \(V\) and take their
+determinant. The exact enumeration, grouped by number of
+interior targets, is
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Interior targets & Entries & \(\min |V|\) & \(\max |V|\)
+                            & Entries with a unit minor\\
+\midrule
+0 & 108 & 14 & 30 & 108\\
+1 & 648 & 14 & 31 & 648\\
+2 & 972 & 16 & 31 & 972\\
+3 & 486 & 16 & 31 & 486\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same recurrence for each of \(000,444\), with wrong
+incoming borrow and initial classes \((1,1)\), gives
+\(|V|=19\) and a unit minor.
+All these integer certificates can be replayed by \cite{replay},
+using the displayed transition and the four-row determinant
+test. The change to \((F,T)\) is unimodular. Use
+Proposition~\ref{prop:lift} with \(r_0=1\). To suppress the
+single edge before the tested word take both initial digit
+classes interior.
+
+In a pure tile first choose the raw digit opposite to the
+target extreme to force the stable borrow. For the second
+digit use \(1\). For the last two digits use \(1,d\) versus
+\(0,d\), or \(1,0\) versus \(d,0\). These pairs have common
+actual exits and supply the two primitive fast directions.
+If the tested word enters a pure run stably, every edge is
+complementary and \(T=0\) exactly.
+
+In a nonpure word with a nonpure triple among its first
+\(m-1\) positions, splice the four-position tile with a
+common prefix and suffix. In the remaining nonpure case use
+the final five positions, of which the first four are the
+same extreme. The preceding pure witnesses, with a common
+fifth raw digit in each pair, give the two fast directions.
+For a slow direction use the common first three raw digits
+\((d,1,1)\) or \((0,1,1)\), beginning with the digit opposite
+to the pure target. Let \(c=t_{m-1}-b_{\rm st}\in[0,d-1]\)
+at the differing target, where \(b_{\rm st}\) is the stable
+borrow of the first four positions. In the fourth position
+change \(1\) to \(0\), and take the same final raw digit \(c\).
+The new reflected edge is \(d0\) and the new raw edge
+cannot be \(0d\); the slow difference is \((1,0)\).
+In another pair change the fourth digit from \(1\) to \(d\)
+and use final raw digit \(c+1\). This gives \((0,1)\) since
+the new reflected edge is \(0d\) and the new raw edge
+cannot be \(d0\). Each pair has a common exact exit.
+Subtract fast directions. This argument works also at
+\(q=3\).
+\end{proof}
+
+\section{Two scales of the integer model}
+
+Let \(V_m=\Cov(F)\), and let \(\phi_\Sigma\) denote the
+centered Gaussian density with positive covariance \(\Sigma\).
+Direct single-edge and shared-edge counting gives
+\begin{equation}\label{eq:fastvar}
+ (V_m)_{ii}=\frac{m-1}{q^2}-\frac{3m-5}{q^4},
+ \qquad
+ (V_m)_{12}=(V_m)_{21}=\frac{2(m-2)}{q^3}-\frac{3m-5}{q^4}.
+\end{equation}
+Both eigenvalues have order \(m\).
+There are at most \(J+1\) extreme runs. Inside a pure run
+the only potentially different edges touch its first repair.
+If there is no repair all pairs before leaving the run are
+equal extreme digits on each leg. The number of outer edges
+is at most \(J+1+\#\{i:0<t_i<d\}-1\), so
+\begin{equation}\label{eq:slowrange}
+                       \|T\|_\infty\le4J+2 .
+\end{equation}
+
+\begin{theorem}\label{thm:llt}
+Suppose \(J\) exceeds a constant depending only on \(q\).
+Let \(\Sigma=\Cov(F/\sqrt m,T/\sqrt J)\) in the model, including
+the actual incoming borrow law. Its eigenvalues lie in a
+fixed compact subinterval of \((0,\infty)\).
+Uniformly in the target and the incoming borrow law, and
+with any event \(\mathcal E\) given by a fixed number of true
+digit or borrow records, one has
+\begin{equation}\label{eq:llt}
+ \Prb(F=k,T=s,\mathcal E)
+ =\frac{\Prb(\mathcal E)}{mJ}
+   \phi_\Sigma\!\left(\frac{k-\mu_m}{\sqrt m},
+                     \frac{s}{\sqrt J}\right)
+   +O_q\!\left(\frac{J^{-\epsilon_q}}{mJ}\right)
+\end{equation}
+for some \(\epsilon_q>0\), where the error may depend on the
+number of records. The sites \(k,s\) range over \(\Z^2\).
+
+Suppose instead that \(J=o(\sqrt m/\log m)\), and put
+\(\nu=\Prb(T=s,\mathcal E)\).
+For fixed \(A,B\), if \(\nu\ge m^{-B}\) and
+\(\|k-\mu_m\|_\infty\le A\sqrt m\), then
+\begin{equation}\label{eq:sparse}
+ \Prb(F=k,T=s,\mathcal E)
+        =(1+o(1))\,\nu\,\phi_{V_m}(k-\mu_m).
+\end{equation}
+The \(o(1)\) is uniform for a fixed bound on the number
+of records and a uniform \(o(\sqrt m/\log m)\) bound on \(J\).
+\end{theorem}
+
+\begin{proof}
+Each mark in \eqref{eq:defect}, except those in the bounded
+end collar, belongs to a nonpure triple with its fourth
+position inside the word. A greedy choice yields
+\(\gg J\) disjoint such four-position tiles once \(J\)
+exceeds a fixed constant. Each tile intersects only
+boundedly many possible other tiles and accounts for
+boundedly many marks. If \(J\) is a sufficiently small
+fraction of \(m\), partition separately into four-position
+tiles to get \(\gg m\) pure ones. There is no need for the
+two tile collections to be disjoint from one another.
+
+Use the radian torus \(\T=\mathbb R/2\pi\mathbb Z\).
+In the phase transfer matrix each pair of paths with a
+common exit and difference \(a\) reduces the absolute row
+sum by at least \(c_q|1-e^{i\theta\cdot a}|^2\). A unit
+minor yields the full torus distance by compactness and
+the linear bound near zero. Applying the separate pure
+and nonpure bounds and taking their geometric mean gives
+\[
+ \left|\E e^{i(\theta_F\cdot F+\theta_T\cdot T)}\right|
+ \le \exp\{-c_q(m\|\theta_F\|_{\T^2}^2+
+                          J\|\theta_T\|_{\T^2}^2)\}.
+\]
+For \(J\asymp m\) use just the full tiles. Fixed records
+remove a bounded number of tiles and cost a constant.
+The unweighted near-zero expansion gives the scaled
+covariance lower bound.
+
+For the upper bound and the approximation near zero use
+the Doob martingale of the final vector, revealing raw
+digits successively. Two borrow paths with common raw
+updates coalesce after \(h\) steps except on an event of
+probability \(q^{-h}\), since at each step different borrows
+can persist only for \(x_i=t_i\). One more common input
+then aligns both histories. The conditional increments
+are uniformly bounded. A slow increment vanishes when
+the preceding pair is a stable complementary pair and the
+current and next targets are the same stable extreme:
+changing the current digit keeps both slow edges zero.
+The sum of probabilities of the other positions is
+\(O_q(J+1)\) by the run ends and the geometric waiting
+bound. For the bounded predictable bracket use the same
+coupling in two times to bound the covariances by geometric
+decay times the probability of failure of stability at the
+earlier time, whenever a slow entry is involved. Its
+variance is \(O_q(J+1)\) for slow and mixed entries and
+\(O_q(m)\) for fast entries.
+
+These are the precise martingale and Fourier hypotheses of
+the inversion argument in \cite[Theorem 2, proof]{runs}.
+In scaled frequency \(z\) the maximum martingale increment
+is \(O_q(|z|/\sqrt J)\) and bracket \(L^2\) error is
+\(O_q(|z|^2/\sqrt J)\). Predictable stopping and multiplication
+of the conditional characteristic factors give error
+\(O_q(e^{C_q(1+|z|^2)}(1+|z|)^3/\sqrt J)\) in a ball of
+radius \(c_q\sqrt{\log J}\).
+For the record-weighted version reserve \(O_q(\log J)\)
+preceding digits at each tested position and include the
+initial borrow when its influence can reach the record.
+The reconstruction error is \(O_q(J^{-3})\); use independent
+copies of the reserved data for the score. The common-input
+coupling changes its normalized characteristic function
+by \(O_q((1+|z|)\log J/\sqrt J)\). This gives the factor
+\(\Prb(\mathcal E)\). The scaled Gaussian tail pays the
+complement of the ball, with the fast volume \(m^{-1}\)
+kept even if \(J\) grows very slowly. There is a single
+Fourier peak by Proposition~\ref{prop:full}.
+The inversion Jacobian is \(1/(mJ)\), proving
+\eqref{eq:llt}.
+
+For \eqref{eq:sparse}, expose the initial borrow, all
+interior target positions, the first \(h+1\) and last
+position of each extreme run, and the raw input at every
+position where either leg's digit is explicitly tested.
+Here \(h=C(q,B)\log m\).
+If a wrong state persists into an unexposed part of an
+extreme run discard that outcome, at cost \(O(mq^{-h})\).
+The raw digits used to decide these successes are exposed.
+On every remaining frozen outcome the unexposed runs are
+stable and complementary, \(T\) and the records are fixed,
+and the remaining digits are independent uniform raw
+digits. The number \(f=O_q((J+1)\log m)\) of exposed raw
+digits is \(o(\sqrt m)\). With no reflection in the fast
+score, the raw tiles \(1111,10d1,1d01\) give the two
+primitive fast directions with common ends. There are
+\(\gg m\) available disjoint raw tiles on every outcome.
+The conditional characteristic function therefore has
+absolute bound \(e^{-cm\|\theta_F\|^2}\).
+Couple the frozen raw digits to independent fresh ones.
+Their replacement changes \(F\) by \(O(f)\), so on the
+\(m^{-1/2}\)-scale the centered characteristic functions
+differ by \(O(f|z|/\sqrt m)\). The pure fast bound also
+holds for the fresh word. Gaussian domination and inversion
+give uniformly \(o(m^{-1})\) error relative to its
+unconditional fast law. This fast law is
+\(\phi_{V_m}(k-\mu_m)+o(m^{-1})\), by the fast part of the
+same martingale argument (or the fixed finite raw
+transition matrix). Sum over successful frozen outcomes.
+Choose \(C(q,B)\) so the discarded probability is
+\(o(m^{-B-1})\). On the stated central region the fast
+Gaussian density is \(\asymp m^{-1}\), giving
+\eqref{eq:sparse}.
+\end{proof}
+
+\section{Pure words and common central sites}
+
+\begin{proposition}\label{prop:pure}
+For a pure target and stable incoming borrow, \(T=0\).
+For a pure target and wrong incoming borrow, with \(m\ge2\),
+the exact law has mass \(q^{-2}\) at each of
+\(\pm(1,0),\pm(0,1)\), mass
+\[
+               a_m=\frac{1-q^{-(m-2)}}{q^2(q-1)}
+\]
+at each of \((1,1),(-1,-1)\), and the remaining mass at zero.
+If \(\lambda\) is the probability of a wrong entrance, then
+\[
+ \Cov(T)=\lambda
+   \begin{pmatrix}2/q^2+2a_m&2a_m\\2a_m&2/q^2+2a_m\end{pmatrix},
+ \qquad \Cov(F,T)=O_q(\lambda)
+\]
+entrywise.
+\end{proposition}
+
+\begin{proof}
+By replacing both words and the target by their complements
+and interchanging the borrows, it suffices to take \(t=d\)
+and wrong initial borrow \(1\). The first \(j\) raw digits
+equal \(d\) before repair; their reflected digits equal \(d\)
+also. A repair at index \(j\) with raw digit \(0\) gives
+\[
+       T=(-\mathbf1_{\{j+1<m,\ x_{j+1}=d\}},
+                         -\mathbf1_{\{j>0\}}).
+\]
+A repair with raw digit \(d-1\) gives
+\(
+ T=(\mathbf1_{\{j>0\}},\,\mathbf1_{\{j+1<m,\ x_{j+1}=0\}}).
+\)
+All other repairs, including no repair, give zero. This
+follows from the formula \(y=d-1-x\) at repair and
+stable complementation thereafter. For either repair
+digit its first appearance at \(j\) after the locked
+prefix has probability \(q^{-(j+1)}\).
+The diagonal atom sums \(q^{-(j+2)}\) for \(1\le j\le m-2\),
+giving \(a_m\). The axis at \(j=0\) has mass \(q^{-2}\);
+the other axis has mass
+\(\sum_{j=1}^{m-2}q^{-(j+1)}(1-q^{-1})+q^{-m}=q^{-2}\).
+This proves the law. The slow vector has mean zero.
+After the repair and its successor the remaining raw
+digits are fresh, so the expected fast score changes
+from its unconditioned mean by at most \(O(j+2)\) under
+the conditioning determining \(T\). The weighted
+geometric sum gives the mixed bound.
+\end{proof}
+
+There is also an explicit positive atom at \(T=0\) for
+every target. Freeze all interior target positions and
+the first, second, and last position of each extreme run,
+whenever those positions exist. At a stable frozen turn
+choose two interior digits. At a wrong extreme turn
+choose a repair with exactly one extreme and one interior
+digit. At an interior target choose one such pair from
+an allowed turn. At the wrong extreme this is possible
+with \(x+y=d-1\) or \(x+y=q\), respectively. At an interior
+target put \(c=t-b\); use \(x+y=c\) if \(c\ge1\), and
+\(x+y=q\) if \(c=0\). Both orientations of each such pair
+are allowed, with the same outgoing borrow. Alternate the
+leg receiving the extreme through each string of
+consecutive unstable positions. Every edge touching one
+of those positions then has an interior endpoint in both
+legs. The second and last positions protect the boundary
+of the unfrozen stable part. All other edges are stable
+complementary. Thus this true cylinder lies in \(T=0\)
+and fixes at most \(4J+3\) raw digits. The choice can be
+made separately for each incoming borrow, so its total
+probability is at least \(q^{-(4J+3)}\).
+For bounded \(J\), \eqref{eq:sparse} now gives
+\(\Prb(F=k,T=0)\gg m^{-1}\) at every fast central site.
+For larger \(J\) use \eqref{eq:llt}. This proves the
+upper and lower model scale \(1/(m(J+1))\) there.
+
+\section{Signed comparison for composite odd bases}
+
+We give the changes to the signed comparison of
+\cite[Theorem 1]{primebase} needed for the actual arithmetic
+passage. In particular they allow, for example, base \(15\).
+For clarity use \(n=x\) on the prime arm and \(n=N-x\)
+on the two switched arms. In each arm the signed form is
+\begin{equation}\label{eq:arms}
+ \mathcal T_f(w)=\sum_{d_1}\lambda(d_1)
+     \sum_{\substack{n\in\mathcal J_f\\ n\equiv N\ (d_1)\\
+                                  n\equiv a_f\ (W)}}
+            f(n)w_f(n).
+\end{equation}
+The prime arm has \(f=\mathbf1_{\rm prime}\),
+\((\mathcal J_f,a_f,w_f)=(\mathcal J,a_0,w)\) and
+\((D,Y)\)-factorable weights with \(Y=X^{.303}\).
+The switched arms have
+\((\mathcal J_f,a_f,w_f)=(N-\mathcal J,N-a_0,w(N-\cdot))\),
+\((D,1)\)-factorable weights, and respectively the genuine
+order constraints
+\[
+ z\le p_1<Y\le p_2\le p_3,\qquad
+ Y\le p_1\le p_2\le p_3,\qquad z=X^{.0915}.
+\]
+The support in every form is squarefree \(d_1\le D\) with
+\((d_1,WN)=1\); the coefficients and factors are as in
+\cite[Section 1]{short}. Bounded finite sums of such weights
+are permitted.
+
+\begin{theorem}\label{thm:signed}
+In \eqref{eq:arms} let \(w\) be a bounded function of any
+fixed-dimensional, bounded integer finite-memory reward
+score on the two true words. The score tables may vary by
+position and target. One may include a bounded number of
+true digit and borrow records in the test. Let
+\(\mu=\E[w(x)\mid x\equiv a_0\bmod q_0]\) on one full
+integer period \(q^v\). Then for every fixed \(B\),
+\[
+          \mathcal T_f(w-\mu)\ll_B H(\log X)^{-B}
+\]
+for each of the three forms. In particular for \(w\ge0\)
+with \(\mu\gg(\log X)^{-C}\) the number of representations,
+with this weight and the strict class in \(\mathcal J\), is
+\(\gg_C H\mu/(\ph(W)(\log X)^2)\).
+\end{theorem}
+
+\begin{proof}
+Sections 2--5 of \cite{primebase} separate true row
+geometry, selection of short rotations, a signed collar
+estimate with external twist, and the word-by-word
+comparison. Here are their modulus-dependent parts.
+
+\emph{Rows and normalization.}
+Split the strict \(W\)-condition into factor residue classes
+before the square. The paired products and true counter are
+\[
+ a'=a+Wgm_o y,\quad b'=b_0+Wgm_oe_1e_2 n,\quad
+              x=ab',\quad x'=a'b'.
+\]
+Here \(g,m_o,e_i,a,a'\) are \(q\)-units. The cuts
+\(x,x'\in\mathcal J_f\) remain. The two slopes of the true
+counter differ by
+\(B_y=W^2g^2m_o^2e_1e_2y\).
+Use the same \(q\)-unit lifts \(n=n_0+t n'\), now with
+\((t,q)=1\). These have positive fixed density and keep the
+two CRT conditions and both real cuts. The reference
+length \(\asymp H/(AM)\) with updated scale \(M\), the
+square envelope and all row exponents of \cite[Section
+2]{primebase} are unchanged. The upper-range partition
+still cuts only the first product, after the outer square.
+In Type I the step is \(W d_1 m_1\) before the same
+unit lift, with \(d_1m_1\) a \(q\)-unit wherever the
+original row survives. Thus the \(q\)-supported part of
+the fixed factor \(W\) in this single slope is \(q_0\).
+
+\emph{Completions and the pure difference frequency.}
+Write \(a_{[q]}=\prod_{\ell\mid q}\ell^{\nu_\ell(a)}\)
+for nonzero \(a\). We remove \(y=0\) and the small \(y\)
+range as in \cite[Section 2]{primebase}. Replace its
+prime-power valuation cutoff by \(y_{[q]}\le X^\gamma\).
+The extra excluded fraction is
+\(O_q(X^{-\gamma/\omega(q)}+Z^{-1})\), where
+\(\omega(q)\) is the number of prime divisors: if the product
+is too large, one prime-power factor exceeds
+\(X^{\gamma/\omega(q)}\). The resulting dyads
+\(y=\rho_y y_1\), \(\rho_y=y_{[q]}\), have \(y_1\) a
+unit and \(Z_1/\rho_y\gg X^{.00018}\) by the original
+size bounds. Shrink \(\gamma\) if necessary.
+One-coordinate completion works modulo any \(q^j\); it
+uses the complete geometric sum and at most \(q_0\) for
+the unit loss from \(W\). In the nonvertical mixed
+rotation, the proof of the mean
+\((1+S'/V)\log(2S')/A\) up to \(X^{o(1)}\) in
+\cite[(9)]{primebase} needs that multiplication of the
+grouped unit by a reduced numerator cannot give zero
+modulo \(S'>1\). This is valid at composite \(S'\) as
+well. The outer averaging in the slope \(a\) and the
+two dyad inequalities are the same.
+
+At a mesh \(P_\#\mid q^j\) that is a power of \(q\),
+\(P_\#\ge X^{.019}\), use
+\[
+   \delta_q=\min_{\ell\mid q}
+          \frac{\nu_\ell(q)\log\ell}{\log q}>0.
+\]
+For an individual admissible nonzero pure \(B_y\) harmonic
+\(k\), choosing the cutoff powers small as below ensures
+\(q_0^2\rho_y k_{[q]}\mid P_\#\).
+If \(S=P_\#/(q_0^2\rho_y k_{[q]})\), then \(S>1\) is the
+actual reduced denominator after removing the unit
+factors \(g,m_o,e_1,e_2,y_1\). With
+\(V_1=E_1E_2 Z_1/\rho_y\) and \(\Lambda\) the original
+difference scale, one has
+\[
+        \frac{O^2 V_1}{S}
+           =\frac{q_0^2 k_{[q]}\Lambda}{g^2 P_\#}
+\]
+up to fixed dyadic constants. When the right side is a
+positive power, the quadratic geometric estimate of
+\cite[Section 4]{central} applies to \(m_o^2(e_1e_2y_1)\).
+Its hypothesis on \(S\) is that all prime factors divide
+the fixed base and the two variables are units there.
+In the upper-range shallow transition the original proof
+counts the preimages of short real arcs in the \(y_1\)
+interval with length \(Z_1/\rho_y\). It may majorize the
+unit count by the count on the integer grid with fixed
+density cost; its positive power bound is unchanged.
+
+\emph{Near aliases.}
+At the original cutoff \(F=X^\varpi\), write \(J_i=P/P_i\).
+Away from
+\[
+                   J_i\le (2F)^{1/\delta_q}
+\]
+every prime-power part of \(J_i\) at a prime dividing \(q\)
+exceeds \(2F\). Thus for \(|h_i|\le F\), if \(h_0\ne0\)
+the \(q\)-supported part of \(h_0+J_i h_1\) equals that
+of \(h_0\) and is at most \(F\). If \(h_0=0\) use mesh
+\(P_i\) directly. The nonzero denominator is always a
+fixed positive power after removing \(W\), or
+\(q_0^2\rho_y\) in the pure difference case. For example
+it suffices that \(\gamma+\varpi<.019\delta_q\), with
+strict slack. The proof of the mixed discrepancy in
+\cite[Section 3]{primebase} now applies on all nonalias
+rows. Inside the alias range retain the exact equation
+\(\|J_i z\|\le\delta_i\) in each relevant top torus
+coordinate \(z\). Each true top arc has its center on this
+lower grid because \(P_i\) divides the collar mesh. It
+intersects the constraint in \(O(1+J_i)\) intervals of
+the same lower total length as in the original alias
+argument. The two-coordinate product has
+\(O((1+J_i)^2)\) boxes. Select \(\varpi/\delta_q\)
+smaller than the preliminary discrepancy exponent and
+all the fixed range margins. This absorbs that cost and
+retains the original upper-range automatic inequality
+\(\Lambda/P_i=o(X^{-2\tau/3})\) at aliases. The order
+of choosing the other collar scales is unchanged.
+
+The two original slopes and their true borrow histories
+are now preserved in the lower selection; in the upper
+selection the reciprocal translation and its shear
+bound are real length estimates, with no prime-power
+unit hypothesis. Thus the signed collar estimate with
+arbitrary external twist in \cite[Section 4]{primebase}
+applies to each of the actual three forms. Its
+fixed-base digital inverse, used in Section 5 there, is
+the integer-base inverse of \cite[Section 2]{finite}.
+This gives the same bottom-to-top choice of the highest
+contracting block. The lifted higher-word Fourier
+characters average to zero in the model unless they
+descend to the cut period, since the \(q_0\)-class is
+fixed already below the cut.
+In the small Fourier mass case paste the two true
+incoming borrow strips in integer unit cells and use
+one Fej\'er cutoff as in \cite[Section 5]{primebase}.
+The full integer mean and strict model mean differ by
+\(O_q(q^{-u})\), because the active raw word is uniform
+under either incoming borrow and the two lower strip
+probabilities change by at most \(O(q_0/q^u)\).
+The retained modes satisfy
+\(|a|/q^v\le X^{-.019}\), so the fixed progression
+creates no additional zero waves: no nonzero retained
+\(|a|\) reaches \(q^v/q_0\).
+The grouped-wave estimate in \cite[Section 2]{sharp}
+depends on the physical period \(q^v\le X^\beta\). The
+same \(L^2\) smoothing error is power small, including
+the last incomplete physical period of length \(O(q^v)\).
+All endpoint records and the reflected order on the
+switched arms are kept as in the prime-base argument.
+Inverting on the fixed-dimensional score lattice
+therefore gives the displayed comparison.
+Finally the unchanged positive ordinary bracket in
+\cite[Sections 2 and 4]{short} gives the lower bound
+for any mass at least a fixed inverse power of \(\log X\).
+\end{proof}
+
+\section{Applications and exceptional scale}
+
+For \(J\) sufficiently large, \eqref{eq:llt} gives the model
+lower bound at all the stated exact sites and positive
+records. For bounded \(J\) use the common central cylinder
+and \eqref{eq:sparse}. In either case Theorem~\ref{thm:signed}
+transfers the indicator of the individual site with its
+actual records. This proves Theorem~\ref{thm:arithmetic}.
+More generally, in the range of \eqref{eq:sparse} each
+true slow atom of probability \(\nu\ge m^{-B}\) gives
+\(\gg H\nu/(\ph(W)(\log X)^2m)\) representations per
+fast central site.
+
+For instance take \(N=q^{50j}-q^j\), \(j\to\infty\).
+It is even, \(u=j\), and the active target digits are
+all \(d\). Every strict class has true incoming borrow
+one since \(N\bmod q^u=0\) and \(x\bmod q^u\) is a unit.
+Proposition~\ref{prop:pure} gives each of its seven slow
+atoms with fixed positive probability for all large \(j\).
+Thus in composite base \(15\), as well as in each
+individual prime base, every one of these seven slow
+atoms may be prescribed together with any fast central
+site, with \(\gg H/(\ph(W)(\log X)^3)\) representations.
+
+The opposite pure word example exhibits the importance of
+the relative mass hypothesis. Take \(N=2q^k-2\) with \(k\)
+even and use \(W=\operatorname{lcm}(6,q_0)\) and
+\(a_0=-1\bmod W\), a strict class. Again the active target
+is all \(d\). Now \(N\bmod q^u=q^u-2\) and the wrong
+entrance occurs only at the actual low word \(q^u-1\).
+Its mass is \(q_0/q^u\asymp_q X^{-.020}\).
+All six nonzero slow atoms have this power-order mass.
+The signed comparison above is absolute at the
+logarithmic scale, so its positive-bracket inference
+applies here to the central diagonal, with the other
+atoms outside the relative comparison.
+
+\begin{thebibliography}{9}
+\bibitem{central}
+Z. Shen, \emph{Bilinear estimates on long digit blocks
+and a central Chen theorem}, Article IV research record v262,
+Section 4.
+\bibitem{short}
+Z. Shen, \emph{Shorter physical windows in the signed
+Chen sieve}, Article IV research record v293.
+\bibitem{sharp}
+Z. Shen, \emph{The sharp digital depth of short Chen windows},
+Article IV research record v297.
+\bibitem{finite}
+Z. Shen, \emph{Finite-memory digit tests in the signed
+Chen sieve}, Article IV research record v292.
+\bibitem{primebase}
+Z. Shen, \emph{Odd-prime-base digit tests in short Chen
+windows}, Article IV research record v299.
+\bibitem{runs}
+Z. Shen, \emph{Lattices of reflected ternary run counts in the Chen sieve},
+Article IV research record v301.
+\bibitem{ternary}
+Z. Shen, \emph{Reflected ternary 02 and 20 counts in the
+Chen sieve}, Article IV research record v302.
+\bibitem{replay}
+Z. Shen,
+\texttt{v303\_extreme\_transitions\_in\_fixed\_odd\_bases\_replay.py},
+exact recurrence and integer arithmetic supplement.
+\end{thebibliography}
+\end{document}

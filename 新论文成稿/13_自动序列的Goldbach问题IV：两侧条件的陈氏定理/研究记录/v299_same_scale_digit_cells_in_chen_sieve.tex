@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={Same-scale digit cells in the signed Chen sieve}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\operatorname e}
+\newcommand{\TV}{\operatorname{Var}}
+\title{Same-scale digit cells in the signed Chen sieve}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{Exact full-word counts on a positive fraction of cells}
+
+Write \(X=N\) for an even target, \(K=\log_2 X\) and \(L=\log X\).
+Fix a bulk \([cX,(1-c)X]\), a squarefree \(W\) divisible by six,
+and \(a_0\bmod W\) with \((a_0(N-a_0),W)=1\).
+The original three signed forms are those of \cite[Section 1]{short}.
+Their level is \(D=X^{.4732}\), with \(z=X^{.0915}\),
+\(Y_0=X^{.303}\) and switched sieve cutoff \(w_*=X^{.245}\).
+They retain the true prime congruence \(n\equiv N\bmod d\)
+and the two actual order regions
+\[
+ z\le p_1<Y_0\le p_2\le p_3,\qquad
+ Y_0\le p_1\le p_2\le p_3 .
+\]
+On the switches the test is evaluated at \(x=N-n\), and the
+strict class of \(n\) is \(N-a_0\bmod W\). The prime arm uses
+\(x=n\) and \(a_0\bmod W\).
+
+Fix \(.9732<s<.9735\) and set
+\[
+ u=\lceil .020K\rceil,\quad t=\lfloor sK\rfloor,\quad
+ P=2^t,\quad m=t-u .
+\]
+Let \(\mathbf S(x)\) be the two adjacent-\(11\) counts on
+the actual pair \(x,N-x\) in the complete word \([u,t)\),
+with no edge crossing its endpoints.
+For any interval \(I\) of integers let \(R_z(I;\mathbf k)\)
+count primes \(p\in I\), \(p\equiv a_0\bmod W\), with
+\[
+ \mathbf S(p)=\mathbf k,\qquad
+ \Omega(N-p)\le2,\qquad P^-(N-p)\ge z .
+\]
+Factors are counted with multiplicity.
+Write \(\nu_N(p)=1\) if \(p\mid N\) and \(\nu_N(p)=2\) otherwise,
+and put
+\[
+ \mathcal B_W(N)=\frac1{\varphi(W)}
+    \prod_{p\nmid W}
+          \frac{1-\nu_N(p)/p}{(1-1/p)^2}.
+\]
+This positive factor is bounded below for fixed \(W\).
+
+For an interval \(J\), a common upper-word cell is one of the
+intersections of \(J\) with a fixed pair of words
+\[
+                  \left(\lfloor x/P\rfloor,\,
+                        \lfloor(N-x)/P\rfloor\right).
+\]
+It is an interval of integers. Its endpoints occur on the
+grids \(P\Z\) and \(N+1-P\Z\), together with the endpoints of \(J\).
+
+\begin{theorem}\label{thm:v299-good-cells}
+Let \(s<R\le .9735\) be fixed and let \(J\) be a bulk
+interval of length comparable to \(H_+=X^R\). For every fixed
+\(A>0\) and every preassigned integer pair satisfying
+\(\|\mathbf k-((m-1)/4,(m-1)/4)\|\le A\sqrt m\),
+there are \(\gg H_+/P\) distinct common upper-word cells \(I\)
+of length comparable to \(P\) such that
+\[
+                         R_z(I;\mathbf k)
+                              \gg \mathcal B_W(N) P L^{-3}.
+\]
+The assertion holds for every sufficiently large even \(N\)
+and every eligible \(J,a_0,\mathbf k\). One can delete any
+collection of common upper-word cells of total length at
+most \(\epsilon H_+\), for a sufficiently small fixed
+\(\epsilon>0\), before making the assertion.
+
+If \(N\equiv0\bmod P\), the same conclusion gives
+\(\gg H_+/P\) complete raw periods, since all their odd
+integers have the same reflected upper word.
+\end{theorem}
+
+The high pairs in this theorem are selected by the conclusion.
+The low site is fixed before that selection. The proof uses a
+local positive upper sieve and the full original signed lower
+comparison on the enclosing interval.
+
+\section{A local rough upper bound on the full digit site}
+
+\begin{lemma}\label{lem:v299-local-upper}
+For every bulk interval \(I\) of length at most \(P\) and
+every \(\mathbf k\in\Z^2\),
+\begin{equation}\label{eq:v299-upper}
+ R_z(I;\mathbf k)
+     \ll_W \mathcal B_W(N)
+          \bigl(|I|L^{-3}+P X^{-.010}\bigr).
+\end{equation}
+Here \(|I|\) can denote the number of its integers.
+\end{lemma}
+
+\begin{proof}
+First bound the exact site's integer mass without any sifting.
+Put \(j=\lfloor(u+t)/2\rfloor\) and \(Q=2^j\).
+On a complete raw interval of length \(Q\), all raw bits at
+positions at least \(j\) are fixed, and all reflected bits
+at those positions are determined by the outgoing borrow at
+\(j\). The edges across \(j\) also use the preceding raw and
+reflected bits. Split into the at most eight possible values
+of this three-entry state. In each part the contribution to
+\(\mathbf S\) from positions \(j\) and above is a fixed vector.
+Thus the requested full score forces one exact score on
+\([u,j)\). Dropping the state restriction only increases the
+upper bound. Uniform raw words in the \(Q\)-interval give a
+uniform raw active word on \([u,j)\) with an independent
+true incoming borrow. The upper half of the uniform local
+limit \cite[Theorem 1]{llt} bounds each exact site by \(O(L^{-1})\),
+since \(j-u\asymp L\). There are at most two incomplete
+\(Q\)-intervals. If \(Z_I\) denotes the exact site's number
+of all integers in \(I\), then
+\begin{equation}\label{eq:v299-integer-upper}
+                           Z_I\ll |I|/L+Q .
+\end{equation}
+
+Let \(T_0=2^u\). On each raw \(T_0\)-interval write \(x=T_0 h+a\).
+The complete word and its two scores depend on \(a\) only
+through the true entering borrow
+\(\mathbf1_{\{a>N\bmod T_0\}}\).
+Thus the indicator \(\mathbf S(x)=\mathbf k\) is constant
+on at most two integer intervals per raw \(T_0\)-interval.
+This holds for all \(x\), regardless of parity.
+For a squarefree \(d\) coprime to \(W\), the number of
+simultaneous residues
+\[
+              x\equiv a_0\pmod W,\qquad d\mid x(N-x)
+\]
+is \(\nu_N(d)=\prod_{p\mid d}\nu_N(p)\) modulo \(Wd\).
+In particular a prime dividing \(N\) supplies exactly one
+root. The local CRT count on the exact site is
+\begin{equation}\label{eq:v299-crt}
+ \frac{\nu_N(d)}{Wd} Z_I+
+     O\bigl(\nu_N(d)(1+|I|/T_0)\bigr).
+\end{equation}
+All true low strips, including the clipped ones, enter this
+same formula.
+
+For completeness apply the elementary Selberg square
+directly to \eqref{eq:v299-crt}. Set \(B_0=X^{.0025}\),
+\(y=B_0^{1/10}\), and use squarefree \(d\le B_0\) supported
+on primes \(p<y\), \(p\nmid W\). On these primes put
+\(g(p)=\nu_N(p)/p\), \(h(p)=g(p)/(1-g(p))\), and extend
+multiplicatively. Let \(G=\sum_d h(d)\) over the supported
+\(d\). With \(\lambda_1=1\), the square of
+\(\sum_{d\mid x(N-x)}\lambda_d\) majorizes the indicator
+of \(y\)-roughness away from \(W\). The main quadratic form
+diagonalizes as
+\[
+ \sum_{d,e}\lambda_d\lambda_e g([d,e])
+    =\sum_b\frac1{h(b)}
+         \left(\sum_{b\mid d}\lambda_d g(d)\right)^2.
+\]
+Indeed \(g([d,e])=g(d)g(e)/g((d,e))\) and
+\(1/g((d,e))=\sum_{b\mid(d,e)}1/h(b)\).
+Choose the inner sums to be \(\mu(b)h(b)/G\).
+M\"obius inversion gives \(\lambda_1=1\) and
+\(|\lambda_d|\le h(d)/g(d)\le2^{\omega(d)}\), since
+all sifting primes are at least five. The main form is \(1/G\).
+
+The unrestricted sum of \(h(d)\) over products of the
+sifting primes is \(V^{-1}\), where
+\(V=\prod_{p<y,p\nmid W}(1-g(p))\).
+After normalization this is the product law choosing \(p\)
+with probability \(g(p)\). The expected logarithmic product
+is at most \(2\log y+O(1)\) by Mertens' prime sum.
+Thus at least half its mass has product \(\le B_0\) for
+sufficiently large \(X\), and \(1/G\ll V\).
+Moreover
+\[
+                         V\ll_W \varphi(W)\mathcal B_W(N)L^{-2}.
+\]
+This follows from Mertens' product, the convergent factors
+\(1-1/(p-1)^2\), and the remaining factors
+\((p-1)/(p-2)\) for primes dividing \(N\).
+The CRT errors in the square are at most
+\[
+   O\bigl(B_0^2 L^{O(1)}(1+|I|/T_0)\bigr),
+\]
+by the displayed coefficient bound and
+\(\nu_N([d,e])\le2^{\omega(d)+\omega(e)}\).
+The count \(R_z\) is within this square majorant, since
+\(y<z\), the first summand is a bulk prime, and the strict
+class is already imposed.
+Combining with \eqref{eq:v299-integer-upper} gives
+\eqref{eq:v299-upper}. Indeed \(Q/P\ll X^{-(s-.020)/2}\)
+and \(B_0^2/T_0\ll X^{-.015}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:v299-good-cells}]
+The full low-word test \(\mathbf S=\mathbf k\) has odd-period
+mass \(\gg_A L^{-1}\) by \cite[Theorem 1]{llt}.
+Apply the three signed comparisons of \cite[Theorem 1]{sharp}
+at \(R=.9735\), or \cite[Lemma 3 and Section 4]{actual}
+with shorter reference \(H_+\) at \(R<.9735\).
+In either case \(s<R\).
+Keep the ordinary common sieve factor in the original positive
+bracket of \cite[Section 4]{short}. In that calculation
+\[
+        V_{N,W}(z)=\prod_{\substack{p<z\\p\nmid NW}}
+                            \left(1-\frac1{p-1}\right)
+             \asymp_W \varphi(W)\mathcal B_W(N)L^{-1}.
+\]
+For the two switches the ratio of their ordinary products
+to \(V_{N,W}(z)\) is the original one, uniformly in \(N\).
+Indeed changing the cutoff between their two fixed power
+scales only changes factors with \(p\mid N\) by \(1+o(1)\).
+The normalized bracket is bounded below by the same positive
+constant, and all the original exceptional terms are
+power-small at \(H_+\). The initial \(z\)-sifting in that
+inequality retains \(P^-(N-p)\ge z\).
+Thus for a constant \(c_1>0\) depending only on the fixed data,
+\begin{equation}\label{eq:v299-global}
+                       R_z(J;\mathbf k)
+                           \ge c_1\mathcal B_W(N)H_+ L^{-3}.
+\end{equation}
+The lower constant can be chosen independently of the fixed
+gap \(R-s\); the threshold on \(X\) may depend on that gap.
+
+There are \(O(H_+/P)\) common cells. For cells of total
+length \(\epsilon_0 H_+\), \eqref{eq:v299-upper} bounds
+their total count by
+\[
+     O_W(\epsilon_0\mathcal B_W(N)H_+ L^{-3}
+               +\mathcal B_W(N)H_+X^{-.010}).
+\]
+This applies to all cells of length
+less than \(\eta P\) with \(\epsilon_0\ll\eta\).
+Take \(\eta\), and then the allowed deletion proportion
+\(\epsilon\), small against \(c_1\).
+Of the remaining cells, those carrying fewer than
+\(c_2\mathcal B_W(N)P/L^3\) points also account for
+less than a fixed fraction of \eqref{eq:v299-global},
+with \(c_2\) sufficiently small.
+Each individual cell has at most \(O_W(\mathcal B_W(N)P/L^3)\)
+by \eqref{eq:v299-upper}. The remaining count therefore
+occupies \(\gg H_+/P\) distinct long cells.
+
+If \(N/P\) is an integer, for \(x=aP+r_0\) with \(0<r_0<P\)
+the reflected upper word is \(N/P-a-1\).
+The omitted residue \(r_0=0\) is even.
+There are only two end raw periods of \(J\) that can be
+incomplete, and their contribution is negligible by
+\eqref{eq:v299-upper} and \(H_+/P\to\infty\).
+\end{proof}
+
+\begin{corollary}\label{cor:v299-near-period}
+For fixed \(s,A,W\), bulk and window comparison constants,
+there is a function \(G(X)\to\infty\) with
+\(\log G(X)=o(\log X)\) for which Theorem~\ref{thm:v299-good-cells}
+holds on every \(J\) of length comparable to \(P G(X)\).
+In particular the requisite averaging can cover a
+subpower number of adjacent complete periods.
+\end{corollary}
+
+\begin{proof}
+Take successively the fixed reference exponents \(R=s+1/l\)
+for sufficiently large integers \(l\), using
+\eqref{eq:v299-global} with the same lower constant.
+Choose increasing thresholds \(X_l\ge\exp(l^2)\) after which
+all the conclusions for that exponent hold, and use the
+\(l\)-th exponent for \(X_l\le X<X_{l+1}\).
+Then \(G(X)=X^{s+1/l}/P\) has the stated properties.
+\end{proof}
+
+\section{Exact dyadic projections of the endpoint phase}
+
+The next result gives an actual signed comparison on each
+specified cell for a class of Fourier projections. Fix
+\(.020<\beta_0<s\) and \(\max(.9732,\beta_0)<\sigma<s\).
+Put \(j_0=\lfloor\beta_0 K\rfloor\),
+\(P_0=2^{j_0}\), \(Q_0=P/P_0\), and \(H_0=X^\sigma\).
+Let \(f(x)=F(S_N(x),E_N(x))\) be any bounded fixed-memory
+score test on the full true pair word \([u,t)\), allowing a
+fixed number of true bit and borrow marks. For \(c\bmod Q_0\)
+define
+\begin{equation}\label{eq:v299-projector}
+ (\mathcal P_c f)(x)=\frac1{Q_0}\sum_{h=0}^{Q_0-1}
+                f(x+hP_0)\e(-c h/Q_0).
+\end{equation}
+Here \(f\) is understood periodically modulo \(P\).
+This is precisely the projector onto the frequencies
+\(k\equiv c\bmod Q_0\) of \(\Z/P\Z\).
+
+\begin{theorem}\label{thm:v299-packets}
+Let \(I\) be any bulk interval of length at most \(P\).
+On each of the original signed forms one has, for every \(A>0\),
+\begin{equation}\label{eq:v299-transfer}
+          \T_{a,I}(w)
+             =\bar w_{I,W}\T_{a,I}(1)+O_A(P L^{-A}).
+\end{equation}
+Here \(a\) indexes the arm, and \(\bar w_{I,W}\) is the
+actual strict-class mean on \(I\), with value zero if
+that class has no point in \(I\).
+The following choices of \(w\) are valid.
+\begin{enumerate}
+\item \(w=\mathcal P_c f\) for
+      \(1+|c|_{Q_0}\ll (P/H_0)L^{C}\),
+      with \(|c|_{Q_0}\) the least absolute residue.
+\item The nonnegative smoothing operator
+      \(w=\sum_{|c|<B}(1-|c|/B)\mathcal P_c f\), where
+      \(B\le Q_0/2\) and \(B\ll(P/H_0)L^C\).
+\item The original unsmoothed \(w=f\) when, for every
+      exact lower state \(\omega\) defined below, the
+      Fourier coefficients \(b_\omega(c)\) of its upper-word
+      function satisfy
+      \[
+        \sum_c |c|_{Q_0}|b_\omega(c)|\ll (P/H_0)L^C .
+      \]
+\end{enumerate}
+The constant \(C\) is fixed. In the second case \(0\le f\le1\)
+implies \(0\le w\le1\). For nonnegative \(w\) as above,
+if \(|I|\asymp P\) and \(\bar w_{I,W}\gg L^{-C'}\),
+the usual three signed arms give
+\(\gg\mathcal B_W(N)|I|\bar w_{I,W}/L^2\)
+weighted \(z\)-rough \(p+P_2\) representations.
+\end{theorem}
+
+\begin{proof}
+Write \(x=x_0+hP_0\) modulo \(P\), with \(0\le x_0<P_0\).
+The lower state \(\omega\) records the score on \([u,j_0)\),
+its true lower marks, the actual borrow into \(j_0\), and
+the last memory bits of both legs at that cut.
+It is a legitimate low-word site of \cite{actual}.
+The raw upper word is \(h\), and the reflected one is
+\(\lfloor N/P_0\rfloor-h-b\bmod Q_0\), where \(b\) is
+the recorded borrow. Hence, including seam edges and
+upper marks, there is an exact upper function
+\(g_\omega(h)\) of the cyclic index \(h\).
+With its normalized Fourier coefficients \(b_\omega(c)\),
+the packet \eqref{eq:v299-projector} on this site is
+\begin{equation}\label{eq:v299-lift}
+                    b_\omega(c)\e(c\lfloor x/P_0\rfloor/Q_0).
+\end{equation}
+This uses actual reflection, without a carry convention
+independent of \(x_0\). The zero packet is a genuine
+shorter-period lower-site function. If \(c\) is odd all
+frequencies in its packet are primitive modulo \(P\).
+
+On a physical interval of length at most \(P\), the
+variation of \eqref{eq:v299-lift} is
+\(O(|b_\omega(c)|(1+|c|_{Q_0}))\).
+For the Fej\'er sum its upper function is the restriction
+to \(h/Q_0\) of
+\[
+  G_\omega(v)=\frac1{Q_0}\sum_{\ell=0}^{Q_0-1}
+        g_\omega(\ell)\,{\cal F}_B(v-\ell/Q_0),
+\]
+where \({\cal F}_B\) is the Fej\'er kernel of degree \(B-1\).
+The translates of the kernel have normalized sum one
+at every real \(v\), by its Fourier series and \(B\le Q_0\).
+Thus \(G_\omega\) is bounded by one, preserves nonnegativity,
+and has derivative \(O(B)\) by Bernstein's inequality.
+Its discrete variation on an interval of at most one
+period, allowing the two clipped endpoints, is \(O(B)\).
+In the third case summing the elementary differences of
+the exponentials gives the asserted variation bound directly.
+
+Partition \(I\) into at most \(O(1+|I|/H_0)\) intervals
+of length at most \(H_0\).
+For each lower site apply the prefix comparison at
+reference \(H_0\) in \cite[Lemma 3]{actual}, then apply
+its ordinary density lemma. Abel summation costs at most
+\(O((|I|+H_0(1+\TV_I))L^{-A})\) for each site.
+The common ordinary density of a given arm may be frozen
+throughout \(I\) by enclosing it in an original bulk window
+as in \cite[Lemma 4]{actual}. For identifying the actual
+strict-class mean, a complete period of
+\(\operatorname{lcm}(W,P_0)\) gives exact low-site mass
+\(\mu_\omega/W\), where \(\mu_\omega\) is its odd-period
+mean. Abel summation of the incomplete-period error
+costs \(O_W(P_0(1+\TV_I))\).
+This is power-small relative to \(P\) by \(\beta_0<\sigma\).
+All errors here are absolute. If \(I\) is very short,
+use \(W\,\#(I\cap(a_0+W\Z))=|I\cap\Z|+O(W)\)
+before inserting the actual mean. No division by a
+small actual mass is needed. The number of lower sites
+is only a power of \(L\). Increasing the input logarithmic
+savings therefore yields \eqref{eq:v299-transfer}.
+For the lower bound the original ordinary bracket on
+\(|I|\asymp P\asymp X^s\) is positive by
+\cite[Corollary 2 and Section 3]{actual}.
+\end{proof}
+
+The Fej\'er conclusion concerns the stated nonnegative
+averaged weight. It does not identify the prime count at
+an unsmoothed exact site. Theorem~\ref{thm:v299-good-cells}
+supplies the unsmoothed conclusion on a positive fraction
+of the actual cells.
+
+\section{A composite class of positive mass in a long cell}
+
+\begin{proposition}\label{prop:v299-obstruction}
+For every fixed \(s\) as above, arbitrarily large even
+targets admit a long common upper-word cell of length
+\(P-3\) and a low test of memory zero with one true entering
+borrow mark, having strict-class mass \(\asymp 2^{-u}\)
+but no prime first summand. There is also a single exact
+integer score in the central \(O(\sqrt L)\) range of that
+low reward with mass \(\gg 2^{-u}/\sqrt L\) and no prime.
+\end{proposition}
+
+\begin{proof}
+Given a large power \(P=2^k\), choose \(N=MP+2\) with
+\(M\equiv0\bmod3\) and \(P\le N^s<2P\).
+The admissible interval for \(M\) has length
+\(\asymp_s P^{1/s-1}\), which tends to infinity.
+Take a raw high word \(a=\lfloor M/2\rfloor\).
+The reflected high word on
+\(I=[aP+3,(a+1)P)\) is \(M-a-1\), so this is a genuine
+long common cell in a fixed bulk. Use \(W=6,a_0=1\).
+It is strict since \(N\equiv2\bmod6\).
+
+Let \(T_0=2^u\). On the event that the actual borrow into
+\(u\) is zero, \(x\bmod T_0\in\{0,1,2\}\)
+since \(N\bmod T_0=2\).
+The strict class forces the lower residue to be \(1\).
+Thus \(x=aP+T_0 h+1\) with
+\(1\le h<P/T_0\). Put
+\[
+                  S_5(x)=
+                    \sum_{j=u}^{t-1}(2^j\bmod5)x_j .
+\]
+Prescribe \(S_5\equiv-aP-1\bmod5\).
+Then all allowed \(x\) are divisible by \(5\).
+The conditions \(x\equiv1\bmod6\) and \(x\equiv0\bmod5\)
+give one simultaneous residue of \(h\) modulo \(15\):
+parity is automatic, and \(T_0\) is a unit modulo \(3\) and \(5\).
+There are \(\asymp P/T_0\) such \(h\), so the strict-class
+model mass is \(\asymp 2^{-u}\).
+All allowed \(x\) exceed \(5\).
+
+Under the uniform binary \(h\), the bounded independent
+summands in \(S_5\) have total variance \(O(L)\).
+Chebyshev at a sufficiently large fixed multiple of
+\(\sqrt L\) around the ungated mean discards less than half
+of the above positive congruence mass as a fraction of
+the full \(h\)-space. There are \(O(\sqrt L)\) integer scores
+in the remaining range. One exact score has the claimed
+mass and still forces divisibility by \(5\).
+\end{proof}
+
+The obstruction is at power-small mass. It is consistent
+with the positive logarithmic-mass conclusions above.
+
+\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{short} Z. Shen, \emph{Shorter physical windows in
+the signed Chen sieve}, Article IV research record, v293.
+\bibitem{sharp} Z. Shen, \emph{The sharp digital depth of
+short Chen windows}, Article IV research record, v297.
+\bibitem{actual} Z. Shen, \emph{Actual-window comparison
+for the signed Chen sieve}, Article IV research record, v298.
+\bibitem{llt} Z. Shen, \emph{A uniform local limit for
+reflected binary word counts}, Article IV research record, v288.
+\end{thebibliography}
+\end{document}

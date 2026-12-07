@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\,d}
+\title{An obstruction and asymmetric sieve levels\\for Chen's theorem with prescribed quotient words}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A three-prime integral gives a uniform negative coefficient
+for a single linear sieve with any nonnegative additive prime
+weight at the previously available prime levels. We also
+give positive Chen coefficients for two precise input ranges.
+One uses a factorable prime estimate to level \(X^{.477}\)
+and two genuine switches to level \(X^{.466}\).
+The other pairs a prime estimate to level \(X^{.490}\)
+with a varying switched level that we prove for the actual
+word mask. All constants are enclosed by rational recursion.
+\end{abstract}
+
+\section{The coefficients}
+
+Use the mask \(w_N\) of \cite{Three} on the almost-prime variable
+\(n=N-p\), with \(X=N\) even. The binary and ternary periods are
+\(P_iK_i\asymp X^{.502}\), \(P_i\asymp \sqrt X\) and
+\(K_i\asymp X^{.002}\). Each input word can be intersected with
+a single interval of fixed positive relative length in its
+cell. Their product has physical mean \(\mu\asymp X^{-.004}\).
+The multiplier \(0\le g\le1\) is a step function on a fixed bulk,
+with \(O(X^{.010})\) jumps and \(\int g\gg X\). Keep the fixed
+strict class \(n\equiv r\bmod W\), where \(6\mid W\) and
+\((r(N-r),W)=1\). Remove the primes dividing \(WN\) from the
+sifting sets. The two orders of the original and switched
+problem then share the density \(1/(q-1)\) for a sifting prime
+\(q\), and zero density at the other primes. At \(q\mid N\) this
+uses deletion of \(p\mid N\) or of switched products divisible
+by \(q\). If the least allowed prime is \(X^a\), all such
+deletions cost \(O(X^{1-a+o(1)})\) in the weighted progression
+sums, by counting at each bulk product the divisors of \(N-n\).
+The same bound controls repeated prime factors in rough \(n\),
+by \(X\sum_{q\ge X^a}q^{-2}\).
+
+Set \(L=\log X\) and
+\[
+ M_1=\frac{1}{\ph(W)}\int \frac{w_N(t)}{\log(N-t)}\dd t
+                    \asymp\frac{\mu X}{L}.
+\]
+The comparison uses the zero-frequency mass in \cite{Three}.
+Indeed, on retained nonzero word modes \(|\theta|\gg X^{-.550}\),
+integration against the step function gives
+\(O(X^{.010}/|\theta|)\) by partial summation. Periodic smoothing
+at width \(X^{.480}\) costs \(O(X^{.980})\) in the integral.
+We divide the sieve lower bound by
+\(\mathfrak S(N,W)M_1/L\), with
+\[
+\mathfrak S(N,W)=
+     \prod_{q\mid WN}(1-1/q)^{-1}
+     \prod_{q\nmid WN}\bigl(1-(q-1)^{-2}\bigr).
+\]
+This is the common Mertens factor on both sides.
+Write \(f_0(s)=f(s)/(2\e^\gamma)\) and \(F_0(s)=F(s)/(2\e^\gamma)\)
+for the normalized linear sieve functions. The logarithmic
+factor \(\alpha=\log q/L\) is used in the original prime-divisor
+weight. With a single cutoff \(z=X^a\), and a nonnegative
+additive weight \(1-\sum_{q\mid n}v(\log q/L)\), the lower
+sieve and the upper estimates on \(q\mid n\) have normalized
+main terms
+\[
+ L_0(a,\theta_1)=\frac{2}{a}f_0(\theta_1/a),
+ \qquad
+ A_{a,\theta_1}(\alpha)=\frac{2}{a\alpha}
+                 F_0((\theta_1-\alpha)/a).
+\]
+Here \(v=0\) off \([a,\theta_1)\), and the loss is
+\(\int v(\alpha)A_{a,\theta_1}(\alpha)\dd\alpha\).
+The support reflects the level \(X^{\theta_1}/q\) after
+introducing \(q\mid n\). We allow any weight for which
+this integral is finite.
+
+For \(j\ge3\) let \(\Delta_j(a)\) be the ordered simplex
+\(a\le\alpha_1\le\cdots\le\alpha_j\), \(\sum_i\alpha_i=1\).
+Use \(\dd\sigma_j=(\alpha_1\cdots\alpha_j)^{-1}
+\dd\alpha_1\cdots\dd\alpha_{j-1}\) on this simplex.
+The genuine switched positive bad terms have model
+\[
+ S(v)=\sum_{j\ge3}
+   \int_{\Delta_j(a)}\frac{2}{\theta_2(\alpha_1)}
+             \left(1-\sum_i v(\alpha_i)\right)_+\dd\sigma_j .
+\]
+The upper coefficient \(2/\theta_2\) is obtained by an
+upper linear sieve with \(s=2\) on the prime coordinate.
+It is the smallest coefficient among the usual choices of
+sifting cutoff for this use, since \(sF_0(s)\ge1\), with
+equality for \(1\le s\le3\). The normalized coefficient
+available from this single weight and switch is
+\begin{equation}\label{eq:formula}
+ G(v)=L_0(a,\theta_1)-
+          \int_a^{\theta_1}v(\alpha)A_{a,\theta_1}(\alpha)
+                  \dd\alpha-S(v).
+\end{equation}
+The derivation is the linear sieve argument in
+\cite[Sections~4--5]{MZA}, with the true bulk mass in place of
+an unrestricted prime count. The pushforward density is uniform
+to relative \(o(1)\) on the fixed bulk since its total exponent
+is \(1+O(L^{-1})\). No relative estimate on an individual
+vanishing least-prime dyad is used.
+
+\section{A negative coefficient for all such weights}
+
+\begin{theorem}\label{thm:negative}
+Suppose \(\theta_1\le .365\) and
+\(\theta_2(\alpha)\le1/2\) for every \(\alpha\).
+For \(a\ge .023\) the coefficient \eqref{eq:formula} cannot
+be positive. If \(a\le .365/2\), it is at most \(-.05\).
+\end{theorem}
+
+\begin{proof}
+By monotonicity of the linear sieve functions, increasing
+\(\theta_1\) can only increase the coefficient. We may grant
+\(\theta_1=\vartheta=.365\) and switched level \(1/2\).
+If \(a>\vartheta/2\) the first term is zero. It suffices to
+retain the switched triples for all other cutoffs in the
+stated interval.
+
+Replace \(v\) by \(v\wedge1\). This leaves each positive part
+unchanged and can only decrease the original deduction.
+Since \((1-\sum_i v(\alpha_i))_+\ge1-\sum_i v(\alpha_i)\),
+the sum of the two deductions is at least
+\[
+ 4\int_{\Delta_3(a)}\dd\sigma_3
+ -\int_a^\vartheta
+    \left(\rho_a(\alpha)-A_{a,\vartheta}(\alpha)\right)_+
+                                                  \dd\alpha ,
+ \qquad
+ \rho_a(\alpha)=
+ \frac{4\log((1-\alpha-a)/a)}{\alpha(1-\alpha)} .
+\]
+Here \(\rho_a\) is the sum of the three coordinate marginals
+of \(4\sigma_3\). Indeed the marginal in the unsorted simplex
+has the two remaining prime exponents in
+\([a,1-\alpha-a]\). The factor \(3/3!\) accounts for
+sorting and summing over the three possible coordinates.
+Integrating the other two factors gives the displayed logarithm.
+Thus the bound applies to every choice of the additive weight.
+
+The mass of the triple integral is \(c_3(1/a)\), where
+\[
+ c_2(s)=\log(s-1)\ \ (s\ge2),\qquad
+ c_3(s)=\int_3^{\max(3,s)}\frac{c_2(t-1)}{t-1}\dd t
+\]
+and \(c_2(s)=0\) for \(s<2\). This follows either from the
+least-prime integral or the recurrence in \cite[Lemma~2.2]{MZA}.
+The elementary certificate described below gives
+\[
+ 4c_3(1/a)-L_0(a,\vartheta)
+   -\int_a^\vartheta(\rho_a-A_{a,\vartheta})_+\,\dd\alpha
+                       > .05\qquad(.023\le a\le\vartheta/2).
+\]
+For the certificate, use rectangles in \((a,\alpha)\) with side
+\(10^{-4}\). On \([a_l,a_u]\times[x_l,x_u]\) the first factor
+\(\rho_a\) is bounded above at \(a_l,x_l\). For the capacity
+\(A_{a,\vartheta}\) use the lower numerator
+\(sF_0(s)\) at \((\vartheta-x_u)/a_u\) and the upper
+denominator \(x_u(\vartheta-x_l)\), with a factor of two.
+Bound the mass from below at \(a_u\) and the first term
+from above at \(a_l\) using the monotonicity of
+\(sf_0(s)\). All recurrences use grid \(1/24000\),
+integer outward rounding at scale \(10^{-15}\), and the
+two opposite denominator endpoints for the derivative
+on a grid interval. This yields the stated strict inequality
+on the whole rectangle, including the cutoff endpoints.
+\end{proof}
+
+Theorem~\ref{thm:negative} concerns the coefficient in
+\eqref{eq:formula}. A sieve with additional prime-tuple
+corrections, a double sieve, or a different switched inequality
+can use other information. In particular Wu's double sieve
+introduces correction functions for restricted sieve weights
+\cite[Section~3]{Wu}. Its numerical coefficients do not
+follow from the two linear distribution levels alone.
+
+\section{Two positive input ranges}
+
+Use instead \(v=\tfrac12\mathbf1_{[a,b)}\). When
+\(a+3b>1\) and \(4b>1\), the squarefree positive bad set
+has only triples. The two actual regions are
+\[
+ X^a\le p_1<X^b\le p_2<p_3,\quad p_1p_2p_3<X,
+ \qquad
+ X^b\le p_1<p_2<p_3,\quad p_1p_2p_3<X .
+\]
+They carry switched weights \(1/2\) and \(1\).
+Set \(b_0=\min(b,1/3)\). In the normalization above the
+switched cost is
+\begin{equation}\label{eq:B}
+ \int_a^{b_0}\frac{c_2((1-\alpha)/b)}
+             {\theta_2(\alpha)\alpha(1-\alpha)}\dd\alpha
+ +2\int_{b_0}^{1/3}\frac{c_2((1-\alpha)/\alpha)}
+             {\theta_2(\alpha)\alpha(1-\alpha)}\dd\alpha .
+\end{equation}
+The original lower coefficient is
+\begin{equation}\label{eq:L}
+\frac{2}{a}\left(f_0(\theta_1/a)
+   -\frac12\int_a^b\frac{F_0((\theta_1-\alpha)/a)}{\alpha}
+                                                   \dd\alpha\right).
+\end{equation}
+This is also the bracket in \cite[Proposition~4.5]{II}
+after changing the normalization and permitting a varying
+switched level. No contribution outside the genuine ordered
+regions is charged to \eqref{eq:B}.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(a,b\)&\(\theta_1\)&\(\theta_2(\alpha)\)&
+ interval for the difference \(\eqref{eq:L}-\eqref{eq:B}\)\\
+\midrule
+\(.090,.345\)&\(.490\)&\(.490-\alpha/2\)&\([.008162,.011525]\)\\
+\(2/21,.310\)&\(.477\)&\(.477\)&\([.052380,.055321]\)\\
+\(2/21,.310\)&\(.477\)&\(.466\)&\([.017048,.020011]\)\\
+\(2/21,1/3-.005\)&\(.495\)&\(.490\)&\([.289630,.292431]\)\\
+\bottomrule
+\end{tabular}
+\caption{Outward rational enclosures in units
+\(\mathfrak S(N,W)M_1/L\). The last row uses the parameters
+of Article II before restoring its normalizing factor.}
+\end{table}
+
+For the enclosures use \((sf_0(s))'=F_0(s-1)\),
+\((sF_0(s))'=f_0(s-1)\) beyond the initial intervals, and
+the preceding \(c_j\) recurrence. The initial numerators are
+\(sf_0(s)=0\) for \(s\le2\) and \(sF_0(s)=1\) for \(s\le3\).
+Bracketing monotone numerators at each grid endpoint
+and using the opposite bounds for denominators gives
+integer lower and upper arrays. Outer integration uses the
+same independent bounds for each factor on every cell.
+This proves the rational intervals in the table.
+
+\begin{proposition}\label{prop:interface}
+For each of the first three rows, suppose the original prime
+array has the signed remainders required by the linear sieve
+at level \(D=X^{\theta_1}\), with outer scale at least \(X^b\).
+Suppose its two actual switched arrays have the signed
+upper-sieve remainders at the displayed switched level, uniformly
+in the least-prime dyad if the level varies. All three use the
+same mask \(w_N\) and their respective continuous product models.
+Remainders \(O(\mu X L^{-A})\) for every \(A\) suffice.
+Then every sufficiently large target in this input has
+\(\gg\mu X/L^2\) genuine \(p+P_2\) representations in the
+prescribed class.
+\end{proposition}
+
+\begin{proof}
+Use the finite sums of well-factorable weights in Iwaniec's
+linear sieve \cite[Theorem~1]{Iwa}. The form used here is
+\cite[Lemmas~4.2--4.3]{II}. After fixing an arbitrarily small
+constant accuracy, the number of terms is fixed. For the
+original half-sum the marked prime \(q\) has upper
+weights of level \(D/q\), supported on squarefree
+\(d\mid P(X^a)\). If \(D=D_{\rm in}D_{\rm out}\)
+and \(D_{\rm out}\ge X^b\), put \(q\) in the outer factor
+and split each inner weight at
+\(D/q=D_{\rm in}(D_{\rm out}/q)\). The grouped coefficient is
+\[
+ c(d_{\rm in},d_{\rm out})=
+ \sum_{q\mid d_{\rm out}}\varepsilon_q
+        \alpha_q(d_{\rm in})\beta_q(d_{\rm out}/q)
+\]
+with \(|\varepsilon_q|\le1\) and
+\(|c(d_{\rm in},d_{\rm out})|\le\tau(d_{\rm in}d_{\rm out})\).
+It is supported on coprime pairs because the original product
+is squarefree. Imposing the \(WN\) exclusion keeps this
+factorization. This uses the two-variable factorability of
+\cite[Definition~4.1]{II}. For the switched arrays only the
+ordinary well-factorable upper weight of their own level is
+needed, and the cutoff \(X^{\theta_2/2}\) puts \(s=2\).
+Any smaller least-prime dyad with zero or tiny model mass can
+be treated using the additive remainder form of the sieve.
+The finite sum or the \(O(L)\) least-prime subdivision
+does not affect the prescribed logarithmic savings.
+The source prime exceeds the switched sifting cutoff on the
+fixed bulk.
+
+Now apply the positive bracket and the shared local factor.
+The original lower term minus the indicated switched upper
+terms and the repeated-prime error is positive at the
+scale \(\mathfrak S(N,W)M_1/L\).
+Each retained squarefree integer then has at most two prime
+factors and contributes at most one. This proves the count.
+\end{proof}
+
+\section{The available varying switched level}
+
+\begin{proposition}\label{prop:analytic}
+For \(a=.090,b=.345\) the two switched estimates in the first
+row of the table hold for the prescribed word mask, with
+absolute squarefree modulus sums and every fixed divisor
+weight. The remaining input in that row is the original
+prime estimate with level \(X^{.490}\) and marked outer
+scale \(X^{.345}\).
+\end{proposition}
+
+\begin{proof}
+Use the true least-prime dyad of size \(U=X^\alpha\) and
+group the other two primes at length \(B\asymp X/U\).
+Smoothed log inequalities separate the prime orders with
+polylogarithmic cost, and keep the actual \(X^a,X^b\)
+thresholds. The width \(X^{-.020}\) of the log smoothing
+has boundary loss \(O(X^{.980+o(1)})\), charging each
+bulk product only to its true divisors of \(N-n\).
+This remains valid uniformly in the dyad and with its true
+endpoint. The word factors are smoothed at width \(X^{.480}\),
+and the coarse \(g\) at \(h=X^{.984}\).
+The boundaries cost \(X^{.980+o(1)}+X^{.994+o(1)}\).
+
+For nonzero and zero word frequencies the high primitive
+conductors \(R\ge X^{.009}\) use the shifted estimate
+of \cite[Section~2]{Shifted}. Its notation has
+\(F=X^{.001}U/h\), and the controlling term under a fourth
+root is \(FR^4/B\). At \(R\le X^{.490-\alpha/2}\) its exponent
+is at most
+\[
+ .001+2\alpha+4(.490-\alpha/2)-1-.984=-.023.
+\]
+The diagonal conductor gain is at least \(.0045\),
+which exceeds the word mass loss \(.004\).
+All other terms have greater power savings.
+The proof of \cite[Lemma~3]{Three} for \(e\le X^{.009}\)
+adapts with additional room since \(U\gg X^{.090}\).
+For nonzero word frequency, additive completion gives
+denominators bounded by \(WX^{.009}\) in the rational shift,
+and the subsequent Dirichlet denominator is in
+\([X^{.200},X^{.700}]\).
+The bilinear estimate saves \(.045\), with costs \(.009\)
+for these conductors and \(.008\) for the smoothed coarse
+Fourier integral. The zero word frequency uses short-interval
+Bombieri--Vinogradov after fixing the first two primes,
+as in that lemma. The physical step count, supported units,
+and cancellation of the \(e>1\) continuous models are the same.
+These proofs are uniform under a sharp least-prime endpoint.
+Using \(X^{.490-\alpha/2}\) at the dyadic endpoint changes
+its exponent by \(O(L^{-1})\). The normalized upper integrals
+therefore converge to \eqref{eq:B}.
+\end{proof}
+
+For the \((.477,.477)\) row, the true largest prime
+and the product of the other primes are both of scale at least
+\(X^{1/3-o(1)}\). Indeed \(p_3\) is at least the product's
+cube root and \(p_1p_2\ge X^{2/21+.310}\); moreover
+\(p_3\le X^{1-2/21-.310}\).
+This permits the balanced bilinear splitting also used in
+factorable prime estimates. One precise exponent budget
+for Nath's two-modulus inequality \cite[Corollary~6.4(a)]{Nath}
+uses a physical upper smoothing width \(h=X^{.9855}\)
+and \(D_{\rm out}\asymp A X^{-.0228}\) when \(A\) is the shorter
+bilinear leg. The actual \(Wd_{\rm out}\) residue at fixed
+\(d_{\rm out}\) must be independent of \(d_{\rm in}\).
+This is the condition in the proof of \cite[Equation~(6.4)]{Nath}.
+The fixed class and the congruence modulo \(d_{\rm out}\)
+meet it by CRT. The two leading terms of the squared
+bound have gains \(.0228\) and \(.0232\).
+After taking a square root and paying
+\(\|\widehat g_h\|_1\ll X^{.00725}\), the smaller gain is
+\(.00415\). This allows the same rare word mask and keeps
+\(D_{\rm out}>X^{.310}\). Proposition~\ref{prop:interface}
+specifies the exact signed estimates required at this level.
+
+\begin{thebibliography}{9}
+\bibitem{Iwa}
+H. Iwaniec, \emph{A new form of the error term in the linear sieve},
+Acta Arith. \textbf{37} (1980), 307--320.
+\href{https://doi.org/10.4064/aa-37-1-307-320}{DOI}.
+\bibitem{MZA}
+K. Matomäki and S. Zuniga--Alterman,
+\emph{Weighted sieves with switching},
+Math. Proc. Cambridge Philos. Soc. \textbf{179} (2025), 351--372.
+\href{https://doi.org/10.1017/S0305004125000258}{DOI}.
+\bibitem{Nath}
+K. Nath, \emph{Primes with a missing digit: distribution in
+arithmetic progressions and an application in sieve theory},
+J. Lond. Math. Soc. \textbf{109} (2024), e12837.
+\href{https://doi.org/10.1112/jlms.12837}{DOI}.
+\bibitem{II}
+Z. Shen, \emph{The Goldbach problem for automatic sequences II},
+version 2.0.2.
+\bibitem{Three}
+Z. Shen, \emph{Prime and three-almost-prime splits with prescribed
+quotient words}, research record v281.
+\bibitem{Shifted}
+Z. Shen, \emph{Shifted conductor dispersion for prescribed
+quotient words}, research record v280.
+\bibitem{Wu}
+J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the
+twin prime problem}, Acta Arith. \textbf{114} (2004), 215--273.
+\href{https://doi.org/10.4064/aa114-3-2}{DOI}.
+\end{thebibliography}
+\end{document}

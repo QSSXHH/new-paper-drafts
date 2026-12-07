@@ -1,0 +1,527 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\title{Prime and three-almost-prime splits\\with prescribed quotient words}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a sieve implication for representations of a fixed even
+integer as the sum of a prime and an integer with at most three
+prime factors. The pair satisfies simultaneous binary and ternary
+conditions on genuine quotient words. The switched distribution
+estimate covers the ordered tuples and physical cutoffs required
+by the weights of Matomäki and Zuniga--Alterman. At the larger
+two prime levels, a choice of thresholds reduces the switched
+sequence to exactly four prime factors. Rational enclosures verify
+the sieve constants. We state the precise prime distribution input
+and the local compatibility condition for prescribing reflected words.
+\end{abstract}
+
+\section{The mask and the original prime input}
+
+Let \(X=N\) be even, \(L=\log X\), and let \(P_2,P_3\asymp\sqrt X\)
+be positive integer powers of \(2,3\), respectively. For \(i=2,3\),
+let \(K_i\asymp X^{.002}\) be a power of the same base, let \(v_i\)
+be an arbitrary residue modulo \(K_i\), and let
+\(I_i\subseteq[0,P_i)\) be a half-open interval with
+\(|I_i|\gg P_i\). The whole cell is allowed. Put
+\[
+ \psi_i(t)=\one_{\lfloor t/P_i\rfloor\equiv v_i\ (K_i)}
+            \one_{t-P_i\lfloor t/P_i\rfloor\in I_i},\qquad
+ w(t)=g(t)\psi_2(t)\psi_3(t),\qquad
+ \mu=\prod_{i=2,3}\frac{|I_i|}{P_iK_i}\asymp X^{-.004}.
+\]
+Here \(0\le g\le1\) is a step function supported in
+\([cX,(1-c)X]\), with \(c>0\) fixed, \(O(X^{1-\rho})\) jumps and
+\(\int g(t)\dd t\gg X\). Fix \(6\mid W\) and a residue \(r\bmod W\)
+with \((r(N-r),W)=1\). The mask is on the almost-prime argument
+\(n=N-p\), whose guard is \(n\equiv r\bmod W\).
+All comparability and support constants are fixed uniformly in \(N\).
+
+For a level \(\vartheta\), the prime input is the estimate
+\begin{equation}\label{eq:prime}
+\begin{split}
+ \sum_{\substack{d\le X^\vartheta\\(d,WN)=1}}\mu_{\rm Mob}(d)^2
+ \left|
+ \sum_{\substack{p\equiv N-r\ (W)\\p\equiv N\ (d)}}w(N-p)
+       -\frac{1}{\ph(Wd)}\int\frac{w(t)}{\log(N-t)}\dd t
+ \right|
+ \ll_A\mu X L^{-A}
+\end{split}
+\end{equation}
+for each fixed \(A>0\). The symbol \(\mu_{\rm Mob}\) denotes the
+Möbius function.
+
+\begin{theorem}\label{thm:main}
+For any of the choices
+\[
+(\vartheta,\rho)=(.267,.990),\quad (.320,.990),\quad (.312,.975),
+\]
+assume \eqref{eq:prime} for the mask above. For every sufficiently
+large target in the range of this input there are
+\(\gg \mu X/L^2\) representations \(N=p+n\) with \(p\) prime,
+\(\Omega(n)\le3\), \(n\equiv r\bmod W\), and \(w(n)>0\).
+The two larger levels use a switched sequence supported on
+products of exactly four ordered primes.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+For every sufficiently large even \(N\), the representations
+of Theorem~\ref{thm:main} exist for the masks stated there
+unconditionally. The large-\(N\) threshold may be ineffective.
+\end{corollary}
+
+\begin{proof}[Prime input for Corollary~\ref{cor:main}]
+The prime progression theorem of \cite[Theorem~1]{Prime}
+supplies \eqref{eq:prime} at \((.320,.990)\) and \((.312,.975)\),
+including within-cell intervals of fixed proportional length.
+The first estimate also covers the smaller level at \(\rho=.990\).
+To use it in the prime coordinate keep \(g(N-p)\) and
+replace each lower periodic factor by its reflection.
+This negates each frequency, multiplies its coefficient by a
+unit phase and preserves its constant coefficient and number
+of jumps. The proof of the prime theorem uses exactly these
+properties of the two factors, so it applies to the reflected
+mask with the swapped fixed residue \(N-r\bmod W\).
+\end{proof}
+
+If \(N=C_iP_i+R_i\) with \(0\le R_i<P_i\), the exact reflected
+quotient at an integer \(n\) is
+\[
+ \left\lfloor\frac{N-n}{P_i}\right\rfloor
+ =C_i-\left\lfloor\frac n{P_i}\right\rfloor
+        -\one_{\{n\bmod P_i>R_i\}}.
+\]
+Prescribing both lower quotient words in a base can therefore be
+implemented by a compatible choice of the borrow and its
+within-cell interval \(I_i\), provided that interval has positive
+proportional length. In the pure product case \(N=P_2P_3\) the
+borrow is one on the strict class in both bases. The theorem
+then includes the corresponding automatically reflected words.
+For every even \(N\) an admissible \(r\) exists. At an odd prime
+dividing \(W\) there are at most two excluded residues, and
+at two the evenness of \(N\) leaves the odd class.
+The step function \(g\) can prescribe simultaneous genuine upper
+words when its jump and mass conditions hold. In each base the
+incoming borrow at an upper cut changes only once inside each
+upper cell.
+
+\section{Ordered tuples for the weighted sieve}
+
+Write \(z=X^a\), \(y=X^b\), and use
+\begin{equation}\label{eq:params}
+ (a,b)=(1/20,1/6)\quad\text{at level } .267,
+ \qquad
+ (a,b)=(1/17,4/17)\quad\text{at levels } .312,\ .320 .
+\end{equation}
+For an integer with all prime factors at least \(z\) use
+the weight
+\[
+ \mathcal W(n)=1-\frac12\#\{\,q\mid n:q\text{ prime},\ z\le q<y\,\}.
+\]
+On a squarefree integer with \(\Omega(n)\ge4\) and
+\(\mathcal W(n)>0\), there is at most one factor below \(y\).
+For the first pair \((a,b)\), any such integer below \(X\)
+has at most six prime factors since \(zy^6>X\).
+For the second pair \(zy^4=X\), so only four factors occur.
+Consequently \(\mathcal W(n)^+\) on these bad squarefree integers
+is the following function \(F_*(n)\) on the bulk.
+Sum over each applicable \(j\) in \(\{4,5,6\}\) or in \(\{4\}\).
+The actual product \(n=p_1\cdots p_j<X\) of distinct ordered
+primes has weight \(1/2\) in the region
+\[
+ z\le p_1<y\le p_2<p_3<\cdots<p_j,
+\]
+and weight \(1\) in the region
+\[
+ y\le p_1<p_2<\cdots<p_j .
+\]
+The restriction that \(p_1\le X^{1/4}\) follows from the product
+and \(j\ge4\). For the first pair the second region with \(j=6\)
+is empty on the bulk. All the remaining thresholds are included.
+For the second pair this gives precisely the two four-prime
+regions with lower thresholds \(X^{1/17}\) and \(X^{4/17}\).
+Let \(\rho_*(t)\dd t\) be the corresponding continuous product
+density, formed with \(\prod_i\dd t_i/\log t_i\) and the same
+regions and weights.
+
+\begin{lemma}\label{lem:switched}
+For the three parameter choices of Theorem~\ref{thm:main},
+the actual switched estimate is
+\begin{equation}\label{eq:switch}
+\begin{split}
+ \sum_{\substack{d\le X^\vartheta\\(d,WN)=1}}
+ \mu_{\rm Mob}(d)^2\tau(d)^C
+ \left|
+  \sum_{\substack{n\equiv r\ (W)\\n\equiv N\ (d)\\(n,N)=1}}
+       F_*(n)w(n)-\frac{1}{\ph(Wd)}\int w(t)\rho_*(t)\dd t
+ \right|\ll_{A,C}\mu X L^{-A}.
+\end{split}
+\end{equation}
+The estimate uses the same mask as \eqref{eq:prime}.
+\end{lemma}
+
+\begin{proof}
+The restriction \((n,N)=1\) can first be removed.
+If a supported prime factor \(q\) of \(n\) divides \(N\),
+then \(q\ge z\). The number of such integers is
+\(O(X^{1-a}L)\), since \(N\) has \(O(L)\) distinct prime factors.
+For each of them, admissible \(d\) divide \(N-n\ne0\).
+Summing divisor weights costs \(X^{o(1)}\) per integer.
+The multiplicity of an ordered prime product is bounded.
+
+Use signed coefficients \(\lambda(d)\) bounded by \(\tau(d)^C\)
+on the squarefree moduli in \eqref{eq:switch}, and write
+\[
+ C_e(n)=\frac{1}{\ph(e)}\sum_{\chi\bmod e}^{*}
+                    \overline{\chi(N)}\chi(n),\qquad
+ \lambda_e=\ph(e)\sum_{e\mid d}\frac{\lambda(d)}{\ph(d)}.
+\]
+On the units the congruence selector expands exactly as
+\(\sum_{e\mid d}C_e(n)/\ph(d/e)\).
+If \(q\mid(d,n)\), the local factor in this completion
+is \(1/(q-1)\). The other local factors impose
+\(d/(d,n)\mid N-n\).
+Summing the resulting nonunit correction costs
+\(O(X^{1-a+o(1)})\), by the same divisor count and the fact that
+at least one supported prime \(q\ge z\) is charged.
+The fixed guard stays as a single residue condition on the
+product. The coefficients \(\lambda_e\) are \(X^{o(1)}\).
+By the local formula for \(C_q\), the completed kernel also satisfies
+\[
+ \sum_{e\le X^\vartheta}|\lambda_e C_e(n)|
+ \ll X^{o(1)}
+       \sum_{j\mid N-n}j\sum_{\substack{e\le X^\vartheta\\j\mid e}}\frac1e
+ \ll X^{o(1)}
+\]
+on the enlarged bulk. Thus boundary errors on original masks
+can be charged before expansion, with the same power bounds
+in the completed problem.
+
+Smooth each order condition at logarithmic width \(X^{-.020}\)
+after splitting the supported primes into dyadic ranges.
+One may leave the separate prime thresholds exact.
+Fixing the other primes at a comparison boundary leaves
+an interval of relative length \(O(X^{-.020})\) in one leg
+of size \(\gg z\). Across all dyads this changes
+\(O(X^{1-.020+o(1)}+X^{1-a+o(1)})\) products, including repeated
+primes. This also accounts for the continuous boundaries.
+The comparison functions can be cut off over the dyadic log
+ratios and separated by Fourier inversion at
+a cost \(L^{O(1)}\). Their derivatives of order \(k\) have
+\(L^1\)-norm \(O_k(1+X^{.020(k-1)})\), which permits a
+power-small truncation. The resulting phases attach to the
+individual prime factors. Put \(U\) for the first-prime scale
+and combine the other \(j-1\) primes into the second variable,
+of scale \(B\), so that \(X^a\ll U\ll X^{1/4}\) and \(UB\asymp X\).
+The grouped coefficients are bounded by a divisor function.
+
+Smooth the two lower factors in their physical coordinates
+at width \(X^{.480}\), and smooth \(g\) at width \(h\), with
+\(h=X^{.984}\) for \(\rho=.990\) and \(h=X^{.968}\) for
+\(\rho=.975\). The changed sets have sizes
+\(O(X^{.980})\) and \(O(X^{1-\rho}(h+1))\).
+A Fourier coefficient of a lower factor on period \(P_iK_i\)
+is \((P_iK_i)^{-1}\int_{I_i}\e(-ks/(P_iK_i))\dd s\)
+times a unit phase. Hence it is bounded by
+\(O(\min\{K_i^{-1},(1+|k|)^{-1}\})\).
+The retained two-factor Fourier series has norm \(O(L^2)\)
+in absolute coefficient sum and constant term \(\mu\).
+The retained nonzero frequencies satisfy
+\begin{equation}\label{eq:freq}
+ X^{-.550}\ll |\theta|\ll X^{-.460}.
+\end{equation}
+Indeed each period is of exponent \(.502\), each retained
+integer frequency numerator is \(O(X^{.042})\), and the
+separation lemma for two fixed prime supports in \cite[Lemma~1]{Comparable}
+gives \(X^{-.544-\epsilon}\). This use has a possibly
+ineffective threshold, which is uniform in the cell choices.
+
+For \(R\asymp e\ge X^{.009}\), apply the shifted additive
+dispersion estimate of \cite[Section~2]{Shifted} to each mode,
+including zero. Its normalized bound is
+\begin{equation}\label{eq:high}
+ X^{o(1)}\left[
+ U^{-1/2}+R^{-1/2}+
+ \left(F+(U|\theta|+F)^2+\frac{FR^4}{B}+\frac1B\right)^{1/4}
+ \right],
+ \qquad F=X^{.001}U/h.
+\end{equation}
+The proof of this estimate concerns the two grouped coefficients.
+In the conductor square the guard gives the genuine common
+progression for \(b\). The nonzero reduced frequencies for each
+pair \(a,a'\) lie within \(O(F)\) of \(-W(a-a')\theta\), and the
+shifted fractions are separated on each denominator dyad.
+Thus the grouping here uses the same estimate and incurs no
+additional factor for the number of prime legs. Every term in
+\eqref{eq:high} saves more than \(X^{-.004}\).
+For the most restrictive diagonal term the saving is \(.0045\).
+For the term \(FR^4/B\) use \(U\ll X^{1/4}\), so its exponent
+is at most \(.001+1/2+4\vartheta-1-\log_X h\).
+
+For a nonzero mode and \(e\le X^{.009}\), expand the guard and
+the primitive kernel in additive frequencies. The kernel has
+absolute coefficient sum at most one by the local prime formula.
+Writing \(g_h=g*k_h\), Plancherel and Cauchy--Schwarz give
+\[
+ \|\widehat g_h\|_1\le\|\widehat g\|_2\|\widehat k_h\|_2
+                           \ll (X/h)^{1/2}.
+\]
+The part past \(X^{.001}/h\) has arbitrarily small power
+by the smooth kernel and the same Cauchy bound.
+For each retained physical frequency \(\eta\) from \(g_h\)
+the new phase is \(\alpha=\theta+\eta+j/q\), with
+\(q\ll_W X^{.009}\) and \(|\eta|\ll X^{.001}/h\).
+Since \(|\eta|=o(|\theta|)\), Dirichlet approximation with
+parameter \(X^{.700}\) produces a reduced denominator
+\(X^{.200}\le m\le X^{.700}\).
+Indeed a smaller approximant different from \(j/q\) is
+separated from \(j/q\) by \(\gg X^{-.209}\).
+Equality with \(j/q\) would contradict the lower bound in
+\eqref{eq:freq}. For any fixed physical interval of products,
+the bilinear geometric sum bound is
+\[
+ X^{1+o(1)}(m^{-1}+U^{-1}+B^{-1}+m/X)^{1/2}.
+\]
+Its Cauchy step over the first variable uses the intersection
+of the two true product intervals. Differences in each block of
+at most \(m/2\) have spacing at least \(1/(2m)\), giving the
+displayed bound. The physical interval can retain the enlarged
+bulk support when \(g_h\) is represented by its Fourier integral.
+After the coefficient sum and the low-conductor count the
+normalized savings are at least \(a/2-.009-(1-\log_X h)/2\).
+The smallest is \(1/34-.025>.004\) in the \(.975\) box.
+This treats the principal conductor at nonzero frequencies too.
+
+It remains to handle the zero mode for \(e\le X^{.009}\).
+Its factor \(\mu\) allows logarithmic error for the coarse \(g\).
+Each \(C_e\) on the supported products can be expanded as
+\[
+ C_e(n)=\frac{1}{\ph(e)}
+       \sum_{j\mid e}\mu_{\rm Mob}(e/j)\ph(j)
+                              \one_{n\equiv N\ (j)} .
+\]
+All these products are units modulo \(e\).
+For a fixed \(j\), summing the absolute lifted weights over
+\(e\) divisible by \(j\) costs only a divisor weight at \(j\)
+and a fixed power of \(L\).
+We may restore \(g\) and the exact order conditions
+in this zero mode. Fix the first \(j_0-1\) primes of a
+\(j_0\)-prime product, \(4\le j_0\le6\), and use a dyadic
+scale \(T\gg X^{1/j_0}\) for the last prime.
+The thresholds and the strict ordering leave an interval
+for the last prime before applying \(g\).
+The true guard and the modulus condition specify a single
+reduced progression for this prime by the Chinese remainder
+theorem. Cut the intervals of constancy of the pulled-back
+\(g\) into \(O(1+X^{1-\rho}+T/H)\) subintervals of length
+at most \(H=TX^{-.032}\).
+The maximal short-interval Bombieri--Vinogradov theorem
+\cite[p.~315]{Timofeev} applies to every such interval.
+Here \(H\ge T^{.808+o(1)}\) and
+\(H/\sqrt T\gg X^{1/12-.032}\), so the moduli
+\(Wj\ll_W X^{.009}\) have fixed power headroom.
+Divisor weights follow by Cauchy--Schwarz using the trivial
+error \(O((H/j+1)L)\) in the second factor.
+Prime powers cost \(O(T^{1/2+o(1)}X^{.009})=o(HL^{-A})\)
+in unweighting, and partial summation restores
+the \(\dd t/\log t\) model.
+Thus the total error for this prefix is \(O(TL^{-A})\).
+There are \(O(X/T)\) prefixes on each dyadic range, with bounded
+multiplicity. These estimates give a logarithmic saving
+after multiplication by \(\mu\).
+All \(e>1\) continuous contributions cancel by
+\(\sum_{j\mid e}\mu_{\rm Mob}(e/j)=0\).
+The surviving primary model is the true product density
+times \(\lambda_1/\ph(W)\).
+
+On the bulk the density \(\rho_*\) has sup norm and variation
+\(O(L^{-1})\). To see this, write the product constraint in
+exponents \(\log p_i/L\): all exponents have a fixed positive
+lower bound and the linear constraints move by \(O(|V-V'|)\)
+when \(V=\log t/L\) changes to \(V'\).
+The integrands are bounded Lipschitz functions of \(V\)
+on each resulting polytope. Thus the nonzero continuous
+models cost \(O(X^{.550}(1+X^{1-\rho})L^{O(1)})\)
+after integration by parts, plus the already negligible
+cell boundaries. This restores the exact model of
+\eqref{eq:switch}. Choosing the sign of each discrepancy
+in \(\lambda\) proves the asserted absolute sum.
+\end{proof}
+
+\section{The common local factor and the positive sieve bound}
+
+Write \(A_n=w(n)\one_{\{N-n\text{ prime},\,n\equiv r\ (W),\,(N-n,N)=1\}}\).
+If \(p=N-n\) divides \(N\), its removal affects at most \(O(L)\)
+values and the divisor-weighted discrepancy changes only
+by \(X^{o(1)}\). In the switched problem remove \((n,N)>1\)
+as already done in Lemma~\ref{lem:switched}.
+Both sequences then avoid all primes dividing \(WN\) in
+the coordinate being sieved. They have the common local
+dimension-one density \(s(q)=1/(q-1)\) for primes \(q\nmid WN\)
+and zero otherwise. Put
+\[
+ \mathfrak S(N,W)=\prod_{q\mid WN}(1-1/q)^{-1}
+                 \prod_{q\nmid WN}(1-(q-1)^{-2}).
+\]
+The second product is positive since \(2\mid WN\).
+For fixed positive \(v\), the sieve product at \(X^v\) is
+\((1+o(1))\mathfrak S(N,W)e^{-\gamma}/(vL)\), uniformly in the
+target. This follows from Mertens' theorem and the convergent
+tail over primes, using
+\(\sum_{q\mid N,\,q\ge X^v}q^{-1}\ll LX^{-v}\).
+The dimension-one product inequality is uniform because
+deleting factors can only decrease the reciprocal product.
+
+The two initial masses from \eqref{eq:prime} and
+\eqref{eq:switch} are
+\[
+ M_1=\frac{1}{\ph(W)}\int\frac{w(t)}{\log(N-t)}\dd t ,
+ \qquad M_2=\frac{1}{\ph(W)}\int w(t)\rho_*(t)\dd t .
+\]
+The physical Fourier separation and cell boundary estimates
+above imply \(\int w(t)\dd t=\mu\int g(t)\dd t+o(\mu X)\).
+In particular \(M_1\asymp\mu X/L\).
+Let \(c_1(s)=\one_{s\ge1}\) and, for \(j\ge2\), put
+\[
+ c_j(s)=\int_j^{\max\{j,s\}}\frac{c_{j-1}(t-1)}{t-1}\dd t,
+ \qquad C_3(s)=\sum_{j\ge3}c_j(s).
+\]
+The continuous density of \(j\) ordered primes with minimum
+exponent \(d\) at fixed total exponent \(V\) is
+\(c_j(V/d)/(VL)\). This follows by integrating over the
+least prime exponent and substituting \(V/\alpha\).
+Applying this to the other factors at fixed least exponent
+\(\alpha\) gives \(\rho_*(t)=(\mathcal B+O(L^{-1}))/L\)
+uniformly on the bulk, where
+\begin{equation}\label{eq:mass}
+ \mathcal B
+ =\int_a^b\frac{C_3((1-\alpha)/b)}{2\alpha(1-\alpha)}\dd\alpha
+  +\int_b^{1/4}\frac{C_3((1-\alpha)/\alpha)}
+                           {\alpha(1-\alpha)}\dd\alpha .
+\end{equation}
+The \(O(L^{-1})\) inside the parentheses also follows by
+the same polytope continuity in \(V\).
+Consequently \(M_2=(\mathcal B+O(L^{-1}))M_1\).
+In the exactly-four case \(C_3\) in \eqref{eq:mass} reduces to
+\(c_3\), since its arguments are at most \(4\).
+
+For the lower bound on
+\(\sum_{n:\,(n,\prod_{q<z}q)=1}A_n\mathcal W(n)\)
+apply the dimension-one lower linear sieve up to \(X^\vartheta\)
+and the upper sieve separately to the arrays with the
+condition \(q\mid n\), \(z\le q<y\).
+For the latter the level is \(X^\vartheta/q\).
+The aggregate remainders are controlled by \eqref{eq:prime}
+because a modulus \(dq\le X^\vartheta\) has at most
+\(\vartheta/a\) prime divisors of size at least \(z\).
+The primes dividing \(WN\) are omitted, with a negligible
+change in the harmonic prime sum on \([z,y)\).
+Use the usual linear sieve functions \(f,F\), and normalize
+\(f_0=f/(2e^\gamma)\), \(F_0=F/(2e^\gamma)\).
+The resulting lower bound, in units \(\mathfrak S(N,W)M_1/L\),
+has constant
+\begin{equation}\label{eq:lower}
+ \mathcal L=\frac{2}{a}\left(f_0(\vartheta/a)
+       -\int_a^b\frac{F_0((\vartheta-\alpha)/a)}{2\alpha}
+                                            \dd\alpha\right).
+\end{equation}
+These are the standard linear sieve bounds with their
+additive remainders, as used in \cite[Lemma~2.5 and Section~4]{MZA}.
+The parameters \((\vartheta-\alpha)/a\) stay in a fixed compact
+subset of \((1,\infty)\), so all sieve errors are uniform.
+
+The weighted contribution of rough \(n\) with a repeated
+prime factor is \(O(X/z)\), by summing all multiples of \(q^2\)
+over \(q\ge z\). Also \(|\mathcal W(n)|=O(1)\) on rough
+\(n<X\). Hence this error is \(o(M_1/L)\).
+The squarefree bad contribution is bounded by the upper
+sieve on the switched sequence of Lemma~\ref{lem:switched}.
+Every eligible original prime exceeds \(X^{\vartheta/2}\),
+so the level-\(X^\vartheta\) upper sieve at this cutoff
+has constant \(2/\vartheta\) in units \(\mathfrak S(N,W)M_2/L\).
+The switched upper constant in the units of \eqref{eq:lower}
+is therefore
+\begin{equation}\label{eq:upper}
+ \mathcal U=\frac{2\mathcal B}{\vartheta}.
+\end{equation}
+This direct calculation uses exact Kuhn weights and the two
+fixed threshold regions. It avoids freezing the discontinuous
+weight at the edge of a least-prime dyad. It also uses the
+single switched mass \(M_2\): no relative main term is required
+on a dyad that has only a vanishing part of the bulk.
+At the first parameter pair it is the integral comparison in
+\cite[Theorem~3.2 and Section~7]{MZA}.
+
+Here are rational enclosures of the constants.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(\vartheta\)&\(\mathcal L\)&\(\mathcal U\)&lower bound for \(\mathcal L-\mathcal U\)\\
+\midrule
+\(.267\)&\([3.367476,\,3.374240]\)&\([3.340301,\,3.343257]\)&\(.0242\)\\
+\(.312\)&\([.901022,\, .907227]\)&\([.439416,\, .439895]\)&\(.4611\)\\
+\(.320\)&\([1.239466,\,1.245404]\)&\([.428431,\, .428898]\)&\(.8105\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The calculation uses the delay recurrences
+\((sf_0(s))'=F_0(s-1)\) for \(s>2\) and
+\((sF_0(s))'=f_0(s-1)\) for \(s>3\),
+with \(sf_0(s)=0\) for \(s\le2\) and \(sF_0(s)=1\)
+for \(s\le3\). For each recurrence the unknown numerator
+is nondecreasing. On a grid cell \([s,s+\Delta]\),
+the derivative obtained from the shifted numerator
+is bracketed by its left lower value divided by
+\(s+\Delta-1\) and by its right upper value divided by
+\(s-1\). The same enclosure rule applies to the
+\(c_j\) recurrence. We use \(\Delta=1/24000\) and round
+all grid integrals outwards to multiples of \(10^{-15}\).
+The outer integrals are bounded by the corresponding
+endpoint enclosures of each factor on cells of this
+size or smaller, then summed with outward rounding.
+Thus the table uses only rational comparisons.
+
+Subtract the positive-weight bad contribution and the
+squareful error from the lower bound. For each remaining
+representation the contribution is at most one. The
+positive constant \(\mathcal L-\mathcal U\) supplies a lower
+bound \(\gg\mathfrak S(N,W)M_1/L\gg\mu X/L^2\).
+This proves Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{MZA}
+K. Matomäki and S. Zuniga--Alterman,
+\emph{Weighted sieves with switching},
+Math. Proc. Cambridge Philos. Soc. \textbf{179} (2025), 351--372.
+\href{https://doi.org/10.1017/S0305004125000258}{DOI}.
+\bibitem{Timofeev}
+N. M. Timofeev,
+\emph{Distribution in the mean of arithmetic functions in short
+intervals in progressions},
+Math. USSR Izv. \textbf{30} (1988), 315--335.
+\href{https://doi.org/10.1070/IM1988v030n02ABEH001013}{DOI}.
+\bibitem{Comparable}
+Z. Shen, \emph{Comparable radix words in short Chen windows},
+research record v215.
+\bibitem{Shifted}
+Z. Shen, \emph{Shifted conductor dispersion for prescribed
+quotient words}, research record v280.
+\bibitem{Prime}
+Z. Shen, \emph{Prime distribution with two prescribed quotient
+words}, research record v281.
+\end{thebibliography}
+\end{document}

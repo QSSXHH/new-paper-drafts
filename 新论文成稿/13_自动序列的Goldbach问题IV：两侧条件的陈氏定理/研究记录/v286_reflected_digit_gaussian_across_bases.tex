@@ -1,0 +1,416 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\title{Gaussian laws for reflected digit blocks in several bases}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a fixed family of digit sums of reflected and translated
+integers in prescribed digit blocks. The joint Gaussian law separates
+bases according to multiplicative dependence. Each class has an
+explicit covariance, read from the overlapping digits in a common
+root base. The approximation is uniform in the translated or reflected
+targets and in the depths of the blocks, and permits singular
+covariances. A small-coefficient rational relation lemma splits exact
+mixed Fourier resonances by multiplicative dependence class. For
+bases having equal prime valuations on their shared primes, an
+elementary conditional argument gives a uniform bounded-Lipschitz
+rate.
+\end{abstract}
+
+\section{The finite periodic model}
+
+For an integer base \(q\ge2\) use
+\[
+ d_{q,j}(n)=\lfloor n/q^j\rfloor\bmod q,\qquad
+ \mu_q=(q-1)/2,\qquad \sigma_q^2=(q^2-1)/12 .
+\]
+The digit is always the representative in \(0,\ldots,q-1\).
+This definition also makes sense for negative integers and
+imposes the usual cyclic convention on finite words.
+
+Fix bases \(q_1,\ldots,q_d\), allowing repetitions, and choose
+integer intervals \(I_i=[u_i,v_i)\) of nonnegative digit indices
+and lengths \(L_i=v_i-u_i\ge1\). For integers \(A_i\) and signs
+\(\epsilon_i\in\{-1,1\}\), form
+\begin{equation}\label{eq:vector}
+ Z_i(x)=\frac{1}{\sigma_{q_i}\sqrt{L_i}}
+       \sum_{j\in I_i} \bigl(d_{q_i,j}(\epsilon_i x+A_i)-\mu_{q_i}\bigr).
+\end{equation}
+Take \(x\) uniform modulo \(M=\operatorname{lcm}_i q_i^{v_i}\).
+In particular \(x\) and \(N-x\) can be tested at different or
+identical depths, and \(N\) can be prescribed. Their true carries
+are determined by the ordinary digit rule in \eqref{eq:vector}.
+
+Two indices are in the same class when their bases have positive
+integer powers that coincide. Write \(\Gamma\) for the matrix
+that keeps the exact entries \(\Cov(Z_i,Z_l)\) for indices in the
+same class and sets the other entries to zero. Thus \(\Gamma\)
+is positive semidefinite and has diagonal entries \(1\).
+Write \(G_\Gamma\) for the centered Gaussian with covariance
+\(\Gamma\), including the singular case.
+
+\begin{theorem}\label{thm:all}
+As \(L_*=\min_i L_i\to\infty\), the bounded-Lipschitz distance
+between the law of \(Z\) and \(G_\Gamma\) tends to zero, uniformly
+in the depths \(u_i\), lengths \(L_i\), and offsets \(A_i\).
+For every fixed polynomial in the \(d\) coordinates the difference
+of the two expectations tends to zero with the same uniformity.
+The restrictions of the Gaussian to distinct multiplicative
+dependence classes are independent. Within a class, the exact
+covariance is given by \eqref{eq:covformula} below.
+\end{theorem}
+
+For example, when a binary block has length \(2m\) and covers
+the same binary positions as a base \(4\) block of length \(m\),
+the two ordinary digit sums have standardized covariance
+\(3/\sqrt{10}\). Each base \(4\) digit uses two consecutive bits
+with weights \(1,2\). In contrast, the three bases \(6,10,15\)
+give independent Gaussian blocks across bases, including when
+the two entries at each base retain a nonzero reflection
+covariance. The proof allows unequal valuations at shared
+primes, as in the pair \(12,18\).
+
+Drmota treats joint \(q\)-additive laws for coprime bases
+\cite{Drmota}. Steiner treats two multiplicatively independent
+bases on fixed positive-leading polynomial inputs and gives
+dependent-base examples \cite[Theorem~3 and Corollary~2]{Steiner}.
+We work with a fixed finite family, arbitrary moving reflected
+targets, literal digit blocks, and the uniform law on their
+joint cyclic model. The multiplicative classes here give the
+whole covariance rule, including multiple blocks within a
+single class.
+
+\section{Small-coefficient relations among \(S\)-units}
+
+We use the fixed-form \(p\)-adic subspace theorem
+\cite{Schlickewei}. For a rational number \(v=a/b\) in lowest
+terms let \(H(v)=\max(|a|,|b|)\).
+For an integral primitive vector use maximum norm for
+its projective height. Fix a finite set \(S\) of places of
+\(\Q\) including infinity. An \(S\)-unit is a nonzero rational
+whose prime factors in numerator and denominator lie in \(S\).
+
+\begin{lemma}\label{lem:minimal}
+Fix \(S\) and \(m\ge2\). Suppose \(u_i\) are rational \(S\)-units,
+\(a_i\in\Q^\times\), \(H(a_i)\le R\) with \(R\ge2\), and
+\(\sum_{i=1}^m a_i u_i=0\). If every nonempty proper subsum
+is nonzero, then
+\[
+                 H(u_i/u_l)\ll_{S,m}R^{C_{S,m}}\qquad(i,l\le m).
+\]
+\end{lemma}
+
+\begin{proof}
+For \(m=2\) the ratio is \(-a_2/a_1\), of height at most
+\(R^2\). Make the rational vector \(y=(a_i u_i)_i\) integral
+and primitive by common scaling. Each coordinate has
+\(S\)-free part at most \(R^{m+1}\). Indeed one may first
+multiply by the product of the denominators of the \(a_i\),
+and clear all remaining denominators using an \(S\)-unit.
+The final division by the common integral gcd only lowers
+the \(S\)-free part. Thus \(\prod_{v\in S}|y_i|_v\le R^{m+1}\).
+Also \(\prod_{v\in S}\max_i|y_i|_v=H(y)\), since \(y\)
+is primitive.
+
+Use \(z=(y_1,\ldots,y_{m-1})\) with \(y_m=-\sum_{i<m} z_i\).
+At each place \(v\in S\) take as linear forms all but one of
+the \(y_i\), omitting an index of maximal \(v\)-adic size.
+Any such \(m-1\) forms are independent and there are finitely
+many systems. Their product across the places is at most
+\(R^{m(m+1)}/H(y)\).
+If \(H(y)\le R^{2m(m+1)}\), the desired ratio bound follows
+from \(H(y_i/y_l)\le H(y)\) and the coefficient heights.
+In the other case the product is at most \(H(y)^{-1/2}\).
+The subspace theorem puts \(z\) in finitely many fixed proper
+rational subspaces. Consequently there is an extra relation
+\(\sum c_i y_i=0\) with \(c_i\) fixed on each subspace and not
+all equal.
+
+For some \(i_0\), subtract \(c_{i_0}\sum y_i=0\).
+This gives a nonempty relation with fewer than \(m\) terms
+after zero coefficients are removed. Its coefficients have
+height \(O_S(R)\) with a fixed constant possibly depending on
+the subspace. Apply induction to a minimal vanishing subsum
+in this shortened relation. It has at least two indices, and
+gives \(H(u_i/u_l)\ll_{S,m}R^{C}\) for some \(i\ne l\).
+In the original relation merge the two terms into
+\((a_i+a_l u_l/u_i)u_i\). Its coefficient is nonzero by
+minimality and has height \(O_{S,m}(R^{C'})\).
+The merged relation is again minimal, so induction bounds
+all ratios for the remaining units. Multiplication by the
+already bounded ratio recovers those involving the
+omitted unit.
+\end{proof}
+
+For multiplicatively independent \(q,r\), the distinct
+prime-valuation vectors are not proportional. For \(a,b\ge1\)
+this gives
+\begin{equation}\label{eq:height}
+                    \log H(q^{-a}r^b)\gg_{q,r} a+b .
+\end{equation}
+Indeed the linear map \((a,b)\mapsto -a(v_p(q))_p+b(v_p(r))_p\)
+is injective and bounded below on the unit sphere. Height
+dominates half the weighted one-norm of this valuation vector.
+In a minimal relation among terms \(h_i q_i^{-n_i}\) with
+\(1\le |h_i|\le R\), if two classes occur then
+\eqref{eq:height} and Lemma~\ref{lem:minimal} first bound their
+two indices by \(O(\log R)\). Taking the height ratio of any
+other term to one of these bounds every index by
+\(O(\log R)\). The constants depend on the bases and the number
+of terms, uniformly in \(R\). In particular, a Fourier
+relation all of whose indices are deep relative to its
+largest coefficient splits into vanishing sums within the
+multiplicative dependence classes.
+
+\section{The covariance inside one class}
+
+In a multiplicative dependence class there is a common integer
+base \(b\) with \(q_i=b^{h_i}\) for positive integers \(h_i\).
+For instance, take the primitive nonnegative integral vector on
+the common prime-valuation ray. A digit in base \(q_i\) is a
+weighted sum of \(h_i\) consecutive base \(b\) digits.
+For \(k\ge0\) set
+\[
+ w_{i,k}=\frac{b^{\,k\bmod h_i}}{\sigma_{q_i}\sqrt{L_i}}\,
+                  \one_{\{h_i u_i\le k<h_i v_i\}} .
+\]
+Let \(s=x\bmod b^k\) and write \(A_i^{(k)}=A_i\bmod b^k\).
+Conditional on \(s\), the next digit \(U=d_{b,k}(x)\) is uniform.
+The \(i\)-th shifted digit is \(D_{i,k}(U;s)\), where
+\[
+ D_{i,k}(U;s)=
+ \begin{cases}
+ (U+d_{b,k}(A_i)+\one_{\{s\ge b^k-A_i^{(k)}\}})\bmod b ,
+                           &\epsilon_i=1,\\
+ (d_{b,k}(A_i)-U-\one_{\{s>A_i^{(k)}\}})\bmod b ,
+                           &\epsilon_i=-1 .
+ \end{cases}
+\]
+It is uniform for each \(s\). The identity for \(Z_i\) is therefore
+the sum of the martingale differences
+\(w_{i,k}(D_{i,k}(U;s)-\mu_b)\) with respect to the successive
+base \(b\) digits of \(x\). This gives the exact covariance
+within the class
+\begin{equation}\label{eq:covformula}
+ \Gamma_{il}=\sum_k w_{i,k}w_{l,k}
+  \frac{1}{b^k}\sum_{s=0}^{b^k-1}
+  \frac1b\sum_{u=0}^{b-1}
+         (D_{i,k}(u;s)-\mu_b)(D_{l,k}(u;s)-\mu_b).
+\end{equation}
+The inner function of \(s\) is constant on at most three intervals,
+so the formula uses only three lengths and uniform digit averages
+per common position. Different base \(b\) positions are orthogonal.
+
+For completeness, the Gaussian approximation inside this class
+has bounded-Lipschitz error \(O(L_*^{-1/8})\).
+At the start \(j\) of a chunk, a later residue \(x\bmod b^k\)
+is uniform on a single progression of step \(b^j\).
+Its law on each of the three intervals in \eqref{eq:covformula}
+differs from the unconditioned probability by \(O(b^{-(k-j)})\).
+The conditional covariance of a chunk and its ordinary covariance
+therefore differ in entry \(i,l\) by \(O((L_iL_l)^{-1/2})\)
+if the chunk meets their common support, and by zero otherwise.
+
+Use chunks of length \(h=\max(1,\lfloor L_*^{1/4}\rfloor)\).
+For each pair, at most \(O(\min(L_i,L_l)/h+1)\) chunks meet their
+common support. The sum of the covariance errors is thus \(O(h^{-1})\).
+For a coordinate with \(n_i\) active positions in a chunk,
+the conditional third absolute moment of its sum is
+\(O((n_i/L_i)^{3/2})\), by the bounded-increment martingale tail
+bound. The sum of these bounds over chunks and coordinates is
+\(O(\sqrt{h/L_*})\). Independent Gaussian chunks with the
+unconditioned covariance have the same third-moment bound.
+Replace one chunk at a time by its Gaussian, keeping the
+future Gaussian chunks independent of the actual past.
+A bounded Lipschitz test smoothed at scale \(\eta\) has
+second and third derivatives \(O(\eta^{-1})\) and \(O(\eta^{-2})\).
+Conditional Taylor expansion gives total error
+\[
+             O\bigl(\eta+\eta^{-1}h^{-1}
+                          +\eta^{-2}\sqrt{h/L_*}\bigr).
+\]
+With \(\eta=L_*^{-1/8}\) this proves the assertion,
+including singular covariance.
+
+\section{Factorization of the mixed moments}
+
+Let \(F_q(t)=\lfloor q\{t\}\rfloor-\mu_q\) on the circle, and
+\(F_{q,R}\) its Fej\'er convolution at degree \(R\).
+The convolution has mean zero, frequencies \(|k|\le R\),
+and uniformly bounded magnitude. On the discrete grid of
+size \(P=q^{j+1}\), the mean absolute error satisfies
+\begin{equation}\label{eq:fejer}
+  \frac1P\sum_{s\bmod P}\!
+      |F_q(s/P)-F_{q,R}(s/P)|
+        \ll_q \frac{\log(2R)}{R}+\frac1P .
+\end{equation}
+Indeed moving a grid point by a real shift \(v\) changes its
+digit only within distance \(\|v\|_{\R/\Z}\) of a boundary.
+The proportion of such points is \(O_q(\|v\|_{\R/\Z}+P^{-1})\).
+Average this in the Fej\'er kernel, whose first absolute
+moment is \(O(\log(2R)/R)\). Integer shifts and reflection
+permute the discrete grid, so \eqref{eq:fejer} is uniform
+in the offsets of \eqref{eq:vector}.
+
+Fix a moment of total order \(m\).
+In coordinate \(i\) take \(R_i=\max(2,\lfloor L_i^{B_m}\rfloor)\)
+with \(B_m\) sufficiently large. Discard the positions with
+\(j+1\le C_m\log(2R_i)\); this changes the coordinate
+by \(O(\log(2L_i)/\sqrt{L_i})\) deterministically.
+Replace every remaining digit function by its Fej\'er
+convolution. Its individual \(L^m\) error is at most a constant
+times the \(1/m\)-th power of the right side of \eqref{eq:fejer}.
+The triangle inequality on the coordinate sum gives \(o(1)\)
+in \(L^m\) by the choice of \(B_m\). Here the contribution of
+\(P^{-1/m}\) is bounded by summing a geometric series,
+independently of the depth of the observed block.
+The exact coordinates have uniformly bounded moments of every
+fixed order, since each individually has the law of a normalized
+sum of independent bounded digits. H\"older's inequality
+therefore permits both replacements in the mixed moment.
+
+Expand the approximating mixed moment. A term has frequency
+\[
+                   \sum_{\alpha} \frac{k_\alpha}{q_{i(\alpha)}^{n_\alpha}},
+ \qquad
+   0<|k_\alpha|\le R_{i(\alpha)},\qquad
+     n_\alpha>C_m\log(2R_{i(\alpha)}),
+\]
+with signs from the reflections and phase factors from
+the offsets. Take \(C_m\) large enough that every sum here,
+including partial sums, has absolute value less than \(1\).
+The term survives the full residue average exactly when its
+frequency is zero. Partition a zero sum into minimal
+vanishing subsums. If a minimal subsum met two multiplicative
+classes, apply Lemma~\ref{lem:minimal} with \(R\) the largest
+allowed \(R_i\) of its terms. All its exponents would then be
+\(O(\log(2R))\), contrary to the trimming of a term with that
+largest \(R_i\). Thus each surviving sum vanishes inside every
+class. Conversely, every term with zero subtotal in each
+class survives. Its phase factors and coefficients already
+factor by class. The Fej\'er mixed moments are consequently
+the product of their class moments.
+
+Together with the class approximation this proves the
+moment assertion of Theorem~\ref{thm:all}. In detail,
+bounded moments of orders greater than \(m\) give uniform
+integrability of moments of degree \(m\) in each class.
+Along any sequence one can take a subsequence of covariance
+matrices converging to a positive semidefinite limit.
+The moment calculation then identifies all subsequential
+laws with the Gaussian, which is moment-determinate.
+This also proves convergence in bounded-Lipschitz distance
+with the stated uniformity.
+
+\section{A quantitative law for aligned prime valuations}
+
+Let \(Q=\operatorname{lcm}(q_1,\ldots,q_d)\).
+Call the prime valuations aligned when
+\(\gcd(q_i,Q/q_i)=1\) for every \(i\). Equivalently, a prime
+has the same valuation in all bases in which it occurs.
+Examples include \(2,6\), \(6,10,15\), and \(4,12,20\).
+
+\begin{proposition}\label{pr:aligned}
+Under the aligned valuation condition, the bound in
+Theorem~\ref{thm:all} in bounded-Lipschitz distance is
+\(O(L_*^{-1/8})\). The constant is independent of the offsets
+and depths.
+\end{proposition}
+
+\begin{proof}
+Project the uniform variable modulo \(Q^{\max v_i}\) to the
+required residue law. Under the filtration by \(x\bmod Q^j\)
+each next digit in base \(q_i\) is conditionally uniform:
+the factor \(Q/q_i\) is a unit modulo \(q_i\). Applying the
+literal addition or subtraction formula to the new digit
+preserves uniformity. The coordinate increments are thus
+martingale differences for one common filtration.
+
+It suffices to bound the conditional covariance between two
+distinct bases \(q_i=pr,\ q_l=ps\), with \(p=\gcd(q_i,q_l)\).
+The three factors \(p,r,s\) are pairwise coprime. For \(p=1\)
+the current two digits are independent given the past.
+Otherwise take \(k\le j\), condition on \(x\bmod Q^k\),
+on the shared residue \(D=x\bmod p^j\), and on the next
+shared digit \(V=d_{p,j}(x)\).
+Write
+\[
+  x\bmod q_i^j=D+p^j Y_i,\qquad
+  x\bmod q_l^j=D+p^j Y_l .
+\]
+The two \(Y\)'s are independent, each uniform in a single
+progression of step \(r^k\) or \(s^k\) inside its range
+\(0\le Y_i<r^j,\ 0\le Y_l<s^j\). This follows by CRT,
+as each congruence on \(Y_i\) is modulo \(r^k\), and
+likewise on \(Y_l\).
+The residues of the unshifted new digits modulo \(p\) are
+\(r^{-j}(V-Y_i)\) and \(s^{-j}(V-Y_l)\).
+Their remaining choices are conditionally independent
+uniform over the corresponding classes of size \(r\) and \(s\).
+
+For a fixed addition or subtraction carry, the mean of a
+centered shifted digit over such a class is a bounded
+function of the new residue modulo \(p\) whose average over
+all \(p\) residues is zero. The carry changes at a single
+threshold in \(Y_i\) or \(Y_l\). On either side of that
+threshold, successive progression points run through all
+residues modulo \(p\) every \(p\) steps. Thus the respective
+conditional means averaged over the progressions are
+\(O(r^{-(j-k)})\) and \(O(s^{-(j-k)})\). Independence
+bounds the cross entry by \(O((rs)^{-(j-k)})\).
+At least one of \(r,s\) exceeds one. Equal bases keep the
+ordinary covariance, whose conditional error is controlled
+by the same threshold argument as in \eqref{eq:covformula}.
+Upon summing within a chunk, these geometric estimates
+give exactly the covariance and third-moment budgets used
+in the one-class proof. Apply its Gaussian replacement
+with the cross-base blocks set to zero.
+\end{proof}
+
+The decay in the conditional calculation has concrete
+finite examples. For bases \(2,6\) the two unshifted
+digits at level \(j\) have covariance \(1/(4\cdot 3^j)\):
+the longer quotient set \(0,\ldots,3^j-1\) has one extra
+even residue. Orthogonality across different levels
+makes the unnormalized covariance of two length-\(K\)
+sums starting at zero equal to
+\((3/8)(1-3^{-K})\). This tends to a finite constant while
+the variances grow linearly.
+
+\begin{thebibliography}{9}
+\bibitem{Drmota}
+M. Drmota, The joint distribution of \(q\)-additive functions,
+\emph{Acta Arith.} 100 (2001), 17--39.
+\href{https://www.impan.pl/shop/publication/transaction/download/product/83506}{Paper}.
+
+\bibitem{Steiner}
+W. Steiner, On the joint distribution of \(q\)-additive functions
+on polynomial sequences, \emph{Theory Stoch. Process.}
+8 (2002), 336--357.
+\href{https://www.irif.fr/~steiner/joint.pdf}{Paper}.
+
+\bibitem{Schlickewei}
+H. P. Schlickewei, On linear forms with algebraic coefficients
+and diophantine equations, \emph{J. Number Theory}
+9 (1977), 381--392.
+\href{https://doi.org/10.1016/0022-314X(77)90073-7}{DOI}.
+See also J.-H. Evertse, \href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{The \(p\)-adic Subspace Theorem}, Theorem~1.1.
+\end{thebibliography}
+\end{document}

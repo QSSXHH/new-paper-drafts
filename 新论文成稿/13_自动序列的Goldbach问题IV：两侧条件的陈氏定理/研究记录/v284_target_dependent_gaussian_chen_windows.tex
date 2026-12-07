@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ph}{\varphi}
+\title{Target-dependent Gaussian laws for reflected digit blocks}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The digit sums of a uniform base-\(q\) block and its literal
+reflection about a prescribed target have a uniform Gaussian
+approximation on the square-root scale. The covariance is explicit
+in the target digits and may be singular. The sum direction has a
+separate normalization when the number of active digits grows.
+Small characters of both digit sums have subpower additive
+Fourier one-norm. This gives a four-coordinate prime limit on
+an actual short interval and a Chen lower bound for two
+long blocks in distinct bases on an explicit family of targets.
+\end{abstract}
+
+\section{The exact covariance and uniform normal approximation}
+
+Fix \(q\ge2\), let \(K=q^\ell\), and let \(J\) be uniform
+on \(\{0,\ldots,K-1\}\). We always read \(\ell\) digits,
+including leading zeros. Write \(S_q\) for their sum. For
+\(0\le C<K\) set \(J'=(C-J)\bmod K\), with representative
+in \(\{0,\ldots,K-1\}\). Put \(\mu_q=(q-1)/2\) and
+\(\sigma_q^2=(q^2-1)/12\), and define
+\[
+ Z_{\ell,C}=\frac1{\sqrt\ell}
+   \big(S_q(J)-\ell\mu_q,\ S_q(J')-\ell\mu_q\big).
+\]
+Let \(c_0,\ldots,c_{\ell-1}\) be the digits, from low to high,
+of \(K-1-C\). Introduce
+\[
+ p_0=0,\qquad p_{j+1}=(c_j+p_j)/q,\qquad w(s)=s(q-s),
+\qquad
+ m_\ell=\frac1\ell\sum_{j=0}^{\ell-1}
+       \big((1-p_j)w(c_j)+p_jw(c_j+1)\big).
+\]
+
+\begin{theorem}\label{th:bl}
+The exact covariance of \(Z_{\ell,C}\) is
+\[
+ \Sigma_{\ell,C}=
+ \begin{pmatrix}
+  \sigma_q^2&-\sigma_q^2+m_\ell/2\\
+  -\sigma_q^2+m_\ell/2&\sigma_q^2
+ \end{pmatrix}.
+\]
+Uniformly in \(C\),
+\[
+ d_{\rm BL}\bigl({\cal L}(Z_{\ell,C}),\N(0,\Sigma_{\ell,C})\bigr)
+       \ll_q \ell^{-1/8}.
+\]
+Here the bounded Lipschitz distance is the supremum over
+tests of supremum norm and Lipschitz constant at most one.
+\end{theorem}
+
+\begin{proof}
+Take the digits \(U_j\) of \(J\) independent uniform in
+\(\{0,\ldots,q-1\}\). The identity
+\[
+ J'=(K-1)-[(J+(K-1-C))\bmod K]
+\]
+uses the sharp cyclic reflection. In the addition on the right,
+write \(V_j=(U_j+c_j+\kappa_j)\bmod q\),
+\(\kappa_{j+1}=\one_{U_j+c_j+\kappa_j\ge q}\) and
+\(\kappa_0=0\). The \(j\)-th reflected digit is \(q-1-V_j\),
+including at the upper endpoint of the block. Given the
+lower digits, both \(U_j\) and \(V_j\) have the uniform digit
+law. Thus
+\(D_j=(U_j-\mu_q,\ \mu_q-V_j)\) are bounded martingale increments.
+Given \(s=c_j+\kappa_j\), the differences \(U_j-V_j\)
+are \(-s\) with probability \(1-s/q\) and \(q-s\) with
+probability \(s/q\). Their conditional variance is \(w(s)\).
+This gives the conditional covariance in the statement with
+\(m_\ell\) replaced by \(w(s)\). Also the probability of a
+carry is \((c_j+\kappa_j)/q\), which gives the stated recursion
+for \(p_j\). Orthogonality of distinct martingale increments
+now gives the exact covariance.
+
+Partition the \(\ell\) positions into blocks of length
+\(L=\max(1,\lfloor\ell^{1/4}\rfloor)\), with a last block
+possibly shorter. Let \(B_i\) be the block sum of \(D_j/\sqrt\ell\).
+Its conditional mean at the beginning of the block is zero.
+Two distributions of the incoming carry differ in their
+probability of a carry \(u\) steps later by at most \(q^{-u}\).
+Consequently the conditional covariance of \(B_i\) differs
+from its unconditional covariance by \(O_q(\ell^{-1})\),
+uniformly in the start state and block length. The conditional
+third absolute moment is \(O_q((L/\ell)^{3/2})\), for example
+by the tail bound for sums of bounded martingale increments.
+An independent Gaussian vector of the unconditional block
+covariance has the same third moment bound.
+
+Smooth a bounded Lipschitz test at scale \(h\) by a fixed smooth
+probability kernel. The smoothing error is \(O(h)\), and second
+and third derivatives are \(O(h^{-1})\) and \(O(h^{-2})\),
+respectively. Replace one block at a time by its independent
+Gaussian, keeping the future Gaussian blocks independent
+of the actual past and current block. Conditional Taylor
+expansion at the past sum plus the future Gaussian sum
+cancels the first-order term. The covariance and Taylor
+remainders summed over the blocks are
+\(O_q(h^{-1}/L+h^{-2}\sqrt{L/\ell})\).
+The sum of the Gaussian blocks has covariance \(\Sigma_{\ell,C}\).
+Taking \(h=\ell^{-1/8}\) proves the assertion, including
+singular covariances.
+\end{proof}
+
+For coordinate rectangles, including orthants, the same
+estimate with a Lipschitz interpolation of width \(\eta\)
+gives an error \(O_q(\eta+\ell^{-1/8}/\eta)\).
+Both Gaussian marginals have variance \(\sigma_q^2>0\),
+so their boundary-neighborhood estimates are uniform even
+if the joint covariance is singular. In particular the
+rectangle error is \(O_q(\ell^{-1/16})\).
+
+\section{Which targets give two Gaussian directions?}
+
+Let \(M\) count the interior digits \(0<c_j<q-1\) and the
+indices \(j\ge1\) such that \(c_j\in\{0,q-1\}\) and
+\(c_{j-1}\ne c_j\). The covariance eigenvalues in the sum
+and difference directions are
+\begin{equation}\label{eq:eigs}
+ \lambda_+=m_\ell/2,\qquad
+ \lambda_-=2\sigma_q^2-m_\ell/2,\qquad
+              \frac{q-1}{q}M\le\ell m_\ell\ll_q M+1 .
+\end{equation}
+Every interior digit has \(w(c_j+\kappa_j)\ge q-1\).
+An extreme digit preceded by a distinct digit contributes at
+least \((q-1)/q\) in expectation by the carry recursion.
+In a run of zeros the expected contribution is \((q-1)p_j\),
+which decreases geometrically along the run. In a run of
+digits \(q-1\) the contribution is \((q-1)(1-p_j)\)
+with the same decay. This proves the two bounds in \eqref{eq:eigs}.
+For \(q\ge3\), the bound on \(w\) gives
+\(\lambda_-\ge(q^2-4)/24>0\). For \(q=2\), let
+\(e_j=\E w(c_j+\kappa_j)\). The next contribution is
+\(e_j/2\) if the prescribed digit stays, and \(1-e_j/2\)
+if it changes. Hence \(e_{j+1}+e_j/2\le1\), and summing gives
+\(m_\ell\le 2/3+1/(3\ell)\). It follows that
+\(\lambda_-\ge(1-1/\ell)/6\). Thus a uniform positive lower
+bound on \(M/\ell\) is sufficient and, asymptotically,
+necessary for both directions to stay nondegenerate.
+
+The covariance converges along any target family whose empirical
+finite digit-block frequencies converge. Indeed
+\(p_j=\sum_{s=1}^j c_{j-s}q^{-s}\), so retaining the most recent
+\(R\) digits changes \(m_\ell\) by \(O_q(q^{-R}+R/\ell)\).
+The truncated mean is an average of a fixed function of
+\(R+1\) consecutive digits.
+
+Alternating \(c_j=0,q-1\) gives the limiting carry probabilities
+\(q/(q+1),1/(q+1)\) just before these two digits. In that case
+\(m_\ell\to q(q-1)/(q+1)\). For \(C=K-1\), all \(c_j=0\)
+and the sum direction vanishes identically. For \(C=0\),
+all \(c_j=q-1\) and \(\ell m_\ell=q(1-q^{-\ell})\).
+In the latter case \(S_q(J)-S_q((J-1)\bmod K)\) converges
+to the discrete law \(1-(q-1)G\), where
+\(\Pr(G=k)=(1-1/q)q^{-k}\) for \(k\ge0\).
+Indeed for \(J>0\), \(G\) counts the trailing zeros up to the first
+nonzero digit, and \(J=0\) has probability \(q^{-\ell}\).
+
+There is also an anisotropic limit when \(M\to\infty\) along
+any sequence of targets. Normalize the sum and difference
+of the two centered block sums by their own standard deviations
+\(\sqrt{\ell m_\ell}\) and
+\(\sqrt{\ell(4\sigma_q^2-m_\ell)}\), respectively.
+The result converges jointly to \(\N(0,I_2)\).
+To see this, the two martingale coordinates have zero conditional
+cross term because their conditional digit variances agree.
+For \(j<k\) the affine carry recursion gives
+\[
+ \Cov(\kappa_j,\kappa_k)=q^{-(k-j)}\Var(\kappa_j).
+\]
+The interior and extreme cases above imply
+\(\Var(\kappa_j)\ll_q \E w(c_j+\kappa_j)\).
+Also \(w(c_j+\kappa_j)\) is affine in \(\kappa_j\) with
+bounded derivative. Thus the variance of the accumulated
+conditional sum-direction variance is \(O_q(\ell m_\ell)\).
+The difference-direction variance is its complement in
+\(4\ell\sigma_q^2\). By \eqref{eq:eigs}, both normalized
+brackets converge in probability to one, and both maximal
+normalized increments tend to zero. Apply the martingale
+central limit theorem \cite{Brown} in each linear direction.
+
+\section{Small angles and the true finite Fourier norm}
+
+Write \(\e(t)=\exp(2\pi i t)\) and use normalized discrete
+Fourier coefficients on \(\mathbb Z/K\mathbb Z\).
+For
+\[
+ F(j)=\e\big(\lambda S_q(j)+\lambda' S_q((C-j)\bmod K)\big),
+ \qquad \alpha=\max(|\lambda|,|\lambda'|),
+\]
+one has, uniformly in \(C\) and
+\(1\le h\le\ell\),
+\begin{equation}\label{eq:AN}
+     \sum_{k\bmod K}|\widehat F(k)|
+       \le\bigl(C_q(1+h)(1+\alpha q^{h/2})\bigr)^{\lceil\ell/h\rceil}.
+\end{equation}
+In particular, for \(\alpha\le\ell^{-1/4}\), the right side
+is \(\exp(O_q(\ell\log\log\ell/\log\ell))\) upon choosing
+\(h\) of order \(\log_q\ell\) small enough.
+
+To prove \eqref{eq:AN}, partition the digit positions in chunks
+of length \(h\), with a last chunk possibly shorter. On a
+chunk of length \(h'\le h\) use \(Q=q^{h'}\) and fix incoming
+and outgoing addition carries. At \(\lambda=\lambda'=0\) the
+chunk weight is an interval indicator in \(u\in\{0,\ldots,Q-1\}\),
+from the threshold for \(u+c+\kappa\ge Q\).
+Its normalized DFT with frequencies \(k+\xi\),
+\(0\le k<Q\), has one-norm \(O_q(1+h)\) uniformly in the real
+shift \(\xi\), by the geometric sum and spacing modulo \(Q\).
+The two digit-sum phases perturb the weight in supremum norm
+by \(O_q(\alpha h)\). Parseval after modulation and Cauchy--Schwarz
+give a one-norm perturbation \(O_q(\alpha h Q^{1/2})\).
+
+For the exact concatenation, write \(j=u+Qv\) for the first
+chunk and the rest of size \(R\), and write the DFT index
+as \(a+Rb\), \(0\le a<R,0\le b<Q\). Its kernel factors as
+\[
+ \e\big(-(b+a/R)u/Q\big)\e(-av/R).
+\]
+The outgoing carry of the chunk is the incoming carry of
+the rest. For each \(a\) sum first in \(b\) using the shifted
+bound, and then sum the resulting absolute Fourier coefficients
+of the rest. The two possible carries cost a factor of at most
+two per chunk. This proves \eqref{eq:AN} without declaring
+independent the actual carries where chunks meet.
+
+\section{Two long blocks in a physical Chen interval}
+
+Set \(X=N\) even, \(H=X^{.986}\), and let \(J_0\) be an
+actual interval in a fixed bulk of length \(\asymp H\).
+For \(i=2,3\) take powers \(P_i,K_i=q_i^{\ell_i}\) of
+\(q_2=2,q_3=3\), with exponents
+\[
+ P_2\asymp X^{.16},\quad K_2\asymp X^{.10},
+ \qquad
+ P_3\asymp X^{.39},\quad K_3\asymp X^{.16}.
+\]
+At cut \(P_i\) fix an actual borrow branch \(b_i\in\{0,1\}\)
+and a half-open strip \(I_i\) of length \(\gg P_i\) inside it.
+For \(x\bmod P_i\in I_i\), write
+\(j_i=\lfloor x/P_i\rfloor\bmod K_i\) and
+\(C_i=(\lfloor N/P_i\rfloor-b_i)\bmod K_i\).
+The actual reflected block of \(N-x\) is
+\(j_i'=(C_i-j_i)\bmod K_i\). Use \(Z_i(x)\) for the two
+centered block sums divided by \(\sqrt{\ell_i}\).
+Keep a fixed strict guard \(x\equiv a\bmod W\),
+\(6\mid W\), \((a(N-a),W)=1\).
+
+\begin{theorem}\label{th:chen}
+Let the prime be uniform among primes in \(J_0\) in the strict
+class and both true borrow strips. The law of
+\((Z_2(p),Z_3(p))\) approaches, uniformly in the targets
+and the declared strips,
+\[
+                  \N(0,\Sigma_{\ell_2,C_2})
+                     \otimes\N(0,\Sigma_{\ell_3,C_3})
+\]
+in bounded Lipschitz distance. If both blocks have
+\(M_i\ge c_0\ell_i\) for fixed \(c_0>0\), then every fixed
+nonempty open rectangle in \(\R^4\) contains the four normalized
+statistics of \(\gg H/(\ph(W)\log^2 X)\) genuine \(p+P_2\)
+representations in the same interval and strict class.
+\end{theorem}
+
+\begin{proof}
+We give the signed comparison for a fixed \(G\in C_c^\infty(\R^4)\)
+and for \(G=1\).
+The exact word mean is the mean of \(G\) on two independent
+uniform word indices with the respective literal reflections.
+In the Fourier integral of \(G\) cut test frequencies at
+\((\min_i\ell_i)^{1/4}\). The tail is \(O_A((\log X)^{-A})\)
+for each fixed \(A\). Such a tail can be discarded before
+expanding the progressions. For a true short interval the
+sum of all absolute divisor weights is \(O(H(\log X)^B)\)
+for some fixed \(B\), by summing
+\(O(H/d+1)\) over \(d\le X^{.477}\) with divisor weights.
+All remaining word angles satisfy the bound in \eqref{eq:AN},
+so the finite Fourier norms are \(X^{o(1)}\).
+
+For the passage to the actual position let \(S_i=P_iK_i\).
+Smooth only the strip \(I_i\) at width \(P_iX^{-\epsilon}\),
+with \(\epsilon=.002\). A single word character lifted from the
+index to the position has coefficient
+\[
+ \widehat F(k\bmod K_i)\,
+   \frac1{P_i}\int_0^{P_i}\one_{I_i}^{\,\mathrm{sm}}(u)
+                                   \e(-ku/S_i)\,du .
+\]
+Here the smooth function can be supported inside \([0,P_i)\)
+by first shrinking the strip a fixed multiple of the smoothing
+width. On each residue progression \(k=a+K_i m\), geometric
+decay of the interval transform and rapid decay of the smooth
+kernel give an absolute sum \(O(\log X)\) over \(m\).
+The terms past \(|k|>K_iX^{2\epsilon}\) are uniformly power-small
+of any prescribed order. The smoothing changes \(O(H X^{-\epsilon})\)
+bulk integer positions in the true interval. They can be charged
+only to divisors of \(N-n\), with a pointwise \(X^{o(1)}\) factor.
+
+In the retained product every nonzero frequency from the binary
+block has size at least \(1/S_2\), and the largest ternary
+frequency is \(O(X^{-.386})=o(1/S_2)\). Hence such a binary
+term dominates any ternary term. If the binary term vanishes a
+nonzero ternary term has size at least \(1/S_3\).
+Thus all nonzero frequencies have exponents in a fixed compact
+subinterval of \((.0792,.9368)\).
+The exact zero frequency has both indices zero. Its coefficient
+before the strip perturbation is
+\[
+       \prod_i \frac{|I_i|}{P_i}\ \E G(Z_{\ell_2,C_2},Z_{\ell_3,C_3}),
+\]
+with the independent finite-word variables in the expectation.
+This also holds for \(G=1\).
+On the switches the actual windows and masks reflect by
+\(n\mapsto N-n\); this negates frequencies and preserves all bounds.
+The localized three-arm estimate \cite[Theorem 1]{Local}
+at \(r=.986,\delta=.0044\) gives a power saving for every
+nonzero frequency under the genuine sieve weights.
+An interval longer than \(H\) is partitioned into a fixed
+number of actual intervals of length at most \(H\).
+The zero coefficient uses the exact ordinary short-interval
+model with levels \(X^{.477}\) and \(Y=X^{.310}\)
+as in \cite[Section 4]{Factorable}.
+
+On the prime arm divide by its \(G=1\) count.
+The uniform finite-word Gaussian approximation in
+Theorem~\ref{th:bl} now implies the stated law.
+More explicitly, compact smooth cutoffs prove uniform tightness
+since both Gaussian pairs have fixed diagonal variances.
+On each compact set a finite net of smooth tests approximates
+the bounded Lipschitz class, so the result is uniform over all
+such tests. For the Chen conclusion choose a fixed nonnegative
+smooth minorant of the desired rectangle, positive on
+an open subset. By \eqref{eq:eigs} the corresponding Gaussian
+expectations are uniformly positive when \(M_i\ge c_0\ell_i\).
+The exact finite-word mean has the same lower bound eventually.
+Apply the positive Chen bracket of \cite[Section 4]{Factorable}
+with that scalar mean, its marked original weight and both
+real switched masks. The repetition and sieve errors are
+power-small relative to \(H\) or save any fixed logarithm, as
+in the comparison above. This proves the lower count.
+\end{proof}
+
+There is a corresponding sparse-activity statement on the same
+physical intervals. If each \(M_i\to\infty\), take the sum and
+difference directions of the two pairs with their own standard
+deviations as in Section~2. Under the prime law these four
+coordinates converge jointly to four independent standard Gaussians.
+For each fixed four-dimensional characteristic function its word
+angles tend to zero, at a rate that can depend on the targets.
+Choose \(h\le\ell_i\) tending to infinity slowly enough that
+\(\alpha q_i^{h/2}\le1\) in \eqref{eq:AN}. The Fourier cost is
+still \(X^{o(1)}\). The same comparison to independent finite words
+and the anisotropic limit of Section~2 give convergence of the
+characteristic functions. If, in addition, each
+\(M_i\gg\ell_i^\rho\) for some fixed \(0<\rho\le1\), the Chen
+lower bound also holds on each fixed nonempty open rectangle
+in these separately normalized coordinates. In the smooth
+test argument use real test-frequency cutoff
+\((\min_i\ell_i)^{\rho/4}\). This gives small angles with a
+uniform power of \(1/\ell_i\) and a tail saving any logarithm
+as before.
+
+To obtain a concrete infinite family with nondegenerate limits,
+choose the four power scales with respect to a large reference
+\(T\) and then choose \(N\in[T,2T]\). For each base let \(C_i\)
+be the digitwise complement of the alternating word
+\(0,q_i-1,0,q_i-1,\ldots\) of the declared length.
+Impose
+\[
+         N\equiv P_i((C_i+1)\bmod K_i)\pmod {P_iK_i}.
+\]
+The moduli are coprime and their product is \(\asymp T^{.81}\),
+so this interval contains such an \(N\). It is a multiple of
+six and has \(N\bmod P_i=0\). Choose the thick actual
+branch \([1,P_i)\) and \(W=6,a=1\).
+Thus both covariances converge to the strictly positive
+alternating covariance, and the Chen theorem applies in any
+of the specified physical intervals, for instance to a single
+rectangle requiring all four standardized digit sums to be positive.
+The same CRT construction can use only the first
+\(\lfloor\ell_i^\rho\rfloor\) alternating digits followed by zeros,
+which gives the stated sparse regime for \(0<\rho<1\).
+
+\paragraph{Comparison.}
+Spiegelhofer and Wallner \cite[Theorem 1.2]{SW} give a local
+limit for the one-dimensional binary difference under a
+fixed increment as the number of its one-runs grows.
+Drmota and Krattenthaler \cite{DK} study digit sums of
+several fixed positive multiples of an integer.
+The finite cyclic reflection here keeps the two marginals,
+an exact covariance for each moving target, and the actual
+carry in the short prime and Chen windows.
+
+\begin{thebibliography}{9}
+\bibitem{Brown}
+B. M. Brown, \emph{Martingale central limit theorems},
+Ann. Math. Statist. \textbf{42} (1971), 59--66.
+\href{https://doi.org/10.1214/aoms/1177693494}{DOI}.
+\bibitem{SW}
+L. Spiegelhofer and M. Wallner, \emph{The binary digits of \(n+t\)},
+\href{https://arxiv.org/abs/2005.07167}{arXiv:2005.07167}.
+\bibitem{DK}
+M. Drmota and C. Krattenthaler, \emph{A joint central limit
+theorem for the sum-of-digits function, and asymptotic
+divisibility of Catalan-like sequences},
+\href{https://www.mat.univie.ac.at/~kratt/artikel/clt.html}{author page}.
+\bibitem{Local}
+Z. Shen, \emph{Localized Chen estimates for words at separated
+depths}, Article IV research record v283.
+\bibitem{Factorable}
+Z. Shen, \emph{Chen representations with binary and ternary words
+at comparable depths}, Article IV research record v282.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,540 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf1}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Sparse-target parity and exact counts in Chen's sieve}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate two angular neighborhoods for the adjacent binary \(11\)
+counts on the two summands of a Chen representation.
+On targets with few runs, the true borrow path reduces the joint
+parity of those counts to a disjoint sum of literal word cylinders.
+This transfers the neighborhood of the parity frequency on the
+prime arm and both ordered switches at level \(N^{.477}\).
+It permits either prescribed sum parity while both counts are
+within a fixed distance of any central pair on a block of
+\(.940\log_2N+O(1)\) digits.
+For arbitrary targets we bound the unit-character spectrum of any
+middle-word selector by the inverse square root of its low cut.
+Square-coset averaging then gives exact prescribed central counts on
+a block of \(.016\log_2N+O(1)\) digits, in windows of length
+\(\asymp N^{.986}\) with a fixed strict congruence.
+\end{abstract}
+
+\section{The physical arms and the true word}
+
+Put \(X=N\), with \(N\) even, and \(L=\log X\).
+Write \(\e(t)=\exp(2\pi i t)\).
+Fix \(0<c<1/2\), a modulus \(W\) divisible by \(6\), and a
+class \(b_0\bmod W\) with \((b_0(N-b_0),W)=1\).
+Take any interval \(J\subset[cX,(1-c)X]\) of length
+\(\asymp H=X^r\), where \(.977<r\le1\).
+The sieve has \(D=X^{.477}\), \(z=X^{2/21}\), \(Y=X^{.310}\).
+Its three input sequences \(f\) are the prime indicator and the
+indicators of the ordered products \(n=p_1p_2p_3<X\) with
+\[
+ {\cal R}_2:\ z\le p_1<Y\le p_2\le p_3,\qquad
+ {\cal R}'_2:\ Y\le p_1\le p_2\le p_3.
+\]
+The physical intervals are \(J_f=J,N-J,N-J\), and the
+strict classes are \(b_f=b_0,N-b_0,N-b_0\bmod W\).
+For a weight \(w\) on the prime variable, write
+\(w_f(n)=w(n)\) on the first arm and \(w(N-n)\) on either switch.
+We use the signed weights \(\lambda(d)\) of
+\cite[Section~2]{Waves}, on squarefree \(d\le D\) coprime to \(WN\).
+These are \((D,Y)\)-factorable on the prime arm and
+\((D,1)\)-factorable on the switches, including fixed finite sums.
+Joint divisor-bounded coefficients on the two factors are allowed.
+Denote the resulting sum on arm \(f\) by
+\[
+ {\cal T}_f(w)=
+      \sum_d\lambda(d)
+      \sum_{\substack{n\in J_f,\ n\equiv N\ (d)\\n\equiv b_f\ (W)}}
+                                         f(n)w_f(n).
+\]
+
+For \(0<\delta<(r-.977)/2\) the signed wave estimate of
+\cite[Proposition~2.1]{Waves} is
+\({\cal T}_f(\e(\theta\,\cdot))=O(HX^{-\delta+o(1)})\) when
+\(-\log|\theta|/\log X\) lies in a fixed compact subset of
+\begin{equation}\label{eq:band}
+ {\cal L}_{r,\delta}=(18\delta,2r-1-8\delta)
+                    \ \cup\ (.954+2\delta,2r-1-2\delta).
+\end{equation}
+A component with reversed endpoints is omitted.
+The ordinary input is \cite[Proposition~3.1]{Waves}.
+For later use let \(\nu_N\) count the \(z\)-rough Chen
+representations in the fixed interval and class, with \(p\nmid N\),
+divided by
+\[
+ B_N=\frac{V_N(z)}{\ph(W)}\int_J\frac{\dd t}{\log t},
+ \qquad V_N(z)=\prod_{\substack{p<z,\ p\ {\rm prime}\\p\nmid WN}}
+                          \left(1-\frac1{p-1}\right).
+\]
+Thus \(B_N\gg H/(\ph(W)L^2)\).
+For a nonnegative bounded weight with model mean
+\(\mu\gg L^{-A_0}\), the three comparisons
+\({\cal T}_f(w-\mu)=o(H\mu/L^2)\) give
+\begin{equation}\label{eq:positive}
+             c_1\mu\le \int w\,\dd\nu_N\le C_1\mu .
+\end{equation}
+The lower bound is the positive original Chen bracket
+and the upper bound is the upper sieve on the \(z\)-sifted prime
+superset. Both use the same interval and class.
+These are the nonnegative weight comparisons of
+\cite[Section~1]{Previous}.
+
+Put \(T=2^u\), \(K=2^m\), \(P=TK\). For an integer \(x\)
+the two words are \(v=\lfloor x/T\rfloor\bmod K\) and
+\(v'=\lfloor(N-x)/T\rfloor\bmod K\).
+Write \(C=\lfloor N/T\rfloor\bmod K\).
+The physical lower residue \(x\bmod T\) determines the borrow
+\(b=\one_{x\bmod T>N\bmod T}\), so
+\begin{equation}\label{eq:borrow}
+                   v'=C-b-v\bmod K .
+\end{equation}
+Let \(R_m(v)\) count all internal adjacent \(11\)'s in the
+\(m\)-bit word \(v\). Denote the pair of counts on the actual
+summands by \(\mathbf S(x)=(R_m(v),R_m(v'))\).
+The two real borrow strips each have integer endpoints.
+No upper endpoint bits of either word are prescribed.
+The integer local limit \cite[Theorem~1]{Local} applies
+when \(x\) is uniform modulo \(P\), since \(v\) is independent
+of the incoming borrow. It also applies conditional on any
+fixed class modulo \(2^s\) if \(2^s\mid T\).
+
+\section{Parity on the actual borrow records}
+
+For \(C_0\in\Z/K\Z\), let \(B(C_0)\) be the number of
+constant runs in its \(m\)-bit word. All word norms below
+are finite Fourier one-norms on \(\Z/K\Z\).
+
+\begin{lemma}[Parity on literal cylinders]\label{lem:parity}
+The function
+\[
+   \sigma_{C_0}(v)=(-1)^{R_m(v)+R_m(C_0-v\bmod K)}
+\]
+has Fourier one-norm at most \(\exp(O(B(C_0)\log(m+1)))\).
+It is a signed sum of disjoint cylinders in the actual bits
+of \(v\), each given by at most \(3B(C_0)\) fixed
+contiguous words.
+\end{lemma}
+
+\begin{proof}
+Read the target and the two words from low to high.
+At a target bit \(d\) with entering borrow \(\gamma\), the
+output is \((d-x-\gamma)\bmod2\).
+For a constant run of \(d\)'s the borrow \(1-d\) is
+absorbing and the two bits are complementary.
+From \(\gamma=d\) the bits agree and the next borrow is \(x\).
+In this case the wrong borrow persists exactly while \(x=d\).
+Record the first bit \(x=1-d\) in the run, or record that it
+never occurs. This fixes the wrong-borrow prefix and the
+trigger bit when present. The trigger's two bits still agree.
+All subsequent bits in the run are complementary.
+For an already absorbing entry, the whole run is complementary.
+The record determines the outgoing borrow and hence the next
+run's actual entry.
+
+Inside a piece where the bits agree, the contribution to the
+parity of the sum of counts is zero. Inside a complementary
+piece of length \(\ell\), it is \(\ell-1+x_{\rm first}+x_{\rm last}\)
+modulo two. This follows from
+\(xy+(1-x)(1-y)\equiv 1+x+y\bmod2\).
+Condition on the two endpoints of each nonempty complementary
+piece. Those of the agreement piece are already fixed by the
+record. The adjacent pairs across pieces and runs therefore
+have fixed rewards too. Thus the sign is constant on the
+resulting cylinder, and each word determines exactly one record
+and one choice of the endpoints.
+For each run we used at most one fixed prefix and two fixed
+one-bit endpoints. Repeated or empty constraints can be dropped.
+
+Writing \(\ell_i\) for the run lengths, there are at most
+\(4^{B(C_0)}\prod_i(\ell_i+1)\) cylinders.
+A fixed contiguous word indicator has Fourier one-norm
+\(O(m+1)\). In its individual binary period it is a single
+interval, and the nonzero geometric coefficients are bounded
+by a constant times the reciprocal distance of the frequency
+index to zero. Extending to the full \(K\)-period preserves
+the norm. Multiply these bounds within a cylinder and sum
+over the records to obtain the lemma.
+\end{proof}
+
+Put \(\boldsymbol\pi=(1/2,1/2)\in\T^2\), and, for
+\(\boldsymbol t\in\T^2\), write
+\[
+ {\cal F}_{\boldsymbol t}(x)=\e(\boldsymbol t\cdot\mathbf S(x)),
+ \qquad \mu_{\boldsymbol t}=\E_{x\bmod P}{\cal F}_{\boldsymbol t}(x).
+\]
+Distances in the angle coordinates are taken modulo one.
+
+\begin{theorem}[The two angular neighborhoods]\label{th:near}
+Suppose \(T\asymp X^a\), \(P\asymp X^b\), with
+\(0<a<b\) fixed and \([a,b]\) compactly contained in
+\({\cal L}_{r,\delta}\). Assume \(B(C)\log(m+1)=o(L)\).
+There are fixed \(\eta,\omega>0\) for which
+\begin{equation}\label{eq:transfer}
+ {\cal T}_f({\cal F}_{\boldsymbol t}-\mu_{\boldsymbol t})
+                           =O(H X^{-\omega})
+\end{equation}
+uniformly over either true angular box
+\(\|\boldsymbol t\|_\infty\le\eta\) or
+\(\|\boldsymbol t-\boldsymbol\pi\|_\infty\le\eta\).
+This applies on all three arms with the original sieve weights.
+\end{theorem}
+
+\begin{proof}
+Subtracting one from an \(m\)-bit word replaces its final string
+of zeros by ones and the next one by zero, in the usual
+most-significant-first notation. The number of runs changes by
+at most two, including wraparound from the all-zero word.
+Consequently both \(C\) and \(C-1\bmod K\) have
+\(B(C_b)\log(m+1)=o(L)\), where \(C_b=C-b\bmod K\).
+
+For a fixed true lower branch \(b\), the phase in the word
+variable is
+\[
+          \e\bigl(t_1 R_m(v)+t_2 R_m(C_b-v)\bigr).
+\]
+For small \(t_i\), apply the fixed-memory Fourier estimate
+\cite[Lemma~4]{Previous} to each scalar factor.
+The map \(v\mapsto C_b-v\) permutes Fourier magnitudes.
+For \(\boldsymbol t=\boldsymbol\pi+\boldsymbol s\), multiply
+the same two small-angle factors by \(\sigma_{C_b}(v)\).
+Lemma~\ref{lem:parity} and convolution give in both boxes the
+word one-norm bound
+\[
+    \exp\bigl(O(B(C)\log(m+1)+\log(m+1)+m\sqrt\eta)\bigr).
+\]
+Choose \(\eta\) small, so that this is at most \(X^{\delta/3}\)
+for all sufficiently large \(X\).
+
+To lift the word phase \(G_b\), paste it on the actual
+integer-endpoint strip \(I_b\subset[0,T)\) in every word cell,
+and extend it constantly on the unit intervals after integers.
+The resulting continuous coefficient at \(k/P\) is
+\[
+ \widehat G_b(k\bmod K)\,T^{-1}\int_{I_b}\e(-ky/P)\,\dd y .
+\]
+The integral factor is \(O(\min(1,K/|k|))\) for \(k\ne0\).
+Choose \(\epsilon>0\) with \([a-\epsilon,b]\) still compactly
+in the band. Keep Fej\'er degree \(\lfloor K X^\epsilon\rfloor\).
+The harmonic sum within each word residue class is \(O(L)\).
+The total Fourier one-norm is at most \(X^{\delta/2}\)
+for large \(X\). Each nonzero frequency is in the allowed band.
+
+The mean remains exact, using discrete sampling since the degree
+is below \(P\). The discrete squared-error bound is
+\(O(K(\log(2KX^\epsilon)/(KX^\epsilon)+P^{-1}))\).
+Indeed the physical cuts of the two glued word functions
+are among \(T\Z\) and \(N+1-T\Z\). The bound follows by
+averaging the change at those cuts in the Fej\'er kernel.
+Cover the actual intervals by complete individual periods up
+to one extra period, using \(P\ll H\).
+Shiu's short-interval divisor moment \cite{Shiu} and Cauchy--Schwarz
+give smoothing cost \(HX^{-\epsilon/2+o(1)}\).
+The signed wave estimate now pays the retained one-norm
+with a power saving. On the switches reflection negates
+the physical frequencies and keeps the exact \(N-J\) cutoffs.
+\end{proof}
+
+\begin{corollary}[Long-window counts with prescribed sum parity]\label{cor:par}
+Take \(r=.986\) and the block from
+\(.020\log_2X+O(1)\) to \(.960\log_2X+O(1)\).
+Suppose \(B(C)\log(m+1)=o(L)\).
+For every prescribed central pair \(\mathbf k\), within
+\(M\sqrt m\) of \(((m-1)/4,(m-1)/4)\), and either
+\(e_0\in\{0,1\}\), there are \(\gg_M H/(\ph(W)L^3)\)
+true Chen representations satisfying
+\[
+        \|\mathbf S(p)-\mathbf k\|_\infty\le C_M,\qquad
+        S_1(p)+S_2(p)\equiv e_0\pmod2 .
+\]
+Here \(C_M\) is fixed independently of the target and pair.
+\end{corollary}
+
+\begin{proof}
+Use \(\delta=.001\), with first band \((.018,.964)\), in
+Theorem~\ref{th:near}.
+Let \(s(y)=\sin(\pi y)/(\pi y)\), with \(s(0)=1\), and put
+\[
+       U(y)=s(y)^4,\qquad V(y)=s(y)^2+s(y-1/2)^2 .
+\]
+These are the nonnegative bandlimited weights of
+\cite[Corollary~6]{Previous}.
+They have bounded Fourier one-norm, with supports in
+\([-2,2]\), and \(U/V\ll(1+|y|)^{-2}\).
+Use their coordinate products at
+\(y_i=(S_i-k_i)/C_*\) for \(C_*\) fixed and large.
+Their spectra in raw angular variables lie in the
+\(\eta\)-box around zero.
+Multiply each by the desired parity indicator
+\((1+(-1)^{e_0}{\cal F}_{\boldsymbol\pi})/2\).
+The additional Fourier integral is in the \(\eta\)-box
+around \(\boldsymbol\pi\), so the three discrepancies
+are power-small by \eqref{eq:transfer}.
+
+The true periodic model has mass \(\gg_M 1/m\) at
+\(\mathbf k\) and at \(\mathbf k+(1,0)\), by
+\cite[Theorem~1]{Local}. One of these sites has the desired
+parity, and both weights are positive there for \(C_*>2\).
+The global site upper bound \(O(1/m)\) and the summable
+tails of \(V\) give upper mass \(O(1/m)\) for the broader weight.
+Apply \eqref{eq:positive} to the two positive weights separately.
+A sufficiently small positive multiple of the broader weight
+can be subtracted from the narrower one while leaving integral
+\(\gg 1/m\) in \(\nu_N\).
+This difference lies below the desired box-and-parity indicator
+once the box radius is a sufficiently large constant times \(C_*\),
+since \(U/V\) tends to zero and each \(U\le1\).
+Multiplication by \(B_N\) proves the result.
+\end{proof}
+
+The exact-value remainder can also be isolated in this sparse scope.
+Let \(\Omega_\eta\) be the remainder of \(\T^2\) after removal
+of the two boxes in Theorem~\ref{th:near}. Put
+\(M_{\mathbf k}=\one_{\mathbf S=\mathbf k}\) and
+\(\mu_{\mathbf k}=\E_{x\bmod P}M_{\mathbf k}(x)\).
+Then for some fixed \(\omega_0>0\) one has on each true arm
+\begin{equation}\label{eq:reduction}
+ {\cal T}_f(M_{\mathbf k}-\mu_{\mathbf k})
+  =\int_{\Omega_\eta}\e(-\boldsymbol t\cdot\mathbf k)
+                   {\cal T}_f({\cal F}_{\boldsymbol t})
+                         \,\dd\boldsymbol t+O(HX^{-\omega_0}).
+\end{equation}
+Indeed Fourier inversion and Theorem~\ref{th:near} account for
+the two boxes. The characteristic-function bound in
+\cite[Section~2]{Local} makes \(\mu_{\boldsymbol t}\)
+exponentially small in \(m\) on \(\Omega_\eta\).
+Thus in this range the subtraction of
+\(\mu_{\boldsymbol t}{\cal T}_f(1)\) costs a power saving.
+By \eqref{eq:positive}, a uniform \(o(H/L^3)\) bound for the
+integral in \eqref{eq:reduction} at each allowed signed weight
+would give exact prescribed central counts on the long block.
+The integral retains the actual ordered switches, with
+their independent physical clipping and modulus signs.
+
+\section{Exact scores by unit-character averaging}
+
+There is an unconditional longer exact block at the same short
+physical scale, using a different part of the arithmetic.
+On \(U_P=(\Z/P)^\times\) use the multiplicative coefficients
+\(\widehat w_\times(\chi)=\E_{x\in U_P}w(x)\overline{\chi(x)}\).
+
+\begin{lemma}[Character bound for arbitrary middle-word selectors]
+\label{lem:gauss}
+Let \(0\le w(x)\le1\) be any function of
+\(v(x),v(N-x)\) on the physical \(P=TK\) period.
+For every nonprincipal unit character,
+\[
+                     |\widehat w_\times(\chi)|
+                              \ll T^{-1/2}\log(2P).
+\]
+The same bound holds for the reflected weight.
+\end{lemma}
+
+\begin{proof}
+On each true strip \(I_b\) of lower residues, write \(w=G_b(v)\).
+Its normalized additive coefficients are
+\[
+ \widehat w(k)=\sum_b\widehat G_b(k\bmod K)
+                         T^{-1}\sum_{y\in I_b}\e(-ky/P).
+\]
+The last factor is \(O(\min(1,K/|k|_P))\) for nonzero \(k\),
+where \(|k|_P\) is the distance to \(P\Z\).
+Suppose \(\chi\) has primitive conductor \(P'=P/d\).
+Its normalized additive transform on \(\Z/P\Z\) is supported
+on \(k=dj\) with \(j\) odd and has modulus \(P'^{-1/2}\) there.
+To see this, complete the lifts to \(P'\).
+For a primitive power-of-two character, the transform vanishes
+at even \(j\) by the nontrivial action of \(1+P'/2\).
+The odd transforms have equal modulus and Parseval gives
+the stated value.
+
+If \(d\le K\), then \(d\mid K\). The retained frequencies occupy
+at most \(K/d\) residues modulo \(K\).
+Within each residue the geometric factors cost \(O(\log(2P))\),
+and Cauchy--Schwarz bounds the word coefficient sum by
+\(\sqrt{K/d}\), since \(|G_b|\le1\).
+Multiplication by \(P'^{-1/2}\) gives \(T^{-1/2}\).
+If \(d>K\), only word residue zero occurs.
+The total geometric cost is \(O(K\log(2P)/d)\),
+so multiplication by \(P'^{-1/2}\) gives at most
+\(T^{-1/2}\log(2P)\).
+Conversion from the full additive average to the unit average
+costs a factor two. Reflection simply gives another true
+two-word selector of the same form.
+\end{proof}
+
+\begin{theorem}[Exact middle words with a fixed strict guard]
+\label{th:squares}
+Put \(\kappa=r-.977\).
+Let \(T\asymp X^a\) with \(a>0\), and suppose
+\(P=TK\le X^{2\kappa-\epsilon_0}\) for fixed \(\epsilon_0>0\).
+Let \(w\) be any selector as in Lemma~\ref{lem:gauss},
+and let \(\mu_*\) be its mean in its \(P\)-period subject to
+the \(2\)-part of the strict class \(b_0\bmod W\).
+Then on all three true arms,
+\[
+ |{\cal T}_f(w-\mu_*)|\ll H X^{o(1)}
+          \left(X^{-\kappa}+T^{-1/2}
+                  +\sqrt P\,X^{-\kappa}+X^{-1/5}\right)^{1/2}.
+\]
+Each mean \(\mu_*\gg L^{-A_0}\) yields \eqref{eq:positive}.
+\end{theorem}
+
+\begin{proof}
+Write \(W=w_2 W_o\), with \(w_2\) a power of two and \(W_o\)
+odd. For large \(X\), \(w_2\mid T\).
+Let \(\mathcal P=\lcm(P,W)=PW_o\) and extend
+\[
+ G(x)=\one_{x\equiv b_0\ (W)}(w(x)-\mu_*)
+\]
+by zero off the units modulo \(\mathcal P\).
+The strict class is itself a unit class and \(G\) has mean zero.
+If the binary component of a unit character modulo \(\mathcal P\)
+descends to \(w_2\), it is constant on the guard and its
+pairing with \(G\) vanishes exactly.
+Otherwise expand the binary guard in the fixed characters
+modulo \(w_2\). The constant term from subtracting \(\mu_*\)
+pairs to zero in each component, and all the remaining
+binary characters are nonprincipal modulo \(P\).
+Lemma~\ref{lem:gauss} bounds them by
+\(O(T^{-1/2}\log(2P))\).
+The odd component only tests a fixed class modulo \(W_o\)
+and introduces a bounded factor.
+This proves the bound on the maximum unit coefficient of \(G\).
+On the switched variable the strict class is \(N-b_0\bmod W\),
+and the conditional mean is again \(\mu_*\) by reflection.
+The same argument applies to \(G(N-x)\).
+
+Apply the square-coset estimate of
+\cite[Theorem~1]{Composite} to this centred function of
+period \(\mathcal P\). Its sum with the guard absorbed in
+\(G\) is exactly the original sum with \(w-\mu_*\) and the
+strict guard still imposed. The radical is fixed, and the
+original moduli are coprime to it.
+Here is the check that the proof of that theorem has the
+same budget for the present \(r\), with its genuine cutoffs.
+Its Type II boxes have \(AB\asymp X\),
+\(X^{.310}\ll A\ll X^{1/2}\), \(U=H/B\),
+\(D_o=\min(D,UX^{-\kappa})\) and \(I_0=D/D_o\).
+The marked prime-arm boxes have \(A\gg X^{1/3-\epsilon_1}\).
+The surplus in the lower cap \(D_o\ge Y\) is
+\(r-2/3-\kappa-.310=1/3000\) before taking small
+\(\epsilon_1\). The true row has length cap at least
+\(HD_o/(AD^2)\gg X^\kappa\).
+After Cauchy the full periods contribute the maximum unit
+coefficient, since the \(a\)-dyad has length much greater
+than \(\mathcal P\).
+For an outer dyad of length \(O\ge\mathcal P\), the
+square-coset remainder has relative squared cost
+\[
+          A O I_0^2\sqrt{\mathcal P}/H
+                         \ll X^{-\kappa}\sqrt{\mathcal P}.
+\]
+The capped case uses \(A\le X^{1/2}\) and \(O\le D\).
+The uncapped case uses \(D^2 X^{1+\kappa}/H^2=X^{-\kappa}\).
+For \(O<\mathcal P\) the relative cost
+\(A I_0^2\mathcal P^2/H\) is bounded in the two cases by
+constants times \(X^{3r-3.408}\) and \(X^{3r-3.218}\),
+respectively, from \(\mathcal P\ll_W X^{2\kappa}\).
+They both save \(X^{-1/5}\) for \(r\le1\).
+The diagonal cost is \(X^{-\kappa+o(1)}\) and the
+Type I completion stays
+\(X^{o(1)}\sqrt{\mathcal P}\,(X^{.977}+\mathcal P)\).
+These are all the period and window constraints of the
+composite-row proof. They give the stated estimate, with
+\(\mathcal P\asymp_W P\).
+\end{proof}
+
+\begin{corollary}[Exact scores on a longer block]\label{cor:exact}
+For \(r=.986\), take \(u=\lceil .001\log_2X\rceil\)
+and \(m=\lfloor .016\log_2X\rfloor\).
+For every sufficiently large even \(N\), any prescribed central
+pair of exact adjacent \(11\) counts on this block occurs in
+\(\gg_M H/(\ph(W)L^3)\) true Chen representations in a
+fixed strict class. Any prescribed residue pair modulo
+\(d_0\le C_0\sqrt m\) occurs in
+\(\gg_{C_0}H/(\ph(W)L^2 d_0^2)\) such representations.
+\end{corollary}
+
+\begin{proof}
+Now \(\kappa=.009\) and \(P\asymp X^{.017}\), so the
+period condition has a fixed power margin.
+The conditional guard restricts only the lower residue.
+The upper binary word remains uniform independently
+of its initial borrow. The local limit
+\cite[Theorem~1]{Local} gives mass \(\asymp_M 1/m\)
+at each central site. Summing over the central sites in the
+two prescribed residues gives mass \(\gg_{C_0}d_0^{-2}\).
+Apply Theorem~\ref{th:squares} and \eqref{eq:positive}.
+\end{proof}
+
+The maximum unit coefficient bound in Lemma~\ref{lem:gauss}
+also holds at the long period \(P\asymp X^{.960}\).
+At that period the incomplete-row term of
+Theorem~\ref{th:squares} no longer gives a saving.
+The parity treatment and \eqref{eq:reduction} concern the
+actual long block in this separate range.
+The prime number theorem for Rudin--Shapiro phases of
+Mauduit and Rivat \cite{MR} is a single-prime phase estimate.
+The comparisons here use the two original ordered products
+and their factorable coefficients in addition to the prime arm.
+The exact replay \path{v289_sparse_parity_and_exact_binary_chen_replay.py}
+checks the disjoint cylinders, actual borrow branches, and lifted
+Gauss coefficients.
+
+\begin{thebibliography}{9}
+
+\bibitem{Waves}
+Z. Shen, \emph{Chen representations with prescribed digit windows},
+Article IV research record, 2026.
+\path{chen_representations_with_digit_windows.tex}.
+
+\bibitem{Previous}
+Z. Shen, \emph{Exact counts and shrinking windows in Chen representations},
+Article IV research record, v288, 2026.
+\path{v288_exact_and_shrinking_digit_statistics_in_chen_sieve.tex}.
+
+\bibitem{Local}
+Z. Shen, \emph{A uniform local limit for reflected binary word counts},
+Article IV research record, v288, 2026.
+\path{v288_uniform_local_limit_for_reflected_binary_counts.tex}.
+
+\bibitem{Composite}
+Z. Shen, \emph{Coprime digit periods on the true short Chen rows},
+Article IV research record, v210, 2026.
+\path{coprime_periods_on_short_chen_rows.tex}.
+
+\bibitem{MR}
+C. Mauduit and J. Rivat, Prime numbers along Rudin--Shapiro
+sequences, \emph{J. Eur. Math. Soc.} \textbf{17} (2015), 2595--2642.
+\href{https://doi.org/10.4171/JEMS/566}{DOI}.
+
+\bibitem{Shiu}
+P. Shiu, A Brun--Titchmarsh theorem for multiplicative functions,
+\emph{J. Reine Angew. Math.} \textbf{313} (1980), 161--170.
+\href{https://doi.org/10.1515/crll.1980.313.161}{DOI}.
+
+\end{thebibliography}
+\end{document}

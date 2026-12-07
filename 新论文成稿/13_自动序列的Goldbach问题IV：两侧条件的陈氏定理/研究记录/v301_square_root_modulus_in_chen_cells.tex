@@ -1,0 +1,693 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={A square-root modulus criterion in a prescribed Chen cell}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\e}{\operatorname{e}}
+\newcommand{\Var}{\operatorname{Var}}
+\title{A square-root modulus criterion in a prescribed Chen cell}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{The true weights and full-word moments}
+
+Let \(X=N\) be even, \(K=\log_2 X\), \(L=\log X\), and
+\[
+ .9732<s<.9735,\qquad u=\lceil .020K\rceil,\qquad
+ t=\lfloor sK\rfloor,\qquad P=2^t,\qquad m=t-u .
+\]
+We work on any specified bulk integer interval \(I\) with
+\(\eta P\le |I|\le P\), where \(\eta>0\) is fixed.
+For the actual binary pair \(x,N-x\), write \(\mathbf S\) for
+its two internal adjacent-\(11\) counts on \([u,t)\).
+Put \(\boldsymbol\mu=((m-1)/4,(m-1)/4)\).
+Fix a squarefree \(W\) divisible by six and a strict class
+\(a_0\bmod W\), so \((a_0(N-a_0),W)=1\).
+The expectation \(M_I\) is the uniform integer mean on
+\(I\cap(a_0+W\Z)\). Let
+\[
+ \mathcal B_W(N)=\frac1{\varphi(W)}
+    \prod_{p\nmid W}\frac{1-\nu_N(p)/p}{(1-1/p)^2},
+ \qquad
+ \nu_N(p)=2-\mathbf1_{p\mid N},\qquad
+ \Xi_I=\mathcal B_W(N)|I|L^{-2}.
+\]
+
+Use the actual sieve of \cite[Section 4]{short} and the
+shorter-window comparison of \cite{window}. Its parameters
+are the common level \(D=X^{.4732}\), the initial sifting cutoff
+\(z=X^{.0915}\), the marking cutoff \(Y=X^{.303}\), and the
+switched cutoff \(w_*=X^{.245}\). The prime arm \(T_0\) contains
+the unmarked lower sieve and the marked half-sum with its
+original upper sieves. The two upper switched arms \(T_1,T_2\)
+use the ordered triples
+\[
+ z\le p_1<Y\le p_2\le p_3,\qquad
+ Y\le p_1\le p_2\le p_3,
+\]
+respectively. They use the true product interval \(N-I\), the
+class \(N-a_0\bmod W\), and the test at \(N-p_1p_2p_3\).
+We use the signed combination
+\(\mathcal C_I=T_0-\frac12 T_1-T_2\).
+Coefficients are kept fixed under restriction to subintervals.
+For a weight \(0\le F\le1\), let \(R_z(I;F)\) count the actual
+\(z\)-rough Chen representations with weight \(F\) on the
+prime coordinate and the stated class. The original bracket
+and the pointwise sieve inequality give
+\begin{equation}\label{eq:v301-bracket}
+  \mathcal C_I(1)\ge c_0\Xi_I,\qquad
+  R_z(I;F)\ge \mathcal C_I(F)-O(X/z+w_*).
+\end{equation}
+Here and below constants can depend on the fixed bulk and
+\(s,\eta,W\). This includes the original common singular
+factor, as in \cite[proof of Theorem 1]{cells}. The absolute
+exceptions in \eqref{eq:v301-bracket} are power-small.
+
+\begin{lemma}[A gap can be selected for each moment term]
+\label{lem:v301-moments}
+Let \(d\ge 0\) be fixed and let \(F\) be a product of at most
+\(d\) individual bit indicators on either actual leg at
+arbitrary positions in \([u,t)\). On each unchanged factorable
+arm \(T\) and uniformly over the positions and values,
+\[
+                 T(F)=M_I(F)T(1)+O_{d,B}(PL^{-B})
+                       \qquad(B>0).
+\]
+This also holds for any fixed-degree polynomial in
+\((\mathbf S-\boldsymbol\mu)/\sqrt L\), with its coefficients
+bounded independently of \(X\).
+\end{lemma}
+
+\begin{proof}
+Choose \(d+1\) disjoint closed candidate bands of positive
+fixed width in \((.9732,s)\), each with interior points
+\(\beta_j<\sigma_j\). At least one contains none of the probed
+positions divided by \(K\). Choose that band for this product.
+Below \(\beta_j K\) the factors are the permissible fixed
+record on the true low word of \cite[Lemma 3]{window}.
+The constant padding is not used to change any reflected bit.
+Above \(\sigma_j K\), the product, as an ordinary function of
+\(x\), has variation \(O_d(1+P/X^{\sigma_j})\). In fact a bit
+at depth \(b\) on either leg changes only at successive points
+of a translated grid of step \(2^b\).
+Thus one may apply the physical cut and Abel argument of
+\cite[Theorem 1 and Lemmas 3--4]{window} with reference
+\(X^{\sigma_j}\) and low cutoff \(\beta_j\).
+The true product intervals are the original ones at every
+stage. The \(O_d(1+P/X^{\sigma_j})\) variation and the division
+into intervals of reference length charge \(O_d(P)\) before
+the arbitrary logarithmic saving. Passing from the low odd
+period to \(M_I\) costs \(O_W(X^{\beta_j}(1+P/X^{\sigma_j}))\)
+integers, which is power-small relative to \(P\).
+Only the finite predetermined list of cutoffs is used.
+
+A score is the sum of its two-bit edge indicators.
+A polynomial of degree at most \(d\) in the standardized
+counts expands into products with at most \(2d\) bit probes,
+with total coefficient size bounded by a fixed power of \(L\).
+Increase \(B\) for the bit-probe comparison to pay this cost.
+\end{proof}
+
+\begin{theorem}[Transfer of the full-word central frequencies]
+\label{thm:v301-near}
+Put \(\mathbf Z=(\mathbf S-\boldsymbol\mu)/\sqrt L\), and
+\(\e(a)=\exp(2\pi i a)\). For every fixed \(R>0\), uniformly in
+the true interval and the even target, one has on each of
+the three original arms
+\[
+ \sup_{\|\mathbf b\|_\infty\le R}
+ \big|T_i(\e(\mathbf b\cdot\mathbf Z))
+         -T_i(1)M_I(\e(\mathbf b\cdot\mathbf Z))\big|=o(\Xi_I).
+\]
+\end{theorem}
+
+\begin{proof}
+The unmarked lower sieve \(U^-\) satisfies
+\(U^-\le \mathbf1_{\rm sifted}\) pointwise, using the initial
+level and cutoff. Obtain a separate upper
+function \(B^+\) from a Selberg square at sifting cutoff
+\(y=X^{.001}\) and coefficient length \(X^{.005}\).
+Use primes outside \(WN\). It satisfies
+\(B^+\ge\mathbf1_{\rm sifted}\) for the original cutoff \(z\).
+Its expanded coefficients are divisor-bounded and supported
+on squarefree least common multiples at most \(X^{.010}\).
+Thus they enter the stipulated \((D,Y)\) class entirely
+in the outer factor on every permitted split, since the
+outer bound is at least \(Y\).
+The original marked upper weights are nonnegative
+as sieve functions, with the marked prime in the outer
+cofactor at every permitted split. Both switched sieve
+functions are likewise nonnegative. For the unsigned
+envelope of the unmarked lower term use
+\[
+                           |U^-|\le 2B^+-U^- .
+\]
+Indeed \(B^+\ge0\) and \(U^-\le B^+\).
+Adding the nonnegative marked and switched functions with
+their absolute coefficients gives an envelope \(T^{\rm env}\)
+for the total variations of all three measures.
+Its zero-mode mass is \(O(\Xi_I)\) by the original
+ordinary prime and ordered triple comparisons
+\cite[Lemmas 3--4]{window}. For \(B^+\), the Selberg
+quadratic form is \(1/G\) with
+\(g(p)=1/(p-1)\) at the permitted primes. The product law
+choosing each prime with probability \(g(p)\) has mean
+logarithmic product \(\log y+O(1)\), so truncating at
+\(X^{.005}\) retains at least half of its mass.
+This gives \(1/G\ll \prod_{p<y,p\nmid WN}(1-g(p))\),
+as in \cite[Lemma 2]{cells}. That product is of order
+\(\varphi(W)\mathcal B_W(N)/L\), and the ordinary prime
+factor is of order \(|I|/(\varphi(W)L)\).
+For the marked
+upper, \(\sum_{z\le p<Y}(p-1)^{-1}\ll1\). For the switched
+upper terms, the cutoff \(w_*\) has the same local factor
+up to a bounded ratio, and the true products have ordinary
+density \(O(L^{-1})\). Each term of the envelope therefore
+also satisfies Lemma~\ref{lem:v301-moments}.
+
+In a complete raw period each leg separately is a uniform
+binary word. Its adjacent count has a subgaussian tail
+about \((m-1)/4\), by splitting the edges according to the
+parity of their ending positions and applying the bounded
+Bernoulli moment bound on each group. Bounding the strict-class
+law in \(I\) by the unrestricted full period costs \(O_{W,\eta}(1)\).
+For \(j\ge1\) this gives
+\[
+ M_I[(Z_1^2+Z_2^2)^j]\le C(Cj)^j
+\]
+with \(C\) independent of \(j\). Lemma~\ref{lem:v301-moments}
+gives the same moment bound times \(O(\Xi_I)\) for
+\(T^{\rm env}\), up to \(o_j(\Xi_I)\).
+For \(\|\mathbf b\|_\infty\le R\), Taylor expansion through
+degree \(2j-1\) of the complex exponential has remainder
+bounded by \((C R\|\mathbf Z\|)^{2j}/(2j)!\).
+Use the envelope and the ordinary moment bound for this
+remainder. For each fixed \(j\), the polynomial compares
+by Lemma~\ref{lem:v301-moments}. The normalized limiting
+error is \(O((C'R^2/j)^j)\). Let \(j\to\infty\).
+\end{proof}
+
+\section{The integer reference and the modular criterion}
+
+\begin{lemma}[Terminal-state local mass]\label{lem:v301-terminal}
+Consider the ordinary independent raw binary word with
+an arbitrary incoming borrow law independent of that word,
+as in \cite[Theorem 1]{llt}. Let its length be \(n\), let
+\(\mathbf U\) be its internal score, and let \(\omega\)
+record the final borrow and the last pair of bits. With
+\(p_\omega=\Prob(\omega)\), uniformly in the target and state,
+\[
+ \Prob(\mathbf U=\mathbf j,\omega)
+       =p_\omega\,g_V(\mathbf j-\mu_n)
+                    +O\big(n^{-3/2}(1+\log n)^{5/2}\big).
+\]
+Here \(g_V\) is the density with the moving covariance of the
+unconditioned word, and \(\mu_n=((n-1)/4,(n-1)/4)\).
+The terminal-state characteristic function also satisfies
+the Gaussian envelope about the two peaks \(0,(\pi,\pi)\);
+in a fixed neighborhood of \((\pi,\pi)\), its sharper bound
+in radian coordinates \((\pi,\pi)+\delta\) is
+\[
+      O_B\big((\|\delta\|\log n+n^{-B})e^{-c n\|\delta\|^2}\big)
+      \qquad (B>0).
+\]
+\end{lemma}
+
+\begin{proof}
+The four-letter row-norm envelope of \cite[Section 3]{llt}
+allows any terminal column of norm at most one.
+Its parity cancellation for the column of ones can be
+replaced by the following cancellation at the start of
+a long constant run. Take \(h=\lceil C_B\log n\rceil\).
+If there is no constant run of length \(h\), disjoint
+nonconstant four-cells give a factor \(\exp(-c n/h)\)
+in a neighborhood of \((\pi,\pi)\), as in that source.
+
+Otherwise use the first \(h\) bits of a long maximal constant
+run, including the preceding flipped target digit when
+the run begins internally. The stable borrow for constant
+target digit \(a\) is \(1-a\). If this borrow enters the run
+after a target flip, the preceding emitted pair is equal.
+For example, after target \(1\), outgoing borrow \(1\)
+requires the pair \(11\), and the other case follows
+by bit complementation. At the start of the whole word,
+the padding pair is also equal. A wrong borrow persists
+only while the raw bit equals the target, and its repair
+emits an equal pair. Thus, except for weight at most
+\(2^{-(h-2)}\), two stable steps follow an equal pair within
+the chosen segment. At parity frequency the first of them
+sends equal coefficients to the two complementary states:
+the sum of the two edge rewards is the common previous bit.
+The following matrix on complementary states is
+\(\frac12\left(\begin{smallmatrix}-1&1\\1&-1\end{smallmatrix}\right)\),
+which kills the row of equal coefficients.
+Grouping by the first repair proves cancellation for every
+terminal column. Perturbing the segment costs \(O(h\|\delta\|)\).
+The remaining four-cells give the stated Gaussian factor.
+
+Near zero approximate \(\omega\) from its last \(h\) raw
+bits alone using any fixed starting state for that suffix.
+The failure probability is \(O(2^{-(h-1)})\), since one
+common correction of the borrows and one subsequent bit
+coalesce the two full states. Replace the suffix by
+independent bits. The new score has the same law and is
+independent of the approximate terminal state. It differs
+from the old score by \(O(h)\) pointwise.
+The near-zero characteristic difference from
+\(p_\omega \E e^{i\theta\cdot\mathbf U}\) is therefore
+\(O(h\|\theta\|+2^{-(h-1)})\).
+Integrate on \(\|\theta\|\ll\sqrt{\log n/n}\).
+This gives the stated error, while the parity bound and
+the outside Gaussian envelope pay the other angles.
+Apply the unconditioned local limit from \cite{llt}.
+\end{proof}
+
+\begin{lemma}[Central mass and a true point tail]\label{lem:v301-tail}
+For a fixed \(A\), each site
+\(\|\mathbf k-\boldsymbol\mu\|_\infty\le A\sqrt L\) has
+\(M_I(\mathbf S=\mathbf k)\gg_A L^{-1}\).
+Uniformly at all \(\mathbf j\in\Z^2\),
+\begin{equation}\label{eq:v301-tail}
+ R_z(I;\mathbf j)\ll
+ \Xi_I L^{-1}
+       \exp(-c\|\mathbf j-\boldsymbol\mu\|_\infty^2/L)
+           +\mathcal B_W(N)P X^{-.010}.
+\end{equation}
+If \(q/\sqrt L\to C>0\), then the ordinary score transform
+\(\widehat M_I(\theta)=M_I(\e(\theta\cdot\mathbf S))\) satisfies
+\begin{equation}\label{eq:v301-mtail}
+ \lim_{R\to\infty}\limsup_{X\to\infty}\,
+ \sup_{I,a_0}
+ \sum_{\substack{\mathbf h\bmod q\\
+       \sqrt L\|\mathbf h/q\|_{\T,\infty}>R}}
+           |\widehat M_I(\mathbf h/q)|=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Replace \(x\equiv a_0\bmod W\) by \(x\equiv1\bmod 2\) on
+any interval comparable to \(P\), with normalized error
+\(O_W(2^{-u})\) against every bounded full-score test.
+Both classes are odd. Counting in their respective
+progressions on the at most two true low-borrow strips
+per aligned \(2^u\)-interval gives this error.
+For the lower bound take an
+inner aligned dyadic subinterval of length \(\gg_\eta P\).
+Its upper raw digits are fixed for the last \(O_\eta(1)\)
+positions, and its upper reflected digits and seam contribution
+are determined by the terminal state of the lower word.
+Apply Lemma~\ref{lem:v301-terminal} on that word in the
+odd model, summing over terminal states after shifting the
+desired score by each actual upper contribution.
+All these shifts are \(O_\eta(1)\).
+The covariance bounds in \cite{llt} then give the central
+lower bound.
+
+For the upper bound use a complete raw period modulo \(P\)
+before restriction to the strict class. Split the internal
+score into the lower and upper half scores plus the single
+seam vector. If the full score equals \(\mathbf j\), one
+half deviates from its own mean by at least
+\((\|\mathbf j-\boldsymbol\mu\|_\infty-2)/2\).
+For a lower deviation fix the full lower input, including its
+borrow. Its conditional upper score at each exact site costs
+\(O(L^{-1})\) by \cite[Theorem 1]{llt}, with at most four
+possible seam vectors. For an upper deviation fix the full
+upper raw input, sum over the two possible entering borrows
+of that half and the four seam vectors, and bound the
+required lower exact score by \(O(L^{-1})\).
+The lower raw inputs retain their original law in this
+upper bound, after the outgoing-borrow restriction is
+dropped. For each fixed borrow the upper reflected word
+is a bijection of the upper raw word.
+Consequently the deviating half costs
+\(O(\exp(-c\|\mathbf j-\boldsymbol\mu\|_\infty^2/L))\)
+in both cases by marginal bounded differences.
+Apply the positive Selberg envelope of
+\cite[Lemma 3]{neighbourhood} to this exact site, using
+that \(I\) injects into the complete period.
+
+For \eqref{eq:v301-mtail}, decompose \(I\) into the usual
+aligned dyadic intervals, with at most two per length.
+Those shorter than \(P L^{-4}\) have combined relative
+mass \(O(L^{-4})\). Every other one has a free lower
+score word of length \(m-O(\log L)\), and the upper digits
+and seam can again be included by summing terminal states.
+Lemma~\ref{lem:v301-terminal} gives the Gaussian envelope
+around zero and a parity envelope with the extra factor
+\(O(\|\delta\|\log L+L^{-4})\) around \((1/2,1/2)\)
+in circle coordinates. The former has uniformly vanishing
+tail on the lattice scaled by \(\sqrt L\), since its spacing
+tends to \(1/C\). The latter has total on that lattice
+\(O_C((\log L)/\sqrt L)\), irrespective of the parity of \(q\).
+The dyadic discarded mass and the CRT replacement error,
+summed over \(q^2=O(L)\) frequencies, are \(o(1)\).
+\end{proof}
+
+\begin{theorem}[A square-root modulus suffices]\label{thm:v301-criterion}
+Fix \(A>0\). Choose a sufficiently large constant \(C\)
+and take \(q/\sqrt L\to C\). For every central \(\mathbf k\)
+as in Lemma~\ref{lem:v301-tail}, put
+\(\chi_{\mathbf h}(x)=\e(\mathbf h\cdot\mathbf S(x)/q)\).
+The following single remaining estimate would imply
+\(R_z(I;\mathbf k)\gg_A \Xi_I/L\) uniformly in the
+specified cells and central sites:
+\begin{equation}\label{eq:v301-needed}
+ \lim_{R\to\infty}\limsup_{X\to\infty}
+  \sup_{I,a_0}\frac{1}{\Xi_I}
+       \sum_{\substack{\mathbf h\bmod q\\
+              \sqrt L\|\mathbf h/q\|_{\T,\infty}>R}}
+                    |\mathcal C_I(\chi_{\mathbf h})|=0 .
+\end{equation}
+It is enough that in the same limits
+\[
+ \sup_{I,a_0,\mathbf k}\frac{1}{\Xi_I}
+ \left(
+ -\operatorname{Re}
+ \sum_{\sqrt L\|\mathbf h/q\|_{\T,\infty}>R}
+        \e(-\mathbf h\cdot\mathbf k/q)\,\mathcal C_I(\chi_{\mathbf h})
+ \right)_+
+ \ \longrightarrow\ 0 .
+\]
+For the alias removal alone, a lower bound of the
+form \(c_1\Xi_I/L\) for the genuine congruence count
+\(\mathbf S\equiv\mathbf k\bmod q\) suffices if \(c_1>0\)
+is independent of the sufficiently large choice of \(C\).
+\end{theorem}
+
+\begin{proof}
+There are \(O_C((1+R)^2)\) modes in the retained scaled ball.
+For each fixed \(R\), Theorem~\ref{thm:v301-near} transfers
+them with error \(o(\Xi_I)\) per mode. After division by
+\(q^2\) this is \(o(\Xi_I/L)\).
+The reference sum outside that ball is \(o_R(\Xi_I/L)\)
+by \eqref{eq:v301-mtail} and
+\(\mathcal C_I(1)\ll\Xi_I\). Under \eqref{eq:v301-needed},
+the original signed lower bracket on the exact congruence
+site is therefore
+\[
+ \mathcal C_I(1) M_I(\mathbf S\equiv\mathbf k\bmod q)
+                              -o(\Xi_I/L)
+\]
+as a lower bound. Use \eqref{eq:v301-bracket} and the
+integer central lower bound. The resulting \(c_1\)
+can be chosen using the exact site mass, independently of \(C\).
+
+The unwanted aliases are \(\mathbf j=\mathbf k+q\mathbf v\)
+with \(\mathbf v\in\Z^2\setminus\{0\}\). For \(C\) large
+compared with \(A+1\), their Gaussian factors in
+\eqref{eq:v301-tail} sum to \(O(\exp(-c'C^2))\). There are
+only \(O(L^2)\) feasible sites, so the sum of the absolute
+power errors is \(o(\Xi_I/L)\).
+Subtract the genuine alias counts using \eqref{eq:v301-tail},
+taking \(C\) large enough to pay less than half the lower
+bound. This leaves the required exact site in the same
+physical cell and strict class.
+\end{proof}
+
+\paragraph{Where the existing row estimates stop.}
+In the high-cut proof of \cite[Section 3]{sharp}, for
+top period \(P\), completed step scale \(AM\), and
+localized first-product length \(H_1\), the two margins are
+the completed factor span \(AM/(gP)\) and the remaining
+row length \(H_1/(AM)\). Their product is \(H_1/(gP)\).
+At an actual window of length comparable to \(P\), this
+product is bounded. Thus retaining both growing margins
+through the same completion and subdivision is impossible,
+even with logarithmic growth. The prime one-form lift
+likewise compares its step at least of order \(P\) with
+the available reference length. This diagnoses the stated
+row proofs at the endpoint. Estimate \eqref{eq:v301-needed}
+asks only for the full-word signed tail on one
+two-dimensional grid, after the central frequencies
+have already been transferred by the moment argument.
+
+\section{A joint countermodel for smaller moduli and separated probes}
+
+\begin{theorem}\label{thm:v301-countermodel}
+Fix \(0<\epsilon<1/4\), put \(Q=\lfloor L^{1/4-\epsilon}\rfloor\),
+and let \(W\) and \(s\) be as above. There are arbitrarily
+large even \(N\equiv0\bmod P\) and aligned raw periods
+\(J_0\) in the bulk with the following property.
+Fix any strict class and any central site \(\mathbf k\).
+There is a weight \(0\le a(x)\le2\), equal to one off
+that period and class, with
+\[
+                  a(x)=0
+            \quad(x\in J_0,\ x\equiv a_0\bmod W,\ \mathbf S(x)=\mathbf k).
+\]
+The removed site has ordinary strict-class mass \(\asymp L^{-1}\).
+This same weight has both properties below, also after
+imposing any fixed additional congruence on \(x\).
+
+\begin{enumerate}
+\item For all moduli \(1\le q\le Q\) and every residue pair,
+the full-word congruence count against \(a-1\), on any
+subinterval of \(J_0\), is \(O_B(PL^{-B})\) for every
+fixed \(B>0\). The same uniform estimate holds for
+one congruence character of modulus \(q\).
+\item All the separated lower-residue tests of
+\cite[Theorem 4]{neighbourhood} retain their stated
+arbitrary logarithmic accuracy, including when
+the two depth exponents vary with gap at least
+\(C_\epsilon/\log L\) for a fixed \(C_\epsilon\).
+The test, reference length, and discrete variation may
+all vary subject to those bounds.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose \(N=MP\) with \(P=2^t\) and
+\(P^{1/s}\le N<(2P)^{1/s}\). The permitted interval for
+the integer \(M\) has length tending to infinity.
+On any aligned raw period \(J_0\) in the bulk, the
+high words of both odd legs are fixed. For every odd \(x\)
+the reflected bit at positions \(1,\ldots,t-1\) is
+\(1-x_j\), by complementing \((x-1)\bmod P\).
+In particular the difference of the scores is
+\begin{equation}\label{eq:v301-popcount}
+ S_1-S_2=2\sum_{i=u}^{t-1}x_i-x_u-x_{t-1}-(m-1).
+\end{equation}
+The central mass follows from the ordinary lemma above.
+
+Set \(a_*=\min(.01,\epsilon/4)\) and
+\(J=\lfloor a_*\log_2 L\rfloor\).
+Partition the positions \(u+1,\ldots,t-2\) into \(J+1\)
+consecutive nearly equal blocks. Designate one middle
+block as special, with its top bit below \(.75K\)
+for large \(X\). Its width is \(O_\epsilon(K/\log L)\).
+Enumerate the other \(J\) blocks by \(0,\ldots,J-1\).
+Let \(M_0\) be the odd part of \(W\) times the least common
+multiple of all odd integers up to
+\(\lfloor\sqrt{\log L}\rfloor\).
+Then \(M_0=L^{o(1)}\). Put \(o_0=\operatorname{ord}_{M_0}(2)\),
+with \(o_0=1\) if \(M_0=1\).
+The bit weights at positions divisible by \(o_0\) are
+all one modulo \(M_0\).
+All bit changes preserve each fixed power of two in
+the physical modulus because they lie above \(u\).
+
+\paragraph{Ordinary involutions and the special count.}
+In ordinary block \(j\) use just the bits at positions
+divisible by \(o_0\). There are \(b_j=L^{1-o(1)}\) such bits.
+Match their words by popcount class modulo \(2M_j\),
+where \(M_j=M_0 2^j\), pairing classes \(r,r+M_j\)
+up to the smaller cardinality.
+The involution \(\tau_j\) swaps matched words and
+fixes unmatched words. The unmatched fraction is at most
+\(\exp(-L^{.9})\), for large \(X\), by the binomial
+root-of-unity estimate of \cite[Theorem 4]{neighbourhood}.
+The maps commute, preserve the physical congruences, and
+every changed popcount in block \(j\) differs by an odd
+multiple of \(M_j\).
+
+In the special block take candidate positions divisible
+by \(3o_0\), with both neighboring positions in that block.
+Their neighbor pairs are disjoint. Freeze those neighboring
+bits, and allow a candidate bit to vary only when its two
+neighbors differ. Freeze all the remaining special bits.
+The number \(b\) of varying candidates is at least a third
+of the number of candidates apart from a set of relative
+measure \(O(\exp(-L^{.9}))\) in a full raw period.
+Indeed the disjoint neighbor pairs are independent fair
+pairs in the unrestricted period. Call the larger \(b\)
+case good. Every allowed flip from zero to one adds exactly
+\((1,-1)\) to \(\mathbf S\). Of the two neighboring bits,
+one is one on the raw leg and one is one on the reflected leg.
+No two varied bits are adjacent, and the neighbors all stay
+within the frozen part of the special block.
+
+Fix the non-varied bits, the ordinary cube orbit, and
+the number \(c\) of ones in the special varying bits
+modulo \(M_*=M_0 2^J\), say \(c\equiv r\bmod M_*\).
+These choices define a fiber on which both the strict
+class and every fixed extra physical class are constant.
+Within that fiber at most one ordinary vertex and one
+exact value \(c_0\) can give \(\mathbf S=\mathbf k\).
+Indeed, two distinct ordinary vertices change the
+popcount by an integer with \(2\)-adic valuation less
+than \(J\), by taking the smallest nontrivial ordinary
+block valuation. The special change is a multiple of
+\(M_*\). Equation~\eqref{eq:v301-popcount} distinguishes
+such vertices. With the vertex fixed, the score changes
+by \((1,-1)\) per unit of \(c\).
+
+\paragraph{The projection on a good fiber.}
+Under the uniform word law at fixed ordinary vertex,
+\(c\) has binomial law with parameters \((b,1/2)\),
+conditioned on \(c\equiv r\bmod M_*\).
+In the variable \(k=(c-r)/M_*\), take the functions
+\(\e(\xi k)\) for all distinct circle rationals \(\xi\)
+of denominator at most \(Q\). In particular original
+frequencies \(\xi'\) on \(c\) with the same \(M_*\xi'\bmod1\)
+are represented just once up to a constant.
+Let \(\mathcal P\) be orthogonal projection onto the
+span of this list for the conditional law.
+The space contains constants and is invariant under
+conjugation. The list size is \(O(Q^2)\).
+Uniformly in the good fiber and \(r\),
+\begin{equation}\label{eq:v301-proj}
+        \big\|\mathcal P\mathbf1_{c=c_0}\big\|_\infty
+                       \ll Q^2 M_*/\sqrt b=o(1).
+\end{equation}
+
+The mass of a class \(r\bmod M_*\) is
+\(M_*^{-1}(1+o(1))\), by the binomial Fourier formula
+at frequencies \(j/M_*\). An individual conditional atom
+thus has mass \(O(M_*/\sqrt b)\).
+For two distinct list frequencies, their difference
+\(\vartheta\) has circle distance at least \(Q^{-2}\).
+In the conditional inner product, expand the congruence
+constraint by its \(M_*\) characters. The binomial factor
+at \( (j+\vartheta)/M_*\) has modulus at most
+\(\exp(-c' b/(M_*^2Q^4))\).
+Thus each off-diagonal Gram entry is
+\(O(M_*\exp(-c'b/(M_*^2Q^4)))\).
+Since \(M_*\le L^{a_*+o(1)}\) and \(b=L^{1-o(1)}\),
+the product of this error with the list size is \(o(1)\).
+The Gram inverse has operator norm at most two for
+large \(X\). The vector of inner products with
+\(\mathbf1_{c=c_0}\) has Euclidean norm at most its atom
+mass times the square root of the list size. Evaluation
+at any \(c\) costs at most the same square root.
+This gives \eqref{eq:v301-proj}.
+
+If the target site occurs, put
+\[
+ d(c)=
+ \frac{\mathbf1_{c=c_0}-\mathcal P\mathbf1_{c=c_0}}
+      {1-(\mathcal P\mathbf1_{c=c_0})(c_0)}.
+\]
+This is real, equals one at \(c_0\), and is \(o(1)\)
+in absolute value at the other \(c\)'s.
+It annihilates the entire character list in the
+conditional law. At the target ordinary vertex set
+\(a-1=-d(c)\), and use the alternating sign on the
+other vertices of the ordinary cube.
+If the fiber contains no target site, set \(a-1=0\).
+For a bad special block use the ordinary alternating
+construction with its entire special word held fixed.
+The distinct valuation argument still gives at most
+one target vertex. This fallback erases all remaining
+target points while staying in \([0,2]\).
+The construction is applied only on the strict class.
+
+\paragraph{Two comparison families.}
+On a good special fiber, and at each ordinary vertex,
+either a full congruence indicator or a character of
+modulus \(q\le Q\) is a function of \(c\bmod q\).
+It belongs to the projected list as a function of
+\((c-r)/M_*\), so its sum against \(a-1\) is zero.
+Varying the special bits keeps a point inside its
+aligned block of length \(2^{1+\text{top special bit}}\).
+A clipped interval has at most two cut blocks, costing
+\(O(X^{.75})\). Bad special fields cost
+\(O(P\exp(-L^{.9}))\). This proves the first property.
+
+For separated probes, put \(P_\ell=2^\ell\),
+\(\ell=\lfloor\beta K\rfloor\). The test is
+\(F_{x\bmod P_\ell}(\lfloor x/P_\ell\rfloor)\),
+bounded by one with variation at most \(V\) per lower residue.
+In a gap \((\beta K,\sigma K)\) of size at least
+\(C_\epsilon K/\log L\), there is a whole ordinary block
+at distance at least \(K/\log L\) from both ends if
+\(C_\epsilon\) is large enough. Its involution preserves the
+lower residue and transports points by at most
+\(D_j\ll X^\sigma\exp(-L/\log L)\).
+On matched pairs the weight change \(a-1\) is
+antisymmetric, on good and bad special fields alike.
+The pairing remains within the original physical class.
+Boundary crossings contribute \(O(D_j)\). For each
+lower residue each high-index jump is crossed from
+at most \(O(1+D_j/P_\ell)\) possible high indices.
+The unmatched ordinary fraction is
+\(O(\exp(-L^{.9}))\) on its own period \(D_j\), with a
+possible \(O(D_j)\) endpoint cost. The combined estimate is
+\[
+       O\big((D_j+P_\ell)(1+V)+|I|\exp(-L^{.9})\big).
+\]
+It is smaller than \(X^\sigma L^{-B}\) for
+\(|I|\le X^\sigma\) and \(V\ll L^{C_1}\),
+and smaller than \(P L^{-B}\) for
+\(|I|\le P\) and \(V\ll(P/X^\sigma)L^{C_1}\),
+for fixed \(B,C_1>0\). This proves the second property
+with the same constructed weight.
+\end{proof}
+
+This obstruction concerns the information in the comparison
+families and a bounded nonnegative model on the actual
+integer cell. The full scores are computed on the real pair
+\((x,N-x)\). It preserves the allowed upper bounds on each
+ordinary score-site mass up to a factor two.
+The estimate leaves the coefficients at actual large
+sieve moduli and the products of the two test families open.
+
+\paragraph{Relation to the one-leg prime results.}
+Mauduit and Rivat \cite[Theorem 1 and Corollary 2]{mr}
+obtain cancellation of a single digital function against
+von Mangoldt weights under carry and Fourier hypotheses,
+with applications to fixed count congruences.
+Drmota, Mauduit and Rivat \cite[Theorem 1.1]{dmr}
+obtain an exact one-dimensional local limit for the sum
+of digits of primes up to \(X\).
+Their method also separates central and outer angles.
+The arithmetic estimate \eqref{eq:v301-needed} concerns
+two reflected block scores, a prescribed physical cell,
+and the signed prime and actual ordered-triple sieve
+contributions for each even target.
+
+\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{llt} Z. Shen, \emph{A uniform local limit for reflected
+binary word counts}, Article IV research record, v288.
+\bibitem{short} Z. Shen, \emph{Shorter physical windows in the
+signed Chen sieve}, Article IV research record, v293.
+\bibitem{sharp} Z. Shen, \emph{The sharp digit depth in short
+Chen windows}, Article IV research record, v297.
+\bibitem{window} Z. Shen, \emph{Actual-window comparison for
+the signed Chen sieve}, Article IV research record, v298.
+\bibitem{cells} Z. Shen, \emph{Same-scale digit cells in the
+signed Chen sieve}, Article IV research record, v299.
+\bibitem{neighbourhood} Z. Shen, \emph{Exact score support
+in prescribed Chen cells}, Article IV research record, v300.
+\bibitem{mr} C. Mauduit and J. Rivat,
+\href{https://ems.press/journals/jems/articles/12389}{\emph{Prime
+numbers along Rudin--Shapiro sequences}}, J. Eur. Math.
+Soc. \textbf{17} (2015), 2595--2642.
+\bibitem{dmr} M. Drmota, C. Mauduit, and J. Rivat,
+\href{https://www.dmg.tuwien.ac.at/drmota/DMRcomp.pdf}{\emph{Primes
+with an average sum of digits}}, Compos. Math.
+\textbf{145} (2009), 271--292.
+\end{thebibliography}
+
+\end{document}

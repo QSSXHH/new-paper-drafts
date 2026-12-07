@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ph}{\varphi}
+\title{Exact long reflected word counts along the primes}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prescribe two exact adjacent \(11\) counts on a long common
+binary block of \(p,N-p\), with \(p\) prime. We obtain relative
+distribution in arithmetic progressions up to a positive power
+of \(N\), for targets with locally frequent bit changes and for
+targets with few changes. The proof inserts an explicit
+moving-reflection Fourier bound in the carry method of Mauduit
+and Rivat. The two possible score resonances require different
+treatment, and the parity contribution for sparse targets is
+handled with the original signed digit-window estimates.
+A lower sieve gives exact counts on a prime and an almost prime
+with a fixed bound on its number of factors.
+\end{abstract}
+
+\section{Statement}
+
+Set \(X=N\), where \(N\) is even, and write \(L=\log_2 X\).
+Fix \(c\in(0,1/2)\) and an integer \(W\) divisible by six.
+Use the common binary digit interval
+\[
+ I=[u,v),\qquad u=\lceil .020L\rceil,\quad v=\lfloor .960L\rfloor,
+ \quad m=v-u .
+\]
+Let \(R(n)\) be the number of adjacent \(11\)'s with both digits
+in \(I\), using the literal residue modulo \(2^v\) for any
+\(n\in\Z\). Put \(S_N(x)=(R(x),R(N-x))\) and
+\[
+ \mu_N(k)=\Prob_{x\bmod 2^v}(S_N(x)=k).
+\]
+The tests observe all true carries and borrow from the low
+digits. The model mean is \(\mu_0=((m-1)/4,(m-1)/4)\).
+
+We consider two classes of targets. In the first, fix
+\(\eta\in(0,1/2)\) and require that every contiguous subword
+of \(I\) of length at least \(.002L\) has at least \(\eta\)
+times its length in changes between consecutive digits.
+In the second, the number of constant runs in \(I\) is at
+most \(B(X)\), for a fixed bound \(B(X)\) satisfying
+\(B(X)\log(2+L)=o(L)\).
+
+Fix a class \(a\bmod W\) with \((a(N-a),W)=1\). All
+moduli \(d\) below are squarefree and coprime to \(WN\).
+For \(k\in\Z^2\) put
+\[
+ A_{N,d}(J;k)=\#\{p\in J:\ p\ \text{prime},\
+     p\equiv a\ (W),\ p\equiv N\ (d),\ S_N(p)=k\}.
+\]
+
+\begin{theorem}\label{th:prime}
+For each of these two classes there is a fixed \(\xi>0\) such that,
+uniformly in \(N\) within the class, in integers \(k\) and in
+intervals \(J\subset[cX,(1-c)X]\) of length \(H\ge X^{1-\xi}\),
+\[
+ \sum_{d\le X^\xi}
+  \left| A_{N,d}(J;k) -
+       \frac{\mu_N(k)}{\ph(Wd)}\int_J\frac{dt}{\log t}\right|
+                  \ll_A H(\log X)^{-A}\qquad(A>0).
+\]
+The threshold can depend on \(B(X)\) in the second class.
+The first class contains all but \(O(X_0^{1-\epsilon_\eta})\)
+even integers in each dyadic range \([X_0,2X_0)\), for some
+\(\epsilon_\eta>0\). The second includes even power-of-two
+targets and arbitrarily long complementary digit windows.
+\end{theorem}
+
+\begin{corollary}\label{co:rough}
+Fix \(M>0\). For every \(k\) with
+\(\|k-\mu_0\|\le M\sqrt m\), each interval as in
+Theorem~\ref{th:prime} contains
+\(\gg_M H/(\log N)^3\) primes \(p\) satisfying \(S_N(p)=k\)
+for which \(N-p\) has at most
+\(\lceil 3/\xi\rceil\) prime factors counted with multiplicity.
+\end{corollary}
+
+\section{A carry theorem on the prime coordinate}
+
+Write \(P=\{(0,0),(1/2,1/2)\}\) in \(\T^2\), with frequencies
+measured in cycles, and let \(F_{\theta}(n)=\e(\theta\cdot S_N(n))\).
+For technical use only, put \(w=\lceil\log_2(2X)\rceil\) and
+\[
+ f_\theta(n)=F_\theta(n)(-1)^{R_{\mathrm{full}}(\lfloor n/2^w\rfloor)},
+\]
+where \(R_{\mathrm{full}}\) counts all adjacent \(11\)'s in the full
+binary expansion of its argument. For \(0\le n\le X\) the
+additional factor is one.
+
+We use the quantitative theorem of Mauduit and Rivat
+\cite[Theorem~1 and Definitions~1,~2]{MR}.
+For \(2\)-adic truncation \(f_l(n)=f(n\bmod2^l)\), its carry
+condition bounds by \(O(2^{\lambda-\rho})\) the count of
+\(0\le j<2^\lambda\) for which, for some \(a,h<2^\kappa\),
+the ratio at \(2^\kappa j+a\) and \(2^\kappa j+a+h\)
+changes after truncation at \(l=\kappa+\rho\),
+where \(0\le\rho<\lambda\).
+It also uses the uniform bound
+\[
+ \left|2^{-\lambda}\sum_{0\le t<2^\lambda}
+           f(2^\kappa t)\e(\alpha t)\right|\le2^{-\gamma(\lambda)}
+      \quad(\alpha\in\mathbb R,\ \kappa\le10\lambda)
+\]
+for a nondecreasing \(\gamma\) tending to infinity.
+Its conclusion for \(\sum_{n\le x}\Lambda(n) f(n)\e(\alpha n)\)
+has power saving if
+\(\gamma(2\lfloor\log_2(x)/80\rfloor)\gg\log_2 X\)
+for bulk \(x\asymp X\).
+Both conditions are uniform in the parameterized application here.
+
+\begin{lemma}\label{le:carry}
+The functions \(f_\theta\) have the carry property with an absolute
+constant. If \(\operatorname{dist}(\theta,P)\ge d>0\), they also
+give a power-saving conclusion of the carry theorem, uniform in
+\(N\) and in the added real frequency \(\alpha\).
+For targets in the first class, it suffices that
+\(\operatorname{dist}(\theta,0)\ge d>0\).
+\end{lemma}
+
+\begin{proof}
+The comparison raw interval lies in
+\([2^\kappa j,2^\kappa(j+2))\).
+Discard \(j\) for which this interval crosses a multiple of
+\(2^{\kappa+\rho-1}\), or its reflected interval about \(N\)
+crosses such a multiple. For \(\rho\ge1\) there are a bounded
+number of such values in each period \(2^{\rho-1}\) of \(j\).
+The bound for \(\rho=0\) is trivial.
+On the other \(j\)'s, all bits at and above the cut's top
+observed bit stay unchanged separately on both legs, before
+and after the comparison with truncation. Indeed the truncated
+arguments are obtained from the original pair by subtracting
+the same multiple of \(2^{\kappa+\rho}\), and the two reflected
+arguments thereby gain that same multiple. Low digits agree
+before and after truncation. Thus all changing edges occur
+strictly below the boundary, and the two ratios agree.
+The padded tail uses the same raw carry condition.
+
+For the Fourier hypothesis, the varying bits in \(2^\kappa t\)
+form the free interval \([\kappa,\kappa+\lambda)\).
+On a subsegment of the active window the input phase
+\(\e(\alpha t)\) is an additive twist of its raw bits.
+The remaining bits give an arbitrary initial state and
+a final test bounded by one after fixing their raw values.
+The joint four-bit path bound in \cite{Gate} gives uniform
+\(\exp(-c_d s)\) cancellation on a free segment of length \(s\)
+for angles at distance at least \(d\) from \(P\), with any
+additive twist. In the first target class, use the many
+nonconstant four-bit paths in that segment. Every switch is
+internal to three of the four shifted partitions. Thus one
+partition contains a positive proportion of nonconstant blocks,
+and these give \(\exp(-c_{d,\eta}s)\) outside the origin ball,
+also near \((1/2,1/2)\). In the padded tail the scalar
+Rudin--Shapiro angle is covered by the same bound with
+\(\theta=(1/2,0)\), at fixed distance from \(P\).
+
+Suppose \(\lambda\ge .024L\) and \(\kappa\le10\lambda\).
+Either the active interval \(I\) or the padded tail has an
+intersection of length at least \(.003L\) with the free
+interval for all sufficiently large \(X\).
+If \(\kappa<u\), at most \(.020L+O(1)\) initial slots
+precede \(I\), yielding at least \(.004L-O(1)\) before
+the end of \(I\). If \(\kappa\ge u\) and the active
+intersection has length below \(.003L\), the free interval
+must start at depth at least \(v-.003L\), except for an
+interval entirely in the tail. Then \(\lambda\ge .095L\)
+and the unused upper gap between \(v,w\) is at most
+\(.041L\), proving the assertion. For \(\lambda\ge 2L+O(1)\)
+the tail supplies a fixed fraction of \(\lambda\).
+Choose \(g>0\) small depending on \(d,\eta\) when appropriate.
+These observations allow
+\(\gamma(\lambda)=0\) below \(.024L\),
+\(\gamma(\lambda)=gL\) for \(.024L\le\lambda\le2L\),
+and \(\gamma(\lambda)=g\lambda/2\) above \(2L\),
+after making \(g\) smaller to absorb the bounded rounding.
+This is nondecreasing and diverges.
+For bulk \(x\) the theorem samples it at
+\(.025L+O(1)\), giving the claimed saving.
+\end{proof}
+
+\section{Local inversion in the arithmetic progressions}
+
+Let \(\Phi_N(\theta)=\EE_{x\bmod2^v}F_\theta(x)\).
+Write \(\mathcal E_d(w;J)\) for the actual prime sum of
+\(w(p)-\EE_{x\bmod2^v}w(x)\) over the two reduced congruences
+in Theorem~\ref{th:prime}.
+Choose a fixed small origin neighborhood for the
+finite-memory signed phase theorem of \cite{Windows}.
+Its proof gives at every angle in that neighborhood
+\[
+       \sum_{d\le X^\xi}|\mathcal E_d(F_\theta;J)|
+                    \ll_A H(\log X)^{-A}.
+\]
+Indeed the original signed theorem gives an estimate for
+all allowed coefficient sequences \(\lambda(d)\), and every
+sequence with \(|\lambda(d)|\le1\) supported at
+\(d\le X^\xi\le X^{.310}\) has the required factorability:
+use \(u=d,v=1\) in every permitted split. Choose the phases
+of \(\lambda\) to align the individual errors. The argument
+uses the same actual period \(2^v\), and all nonzero
+physical frequencies are within the accepted band. These
+wave estimates may use, for instance, \(\delta=.001\)
+at the fixed reference length \(H_0=X^{1-\xi}\), with \(\xi\)
+sufficiently small. Partition \(J\) into \(O(1+H/H_0)\)
+subintervals of length at most \(H_0\) for these signed
+estimates. The total error has the displayed order.
+
+For sparse targets, the same conclusion holds in a fixed
+small neighborhood of \((1/2,1/2)\) by the exact run
+decomposition of \cite{Sparse}. It reduces the joint parity
+factor to its repair and endpoint bits, with Fourier
+one-norm
+\(\exp(O(B(X)\log(2+L)))=X^{o(1)}\) before the small-angle
+matrix phase is added. The two real input-borrow branches
+are pasted on the actual lower digit grid.
+
+It remains to consider angles outside these neighborhoods
+for sparse targets, and outside the origin neighborhood
+for locally change-rich targets. Lemma~\ref{le:carry} gives
+some \(\sigma>0\) for the high-angle prime sum. Completion
+of a single arithmetic progression is an average of additive
+twists, for each of which the bound is uniform.
+Subtract the two bulk prefix sums, remove prime powers,
+and use partial summation to remove the prime logarithm.
+This costs only logarithms and bounds the individual prime
+sum of \(F_\theta\) by \(X^{1-\sigma+o(1)}\).
+Choose \(\xi<\sigma/4\).
+The sum of these errors over \(d\le X^\xi\) has a power
+saving relative to \(H\).
+For these same angles the untwisted integer model has
+\(|\Phi_N(\theta)|\le X^{-c'}\) for some \(c'>0\), by the
+same free bit bounds at additive frequency zero, averaging
+over the incoming borrow. Multiplying by the ordinary
+prime counts over \(d\) is harmless, since the trivial
+sum of progression lengths is \(O(H\log X+X^\xi)\).
+Thus the displayed log-power estimate holds on the whole
+score torus, in each target class.
+
+Invert the two integer score phases:
+\(\mathbf1_{\{S_N=k\}}=\int_{\T^2} F_\theta
+\e(-\theta\cdot k)\,d\theta\).
+The summed signed discrepancy retains the same bounds.
+For the ordinary term use the prime case of the ordinary
+interval estimate in \cite[Proposition~3.1]{Waves}
+at \(H\ge X^{1-\xi}\), taking \(\xi<.02\).
+This replaces each plain prime progression count by its
+logarithmic integral, with error \(O_A(H(\log X)^{-A})\)
+after summing the allowed moduli.
+Uniformity in the inverse phase gives the asserted uniformity
+in the sites \(k\).
+
+In an aligned dyadic octave, the possible endpoints of \(I\)
+vary by \(O(1)\) and all digit positions they allow are below
+the fixed leading bit and above the parity bit.
+For any fixed candidate subword the digits of a uniform even
+target in the octave are independent fair bits. Its
+successive change indicators are independent by the bijection
+between a word and its initial bit plus its successive
+differences modulo two.
+For length at least \(.002L\), the probability of violating
+the fixed \(\eta<1/2\) threshold is \(\exp(-c_\eta L)\).
+Sum over the \(O(L^2)\) fixed candidate intervals of digit
+positions. A general dyadic range lies in at most two
+aligned octaves.
+This proves the assertion about the size of the first
+target class and completes Theorem~\ref{th:prime}.
+
+\begin{proof}[Proof of Corollary~\ref{co:rough}]
+The integer local limit \cite[Theorem~1]{Local} gives
+\(\mu_N(k)\asymp_M m^{-1}\) in the stated central range.
+Apply the ordinary lower linear sieve to the weighted prime
+set selected by \(S_N=k\), sifting \(N-p\).
+The mass is \(\mu_N(k)\ph(W)^{-1}\int_Jdt/\log t\)
+and the local density at an allowed prime \(q\) is
+\(1/(q-1)\) by Theorem~\ref{th:prime}. Use level \(X^\xi\)
+and cutoff \(z=X^{\xi/3}\). The sieve parameter is three,
+so the dimension-one lower sieve factor is positive.
+The error is negligible by the sum of absolute errors
+in the theorem. The local product is \(\gg(\log X)^{-1}\).
+Primes dividing \(N\) can be removed at cost \(O(\log X)\).
+Every remaining \(N-p\) is free of prime factors below \(z\),
+including the primes dividing \(WN\) by the guard and
+the deletion. Its size is at most \(N\). This gives
+the factor bound and the lower count.
+\end{proof}
+
+\section{The remaining signed estimate}
+
+For sparse targets, both model peaks therefore have signed
+arithmetic comparisons at the original Chen level, once the
+run decomposition is used. The complement of their two fixed
+neighborhoods has exponentially small integer-model mass
+in Fourier inversion. To transfer exact sites at that level
+one needs an estimate for the original weighted angular
+integrals on this complement, with the inverse phase of the
+site included. The carry theorem above supplies the corresponding
+prime estimate up to \(X^\xi\). The same argument with a
+separate additive completion for each sieve modulus loses the
+number of moduli, and it does not extend to the two ordered
+triple-product sequences. Ordinary distribution on those
+sequences gives no bound on these angular integrals.
+
+Mauduit and Rivat treat one digital prime weight. The use
+here of their criterion involves two reflected scores and
+true moving carries. In particular a shifted digit statistic
+on the second leg can share a parity mode with the first.
+The small-angle arithmetic comparison and the sparse-target
+treatment of that mode allow their theorem to be applied to
+the other parts of the torus.
+
+\begin{thebibliography}{9}
+\bibitem{MR} C. Mauduit and J. Rivat,
+\emph{Prime numbers along Rudin--Shapiro sequences},
+J. Eur. Math. Soc. \textbf{17} (2015), 2595--2642.
+\href{https://doi.org/10.4171/JEMS/566}{DOI}.
+\bibitem{Gate} \emph{Fourier and cube bounds for reflected binary word counts},
+companion research note, 2026.
+\bibitem{Sparse} \emph{Sparse-target parity and exact counts in Chen's sieve},
+companion research note, 2026.
+\bibitem{Local} Z. Shen, \emph{A uniform local limit for reflected
+binary word counts}, Article IV research record, 2026.
+\bibitem{Windows} Z. Shen, \emph{Exact counts and shrinking windows in Chen
+representations}, Article IV research record, 2026.
+\bibitem{Waves} Z. Shen, \emph{Chen representations with prescribed digit
+windows}, Article IV research record, 2026.
+\end{thebibliography}
+
+\end{document}

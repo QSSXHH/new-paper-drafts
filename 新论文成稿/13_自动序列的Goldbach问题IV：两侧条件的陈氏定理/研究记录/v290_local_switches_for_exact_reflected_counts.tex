@@ -1,0 +1,685 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\title{Local Chen switches for exact reflected binary word counts}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate the original signed Chen switches for paired adjacent
+binary \(11\) phases in a physical short interval. An odd-step
+average on the actual CRT rows allows a fixed upper digit cut.
+The short difference then spans the complete period, with no
+loss in the normalization by the interval length.
+Combined with the integer local limit, this gives exact prescribed
+central count pairs on a \(.940\log_2N+O(1)\)-bit block in
+windows of length \(\asymp N^{.986}\). The result holds for
+targets with few binary switches and for targets with a positive
+density of switches in a fixed thin collar below the top cut.
+Both assertions use the prime arm and the two original ordered
+switches at level \(N^{.477}\).
+\end{abstract}
+
+\section{The signed local statement}
+
+Let \(X=N\) be even, \(0<c<1/2\), and \(J\) an interval in
+\([cX,(1-c)X]\) of length \(\asymp H=X^r\), \(.977<r\le1\).
+Fix \(6\mid W\) and a strict class \(b_0\bmod W\), so that
+\((b_0(N-b_0),W)=1\).
+Write \(D=X^{.477}\), \(Y=X^{.310}\), and \(z=X^{2/21}\).
+We use the prime indicator and the two ordered switched indicators
+of \(n=p_1p_2p_3<X\) in
+\[
+ \mathcal R_2:\ z\le p_1<Y\le p_2\le p_3,\qquad
+ \mathcal R'_2:\ Y\le p_1\le p_2\le p_3.
+\]
+The physical intervals \(J_f\) are \(J,N-J,N-J\) and the
+classes \(b_f\) are \(b_0,N-b_0,N-b_0\).
+The original \(\lambda(d)\) are supported on squarefree \(d\le D\)
+coprime to \(WN\), and are \((D,Y)\)-factorable on the prime arm
+and \((D,1)\)-factorable on the switches in the joint-coefficient
+sense of \cite[Section 2]{Waves}. In particular, at the indicated
+splits they can be written as
+\(\lambda(d)=\sum_{uv=d}\gamma(u,v)\) with
+\(|\gamma(u,v)|\ll\tau(uv)^C\), for fixed \(C\).
+Fixed finite sums of such coefficients are allowed.
+For a weight \(w\) on the prime variable set
+\[
+ \mathcal T_f(w)=
+    \sum_d\lambda(d)
+       \sum_{\substack{n\in J_f,\ n\equiv N\ (d)\\n\equiv b_f\ (W)}}
+       f(n) w_f(n),
+ \qquad
+ w_f(n)=
+ \begin{cases} w(n)&\text{on the first arm},\\
+                w(N-n)&\text{on either switch}.
+ \end{cases}
+\]
+
+Let \(u=a\log_2 X+O(1)\), \(v=b\log_2 X+O(1)\), with
+\(0<a<b<2r-1\) fixed. Write \(P=2^v\), \(m=v-u\), and
+\(\e(t)=\exp(2\pi i t)\). Denote the actual adjacent \(11\)
+counts wholly in \([u,v)\) on \(x,N-x\) by \(\mathbf S(x)\).
+They are read modulo \(P\) even outside the physical interval.
+Set \(F_\theta(x)=\e(\theta\cdot\mathbf S(x))\), \(\theta\in\T^2\).
+For an integer interval of binary positions \(I\), write \(j_N(I)\)
+for the number of switches of the target bits of \(N\) within \(I\).
+Put \(\pi=(1/2,1/2)\in\T^2\).
+
+\begin{theorem}[Signed local transfer]\label{th:local}
+For every \(d_0>0\), all three arms satisfy
+\[
+       \mathcal T_f\bigl(F_\theta\,\e(\omega\,\cdot)\bigr)
+                         \ll H X^{-c_0}
+\]
+uniformly in the physical endpoints, the fixed strict guard, the
+permitted coefficients, and \(\omega\in\mathbb R\), whenever
+\(\operatorname{dist}(\theta,\{0,\pi\})\ge d_0\).
+There is a fixed \(l_*>0\), depending only on the scale margins,
+for which the same holds if \(\operatorname{dist}(\theta,0)\ge d_0\)
+and \(j_N([v-\lfloor l_*\log_2 X\rfloor,v))\ge s_0\log_2 X\),
+for any fixed \(s_0>0\). The positive saving can depend on these
+fixed parameters and on the guard.
+\end{theorem}
+
+\begin{corollary}[Exact two-leg point values]\label{cor:exact}
+Put \(C=\lfloor N/2^u\rfloor\bmod 2^m\). Assume either that the
+number of runs of \(C\) is at most \(\xi_* m\), for a sufficiently
+small fixed \(\xi_*>0\), or that the top collar in
+Theorem~\ref{th:local} has the stated positive switch density.
+Every prescribed integer pair \(\mathbf k\) within
+\(M\sqrt m\) of \(((m-1)/4,(m-1)/4)\) has
+\[
+  \#\{p\in J,\ p\equiv b_0\ (W):\
+       N-p\text{ is }P_2,\ \mathbf S(p)=\mathbf k\}
+              \gg_M \frac{H}{\varphi(W)(\log X)^3},
+\]
+where \(p\) is prime. In particular \((r,a,b)=(.986,.020,.960)\)
+is permitted. The first case includes every \(o(m)\)-run family.
+\end{corollary}
+
+\section{The actual rectangular square and odd-step average}
+
+In a Type II dyad let \(A B\asymp X\), \(X^{.310}\ll A\ll X^{1/2}\).
+Write \(G=X/H\), \(A_*=A/G\), \(B_*=B/G\), and \(X_*=X/G^2\).
+Partition the \(a\)-dyad into \(O(G)\) intervals of length \(O(A_*)\).
+For each such rectangle the true product condition confines \(b\)
+to an interval of length \(O(B_*)\). The guard separates into a
+fixed number of coefficient residue pairs. Split the modulus at
+\[
+                U=\min(D,A X^{-.023}),\qquad V=D/U.
+\]
+On marked prime-arm dyads \(A\gg X^{1/3}\), so \(U\ge Y\).
+In an outer dyad \(u_o\asymp O\le O(U)\), Cauchy--Schwarz
+in \(u_o,b\) removes the \(b\)-coefficient. A second
+Cauchy--Schwarz over the physical rectangles shows that the
+multiplier for their sum of nonnegative row bounds is
+\(O B X^{o(1)}\) in the square. Here the number of rectangles
+times their \(b\)-length is \(O(B)\).
+
+If the two inner moduli are \(ge,ge'\), with \((e,e')=1\),
+the original congruences in a row imply
+\[
+  a'=a+g u_o y,\quad 0<|y|\ll A_* /(gO),\qquad
+  b=b_1+\mathfrak m n,\quad \mathfrak m=g u_o ee'.
+\]
+Indeed the common modulus is \(g u_o\), and \(N\) is a unit
+at both moduli. The actual \(n\)-interval is the intersection
+determined by \(ab,a'b\in J_f\) and the short rectangle.
+The nonnegative sum of squares after removing the
+\(b\)-coefficient can be enlarged to all \(b\) in that rectangle.
+The class restriction on \(a\) can be retained up to taking
+positive envelopes. There is only one \(b\bmod\mathfrak m\) per
+compatible pair. Thus the two slopes in the true row are
+\(\alpha=a\mathfrak m,\ \alpha'=a'\mathfrak m\).
+The literal row phase is a product of the two digital phases
+and an external linear twist in \(n\).
+
+Set \(R=g O\), \(S=g O E E'\), \(Z=A_* /R\) and \(L_*=B_* /S\),
+where \(e\asymp E,\ e'\asymp E'\). For this dyad a counting
+envelope and the row length have product
+\begin{equation}\label{eq:volume}
+ \mathcal D L_*=(A Z O E E')\,\frac{B_*}{S}
+              =\frac{A X_*}{g^2 O}.
+\end{equation}
+The full \(a\)-dyad occurs only once in this expression, since
+each \(a\) belongs to one rectangle. In particular no completion
+by \(G\) is required in that variable.
+We use \(A S\ll X^{.977}\), since \(S\le U V^2\) up to constants,
+and \(R/g\ll U\).
+The \(a=a'\) term divided by \(H^2\), after the multiplier
+\(OBX^{o(1)}\), is
+\[
+  \ll X^{o(1)}\bigl(U/A_*+D^2/X_*\bigr)
+  \ll X^{-(r-.977)+o(1)} .
+\]
+The first bound follows by counting the final point in each
+progression and by summing \([v_1,v_2]^{-1}\) over the
+two inner moduli \(v_1,v_2\le V\).
+The bound for \(A S\) also gives \(L_*\gg X^{r-.977}\), so
+the last point in a row is covered by its length envelope.
+Using \eqref{eq:volume}, \(g>X^\epsilon\) has relative squared
+cost \(O(X^{-\epsilon+o(1)})\) for every fixed \(\epsilon>0\).
+Henceforth \(g\le X^\epsilon\) and \(Z,L_*\) are positive powers.
+
+Choose a small fixed \(\eta>0\) relative to \(r-.977\) and
+\(2r-1-b\). If necessary put
+\[
+         T_0\asymp \max(1,PG X^\eta/(AS)).
+\]
+Average over odd \(t\asymp T_0\) and split the real counter
+by \(n\bmod t\), taking \(t=1\) if the inequality already holds.
+For \(n=j+tn'\) the exact slopes become \(a t\mathfrak m\)
+and \(a't\mathfrak m\). The starting integers depend on \(j\)
+and the true rows. Both the congruence and the two product
+cutoffs are retained by this substitution.
+In the envelope \(t\) multiplies \(e\), with no new restriction
+on its gcd with \(e'\). Divisor multiplicity is \(X^{o(1)}\).
+The new \(\mathcal D\) and \(L_*\) have factors \(T_0\) and
+\(T_0^{-1}\), respectively. Summation over residues \(j\),
+with the average over \(t\), introduces only a constant factor
+after taking a uniform bound in the starts and lengths.
+Writing \(S\) for the lifted scale we now have
+\begin{equation}\label{eq:liftspan}
+       AS/G\gg P X^\eta,\qquad
+       B_*/S\gg X^{\min(r-.977,\,2r-1-b-\eta)},\qquad
+       S R Z=AS/G .
+\end{equation}
+If \(S R\) is within \(X^{\pm\delta}\) of \(P\), repeat the
+same averaging with multiplier \(\asymp P X^\delta/(S R)\),
+up to fixed constants. It is \(O(X^{2\delta})\), for
+\(\delta>0\) chosen sufficiently small after \(\eta\), and
+brings the scale into \(S R\gg P X^\delta\).
+The fixed powers in \eqref{eq:liftspan} remain positive.
+
+\section{Arithmetic averages at the fixed upper period}
+
+We give the details needed to use the fixed-period differencing
+method in \cite[Section 4]{Central}, based on \cite{II,Spi}.
+Use a fixed large integer \(J_0\), a small absolute \(c_1>0\),
+and the integers
+\[
+ \mu=\left\lfloor\frac{v}{J_0+1+c_1/8}\right\rfloor,\quad
+ \rho=v-(J_0+1)\mu,\quad \sigma=\lfloor c_1\mu\rfloor .
+\]
+Thus \(2^{O(\mu)}\) is made small against the fixed arithmetic
+margins by increasing \(J_0\), with \(\rho,\mu\asymp\log X\).
+Set \(Q_1=2^{\mu+3\sigma}\), \(Q_2=2^\sigma\) and
+\(Q_{J_0}=2^{\mu+\sigma}\).
+In each row take any interval of length \(O(L_*)\), by
+passing to intervals of comparable reference length if needed.
+Uniform bounds on intervals of length between two fixed
+multiples of \(L_*\) imply the bound for shorter intervals by
+expressing their sums as a difference of two such sums with
+arbitrary starts. Longer fixed multiples are split a fixed number
+of times. This convention permits all actual clipped rows.
+
+For clarity put \(G_Z(t)=\min(1,1/(Z\|t\|))\), with value one
+at integers. We record the averaging facts used below.
+
+\paragraph{One coordinate and the last floor.}
+In each projected coordinate \(a\mathfrak m\) or
+\(a'\mathfrak m\) the product \(a u_o e e'\) has divisor
+multiplicity and at most \(O(Z)\) partner indices.
+Completion of this product modulo \(2^j\le P\) has bounded
+normalized cost, since its envelope has length \(\asymp AS/g\).
+The average of each progression discrepancy at scales
+\(2^{i\mu}\), \(i\ge2\), is a negative power, by the
+geometric bound and Erd\H os--Tur\'an with a sufficiently small
+power as the frequency cutoff.
+For an integer \(0<r_0<2^{\gamma/4}\), with
+\(\gamma>0\) a small integer multiple of \(\log_2 X\) to be chosen,
+the floor
+\[
+     \left\lfloor \zeta+\frac{r_0\alpha}{2^{v-\rho}}\right\rfloor
+                                      \pmod {2^\rho}
+\]
+selects a fixed interval of length \(2^{-\rho}\) on the circle
+in the variable \(r_0 g(a u_o e e')/P\).
+The integer product step in this circle is \(r_0 g/P\),
+which is \(o(2^{-\rho})\). Its total span is
+\(\gg r_0 AS/P\). Thus each floor value has fraction
+\(\ll X^{o(1)}2^{-\rho}\), uniformly in \(\zeta,r_0\).
+The same applies with \(\alpha'\).
+
+\paragraph{Paired discrepancy.}
+For \(0<\max(|h_1|,|h_2|)\le 2^{3\rho+O(1)}\), put
+\(h_+=h_1+h_2\). For \(h_+\ne0\), fix the nonzero product
+\[
+     u_o ee'(h_+ a+h_2g u_o y).
+\]
+Divisor multiplicity leaves \(O(Z)\) choices for \(y\) and
+at most one \(a\) per choice and fixed modulus factors.
+The zero product has fraction \(O(A^{-1})\).
+The nonzero product has range \(O(2^{3\rho}AS/g)\), so counting
+in the completed \(P\)-period bounds the fraction within
+\(O(L_*^{-7/8})\) of zero after division by \(P\) by
+\[
+       \ll X^{o(1)}(2^{3\rho}+1)(L_*^{-7/8}+P^{-1}).
+\]
+For \(h_+=0\) the phase is \(h_2 g^2u_o^2ee'y/P\).
+If \(S R\ll PX^{-\delta}\), its step is small and
+its total span is \(\gg |h_2|AS/(G P)\gg X^\eta\).
+The elementary count of near-integer windows gives a
+power-small fraction. If \(S R\gg PX^\delta\), apply the
+quadratic geometric-average lemma of \cite[Section 4]{Central}
+with outer length \(O\), inner product length \(E E'\),
+and kernel length \(Z\). Its hypothesis is
+\(O^2EE'=SR/g^2\gg P X^{\delta/2}\), with \(g\) sufficiently
+small. It applies to every nonzero Fourier frequency of reduced
+denominator dividing \(P\). An Erd\H os--Tur\'an majorant of
+the narrow interval in the \(y\)-variable gives a power saving
+in this range too. The union over \(h_1,h_2\) is small since
+the exponent of \(2^\rho\) is chosen after these margins.
+The good rows therefore have two-dimensional discrepancy
+\(\ll 2^{-3\rho}+L_*^{-1/8}(\log X)^2\) at scale \(P\),
+uniformly in the starts. Fixed dyadic shifts of the frequency
+cutoff, and any fixed smaller base powers used for the halo,
+leave these bounds unchanged.
+
+\paragraph{Numerator valuations.}
+The simultaneous shifts of \cite[(K1)--(K3)]{II} give
+integers \(K_i,M_i,p_i\) for \(\alpha\), and \(K_i,M_i',p_i'\)
+for \(\alpha'\), with common \(K_i\le2^{O(\mu)}\).
+We need only the usual exceptional count that a numerator
+\(p_i\) or \(p_i'\) is divisible by \(2^{3\gamma}\).
+Here \(0<3\gamma<\rho\), and all constants are fixed
+before this last choice. We check that count with the
+short difference range and the possibly long lifted inner factor.
+
+The arithmetic sets in the proof of the valuation lemma
+of \cite[Supplement S3]{II} are \(S,S^{\rm b}\).
+They test one or two near integers with denominators
+at most \(Q_1^2,Q_2^2\) (or \(Q_{J_0}^2\) at the final step).
+Their complete densities are \(\ll\psi_1\psi_2\) and
+\(\ll\psi_1\psi_2\,2^{-3\gamma}\), respectively, where
+\(\sum\psi_1^2,\sum\psi_2^2\ll1\).
+In the deep range use the same linearized interval majorants
+as in \cite[Section 4]{Central}. The rounded intermediate
+quantity differs from the associated linear quantity in the
+second normalized phase by at most \(Q_2^{-1}\) on the
+first strip. The majorants have Fourier one-norm \((\log X)^{O(1)}\),
+and their constant coefficients satisfy the preceding density
+bounds. For binary periods the first gcd quotient is a unit
+at every non-exact step. The Fourier error of the \(X\)-column
+is small by the average of \(G_A(\theta\mathfrak m)\) over
+\(u_oee'\) for each nonzero \(\theta\in P^{-1}\Z/\Z\).
+For a reduced denominator \(q\) the elementary bound is
+\[
+  \ll q^{-1}+\frac{\log X}{A}+
+          \frac{1+(q/A)\log X}{OE E'} .
+\]
+When \(q\) is small use \(G_A\le q/A\) on units instead.
+The large-denominator bound is small by \eqref{eq:liftspan}.
+For the \(Y\)-column use the quadratic average with length
+\(Z\) just used for paired discrepancy. These bounds are
+uniform in starting residues, so they apply to the conditional
+interval \(|a'-a|\ll A_*\).
+
+In the shallow range both valuation columns now have the
+full-span hypothesis (W) of \cite[Supplement S3]{II}.
+Their steps are \(\mathfrak m,\mathfrak m g u_o\) and their
+counting lengths can be taken as \(A,O(Z)\).
+In particular the latter span is \(\asymp AS/G\).
+The conditions (Ex) and the last (Fine) hold because the two
+steps are \(O(PX^{-\delta})\) and the remaining parameters
+have size \(2^{O(\mu)}\).
+In an intermediate gap of the hybrid count, put
+\[
+        K_X\asymp \frac{P}{S\,2^{O(\mu)}},\qquad
+        K_Y\asymp \frac{P}{S R\,2^{O(\mu)}} .
+\]
+These are fixed powers, and are less than the available
+respective lengths. The reduced denominators in the hybrid
+bound satisfy
+\[
+  \frac{P}{S\,2^{O(\mu)}}\ll q_X\ll S\,2^{O(\mu)},\qquad
+  \frac{P}{S R\,2^{O(\mu)}}\ll q_Y\ll S R\,2^{O(\mu)} .
+\]
+Indeed the upper bounds come from failure of (Fine), and the
+lower ones from the coarse-step failure in (CF), or from
+its denominator exceeding the actual column length.
+This last case uses \eqref{eq:liftspan}.
+The \(X\)-gap linear average is small by completion over
+\(u_oee'\), with \(A\) in the preceding geometric estimate
+replaced by \(K_X\). In particular
+\(q_X/(K_X O E E')\ll g\,2^{O(\mu)}/K_X\).
+
+For the \(Y\)-gap the envelope is the average of
+\(G_{K_Y}(a_0 u_o^2 ee'/q_Y)\), with \(a_0\) odd and
+\(|a_0|\ll 2^{O(\mu)}g^2\). The upper gap bound is
+\(q_Y\ll 2^{O(\mu)}g^2O^2EE'\).
+This average is small by the four ranges in
+\cite[Supplement S3, Proof of (W-Y)]{II} if \(O\) is
+at least a fixed power. Their proof uses the lower bound
+on \(K_Y,q_Y\), the displayed upper gap bound, and the
+quadratic Gauss or small-step estimates. All auxiliary powers
+here can be shrunk. To cover small \(O\) after lifting, note that
+the gap inequalities imply \(SR\ge P^{1/2}2^{-O(\mu)}\).
+Since \(R\ll S\), this gives \(S\gg P^{1/4}2^{-O(\mu)}\).
+For \(O<X^{b/100}\) one thus has \(EE'\gg X^{b/5}\).
+If \(q_Y\le EE'X^{-\xi_1}\), complete in \(ee'\), with
+divisor multiplicity, for a small fixed \(\xi_1>0\).
+Otherwise
+\(q_Y\gg X^{b/5-\xi_1}\gg |a_0|O^2X^{\xi_1}\).
+The step \(\beta=|a_0|u_o^2/q_Y\) is now a negative power
+and \(EE'\beta\gg 2^{-O(\mu)}g^{-2}\).
+The incomplete geometric mean on an interval of length
+\(\asymp EE'\) is
+\[
+   \ll \beta+(EE')^{-1}
+              +K_Y^{-1}\log X\,(1+(EE'\beta)^{-1}).
+\]
+To see it, split the sequence \(n\beta\) at consecutive
+nearest-integer changes and sum the harmonic kernel on each
+piece. All terms save a fixed power.
+Thus the hybrid errors are small for every allowed outer size.
+
+These column bounds give fraction
+\(O(2^{-3\gamma}+X^{-c_2})\) of bad tuples, by the
+product bound and the squared density sums of
+\cite[Supplement S3]{II}. For the product bound fix the modulus
+data, count the first column over the full \(a\)-dyad,
+and use the maximum of the second-column count over
+progressions of length \(O(Z)\) through a possible \(a\).
+The hybrid remainders are uniform in those progressions.
+The estimates above take place before choosing \(\gamma\)
+small enough to absorb a fixed power remainder.
+
+\section{Removal on the two true digit grids}
+
+We explain why the fixed-period arithmetic just verified
+requires only the cyclic norms of the upper retained word.
+Take the alternating cube of first step \(r_0\) and the
+successive common steps \(K_i r_i\), \(0\le r_i<2^\rho\),
+in the counter. An external linear twist contributes a unit
+scalar at the first difference, and the first difference has
+no truncation error since the function is exactly \(P\)-periodic.
+For \(i=1\), \(K_1\alpha\) is a multiple of \(2^{2\mu}\).
+For \(i\ge2\) the displacement on the left leg in direction
+\(i\) is
+\[
+       2^{(i+1)\mu}r_i M_i+O(2^{i\mu+\rho-\sigma}).
+\]
+On the reflected leg both signs reverse. For the edges whose
+high endpoint is in \([i\mu,(i+1)\mu)\), remove the strip of
+the displayed error around the mesh \(2^{i\mu-1}\) on each leg.
+That mesh includes one preceding bit. Away from the strips,
+those rewards agree across direction \(i\) and cancel in the
+alternating product. The first direction cancels all the edges
+below \(2\mu\) exactly. All exceptional strip masses are
+bounded by the one-coordinate discrepancies and
+\(O_{J_0}(2^{\rho-\sigma})\). Translating the cuts of the
+reflected grid changes starting residues only.
+
+For the final retained word put \(M_0=2^{v-\rho}\).
+The higher approximation also gives
+\[
+          K_i r_i\alpha=M_0 r_i p_i+
+                                  O(M_0 2^{\rho-\sigma})
+\]
+for every \(i\), with the analogous formula for \(\alpha'\).
+Remove the corresponding strips around the mesh \(M_0/2\)
+on both legs, for the two first-step ends separately.
+Each such end now has its actual preceding pair of bits and
+incoming borrow. These states are constant in a lower-residue
+strip of \(x\bmod M_0\) with integer endpoints. In particular
+the borrow is \(1[x\bmod M_0>N\bmod M_0]\).
+The upper words after the remaining vertex displacements use
+the shift \(\sum\varepsilon_i r_i p_i\) on the left, and its
+negative on the reflected leg, with these genuine initial states.
+All these statements use exact Euclidean quotients.
+
+Partition the fractional lower coordinate into
+\(T=2^\gamma\) equal cells. Each of the two first-step ends
+has only a bounded number of lower-state boundaries, as
+does the carry of \(r_0\alpha\). Discard the cells meeting
+those boundaries. They cost \(O(1/T)\) and the
+one-coordinate discrepancies. For each remaining cell the
+initial states \(s_0,s_1\) and the quotient displacement \(c\)
+of the first step are fixed. The two-dimensional completion
+now samples the two upper words independently, with total error
+\(O(T^2 2^{2\rho}D^{(2)})\), where \(D^{(2)}\) is the
+row discrepancy. This is the ordinary rectangle count
+for the two raw coordinates at scale \(P\).
+
+Let \(g_s(w)\) be the retained two-leg phase with initial
+state \(s\) on \(w\in\Z/2^\rho\Z\).
+One half of the completed main term uses
+\[
+  \Gamma(c;\mathbf d)=
+  \E_w\prod_{\varepsilon\in\{0,1\}^{J_0}}
+      \mathcal C^{|\varepsilon|}
+      \left(g_{s_0}(w+\varepsilon\cdot\mathbf d)
+       \overline{g_{s_1}(w+c+\varepsilon\cdot\mathbf d)}\right),
+\]
+with \(\mathbf d=(r_i p_i)_i\), and \(\mathcal C\) conjugation.
+The other half uses its own initial states and primed
+numerators. Cauchy--Schwarz separates the halves.
+On good tuples every \(r_i\mapsto r_i p_i\bmod 2^\rho\)
+has multiplicity at most \(2^{3\gamma}\).
+The last-floor bound completes \(c\) with a divisor loss,
+even when the states of the two ends differ, since
+there are only finitely many state pairs.
+Upon completing \(\mathbf d,c\), expand \(|\Gamma|^2\)
+with the second \(w\)-variable written as \(w+h\).
+The Gowers--Cauchy--Schwarz inequality gives
+\[
+    \E_{\mathbf d,c}|\Gamma(c;\mathbf d)|^2
+       \le \max_s\|g_s\|_{U^{J_0+2}(\Z/2^\rho\Z)}^{2^{J_0+2}} .
+\]
+The true retained interval is \([v-\rho,v)\), contained in
+\([u,v)\) when the fixed order \(J_0\) is sufficiently large.
+The all-state reflected cube estimate of
+\cite[Theorem 2]{Gate} bounds the right side by \(X^{-c_3}\)
+in either angular regime of Theorem~\ref{th:local}.
+For the second regime take \(l_*<\rho/\log_2 X\) uniformly
+for large \(X\). Its stipulated target switches all occur in
+the retained word.
+Taking \(\gamma/\log_2 X\) sufficiently small after that
+Gowers exponent absorbs the factor \(2^{3J_0\gamma}\).
+Repeated van der Corput, with lengths
+\(2^{\gamma/4},2^\rho,\ldots,2^\rho\), now gives a power
+saving on the average of the normalized true row sums.
+The boundary errors \(O(2^{O(\mu)}/L_*)\) are small by
+\eqref{eq:liftspan}. Equations \eqref{eq:volume}
+and \eqref{eq:liftspan} return it in the original normalization.
+
+\section{Prime Type I and the exact-count implication}
+
+On the prime arm use the Vaughan decomposition of
+\cite[Section 2]{Waves}. Its Type II boxes fit the proof
+above. The grouped Type I step is \(d m'\ll X^{.477+1/3}\)
+with divisor multiplicity. The strict guard forces \(m'\)
+odd, and it can be expanded into a fixed set of additive
+twists on the resulting odd-step rows.
+For each dyad \(D_*\) of steps perform the same odd splitting
+with \(t\asymp\max(1,PX^\eta/D_*)\) when the lift is needed.
+The new slope has counting scale \(D_*'\gg PX^\eta\),
+and the new row length \(\asymp H/D_*'\) is a fixed
+power, because \(D_*'\ll\max(X^{.477+1/3},PX^\eta)\).
+Relative to the original sum the factor in the slope count
+and that in the length again cancel.
+
+The preceding fixed-period proof for one form uses only the
+one-coordinate discrepancy and final floor.
+The slope variable runs over an interval of length
+\(\asymp D_*'\), with divisor multiplicity, so it completes
+modulo all the auxiliary binary moduli.
+In the valuation count choose one-dimensional Dirichlet
+denominators \(u_i\ll Q_1\), \(u_i'\ll Q_2\) at non-exact
+steps, and \(u_{J_0}\ll Q_{J_0}\) at the last step.
+The exact steps keep their prescribed exact first denominator.
+The proof of (K1)--(K3) uses these same tolerances.
+Here the density union uses \(\sum_{u\ll Q}\psi_1(u)\ll1\)
+and \(\sum_{u'\ll Q_2}\psi_2(u')\ll1\), by the
+complete density formulas. Thus the total bad numerator
+fraction is power-small. The exact low strips, the final
+one-form completion, and the squared Gowers average have the
+same proof as above. This gives the required Type I bound
+relative to \(H\), including all interval maxima.
+Partial summation handles the free logarithmic weight.
+Prime powers cost \(X^{1/2+o(1)}\).
+
+On \(\mathcal R_2\) take \(a=p_2,b=p_1p_3\).
+On \(\mathcal R'_2\) take \(a=p_1,b=p_2p_3\).
+The original order gates are separated by the logarithmic
+half-integer cutoffs of \cite[Section 2]{Waves} at
+polylogarithmic cost. The real product interval is still the
+one used in the square, and all the coefficients are divisor
+bounded. Reflection exchanges the two angles and negates
+the external twist. This proves Theorem~\ref{th:local}.
+
+\paragraph{The parity neighborhood for sparse targets.}
+It suffices to strengthen the near-parity input of
+\cite[Theorem 2]{Parity} to a small fixed positive
+bound on the proportion of runs.
+Use an \(h\)-bit chunk and the finite state transition matrix.
+At \(\theta=\pi\), for a constant target chunk, each entry is
+a signed sum of disjoint cylinders with a repair prefix and
+at most two endpoint bits. The incoming edge is fixed by
+the endpoints, and an exit-state test changes only the
+same prescribed bits and the repair condition.
+This is the literal parity identity of
+\cite[Lemma 1]{Parity}. Each such entry has uniformly shifted
+Fourier one-norm \((h+1)^{O(1)}\), by interval completion.
+At all angles the one-norm is \(O(2^{h/2})\) per entry
+by Parseval. The shifted finite-state Fourier one-norms
+submultiply over concatenation, by the exact block recursion of
+\cite[Lemma 4]{Small}. At fixed \(h\), continuity in \(\theta\)
+keeps the constant-chunk norm polynomially bounded in a
+fixed neighborhood of \(\pi\).
+Choose \(h\) large before shrinking this neighborhood.
+Since there are at most as many nonconstant chunks as runs,
+for sufficiently small \(\xi_*\) the sum of the clean
+\(O(\log(h+1))\) costs and the remaining \(O(h)\)
+costs gives any prescribed small power \(X^\epsilon\).
+This works for \(C\) and \(C-1\bmod 2^m\).
+The two true low borrow strips are pasted and completed
+exactly as in \cite[Theorem 2]{Parity}.
+At zero apply the small-angle estimate directly.
+The required wave band exists because \(a>0\) and \(b<2r-1\).
+
+\paragraph{Integer inversion.}
+For sparse targets use the two neighborhoods just controlled
+and Theorem~\ref{th:local} off them. For the top-collar
+condition use the neighborhood of zero and the second part of
+that theorem elsewhere. In the discarded angular range the
+ordinary complete-period moment is power-small by
+\cite[Theorem 1]{Gate}, since the whole word contains the
+retained collar. The signed estimate is therefore centered
+by the true complete-period mean throughout the torus.
+Fourier inversion gives a power-small discrepancy for the
+exact point selector on each original arm.
+The period model assigns each prescribed pair mass
+\(\asymp_M m^{-1}\) by \cite[Theorem 1]{Local}.
+This uses the actual lower-residue borrow law, independent
+of the uniform word. The fixed strict guard is retained in
+the signed estimate and in the ordinary sieve model.
+The positive Chen bracket of \cite[Sections 3--4]{Waves}
+then proves Corollary~\ref{cor:exact}.
+
+\paragraph{Comparison.}
+The prime-number theorem of Mauduit and Rivat~\cite{MR}
+uses digital carry and Fourier bounds for a single prime
+argument. Spiegelhofer~\cite[Proposition 3.1]{Spi}
+controls absolute progression sums of Thue--Morse.
+The present averaging keeps the two simultaneous original
+product congruences and their clipped counter. Its scale
+condition is \(P\ll H^2/X\) by a fixed power, so that the
+lifted difference spans a full period and the lifted row
+still has a power length.
+
+\paragraph{Why the difference span needs attention.}
+The unlifted one-step row can fail the original two-column
+valuation bound at \(r=.986\), even on supported prime pairs.
+For outer and inner moduli equal to one, use a prime dyad
+\(a\asymp A=2^\nu\), where \(A\asymp X^{.34}\) for
+\(\mathcal R_2\) and \(A\asymp X^{.32}\) for \(\mathcal R'_2\).
+In the unlifted dynamic cut of \cite[Section 5]{II}, write
+\(Q=2^{(J_0+1)\mu}=A2^{-\rho'}\) and \(Q'=2^{\mu+\sigma}\).
+We may take \(2^{\rho'}Q'\ll G=X^{.014}\) by a fixed power
+and \(3\gamma<\rho'\) by a fixed power in exponent.
+At final denominator \(u=1\), both slopes have the same bad
+rounded numerator whenever
+\[
+      |a-pQ|\le Q/(10Q'),\quad
+      |a'-a|\le A/(100G),\quad 2^{3\gamma}\mid p .
+\]
+The slope \(a'\) then has the same nearest integer \(p\) after
+division by \(Q\), with both fractional errors below \(1/Q'\).
+Using centers \(pQ\) in an interior fixed fraction of the dyad
+gives \(\asymp A/(Q2^{3\gamma})\) intervals of length
+\(\asymp Q/Q'\). Their subdivisions into intervals of length
+\(\asymp A/G\) contain
+\[
+       \gg \frac{A^2}{G Q'2^{3\gamma}(\log X)^2}
+\]
+ordered pairs of distinct primes in the same fixed unit class
+modulo \(W\), by the short interval prime theorem in fixed
+progressions \cite{PPS}. This is larger by a power than the
+putative product of the two complete numerator densities,
+which would count \(O(A^2/(G(Q')^2 2^{3\gamma}))\) pairs
+even before requiring primes.
+For each such pair the two product cuts have a common
+\(b\)-interval of length \(\asymp H/A\).
+In \(\mathcal R_2\) take the other short prime at exponent \(.10\)
+and the largest at exponent \(.56\). In \(\mathcal R'_2\)
+take them at exponents \(.33\) and \(.35\).
+Fix their unit classes modulo \(W\) to obtain the actual
+product guard. The same short interval prime theorem on the
+largest prime then gives \(\gg H/(A(\log X)^2)\)
+ordered semiprime values of \(b\) for either pair.
+Thus the loss occurs on actual rows of either switch.
+The odd-step average supplies the missing span before the
+valuation argument.
+
+\begin{thebibliography}{10}
+\bibitem{Waves} Z. Shen, \emph{Chen representations with prescribed
+digit windows}, Article IV research record, v285, 2026.
+\path{chen_representations_with_digit_windows.tex}.
+\bibitem{II} Z. Shen, \emph{Goldbach problems for automatic sequences II.
+Chen's theorem}, v2.0.2, 2026. Type II common-shift proof
+and Supplement S3.
+\bibitem{Central} Z. Shen, \emph{Bilinear estimates on long digit
+blocks and a central Chen theorem}, Article IV research record, v262, 2026.
+\path{chen_across_central_non_normal_insertions.tex}.
+\bibitem{Gate} Z. Shen, \emph{Fourier and cube bounds for reflected
+binary word counts}, Article IV research record, v289, 2026.
+\path{v289_reflected_word_fourier_and_cube_bounds.tex}.
+\bibitem{Parity} Z. Shen, \emph{Sparse-target parity and exact counts
+in Chen's sieve}, Article IV research record, v289, 2026.
+\path{v289_sparse_parity_and_exact_binary_chen.tex}.
+\bibitem{Small} Z. Shen, \emph{Exact counts and shrinking windows
+for digital statistics in Chen representations}, Article IV
+research record, v288, 2026.
+\path{v288_exact_and_shrinking_digit_statistics_in_chen_sieve.tex}.
+\bibitem{Local} Z. Shen, \emph{A uniform local limit for reflected
+binary word counts}, Article IV research record, v288, 2026.
+\path{v288_uniform_local_limit_for_reflected_binary_counts.tex}.
+\bibitem{MR} C. Mauduit and J. Rivat, Prime numbers along Rudin--Shapiro
+sequences, \emph{J. Eur. Math. Soc.} 17 (2015), 2595--2642.
+\href{https://doi.org/10.4171/JEMS/566}{DOI}.
+\bibitem{Spi} L. Spiegelhofer, The level of distribution of the
+Thue--Morse sequence, \emph{Compos. Math.} 156 (2020), 2560--2587.
+\href{https://doi.org/10.1112/S0010437X20007563}{DOI}.
+\bibitem{PPS} A. Perelli, J. Pintz and S. Salerno, Bombieri's theorem
+in short intervals, \emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.}
+11 (1984), 529--539.
+\href{https://www.numdam.org/item/ASNSP_1984_4_11_4_529_0/}{Primary source}.
+\end{thebibliography}
+\end{document}

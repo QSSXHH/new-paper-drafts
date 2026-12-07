@@ -1,0 +1,458 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\title{Fourier and cube bounds for reflected binary word counts}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate the phase of two binary \(11\) counts on a number and
+its reflected leg. A four-digit test keeps the original integer
+displacement in addition to the two count increments. It determines
+the exact single-block resonances and gives additive Fourier
+decay uniform in the target and in the real phase parameters.
+A finite difference argument on true carry cells extends the
+bound to every fixed cyclic Gowers order. At the exceptional
+parity phase a target switch provides a local contraction.
+We also verify the Fourier and carry hypotheses for the
+padded middle-window function used in the prime-number method
+of Mauduit and Rivat.
+\end{abstract}
+
+\section{Reflected words and their three frequencies}
+
+Write \(\T=\R/\Z\), \(\ee(z)=\exp(2\pi i z)\), and let
+\(\|\cdot\|_{\T^d}\) be Euclidean distance to zero on the torus.
+For a fixed binary target word \(t_0,\ldots,t_{L-1}\), read
+the independent raw bits \(x_i\) low to high, with incoming
+borrow \(b\). The reflected bit and next borrow are
+\[
+ y=(t-x-b)\bmod2,\qquad b'=\one_{\{t-x-b<0\}}.
+\]
+With previous bits \(p,q\) the next state is \((x,y,b')\),
+and the two count rewards are \((px,qy)\). Denote their
+total by \(C(x)=(C_1(x),C_2(x))\). Set
+\(x=\sum_{j<L}2^j x_j\) in the numerical additive phase.
+An arbitrary incoming state \((p,q,b)\) and an arbitrary
+terminal test of absolute value at most one are allowed.
+In particular \(p=q=0\) gives the usual counts internal
+to the two words. Let \(J(t)\) count the target switches
+between consecutive bits. Put
+\[
+ P=(1/2,1/2),\qquad d(\theta)=
+          \operatorname{dist}(\theta,\{0,P\})\quad(\theta\in\T^2).
+\]
+The normalized one-bit transition has edge weight
+\(\tfrac12\ee(\theta_1px+\theta_2qy+\lambda x)\).
+In a word with additive twist \(\ee(\alpha x)\), the parameter
+at position \(j\) is \(\lambda_j=2^j\alpha\bmod1\).
+
+\begin{theorem}\label{thm:fourier}
+Let \(\mathcal T\) be the transition product for a word of length
+\(L\) with phases \(\theta,\alpha\). For \(L\ge4\),
+\begin{equation}\label{eq:sumdist}
+ \|\mathcal T\|_{\infty}
+ \le\exp\!\left(-c\sum_{j=0}^{L-4}
+     \operatorname{dist}\big((\theta,2^j\alpha),\mathcal R_j\big)^2\right).
+\end{equation}
+Here \(\mathcal R_j=\{(0,0,0)\}\) for a nonconstant four-bit
+target subword starting at \(j\). For a constant subword one
+can take
+\[
+ \mathcal R_j=\{(0,0,0),(P,0),(P,1/2)\}.
+\]
+In particular, with all phases real and with a uniform constant,
+\begin{equation}\label{eq:simple}
+ \|\mathcal T\|_\infty
+ \le\exp\!\left(-c'\left[
+ L d(\theta)^2+J(t)\|\theta\|_{\T^2}^2+
+       \sum_{j=0}^{L-4}\|2^{j+1}\alpha\|_{\T}^2\right]\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For each four-bit target and each entry state, enumerate the
+sixteen raw words. Group by the exact end state and generate
+the integer lattice of differences of
+\[
+                         (C_1(x),C_2(x),x).
+\]
+Its index is the gcd of the absolute three-by-three minors of
+the difference vectors. The complete row results are
+\[
+\begin{array}{lccc}
+\text{target and entry}&
+  \Z^3 & \Delta C_1+\Delta C_2\ \text{even}
+       & \Delta C_1+\Delta C_2+\Delta x\ \text{even}\\ \hline
+\text{one of the fourteen nonconstant targets}&8&0&0\\
+\text{constant target}&4&2&2
+\end{array}
+\]
+The index-two cases occur exactly at the absorbing borrow
+\(b=1-t\) of the constant target. They are the middle column
+when \(p\ne q\) and the last column when \(p=q\).
+In those rows the reflection is a complement. The interior
+parity of the two counts is the length minus one plus the first
+and last raw bits, modulo two. The incoming edge cancels the
+first-bit contribution precisely when \(p\ne q\).
+The accompanying exact replay records the full-rank indices.
+
+Two same-end words of phase difference \(z\) give an absolute
+row-sum deficit at least \(c\|z\|_{\T}^2\). The deficit thus
+dominates the maximum of such squared distances over the row.
+The zero set of these distances is the annihilator of its
+difference lattice. By full rank and finiteness of the rows,
+the maximum dominates squared distance to that zero set.
+Each of the four disjoint tilings by four bits therefore gives
+the bound over its own blocks. Taking the geometric mean of
+the four gives \eqref{eq:sumdist}. There are \(L-3\)
+four-bit windows, and at least \(J(t)/3\) are nonconstant.
+On every window the two projected distances to \(\{0,P\}\)
+and to \(\{0,1/2\}\) control the count and additive coordinates.
+On a nonconstant window the count distance is to zero.
+These observations give \eqref{eq:simple}.
+\end{proof}
+
+On a fixed neighborhood of \(\theta=0\), the same proof uses
+\(\|2^j\alpha\|_{\T}^2\) in place of
+\(\|2^{j+1}\alpha\|_{\T}^2\), with a smaller constant. Indeed
+the two points with count phase \(P\) are separated from
+this neighborhood. Near \(P\) the half frequency really
+can occur. For the all-one target, initial borrow zero,
+and free endpoint, one has at \(\theta=P\)
+\[
+ \ee(P\cdot C(x))=(-1)^{L-1+x_0+x_{L-1}}.
+\]
+At a cyclic frequency \(\alpha=a/2^L\), the complete average
+vanishes for even \(a\). For odd \(a\), multiplying the
+first-bit and last-bit factors and the geometric sum for the
+interior gives absolute value
+\(2^{-(L-2)}/|1+\ee(\alpha)|\).
+In particular at \(\alpha=1/2\pm2^{-L}\) the absolute value
+tends to \(2/\pi\).
+
+The theorem applies on any free contiguous dyadic part of
+a longer pair of words. Fixed lower digits determine the
+true incoming borrow and preceding pair. Fixed upper raw
+digits make the rest of the reflected word a function of
+the outgoing borrow. The seam with the upper word sees
+only the last pair and that borrow. All these data thus
+enter as literal initial and terminal factors.
+The same reasoning covers fixed low residue classes and
+cyclic unit affine changes of variable. For the latter the
+discrete Fourier coefficients are permuted up to phases.
+Completion gives a factor \(O(1+L)\) for a real additive
+twist after such a cyclic change, or for a sum restricted to
+one interval in a complete period. Indeed the Fourier
+\(\ell^1\) norm of the real exponential or that exponential
+times an interval indicator is \(O(1+L)\) by the geometric
+sum. An even multiplier first fixes its corresponding low
+residue, then acts by a unit on the shorter free cycle.
+
+\section{Higher cube orders}
+
+For \(k\ge2\) use the normalized cyclic Gowers norm on
+\(\Z/2^L\Z\). Let \(f(x)=\ee(\theta\cdot C(x))\,W(s_{\rm out})\)
+with an admissible incoming state and \(|W|\le1\).
+
+\begin{theorem}\label{thm:cube}
+For every fixed \(k\ge2\) there are effective constants
+\(c_k>0\), \(C_k<\infty\) such that for all real phases
+and all binary target words
+\begin{equation}\label{eq:cube}
+  \|f\|_{U^k(\Z/2^L\Z)}^{2^k}\le
+  C_k\exp\!\left(-c_k\left[
+      L d(\theta)^2+J(t)\|\theta\|_{\T^2}^2\right]\right).
+\end{equation}
+The estimate also bounds the full complex cube transfer in
+absolute row-sum norm from any incoming tuple of cube states.
+\end{theorem}
+
+\subsection{Cube states and the finite difference test}
+
+At each bit use \(k+1\) independent raw bits, one for the
+base word and one for each increment. For each of the \(2^k\)
+vertices \(\omega\), carry the sum of its \(k+1\) selected
+raw streams. The addition carry is in \(\{0,\ldots,k\}\).
+Use each resulting left bit in the reflection transition,
+with its own borrow and its own previous bit pair. The
+cube edge reward is the alternating sum of that step's
+two-dimensional rewards, signed by \((-1)^{|\omega|}\).
+Terminal tests of absolute value at most one give the stated
+cube averages from the usual initial state with zero
+addition carries. We use the larger state set allowing any
+incoming carry and previous pair.
+
+A prescribed prefix of length
+\(r_k=\lceil\log_2(k+1)\rceil+2\) brings every row to a
+diagonal state. First take all raw bits zero to clear
+all addition carries. On the next step take all increment
+bits zero and the base bit \(1-t\) to merge the reflected
+borrows. One more common bit then makes both previous
+bits common across the vertices. This prefix has a fixed
+positive raw probability, independent of the target.
+
+Start a test block in a diagonal state. Write \(Q=2^m\)
+for its raw period and \(c\) for its target value. For a
+single raw word \(u\), the terminal state depends on the
+top bits of \(u,(c-b-u)\bmod Q\) and on the outgoing
+borrow. Its fibres in \([0,Q)\) are intervals, at most
+four in number. The borrow separates the two subtraction
+branches. The two candidates for an internal reflected
+top-bit jump differ by \(Q\), so only one can lie in
+\([0,Q)\). A fibre contains an aligned dyadic
+subinterval of depth at least \(m-4\) if it has maximal
+length.
+
+Suppose the cube row on this block has absolute row sum
+one. For every \(u,\ldots,u+k\) in one terminal fibre,
+compare the cube with base \(u\) and all increments \(1\)
+to the cube with base \(u\) and all increments zero.
+Their addition carries out are zero, and all other exit
+states coincide. The phase of the zero-increment cube
+is one. Equality in the triangle inequality at the
+common exit therefore gives, for \(g(u)=\theta\cdot C(u)\),
+\begin{equation}\label{eq:diff}
+                     \Delta^k g(u)=0\pmod1 .
+\end{equation}
+If \(\theta\) is rational with denominator \(d\), put
+\(D=d\,k!\). For \(1\le i<k\), the identity
+\(\binom Di=(D/i)\binom{D-1}{i-1}\) shows divisibility
+by \(d\). Expanding the \(D\)-step shift as
+\( (1+\Delta)^D\) now gives \(g(u+D)=g(u)\pmod1\)
+whenever both arguments are in a terminal fibre. The
+higher differences only use values in \([u,u+D]\).
+
+\subsection{An effective uniform length outside parity}
+
+If a maximal terminal fibre contains at least \(D\) points,
+\(\exp(2\pi i g)\) there has an exact \(D\)-periodic extension.
+Expanding that extension into its \(D\) characters gives
+Fourier \(\ell^1\) norm at most \(\sqrt D\) by Parseval.
+On any subinterval of the fibre its inner product with
+the periodic extension is exactly one, so at least one
+real additive coefficient on that subinterval has modulus
+\(\ge D^{-1/2}\).
+On its aligned dyadic subinterval the four-bit estimate
+of Theorem~\ref{thm:fourier} bounds every such
+coefficient by \(\exp(-c(m-4)d(\theta)^2)\), after a harmless
+adjustment for small lengths. This is a contradiction for
+rational \(\theta\notin\{0,P\}\) once
+\[
+ m\ge C d^2\bigl(1+\log(d\,k!)\bigr),
+\]
+since \(d(\theta)\ge1/(2d)\). Adding the prescribed reset
+prefix shows strict row contraction on blocks of sufficient
+length from every starting state for this rational \(\theta\).
+
+To make the length uniform in the real phase, first
+apply this rational test to the nonzero denominator-three
+phases. At one length \(m_0=O(k\log(k+1))\) the same-end
+cube difference lattice in every target row has rank two.
+Indeed a lattice of lower rank has a nonzero perpendicular
+character modulo three. Every such rank-two lattice has
+index bounded by \(B_k=2^{2k+3}m_0^2\) by any independent
+pair of reward differences. The lattice on a longer block
+contains that of a prefix, since equal-end paths can be
+extended with the same raw word. Thus the possible
+annihilating characters on a longer block have denominator
+at most \(B_k\). Apply the rational test for all denominators
+up to \(B_k\), at a single longer length \(M_k\).
+It follows that every row's annihilator at that length is
+contained in \(\{0,P\}\). The same-end quadratic row
+deficit argument, now for the finite \(M_k\)-bit cube
+tables, gives a gap \(c_kd(\theta)^2\) for all real \(\theta\).
+Disjoint \(M_k\)-bit blocks prove the term in \eqref{eq:cube}
+proportional to \(L\).
+
+\subsection{One switch at parity}
+
+For \(\theta=P\), use \(D=2k!\) from \eqref{eq:diff}.
+Write \(D=2^{v}D_{\rm odd}\). In a diagonal test block,
+choose a cut at position \(j\ge\max(3,v)\) and require
+a target switch between positions \(j-3\) and \(j-2\).
+The portion of the target below position \(j-1\)
+then contains both digits. There exist two raw words below
+position \(j-1\) giving the two different borrows into that
+position. For example, the all-zero and all-one raw words
+give the two values independently of the common incoming
+borrow. Put the raw bit at \(j-1\) equal to \(1-t_{j-1}\)
+in both words. This gives the same outgoing borrow at
+cut \(j\) but opposite values of \(x_{j-1}+y_{j-1}\bmod2\).
+Call the two resulting low words \(w,w'\).
+
+Above the cut, choose a fixed number of bits with
+\(2^h\ge 4(D_{\rm odd}+1)\).
+For the common incoming borrow above the cut, choose high
+words \(a,a+D_{\rm odd}\) in one terminal fibre, possible
+by the four-interval partition. For each \(v_0\in\{w,w'\}\)
+the pair of words
+\[
+               v_0+2^j a,\qquad v_0+2^j(a+D_{\rm odd})
+\]
+has common terminal state. It lies in one full terminal
+fibre, which is an interval, and its difference is a
+multiple of \(D\). Hence \(D\)-periodicity would make the
+parity phase unchanged on each pair. On either pair the
+low reward is unchanged and the high reward difference
+away from the seam is independent of \(v_0\).
+The first left and right high bits both flip because
+\(D_{\rm odd}\) is odd and the borrow into the high word is
+fixed. The change of seam reward modulo two is exactly
+\(x_{j-1}+y_{j-1}\). This is opposite for \(w,w'\), so
+at least one pair changes parity. This contradicts
+\eqref{eq:diff} and the resulting periodicity.
+
+After prepending the reset prefix, this is a fixed-length
+cube test block with one prescribed target switch. Every
+row has a positive deficit at \(P\), and this holds
+uniformly in a fixed neighborhood of \(P\) by continuity
+on finitely many blocks. Apart from a fixed number of
+end positions, each switch can anchor such a block.
+A disjoint subcollection has size \(\gg_k J(t)-O_k(1)\).
+Multiplying their contractions supplies the \(J(t)\) term
+near \(P\). Away from that neighborhood, \(d(\theta)\)
+dominates a fixed multiple of \(\|\theta\|_{\T^2}\) and
+\(J(t)\le L\). Combining with the uniform-length test
+proves \eqref{eq:cube}.
+
+Unit affine maps of the complete cycle preserve \(U^k\).
+Fixing lower bits before taking the free cycle instead
+uses the exact carried target in that free word and a
+terminal test for its upper seam. These are the same
+states already allowed in Theorem~\ref{thm:cube}.
+
+\section{A literal Fourier and carry interface}
+
+Put \(K=\log_2 X\), take
+\[
+ u=\lceil .020K\rceil,\qquad v=\lfloor .960K\rfloor,\qquad
+                        w=\lceil\log_2(2X)\rceil .
+\]
+Let \(\mathsf R_I(n)\) be the number of adjacent \(11\)
+pairs wholly inside the digit interval \(I\) of \(n\).
+For a finite interval, digits of negative integers are
+read by their residues. Define for \(n\ge0\)
+\begin{equation}\label{eq:pad}
+ F(n)=\ee\left(
+\theta_1\mathsf R_{[u,v)}(n)+\theta_2\mathsf R_{[u,v)}(N-n)
+                       +\tfrac12\mathsf R_{[w,\infty)}(n)\right).
+\end{equation}
+The last count is zero on \(n\le X\).
+
+\begin{proposition}\label{prop:mr}
+For all sufficiently large \(X\), the function
+\eqref{eq:pad} has the carry property of
+\cite[Definition~1]{MR}, with a uniform constant.
+It belongs to \(\mathcal F_{\gamma,10}\) of
+\cite[Definition~2]{MR}, where one can take
+\[
+ \gamma(\lambda)=
+ \begin{cases}
+ 0,&\lambda<.024K,\\
+ c K d(\theta)^2,&.024K\le\lambda<2K,\\
+ c K d(\theta)^2+c'(\lambda-2K),&\lambda\ge2K,
+ \end{cases}
+\]
+with absolute positive \(c,c'\).
+If every subinterval of \([u,v)\) of length at least
+\(.002K\) has at least \(\eta\) times its length many
+target switches, one may replace \(d(\theta)^2\) by
+\(\eta\|\theta\|_{\T^2}^2\) in the two nonzero lines.
+\end{proposition}
+
+\begin{proof}
+For the Fourier property the average in Definition~2
+has free digits in \([\kappa,\kappa+\lambda)\),
+because its argument is \(m2^\kappa\), \(m<2^\lambda\).
+Its twist is an arbitrary real additive phase on these
+digits. A free complete interval in either active band
+can be tested by fixing all other raw digits.
+In the middle band use Theorem~\ref{thm:fourier}
+with the genuine incoming borrow and outer collar.
+In the padded band use its nonresonant count phase
+\((1/2,0)\), with the reflection weight zero.
+
+For \(\lambda\ge.024K\) and \(\kappa\le10\lambda\),
+one of the two bands contains a free interval of
+length at least \(.003K-O(1)\). If \(\kappa<u\),
+already \(\lambda-u\ge.004K-O(1)\), and the middle
+band is long enough. Otherwise failure of both
+intersections would force \(\kappa\ge v-.003K-O(1)\)
+and \(\lambda\le w-v+.006K+O(1)\).
+These are incompatible with \(\kappa\le10\lambda\).
+For \(\lambda\ge 2K\) the high band alone gives at
+least \(\lambda/3\) free digits for large \(X\).
+With the stipulated switch density, the middle
+interval's \(J(t)\) term in \eqref{eq:simple} gives
+the claimed saving even near parity. This proves the
+Fourier profile after reducing absolute constants.
+
+For the carry property let \(T=\kappa+\rho\) be the
+truncation depth in Definition~1. The cases \(\rho\le1\)
+are covered by the trivial bound. Otherwise exclude
+those base blocks \([\ell2^\kappa,(\ell+2)2^\kappa)\)
+which cross a raw or reflected boundary of mesh
+\(2^{T-1}\). The two grids are the unshifted one and
+the one obtained from \(N-n\), with integer endpoints
+included if needed. This excludes \(O(2^{\lambda-\rho})\)
+values of \(\ell<2^\lambda\), uniformly in \(N\).
+For every remaining comparison the high suffix including
+bit \(T-1\) stays fixed separately on both legs.
+It also stays fixed along the truncated comparison,
+because subtracting the common upper raw quotient
+changes the reflected integer by a fixed multiple of
+\(2^T\). Edges below depth \(T\) agree identically with
+their truncated versions. No crossing edge can change
+the phase ratio. This verifies Definition~1 for the
+actual reflected function and its padded band.
+\end{proof}
+
+Mauduit and Rivat establish the Fourier property for a
+single word-count phase at arbitrary real parameter
+\cite[Proposition~4 and Theorem~3]{MR}.
+Power-saving Gowers estimates for fixed Rudin--Shapiro
+and automatic sequences appear in \cite{K,BKM}.
+The finite-memory criterion in \cite[finite-memory
+reflection theorem]{IV} also gives all orders for fixed
+rational paired tables. The bounds here keep moving real
+phases, actual target switching and both possible cut
+borrows in one estimate. Higher-order bounds are stated
+on the complete digit cycle and on retained cut data.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{MR}
+C. Mauduit and J. Rivat, Prime numbers along Rudin--Shapiro
+sequences, \emph{J. Eur. Math. Soc.} 17 (2015), 2595--2642.
+\href{https://doi.org/10.4171/JEMS/566}{DOI}.
+\bibitem{K}
+J. Konieczny, Gowers norms for the Thue--Morse and
+Rudin--Shapiro sequences, \emph{Ann. Inst. Fourier} 69
+(2019), 1897--1913. \href{https://doi.org/10.5802/aif.3285}{DOI}.
+\bibitem{BKM}
+J. Byszewski, J. Konieczny and C. M\"ullner, Gowers norms
+for automatic sequences, \emph{Discrete Anal.} (2023),
+Paper No.~4. \href{https://doi.org/10.19086/da.75201}{DOI}.
+\bibitem{IV}
+Z. Shen, \emph{Goldbach problems for automatic
+sequences IV. A two-sided Chen theorem}, version 1.8.0, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,613 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Exact counts and shrinking windows in Chen representations}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate weights specifying local digital statistics on both
+summands of a Chen representation. The estimates apply to the prime
+arm and both ordered switches with their original signed coefficients
+at level \(N^{.477}\). On a bulk interval of length \(\asymp N^{.986}\),
+we obtain prescribed exact central pairs of adjacent \(11\) counts on
+binary blocks of \(.008\log_2N+O(1)\) digits.
+For blocks of \(.940\log_2N+O(1)\) digits, every prescribed central pair
+can be attained within a fixed absolute error in each count.
+A matrix estimate for the Fourier one-norm of small-angle phases with
+literal finite memory gives the latter result. A polynomial
+construction also gives relative transfer for shrinking tests of
+synchronizing state and edge rewards. Rudin--Shapiro parity supplies
+a lower bound on the Fourier one-norm of an individual exact-count
+selector.
+\end{abstract}
+
+\section{The signed arithmetic input}
+
+Put \(X=N\), with \(N\) even, and \(L=\log X\). Use
+\(\e(t)=\exp(2\pi i t)\).
+Fix \(0<c_0<1/2\), a modulus \(W\) divisible by \(6\), and a
+class \(b_0\bmod W\) with \((b_0(N-b_0),W)=1\).
+Let \(J\subset[c_0X,(1-c_0)X]\) have length
+\(\asymp H=X^r\). For fixed
+\[
+ .977<r\le1,\qquad 0<\delta<(r-.977)/2
+\]
+put
+\begin{equation}\label{eq:band}
+ {\cal L}_{r,\delta}
+     =(18\delta,2r-1-8\delta)\ \cup\
+       (.954+2\delta,2r-1-2\delta),
+\end{equation}
+omitting a component with reversed endpoints.
+
+Use \(D=X^{.477}\), \(z=X^{2/21}\), \(Y=X^{.310}\).
+The three \(f\)'s are the prime indicator and the indicators of
+the ordered prime products \(n=p_1p_2p_3<X\) in the regions
+\[
+ {\cal R}_2:\ z\le p_1<Y\le p_2\le p_3,\qquad
+ {\cal R}'_2:\ Y\le p_1\le p_2\le p_3.
+\]
+Write \(J_f=J,N-J,N-J\) and \(b_f=b_0,N-b_0,N-b_0\bmod W\)
+on these arms. For a physical prime-side weight \(w\), use
+\(w_f(n)=w(n)\) or \(w(N-n)\), respectively.
+The allowed coefficients \(\lambda(d)\) are supported on squarefree
+\(d\le D\) coprime to \(WN\), with the factorability of
+\cite[Section~2]{Waves}. At each split \(UV=D\), they decompose as
+\[
+ \lambda(d)=\sum_{\substack{uv=d,\ (u,v)=1\\u\le U,\ v\le V}}
+             \gamma(u,v),\qquad |\gamma(u,v)|\le\tau(uv),
+\]
+for \(U\ge Y\) on the prime arm and \(U\ge1\) on the switches.
+Fixed finite sums of these coefficients are allowed.
+In particular, the marked prime of the prime-arm half-sum
+is in the outer factor.
+
+For a scalar \(\mu\) denote the signed discrepancy by
+\[
+ {\cal D}_f(w,\mu)=
+ \sum_d\lambda(d)
+   \sum_{\substack{n\in J_f,\ n\equiv N\ (d)\\n\equiv b_f\ (W)}}
+                        f(n)(w_f(n)-\mu).
+\]
+By \cite[Proposition~2.1]{Waves}, the signed wave with weight
+\(\e(\theta n)\) on each actual \(J_f\) is
+\(O(HX^{-\delta+o(1)})\) when \(-\log|\theta|/\log X\)
+lies in a fixed compact subset of \eqref{eq:band}.
+The signed bound also applies after reflection of the phase.
+We use the ordinary comparison and the positive sieve bracket
+of \cite[Proposition~3.1 and Section~3]{Waves} in the following
+form. Let
+\[
+ B_N=\frac{V_N(z)}{\ph(W)}\int_J\frac{\dd t}{\log t},
+ \qquad V_N(z)=\prod_{\substack{p<z,\ p\ {\rm prime}\\p\nmid WN}}
+                       \left(1-\frac1{p-1}\right).
+\]
+Then \(B_N\gg H/(\ph(W)L^2)\).
+Let \(\nu_N\) be the measure that counts with weight \(1/B_N\)
+primes \(p\) in \(J\) and the strict class, with \(p\nmid N\) and
+\(N-p\) a \(z\)-rough integer having at most two prime factors
+counted with multiplicity. If \(w\ge0\) is uniformly bounded,
+\(\mu\gg L^{-A_0}\), and all three signed discrepancies are
+\(o(H\mu/L^2)\), then
+\begin{equation}\label{eq:positive}
+              c_1\mu\le \int w\,\dd\nu_N\le C_1\mu
+\end{equation}
+for fixed positive constants. The lower bound follows from the
+original Chen bracket, whose switch weights use the same
+nonnegative \(w(N-n)\). The upper bound is the ordinary upper
+sieve on its \(z\)-sifted prime superset. The squareful and
+small-prime losses are \(O(X/z+X^{.245}+\log X)=o(B_N\mu)\).
+
+\section{Exact scores on a shorter block}
+
+Let \(q\ge2\) be fixed, \(T=q^u\asymp X^a\),
+\(K=q^m\asymp X^\beta\), and \(P=TK\).
+The word of \(x\) is \(v(x)=\lfloor x/T\rfloor\bmod K\).
+An arbitrary joint word predicate \(0\le F\le1\) gives
+\[
+                 w(x)=F(v(x),v(N-x)),\qquad
+                 \mu=P^{-1}\sum_{x\bmod P}w(x).
+\]
+The tested word of \(N-x\) is the literal reflected one.
+Its borrow is \(\one_{x\bmod T>N\bmod T}\).
+
+\begin{theorem}[Exact joint selectors]\label{th:exact}
+Let \(\epsilon>0\) be fixed, with
+\([a-\epsilon,a+\beta]\) compactly contained in
+\({\cal L}_{r,\delta}\) and \(\beta+\epsilon<2\delta\).
+On each true arm,
+\begin{equation}\label{eq:exact}
+ |{\cal D}_f(w,\mu)|\ll H X^{o(1)}
+   \left(X^{-\epsilon/2}
+        +\sqrt\mu\,X^{-\delta+(\beta+\epsilon)/2}\right).
+\end{equation}
+In particular \(\mu\gg L^{-A_0}\) gives \eqref{eq:positive}.
+\end{theorem}
+
+\begin{proof}
+Extend \(w\) constantly on the unit intervals after the integers.
+As a function of \(x\bmod P\), it has at most \(2K\) jumps.
+The cuts are among \(T\Z\) and \(N+1-T\Z\), with the \(+1\)
+from the integer right endpoint in \(N-x\).
+Use the period-one version of this function and convolve with
+the Fej\'er kernel of degree \(R=\lfloor KX^\epsilon\rfloor\).
+Call the resulting period-\(P\) function \(\widetilde w\).
+The \(1/P\)-grid proportion changed by a translation \(t\) on
+the unit circle is \(O(K(\|t\|+1/P))\).
+The kernel has first absolute moment \(O(\log(2R)/R)\).
+Hence the discrete mean-square error is at most
+\[
+        O\bigl(K(\log(2R)/R+1/P)\bigr)=X^{-\epsilon+o(1)}.
+\]
+We used \(\epsilon<a\), which follows from the band condition.
+Cover each \(J_f\) by complete periods up to one extra period.
+Here \(P\ll H\) since \(a+\beta<r\).
+Shiu's short-interval bound \cite{Shiu} for the fixed divisor
+power and Cauchy--Schwarz give total smoothing cost
+\(H X^{-\epsilon/2+o(1)}\) in the signed sum.
+
+The continuous and discrete means of the original weight agree,
+since its endpoints are integers. Fej\'er smoothing preserves this
+mean. Because \(R<P\), every nonzero frequency of the smoothed
+weight also averages to zero on the integer period.
+Its Fourier one-norm is \(O(\sqrt{(R+1)\mu})\) by
+Parseval, since \(w^2\le w\).
+The nonzero physical frequencies run from \(1/P\) to \(R/P\),
+and satisfy the wave condition with fixed margins.
+The signed wave estimate gives the second term of
+\eqref{eq:exact}, with the same proof on \(N-J\).
+\end{proof}
+
+\begin{corollary}[Prescribed counts and growing moduli]\label{cor:short}
+Let \(r=.986\), \(u=\lceil .100\log_2X\rceil\) and
+\(m=\lfloor .008\log_2X\rfloor\).
+Let \(S_1,S_2\) count internal adjacent \(11\)'s on the two
+true summands in this block, and set \(\mu_0=(m-1)/4\).
+For every prescribed integer pair \(k\) with
+\(\|k-(\mu_0,\mu_0)\|\le M\sqrt m\), there are
+\(\gg_M H/(\ph(W)L^3)\) true Chen representations with
+\((S_1,S_2)=k\).
+For any \(1\le d_0\le C_0\sqrt m\) and any prescribed residue pair
+modulo \(d_0\), there are
+\(\gg_{C_0}H/(\ph(W)L^2 d_0^2)\) true representations with
+those residues of \((S_1,S_2)\).
+\end{corollary}
+
+\begin{proof}
+Take \(\delta=.0044,\epsilon=.0004\) in Theorem~\ref{th:exact}.
+In the full period, the word on the first leg is uniform and its
+initial borrow is independent of that word. The end is free.
+The uniform two-dimensional local limit in
+\cite[Theorem~1]{Local} gives model mass \(\asymp_M m^{-1}\)
+at each of the indicated sites.
+For the residue version, take a larger fixed central box.
+There are \(\gg_{C_0}\sqrt m/d_0\) available sites in each
+coordinate, of every residue, so the model mass is
+\(\gg_{C_0}d_0^{-2}\).
+Apply \eqref{eq:positive} to both indicators.
+\end{proof}
+
+\section{Relative transfer for shrinking nonlinear tests}
+
+We use a fixed number of scores \(Z_i(x)\) of the kind in
+\cite[Section~1]{States}. Each is a sum of bounded local rewards
+in a fixed integer base \(q_i\), with endpoints of its anchor range
+between powers of exponents \(a_i,b_i\).
+The score subtracts its exact periodic mean and uses a normalization
+at least the square root of the number of anchors.
+The input can be any \(\varepsilon_i x+A_i\) with
+\(\varepsilon_i=\pm1\), and in particular either true summand.
+The reward at an anchor is a bounded table on a contiguous word
+of length at most \(h_X\) containing that anchor.
+We also allow the exact state and edge rewards of a synchronizing
+automaton in either direction, with the full stated word and
+initial state in the finite model of \cite{States}.
+
+Let the full tested top periods be \(q_i^{v_i}\asymp X^{b_i}\),
+where the endpoint exponents count anchors for local tables and
+synchronizing rewards. The period of a local approximation may
+extend above \(q_i^{v_i}\) by a subpower factor.
+For each group \(C\) in a fixed ordered partition of the coordinates,
+write \(a_C=\min_{i\in C}a_i\) and let \(E_C\) be the exponent of
+\(\lcm_{i\in C}q_i^{v_i}\).
+Assume each \([a_C,E_C]\) is compactly contained in
+\({\cal L}_{r,\delta}\), and \(E_C<a_{C'}\) for consecutive groups.
+A single group is allowed. For the polynomial construction below,
+the sum in a group is zero or has magnitude
+\(\ge X^{-E_C-o(1)}\), while its magnitude is at most
+\(X^{-a_C+o(1)}\). The first nonzero group sum dominates all
+later ones. Thus the full spectrum lies in the band away from zero.
+All zero contributions are taken in the exact full periodic mean.
+
+\begin{theorem}[Shrinking tests for local and synchronizing scores]\label{th:taylor}
+Fix \(0<\eta<1/2\). For the table rewards assume
+\(h_X=o(L^{1/2-\eta})\).
+Let \(\Psi_X\) be a continuous real function on the score space
+with integrable Fourier transform satisfying inversion,
+\(\|\widehat\Psi_X\|_1=O(1)\), and
+\[
+ \int_{\|\boldsymbol t\|_\infty>L^\eta}
+              |\widehat\Psi_X(\boldsymbol t)|\,\dd\boldsymbol t
+                     \ll_A L^{-A}\qquad(A>0).
+\]
+For \(w=\Psi_X(Z)\) and its exact model mean \(\mu\),
+\({\cal D}_f(w,\mu)=O_A(HL^{-A})\) on all the true arms.
+If \(\Psi_X\ge0\) and the model mean is at least a fixed negative
+power of \(L\), one has \eqref{eq:positive}.
+\end{theorem}
+
+\begin{proof}
+For a given accuracy replace synchronizing rewards by the last
+\(C\log L\) input digits using \cite[Section~4]{States}.
+An edge reward uses a synchronizing word before the current digit.
+On each true interval the exceptional union has size at most
+\(O(HL\exp(-cC\log L))\). This also bounds its full-period
+probability after division by \(H\).
+For local rewards, use the Fej\'er approximation in
+\cite[Equation~(7)]{States} at degree
+\(R=\lceil Q_*^{2h_X}L^{B}\rceil\), where \(Q_*\) bounds the bases.
+Take \(B\) large depending on the desired error.
+Its normalized mean-square error on the true intervals and in
+the period is at most
+\(O(Q_*^{h_X}(\log(2R)/R+X^{-a}))\), where \(a=\min_i a_i>0\).
+Here \(h_X\) may include the \(C\log L\) for the state rewards.
+Multiplication by a fixed power of \(L\) still gives arbitrary
+logarithmic saving with these choices.
+
+Keep the exact centering in the real smoothed scores
+\(\widetilde Z_i\).
+For \(\|\boldsymbol t\|_\infty\le L^\eta\), use
+\[
+ |\e(\boldsymbol t\cdot Z)-\e(\boldsymbol t\cdot\widetilde Z)|
+ \le 2\pi\|\boldsymbol t\|_\infty\sum_i|Z_i-\widetilde Z_i|.
+\]
+Shiu and Cauchy--Schwarz therefore pay both approximations
+to any log accuracy in the signed sums and model means.
+Since \(\|\widetilde Z\|_\infty\ll\sqrt L\), the exponential
+\(\e(\boldsymbol t\cdot\widetilde Z)\) is uniformly approximated
+by its Taylor polynomial of degree \(M=\lceil C_3 L^{1/2+\eta}\rceil\).
+For a real argument \(y\), the Taylor remainder of \(\exp(iy)\)
+is at most \(|y|^{M+1}/(M+1)!\), which is \(\ll 2^{-M}\)
+with fixed \(C_3\) large. This error beats all log powers.
+
+The Fourier one-norm of each smoothed score is \(O(\sqrt L\,R)\).
+The one-norm of the Taylor polynomial is therefore
+\(\exp(O(M\log(LR)))=X^{o(1)}\), by the assumed memory bound.
+Each frequency is a sum of at most \(M\) local harmonics.
+Inside each group it lies on the group's exact common lattice,
+whose end exponent is \(E_C+o(1)\). Its upper bound
+\(MR X^{-a_C}=X^{-a_C+o(1)}\) verifies the band test above.
+Consequently the original wave estimate absorbs the entire
+one-norm with a power saving. Zero frequencies give the
+ordinary term because the integer mean over the full reference
+period is the Taylor constant.
+
+Apply Fourier inversion to the test, using the same absolute
+coefficient bound throughout the retained frequencies.
+The tail in \(\boldsymbol t\) is paid by
+\(\sum_{d\le D}\tau(d)^C(H/d+1)\ll H L^{O(1)}\).
+Replacing each approximate zero mean by the exact mean incurs
+the same logarithmic error. This proves the signed estimates,
+and \eqref{eq:positive} proves the last assertion.
+\end{proof}
+
+For example, a fixed smooth compactly supported bump with
+width \(L^{-\kappa}\) has the required tail for
+\(\kappa<\eta<1/2\). If a model pair has a bounded-Lipschitz
+approximation of order \(L^{-\nu}\) by uniformly nondegenerate
+matched Gaussians, these bumps have positive mass
+\(\gg L^{-2\kappa}\) for \(\kappa<\nu/3\).
+This follows by bounding the approximation error by
+\(O(L^{\kappa-\nu})\).
+The next method gives a smaller width for fixed literal memory.
+
+\section{A Fourier estimate with literal digit memory}
+
+For a word of length \(m\) in base \(q\), read it low to high
+using the last \(h\) digits as a register, where \(h\) is fixed.
+At step \(j\) let a real reward \(A_j(s,d)\) satisfy
+\(|A_j(s,d)|\le1\), with \(s\) the current register
+and \(d\) the new digit. An arbitrary initial register is allowed.
+Write \(S(v)\) for the sum of rewards on the word \(v\bmod q^m\).
+For finite Fourier transforms we use normalized coefficients.
+
+\begin{lemma}[Small-angle matrix bound]\label{lem:matrix}
+Uniformly in these rewards and in the initial register, for
+\(|\lambda|\le1\),
+\[
+         \sum_{k\bmod q^m}|\widehat{\e(\lambda S)}(k)|
+           \ll_{q,h}(m+1)\exp(C_{q,h}m\sqrt{|\lambda|}).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(T_d\) be the matrix of the deterministic register update,
+with one entry one in each row. Insert the edge phases to form
+\[
+ M_{\lambda,j}(y)_{s,t}
+     =q^{-1}\sum_{d:\,T_d(s)=t}
+                      \e(\lambda A_j(s,d)-yd).
+\]
+The absolute row-sum norm satisfies
+\(\|M_{\lambda,j}(y)-M_{0,j}(y)\|_\infty\ll|\lambda|\).
+The product in a block of \(b\) digits beginning at step \(j\)
+is
+\[
+ C_{j,b}^{\lambda}(y)=
+     M_{\lambda,j}(y)M_{\lambda,j+1}(qy)
+               \cdots M_{\lambda,j+b-1}(q^{b-1}y).
+\]
+For \(b\ge0\) put
+\[
+ A_b^\lambda=\sup_{j,\,0\le x\le1}
+       \sum_{k=0}^{q^b-1}\|C_{j,b}^\lambda((x+k)/q^b)\|_\infty .
+\]
+The desired one-norm is bounded by \(A_m^\lambda\), using the
+initial row and terminal vector of ones.
+For a division of a length \(b=b_1+b_2\) block, write
+\(k=s+q^{b_2}t\), with \(0\le s<q^{b_2}\).
+The argument for the upper block modulo one is
+\((x+s)/q^{b_2}\), and the lower argument is
+\(((x+s)/q^{b_2}+t)/q^{b_1}\).
+Thus summing a product of segment norms over a shifted full grid
+is bounded by the product of the corresponding \(A\)'s.
+This argument allows a different matrix family in every segment.
+
+At \(\lambda=0\), if \(b\ge h\), the exit register specifies
+exactly the top \(h\) symbols of the block.
+For each possible exit register the other \(b-h\) digits
+sum to the normalized Dirichlet polynomial \(D_{q^{b-h}}(y)\),
+times \(q^{-h}\) and a unit phase.
+The row-sum norm is consequently \(|D_{q^{b-h}}(y)|\).
+On the shifted grid of size \(q^b\) its absolute sum is
+\(\ll q^h(b+1)\) by the harmonic sum for a Dirichlet kernel.
+The same bound holds for \(b<h\) by the row norm bound one.
+
+Telescoping \(C_{j,b}^{\lambda}-C_{j,b}^{0}\) at a single differing
+matrix and using the segment estimate gives
+\[
+ A_b^\lambda\le C(b+1)
+      +C|\lambda|\sum_{t<b}(b-t)A_t^\lambda .
+\]
+Indeed, the unweighted prefix of length \(b-t-1\) supplies
+\(O(b-t)\) and the shifted one-digit sum contributes
+\(O(q|\lambda|)\). Put \(v=C'\sqrt{|\lambda|}+1/(m+1)\).
+Then \(C|\lambda|\sum_{j\ge1}j e^{-vj}\le1/2\)
+for \(C'\) large, since \(\sum j e^{-vj}\le v^{-2}\).
+Take the maximum of \(e^{-vb}A_b^\lambda\) for \(0\le b\le m\)
+to obtain the lemma.
+\end{proof}
+
+\begin{theorem}[A fixed raw frequency band]\label{th:matrixtransfer}
+Use finitely many literal-memory word scores from blocks with
+\(T_i=q_i^{u_i}\asymp X^{a_i}\) and
+\(P_i=T_i q_i^{m_i}\asymp X^{b_i}\), \(m_i\asymp L\).
+Each block may read either true summand, or a fixed-direction
+integer translate or reflection. Normalize its score by
+\(\sqrt{m_i}\) after centering by the exact model.
+Assume the group and band conditions above.
+There is a constant \(\lambda_*>0\) such that every real test
+\(\Psi_X\) with Fourier inversion,
+\(\|\widehat\Psi_X\|_1=O(1)\), and
+\[
+ \operatorname{supp}\widehat\Psi_X
+      \subset \prod_i[-\lambda_*\sqrt{m_i},\lambda_*\sqrt{m_i}]
+\]
+satisfies \({\cal D}_f(\Psi_X(Z),\mu)=O_A(HL^{-A})\).
+The mean is the exact joint periodic mean on the true affine inputs.
+\end{theorem}
+
+\begin{proof}
+For each Fourier variable the angle in the raw score is
+\(t_i/\sqrt{m_i}\). Apply Lemma~\ref{lem:matrix}.
+A bounded fixed halo can be included in a word by shifting
+its depth by \(O(1)\) and assigning zero rewards in the halo.
+Affine maps on the physical variable only translate or reverse
+the final physical frequencies.
+
+To pass from a word phase \(f(v)\) to its physical lift of
+period \(P_i=T_iK_i\), paste the constant \(f(v)\) on
+\([vT_i,(v+1)T_i)\).
+Its coefficient at \(k/P_i\) is
+\[
+ \widehat f(k\bmod K_i)\,T_i^{-1}
+                        \int_0^{T_i}\e(-ku/P_i)\,\dd u .
+\]
+Use Fej\'er degree \(\lfloor K_i X^\epsilon\rfloor\)
+with \(\epsilon>0\) smaller than the fixed band and separation
+margins. Within each residue of \(k\bmod K_i\) the sum of
+the integral factors is \(O(1+L)\).
+The step function has \(O(K_i)\) jumps, so the discrete
+squared error is \(X^{-\epsilon+o(1)}\), as in
+Theorem~\ref{th:exact}. Both the approximants and the exact
+phases have absolute value at most one.
+Thus the product has the same error bound up to a fixed
+constant, uniformly on the individual periods and in the
+physical weighted sums by Shiu and Cauchy--Schwarz.
+Applying the lifts at \(x\) and \(N-x\) uses the exact reflected
+word at every integer, including both real borrow branches.
+
+The total physical one-norm is
+\(\exp(O(L\sqrt{\lambda_*}+\log L))\).
+Take \(\lambda_*\) small so this is at most \(X^{\delta/2}\)
+for large \(X\). The upper frequency bound in a group is
+now \(O(X^{-a_C+\epsilon})\), and the lower is given by its
+common period. The group separation and the signed estimate
+give a power saving. The constant coefficient differs from
+the exact model mean by a power-small amount by the grid bound.
+Fourier inversion proves the result.
+\end{proof}
+
+\section{Constant count tolerance on a long block}
+
+\begin{corollary}\label{cor:long}
+Let \(r=.986\) and use the common binary block from
+\(.020\log_2X+O(1)\) to \(.960\log_2X+O(1)\), of length \(m\).
+For any prescribed integer pair \(k\) within \(M\sqrt m\)
+of \(((m-1)/4,(m-1)/4)\), there are
+\[
+                     \gg_M \frac{H}{\ph(W)L^3}
+\]
+true Chen representations whose internal adjacent \(11\) counts
+each differ from the corresponding \(k_i\) by at most a fixed
+constant. The constant is independent of \(N\), of the borrow,
+and of the prescribed central pair.
+\end{corollary}
+
+\begin{proof}
+Use \(\delta=.001\). The first band is \((.018,.964)\).
+The counts have literal memory one, with no reward at the
+first symbol. Let \(Z\) be the centered pair divided by \(\sqrt m\),
+and \(u=(k-(m-1)(1,1)/4)/\sqrt m\).
+Take \(\rho=C/\sqrt m\) for a large fixed \(C\).
+Define
+\[
+ s(y)=\frac{\sin(\pi y)}{\pi y},\quad s(0)=1,\qquad
+ P(y)=s(y)^4,\qquad Q(y)=s(y)^2+s(y-1/2)^2 .
+\]
+These are bounded nonnegative functions with integrable
+Fourier transforms supported in fixed intervals.
+The sinc transform is the indicator of \([-1/2,1/2]\),
+so the supports follow by convolution.
+One has \(P(y)\ll(1+|y|)^{-4}\) and
+\(Q(y)\asymp (1+|y|)^{-2}\), by the complementary sine squares.
+Use on \(\R^2\) the two nonnegative weights
+\[
+ P_\rho(v)=\prod_{i=1}^2 P((v_i-u_i)/\rho),
+ \qquad
+ Q_\rho(v)=\prod_{i=1}^2 Q((v_i-u_i)/\rho).
+\]
+Their Fourier one-norms are bounded uniformly under translation
+and dilation. By increasing \(C\), their supports lie within the
+frequency box of Theorem~\ref{th:matrixtransfer}.
+
+The uniform local limit \cite[Theorem~1]{Local} gives mass
+\(\gg_M 1/m\) at \(k\), where \(P_\rho=1\) and
+\(Q_\rho=Q(0)^2>0\).
+Every site has mass \(O(1/m)\), so summing the two inverse-square
+tails on the lattice of mesh \(1/\sqrt m\) gives
+\(\E Q_\rho(Z)\ll_C1/m\).
+These conclusions apply on the actual period, with its mixture
+of the two incoming borrows.
+By Theorem~\ref{th:matrixtransfer} and \eqref{eq:positive},
+the rough Chen measure has a lower bound \(\gg 1/m\)
+for \(P_\rho(Z)\) and an upper bound \(O(1/m)\)
+for \(Q_\rho(Z)\).
+Choose a small fixed \(\alpha>0\) so that
+\(\int(P_\rho(Z)-\alpha Q_\rho(Z))\,\dd\nu_N\gg 1/m\).
+This comparison uses the two positive weights separately.
+Since \(P(y)/Q(y)\ll (1+|y|)^{-2}\), the difference
+is nonpositive outside \(\|Z-u\|_\infty\le C'\rho\)
+for fixed \(C'\). It is at most one on the box, since
+\(P_\rho\le1\). Its integral is therefore a lower bound
+for the box count in \(\nu_N\).
+The raw width is \(C'\rho\sqrt m=C'C\), which is fixed.
+Multiply by \(B_N\) to finish.
+\end{proof}
+
+\section{The one-norm cost of an exact 11 selector}
+
+\begin{proposition}\label{pr:rs}
+Let \(q=2\), \(K=2^m\), and \(P=TK\).
+Suppose a nonnegative mask \(w\) on the true physical period is
+supported where the first-leg \(11\) count in this word
+has fixed parity. In particular it may specify an exact pair of
+counts, or a residue on the first leg modulo an even modulus.
+Write \(\mu=P^{-1}\sum_xw(x)\).
+If a function \(g\) on the same period has
+\(P^{-1}\sum_x|g(x)-w(x)|\le\zeta\mu\), \(0\le\zeta<1\), then
+\[
+      \sum_{k\bmod P}|\widehat g(k)|
+                      \ge (1-\zeta)\mu\sqrt{K/2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(R_m(v)=(-1)^{S(v)}\) for the internal binary \(11\) count.
+The polynomial with these coefficients is the Rudin--Shapiro
+\(P_m\). The companion \(Q_m\) has an additional sign from the
+top bit. Adding one leading digit gives
+\[
+ P_{m+1}=P_m+z^{2^m}Q_m,\qquad Q_{m+1}=P_m-z^{2^m}Q_m,
+ \qquad P_0=Q_0=1 .
+\]
+On the unit circle the sum of squared moduli is \(2^{m+1}\).
+Thus \(\|\widehat R_m\|_\infty\le\sqrt{2/K}\).
+Its physical lift \(R_m(\lfloor x/T\rfloor\bmod K)\)
+has the same Fourier supremum bound, by the normalized
+geometric average over the low residue.
+Pair \(g\) with this lifted function. On the support of \(w\)
+the sign is fixed, so the absolute pairing is at least
+\((1-\zeta)\mu\). Fourier duality gives the bound.
+\end{proof}
+
+After removing the constant term, the lower bound remains of
+order \(\mu\sqrt K\) for a fixed \(\zeta<1\) and \(K\to\infty\).
+Consequently the procedure that pays the same uniform wave error
+\(HX^{-\delta+o(1)}\) against the absolute coefficients of a
+periodic relative approximation encounters the cost \(X^{\beta/2}\)
+when \(K\asymp X^\beta\).
+This statement concerns the one-norm estimate in that procedure.
+The true signed sums may contain cancellations between frequencies.
+
+The earlier local-limit results \cite{Prime,Pair} concern the
+prime measure and prime pairs, respectively.
+Here the point and window comparisons retain the original
+prime arm and both ordered switches and their signed moduli.
+The physical intervals used here satisfy \(r>.977\).
+The accompanying exact replay
+\path{v288_exact_and_shrinking_digit_statistics_in_chen_sieve_replay.py}
+checks the reflected step grids, matrix products, and parity pairing.
+
+\begin{thebibliography}{9}
+
+\bibitem{Waves}
+Z. Shen, \emph{Chen representations with prescribed digit windows},
+Article IV research record, 2026.
+\path{chen_representations_with_digit_windows.tex}.
+
+\bibitem{States}
+Z. Shen, \emph{Local digit statistics and synchronizing automata in
+Chen's sieve}, Article IV research record, v287, 2026.
+\path{v287_synchronizing_digit_statistics_in_chen_sieve.tex}.
+
+\bibitem{Local}
+Z. Shen, \emph{A uniform local limit for reflected binary word counts},
+Article IV research record, v288, 2026.
+\path{v288_uniform_local_limit_for_reflected_binary_counts.tex}.
+
+\bibitem{Shiu}
+P. Shiu, A Brun--Titchmarsh theorem for multiplicative functions,
+\emph{J. Reine Angew. Math.} \textbf{313} (1980), 161--170.
+\href{https://doi.org/10.1515/crll.1980.313.161}{DOI}.
+
+\bibitem{Prime}
+Z. Shen, \emph{Local Gaussian laws for moving digit statistics on
+primes}, Article IV research record, v139.
+\path{prime_shifted_digit_local_limit.tex}.
+
+\bibitem{Pair}
+Z. Shen, \emph{An exact local law for full digit sums on mixed-base
+prime pairs}, Article IV research record, v144.
+\path{full_word_mixed_base_local_limit.tex}.
+
+\end{thebibliography}
+\end{document}

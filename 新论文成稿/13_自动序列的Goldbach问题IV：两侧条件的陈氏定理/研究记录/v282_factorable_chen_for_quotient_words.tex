@@ -1,0 +1,508 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ph}{\varphi}
+\newcommand{\Rc}{\mathcal R_2}
+\title{Chen representations with binary and ternary words at comparable depths}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every sufficiently large even integer has Chen representations with
+simultaneously prescribed binary and ternary words above depth
+\(X^{1/2}\), in each strict class modulo a fixed modulus and with any
+prescribed physically compatible thick borrow branches.
+Each middle word can contain \(.002\log_q X+O(1)\) digits in its own
+base \(q\). The lower bound also permits a joint upper mask of
+positive bulk mass with \(O(X^{.010})\) jumps.
+We prove signed distribution at level \(X^{.477}\) in the prime
+arm and both original ordered Chen switches. In the bilinear
+estimate the common Chen target disappears from the step of a
+genuine CRT line, and the marked sieve prime fits in the first
+modulus factor.
+\end{abstract}
+
+\section{Prescribing the words}
+Write \(X=N\) for the even target, \(L=\log X\), and
+\(\e(t)=\exp(2\pi i t)\). Fix \(6\mid W\), a strict residue \(r\)
+with \((r(N-r),W)=1\), and a bulk constant \(0<c<1/2\).
+Choose powers \(P=2^{a_2}\), \(Q=3^{a_3}\) of size \(\asymp X^{1/2}\)
+and powers \(K_2=2^{j_2}\), \(K_3=3^{j_3}\) of size \(\asymp X^{.002}\).
+For \(T=P,Q\), let \(I_T\subset[0,T)\) be a half-open interval of
+length \(\ell_T\ge\gamma T\), with \(\gamma>0\) fixed.
+For given words \(v_2\bmod K_2\), \(v_3\bmod K_3\), set
+\[
+ \Phi(x)=
+ \one_{\lfloor x/P\rfloor\equiv v_2\ (K_2)}
+ \one_{\lfloor x/Q\rfloor\equiv v_3\ (K_3)}
+ \one_{x\bmod P\in I_P}\one_{x\bmod Q\in I_Q},
+ \qquad
+ \mu=\frac{\ell_P\ell_Q}{P Q K_2K_3}.
+\]
+Use a real step function \(0\le g\le1\), supported in
+\([cX,(1-c)X]\), with \(O(X^{.010})\) jumps including endpoints
+and \(\int g\gg X\).
+
+\begin{theorem}\label{t:chen}
+In the setup above, for all sufficiently large even \(N\),
+\[
+ \sum_{\substack{p\ {\rm prime},\ p\equiv r\ (W)\\
+                  \Omega(N-p)\le2}} g(p)\Phi(p)
+       \gg \frac{\mu X}{\ph(W)L^2}.
+\]
+Here \(\Omega\) counts prime factors with multiplicity.
+The bound is unconditional and uniform in the words, strips and step
+positions with fixed bounds in the hypotheses. The threshold may be
+ineffective.
+\end{theorem}
+
+Writing \(N=T\lfloor N/T\rfloor+C_T\), the other summand has quotient
+\[
+ \left\lfloor\frac{N-x}{T}\right\rfloor
+   =\lfloor N/T\rfloor-\lfloor x/T\rfloor-\one_{x\bmod T>C_T}
+       \qquad (x\in\mathbb Z).
+\]
+Consequently a strip inside either integer borrow branch prescribes the
+true reflected word whenever its residue is compatible with this identity.
+The two half-open branch intervals are \([0,C_T+1)\) and
+\([C_T+1,T)\). At least one has length \(\ge T/2\) in each base,
+for every \(N\).
+The upper mask \(g\) can be a function of both summands' upper
+quotients in both bases above cuts of size \(\asymp X^{.990}\).
+There are \(O(X^{.010})\) jumps because each of the four quotients
+changes at that many actual points in the bulk. The theorem applies
+to these masks under the stated positive-mass hypothesis.
+
+\section{The oscillatory input at the sieve level}
+Put
+\[
+ D=X^{.477},\qquad z=X^{2/21},\qquad Y=X^{.310},
+ \qquad w_*=X^{.245}.
+\]
+The three physical sequences \(f\) used below are the prime indicator
+and the indicators of sorted prime products \(p_1p_2p_3<X\) in
+\[
+ \Rc:\ z\le p_1<Y\le p_2\le p_3,\qquad
+ \Rc':\ Y\le p_1\le p_2\le p_3 .
+\]
+They are indicators because sorted prime factorizations are unique.
+For the prime arm take \(r_f=r\) and for either switch take
+\(r_f=N-r\bmod W\).
+
+We use the factorability convention of Part II \cite{II}.
+A coefficient supported on squarefree \(d\le D\) with
+\((d,WN)=1\) is \((D,Y_*)\)-factorable if for each
+\(U V=D\), \(U\ge Y_*\), it is a sum
+\[
+ \lambda(d)=\sum_{uv=d}\gamma(u,v),\qquad
+ u\le U,\quad v\le V,\quad (u,v)=1,\quad
+ |\gamma(u,v)|\le \tau(uv).
+\]
+Pairs can be restricted to the squarefree permitted products and
+to any further restriction on \(d\). The coefficient on pairs
+may depend jointly on both entries.
+
+\begin{proposition}[Signed oscillatory estimate]\label{p:waves}
+Take \((D,Y)\)-factorable coefficients for the prime arm and
+\((D,1)\)-factorable coefficients for either switch.
+For every interval \(J\subset[c'X,(1-c')X]\), \(c'>0\) fixed, and
+every real \(\vartheta\) with
+\(X^{-.550}\ll|\vartheta|\ll X^{-.460}\), one has
+\begin{equation}\label{eq:waves}
+ \biggl|\sum_d\lambda(d)
+     \sum_{\substack{n\in J\\ n\equiv N\ (d)\\ n\equiv r_f\ (W)}}
+              f(n)\e(\vartheta n)\biggr|
+ \ll_\epsilon X^{1-.0114+\epsilon}\qquad(\epsilon>0).
+\end{equation}
+The estimate is uniform in the endpoints of \(J\) and in the target.
+\end{proposition}
+
+Let \(q=\operatorname{round}(1/|\vartheta|)\) and
+\(\vartheta=\operatorname{sgn}(\vartheta)/q+\beta\).
+For large \(X\), \(|\beta|<q^{-2}\) and
+\begin{equation}\label{eq:wave-approx}
+ X^{.460}\ll \mathcal Q:=q(1+|\beta|X)
+     \ll X^{.550}.
+\end{equation}
+Indeed \(\mathcal Q\ll q+X/q\).
+All divisor bounds and fixed powers of \(L\) below are included in
+\(X^{o(1)}\).
+
+\begin{lemma}[The true bilinear rows]\label{l:II}
+Suppose \(a\asymp A\), \(b\asymp B\), \(A\le B\), \(AB\asymp X\),
+and the two coefficients are divisor-bounded.
+On dyadic ranges \(u\asymp D_1,v\asymp D_2\), the sum
+\[
+ S=\sum_{u,v}\gamma(u,v)
+       \sum_{\substack{a,b\\ab\in J\\ab\equiv N\ (uv)\\ab\equiv r_f\ (W)}}
+           \alpha(a)\beta_1(b)\e(\vartheta ab)
+\]
+satisfies
+\begin{equation}\label{eq:typeII}
+ \frac{|S|}{X}\ll X^{o(1)}
+ \left[
+ \frac{D_1 B}{X}+\frac{(D_1D_2)^2}{X}
+ +\frac{D_1D_2^2 A}{X}
+ +\left(\frac1{D_1}+\frac{\mathcal Q}{X}
+                        +\frac1{\mathcal Q}\right)^{1/4}
+ \right]^{1/2},
+\end{equation}
+provided \(D_2^2 A/D_1\ll X\).
+Pairs are restricted to \((u,v)=1\), \((uv,NW)=1\), and may
+have any further selection independent of \(a,b\).
+\end{lemma}
+
+\begin{proof}
+This is the square-modulus completion of Nath
+\cite[Lemma~6.2 and (6.4)--(6.6)]{Nath}, with a genuine product cutoff.
+We give the row reduction to make its target uniformity explicit.
+Resolve the fixed guard into the finitely many pairs of classes for
+\(a,b\bmod W\) giving product \(r_f\). In a fixed pair absorb the
+restrictions in the coefficients. Cauchy--Schwarz in \(u,b\)
+creates two short factors \(a,a'\), two moduli \(v,v'\) and two
+conditions \(ab\equiv N\bmod uv\), \(a'b\equiv N\bmod uv'\).
+The resulting nonnegative sum of squares can run over all \(b\)
+in the dyad after the coefficient of \(b\) has been removed.
+Only unit rows occur. Write \(g_0=(v,v')\). The two congruences
+in \(b\) are compatible precisely when \(a\equiv a'\bmod u g_0\),
+because \(N\) is a unit on the common modulus.
+If \(a-a'=u g_0 s\), the progression for \(b\) has step \(u[v,v']\).
+Its intersection with the physical dyad and \(J/a\cap J/a'\)
+is a single interval in its progression parameter.
+The exponential step is exactly \(\vartheta u^2 v v' s\),
+independently of the starting representative.
+
+After taking the modulus of each resulting geometric sum,
+and summing one of the short factors by its divisor bound, the
+normalized square is at most \(X^{o(1)}D_1/X\) times
+\[
+ \sum_{u\asymp D_1}\sum_{v,v'\asymp D_2}
+ \sum_{|s|\ll A/(u g_0)}
+ \min\left(1+\frac{B}{u[v,v']},\
+                  \frac{1}{\|\vartheta u^2 v v' s\|}\right).
+\]
+Here \(\|t\|\) is the distance to the nearest integer and the second
+entry is \(+\infty\) at an integer. The \(s=0\) terms give the first
+two terms of \eqref{eq:typeII}, using
+\(\sum_{v,v'\le 2D_2}[v,v']^{-1}\ll(\log(2D_2))^3\).
+For \(s\ne0\), put \(k=v v' s\).
+Then \(1\le |k|\ll D_2^2 A/D_1\), the multiplicity for fixed \(u,k\)
+is \(\le\tau_3(|k|)\), and \(B/(u[v,v'])\ll X/(u^2|k|)\).
+Apply the square estimate of Matom\"aki in
+\cite[Lemma~5.4]{Nath} with parameter \(\psi=1/4\) to dyadic
+ranges of \(|k|\). Its volume term is
+\(D_1^2(D_2^2 A/D_1)\) before dividing by \(X\).
+Its other term is
+\(X(1/D_1+\mathcal Q/X+1/\mathcal Q)^{1/4}\)
+up to powers of \(L\). A nonempty range with \(|k|\ll1\) is covered
+by the initial dyad. Fixed constants in the product cap are
+absorbed by taking a fixed multiple of \(X\) in the square estimate.
+This proves \eqref{eq:typeII}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:waves}]
+First consider the bilinear part with \(X^{.310}\ll A\ll X^{1/2}\).
+If \(d<X^{.105}\), expand the single actual reduced class modulo
+\(Wd\) by additive characters. The expansion has absolute coefficient
+sum one. A frequency \(\vartheta+j/(Wd)\) has a Dirichlet
+approximant of denominator \(m\le X^{.730}\) with error
+\(O(1/(m X^{.730}))\).
+In fact \(m\gg X^{.270}\). For \(m<X^{.270}\), a rational
+different from \(j/(Wd)\) is separated from it by
+\(\gg X^{-.375}\), which exceeds both the perturbation and the
+approximation error. Equality of the rationals would contradict
+\(|\vartheta|\gg X^{-.550}\).
+The elementary bilinear geometric estimate
+\cite[Lemma~5.3]{Nath} then gives
+\(X^{1-.135+o(1)}\) per modulus, including its true product interval.
+In this estimate the bound \(m+O(X^{.270})\ll X^{.730}\)
+controls the approximation parameter \(\mathcal Q\) for the shifted
+frequency. Summing over the small moduli leaves a saving \(.030\).
+
+For \(X^{.105}\le d<X^{.285}\), use Lemma~\ref{l:II} with
+\(u=d,v=1\), requiring only the divisor bound on \(\lambda\).
+Here \(D_1 B/X\ll X^{-.025}\), and the \(D_1^{-1}\) term
+has saving \(.105/8\) after the outer square root.
+The limiting saving is \(.0125\).
+
+For \(d\ge X^{.285}\), take the actual factorization at the split
+\begin{equation}\label{eq:split}
+ U=\min(D,A X^{-.0228}),\qquad V=D/U.
+\end{equation}
+In the marked prime application the bilinear short variable satisfies
+\(A\gg X^{1/3}\), so \(U\ge Y\) for large \(X\).
+In the switch applications a split with \(U\ge1\) suffices.
+For every pair of nonempty dyadic ranges of this split,
+\(D_1\ll U,D_2\ll V\) and \(D_1\gg X^{.285}/V\gg X^{.0952}\).
+Also \(D_2^2 A/D_1\ll X\) because \(V\ll X^{.1898}\)
+and \(A\ll X^{1/2}\).
+The four entries of \eqref{eq:typeII} have the respective
+upper bounds
+\[
+ X^{-.0228+o(1)},\qquad X^{-.046+o(1)},\qquad
+ X^{-.0232+o(1)}+X^{-.023+o(1)},\qquad X^{-.0952/4+o(1)}.
+\]
+For the third entry, the first term pertains to \(U=A X^{-.0228}\)
+and follows from \(UV^2 A/X=D^2 X^{.0228}/X\).
+At \(U=D,V=1\) use \(D A/X\ll X^{-.023}\).
+Taking the square root gives the claimed \(.0114\) saving.
+
+For the prime arm, start with the von Mangoldt function and apply
+Vaughan's identity at both cutoffs \(X^{1/3}\) as in
+\cite[\S7.1]{Nath}. Its two Type~I convolutions have a free
+\(1\) or \(\log\) factor, and the other variable is \(\le X^{2/3}\).
+When that variable is \(\le\sqrt X\), the true geometric Type~I
+estimate \cite[Lemma~5.5]{Nath} gives a relative bound
+\[
+ X^{o(1)}
+ \left(D\sqrt X/X+\mathcal Q/X+\mathcal Q^{-1}\right)^{1/2}.
+\]
+The fixed \(W\) guard is again split into residue pairs. For each
+pair the progression of the free variable can be summed geometrically
+with step \(Wd\), since the guard already fixes its class modulo \(W\).
+Thus the proof of this Type~I estimate uses \(Wd\,a\) in place of
+\(d a\) and pays only a constant depending on \(W\).
+The \(\log\) weight is handled by partial summation in that variable.
+Above \(\sqrt X\) the free variable is the short one and its
+dyad is \(\gg X^{1/3}\) in a bulk product.
+In the remaining Vaughan convolution both variables are
+\(\gg X^{1/3}\). The preceding bilinear bounds apply to those
+dyads. Prime powers in the bulk cost \(X^{1/2+o(1)}\),
+since for each \(n\) the moduli in the actual sum divide \(N-n\).
+Uniformity in a further true physical endpoint permits partial
+summation to pass from log-weighted to ordinary primes.
+
+For \(\Rc\), group \(a=p_2,\ b=p_1p_3\).
+Then \(Y\le a\le (X/z)^{1/2}\).
+For \(\Rc'\), group \(a=p_1,\ b=p_2p_3\), with \(Y\le a\le X^{1/3}\).
+In each case the group containing \(a\) remains the shorter scale in
+the actual boxes. Separate each true order inequality on integer prime
+factors by applying Fourier inversion to a function of
+\(\log(p_j+\tfrac12)-\log p_i\) for \(p_i\le p_j\).
+One may use a smooth half-line indicator with transition of width
+\(X^{-2}\) and a smooth cutoff outside \([-2L,2L]\).
+The argument in the transition is absent on the integer supports.
+The Fourier transform has \(L^1\) norm \(O(1+L)\) by bounded
+variation and integration by parts past frequency \(X^2\).
+Each separated exponential has modulus one and goes into the individual
+prime coefficients. The product of the other two prime factors
+therefore has a divisor-bounded coefficient. This procedure retains
+the exact weak order including equal primes. The gates at \(z,Y\)
+remain in the individual supports, and \(ab\in J\) still imposes
+the true bulk product cutoff. The bilinear bounds apply to both
+switches after their \(O(L^{O(1)})\) decompositions.
+\end{proof}
+
+\section{Relative error for the actual mask}
+For an arm \(f\), define \(g_f(n)=g(n)\), \(\Phi_f(n)=\Phi(n)\)
+if it is the prime arm, and \(g_f(n)=g(N-n)\),
+\(\Phi_f(n)=\Phi(N-n)\) for either switch.
+Write \(A_d(f,F)\) for the sum of \(f(n)F(n)\) under the two true
+congruences of Proposition~\ref{p:waves}.
+For its allowed coefficients and every fixed \(A_0>0\) we prove
+\begin{equation}\label{eq:relative}
+ \sum_d\lambda(d)
+ \left(A_d(f,g_f\Phi_f)-\mu A_d(f,g_f)\right)
+       \ll_{A_0}\mu X L^{-A_0}.
+\end{equation}
+
+Smooth each of the two periodic masks at width \(X^{.480}\) on
+its circle by a nonnegative compactly supported smooth
+probability kernel. Each mask differs from its smoothing at
+\(O(X^{.980})\) bulk integers. The Fourier coefficient in a
+base with data \((T,K,v,I_T)\), before smoothing, is
+\[
+ \frac{\e(-k v/K)}{TK}\int_{I_T}\e(-k s/(TK))\dd s .
+\]
+Thus the retained series \(|k|\le X^{.042}\) has absolute
+coefficient sum \(O(L)\) and the discarded tail is smaller than
+any fixed power of \(X^{-1}\). As the periods are coprime and
+\(|k|\) is smaller than either period, the constant coefficient of
+the product is precisely \(\mu\). At every other retained pair the
+two-period separation bound of \cite[Lemma~1]{Comparable},
+from Schlickewei's \(S\)-adic subspace theorem \cite{Schlickewei},
+gives
+\[
+ X^{-.550}\ll
+ \left|\frac{k_2}{PK_2}+\frac{k_3}{QK_3}\right|
+ \ll X^{-.460}.
+\]
+The denominator periods are \(\asymp X^{.502}\) and the numerator
+bound is \(X^{.042}\), so the available lower bound
+\(X^{-.544-\epsilon}\) suffices.
+
+Smooth \(g_f\) on the real line at width \(h=X^{.9855}\).
+The changed set has \(O(X^{.010}h)=O(X^{.9955})\) integers.
+Count all changed sets before expansion. At every integer in the
+enlarged bulk, only \(d\mid N-n\ne0\) contributes to
+\(A_d(f,\cdot)\), and the total coefficient absolute value over
+these divisors is \(X^{o(1)}\). Thus the cost is
+\(X^{.9955+o(1)}\). The same argument disposes of Fourier tails
+which are uniform at the points of the integer sum.
+
+The real Fourier transform of the smoothed \(g_f\) has
+\(L^1\) norm \(O((X/h)^{1/2})=O(X^{.00725})\).
+This follows by Cauchy--Schwarz from the \(L^2\) norm of \(g_f\)
+and the rescaled smooth kernel. The part
+\(|\eta|\ge X^{.001}/h\) is smaller than every fixed negative
+power of \(X\). On the other part, \(\eta\) is negligible
+relative to every nonzero combined periodic frequency.
+For the reflected mask the same estimates hold with reflected
+frequencies and constant phase factors.
+Use Proposition~\ref{p:waves} inside the Fourier integral with
+the single true enlarged bulk interval containing the support of
+the smoothed function. Summed over the nonzero periodic frequencies,
+the bound is \(X^{1-.0114+.00725+o(1)}\).
+Both this and the smoothing cost are power-small relative to
+\(\mu X\asymp X^{.996}\). The zero coefficient is \(\mu\)
+on the smoothed \(g_f\), which can now be restored with the same
+boundary estimate. This proves \eqref{eq:relative}.
+
+\section{The sieve on the three retained sequences}
+For the ordinary \(g_f\) problem use the relative interval estimates
+at level \(D\) in \cite[Theorem~1]{Short} and its \(Y=X^{.310}\)
+version in \cite[\S3]{Middle}.
+Partition \(g_f\) into its constant pieces and subdivide them into
+intervals of length \(\le H=X^{.980}\).
+There are \(O(X/H+X^{.010})=O(X/H)\) intervals.
+The ordinary errors weighted by any fixed power of \(\tau(d)\)
+sum to \(O(X L^{-A_0}/\ph(W))\) for every \(A_0\).
+Keep the exact scalar models \(Y_f=\mu A_f(g_f)/\ph(W)\),
+where \(A_f(g_f)\) is the ordinary weighted count for a switch
+and \(\int g(t)/\log t\dd t\) for primes. The model for an
+individual divisor is \(Y_f/\ph(d)\). The three scalars are
+\[
+ \frac{\mu}{\ph(W)L}\int g,\qquad
+ I_3\,\frac{\mu}{\ph(W)L}\int g,\qquad
+ I'_3\,\frac{\mu}{\ph(W)L}\int g,
+\]
+up to \(o(\mu X/L)\).
+Here \(I_3,I'_3\) are the ordinary integrals over the actual
+two ordered regions. The order cut on the largest prime is included
+in the short-interval input. Reflection preserves the integral of
+\(g\). Combining with \eqref{eq:relative} gives these exact scalar
+models and admissible signed errors for \(g_f\Phi_f\). Their
+asymptotics enter only after the sieve has been evaluated.
+
+Use the pointwise Chen inequality of \cite[\S4]{II}.
+Its weight on the \(z\)-sifted complement of a prime equals one minus
+one half the number of distinct prime divisors in \([z,Y)\),
+minus \(\tfrac12\one_{\Rc}\) and \(\one_{\Rc'}\).
+Away from its square-factor exceptions, it is bounded above by the
+indicator of at most two prime factors since \(zY^3>X\) and \(Y^4>X\).
+Discard primes dividing \(N\). On the strict class the remaining
+complements are coprime to \(WN\).
+In both upper switches, the primality condition on the other
+summand is relaxed to sifting at \(w_*\) on that same physical
+summand. Multiplication by \(g(p)\Phi(p)\ge0\) preserves the
+inequality and makes the switched weight exactly
+\(g(N-n)\Phi(N-n)\). The exception \(O(X/z+w_*)\) is
+\(o(\mu X/L^2)\).
+
+Apply Iwaniec's linear sieve \cite{Iwaniec} in its form with
+well-factorable remainders \cite[Theorem~12.20]{FI}, \cite[\S3]{II}.
+The one-sided dimension-one product bound follows uniformly from
+Mertens' theorem for the full prime set \(p>2\), since removing
+the primes dividing \(WN\) decreases the inverse Euler product.
+At fixed sieve accuracy its finitely
+many well-factorable signed weights are \((D,1)\)-factorable.
+In the prime half-sum the term marked by a prime \(p_0\in[z,Y)\)
+has level \(D/p_0\). At any split \(U V=D\) with \(U\ge Y\), use
+its split \((U/p_0,V)\) and attach \(p_0\) to the first variable.
+Summing the marked coefficients costs at most the number of prime
+divisors of the first variable. This yields exactly the
+\((D,Y)\)-factorable coefficient used in \eqref{eq:relative},
+with the original signs. The unmarked prime lower weight also
+has this property. Both upper switches use their unmarked
+\((D,1)\)-factorable error sums. All these applications use
+squarefree moduli coprime to \(WN\).
+
+For clarity the normalized sieve bracket, with \(v=21/2\),
+\(\theta_A=\theta_B=.477\), and \(a_0=.310\), is
+\[
+ \frac{1}{2e^{\gamma_{\rm E}}}
+ \left[
+ f_{\rm lin}(\theta_A v)
+ -\frac12\int_{1/v}^{a_0}
+             F_{\rm lin}((\theta_A-a)v)\frac{\dd a}{a}
+ -\frac{e^{\gamma_{\rm E}}I_3}{\theta_B v}
+ -\frac{2e^{\gamma_{\rm E}}I'_3}{\theta_B v}
+ \right]
+ \in[.002484541,.002644105].
+\]
+Here \(f_{\rm lin},F_{\rm lin}\) are the linear sieve functions.
+The outward rational enclosure is the certificate in
+\cite[\S3]{Middle}. The sieve factor satisfies \(V(z)\gg L^{-1}\)
+uniformly in \(N\) for fixed \(W\). The same local density
+\(1/(p-1)\) at primes \(p\nmid WN\) is used in all three arms.
+Only \(O(1)\) primes dividing \(WN\) can lie above \(z\), so the
+Mertens ratio between \(z\) and \(w_*\) is
+\(V(w_*)/V(z)=(1+o(1))\log z/\log w_*\).
+Choose the fixed sieve accuracy sufficiently
+small to preserve the positive bracket. This proves
+Theorem~\ref{t:chen}.
+
+The estimate \eqref{eq:relative} is a signed estimate for the actual
+sieve weights. The absolute distribution result in \cite{Prime}
+allows arbitrary divisor-bounded error weights at a smaller level.
+Here the longer level comes from the factorable split and is applied
+with the two physical switches as well as the prime sum.
+Nath's missing-digit application uses the same square-modulus
+analytic estimate in a one-variable base constraint \cite{Nath}.
+The ordered products, the fixed growing reflection target, and
+the simultaneous physically compatible binary and ternary words
+are incorporated above.
+
+\begin{thebibliography}{9}
+\bibitem{FI}
+J. Friedlander and H. Iwaniec,
+\emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010.
+\href{https://doi.org/10.1090/coll/057}{DOI}.
+
+\bibitem{Iwaniec}
+H. Iwaniec, A new form of the error term in the linear sieve,
+\emph{Acta Arith.} \textbf{37} (1980), 307--320.
+\href{https://doi.org/10.4064/aa-37-1-307-320}{DOI}.
+
+\bibitem{Nath}
+K. Nath, Primes with a missing digit: distribution in arithmetic
+progressions and an application in sieve theory,
+\emph{J. Lond. Math. Soc.} \textbf{109} (2024), e12837.
+Lemma numbering refers to \href{https://arxiv.org/abs/2108.09212}{arXiv:2108.09212}.
+
+\bibitem{Schlickewei}
+H. P. Schlickewei, Die \(p\)-adische Verallgemeinerung des Satzes
+von Thue--Siegel--Roth--Schmidt,
+\emph{Acta Arith.} \textbf{31} (1976), 389--398, Theorem 4.1.
+\href{https://doi.org/10.4064/aa-31-4-389-398}{DOI}.
+
+\bibitem{II}
+Z. Shen, \emph{The Goldbach problem for automatic sequences II:
+Chen's theorem}, v2.0.2, \S\S3--4.
+
+\bibitem{Short}
+Z. Shen, \emph{Short Chen switches and conditional Fourier estimates
+on the actual rows}, Article IV research record, v200, 2026.
+
+\bibitem{Middle}
+Z. Shen, \emph{Additive middle-digit conditions in short Chen windows},
+Article IV research record, v204, 2026.
+
+\bibitem{Comparable}
+Z. Shen, \emph{Comparable radix words in short Chen windows},
+Article IV research record, v215, 2026.
+
+\bibitem{Prime}
+Z. Shen, \emph{Prime distribution for binary and ternary quotient
+words}, Article IV research record, v281, 2026.
+\end{thebibliography}
+\end{document}

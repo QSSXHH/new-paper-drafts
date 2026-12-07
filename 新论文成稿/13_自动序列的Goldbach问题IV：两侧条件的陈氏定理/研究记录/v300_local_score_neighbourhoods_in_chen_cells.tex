@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={Exact score support in prescribed Chen cells}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\operatorname{Var}}
+\newcommand{\e}{\operatorname{e}}
+\title{Exact score support in prescribed Chen cells}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{A prescribed high cell and a central score neighborhood}
+
+Write \(X=N\) for an even target, \(K=\log_2X\), \(L=\log X\).
+Fix \(.9732<s<.9735\), a bulk \([cX,(1-c)X]\), a
+squarefree \(W\) divisible by six, and a strict residue
+\(a_0\bmod W\), so \((a_0(N-a_0),W)=1\).
+Put \(u=\lceil .020K\rceil\), \(t=\lfloor sK\rfloor\),
+\(P=2^t\), and \(m=t-u\).
+Let \(\mathbf S(x)\) be the two adjacent-\(11\) counts on
+the actual binary pair \(x,N-x\) on \([u,t)\), counting
+only edges entirely within that word. Its odd-period
+mean is \(\boldsymbol\mu=((m-1)/4,(m-1)/4)\).
+As in \cite{cells}, set \(z=X^{.0915}\) and
+\[
+ \mathcal B_W(N)
+   =\frac1{\varphi(W)}\prod_{p\nmid W}
+        \frac{1-\nu_N(p)/p}{(1-1/p)^2},
+ \qquad
+ \nu_N(p)=
+     \begin{cases}
+         1,&p\mid N,\\
+         2,&p\nmid N.
+     \end{cases}
+\]
+For a set \(E\) of integers let \(R_z(I;E)\) count
+\(p\in I\cap E\) with \(p\) prime, \(p\equiv a_0\bmod W\),
+\(\Omega(N-p)\le2\), and \(P^-(N-p)\ge z\).
+When the event is \(\mathbf S=\mathbf k\) abbreviate this by
+\(R_z(I;\mathbf k)\).
+
+\begin{theorem}\label{thm:v300-single-neighbourhood}
+Fix \(A>0\) and \(\eta>0\). For any fixed \(0<\epsilon\le1\)
+and every sufficiently large even \(N\), take any bulk integer
+interval \(I\) with \(\eta P\le |I|\le P\).
+Take any preassigned integer vector
+\(\|\mathbf k-\boldsymbol\mu\|_\infty\le A\sqrt L\).
+There are \(\gg_{A,\eta,W,c,s}\epsilon^2 L\) distinct
+integer sites \(\mathbf j\) within
+\(\|\mathbf j-\mathbf k\|_\infty\le\epsilon\sqrt L\)
+such that
+\[
+              R_z(I;\mathbf j)\gg_{A,\eta,W,c,s}
+                                 \mathcal B_W(N)|I| L^{-3}.
+\]
+This holds, in particular, in every preassigned common high-word
+cell of that size. Each leg has a fixed upper word beginning
+at position \(t\) throughout the cell. The constants in
+the two lower bounds are independent of \(\epsilon\).
+The threshold on \(X\) may depend on \(\epsilon\).
+\end{theorem}
+
+In \cite{cells}, a single preassigned site occurs in a
+positive fraction of high-word cells. Here one fixes the
+cell and obtains a positive fraction of the exact sites in
+each prescribed small central neighborhood.
+The proof uses the original three signed Chen forms in the
+main lower bound. A positive sieve upper bound controls
+the joint low-score and large high-score deviations.
+
+\begin{corollary}\label{cor:v300-o-sqrt}
+For the fixed data of Theorem~\ref{thm:v300-single-neighbourhood}
+there is a function \(r(X)\to\infty\) with \(r(X)=o(\sqrt L)\)
+such that every prescribed cell and central center there has
+\(\gg r(X)^2\) exact sites within radius \(r(X)\), each with
+the same lower bound.
+\end{corollary}
+
+\section{A positive envelope for the joint exceptional event}
+
+\begin{lemma}\label{lem:v300-event-upper}
+Let \(E\) be any periodic event modulo \(P\) whose indicator
+on each aligned \(2^u\)-interval is constant on each of
+the two true incoming-borrow strips at depth \(u\).
+For any bulk integer interval \(I\) of at most \(P\) integers,
+\[
+ R_z(I;E)
+        \ll_W \mathcal B_W(N)\left(
+                      L^{-2}|I\cap E| + P X^{-.010}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+The proof of the positive upper sieve in
+\cite[Lemma 2]{cells} uses only this partition, before
+the local-limit bound for \(|I\cap E|\) is inserted.
+Here is the exact input. For squarefree \(d\) coprime to \(W\),
+each strip contributes its cardinality times \(\nu_N(d)/(Wd)\),
+with error \(O(\nu_N(d))\), to the count with
+\(x\equiv a_0\bmod W\) and \(d\mid x(N-x)\).
+The \(\nu_N(d)\) congruences are the true CRT roots.
+Thus the error is \(O(\nu_N(d)(1+|I|/2^u))\).
+The Selberg square of length \(X^{.0025}\) used there
+has main factor \(O_W(\varphi(W)\mathcal B_W(N)/L^2)\).
+Its lcm support is at most \(X^{.005}\), so its total
+error is \(O(X^{.005}L^{O(1)}(1+|I|/2^u))\).
+This is absorbed in the displayed bound.
+The test is nonnegative and \(R_z\) is a subset of the
+small-prime rough support of the square.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:v300-single-neighbourhood}]
+Choose a small fixed \(\delta>0\) below \(s-.020\) and set
+\(v=\lfloor(s-\delta)K\rfloor\), \(d=t-v\).
+Let \(\mathbf S^-\) count the edges entirely in \([u,v)\).
+Let \(\mathbf S^+=\mathbf S-\mathbf S^-\), so it includes
+the crossing edge at \(v\). Put
+\[
+\begin{aligned}
+ \boldsymbol\mu^+&=(d/4,d/4),\qquad b=\epsilon\sqrt L/3,\\
+ E_-&=\{\|\mathbf S^--(\mathbf k-\boldsymbol\mu^+)\|_\infty\le b\},\\
+ E_{\rm bad}&=\{\|\mathbf S^+-\boldsymbol\mu^+\|_\infty>b\}.
+\end{aligned}
+\]
+The odd-period model for \(E_-\) has mass \(\mu_-\gg_A\epsilon^2\).
+It is also \(O_A(\epsilon^2)\).
+Indeed the center differs from the lower mean by at most
+\(A\sqrt L\), the lower word has length \(\asymp L\), and
+\cite[Theorem 1]{llt} gives comparable \(L^{-1}\) probabilities
+at the \(\asymp\epsilon^2 L\) integer sites of this box.
+We will take \(\delta\) in a fixed small interval so the
+constants in these bounds need no further dependence on it.
+
+Apply the shorter-reference signed comparison of
+\cite[Lemma 3]{actual} with reference \(X^s\) and low cutoff
+\(s-\delta\), on the physical interval \(I\).
+It applies to both original ordered triple supports and to
+the prime arm, with their original weights and true cutoffs.
+Keep the original positive ordinary bracket, as in
+\cite[Corollary 2 and Sections 2--3]{actual}.
+The zero term there is a fixed positive multiple of
+\(\mathcal B_W(N)|I|/L^2\) up to a relative \(o(1)\).
+This is the same factor as in \cite[Section 2]{cells},
+since the original common sifting factor is
+\[
+ \frac1{\varphi(W)}
+       \prod_{\substack{p<z\\p\nmid NW}}
+            \left(1-\frac1{p-1}\right)
+                 \asymp_W \mathcal B_W(N)/L .
+\]
+The squareful and small switching exceptions cost at most
+\(O(X/z+w_*)\), where \(w_*=X^{.245}\).
+These are power-small at length \(X^s\).
+The lower bound, retaining its initial \(z\)-sifting, gives
+\begin{equation}\label{eq:v300-low-lower}
+                 R_z(I;E_-)\ \ge\
+                    c_1 \mathcal B_W(N)|I|\mu_-/L^2
+\end{equation}
+for large \(X\). The fixed constant \(c_1>0\) can be
+chosen before \(\delta\) and \(\epsilon\), with a later
+threshold depending on them.
+
+For the joint bad event use the ordinary complete raw
+period modulo \(P\), allowing both parities for the upper
+bound. Conditional on the full lower \(v\)-bit word, the
+upper raw word on \([v,t)\) is still uniform.
+The reflected upper word is
+\(\lfloor N/2^v\rfloor-h-b_0\bmod2^d\), with \(b_0\)
+the actual lower borrow and \(h\) the uniform raw upper word.
+This is a bijection in \(h\). Thus each of the two upper
+bit strings has independent fair bits in its own marginal.
+Its crossing bit from the lower word is fixed.
+Its adjacent count has mean within \(1/4\) of \(d/4\)
+and changes by at most two upon changing one bit.
+Equivalently, split its edges into even and odd ending
+positions. Each group has independent variables in \([0,1]\).
+The bounded Bernoulli exponential-moment bound on these two
+groups and a union bound over both legs give, uniformly
+over the lower word,
+\[
+                     \PP(E_{\rm bad}\mid \text{lower word})
+                          \ll \exp(-c_2 b^2/d).
+\]
+The formula uses marginal concentration on each leg.
+It permits the true dependence between the two upper words.
+
+The unrestricted period mean of \(E_-\) is
+\(\mu_-+O(2^{-u})\), by counting odd integers on its
+two lower strips in every \(2^u\)-cell.
+An interval of at most \(P\) integers injects into a full
+period. Therefore
+\[
+                 |I\cap E_-\cap E_{\rm bad}|
+                     \ll P(\mu_-+2^{-u})\exp(-c_2 b^2/d).
+\]
+The event in this expression is still constant on each
+of the two true \(u\)-borrow strips of every \(2^u\)-cell.
+Lemma~\ref{lem:v300-event-upper} gives
+\begin{equation}\label{eq:v300-joint-upper}
+ R_z(I;E_-\cap E_{\rm bad})
+      \ll_W \mathcal B_W(N)P L^{-2}\mu_-
+                         \exp(-c_2 b^2/d)
+                           +O_W(\mathcal B_W(N)P X^{-.010}).
+\end{equation}
+Notice the factor \(\mu_-\) in this upper bound.
+Choose \(\delta\) so small against \(\epsilon^2,\eta\)
+and the fixed constants that \eqref{eq:v300-joint-upper}
+is at most half of \eqref{eq:v300-low-lower}.
+This is possible since \(b^2/d\asymp\epsilon^2/\delta\).
+The fixed power error is negligible for each fixed \(\epsilon\).
+
+On the retained set the full score is within \(2b\)
+of \(\mathbf k\). The resulting count is
+\(\gg\mathcal B_W(N)|I|\epsilon^2 L^{-2}\).
+Each individual site contributes at most
+\(O_W(\mathcal B_W(N)|I| L^{-3})\) by
+\cite[Lemma 2]{cells} and \(|I|\ge\eta P\).
+The number of sites in the stated neighborhood is
+\(O(\epsilon^2L)\). Choose \(c_3>0\) so that sites with
+fewer than \(c_3\mathcal B_W(N)|I|L^{-3}\) points account
+for less than half the retained count.
+The remaining sites give the claimed lower bounds.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:v300-o-sqrt}]
+Take \(\epsilon_j=1/j\) and increasing thresholds
+\(X_j\ge\exp(j^4)\) after which the uniform statement of
+Theorem~\ref{thm:v300-single-neighbourhood} holds at
+\(\epsilon_j\). For \(X_j\le X<X_{j+1}\) use
+\(r(X)=\epsilon_j\sqrt L\). Then the stated conclusions
+hold at this radius.
+\end{proof}
+
+\section{All split-frequency comparisons can miss a central site}
+
+We give an integer weighted countermodel for recovering
+one specified exact site from the comparisons in
+\cite[Theorem 4]{cells}. Its central site has mass of
+order \(L^{-1}\) in the ordinary model. It also preserves
+each fixed additional congruence. This is a statement about
+the information in those estimates.
+
+For an integer \(\ell\) put \(P_\ell=2^\ell\).
+For an interval \(I\) of at most \(P\) integers, a bounded
+test \(f\) has the following form:
+\begin{equation}\label{eq:v300-tests}
+ f(x)=F_{x\bmod P_\ell}(\lfloor x/P_\ell\rfloor),
+ \qquad |F_a|\le1,\qquad
+ \sup_a \TV_I F_a\le V.
+\end{equation}
+Variation in \eqref{eq:v300-tests} is precisely the discrete
+variation on the successive upper indices realized in \(I\)
+for a fixed lower residue. Any lower-score and finite-state
+function of that residue is allowed. For any fixed pair
+\(.020<\beta_0<\sigma<s\), take \(\ell=\lfloor\beta_0K\rfloor\).
+When \(\sigma>.9732\), the variation budget
+\(V\ll (P/X^\sigma)L^C\) includes the dyadic packets and
+Fej\'er averages of \cite[Theorem 4]{cells}.
+
+\begin{theorem}\label{thm:v300-countermodel}
+Fix \(W\) as above. There are arbitrarily large even targets
+with \(N\equiv0\bmod P\).
+For each such sufficiently large target choose an aligned raw
+period \(J_0\) in the bulk and any strict class \(a_0\bmod W\).
+For every preassigned central exact pair \(\mathbf k\)
+as in Theorem~\ref{thm:v300-single-neighbourhood} there is an
+integer weight \(a(x)\in\{0,1,2\}\) with \(a=1\) outside
+\(J_0\) and \(a(x)=0\) on
+\[
+             \{x\in J_0:x\equiv a_0\bmod W,\,\mathbf S(x)=\mathbf k\}.
+\]
+Its unweighted mass under the uniform law on
+\(J_0\cap(a_0+W\Z)\) is \(\asymp L^{-1}\).
+
+For every fixed \(\beta_0,\sigma,C\) in
+\eqref{eq:v300-tests}, every fixed physical modulus \(d_*\)
+and residue \(b_*\bmod d_*\), every \(B>0\), and every
+interval \(I\) of length at most \(P\),
+\begin{equation}\label{eq:v300-invisible}
+ \left|
+ \sum_{\substack{x\in I\\
+              x\equiv a_0\ (W),\ x\equiv b_*\ (d_*)}}
+             (a(x)-1) f(x)
+ \right|\ll_B X^\sigma L^{-B}
+\end{equation}
+whenever \(V\ll L^C\) and \(|I|\le X^\sigma\).
+For \(|I|\le P\) and \(V\ll(P/X^\sigma)L^C\), the same
+left hand side is \(O_B(P L^{-B})\).
+One choice of the weight works for all these fixed probes.
+Both bounds also hold uniformly for varying cutoffs
+\(.020\le\beta_0<\sigma\le s\) with
+\(\sigma-\beta_0\ge 1000/\log L\).
+\end{theorem}
+
+\begin{proof}
+Taking \(N=MP\) for \(P=2^k\) large and
+\(P^{1/s}\le N<(2P)^{1/s}\) is possible since the
+permitted integer interval for \(M\) grows without bound.
+Choose an aligned full period in the bulk, which exists
+since \(P=o(N)\). All of its odd points have the same
+reflected upper word.
+For such a point, if \(x_j,y_j\) are the low base-two
+digits of \(x,N-x\), then \(y_j=1-x_j\) for \(1\le j<t\).
+Indeed \(N-x\bmod P\) is the bit complement of
+\((x-1)\bmod P\), and subtracting one from odd \(x\)
+only changes position zero.
+It follows that
+\begin{equation}\label{eq:v300-popcount}
+ S_1(x)-S_2(x)
+       = 2\sum_{j=u}^{t-1}x_j-x_u-x_{t-1}-(m-1).
+\end{equation}
+The strict-class count of the central site has mass
+\(\asymp L^{-1}\) by \cite[Theorem 1]{llt}.
+To pass from the odd model to the strict class in the
+complete period, the counting error is \(O_W(P/2^u)\)
+because the site is constant on the two lower strips
+per \(2^u\)-cell.
+
+Let \(M_0\) be the odd part of \(W\) times the lcm of the
+positive odd integers up to \(\lfloor\sqrt{\log L}\rfloor\).
+Then \(M_0=L^{o(1)}\). Use
+\(J=\lfloor .01\log_2 L\rfloor\) disjoint consecutive blocks
+covering the interior positions \(u+1,\ldots,t-2\),
+with lengths differing by at most one.
+In each block use only the positions congruent to zero
+modulo \(\operatorname{ord}_{M_0}(2)\), with this order
+set to one if \(M_0=1\). There are \(b_j\ge L^{1-o(1)}\)
+used positions in block \(j\), indexed by \(0\le j<J\).
+Set \(M_j=M_0 2^j\).
+
+Within block \(j\), pair words with popcounts congruent
+to \(r\) and \(r+M_j\bmod 2M_j\), for \(0\le r<M_j\).
+Choose any bijective matching up to the smaller size of
+each pair of classes. The unmatched fraction is at most
+\begin{equation}\label{eq:v300-binomial}
+                O\bigl(\exp(-c\,b_j/M_j^2)\bigr)
+                                   \le \exp(-L^{.9})
+\end{equation}
+for sufficiently large \(X\).
+For the binomial count modulo \(2M_j\), the nontrivial
+Fourier coefficients are
+\(( (1+\e(h/(2M_j)))/2 )^{b_j}\).
+Their moduli are bounded by
+\(\exp(-c b_j\|h/(2M_j)\|^2)\).
+Summing and then summing the resulting population
+imbalances over \(r\) proves the first estimate.
+The second follows from \(M_j\le L^{.01+o(1)}\).
+
+Let \(\tau_j\) be the involution exchanging each matched
+pair, and fixing the unmatched words. The other digits
+are unchanged. The involutions commute and each preserves
+the residue modulo \(W\) and every fixed \(d_*\) for large \(X\).
+In fact all used bit weights are equal modulo \(M_0\),
+and the popcount difference in a nontrivial exchange is
+an odd multiple of \(M_j\). Powers of two in the fixed
+moduli are preserved since the low positions are unchanged.
+The physical interval \(J_0\) is mapped to itself.
+
+In any orbit of these involutions, two distinct words
+have different popcounts. The difference is the sum of
+nonzero block differences of distinct \(2\)-adic valuations,
+and the smallest valuation cannot cancel.
+The endpoint bits \(x_u,x_{t-1}\) have been fixed, so by
+\eqref{eq:v300-popcount} each orbit within the strict class
+contains at most one point of the target site.
+If it contains one, give that point weight zero and
+alternate between zero and two by the parity of the number
+of nontrivial exchanges in the orbit. Give every point
+in the other orbits weight one. The definition includes
+orbits with only some paired dimensions and singletons.
+Use weight one outside the strict class and \(J_0\).
+
+If the cutoff gap is at least \(1000/\log L\), choose an
+entire block \(j\) in the gap \((\beta_0K,\sigma K)\),
+at distance at least \(K/\log L\) from either endpoint.
+Each block has length at most \(150K/\log L\) for large \(X\),
+so such a block exists even at the ends of the scored word.
+The displacement of \(\tau_j\) has modulus at most a
+power of two \(D_j\ll X^\sigma\exp(-L/\log L)\).
+It preserves the lower residue modulo \(P_\ell\).
+The event that this block is unmatched depends only on
+positions below \(\log_2D_j\), and hence has period \(D_j\).
+By \eqref{eq:v300-binomial} the unmatched part of the
+interval contributes at most
+\[
+                       O\bigl(|I|e^{-L^{.9}}+D_j\bigr).
+\]
+
+On the matched part put \(g=a-1\).
+There \(g(\tau_j x)=-g(x)\), including points of weight one.
+Pairing the summands costs only the changes of
+\(f\) and of the interval restriction under \(\tau_j\).
+The part crossing interval endpoints has \(O(D_j)\)
+points. In each fixed lower residue, the upper index
+moves by at most \(D_j/P_\ell\). Each successive jump
+in its test can therefore be crossed from at most
+\(O(D_j/P_\ell+1)\) possible upper indices.
+Summing over the lower residues bounds the remaining
+error by \(O((D_j+P_\ell)V)\).
+Deleting residue classes only decreases this upper bound,
+and the applicable pairing preserves the classes exactly.
+The total is
+\[
+          O\bigl((D_j+P_\ell)(1+V)+|I|e^{-L^{.9}}\bigr).
+\]
+Since \(D_j+P_\ell\ll X^\sigma\exp(-L/\log L)\), this proves
+both claims of \eqref{eq:v300-invisible}.
+\end{proof}
+
+The countermodel is also bounded by twice the integer
+mass at each score site. Thus analogous positive site
+upper bounds alone do not distinguish it from a model
+with all central sites present. For any fixed \(R>s\),
+tests bounded by one on the enclosing interval of length
+\(\asymp X^R\) change by at most \(P\), which is smaller
+than \(X^R L^{-B}\) for every fixed \(B>0\).
+An estimate detecting the
+unsmoothed interaction through the intervening digit gap
+would give information beyond these comparisons.
+
+\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{llt} Z. Shen, \emph{A uniform local limit for reflected
+binary word counts}, Article IV research record, v288.
+\bibitem{actual} Z. Shen, \emph{Actual-window comparison for
+the signed Chen sieve}, Article IV research record, v298.
+\bibitem{cells} Z. Shen, \emph{Same-scale digit cells in
+the signed Chen sieve}, Article IV research record, v299.
+\end{thebibliography}
+\end{document}

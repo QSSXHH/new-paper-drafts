@@ -1,0 +1,612 @@
+\documentclass[11pt]{article}
+\usepackage[top=.80in,bottom=.80in,left=.87in,right=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf 1}
+\title{Ternary adjacent-word counts at arbitrary reflected targets}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider the numbers of adjacent \(11\)'s in the true reflected
+ternary words of \(x\) and \(N-x\). The difference has variance
+comparable to the number of target digits \(1\) and adjacent
+\(02,20\), plus the probability of an initially wrong borrow
+on an extreme digit. When the defect count grows, we prove a
+two-dimensional local limit on its two natural scales. For
+sparse defects we retain the exact discrete difference law
+and give a relative local limit on every atom of polynomial
+mass. At every sufficiently large even \(N\), any preassigned
+central common count occurs on Chen representations in each
+eligible bulk interval of length \(N^{.9735}\), using the
+original three signed inputs at level \(N^{.4732}\).
+\end{abstract}
+
+\section{The model and the arithmetic consequence}
+
+Let \(t=(t_0,\ldots,t_{m-1})\in\{0,1,2\}^m\), written
+from low to high. The raw digits \(x_j\) are uniform and
+independent, and the entering borrow \(b_0\in\{0,1\}\)
+has any law independent of them. Using the true recurrence
+\begin{equation}\label{eq:carry}
+ y_j=(t_j-x_j-b_j)\bmod 3,\qquad
+ b_{j+1}=\ind_{\{t_j-x_j-b_j<0\}},
+\end{equation}
+form the two internal adjacent counts
+\[
+ S=\sum_{j=1}^{m-1}\ind_{\{x_{j-1}=x_j=1\}},
+ \qquad R=\sum_{j=1}^{m-1}\ind_{\{y_{j-1}=y_j=1\}},
+ \qquad D_1=R-S.
+\]
+Put
+\begin{equation}\label{eq:mark}
+ \begin{split}
+ J(t)&=\#\{j:t_j=1\}
+        +\#\{j\ge1:(t_{j-1},t_j)\in\{(0,2),(2,0)\}\},\\
+ \lambda(t)&=\Prob\big((t_0,b_0)\in\{(0,0),(2,1)\}\big),
+ \qquad \mu_m=(m-1)/9,\qquad V_m=(12m-16)/81 .
+ \end{split}
+\end{equation}
+A true record event \(\mathcal E\) can depend on a fixed
+bounded number of digits or borrows at prescribed positions,
+including both ends. The positions and allowed record values
+may depend on the deterministic target. Let
+\(\nu(d,\mathcal E)=\Prob(D_1=d,\mathcal E)\).
+Write \(g_m(k)\) for the one-dimensional Gaussian density
+with mean \(\mu_m\) and variance \(V_m\) at \(k\), and
+\(\phi_\Sigma\) for the centered two-dimensional Gaussian
+density of covariance \(\Sigma\).
+
+\begin{theorem}\label{thm:model}
+For \(m\ge2\), the mean of \((S,D_1)\) is \((\mu_m,0)\).
+One has \(\Var S=V_m\) and
+\begin{equation}\label{eq:bounds}
+ |D_1|\le 4J+2,\qquad
+ \Var D_1\asymp J+\lambda,\qquad
+ \Cov(S,D_1)=-\tfrac12\Var D_1.
+\end{equation}
+The variance of \(D_1\) is zero exactly when the whole target
+word is \(0^m\) or \(2^m\) and the entering borrow is stable
+with probability one. When \(J=0\), the exact masses at
+\(D_1=\pm1\) are both
+\(\lambda(1-3^{-(m-1)})/6\); all remaining mass is at zero.
+
+For \(J\ge20\) put
+\(\Sigma=\Cov((S/\sqrt m,D_1/\sqrt J))\). Its eigenvalues lie in a
+fixed compact subinterval of \((0,\infty)\).
+There is an absolute \(c_0>0\) such that for all \(k,d\in\Z\),
+uniformly in the targets and the entering law,
+\begin{equation}\label{eq:llt}
+ \Prob(S=k,D_1=d,\mathcal E)
+ =
+ \frac{\Prob(\mathcal E)}{\sqrt{mJ}}\,
+ \phi_\Sigma\!\left(\frac{k-\mu_m}{\sqrt m},\frac d{\sqrt J}\right)
+ + O_{\mathcal R}\!\left(\frac{J^{-c_0}}{\sqrt{mJ}}\right),
+\end{equation}
+where the constant may depend on the bound \(\mathcal R\)
+on the number of tested positions.
+
+For every \(B>0\), uniformly for \(J=o(\sqrt m/\log m)\)
+and \(|k-\mu_m|\le A\sqrt m\), one has
+\begin{equation}\label{eq:sparse-main}
+ \Prob(S=k,D_1=d,\mathcal E)
+                 =(1+o(1))\, g_m(k)\nu(d,\mathcal E)
+ \quad\text{if }\nu(d,\mathcal E)\ge m^{-B}.
+\end{equation}
+The measure \(\nu\) is an exact finite-state law. Its
+coefficients on \(|d|\le4J+2\), with any such record,
+can be computed in \(O_{\mathcal R}(m(J+1))\)
+arithmetic operations.
+\end{theorem}
+
+Now let \(X=N\) be even, fix \(.020<\beta<.9735\), and set
+\[
+ K=\log_3 X,\quad u=\lceil .020K\rceil,\quad
+ v=\lfloor\beta K\rfloor,\quad m=v-u,\quad
+ H=X^{.9735}.
+\]
+Use the actual block \([u,v)\) of \(N\) for \(t\).
+Fix squarefree \(W\) divisible by \(6\) and a strict
+\(a_0\bmod W\) with \((a_0(N-a_0),W)=1\).
+The model is the uniform residue \(x\bmod 3^v\) with
+\(x\equiv a_0\pmod3\). Its lower class determines
+\begin{equation}\label{eq:entry}
+ b_0=\ind_{\{x\bmod 3^u>N\bmod 3^u\}},
+\end{equation}
+independently of the uniform upper raw word.
+
+\begin{theorem}\label{thm:chen}
+Let \(I\) have length \(\asymp H\) in a fixed bulk
+\([cX,(1-c)X]\) and take \(A>0\) fixed.
+For every preassigned integer \(k\) with
+\(|k-\mu_m|\le A\sqrt m\), every sufficiently large even
+target has
+\begin{equation}\label{eq:chen}
+ \gg_A \frac{H}{\varphi(W)(\log X)^2\sqrt{m(J+1)}}
+\end{equation}
+representations \(p+P_2=N\), with \(p\in I,\ p\equiv a_0\pmod W\)
+and with both true internal adjacent-\(11\) counts exactly \(k\).
+Here \(P_2\) has at most two prime factors with multiplicity.
+
+For \(J\) exceeding a fixed constant depending on \(A\), the same
+bound holds with the prescribed pair \((k,k+d)\) throughout
+\(|k-\mu_m|\le A\sqrt m,\ |d|\le A\sqrt J\).
+On this large-\(J\) branch one may also impose any true record
+event of fixed positive model probability. The constant and
+threshold may depend on this lower probability and the number
+of recorded positions.
+In the sparse range of \eqref{eq:sparse-main}, for each of its
+admissible atoms the actual bound with the record is
+\[
+ \gg_{A,B} \frac{H\,\nu(d,\mathcal E)}
+                 {\varphi(W)(\log X)^2\sqrt m}.
+\]
+\end{theorem}
+
+The arithmetic input is \cite[Theorem 1]{oddprime}. It uses
+each of the original signed forms at level \(X^{.4732}\)
+with middle switch threshold \(X^{.303}\).
+Only the model and its positive exact mass are developed here.
+The full-density local-law application there used many
+copies of a single target block. The marked positions
+in \eqref{eq:mark} can be arbitrarily clustered or sparse.
+Sobolewski and Spiegelhofer \cite{ss} prove a scalar
+Gaussian approximation for the difference of two binary
+\(11\) counts under addition of a shift. The two-scale
+integer law here concerns a true finite ternary reflection.
+The proof of the Gaussian comparison follows the martingale
+method for the binary vector in \cite[Sections 4--5]{binary}.
+The same-exit paths and the sparse exact law below use
+the ternary borrow dynamics.
+
+\section{The transverse score and its exact variance}
+
+Set \(A_j=\ind_{\{x_j=1\}}\), \(B_j=\ind_{\{y_j=1\}}\).
+Call \((t_j,b_j)=(2,0)\) or \((0,1)\) stable.
+At a stable position one has \(y_j=2-x_j\), hence \(A_j=B_j\).
+In a maximal run of the same extreme digit \(0\) or \(2\),
+a stable borrow stays stable throughout. A wrong borrow persists
+exactly while \(x_j=t_j\); both indicators then vanish.
+At the first different raw digit the borrow is repaired, and
+at this digit exactly one of the two indicators is one.
+Thus each extreme run contains at most one unequal indicator
+pair. The other possible unequal indicators lie at target
+digits \(1\). Every edge counted in the difference touches
+such a position, proving \(|D_1|\le4J+2\).
+
+Both words separately are uniform, since for fixed \(b_0\)
+the reflected word is the bijection \(C-b_0-x\bmod3^m\),
+where \(C=\sum_j t_j3^j\). Let
+\(\xi_j=A_j-1/3,\ \eta_j=B_j-1/3\) and
+\(I_j=\ind_{j>0}+\ind_{j<m-1}\).
+Set \(\xi_{-1}=\eta_{-1}=0\).
+With the information \(\mathcal F_j\) before digit \(x_j\)
+is read, both \(\xi_j,\eta_j\) have conditional mean zero.
+An exact expansion of the centered edge products gives the
+martingale differences of \((S-\mu_m,D_1)\):
+\begin{equation}\label{eq:increment}
+ M_j=\left(c_x\xi_j,\ c_y\eta_j-c_x\xi_j\right),
+ \qquad c_x=I_j/3+\xi_{j-1},\qquad c_y=I_j/3+\eta_{j-1}.
+\end{equation}
+The two conditional variances of the individual digit
+indicators are \(2/9\). The conditional covariance of
+\(\xi_j,\eta_j\) is \(2/9\) on a stable state and \(-1/9\)
+otherwise, since then their one events are disjoint.
+In particular, the slow conditional variance is exactly
+\begin{equation}\label{eq:slowvar}
+ \E(M_{j,2}^2\mid\mathcal F_j)=
+ \begin{cases}
+ (2/9)(c_x-c_y)^2,&(t_j,b_j)\text{ stable},\\
+ (2/9)(c_x^2+c_y^2+c_xc_y),&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Its expectation summed over \(j\) is an exact formula
+for \(\Var D_1\).
+The marginal variance \(V_m\) follows from the consecutive
+raw edges, each of variance \(8/81\), with adjacent covariance
+\(2/81\) and disjoint-edge covariance zero.
+The equal marginal variances give
+\(\Cov(S,D_1)=-\Var D_1/2\).
+
+For the upper bound, put
+\[
+ E_j=\{(t_j,b_j)\text{ unstable}\}
+       \ \cup\ \{j>0,\ A_{j-1}\ne B_{j-1}\}.
+\]
+Every bracket entry involving the second coordinate of
+\eqref{eq:increment} vanishes off \(E_j\).
+At an extreme run, the chance of a wrong borrow drops by
+a factor \(1/3\) per step from its entering probability.
+A possible extreme run beginning at position zero has
+entering wrong probability \(\lambda\).
+Every other extreme run begins at an \(02/20\) switch
+or immediately after a digit \(1\), so there are at most
+\(J\) such runs. The digits \(1\) themselves contribute
+at most \(J\). Therefore
+\begin{equation}\label{eq:events}
+                       \sum_j \Prob(E_j)\ll J+\lambda.
+\end{equation}
+
+Conversely at \(j<m-1\) both \(c_x,c_y\) are at least \(1/3\).
+The conditional variance on an unstable state is thus at
+least \(2/27\). At every target \(1\) the state is unstable.
+At an extreme switch \(02\) or \(20\), the preceding extreme
+digit puts its own borrow into the stable value with
+conditional probability at least \(2/3\), making the current
+one unstable with probability at least \(2/3\).
+The first wrong extreme adds its weight \(\lambda\).
+If the last digit is marked, condition on \(x_{m-2}=1\),
+of probability \(1/3\). This gives \(c_x=1\) and an
+unstable last state. For a last extreme switch this holds
+because the preceding raw \(1\) forces the preceding extreme
+to have its stable outgoing borrow. For a last digit \(1\)
+instability is automatic. Thus even the last marked digit
+contributes at least \(2/27\) to the variance. These estimates
+give, for example, \(\Var D_1\ge(4/81)(J+\lambda)\).
+They prove the variance and the zero criterion.
+
+When \(J=0\) and the entering borrow is wrong, let \(j\)
+be the first repair. Up to \(j\) all earlier indicators vanish.
+The repair can give either of the two single-one choices,
+each with probability \(3^{-j-1}\).
+For \(j<m-1\) the next raw digit \(1\) produces the
+corresponding unit difference, with an additional factor
+\(1/3\). No other edge produces a difference.
+Summing \(3^{-j-2}\) for \(0\le j\le m-2\) proves the
+repdigit formula. The finite-state recurrence for \(\nu\)
+keeps \(b_j\), the last two actual leg digits (one on each leg),
+and the accumulated \(D_1\). Each digit takes one of the
+three transitions \eqref{eq:carry}. At recorded positions
+keep the appropriate state or transition; a fixed finite
+sum handles any allowed record. The bound on \(D_1\) applies
+also to each prefix, giving the stated arithmetic cost.
+
+\section{Same-exit paths and Fourier bounds}\label{sec:gates}
+
+A marked index \(j\) in \eqref{eq:mark} with
+\(3\le j\le m-2\) can be placed in a four-digit
+cell \((f,B,C,d)=(t_{j-2},t_{j-1},t_j,t_{j+1})\).
+The four local rewards count the edge from the entering
+previous digits as well. For every full entrance state,
+we construct two paths with the same final borrow and
+the same final raw and reflected digits, whose score
+difference is \((1,0)\) in \((S,R)\).
+A second pair will give \((0,1)\).
+
+Write \(e=f-b\) for the first digit minus entering borrow.
+For \((B,C)=(0,1)\) or \((0,2)\), choose
+\[
+   0210\longrightarrow0110\ \text{ if }e=0,\qquad
+   2210\longrightarrow2110\ \text{ otherwise}.
+\]
+The first reflected digit is \(0\) or \(2\), and in both
+paths the borrow out of the second digit is \(1\).
+The third raw digit \(1\) then has reflected digit \(2\)
+or \(0\). The differing second raw digit becomes \(1\)
+with exactly one raw \(1\) neighbor. Its two reflected
+neighbors are both different from \(1\). Thus only the
+raw score increases.
+
+For \((B,C)=(1,1)\) choose
+\[
+   0010\longrightarrow0110\ \text{ if }e\in\{0,2\},\qquad
+   2210\longrightarrow2110\ \text{ otherwise}.
+\]
+The first reflected digit is again \(0\) or \(2\).
+In the first case both second digits leave borrow \(0\)
+and the third reflected digit is \(0\). In the second
+both leave borrow \(1\) and the third reflected digit
+is \(2\). The same edge calculation gives \((1,0)\).
+In all cases the exits agree for every last target digit \(d\).
+Complementing the three digit words by \(a\mapsto2-a\)
+and the borrows by \(b\mapsto1-b\) preserves
+\eqref{eq:carry} and the scores. This treats
+\((B,C)=(2,1),(2,0)\).
+Swapping the raw and reflected words preserves the
+borrow by \(x_j+y_j+b_j=t_j+3b_{j+1}\); apply the
+\((1,0)\) construction to the swapped entrance
+to obtain \((0,1)\).
+
+On a constant extreme cell of length five there is a
+pair of same-exit paths with difference \((1,1)\).
+For target \(22222\) use \(00000,00110\).
+The first raw zero sets the stable borrow, and the
+second and last zeros fix the two boundaries of the
+varying pair. Complement for target \(00000\).
+All the above paths have fixed positive probability under
+uniform input. The four-cell list allows arbitrary
+preceding digit values and the proof uses the actual
+terminal reflected digit.
+
+For \((S,D_1)\) take angles \((\theta,\psi)\) in
+radians, \([-\pi,\pi]^2\). Write a transfer row by
+summing the weighted paths with each fixed final state.
+Pairing the two same-exit paths before taking the
+absolute row sum gives a deficit
+\(\gg |1-e^{i\omega}|^2\) at their score phase difference
+\(\omega\).
+A four-cell therefore contracts by at least
+\(c(\theta^2+\psi^2)\), using the phase differences
+\(\theta-\psi,\psi\) and their torus distances.
+A stable five-cell contracts by at least \(c\theta^2\)
+uniformly in \(\psi\).
+There are \(\gg J\) disjoint certified four-cells when
+\(J\ge20\), discarding the bounded end positions.
+If \(J\le m/20\), there are also \(\gg m\) pure extreme
+cells in a fixed disjoint five-cell partition.
+If \(J>m/20\), the four-cells already control
+the required fast scale.
+Submultiplicativity and the geometric mean of the
+two bounds give
+\begin{equation}\label{eq:spectral}
+ \big|\E[\ind_{\mathcal E}e^{i(\theta S+\psi D_1)}]\big|
+      \ll_{\mathcal R} \exp\{-c(m\theta^2+J\psi^2)\}.
+\end{equation}
+For a record, expand over its finitely many state or
+edge values. The constraints are norm-one projections
+at recorded positions; discard the bounded number of
+test cells meeting them. This accounts for the fixed
+constant in \eqref{eq:spectral}.
+The unweighted bound has leading constant one.
+Expansion at zero then gives the lower covariance
+bound in the scaled coordinates. The upper bound
+follows from \eqref{eq:bounds} and \(J\le m\).
+
+\section{Inversion in the two scales}\label{sec:inversion}
+
+Two processes driven by the same future raw digits can
+retain different borrows for \(h\) steps only if all
+those raw digits equal their targets, of probability
+\(3^{-h}\). After the first coalescence one further
+common step aligns the last digit pair. Consequently
+a bounded function of the state at time \(j\), conditioned
+on the history before time \(i<j\), differs in mean
+from its unconditional value by
+\(O(3^{-(j-i-1)_+})\).
+If \(H_j\) is an entry of the predictable covariance
+matrix of \(M_j\), then
+\[
+ |\Cov(H_i,H_j)|\ll 3^{-(j-i-1)_+}\Prob(E_i)
+\]
+for entries involving the slow coordinate, since
+\(|H_i|\ll\ind_{E_i}\). For the fast entry use one
+in place of \(\Prob(E_i)\). Summing the geometric
+series and using \eqref{eq:events} gives bracket
+variances \(O(J+1)\) and \(O(m)\), respectively.
+
+Scale the two increments by \(m^{-1/2},J^{-1/2}\)
+and take their real scalar product \(Y_j\) with
+\(z\in\mathbb R^2\). Put \(c_j=\E(Y_j^2\mid\mathcal F_j)\)
+and \(a=z^{\mathsf T}\Sigma z\). The preceding bounds yield
+\begin{equation}\label{eq:bracket}
+ |Y_j|\ll |z|/\sqrt J,\qquad
+ \Big\|\sum_j c_j-a\Big\|_2\ll |z|^2/\sqrt J .
+\end{equation}
+Here \(\E\sum_jc_j=a\).
+For completeness, stop predictably before the running
+variance would exceed \(K_z=C(1+|z|^2)\), with a large
+absolute \(C\). By \eqref{eq:bracket} the stopping
+probability is \(O(J^{-1})\).
+For the stopped variables \(Y_j'\), put
+\(a_j=\E(e^{iY_j'}\mid\mathcal F_j)\) and let \(A'\)
+be their total predictable variance. The Taylor
+expansion, for \(|z|\le\sqrt{\log J}\), gives
+\[
+        \prod_j a_j
+        =\exp\big(-A'/2+O((1+|z|)^3/\sqrt J)\big).
+\]
+Indeed the conditional third moments are bounded in
+total by \(O(|z|K_z/\sqrt J)\), and the squares of
+the conditional variances by \(O(|z|^2K_z/J)\).
+The product \(\prod_j e^{iY_j'}/a_j\) is a mean-one
+martingale bounded by \(\exp(O(K_z))\) in absolute
+value. The bracket estimate and the stopping probability
+give \(\E|A'-a|\ll (1+|z|^2)J^{-1/2}\).
+This proves the characteristic function comparison with
+\(e^{-a/2}\) and error
+\begin{equation}\label{eq:lowtheta}
+ O\!\left(e^{C'(1+|z|^2)}(1+|z|)^3 J^{-1/2}\right).
+\end{equation}
+
+For a record, reserve the last \(h=\lceil
+5\log_3 J\rceil\) raw inputs preceding each tested cut,
+and each named raw digit itself when needed.
+A record near the beginning uses the actual initial
+borrow and all the available reserved prefix.
+For the other cuts reconstruct it from any fixed state
+at the start of its reserved inputs.
+The approximate record differs from the true one
+with probability \(O_{\mathcal R}(J^{-3})\).
+Replace the union of reserved inputs and the
+initial borrow \(b_0\) by fresh independent inputs
+with their original laws, retaining every other digit.
+The new scores have unchanged law and are independent
+of the approximate record, which is determined by
+the old reserved inputs and the old borrow.
+The expected change of each score is bounded in
+absolute difference by \(O_{\mathcal R}(1+h)\):
+within the reserved union count positions directly;
+after each replaced segment a common suffix couples
+the two states with geometric failure probability.
+Thus the characteristic error for the record gains
+only \(O_{\mathcal R}((1+h)|z|/\sqrt J+J^{-3})\),
+and the Gaussian term is multiplied by
+\(\Prob(\mathcal E)\).
+
+Invert on the integer lattice in \((S,D_1)\), an integral
+unimodular change of \((S,R)\).
+The angular scaling has Jacobian \(1/\sqrt{mJ}\).
+The scaled bound \eqref{eq:spectral} has a Gaussian
+tail, as does the model density by the covariance bounds.
+Outside \(|z|\le \sqrt{\epsilon\log J}\) their integrated
+tails save a fixed power of \(J\).
+Inside, take \(\epsilon>0\) small enough against the
+exponential in \eqref{eq:lowtheta}. All integrated
+errors also save a fixed power of \(J\).
+The inversion phase has modulus one uniformly at every
+integer site. This proves \eqref{eq:llt}.
+
+\section{Sparse exact mass and the diagonal}\label{sec:sparse}
+
+We first give a uniform one-dimensional comparison
+under arbitrary fixed raw digits. Fix a set of \(r=o(\sqrt m)\)
+positions and any values there. Fill every other position
+by independent uniform digits. The resulting fast count
+has local probabilities
+\begin{equation}\label{eq:conditional}
+ g_m(k)+O\!\left(m^{-1/2}
+       \bigl(m^{-c_1}+(r/\sqrt m)^{1/2}\bigr)\right)
+\end{equation}
+uniformly in the frozen positions and values and in \(k\).
+For the unconditioned fast count the one-dimensional
+martingale comparison of Section~\ref{sec:inversion} uses
+\(\sqrt m\) and bracket variance \(O(m)\), yielding the
+\(m^{-c_1}\) term after Fourier inversion.
+For both versions the fast Fourier bound is
+\(O(e^{-cm\theta^2})\). In the frozen version discard
+the \(O(r)\) four-cells of an aligned partition that
+meet a fixed input. The two raw paths \(0000,0110\) in
+each other cell give a unit difference and the same
+last raw digit from any entrance.
+Couple the two versions with all unfrozen inputs equal.
+At most \(2r\) edge values differ. At scaled frequency
+\(z=\theta\sqrt m\), the characteristic functions thus
+differ by at most
+\(\min(2r|z|/\sqrt m,O(e^{-c z^2}))\).
+Its \(L^1\) norm is
+\(O((r/\sqrt m)^{1/2})\), by bounding the minimum by
+the geometric mean. This proves \eqref{eq:conditional}.
+
+To prove the sparse assertion fix \(B>0\) and choose
+\(h=\lceil(B+4)\log_3 m\rceil+2\).
+Freeze the initial borrow, all raw digits at target \(1\)'s,
+the first \(\min(h+1,\ell)\) and the last raw digit
+of each extreme run of length \(\ell\), and any digits
+named by the record. This uses
+\(r=O_{B,\mathcal R}((J+1)\log m)=o(\sqrt m)\) raw digits.
+Discard a frozen record if a long extreme run still
+has the wrong borrow after its first \(h\) positions.
+To determine this, process the runs in their true order.
+All short runs are frozen. Every retained longer run
+has a stable free tail and therefore a fixed outgoing
+borrow. Both the acceptance test and the entering state
+of the next run are thus determined by the frozen digits.
+A discarded record has probability in total at most
+\(m3^{-h}=O(m^{-B-3})\).
+
+On a retained record every unequal indicator pair has
+both its neighboring raw digits frozen whenever those
+neighbors exist. A repair in a long run is within its
+first \(h\) digits. Its successor is in the extra frozen
+position, and a predecessor across runs is a frozen last
+position or a target-\(1\) position. The same boundary
+reason applies to a short run and to target \(1\)'s.
+It follows that \(D_1\) and the tested states are exactly
+determined, while all remaining raw digits stay independent
+uniform. Apply \eqref{eq:conditional} to each retained
+record and sum. In the central \(k\)-range its relative
+error tends to zero uniformly. Restoring discarded mass
+changes the joint probability and \(\nu(d,\mathcal E)\)
+by at most \(O(m^{-B-3})\), which is negligible for
+\(\nu(d,\mathcal E)\ge m^{-B}\).
+This proves \eqref{eq:sparse-main}.
+
+The diagonal always has a positive construction at cost
+only a bounded number of fixed choices per mark.
+At every target \(1\) and in extreme runs of length at
+most two, freeze raw digits sequentially to make both
+one indicators zero. Such a choice exists for every
+entering borrow, since the raw-one and reflected-one
+possibilities exclude at most two raw digits.
+In every longer extreme run choose the first raw digit
+to be \(2-t_j\), which forces the stable borrow.
+Choose its second and last digits to be the same
+non-one raw digit. The only possible unequal indicators
+in that run occur at the first digit, with both neighbors
+zero whenever present. All freely varying other digits
+are under the stable borrow. Across a run boundary the
+last frozen indicator on either leg is zero.
+Hence \(D_1=0\) for every completion.
+The choices are determined successively from \(b_0\);
+earlier free tails have fixed exiting borrow.
+This fixes at most \(4J+3\) raw digits.
+For bounded \(J\), \eqref{eq:conditional} gives each
+central diagonal atom probability \(\gg_A 3^{-(4J+3)}/\sqrt m\).
+In particular the bound is uniform over the entering law.
+This completes the proof of Theorem~\ref{thm:model}.
+
+\section{Actual Chen representations and a thin true branch}
+
+For \(J\) larger than a fixed threshold depending on \(A\),
+\eqref{eq:llt} gives \(\gg_A 1/\sqrt{mJ}\) for every
+indicated central pair, increasing the threshold if a
+fixed positive record mass is imposed.
+For the remaining bounded \(J\) the diagonal construction
+gives \(\gg_A 1/\sqrt m\).
+These masses are all \(\gg_A 1/\sqrt{m(J+1)}\).
+In the sparse regime the mass with the record is
+\(\gg_{A,B}\nu(d,\mathcal E)/\sqrt m\).
+Each test is an indicator of exact bounded-memory
+ternary scores and the chosen genuine record.
+Apply \cite[Theorem 1]{oddprime} in the strict class,
+using \eqref{eq:entry}. Its actual same-target comparison
+on the prime and the two ordered switched arms allows
+every such model mass at least a fixed reciprocal power
+of \(\log X\). Since \(m\asymp\log X\), all displayed
+masses qualify. The ordinary bracket there gives the
+bounds of Theorem~\ref{thm:chen} in each physical \(I\).
+
+For an explicit sparse family, start from \(3^k-1\) and
+change any even number \(r_k\to\infty\) of ternary digits
+from \(2\) to \(1\) at positions in \([a k,b k]\), where
+\(.020<a<b<\beta\) are fixed and \(r_k=o(k)\).
+The target is even, stays comparable to \(3^k\), and has
+\(J=r_k\). The changed digits can form a single cluster.
+Both actual counts then admit all the prescribed central
+pairs of Theorem~\ref{thm:chen} on the scales
+\(\sqrt m,\sqrt{r_k}\).
+
+There are true positive atoms much thinner than a reciprocal
+power of \(\log X\). Take \(N=2\cdot3^k-2\) and
+\(W=6,\ a_0=5\). These are even strict targets.
+For all large \(k\), the active word is \(2^m\) and
+\(N\bmod3^u=3^u-2\).
+In the strict \(3\)-class the unique wrong-borrow
+low residue is \(3^u-1\), so \(\lambda=3^{1-u}\).
+The repdigit formula gives
+\[
+ \Prob(D_1=\pm1)
+       =3^{1-u}\frac{1-3^{-(m-1)}}6
+       \asymp X^{-.020}.
+\]
+Each wrong branch separately has central sites of
+conditional mass of order \(m^{-1/2}\) by the sparse
+model theorem, applied with that fixed entry.
+This example sets the scope of the relative criterion
+for genuinely nonempty off-diagonal support.
+For \(N=3^k-1\), every raw word is instead under the
+stable complement throughout and \(D_1=0\) exactly.
+
+\begin{thebibliography}{9}
+\raggedright\small
+\setlength{\itemsep}{2pt}
+\bibitem{oddprime} Z. Shen, \emph{Odd-prime-base digit tests in short
+Chen windows}, Article IV research record, v299.
+\bibitem{binary} Z. Shen, \emph{Anisotropic local limits for
+reflected binary counts}, Article IV research record, v291.
+\bibitem{ss} B. Sobolewski and L. Spiegelhofer, \emph{Block
+occurrences in the binary expansion}.
+\href{https://arxiv.org/abs/2309.00142}{arXiv:2309.00142}.
+\end{thebibliography}
+\end{document}

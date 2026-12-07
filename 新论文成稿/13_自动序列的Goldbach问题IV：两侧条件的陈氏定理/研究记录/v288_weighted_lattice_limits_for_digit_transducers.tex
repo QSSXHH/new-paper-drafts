@@ -1,0 +1,471 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\title{Weighted lattice limits for digit transducers}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a lattice local limit theorem for bounded integer rewards of
+time-dependent finite transducers with a uniform raw-input reset.
+Short same-end paths certify a Fourier gap outside a finite annihilator.
+The local Gaussian is weighted by the actual probability of the
+observed lattice class and any finite additive mark.
+The approximation remains relative to this probability even for classes
+of polynomially small mass. The result applies to synchronizing
+digit transducers on moving reflected inputs, and to a prescribed
+most-significant-digit motif after reversing and conditioning its borrow
+chain.
+\end{abstract}
+
+\section{A finite test for a weighted local law}
+
+At each time \(t<n\), a finite state and a uniform raw letter from
+an alphabet of size \(b\ge2\) determine the next state and a reward
+in \(\Z^r\times G\), with \(G\) a fixed finite abelian group.
+The raw letters are independent, and the initial state is independent
+of them. The transition and reward tables may vary deterministically
+with time and with \(n\). The integer reward is bounded by a fixed
+constant. Let \(X_n\) be its sum and let \(Y_n\) be the sum of the
+\(G\)-marks. A bounded terminal reward can be included on the
+last transition.
+
+Assume a uniform raw-input reset. There is a fixed \(d_0\) such
+that, at every time with \(d_0\) steps available, some raw word
+of length \(d_0\) sends all available starting states to a
+common state. The word can depend on the local transition tables.
+
+On a short block \(I\), for each starting state \(s\), consider
+pairs of raw words with that starting state that have the same
+end state and the same total \(G\)-mark. Generate an integer
+lattice \(\mathcal L_{I,s}\subseteq\Z^r\) from their integer
+reward differences. Assume there exist a fixed finite set
+\(\mathcal V\subset\Z^r\) spanning \(\R^r\), a fixed \(d_1\)
+and \(\kappa>0\) with the following property. For each
+\(v\in\mathcal V\), there are at least \(\kappa n\) disjoint
+blocks \(I\) of length at most \(d_1\) on which
+\(v\in\mathcal L_{I,s}\) for every reachable starting state \(s\).
+The collections of blocks can differ with \(v\).
+Set
+\[
+ \Lambda=\langle\mathcal V\rangle_{\Z},\qquad
+ \ell=[\Z^r:\Lambda],\qquad
+ p_{x,c}=\PP(X_n+\Lambda=x+\Lambda,\ Y_n=c).
+\]
+For a positive definite matrix \(\Sigma\), write \(\phi_\Sigma\)
+for the centered Gaussian density of covariance \(\Sigma\).
+
+\begin{theorem}\label{thm:local}
+Let \(\mu_n=\EE X_n\) and \(\Sigma_n=\Cov(X_n)\).
+Then \(c_0n I\le\Sigma_n\le C_0nI\) for fixed positive constants.
+For every fixed \(A>0\), uniformly in \(x\in\Z^r\) and \(c\in G\),
+\begin{equation}\label{eq:main}
+ \left|\PP(X_n=x,\ Y_n=c)
+          -\ell p_{x,c}\,\phi_{\Sigma_n}(x-\mu_n)\right|
+ \ll_A n^{-r/2}\left(
+       p_{x,c}\,n^{-1/6}(\log n)^{r/2+2}+n^{-A}\right).
+\end{equation}
+The constants are uniform in the time-dependent tables under
+the fixed hypotheses. In particular, on a lattice class and
+mark of mass at least \(n^{-B}\) for any fixed \(B\), the conditional
+local error is \(o(n^{-r/2})\).
+\end{theorem}
+
+If the outcome belongs to a single exact residue class and
+there is no auxiliary mark, its phase probability is one
+and the local density has factor \(\ell\) there.
+The formula keeps the finite-\(n\) phase masses when the terminal
+state or a rare exception divides that coset further, or when
+multiple cosets occur. An integer projection can serve as
+\(X_n\) even if the covariance of the full score is singular.
+Any bounded transverse integer score, after a deterministic
+shift, can be included without loss of information as a
+finite residue in \(Y_n\), provided the block pairs preserve it.
+
+Dolgopyat and Sarig develop structure constants and reduction
+theorems for local limits of uniformly elliptic Markov arrays
+\cite{DS}. Dolgopyat and Hafouta obtain resonant Edgeworth and
+conditional expansions for scalar lattice functionals in that
+setting \cite{DH}. The lower-ellipticity theorem of Hafouta,
+Pathirana and Williams gives nonlattice local limits and
+Edgeworth results for state observables under their frequency
+conditions \cite{HPW}. Here the Fourier input is an explicit
+same-end test on the raw words. It accommodates distinct rewards
+on edges with the same transition, and each retained lattice
+mass enters with a relative estimate down to polynomial scale.
+
+\section{The Fourier estimate from short blocks}
+
+For \(\theta\in\R^r/(2\pi\Z^r)\) and a character \(\chi\) of
+\(G\), twist each transition by its reward phase
+\(\exp(i\theta\cdot a)\chi(g)\).
+The block matrix uses the expectation of the resulting product
+on each terminal state. Its norm for the supremum norm on test
+vectors is at most one. Two raw words of length \(d\le d_1\)
+from one row have probabilities \(b^{-d}\). If they have
+common end and common mark and difference \(u\), combining their
+terms in that entry gives a row-norm deficit at least
+\[
+ c b^{-d}\|\theta\cdot u/(2\pi)\|_{\R/\Z}^{\,2}.
+\]
+All admissible differences on a short block lie in a fixed
+finite box of integer vectors. Thus when \(v\in\mathcal L_{I,s}\),
+it is an integer combination with bounded coefficients of
+differences from that row. This assertion follows by choosing
+one representation for each of the finitely many sets of
+available differences. The circle triangle inequality gives
+a row-norm deficit at least \(c\|\theta\cdot v/(2\pi)\|^2_{\R/\Z}\).
+Using the disjoint blocks for each \(v\) in turn, and then the
+geometric mean of the resulting bounds, gives
+\begin{equation}\label{eq:tail}
+ \left|\EE e^{i\theta\cdot X_n}\chi(Y_n)\right|
+ \le \exp\bigl(-c n\,\operatorname{dist}(\theta,\Xi)^2\bigr),
+ \qquad \Xi=\{\theta:e^{i\theta\cdot v}=1\ \ (v\in\Lambda)\}.
+\end{equation}
+Here \(\Xi\) has \(\ell\) points. Indeed the sum of the squared
+circle distances for \(\mathcal V\) vanishes exactly on \(\Xi\),
+grows quadratically near each of its points, and is bounded
+below away from them. Expanding \eqref{eq:tail} at zero for
+\(\chi=1\) gives \(\Sigma_n\ge c_0n I\).
+The reset assumption gives a geometric common-input
+coupling, since a trial of length \(d_0\) succeeds with
+probability \(b^{-d_0}\). By conditioning on the state after
+one reward, covariances of bounded rewards at two different
+times decay exponentially in their separation. Summing gives
+\(\Sigma_n\le C_0n I\), also for processes started at an
+intermediate time from any state.
+
+\section{Buffers and independent pieces}
+
+We give estimates with a parameter \(Q\ge\log n\). For the
+bound \eqref{eq:main} use \(Q=\log n\). Constants in thresholds
+below can depend on the desired exponent \(A\). Put
+\(h=\lceil n^{1/3}Q^{1/3}\rceil\) and \(R=\lceil C_A Q\rceil\).
+Assume throughout this section \(R\ll h\) and \(h=o(n)\).
+Separate main intervals of lengths between \(h\) and \(2h+R\)
+by deterministic buffers of length \(R\), absorbing the last
+remainder into the last main interval. Let \(\mathcal B\)
+denote all buffer words and the initial state. A good buffer
+contains a successful trial of its prescribed reset words of
+length \(d_0\) on disjoint subintervals. With probability
+\(1-O(e^{-C Q})\) all buffers are good, where \(C\) can be
+arbitrarily large by choosing \(C_A\).
+This event depends only on \(\mathcal B\).
+
+On the good event cut immediately after the first such
+reset in each buffer. Given \(\mathcal B\), the rewards between
+successive cuts are independent. Indeed their initial states
+are fixed by the preceding reset, and each piece sees one
+unconditioned main interval and parts of at most two fixed
+buffers. Write their reward sums as \((Z_j,U_j)\).
+Each \(Z_j\) is bounded by \(C h\), and \(U_j\) may include any
+additive finite mark.
+
+Write \(\mu_{\mathcal B}\) and \(\Sigma_{\mathcal B}\) for the
+conditional mean and covariance of \(X_n\). We need estimates
+that survive conditioning on a small phase probability.
+
+\begin{lemma}\label{lem:buffers}
+On every good buffer realization,
+\begin{equation}\label{eq:covbuf}
+ \|\Sigma_{\mathcal B}-\Sigma_n\|\ll nR/\sqrt h
+\end{equation}
+whenever \(R/\sqrt h=o(1)\). Except on a set of probability
+\(O(e^{-C Q})\), for any fixed \(C>0\),
+\begin{equation}\label{eq:meanbuf}
+ |\mu_{\mathcal B}-\mu_n|
+       \ll_C R\sqrt{(n/h)Q}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the mean, changing one buffer word while keeping the others
+fixed changes the conditional expected sum by \(O(R)\).
+Use a common raw input on the main intervals before and after
+the changed buffer. The direct cost in that buffer is \(O(R)\).
+Following it, if the states have not already merged, the next
+main interval has a geometrically bounded expected waiting time
+to a common reset. The probability of persisting across a full
+main interval is \(O(e^{-ch})\). The next buffer costs at most
+\(O(R)\) on that event. Continuing over the succeeding intervals
+sums a geometric bound. A change of initial state has \(O(1)\)
+conditional mean cost by the same argument starting at the first
+main interval. Thus bounded differences for the independent
+buffer words and initial state give a subgaussian mean difference
+with variance bound \(O((n/h)R^2)\), proving \eqref{eq:meanbuf}.
+
+For the covariance, compare with the sum \(Z^\circ\) of
+independent main-interval rewards with deterministic reference
+starting states. Use the same main words in the two processes.
+On a good buffer realization each centered piece difference has
+conditional squared \(L^2\) norm \(O(R^2)\), by the at most two
+buffer portions and the bounded second moment of the time until
+coalescence in the main interval. These differences are independent
+given \(\mathcal B\). Their sum has conditional variance
+\(O((n/h)R^2)\). The reference sum is independent of \(\mathcal B\)
+and has covariance \(O(n)\) by reset coupling on the main
+intervals. Cauchy--Schwarz therefore gives
+\(\|\Sigma_{\mathcal B}-\Cov(Z^\circ)\|\ll nR/\sqrt h\),
+uniformly on good realizations.
+On bad realizations the trivial bound on covariance is \(O(n^2)\).
+Taking expectations and adding
+\(\Cov(\mu_{\mathcal B})=O((n/h)R^2)\) gives the same comparison of
+\(\Sigma_n\) with \(\Cov(Z^\circ)\). This proves \eqref{eq:covbuf}.
+\end{proof}
+
+On a good buffer realization, independent-variable Taylor
+expansion gives
+\begin{equation}\label{eq:plain}
+\left|\EE(e^{i\theta\cdot X_n}\mid\mathcal B)
+        -e^{i\theta\cdot\mu_{\mathcal B}
+                      -\theta^T\Sigma_{\mathcal B}\theta/2}\right|
+       \ll n h|\theta|^3 .
+\end{equation}
+For each centered piece, replace its characteristic function
+by that of the Gaussian with the same variance in direction
+\(\theta\). The remainder is bounded by the third moment,
+and then by \(C h|\theta|^3\) times the variance of the piece.
+Sum these estimates by telescoping the independent factors and
+use \(\Sigma_{\mathcal B}=O(n)\).
+
+\section{Relative control of the phase classes}
+
+\begin{lemma}\label{lem:phase}
+Let independent pairs \((Z_j,U_j)\) have \(|Z_j|\le C_1h\)
+and \(U_j\) in a fixed finite abelian group \(D\).
+Write \(Z=\sum_j Z_j\), \(U=\sum_j U_j\).
+For \(Q\ge1\) and \(|\theta|h\) sufficiently small,
+\begin{equation}\label{eq:phase}
+ \left|\EE\bigl[\one_{\{U=c\}}e^{i\theta\cdot Z}\bigr]
+       -\PP(U=c)\,\EE e^{i\theta\cdot Z}\right|
+ \ll_A \PP(U=c)\,|\theta|h Q+ e^{-A Q}.
+\end{equation}
+The estimate is uniform in the number and laws of the pieces.
+\end{lemma}
+
+\begin{proof}
+Translate each group mark by a modal value. This changes only
+the requested total class. In the translated marks \(0\) has
+probability at least \(1/|D|\) in each piece. Generate a subgroup
+\(D_0\) from all \(g\in D\) with
+\(\sum_j\PP(U_j=g)\ge K=C_A Q\).
+For a character nontrivial on \(D_0\), choose such a \(g\)
+on which it is nontrivial. In the \(j\)-th characteristic
+function, two independent copies with marks \(0,g\) retain a
+uniformly separated phase even after twisting by
+\(\exp(i\theta\cdot Z_j)\), since \(|\theta|h\) is small.
+The squared-modulus identity for independent copies gives
+a deficit at least \(c_D\PP(U_j=g)\) in that factor.
+The product is thus bounded by \(e^{-c_D K}\).
+Fourier inversion on \(D\) now gives
+\[
+ \EE[\one_{\{U=c\}}e^{i\theta\cdot Z}]
+   =\frac1{|D_0|}\EE[\one_{\{\overline U=\overline c\}}
+                               e^{i\theta\cdot Z}]+O(e^{-c_DK}),
+\]
+where the bar is the image in \(D/D_0\). At \(\theta=0\)
+this also compares the corresponding phase probabilities.
+
+Let \(M\) count the pieces with \(U_j\notin D_0\). Then
+\(\EE M\le |D|K\). If \(U_j\notin D_0\), replace \(Z_j\)
+by a fresh sample from its distribution conditional on
+\(U_j\in D_0\). Otherwise keep it. The resulting sum \(Z'\)
+is independent of the whole tuple of quotient marks.
+Furthermore \(|Z-Z'|\le2 C_1 h M\).
+For \(p'=\PP(\overline U=\overline c)>0\), Jensen's inequality
+on this event gives
+\[
+ \EE[M\mid \overline U=\overline c]
+    \le \log \EE e^M+\log(1/p')
+    \le (e-1)|D|K+\log(1/p'),
+\]
+because the indicators of the replacements are independent.
+Replace \(Z\) by \(Z'\) and back after factoring out \(p'\).
+The quotient comparison costs
+\(O(p'|\theta|h(K+\log(1/p')))\). If \(p'<e^{-A Q}\), the
+quotient contribution can be bounded directly by \(2p'\).
+Otherwise \(\log(1/p')\le A Q\), and
+\(p'/|D_0|=\PP(U=c)+O(e^{-c_DK})\).
+Choosing \(C_A\) large proves \eqref{eq:phase}.
+\end{proof}
+
+Apply Lemma~\ref{lem:phase} given good buffers with
+\(D=(\Z^r/\Lambda)\times G\) and
+\(U=(X_n+\Lambda,Y_n)\). The subgroup in the proof can vary
+with \(\mathcal B\). The estimate concerns the same original
+class on all buffer realizations. Use
+\eqref{eq:covbuf}--\eqref{eq:plain}, discard the exceptional
+mean event and bad buffers, and then integrate over \(\mathcal B\).
+Writing \(a=(x+\Lambda,c)\) and \(p=p_{x,c}\) gives
+\begin{align}
+ &\left|\EE[\one_{\{U=a\}}e^{i\theta\cdot X_n}]
+       -p e^{i\theta\cdot\mu_n-\theta^T\Sigma_n\theta/2}\right|
+ \nonumber\\
+ &\hspace{8mm}\ll_A p\left(
+      hQ|\theta|+R\sqrt{(n/h)Q}\,|\theta|
+      +\frac{nR}{\sqrt h}|\theta|^2+nh|\theta|^3\right)
+        +e^{-A Q}. \label{eq:relativecf}
+\end{align}
+Here the comparison to the Gaussian is multiplied by the
+conditional class mass before averaging. In particular the bound
+uses the unconditional class mass \(p\) and applies even when
+only a small part of the buffer law contributes to that class.
+
+\section{Fourier inversion and the error scale}
+
+In Fourier inversion for \(\PP(X_n=x,Y_n=c)\), keep a
+ball of radius \(T/\sqrt n\) about each point of \(\Xi\),
+where \(T=C_A\sqrt Q\). The contribution of the rest is
+\(O(n^{-r/2}e^{-A Q})\) by \eqref{eq:tail}.
+Translate each ball to zero and sum over \(\Xi\) and the
+characters of \(G\). Orthogonality gives exactly
+\[
+ \frac{\ell}{(2\pi)^r}
+ \int_{|\theta|\le T/\sqrt n}
+     e^{-i\theta\cdot x}\,
+     \EE[\one_{\{U=a\}}e^{i\theta\cdot X_n}]\,d\theta .
+\]
+This sum combines the peaks before estimating a small class
+probability. Apply \eqref{eq:relativecf} and extend the resulting
+Gaussian integral, whose tail has the same bound. With
+\(Q=\log n\), \(|\theta|h=o(1)\) on the kept balls.
+The integrated error is bounded by the right side of
+\eqref{eq:main}, after increasing the exponents in the
+exponentially small error estimates. This proves Theorem~\ref{thm:local}.
+
+The same calculation with \(Q\) growing gives the error
+\[
+ O_A\!\left(n^{-r/2}
+       [p\,n^{-1/6}Q^{(3r+11)/6}+e^{-A Q}]\right)
+\]
+if \(\log n\le Q=o(n^{1/(3r+11)})\).
+In fact the central terms at \(|\theta|\sqrt n\le T\) have
+sizes \(p h Q^{3/2}/\sqrt n\) and \(p Q^2/\sqrt h\).
+Both satisfy the stated bound after multiplication by \(T^r\).
+The chosen \(h,R\) satisfy the buffer and Taylor inequalities
+in this range. Thus for any fixed \(\delta<1/(3r+11)\) the
+relative conclusion holds for phase masses at least
+\(\exp(-n^\delta)\).
+
+\section{Digit realizations and a small-mass boundary}
+
+\subsection{Moving binary targets}
+For low-to-high affine digit tracks in one multiplicative class,
+carry and transducer states can be reset together by the
+prescribed common-root word of \cite{Sync}. Thus the reset
+hypothesis allows arbitrary moving offsets and true reflections,
+with different native grouping widths. Lattice generation is
+checked on the actual augmented state including partial words.
+
+For binary \(11\) counts on both legs of \(x,N-x\), the
+entry state consists of their two previous bits and the borrow.
+The finite four-bit calculation in the replay checks all
+sixteen target words at all eight starting states.
+A nonconstant target word gives the full difference lattice
+in each row. On either constant target word the row lattice
+is either full or \(\{(a,b):a+b\equiv0\bmod2\}\).
+Consequently one may always take the latter index-two
+lattice in a common long window on both legs and obtain
+the weighted formula for every target. The first bit of the
+window initializes the previous bits and is excluded from
+the reward. Finer cancellation at the parity frequency can
+give the ordinary unweighted law.
+
+\subsection{A genuine most-significant-digit bridge}
+For the two base-five tables in \cite{RX}, stored in
+\texttt{cand716\_pair.txt}, let the target be \((14)^n_5\)
+and use the actual prescribed high-to-low
+states \(2,0\). The reversed borrow chain of \cite{Variance}
+has ten reachable states. A transition from upper borrow \(b\)
+to lower borrow \(b'\), with a permissible raw block,
+has probability \(h_{b'}/(25h_b)\) for
+\(h=(3/8,5/8)\). These probabilities have common denominator
+\(375\), so each transition row can be realized by a uniform
+alphabet of size \(375\).
+There is a common reachable state in one step from every row.
+Allocate the same raw letter to one such transition in
+each row. The resulting time-homogeneous realization satisfies
+the raw reset assumption.
+
+The finite two-block calculation generates the index-two
+sum-parity lattice at every starting and terminal pair.
+The replay checks these one hundred fibres. Keep the
+lowest borrow as a final mark in \(\Z/2\). Earlier gate blocks
+preserve it. A parity potential has values \(1\) at
+\((0,1,1),(3,0,1)\) and \(0\) elsewhere, and the sum
+of the two emitted rewards minus \(1\) is its change on
+each edge. Both initial states and all states with lowest borrow
+zero have potential zero. Thus the class of the true
+reward is \(r_1+r_2\equiv n\bmod2\).
+The Markov law with the upper borrow drawn from \(h\),
+conditioned on lowest borrow zero, is the uniform real digit
+law by the telescope of edge probabilities.
+The conditioning event has probability \(3/8\).
+Dividing the formula of Theorem~\ref{thm:local} at that mark
+gives the Gaussian local law on the parity coset, with
+factor \(2\). Its first-order mean and covariance are
+\(n(7/10,1)\) and \(n\,\operatorname{diag}(177/400,7/20)\)
+by the finite stationary calculation in \cite{Variance}.
+Thus the modular constraint persists in the actual
+most-significant-digit experiment even though both Gaussian
+directions are nondegenerate.
+
+\subsection{An exponentially small phase}
+Take a uniform base-four letter written as two independent
+bits \(a_j,c_j\). Start with \(s_0=1\) and set
+\(s_{j+1}=s_jc_j\). This two-state transducer is synchronizing.
+Use the integer output
+\[
+ S=2\sum_{j=0}^{n-1}(a_j+c_j)+s_n.
+\]
+Flipping \(a_j\) with \(c_j\) fixed is a same-end gate with
+difference \(2\). The odd class has mass \(2^{-n}\) and forces
+all \(c_j=1\). There its mean is \(3n+1\), while the
+unconditional mean is \(2n+2^{-n}\) and the unconditional
+variance is asymptotic to \(2n\).
+At an odd site nearest its conditional mean the conditional
+atom is of order \(n^{-1/2}\). The unconditional Gaussian
+factor at that site is exponentially small. A relative
+conditional limit therefore needs a lower bound on the
+phase mass or another condition on its mechanism.
+
+\begin{thebibliography}{9}
+\bibitem{DS}
+D. Dolgopyat and O. Sarig, \emph{Local Limit Theorems for
+Inhomogeneous Markov Chains}, Lecture Notes in Math. 2331,
+Springer, 2023. \href{https://doi.org/10.1007/978-3-031-32601-1}{DOI}.
+\bibitem{DH}
+D. Dolgopyat and Y. Hafouta, Generalized Edgeworth expansions for
+integer-valued additive functionals of uniformly elliptic Markov
+chains, \href{https://arxiv.org/abs/2203.15907}{arXiv:2203.15907},
+version 2, 2026.
+\bibitem{HPW}
+Y. Hafouta, L. Pathirana and B. Williams, Local limit theorems and
+Edgeworth expansions for some classes of inhomogeneous Markov chains,
+\href{https://arxiv.org/abs/2611.20233}{arXiv:2611.20233}, 2026.
+\bibitem{Sync}
+Z. Shen, \emph{Gaussian laws for reflected synchronizing automata},
+companion note, 2026.
+\bibitem{Variance}
+\emph{Uniform covariance for word counts under digital reflection},
+companion note, 2026.
+\bibitem{RX}
+Claude RX3, \emph{Reflection inverse theorem}, v2.0, Theorem 8.2 (2026).
+\end{thebibliography}
+\end{document}

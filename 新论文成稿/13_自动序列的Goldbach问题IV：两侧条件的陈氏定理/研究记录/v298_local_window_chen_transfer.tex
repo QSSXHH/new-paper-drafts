@@ -1,0 +1,552 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={Actual-window comparison for the signed Chen sieve}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\TV}{\operatorname{Var}}
+\title{Actual-window comparison for the signed Chen sieve}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+
+Write \(X=N\) for an even target, \(K=\log_2 X\), \(L=\log X\),
+and \(r=.9735\), \(H=X^r\). Fix a bulk \([cX,(1-c)X]\),
+a squarefree \(W\) divisible by six, and a strict residue
+\(a_0\bmod W\), so \((a_0(N-a_0),W)=1\). The physical interval
+\(J\) is in the bulk and has length comparable to \(H\).
+Use the original three signed forms of \cite[Section 1]{short}.
+The sieve parameters are
+\[
+ D=X^{.4732},\qquad z=X^{.0915},\qquad Y_0=X^{.303},
+ \qquad w_*=X^{.245}.
+\]
+For an interval \(I\subseteq J\), \(\T_{f,I}\) uses the prime
+indicator on \(I\), or one of the two ordered triple indicators on
+\(N-I\), with the following supports:
+\[
+ z\le p_1<Y_0\le p_2\le p_3,\qquad
+ Y_0\le p_1\le p_2\le p_3,\qquad n=p_1p_2p_3 .
+\]
+The weights are on squarefree \(d\le D\) coprime to \(WN\).
+They are \((D,Y_0)\)-factorable for the prime arm and
+\((D,1)\)-factorable for the switches, with the same divisor
+bounds as in \cite{short}. The product variable \(n\) satisfies
+\(n\equiv N\bmod d\) and the strict class \(a_0\) or \(N-a_0\bmod W\)
+according to the arm. The test is on the prime coordinate \(x=n\)
+or \(x=N-n\). Each form uses the same coefficients when
+restricted to different subintervals.
+
+Fix
+\begin{equation}\label{eq:v298-scale}
+ .9732<s<r,\qquad .020<\beta<s,\qquad H_s=X^s,\qquad
+ u=\lceil .020K\rceil,\qquad v_-=\lfloor\beta K\rfloor .
+\end{equation}
+Let \(S(x)\) be a bounded integer-vector finite-memory reward
+sum on the actual pair \(x,N-x\) in \([u,v_-)\).
+The dimension, memory and bound per reward are fixed. The
+tables may depend on the position and target. As in \cite{sharp},
+use fixed initial padding, with the true incoming borrow.
+Let \(E(x)\) record a fixed finite collection of actual bits
+and borrows in this same low word. A site \(\omega\) is a possible
+score and record \((S,E)\), and \(\Phi_\omega\) is its indicator.
+There are \(L^{O(1)}\) sites.
+
+\begin{theorem}\label{thm:v298-local-signed}
+For each site choose \(b_\omega:J\cap\Z\to\mathbb C\) with
+\(|b_\omega|\le1\). Suppose their discrete total variations
+on \(J\) satisfy
+\begin{equation}\label{eq:v298-bv}
+       \max_\omega\TV_J b_\omega\ll (H/H_s)L^{C_0}
+\end{equation}
+for a fixed \(C_0\). Put \(w(x)=b_{(S(x),E(x))}(x)\) and let
+\(\bar w_{J,W}\) be its exact uniform mean on
+\(J\cap(a_0+W\Z)\). Then, for every fixed \(B>0\),
+\begin{equation}\label{eq:v298-main}
+          \T_{f,J}(w)=\bar w_{J,W}\T_{f,J}(1)+O_B(HL^{-B})
+\end{equation}
+on all three original signed forms. The estimate is uniform in
+the target, interval, class, and the described test data.
+The exact odd-integer mean on \(J\) can be used in place of
+\(\bar w_{J,W}\).
+
+In particular, for any integer \(t\) with
+\(2^t\ge H_s L^{-C_1}\), for fixed \(C_1\), take any bounded
+function of the score and record and the two full high words
+\[
+               \left(\lfloor x/2^t\rfloor,\,
+                       \lfloor(N-x)/2^t\rfloor\right).
+\]
+Such a function obeys \eqref{eq:v298-bv}. If \(w\ge0\) and its
+actual-window mass is at least \(L^{-C_2}\) for a fixed \(C_2\),
+there are \(\gg H\bar w_{J,W}/(\varphi(W)L^2)\) weighted
+representations \(p+P_2=N\) in the prescribed window and class.
+\end{theorem}
+
+The high words can include the most significant digits. Their
+model is the actual physical location of each pair of upper
+prefixes in \(J\). Each low site is then compared on its genuine
+borrow branches. The difference \(s-\beta\) is fixed and may
+be arbitrarily small.
+
+\begin{corollary}\label{cor:v298-cells}
+Let \(t=\lfloor sK\rfloor\). Uniformly for each pair of upper
+words whose common cell in \(J\) has length
+\(|I|\ge H_s L^{-C_3}\), with fixed \(C_3\), one can prescribe
+every pair of central adjacent-\(11\) counts in \([u,v_-)\).
+More precisely, if \(m=v_--u\), the pair may be within
+\(A\sqrt m\) of \(((m-1)/4,(m-1)/4)\) for any fixed \(A\).
+Each such prescription has
+\[
+                         \gg_A \frac{|I|}{\varphi(W)L^3}
+\]
+true \(p+P_2\) representations. Every sufficiently large even
+target and each \(J\) have \(\gg X^{r-s}\) distinct upper-word
+pairs with common cells of length at least \(H_s/4\).
+\end{corollary}
+
+\section{Uniform comparison with the shorter reference length}
+
+\begin{lemma}\label{lem:v298-short-reference}
+Let \(I\) be any bulk subinterval of length at most \(H_s\).
+For a bounded low-word test \(g\) of the kind above let \(\mu_g\)
+be its exact odd-period mean modulo \(P=2^{v_-}\).
+Then
+\[
+          \T_{f,I}(g)-\mu_g\T_{f,I}(1)=O_B(H_sL^{-B}).
+\]
+On the zero wave the same reference length gives the absolute
+ordinary comparison
+\[
+    \T_{f,I}(1)=M_f(I)\sum_d\frac{\lambda(d)}{\varphi(Wd)}
+                       +O_B(H_sL^{-B}),
+\]
+where \(M_f(I)\) is the prime logarithmic integral, or the
+ordinary ordered triple count, on the corresponding true interval.
+\end{lemma}
+
+\begin{proof}
+We use the paired-square, one-form deletion, and finite-memory
+tile arguments of \cite[Sections 2--4]{short}, \cite[Sections 2--4]{rows},
+and \cite[Sections 2--4]{sharp}. They are estimates on clipped
+intervals with a fixed reference length. Here are the changed
+power budgets and the dependence on that length.
+
+\paragraph{Slow and regular linear waves.}
+Put \(d_0=.4732\), \(\delta=s-d_0-1/2>0\),
+\(\Delta_\beta=s-\beta\), and \(b_c=2s-1\).
+For the slow-wave argument put
+\(\varepsilon_w=\min(\delta/8,\Delta_\beta/4,10^{-4})\)
+and \(\omega_*=b_c-\varepsilon_w\). Permit Fourier mass
+\(X^{a_\ell}\), with \(0<a_\ell<\varepsilon_w/100\), and
+individual coefficients bounded by one.
+The high-conductor large sieve before the residual multiplier
+and Fourier mass has exponent at most \(d_0+1/2=.9732\).
+The residual bounded variation is
+\(O(1+|\alpha|H_s^2/X)=O(X^{\varepsilon_w})\).
+The free prime factor term of \cite[Section 2]{short} has
+exponent at most \(.06+3d_0/2+(s-\omega_*)<.797\) before
+these losses. Thus all high-conductor terms save a power.
+
+The low-conductor split and height remain \(X^{.027}\) and
+\(X^{.081}\). On a switch the true last-prime interval
+has reference \(H_s/b'\), where \(b'=p_1p_2\le X^{2/3}\).
+Its parent scale \(X/b'\) is at least \(X^{1/3}\).
+The explicit-formula remainder after normalization has exponent
+\[
+             .027-.081+2(1-s)+\varepsilon_w+a_\ell
+                     \le-.0004+\varepsilon_w+a_\ell<0.
+\]
+The grouped stationary index moves by
+\(O(PH_s X^{-1-\omega_*})=O(X^{-\Delta_\beta+\varepsilon_w})\).
+The per-zero calculation of \cite[Section 2]{sharp} thus
+costs \(H_s+P\log(2P)=O(H_s)\) before inserting the original
+amplitude. For the nonzero slow waves the principal terms cost
+\(P\log(2P)=o(H_s)\) by a power. The same original
+conductor-weighted density and zero-free estimates apply at zero.
+The character induction and the order and product cutoffs have
+the same support. For the zero comparison each contributing
+product is a unit modulo \(Wd\), by the true congruences.
+Dropping this restriction from the ordinary switch model
+costs at most
+\(\sum_{p\ge z}(H_s/p+1)L^{O(1)}/p
+ \ll H_s z^{-1}L^{O(1)}+L^{O(1)}\), with \(p\le D\).
+Here an omitted product is a multiple of a prime \(p\mid d\),
+the ordered triple is unique, and the \(d\)-sum over its
+multiples has harmonic cost \(L^{O(1)}/p\), as in
+\cite[Section 2]{short}. For large \(X\) no switch prime
+can divide the fixed guard \(W\).
+
+For the regular waves use \(P_0=X/H_s\), \(X_0=H_s^2/X\),
+and take \(\kappa=\delta/4\).
+In the large-modulus split use
+\(D_o=\min(D,A X^{-(1-s)-\kappa})\), where \(A\) is the shorter
+factor. Write the outer and inner dyads as \(D_1,D_2\),
+as in \cite[Lemma 4]{short}. In the uncapped case its
+first three squared terms have exponents at most
+\[
+                         -\kappa,\qquad -2\delta,\qquad
+                         -2\delta+\kappa .
+\]
+In the capped case the third exponent is at most \(-\delta\).
+The inner scale is at most \(X^{.1972}\) and the outer scale
+is at least \(X^{.0768}\) when \(d\ge X^{.274}\).
+These give \(D_2^2 A/(P_0D_1)\ll X_0\) with a fixed margin.
+For \(X^{.001}\le d<X^{.274}\), take the modulus entirely
+in the outer factor. The first term then has exponent at most
+\(.0268+.274-.303<0\), and the second and third save fixed powers.
+The small-modulus completion has the same terms with
+\(P_0,X_0\) updated. In both ranges the term from reciprocal
+approximation is governed by \(X^{\omega-b_c}+X^{-\omega}\),
+where \(\omega=-\log|\alpha|/L\).
+For \(X^{-\omega_*}\le|\alpha|\le X^{-.019}\) it saves
+\(\varepsilon_w\) before taking the roots. The prime Type I
+free geometric sum has the same three exponents
+\(d_0+1/3-s,-\omega,\omega-s\).
+The regular-wave saving absorbs \(X^{a_\ell}\).
+
+\paragraph{Original Type II rows.}
+Let \(AB\asymp X\), \(A\le B\), \(U=H_s/B\), and keep
+\(D_o=\min(D,U X^{-\kappa})\).
+On the marked prime arm, \(A\gg X^{1/3-o(1)}\),
+so \(D_o\ge Y_0\) with a fixed exponent margin.
+On both switches \(A\gg X^{.303+o(1)}\).
+The unlifted actual row step scale is
+\(M_0\ll D_o(D/D_o)^2\). Its reference length
+\(H_s/(AM_0)\) has exponent at least
+\(2\delta-\kappa\) in the uncapped case and \(\delta\) in the
+capped case. In both cases it is at least \(\kappa\)
+with a strict margin. The original diagonal is
+\(O(X^{-\kappa+o(1)})\) after normalization.
+The large common factor \(g\) is removed using its
+original \(g^{-2}\) bound.
+
+For \(j\le v_-\) put \(P_j=2^j\) and take
+\[
+ \xi=\eta=\min(\kappa/8,\Delta_\beta/16),\qquad
+ j_0=(b_c-\xi/2)K .
+\]
+If \(j<j_0\), the two-slope lift and the subsequent
+transition enlargement of \cite[Section 3]{short}
+can be taken to have total exponent less than \(\xi/2\).
+The lifted reference row length is controlled by
+\(\min(X^{\kappa},X^{b_c}/P_j)\) before those losses.
+The ordinary fixed-cut deletion therefore retains a
+positive-length collar in units of \(K\).
+
+At \(j\ge j_0\) use the upper-cut proof of
+\cite[Section 3]{sharp}. The lift gives
+\[
+ P_jX^\eta\ll AM\ll
+             X^{s-\kappa+o(1)}+P_j X^\eta .
+\]
+The first physical product is subdivided after the paired
+square into intervals of length \(H_s X^{-\xi}\).
+The second cut, the entire original difference range
+\(|y|\ll Z_0=U/(gO)\), and the genuine CRT start remain.
+Each reference shard has length at least \(X^\lambda\), where
+\(\lambda=\frac12\min(\kappa-\xi,\Delta_\beta-\xi-\eta)>0\).
+The summed reference lengths are \(O(H_s/(AM))\).
+Use \(g\le X^{\eta_g}\) with
+\(\eta_g=\min(\kappa/100,\eta/8)\), keep
+\(|y|\ge Z_0 X^{-\eta_y}\) with
+\(\eta_y=\min(\kappa/50,\Delta_\beta/16)\),
+and take \(2^{\operatorname{ord}_2(y)}\le X^{\kappa/100}\).
+The surviving odd \(y\)-range has length
+\(\gg X^{.96\kappa-o(1)}\).
+The product completion of either affine slope on each shard
+uses \(AM/g\gg P_j X^{\eta-\eta_g}\).
+
+In the adaptive orbit step put
+\(\tau_2=\min(\lambda/4,\kappa/16)\),
+\(\tau_1=\tau_2/3\), and \(\tau_*=2\tau_2/3\).
+At a deletion mesh \(P_i\) the short orbit is used if
+\(P_i\ge\Lambda X^{\tau_*}\), where
+\(\Lambda\) is the scale of the actual slope difference.
+Here
+\[
+ \Lambda\ll (H_s/X)AM
+       \ll X^{b_c-\kappa+o(1)}+P_j X^{\eta-(1-s)} .
+\]
+Thus a near alias \(P_j/P_i\le 2X^\varpi\), with
+\(\varpi<\kappa/100\), always uses the short orbit.
+Choose \(\varpi\) smaller than one tenth of the preliminary
+one-coordinate discrepancy saving as in \cite{sharp}.
+Indeed the two exponents for \(\Lambda/P_i\) are bounded by
+\(-\kappa+\xi/2+\varpi+o(1)\) and \(\eta-(1-s)+\varpi\).
+Both are below \(-\tau_*\).
+For the pure difference modes in the long orbit take its deep
+quadratic range at \(\Lambda/P_i\ge X^{\kappa/10}\).
+After extracting \(2^{\operatorname{ord}_2(y)}\), the relation
+\(O^2 L'/q\gg X^{\kappa/10-2\eta_g}\) holds for the grouped
+odd product of length \(L'\) and the reduced denominator \(q\).
+The geometric kernel of \cite[Section 4]{central} uses margin
+\(\min(\tau_2/2,\kappa/100)\). In the remainder, the real sweep
+has total range \(V\ll X^{.11\kappa}\) and its product
+with the long-orbit length is \(\gg X^{\tau_2/3}\).
+The odd \(y\)-length above pays all integer crossings.
+The nonvertical modes and the exact near-alias label intersections
+use the product completion and Haar arc estimates of
+\cite[Section 3]{sharp}.
+
+As in that proof, delete the lower rewards on the two actual
+slopes before replacing the second product on the collar.
+The local reciprocal error is \(O(1+H_s^2 X^{-\xi}/X)\).
+With a retained collar of width \(\rho_0 K\), the two true
+guards at its start have relative error
+\(O(X^{-\xi/2+\rho_0+o(1)})\).
+Take \(\rho_0\) small against the fixed savings.
+In the reciprocal discrepancy, the second derivative test
+uses the variation \(V_y\gg H_s X^{-\eta_y}\) and
+saves \((\Delta_\beta-\eta_y)/2\) in the larger term.
+The other term is smaller by the \(A^{-1}\) factor.
+The pure linear modes have span \(\gg AM/P_j\)
+and small real step as before.
+These positive margins pay the collar grid and the
+two translation coordinates. No change of normalization
+by a clipped integer subrow is used.
+
+\paragraph{Type I and completion.}
+The prime Type I progression steps after completion are
+at most \(O(\max(X^{d_0+1/2+o(1)},P_j))\).
+Its reference lengths are at least
+\(X^{\min(\delta,\Delta_\beta)-o(1)}\), and the
+fixed single-form deletion widths can be selected accordingly.
+All reference estimates allow prefixes by completion.
+At the highest contracting tile, the open collar estimate
+and arbitrary external linear twist apply. In the small
+Fourier-mass branch, the true two-strip Fej\'er paste uses
+\(P/H_s\ll X^{-\Delta_\beta}\) and the regular and slow waves
+above, as in \cite[Section 4]{sharp}.
+On an interval shorter than \(H_s\), its total smoothing
+error is bounded by the same full-period estimate times
+\(O(H_s/P+1)\). Thus all errors are absolute at scale \(H_s\),
+even when a true order or congruence makes the clipped row short.
+Fourier inversion gives the lemma, uniformly in the low phase and
+all the allowed tests at its seams.
+\end{proof}
+
+\section{The ordinary densities on the actual window}
+
+\begin{lemma}\label{lem:v298-density}
+For each of the three signed forms there is a constant
+\(c_f=c_f(N,J,\lambda,W)\) such that, simultaneously for every
+\(I\subseteq J\) of length at most \(H_s\),
+\[
+        \T_{f,I}(1)
+            =c_f |I\cap\Z|+O_B(H_s L^{-B}),\qquad |c_f|\ll L^{O(1)}.
+\]
+The implicit constant is uniform in the strict residue.
+\end{lemma}
+
+\begin{proof}
+The ordinary zero comparison in Lemma~\ref{lem:v298-short-reference}
+reduces the result to \(M_f(I)\). For primes use
+the density \(1/\log x\), whose variation throughout \(J\)
+is \(O(H/(X L^2))\).
+
+On a switch put \(b'=p_1p_2\) and let \(\mathcal B_f\) be the
+allowed ordered prefix pairs, with \(p_1p_2^2\le X\).
+Define the ordinary product density on the bulk by
+\begin{equation}\label{eq:v298-product-density}
+ \mathcal D_f(t)=\sum_{(p_1,p_2)\in\mathcal B_f}
+    \frac{\mathbf1_{\{p_1p_2^2\le t\}}}
+         {p_1p_2\log(t/(p_1p_2))}.
+\end{equation}
+Only nonzero summands are evaluated. They have
+\(\log(t/b')\asymp L\).
+The last prime is counted on \((N-I)/b'\) intersected with
+\([p_2,\infty)\). The ordinary prime estimate for this
+interval gives its logarithmic integral with absolute error
+\(O_B((H_s/b') L^{-B})\), uniformly in the clipping.
+For example, apply the fixed-modulus case of \cite{pps}
+with short-interval exponent \(9/10\), in pieces of length
+at most \((X/b')^{9/10}\), since
+\[
+                 H_s/b'\ge (X/b')^{1-3(1-s)}
+                            \gg (X/b')^{9/10}.
+\]
+The uniform absolute estimate includes the final shorter piece.
+Partial summation removes the von Mangoldt weight, with
+prime powers smaller by a power.
+The same conclusion follows from the conductor-one calculation
+in the proof of Lemma~\ref{lem:v298-short-reference}.
+Summing over prefixes, using \(\sum_{p_1,p_2}1/(p_1p_2)\ll L^2\),
+gives
+\[
+                  M_f(I)=\int_{N-I}\mathcal D_f(t)\,dt
+                             +O_B(H_s L^{-B}).
+\]
+
+The variation of each summand that stays active is at most
+\(O(H/(X L^2p_1p_2))\).
+If a cutoff crosses \(N-J\), then \(p_1\le X^{1/3}\)
+and \(p_2\asymp\sqrt{X/p_1}\).
+At fixed \(p_1\), the possible \(p_2\)'s occupy a range
+of length \(O(H/\sqrt{Xp_1})\).
+The crossing prefixes have total reciprocal weight
+\begin{equation}\label{eq:v298-crossing}
+ \sum_{p_1p_2^2\in N-J} \frac1{p_1p_2}
+   \ll \sum_{p_1\le X^{1/3}}
+      \left(\frac{H}{Xp_1}+\frac1{\sqrt{Xp_1}}\right)
+   \ll (H/X)L+X^{-1/3}.
+\end{equation}
+This bound also permits both endpoints of the interval.
+Thus \(\mathcal D_f\) can be frozen at any bulk point of \(N-J\)
+throughout that interval with a power-small error.
+Multiplying by \(\sum_d\lambda(d)/\varphi(Wd)\), whose absolute
+divisor-weight sum is \(L^{O(1)}\), proves the lemma.
+Changing between real length and integer cardinality costs
+\(O(L^{O(1)})\) per interval.
+\end{proof}
+
+\section{Pasting on the physical interval}
+
+\begin{proof}[Proof of Theorem~\ref{thm:v298-local-signed}]
+For each site \(\omega\), let \(\mu_\omega\) be its exact mean
+on the odd residues modulo \(2^{v_-}\).
+Split \(J\) into \(O(1+H/H_s)\) intervals of length at most
+\(H_s\). On each, apply discrete Abel summation to the uniform
+prefix bound from Lemma~\ref{lem:v298-short-reference} and then
+to Lemma~\ref{lem:v298-density}. This gives, for each \(\omega\),
+\[
+ \T_{f,J}(b_\omega\Phi_\omega)
+    = c_f\mu_\omega\sum_{x\in J\cap\Z} b_\omega(x)
+      + O_B\!\left((H+H_s\TV_J b_\omega)L^{-B}\right).
+\]
+The same argument on a switch is written in the prime
+coordinate, so reflection only reverses its orientation.
+No absolute value of the original signed coefficients is
+inserted in the main term. Summing over the \(L^{O(1)}\) sites
+is absorbed by increasing the requested logarithmic saving.
+
+To identify the main term, the function
+\(\mathbf1_{\{x\equiv a_0\bmod W\}}\Phi_\omega(x)\)
+has period \(\operatorname{lcm}(W,2^{v_-})\) and mean
+\(\mu_\omega/W\) over a full period. The odd part of \(W\)
+is coprime to \(2^{v_-}\), and the parity restriction
+is exactly odd. Thus every prefix error is
+\(O_W(2^{v_-})\). Another Abel summation gives
+\[
+ \sum_{\substack{x\in J\cap\Z\\x\equiv a_0\ (W)}}w(x)
+    =\frac1W \sum_\omega\mu_\omega\sum_{x\in J\cap\Z}b_\omega(x)
+       +O_W\!\left(2^{v_-}\sum_\omega(1+\TV_J b_\omega)\right).
+\]
+After dividing by the class size, the error is power-small,
+since \(2^{v_-}\le H_s X^{-\Delta_\beta}\).
+The proof for the mean on odd integers is the same with \(W=2\).
+Taking \(w=1\) in the density comparison identifies the common
+factor \(c_f|J\cap\Z|\) with \(\T_{f,J}(1)\) to the required
+absolute accuracy. This proves \eqref{eq:v298-main}.
+
+For an arbitrary bounded function of the high pair,
+each \(b_\omega\) changes only when \(x\) or \(N-x\) crosses
+a high-word boundary. On integer points the two grids are
+\(2^t\Z\) and \(N+1-2^t\Z\).
+Their union has \(O(1+H/2^t)\) cuts in \(J\).
+This proves \eqref{eq:v298-bv}, including coinciding or very
+close cuts. The positive original Chen bracket of
+\cite[Section 4]{short} applied to \eqref{eq:v298-main}
+proves the weighted lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:v298-cells}]
+First, the ordinary Chen bracket is positive on each
+individual interval of length between \(H_s L^{-C_3}\)
+and \(H_s\). To see the main constants, the leading switched
+density from \eqref{eq:v298-product-density}, multiplied by
+\(L\), is the integral over the two logarithmic prime exponents
+with density \(du\,dv/[uv(1-u-v)]\).
+Indeed \(p_1,p_2\) have exponents bounded away from zero,
+and their prime reciprocal sums converge to \(du/u\) and \(dv/v\)
+by partial summation and the prime number theorem. The active
+order cut has limiting edge \(v=(1-u)/2\).
+The boundary has planar measure zero, and the third prime
+exponent stays bounded away from zero.
+For the first switch the domain is
+\(u\in[.0915,.303]\), \(v\in[.303,(1-u)/2]\).
+For the second it is
+\(u\in[.303,1/3]\), \(v\in[u,(1-u)/2]\).
+These give \(I_3\) and \(I'_3\) of \cite[Section 4]{short}.
+The prime density is \((1+o(1))/L\).
+Lemma~\ref{lem:v298-density} makes the absolute short
+errors \(o(|I|L^{-B})\) for any desired fixed \(B\), by increasing
+the logarithmic saving at reference \(H_s\).
+The bracket enclosure \([.004751701,.007974595]\) is therefore
+unchanged. The squareful and small switching exceptions in that
+calculation are power-small even at this shorter length.
+
+A common high-word cell lies inside a raw block of length
+\(2^t\le H_s\). The high pair is fixed throughout the cell.
+For each specified central pair the low test has
+\(\mu_\omega\gg_A L^{-1}\) by the uniform reflected word
+local limit of \cite[Theorem 1]{llt}. One conditions on
+the genuine incoming borrow in the odd-period model.
+The signed comparison of Lemma~\ref{lem:v298-short-reference}
+and the local bracket just checked prove the asserted count.
+Finally, in a complete raw block of length \(2^t\), the second
+grid gives at most two nonempty common cells. At least one
+has length at least \(2^{t-1}\ge H_s/4\).
+There are \(\gg H/2^t\) complete raw blocks in \(J\).
+Distinct raw words give distinct ordered high pairs.
+\end{proof}
+
+\section{A small actual-window atom}
+
+\begin{proposition}\label{prop:v298-thin-atom}
+For any fixed \(s\) as in \eqref{eq:v298-scale}, there are
+arbitrarily large even targets and bulk \(J\) for which
+a jointly specified high pair at \(t=\lfloor sK\rfloor\)
+has positive exact strict-class mass but admits no
+prime on the first leg. The mass is of order \(1/H\).
+\end{proposition}
+
+\begin{proof}
+Write \(P=2^k\) and choose an even integer of the form
+\(N=2aP+2\) with
+\((5P/4)^{1/s}\le N\le (7P/4)^{1/s}\).
+The permitted interval for \(a\) has length
+\(\asymp_s P^{1/s-1}\to\infty\).
+Choose \(a\) divisible by \(3\) with \(aP+1\) divisible by \(5\).
+The congruences are compatible by CRT. Then
+\(P=2^{\lfloor s\log_2N\rfloor}\).
+Prescribe the high pair \((a,a)\) and a bulk interval
+of length comparable to \(H\) containing \(N/2\) in its interior.
+The common high-word cell is exactly the three integers
+\(aP,aP+1,aP+2\).
+Only \(aP+1\) is odd. It is a strict class modulo \(W=6\)
+with \(a_0=1\), since both summands then equal \(aP+1\).
+It is composite and exceeds \(5\).
+The class mean is positive, while the representation count is zero.
+\end{proof}
+
+The positive comparison uses a fixed separation \(s-\beta\)
+between the low cutoff and the shortest reference scale.
+Proposition~\ref{prop:v298-thin-atom} concerns uniform relative
+estimates at arbitrarily small actual mass.
+
+\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{short} Z. Shen, \emph{Shorter physical windows in the signed
+Chen sieve}, Article IV research record, v293.
+\bibitem{rows} Z. Shen, \emph{Contiguous finite-memory digit tests on
+short Chen rows}, Article IV research record, v296.
+\bibitem{sharp} Z. Shen, \emph{The sharp digital depth of short
+Chen windows}, Article IV research record, v297.
+\bibitem{pps} A. Perelli, J. Pintz and S. Salerno,
+Bombieri's theorem in short intervals, Ann. Scuola Norm. Sup. Pisa
+Cl. Sci. (4) \textbf{11} (1984), 529--539.
+\bibitem{central} Z. Shen, \emph{Bilinear estimates on long digit
+blocks and a central Chen theorem}, Article IV research record.
+\bibitem{llt} Z. Shen, \emph{A uniform local limit for reflected
+binary word counts}, Article IV research record, v288.
+\end{thebibliography}
+\end{document}

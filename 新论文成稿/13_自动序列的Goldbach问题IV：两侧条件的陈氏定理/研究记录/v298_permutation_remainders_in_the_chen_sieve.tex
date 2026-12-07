@@ -1,0 +1,479 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\title{Permutation states from prefix remainders in the Chen sieve}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed odd divisor \(m\) of the strict congruence modulus,
+we transfer path rewards of the true binary prefix remainders
+of both summands modulo \(m\) to the three signed Chen forms.
+These are permutation states in the original digit stream.
+On the prescribed class they become synchronizing multiplication
+carries in an affine quotient, with the real reflection and both
+switches preserved. The physical length is \(N^{.9735}\) and the
+digital band ends at any fixed depth below \(.9735\log_2 N\).
+For \(m=3\) a four-bit same-exit certificate gives exact central
+occupancy counts on both legs, with a genuine interior state,
+for a density-one set of even targets.
+\end{abstract}
+
+\section{The class and the signed form}
+
+Write \(X=N\) for the even target, \(K=\log_2 X\), \(L=\log X\),
+and take \(H=X^{.9735}\), \(D=X^{.4732}\).
+Keep the original \(z=X^{.0915}\), \(Y_0=X^{.303}\),
+marked prime splitting, and both ordered triple ranges
+\[
+ z\le p_1<Y_0\le p_2\le p_3,\qquad
+ Y_0\le p_1\le p_2\le p_3 .
+\]
+Use the original three signed forms \(\mathcal T_f\) of
+\cite[Section 1]{reader}. Here \(J\) is any fixed-bulk interval
+of length \(\asymp H\), \(W\) is fixed squarefree with \(6\mid W\),
+and \(a_0\bmod W\) is strict, meaning \((a_0(N-a_0),W)=1\).
+The prime arm uses \(n\in J\) and \(a_f=a_0\bmod W\).
+Both switches use \(n\in N-J\) and \(a_f=N-a_0\bmod W\), with
+the test evaluated at \(N-n\). The original moduli \(d\)
+and factorability are as in \cite{short}. In particular
+\((d,NW)=1\) and \(n\equiv N\bmod d\).
+
+Fix an odd divisor \(m>1\) of \(W\), and
+\(.020<\beta<.9735\). Put \(u=\lceil .020K\rceil\),
+\(v=\lfloor\beta K\rfloor\). For each \(j\le v\) write
+\[
+ G_j(x)=(x\bmod2^j)\bmod m,\quad
+ G_j(y)=(y\bmod2^j)\bmod m,\qquad y=N-x .
+\]
+In the original raw word these states update by translations
+of \(\Z/m\Z\), adding \(2^j x_j\) or \(2^j y_j\).
+On the active positions \([u,v)\) take arbitrary
+position-dependent bounded integer vector rewards of the states,
+the actual bit pair and the actual borrow, with fixed dimension
+and bound. One may also include any fixed collection of
+synchronizing low-to-high readers on the original two legs,
+started at \(u\) in prescribed states and using bounded joint
+rewards. Denote the total reward by \(S\) and any fixed finite
+record of actual states, digits, or borrows by \(E\). The mask
+may record the true state at \(u\), and its positions may
+depend on \(N\).
+
+\begin{theorem}\label{th:transfer}
+For every \(|F|\le 1\), let \(w(x)=F(S(x),E(x))\) and
+\(\mu=\E_{x\bmod 2^v,\ x\ {\rm odd}}w(x)\).
+For each of the original signed forms and every fixed \(A>0\),
+\[
+                    \mathcal T_f(w-\mu)\ll_A H L^{-A}.
+\]
+This is uniform in the stated data with \(m,\beta,W\) fixed.
+If \(w\ge0\) and \(\mu\gg L^{-C}\) for fixed \(C\), the weighted
+number of representations \(p+P_2=N\) in \(J\) and the strict
+class is \(\gg_C H\mu/(\varphi(W)L^2)\).
+\end{theorem}
+
+The prefix state is the residue of the \emph{actual low word}
+beginning at position zero. Its value at \(u\) is therefore
+supplied by the real lower digits. This permits the exact
+quotient carry identification below. In particular we can
+condition on that value.
+
+\section{An exact quotient and its complete state}
+
+Choose \(c,c'\in[0,m)\) representing \(a_0,N-a_0\bmod m\),
+and put
+\[
+ x=c+m z,\qquad y=c'+m z',\qquad
+             T=(N-c-c')/m,\qquad z'=T-z .
+\]
+These are the genuine integer quotients in the fixed class.
+Set \(C_j=\lfloor(m(z\bmod2^j)+c)/2^j\rfloor\) and define
+\(C'_j\) using \(z',c'\). They are states in \(\{0,\ldots,m-1\}\).
+Their update on \(z_j\), and the original raw output and
+prefix remainder, are exactly
+\begin{equation}\label{eq:mult}
+ C_{j+1}=\left\lfloor(C_j+m z_j)/2\right\rfloor,\qquad
+ x_j=(C_j+m z_j)\bmod2,\qquad
+              G_j(x)\equiv c-2^j C_j\bmod m .
+\end{equation}
+The reflected formula is identical with primes.
+Let \(b^{(q)}_j\) be the quotient borrow for \(T-z\).
+If \(C^N_j=\lfloor(m(T\bmod2^j)+c+c')/2^j\rfloor\), then
+\begin{equation}\label{eq:borrow}
+                b_j(x,y;N)=m b^{(q)}_j-C_j-C'_j+C^N_j .
+\end{equation}
+Indeed the identity follows by subtracting the \(j\)-bit
+prefix of \(N\) from the sum of the two original prefixes.
+Thus the original borrow as well as every requested original
+mark is a function of the quotient states, with fixed target
+data. Values on infeasible states may be extended boundedly
+for the analytic comparison.
+
+Each multiplication reader is synchronizing on a string
+of \(\lceil\log_2m\rceil\) zeros, since its state is divided
+by two and rounded down at every step. On an arbitrary target
+word, clear the quotient borrow with one raw digit differing
+from the target digit. Force the raw and reflected multiplication
+resets consecutively as in \cite[Section 1]{reader}.
+If extra original-leg readers are included, we can drive each
+of their reset words after this point. The per-step map
+\(z_j\mapsto(C_j+m z_j)\bmod2\) is a bijection for fixed \(C_j\);
+the same holds on the reflected leg, which can be prescribed
+using the now common quotient borrow. Already merged states
+stay merged. This proves the required uniform joint reset
+on the quotient for every target pattern. In either orientation
+the construction handles the same true \(T\).
+
+The exact entry data require only finitely many true low
+strips. Put \(R=2^u\) and \(r=z\bmod R\). Then
+\[
+ C_u=\left\lfloor(mr+c)/R\right\rfloor,\quad
+ C'_u=\left\lfloor
+       \bigl(m((T\bmod R-r)\bmod R)+c'\bigr)/R\right\rfloor,
+ \quad b^{(q)}_u=\mathbf1_{\{r>T\bmod R\}} .
+\]
+Together these functions cut \([0,R)\) into \(O_m(1)\)
+integer intervals. On each strip \(C_u,C'_u\) are prescribed
+initial states and the borrow is the true quotient borrow.
+Extend each integer value across its half-open unit cell
+when constructing the physical paste. The strip lengths then
+give precisely the unconditional integer proportions.
+Every scored position is kept with its actual entry data.
+
+The strict class of \(x\) fixes
+\(z\equiv(a_0-c)/m\bmod2\), since \(W/m\) is even.
+Uniform residues \(z\bmod2^v\) of this fixed parity are
+carried bijectively by \(z\mapsto c+m z\bmod 2^v\) to the
+odd \(x\) model. The quotient parity can be either value.
+The odd part of the remaining fixed guard is coprime to
+\(2^v\).
+
+\section{Why the quotient uses the same three arms}
+
+Here is the arithmetic extension of \cite[Sections 2--3]{reader}
+to a reader evaluated in this fixed affine quotient.
+The convolution weights remain attached to the original
+factorizations and to \(N-n\). The ordinary three arm
+models and the positive Chen bracket are identical.
+
+In a Type II box take the original shorter factor \(a\).
+Do the original outer Cauchy--Schwarz and compatible CRT
+step before changing the counter. Thus the two products are
+\(n=ab'\), \(n'=a'b'\), where
+\[
+ \Delta=a'-a=g m_o y_0,\qquad
+ b'=b_0+\mathfrak m l,\qquad \mathfrak m=g m_o e_1e_2 .
+\]
+The variable \(y_0\) is the original difference index.
+Both product cuts lie in their original \(J_f\).
+Impose \(ab'\equiv a'b'\equiv c_f\bmod m\), with \(c_f=c\)
+on the prime arm and \(c_f=c'\) on the switches.
+Since \(c_f\) is a unit modulo \(m\), \(a,a',b'\) are units
+modulo \(m\) and \(m\mid\Delta\).
+Also \((\mathfrak m,m)=1\) before the artificial step lifts,
+because the two actual sieve moduli are coprime to \(W\).
+The two class constraints therefore pick one common
+residue \(l_*\bmod m\) whenever the row contributes.
+Write \(l=l_*+m k\). The actual quotient forms are then
+\begin{equation}\label{eq:slopes}
+ z_f(k)=z_0+a\mathfrak m k,\qquad
+ z'_f(k)=z'_0+a'\mathfrak m k .
+\end{equation}
+The starting points are integers in those actual residue
+classes. They are subject to the two original physical
+intervals, represented in the quotient exactly.
+The reference counter length has only the fixed factor
+\(1/m\) loss. The difference index is restricted by
+\(m\mid y_0\), a restriction that can be dropped on the
+positive row envelopes used for the discrepancy bounds.
+Both original slope products, their dyadic completions,
+and their reduced \(2\)-adic denominators in the quotient
+are unchanged.
+
+The odd step lifts and lower Bohr or common-slope shifts
+of \cite{short,cut,depth} are thus applied to \(k\) in
+\eqref{eq:slopes}. They subdivide a genuine long-factor
+progression, preserving all original CRT conditions.
+The true half-integer Perron order separation concerns
+the original factors and original products, so precedes
+this change of counter. In the shrinking high-cut proof,
+let \(x_I\) be the center of a physical subinterval for
+the first original product \(ab'\), at size \(H_1\), inside
+the original squared sum. The quotient translation is
+\[
+ z'_f-z_f=\Delta ab'/(ma),\qquad
+ m_I(a)=\lfloor\Delta x_I/(ma)\rfloor,\qquad
+ z'_f=z_f+m_I(a)+O(1+HH_1/(mX)).
+\]
+For each reciprocal frequency the second derivative in
+\(a\) is the original one times \(1/m\).
+The free slope and the linear frequency step of the joint
+completion are those in \eqref{eq:slopes}. All strict powers
+are therefore unchanged. The reset guards for the phase of
+the quotient reader apply in these true coordinates.
+Subrow volumes add as in the original high-cut proof.
+For prime Type I the actual free progression has stride
+\(Wda\) before the quotient, with \(a\) the short grouped
+factor. The stride becomes \(Wda/m\), still a fixed-factor
+change and with the same divisor multiplicity.
+Its true reference length and complete dyadic slope
+periods retain the same positive margins. This also
+proves the fixed-cut conclusion with any real linear
+twist in the quotient. On the switches use \(T-z_f\)
+for the prime-side coordinate, or exchange the reader legs
+with their actual quotient borrow.
+
+For the small shifted-Fourier-mass case, paste the quotient
+word phase using the exact lower intervals of Section 2,
+with the two prescribed multiplication entries for each.
+There are \(O_m(1)\) intervals per \(2^u\)-cell. This is
+the bounded physical paste of \cite[Section 4]{short},
+with only a constant number of extra branches. Its
+period is \(P=2^v\) in the quotient. In the original
+product variable the bounded paste is obtained by
+the affine rescaling \((n-c_f)/m\).
+Its period is \(mP\), it agrees with the exact integer
+test on the strict class, and its Fourier coefficient at
+\(k/(mP)\) is the quotient coefficient up to the unit
+factor \(\e(-kc_f/(mP))\).
+The bounded Fej\'er approximant has the same coefficient
+one-norm estimates and retains the ordinary frequency
+band and the grouped slow band of \cite[Section 2]{depth}.
+One may use any fixed exponent strictly between \(\beta\)
+and \(.9735\) to bound \(mP\). The real phase and the
+original divisor error estimates concern \(n\) on \(J_f\)
+throughout. There are \(O_m(P/2^u)\) physical jumps per
+period. The quotient parity changes each lower-strip
+proportion by \(O(2^{-u})\), so the zero mode uses the
+asserted model to power accuracy. Exceptional phases
+and approximation errors are paid in the original
+forms by the same short divisor moments and \(mP/H=o(1)\).
+
+We can now apply the near-unit tile comparison and
+bottom-to-top budgets of \cite{reader} on every genuine
+lower strip. In a contracting branch, the low strip
+indicators can be expanded as real additive twists at
+logarithmic cost. The higher tame blocks and the fixed
+records have the original comparison bounds. In the
+all-small branch the paste above treats all lower strips
+with their true starting states at once. The proof of
+\cite[Theorem 1]{reader} with these arithmetic checks
+gives the centered signed assertion of
+Theorem~\ref{th:transfer}. Its ordinary bracket gives the
+relative lower bound. In particular a model for the
+quotient in isolation, with a sieve on the quotient
+integers, is never used.
+
+\section{Two prefix occupancy counts modulo three}
+
+Let \(m=3\). Count visits to zero of \(G_{j+1}(x)\) and
+\(G_{j+1}(y)\) as \(j\) runs through \([u,v)\).
+Write \(n_*=v-u\) and denote the two counts by \(S_1,S_2\).
+In the original odd model, the prefixes of each leg are
+uniform on odd residues at each depth, so the probability
+of a zero remainder modulo three differs from \(1/3\) by
+\(O(2^{-j})\) at depth \(j\). Summing gives
+\(\E S_i=n_*/3+O(2^{-u})\) for both \(i\).
+
+\begin{lemma}\label{lem:gate}
+For the low-to-high actual target word \(0111\), from every
+entering \((b,G_j(x),G_j(y))\) and either parity of \(j\), there
+are two pairs of raw words with the same exit within each
+pair, with score differences \((1,0)\) and \((0,1)\).
+\end{lemma}
+
+\begin{proof}
+For \(2^j\equiv1\bmod3\) use the following table.
+Each entry is a pair of four-bit raw integers, read low bit
+first. The score of the second exceeds that of the first
+by the named vector and their exits agree.
+\[
+\begin{array}{cc|cc|cc}
+ & &\multicolumn{2}{c|}{b=0}&\multicolumn{2}{c}{b=1}\\
+ G_j(x)&G_j(y)&(1,0)&(0,1)&(1,0)&(0,1)\\ \hline
+0&0&(3,0)&(3,6)&(1,7)&(12,6)\\
+0&1&(5,2)&(13,1)&(5,2)&(10,7)\\
+0&2&(6,0)&(6,3)&(6,0)&(7,10)\\
+1&0&(1,13)&(1,4)&(3,6)&(0,3)\\
+1&1&(5,2)&(3,0)&(5,2)&(0,3)\\
+1&2&(0,6)&(0,3)&(0,6)&(7,1)\\
+2&0&(0,3)&(0,6)&(6,3)&(0,6)\\
+2&1&(6,3)&(6,0)&(10,4)&(6,0)\\
+2&2&(7,1)&(8,2)&(11,5)&(2,8)
+\end{array}
+\]
+The reflected block is \(14-b-x_{\rm block}\) for the
+entries shown and has zero outgoing borrow.
+The modular states are updated by alternating \(+1,-1\)
+times each successive bit, which verifies the table.
+For \(2^j\equiv-1\bmod3\), negate both entering residues
+and use the corresponding row with \(2^j\equiv1\).
+Every resulting remainder is negated, leaving zero visits
+and the same-exit assertions intact.
+\end{proof}
+
+At a feasible quotient entry the \(l\)-bit raw quotient
+block \(Z\) gives original block
+\((3 Z+C_j)\bmod2^l\), a bijection because three is odd.
+The reflected leg follows the original target and the
+actual entering borrow by \eqref{eq:borrow}.
+For a path pair of Lemma~\ref{lem:gate}, both actual
+exit remainders and the actual outgoing borrow agree.
+The relation in \eqref{eq:mult} identifies each quotient
+carry uniquely from its original remainder, so both
+quotient carries agree. Equation \eqref{eq:borrow} then
+gives equality also of the quotient borrow at exit.
+Thus this is a same-exit full-lattice certificate in the
+quotient reader. It is enough to check reachable states
+in the local limit of \cite[Theorem 4]{reader}.
+Its characteristic-function proof uses only paths in the
+reachable layers. Its central approximation starts each
+independent block at any fixed reachable entry of its layer
+and uses the same uniform reset.
+A random low entry independent of the remaining input
+is allowed by that proof. This is exactly the low entry
+distribution for the fixed-parity quotient model.
+
+\begin{corollary}\label{cor:occupancies}
+For a density-one set of even \(N\), \(3\mid W\) as above,
+and every integer pair
+\[
+         |(k_1,k_2)-(n_*/3,n_*/3)|\le A\sqrt{n_*},
+\]
+there are \(\gg_A H/(\varphi(W)L^3)\) true representations
+with \((S_1,S_2)=(k_1,k_2)\) in \(J\) and the strict class.
+At a cut depending only on the target one may in addition
+require \(G_j(x)=0\) and zero actual borrow.
+\end{corollary}
+
+\begin{proof}
+For uniform even targets in a dyadic interval, use disjoint
+four-bit cells strictly inside their common active band.
+These target words are independent and equiprobable, so
+except for an exponentially small fraction in \(K\), a fixed
+positive proportion equal \(0111\).
+At the end of the highest such cell require raw
+remainder zero and actual borrow zero.
+From every entry choose \(x_{\rm block}\in\{0,1,2\}\)
+in the required residue class modulo three. Since
+\(14-b\ge13\), this choice makes the outgoing borrow zero.
+The event therefore has model mass at least \(1/16\).
+The conditional local theorem of \cite[Theorem 4]{reader}
+and Lemma~\ref{lem:gate} give mass \(\gg_A n_*^{-1}\)
+at every central site with this state. Apply
+Theorem~\ref{th:transfer}.
+\end{proof}
+
+\begin{corollary}\label{cor:high}
+Fix \(.9732<s<.9735\) and \(.020<\beta<s\).
+For the density-one target family of
+Corollary~\ref{cor:occupancies}, additionally prescribe
+the two full high words beginning at \(t=\lfloor sK\rfloor\).
+On any common cell \(I\subseteq J\) of length
+\(|I|\ge X^sL^{-C_0}\) for fixed \(C_0\), each central
+occupancy pair with the genuine marked state has
+\(\gg_A |I|/(\varphi(W)L^3)\) representations.
+\end{corollary}
+
+\begin{proof}
+In the shorter reference estimate of \cite[Section 2]{local},
+the margins are positive for reference \(H_s=X^s\) and
+fixed \(\beta<s\). Section 3 above changes only fixed
+factors in their row slopes, reciprocal translation and
+reference lengths. In particular the paste has
+\(m2^v/H_s\ll_m X^{-(s-\beta)}\).
+The reset-width argument of \cite[Section 3]{reader}
+chooses its width below these margins and applies to every
+clipped subinterval of length at most \(H_s\).
+Thus the tagged occupancy sites have an absolute signed
+comparison with error \(O_B(H_sL^{-B})\) on these subintervals.
+The high pair is constant on its common cell \(I\), of
+length at most \(2^t\le H_s\).
+Use the local ordinary bracket of
+\cite[Sections 3--4]{local}, with \(B\) large in terms of \(C_0\).
+More generally the two Abel comparisons in that reference
+apply to the same site selectors and to bounded tests of
+the two actual high words on all of \(J\).
+\end{proof}
+
+\section{The path dependence}
+
+The raw readers are nonsynchronizing, since reading a
+common word preserves the difference between any two
+entering remainders. The score \(S_1\) depends on more than
+a fixed local history and the terminal remainder.
+For example take \(N=2^k-2\) with \(k\) large and the
+initial raw low word equal to \(3\). Choose an upper
+quotient \(A_0\) with \(A_0 2^v\equiv1\bmod3\) so that
+\(A_0 2^v+3\) is within \(O(2^v)\) of \(N/2\).
+This puts all four trial words below in one bulk \(J\) of
+length comparable to \(H\), in the strict class \(1\bmod6\).
+The actual borrow is zero at the active start and the
+active target bits are ones. Start with zero raw active bits.
+Choose \(p<q<p'<q'\) strictly in the active band,
+with \(p,q\) even and \(p',q'\) odd, and with all gaps
+larger than any given fixed history size.
+Independently insert ones at \(p,p'\) and at \(q,q'\).
+Each insertion changes the raw remainder by \(+1\)
+until its compensation and by zero thereafter.
+The total integer change in each insertion is zero modulo six.
+All four words have the same terminal state and true
+complementary active legs.
+The mixed second difference of \(S_1\) is \(p'-q\),
+from the overlap of the two changes.
+In a sum of fixed-history digit terms on either leg,
+each term sees at most one insertion choice, so that
+mixed difference vanishes even with a terminal correction.
+The new conclusion therefore treats genuine path rewards
+of a permutation-state reader.
+
+Heuberger, Kropf and Prodinger analyze output sums of
+transducers on random integer inputs \cite{hkp}.
+M\"ullner obtains prime frequencies of fixed automatic
+outputs under his stated conditions \cite{mull}.
+Byszewski, Konieczny and M\"ullner study Gowers norms of
+automatic sequences \cite{bkm}, and Spiegelhofer proves the
+level of distribution of Thue--Morse \cite{spi}.
+The affine quotient here identifies exact growing scores
+on both legs at a fixed target and keeps the original
+Chen prime and ordered switch coefficients.
+
+\clearpage
+\begin{thebibliography}{10}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{reader} Z. Shen, \emph{Synchronizing digit readers
+in the signed Chen sieve}, Article IV research record, v297.
+\bibitem{short} Z. Shen, \emph{Shorter physical windows in the
+signed Chen sieve}, Article IV research record, v293.
+\bibitem{cut} Z. Shen, \emph{Continuous digit words on shorter
+Chen sieve intervals}, Article IV research record, v296.
+\bibitem{depth} Z. Shen, \emph{The sharp digital depth of short
+Chen windows}, Article IV research record, v297.
+\bibitem{local} Z. Shen, \emph{Actual-window comparison for the
+signed Chen sieve}, Article IV research record, v298.
+\bibitem{hkp} C. Heuberger, S. Kropf and H. Prodinger,
+\emph{Output sum of transducers}, Electron. J. Combin.
+\textbf{22} (2015), no. 2.
+\href{https://arxiv.org/abs/1502.01412}{arXiv:1502.01412}.
+\bibitem{mull} C. M\"ullner, \emph{Automatic sequences fulfill
+the Sarnak conjecture}, Duke Math. J. \textbf{166} (2017),
+3219--3290. \href{https://doi.org/10.1215/00127094-2017-0024}{DOI}.
+\bibitem{bkm} J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences}, Discrete Analysis
+2023:4. \href{https://arxiv.org/abs/2002.09509}{arXiv:2002.09509}.
+\bibitem{spi} L. Spiegelhofer, \emph{The level of distribution of
+the Thue--Morse sequence}, Compos. Math. \textbf{156} (2020),
+2560--2587. \href{https://doi.org/10.1112/S0010437X20007563}{DOI}.
+\end{thebibliography}
+\end{document}

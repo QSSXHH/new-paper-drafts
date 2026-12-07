@@ -1,0 +1,605 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={Finite-memory statistics at the physical endpoint of the Chen sieve}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\ph}{\varphi}
+\title{Finite-memory statistics at the physical endpoint of the Chen sieve}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer the joint law of arbitrary fixed-memory integer rewards
+of the two binary words of \(x,N-x\) to the three original signed
+Chen sieve forms. The physical interval can have the same length
+scale as the full observed word. We test a fixed interior band.
+If its cube rows contract, a short difference removes the entire
+upper word before the arithmetic lift. Otherwise the band has
+small Fourier mass, and the two upper words are frozen on their
+actual physical cells. The comparison keeps arbitrary clipped
+cells and the true strict-class integer law. Applications include
+both complete three-bit profiles and two prescribed exact
+nonadjacent pair counts.
+\end{abstract}
+
+\section{The comparison}
+
+Let \(X=N\) be even, \(K=\log_2 X\), \(L=\log X\), and fix
+\[
+ .9732<s<.9735,\qquad H=X^s,\qquad
+ u=\lceil .020K\rceil,\qquad t=\lfloor sK\rfloor,\qquad P=2^t.
+\]
+The specified half-open bulk interval \(I\subset[cX,(1-c)X]\) has
+\(\eta_0 P\le |I|\le P\), with \(c,\eta_0>0\) fixed.
+Fix squarefree \(6\mid W\) and a strict class \(a_0\bmod W\)
+with \((a_0(N-a_0),W)=1\).
+Let \(M_I\) be the exact uniform integer mean on this
+class in \(I\).
+As in \cite[Section 1]{endpoint}, use the original signed
+forms
+\[
+ T_{f,I}(w)=\sum_{d}\lambda(d)
+      \sum_{\substack{n\in I_f\\n\equiv N\ (d)\\n\equiv a_f\ (W)}}
+                    f(n)w_f(n).
+\]
+On the prime arm, \(I_f=I\), \(a_f=a_0\), \(w_f=w\).
+On the two ordered triple arms,
+\[
+ I_f=N-I,\quad a_f=N-a_0,\quad w_f(n)=w(N-n),
+ \qquad
+ z\le p_1<Y\le p_2\le p_3\ \text{ or }\ Y\le p_1\le p_2\le p_3 .
+\]
+The product is \(n=p_1p_2p_3\) and the parameters are
+\[
+ D=X^{.4732},\qquad z=X^{.0915},\qquad
+ Y=X^{.303},\qquad w_*=X^{.245}.
+\]
+Keep the original support \(d\le D\), squarefree and coprime
+to \(WN\), the \((D,Y)\)-factorable prime-arm weights
+with their prescribed marked factor, and the \((D,1)\)-factorable
+switched weights. The original divisor bounds and finite
+linear combinations are allowed. Restricting any physical
+interval leaves these coefficients fixed.
+
+Fix a memory \(R\), a dimension \(d_*\), and a reward bound \(B_*\).
+At each position \(j\in[u,t)\) read the actual current and
+\(R\) previous digits on each leg. A bounded table takes these
+digits to a vector in \(\Z^{d_*}\) of norm at most \(B_*\).
+The tables may depend on position and on \(N\). At the
+initial edge one may use fixed padding or the true preceding
+digits. Write \(\mathbf S(x)\) for the sum of rewards.
+Optionally include a fixed number of true bit or borrow
+records at arbitrary specified positions of this word,
+including either boundary. Write \(\mathbf V(x)\) for the
+resulting integer vector.
+
+\begin{theorem}\label{thm:v305-full}
+For every fixed \(B_0>0\) and every \(|F|\le1\) on the
+score and record lattice, each original form satisfies
+\begin{equation}\label{eq:v305-full}
+ T_{f,I}(F(\mathbf V))
+   =T_{f,I}(1)M_I(F(\mathbf V))+O_{B_0}(HL^{-B_0}).
+\end{equation}
+The error is uniform in the even target, its reward tables,
+the physical interval, and the strict class.
+In particular the comparison holds for every exact
+pair of complete binary three-bit profiles, with their
+actual boundary records if specified.
+\end{theorem}
+
+For \(0\le F\le1\) with \(M_I(F(\mathbf V))\gg L^{-C}\)
+for a fixed \(C\), the original positive bracket gives
+\begin{equation}\label{eq:v305-positive}
+ R_z(I;F(\mathbf V))\gg\Xi_I M_I(F(\mathbf V)),\qquad
+ \Xi_I=\mathcal B_W(N)|I|L^{-2},
+\end{equation}
+where \(R_z\) counts actual \(z\)-rough representations
+\(p+P_2=N\) in the specified strict class with the indicated
+weight. Indeed \cite[(1)]{modulus} gives a positive ordinary
+bracket, and its exceptional error \(O(X/z+w_*)\) is
+power-small at this physical scale.
+
+\section{Two inputs with their interval normalizations}
+
+\begin{lemma}[An absolute comparison on a clipped cell]
+\label{lem:v305-clip}
+Fix \(.9732<\gamma<s\). Put \(H_\gamma=X^\gamma\),
+\(v_\gamma=\lfloor\gamma K\rfloor\), and \(P_\gamma=2^{v_\gamma}\).
+For each original form there is a signed constant \(c_f\),
+with \(|c_f|\ll L^{O(1)}\), valid throughout one
+common bulk interval containing \(I\) and its
+\(O(P_\gamma)\) neighborhood. For every subinterval
+\(J\subset I\) of length at most \(P_\gamma\), and every
+\(P_\gamma\)-periodic \(G\) with \(|G|\le1\), Fourier mass at
+most \(X^{a_\gamma/2}\), and cyclic variation
+\(O(P_\gamma X^{-.020})\), one has
+\begin{equation}\label{eq:v305-clip}
+ T_{f,J}(G)
+ = Wc_f\sum_{\substack{x\in J\cap\Z\\x\equiv a_0\ (W)}}G(x)
+                       +O_{B_0}(H_\gamma L^{-B_0}).
+\end{equation}
+Here \(a_\gamma>0\) is any admissible mass budget in
+\cite[Theorem 1]{endpoint} at exponent \(\gamma\).
+\end{lemma}
+
+\begin{proof}
+Let \(I_J\) be an interval of \(P_\gamma\) consecutive
+integers containing \(J\cap\Z\). All these intervals fit
+in a common bulk window of length \(O(X^{.9735})\).
+Take \(c_f\) from \cite[Lemma 4]{window} with reference
+length \(H_\gamma\) on this common window. In particular
+\(T_{f,I_J}(1)=c_f P_\gamma+O_{B_0}(H_\gamma L^{-B_0})\).
+The periodic indicator of the interval of residues occupied
+by \(J\) has Fourier mass \(O(L)\) and cyclic variation
+at most two. Multiply \(G\) by this indicator and use the
+endpoint theorem on \(I_J\). This gives exactly
+\(T_{f,J}(G)\) on the arithmetic side, including the
+original ordered-product cut on either switch.
+The model side is
+\[
+ (c_f P_\gamma+O_{B_0}(H_\gamma L^{-B_0}))
+  \frac{\displaystyle\sum_{x\in J\ {\rm strict}}G(x)}
+       {\#\{x\in I_J:x\equiv a_0\bmod W\}} .
+\]
+The denominator is \(P_\gamma/W+O_W(1)\).
+The ratio has modulus at most one, including for a one-point
+or empty clip. This proves \eqref{eq:v305-clip}.
+Neither the divisor sign nor the common density was changed
+when the physical interval was enlarged.
+\end{proof}
+
+\begin{lemma}[A contracting interior block]
+\label{lem:v305-contract}
+The arithmetic conclusion of \cite[Proposition 3]{two}
+holds for the phase of any bounded fixed-memory reward
+as above, with a full word ending at \(t\).
+In particular, for fixed \(.9732<\beta<\gamma<s\),
+it gives uniform power savings at a prescribed cut
+\(\beta K+O(1)\le j\le\gamma K+O(1)\), provided a
+power-small open cube row norm of sufficiently high
+fixed order holds on a subblock contained in the fixed
+positive-length collar just below \(j\).
+The result allows an arbitrary exterior real linear twist.
+\end{lemma}
+
+\begin{proof}
+In the first true difference of \cite[Sections 2--3]{two},
+avoid the raw and reflected grids of depth \(j-R\).
+For each product copy, all digit inputs to a reward at
+a position \(\ge j\) are then unchanged across the
+first shift. Its phase cancels. The strip-count bound
+is the bound of \cite[(5)]{two} with a fixed factor
+depending on \(R\). In the prime Type I moving cut
+the old grid \(2^{j-1}\) is likewise replaced by \(2^{j-R}\);
+the one-form shifts and their modulus ranges remain the
+same. A shift of size less than one in the first
+integer deletion is still zero.
+Below the cut the shifted grids at a subblock start
+\(b\) occur only at depth \(b-R\).
+They are precisely the fixed-memory guards of
+\cite[Section 3]{transfer}. The paired-row selectors,
+reciprocal replacement, and interval-restricted
+two-frequency estimate are independent of the reward
+tables.
+
+At each surviving vertex the last \(R\) preceding
+digits on each leg and the borrow are the true
+entrance state. The state at a fixed low coordinate,
+including its reflected copy, is determined by a
+bounded number of interval thresholds for this
+coordinate. Thus there are \(O_R(1)\) bad fractional
+bins and state/carry choices in the three-offset
+completion of \cite[Section 4]{two}. The final
+mixed Gowers inequality still has fixed order
+\(\ell+4\) if there are \(\ell\) lower deletion
+directions. All its functions are open collar phases
+with fixed true histories. Therefore the stipulated
+open row contraction supplies the power saving.
+A real linear twist becomes a unit scalar in the
+first difference of each row. The arithmetic
+normalizations, including the original marked
+cofactor and the two strict switches, are unchanged.
+\end{proof}
+
+We will also use the shorter-reference fixed-cut argument in
+\cite[Lemma 3]{window} on a physical piece of length
+at most \(H_\gamma\), with \(j\le\beta K+O(1)\).
+Its fixed gap \(\gamma-\beta\) supplies a common
+positive collar width and a sufficient fixed order.
+It bounds a power-small open cube phase ending at
+that cut, with any bounded terminal test and real
+linear twist, by \(O(H_\gamma X^{-\tau})\).
+This is the Type I and II portion of that lemma,
+before the small-mass branch is used.
+The finite-memory state extension is the same as
+in \cite[Section 3]{transfer}.
+
+\section{The tested band and the highest actual words}
+
+Two facts for a fixed cube order \(k\) are used throughout.
+The maximal absolute row norm
+\(\Ncal_k(B,\theta)\) of the open cyclic cube transfer
+for a block \(B\) is at most one and submultiplies.
+Also, for any block of \(h\) bits,
+\begin{equation}\label{eq:v305-inverse}
+ \Ncal_k(B,\theta)\ge 1-\eta_h
+   \quad\Longrightarrow\quad
+ \Acal(B,\theta)\ll (h+1)^C ,
+ \qquad \eta_h>0 ,
+\end{equation}
+where \(\Acal\) is shifted Fourier row mass, maximized
+over true entrance states and summed over their exits.
+These are \cite[Section 2 and Lemma 2]{transfer}.
+The constants depend on the fixed parameters and
+not on the target, position, or allowed tables.
+For other blocks \(\Acal\ll 2^{h/2}\) by Parseval.
+The row mass submultiplies. In particular a joining
+reward always sees the actual intermediate state.
+
+Fix, for example, \(\beta=.9732+(s-.9732)/3\) and
+\(\gamma=.9732+2(s-.9732)/3\).
+Choose the analytical collar widths from Lemma~\ref{lem:v305-contract}
+and the shorter-reference estimate before choosing the tiles.
+Take \(k\) larger than all the finitely many required
+cube orders. A power saving at this order also suffices
+at smaller orders, by monotonicity.
+Partition \([u,\lfloor\beta K\rfloor)\) into a
+fixed number of consecutive blocks \(B_1,\ldots,B_M\),
+each shorter than half the shortest lower cut collar.
+They can have lengths comparable to \(K\) with constants
+depending on the fixed parameters.
+The band
+\[
+ B_{\rm mid}=[\,\lfloor\beta K\rfloor,v_\gamma\,)
+\]
+is tested separately and is contained strictly
+within the original physical exponent.
+
+Choose the lower Fourier budgets from bottom to top.
+On a lower block \(B_i\), prescribe a small positive
+budget \(a_i\), with total budgets less than \(a_\gamma/8\),
+and take \(a_i\) smaller than
+\(\min_{j<i}\tau_j/(8(M+1))\), where the \(\tau_j\)
+are the already fixed lower savings, including the
+ordinary-model savings. Once the budget is chosen,
+take the tile length large enough for the polynomial
+bound in \eqref{eq:v305-inverse} to use at most half
+the budget per block. Then choose a sufficiently small
+positive density threshold for the other tiles, using
+their \(O(2^{h/2})\) mass bound. Below this density the
+block has \(\Acal\ll X^{a_i}\). At or above it
+the block has open norm \(O(X^{-\sigma_i})\), for
+a fixed \(\sigma_i>0\). The shorter-reference bounds
+and the ordinary Fourier completion determine the new
+saving \(\tau_i>0\) in this case. All choices are
+made uniformly in the angle and the tables.
+
+Choose the mid-band budget \(a_{\rm mid}>0\) last,
+less than \(a_\gamma/8\) and
+\(\min_i\tau_i/(8(M+1))\). Fix its tile size and
+contraction density by the same rule. A fixed number of
+leftover bits in each block costs a constant.
+The thresholds apply simultaneously to all characters
+of the score.
+
+\paragraph{The mid-band contracts.}
+A fixed positive proportion of its tiles contracts.
+Split the mid-band into finitely many pieces of length
+smaller than half the shortest collar of
+Lemma~\ref{lem:v305-contract}. There is a piece with
+a fixed positive multiple of \(K\) contracting bits
+on whole tiles, since only \(O(1)\) tiles meet its
+boundaries. Use its top as a common cut.
+The resulting open norm saves a power, so
+Lemma~\ref{lem:v305-contract} applies to the actual
+full-word phase. The true high word at positions
+\(\ge v_\gamma\) needs no expansion in this case.
+For the ordinary model, concatenate the same
+contracting open cube row with the surrounding
+free positions. Fix the low residue modulo \(2^u\)
+to fix the genuine entrance state, including preceding
+bits when counted. By \(U^2\)
+and interval completion the actual strict mean is
+power-small uniformly in \(I\). Thus both quantities
+in \eqref{eq:v305-full} agree to arbitrary
+logarithmic accuracy for this character.
+
+\paragraph{The mid-band has small mass.}
+Cut the physical integers of \(I\) at the two grids
+\(P_\gamma\Z\) and \(N+1-P_\gamma\Z\).
+There are \(O(H/H_\gamma+1)\) pieces \(J\), each of
+length at most \(P_\gamma\).
+On each piece both upper words above \(v_\gamma\)
+are fixed. The upper rewards depend only on those
+words and the true entering histories and borrow at
+\(v_\gamma\). Conditional on that state, their phase
+is constant on the piece, including every joining
+edge. Sum over its finitely many possible states.
+
+The test for a state at \(v_\gamma\) is on the
+residue modulo \(P_\gamma\) and is a union of
+\(O_R(1)\) intervals. In fact the raw and reflected
+prefixes determine their highest \(R\) bits by
+interval conditions, the reflected prefix is
+\((N\bmod P_\gamma-x\bmod P_\gamma)\bmod P_\gamma\),
+and the outgoing borrow is a threshold.
+This gives Fourier mass \(O_R(L)\) and variation
+\(O_R(1)\) for that test.
+
+If no lower block contracts, the full word up to
+\(v_\gamma\) has mass \(X^{\sum a_i+a_{\rm mid}+o(1)}\).
+Pasting the true lower histories and borrow on their
+cells costs a fixed power of \(L\): partition
+\(x\bmod 2^u\) at the \(O_R(1)\) boundaries for
+the preceding bits on both legs and the incoming borrow.
+The resulting strips are intervals. Their physical paste
+has only \(O_R(P_\gamma 2^{-u})\) jumps per period.
+Including the state at \(v_\gamma\), the mass is
+at most \(X^{a_\gamma/2}\) for large \(X\).
+Lemma~\ref{lem:v305-clip} applies on every piece \(J\)
+with the common signed density.
+
+If a lower block contracts, choose the highest such
+block, with top cut \(j\le\beta K+O(1)\).
+Factor the low phase at its true exit state.
+Pasting its genuine lower residue strips also costs
+only a fixed power of \(L\) in additive mass.
+For each such state and prescribed exit at \(v_\gamma\)
+the remaining quotient phase on \([j,v_\gamma)\) has
+shifted Fourier mass at most \(X^{\tau_i/4}\), where \(i\)
+is the contracting lower block. This uses its higher
+lower blocks and the monitored mid-band only.
+Lifting a quotient phase to the integer period
+\(P_\gamma\) costs \(O(L)\) additional Fourier mass,
+by the geometric sum on the low cell of length \(2^j\).
+The shorter-reference fixed-cut bound for the
+low factor accepts each of these real linear frequencies.
+It gives a power-small error in units of
+\(H_\gamma\), uniformly in the length and start of \(J\).
+
+The same conclusion holds for the ordinary sum in
+\eqref{eq:v305-clip}. For the low factor, complete
+the clipped interval after fixing its true prefix
+at the collar entrance. The maximal Fourier
+coefficient on that collar saves a power by \(U^2\).
+Counting the lower residues and the clipped terms
+costs at most \(O_W(|J|+2^jL)\) before the saving.
+The fixed strict progression is completed by its
+linear characters. Pay the upper Fourier budget
+using the already reserved ordinary saving.
+Thus \eqref{eq:v305-clip}, with the same signed
+main coefficient, holds for each state and piece
+in this case as well.
+
+Multiplying by the actual constant upper phase on
+each piece and summing gives the main term
+\(Wc_f\sum_{x\in I\ {\rm strict}}F_\theta(x)\)
+and an error \(O_{B_0}(HL^{-B_0})\).
+For weight one, the same \(c_f\) gives \(T_{f,I}(1)\)
+by summing the reference intervals of length at most
+\(H_\gamma\). Since
+\(W\#\{x\in I:x\equiv a_0\bmod W\}=|I\cap\Z|+O_W(1)\),
+this identifies the exact mean in the theorem.
+Every argument uses the original signed coefficients
+unchanged over the physical pieces.
+
+\paragraph{Records and inversion.}
+A requested raw or reflected digit can be added as a
+local integer reward at its position.
+In binary, the incoming borrow \(b_j\) is exactly the
+bit \(t_j-x_j-y_j\bmod 2\). The outgoing \(b_t\)
+is recovered from the last target and output pair
+via the last subtraction step. These are local
+bounded rewards, so the finite record coordinates
+can be included in the characters. In particular
+the first short difference always acts on a
+unit-modulus phase. For any fixed set of genuine
+histories just below \(u\), extend the word down
+by \(O(R)\) positions and use the requested padding
+or zero rewards there. This changes only fixed
+factors in the strip and Fourier bounds.
+Fourier inversion on the fixed-dimensional torus
+proves the comparison at every exact site.
+The score and record lattice has \(L^{O(1)}\)
+feasible sites. Increasing the logarithmic saving
+before summing gives arbitrary \(|F|\le1\).
+This proves Theorem~\ref{thm:v305-full}.
+
+\section{Complete three-bit profiles and exact nonadjacent counts}
+
+Put \(m=t-u\). For a word of length \(m\), write
+\(C_w\) for its internal occurrence count of a triple
+\(w\in\{0,1\}^3\), and put
+\[
+ V(z)=(A(z),B(z),Q(z),C(z))
+    =\left(\sum_i z_i,\ \sum_{i\ge1}z_{i-1}z_i,\
+             \sum_{i\ge2}z_{i-2}z_i,\
+             \sum_{i\ge2}z_{i-2}z_{i-1}z_i\right).
+\]
+In particular \(Q=C_{101}+C_{111}\).
+The eight \(C_w\) are a memory-two score vector.
+At fixed first and last raw pairs, the integer flow
+equations give the affine \(\Z^4\) chart \(V(z)\)
+by inclusion--exclusion, as in \cite[Section 1]{triple}.
+Apply this on each leg. For the two vector scores let
+\[
+ A_{\rm comp}=
+ \begin{pmatrix}
+ -1&0&0&0\\
+ -2&1&0&0\\
+ -2&0&1&0\\
+ -3&2&1&-1
+ \end{pmatrix},
+ \qquad
+ \mathbf D=V(y)-A_{\rm comp}V(x)-(m,m-1,m-2,m-2).
+\]
+Set \(\mu_m=(m/2,(m-1)/4,(m-2)/4,(m-2)/8)\)
+and \(\mathbf d_0=(0,1,2,5/2)\).
+
+\begin{corollary}\label{cor:v305-bytes}
+Fix \(A_0>0\). Suppose the full observed target word
+has \(J\ge J_0(A_0)\) changes. There is an actual boundary
+record, common to all the prescriptions below, such
+that each specified pair of integer triple profiles
+in its compatible flow lattice with
+\[
+ \|V(x)-\mu_m\|_\infty\le A_0\sqrt m,\qquad
+ \|\mathbf D-\mathbf d_0\|_\infty\le A_0\sqrt J
+\]
+has \(\gg_{A_0}\Xi_I/(m^2J^2)\) genuine \(z\)-rough
+Chen representations in the prescribed physical cell
+and strict class.
+
+Without prescribing the boundary record, for each
+specified pair of nonadjacent counts \(Q(x)=k\),
+\(Q(y)=l\), with
+\[
+ |k-(m-2)/4|,\ |l-(m-2)/4|\le A_0\sqrt m ,
+\]
+there are \(\gg_{A_0}\Xi_I/m\) genuine representations
+in the same cell and strict class.
+\end{corollary}
+
+\begin{proof}
+Take an aligned dyadic interval of length \(\asymp_{\eta_0}P\)
+inside \(I\). It fixes only \(O_{\eta_0}(1)\) upper
+raw bits. On the lower free word the raw digits are
+uniform and the entering borrow has the distribution
+of the true lower strips, independently of those digits,
+up to normalized error \(O_W(2^{-u})\) from counting the
+strict progression in each strip.
+The two initial pairs and the two terminal pairs,
+together with the free word's true entering and outgoing
+borrow, form a fixed-size record.
+Choose one record having probability bounded below.
+The outgoing borrow determines the actual reflected
+high bits. The terminal pairs determine all joining
+terms of memory two. Consequently the full record
+is fixed and its scores differ from the free-word
+scores by fixed bounded vectors.
+The length and change count of the free word
+differ from \(m,J\) by \(O_{\eta_0}(1)\).
+
+By the terminal version of the eight-dimensional
+local limit \cite[Theorem 1]{triple}, each shifted
+central chart site with that record has probability
+\(\gg_{A_0}m^{-2}J^{-2}\), with \(J_0\) chosen large
+enough. This is also a lower bound in the actual model on
+\(I\) up to a fixed factor. The error \(O_W(2^{-u})\)
+is smaller by a power. The flow chart gives the first
+assertion by \eqref{eq:v305-positive}.
+
+For the second assertion retain the same record and use
+\[
+ Q(y)=Q(x)-2A(x)+(m-2)+D_3 .
+\]
+Choose \(D_3\) within \(\sqrt J\) of 2 in the parity
+class \(l-k-(m-2)\bmod 2\), then set
+\(A(x)=(k+(m-2)+D_3-l)/2\).
+This is an integer at distance \(O_{A_0}(\sqrt m)\)
+from \(m/2\).
+Choose \(B(x)\) and \(C(x)\) independently in fixed
+central intervals of length \(\asymp\sqrt m\).
+Choose \(D_1,D_2,D_4\) independently in central
+intervals of length \(\asymp\sqrt J\).
+These choices give \(\gg mJ^2\) disjoint full chart
+sites with \(Q(x)=k,\ Q(y)=l\).
+Their ordinary model mass is \(\gg_{A_0}m^{-1}\).
+Apply \eqref{eq:v305-positive} to the lag pair.
+\end{proof}
+
+There is genuine lower-dimensional support at some
+targets. For \(N=2^k\), the word \([u,t)\) on any odd
+raw input has stable complementary subtraction.
+Every right triple count is then the left count of
+its bitwise complement. This identity is exact on
+each original form. Theorem~\ref{thm:v305-full}
+keeps that support.
+
+\begin{corollary}\label{cor:v305-one-lag}
+Fix a lag \(d\ge2\). For every even target and every
+central integer \(k\) with \(|k-(m-d)/4|\le A_0\sqrt m\),
+the nonadjacent score
+\(\sum_{i=u+d}^{t-1}x_{i-d}x_i=k\) on the prime
+coordinate occurs in \(\gg_{A_0,d}\Xi_I/\sqrt m\)
+genuine \(z\)-rough Chen representations in the
+specified window and class.
+\end{corollary}
+
+\begin{proof}
+Use the same aligned subinterval and set the last
+\(d\) free raw bits to zero, with probability \(2^{-d}\)
+up to the strict-class error. This deletes the
+joining lag terms into the fixed upper raw word.
+The remaining free bits are independent and fair.
+The lag score on them is the sum of the adjacent
+pair scores on the \(d\) independent residue classes
+of digit positions modulo \(d\). The fixed upper
+score and the change in the center are \(O_{\eta_0,d}(1)\).
+
+For a fair binary chain of length \(n\), each internal
+central adjacent pair count, within \(A\sqrt n\)
+of \((n-1)/4\), has probability \(\gg_A n^{-1/2}\).
+Its characteristic function uses the matrix
+\(\frac12\left(\begin{smallmatrix}1&1\\1&e^{it}\end{smallmatrix}\right)\).
+The simple eigenvalue at zero has logarithmic
+expansion \(it/4-5t^2/32+O(t^3)\). The coefficient
+\(5/16\) is the limiting per-position variance
+\(3/16+2(1/8-1/16)\) of neighboring pair indicators.
+Equality in the unit-circle triangle inequality
+for both rows requires \(e^{it}=1\), so the spectral
+radius is strictly smaller elsewhere.
+Fourier inversion gives the stated central bound.
+Put \(d-1\) of the independent chains in central
+intervals of length \(\asymp\sqrt m\), which has
+probability bounded below. The remaining chain's
+required exact count is central in a possibly
+larger fixed range and has mass \(\gg_{A_0,d}m^{-1/2}\).
+Apply the memory-\(d\) instance of
+\eqref{eq:v305-positive}.
+\end{proof}
+
+\paragraph{Scope of earlier results.}
+Mauduit and Rivat \cite[Theorem 3]{mr} treat fixed-lag
+phases on a single prime variable.
+Sobolewski \cite[Theorem A]{sob} studies a scalar
+difference of block counts under addition of a fixed
+integer. Here the two words come from fixed-target
+reflection, and the exact joint test is compared on
+all three short-interval sieve forms. The application
+of \cite{transfer} has a strict gap between its
+observed period and physical length. The interior
+band above handles equality of these scales.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{endpoint} Z. Shen, \emph{Fourier mass at the physical endpoint
+of the Chen sieve}, Article IV research record, v303.
+\bibitem{window} Z. Shen, \emph{Actual-window comparison for the signed
+Chen sieve}, Article IV research record, v298.
+\bibitem{two} Z. Shen, \emph{Two-stage digit cuts in the Chen sieve},
+Article IV research record, v304.
+\bibitem{transfer} Z. Shen, \emph{Finite-memory digit tests in the signed
+Chen sieve}, Article IV research record, v292.
+\bibitem{modulus} Z. Shen, \emph{A square-root modulus criterion in a
+prescribed Chen cell}, Article IV research record, v301.
+\bibitem{triple} Z. Shen, \emph{Local limits for all reflected binary
+triple counts}, Article IV research record, v292.
+\bibitem{mr} C. Mauduit and J. Rivat, Prime numbers along Rudin--Shapiro
+sequences, J. Eur. Math. Soc. \textbf{17} (2015), 2595--2642.
+\href{https://doi.org/10.4171/JEMS/566}{DOI}.
+\bibitem{sob} B. Sobolewski, On the behavior of binary block-counting
+functions under addition.
+\href{https://arxiv.org/abs/2412.15851}{arXiv:2412.15851}.
+\end{thebibliography}
+\end{document}

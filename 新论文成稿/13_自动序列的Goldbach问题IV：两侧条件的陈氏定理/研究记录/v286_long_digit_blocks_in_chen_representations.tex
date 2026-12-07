@@ -1,0 +1,374 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\BL}{d_{\rm BL}}
+\title{Long digit blocks on both summands of Chen representations}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a true interval of length \(X^{.986}\), each sufficiently
+large even \(X\) has Chen representations whose two summands
+simultaneously satisfy Gaussian digit-sum windows in any fixed
+number of bases. Each tested block may contain \(94\%\) of the
+digit positions at scale \(X\). The proof transfers fixed polynomial
+moments to the three original signed sieve sums. A subspace-theorem
+estimate for a fixed number of small harmonics controls the
+frequency range by the largest individual period. Positive
+measures of actual Chen representations then transfer the
+moment inequalities to fixed windows. The integer model keeps
+the true reflected digits and their target-dependent covariance,
+including degenerate cases.
+\end{abstract}
+
+\section{Statement}
+
+Let \(X=N\) be even, \(L=\log X\), \(0<c<1/2\), and
+\(J\subset[cX,(1-c)X]\) be an arbitrary interval of length
+\(\asymp H=X^r\). As in the short Chen estimate
+\cite{Waves}, fix
+\begin{equation}\label{eq:parameters}
+ .977<r\le1,\qquad
+ 0<\delta<(r-.977)/2,\qquad
+ 18\delta<a<b<2r-1-8\delta.
+\end{equation}
+Fix \(6\mid W\) and a strict class \(b_0\bmod W\), that is
+\((b_0(N-b_0),W)=1\).
+
+Choose a fixed finite collection of integer bases \(q_i\ge2\).
+For each test choose a digit interval \([u_i,v_i)\) of length
+\(L_i\) with
+\[
+            q_i^{u_i}\ge X^a,\qquad
+            P_i=q_i^{v_i}\le X^b,\qquad
+            \min_i L_i\longrightarrow\infty .
+\]
+Choose an arbitrary integer offset \(A_i\) and sign
+\(\epsilon_i\in\{-1,1\}\), for example \(x\) or \(N-x\).
+Writing \(d_{q,j}(y)=\lfloor y/q^j\rfloor\bmod q\) for the
+literal digit, form the vector \(Z(x)\) with coordinates
+\[
+ Z_i(x)=\frac{1}{\sigma_{q_i}\sqrt{L_i}}
+       \sum_{u_i\le j<v_i}
+        \left(d_{q_i,j}(\epsilon_i x+A_i)-\tfrac{q_i-1}{2}\right),
+ \qquad \sigma_q^2=\frac{q^2-1}{12}.
+\]
+In the finite integer model, sample \(x\) uniformly modulo
+\(\operatorname{lcm}_i P_i\).
+Let \(G_N\) be the centered Gaussian whose covariance agrees
+with the integer model inside each multiplicative dependence
+class of bases and is zero between classes.
+This Gaussian has uniformly bounded covariance and can
+be singular. Its joint moments agree asymptotically with
+the finite model by \cite[Theorem~1]{Gauss}.
+The model permits repeated bases and arbitrary reflected
+or translated targets.
+
+Let \(z=X^{2/21}\) and
+\[
+ V_N(z)=\prod_{\substack{\ell<z,\ \ell\ {\rm prime}\\
+                              \ell\nmid WN}}
+                    \left(1-\frac1{\ell-1}\right).
+\]
+Set \(B_N=\phi(W)^{-1}V_N(z)\int_J dt/\log t\).
+It satisfies \(B_N\gg H/(\phi(W)L^2)\).
+Form the positive measure
+\begin{equation}\label{eq:chenmeasure}
+ \nu_N=\frac1{B_N}
+  \sum_{\substack{p\in J,\ p\ {\rm prime},\ p\equiv b_0\ (W)\\
+             p\nmid N,\ \Omega(N-p)\le2\\
+             \text{each prime divisor of }N-p\text{ is }\ge z}}
+                       \delta_{Z(p)} .
+\end{equation}
+Multiplicity is included in \(\Omega\).
+
+\begin{theorem}\label{thm:chen}
+There are constants \(c_0,C_0>0\), independent of the targets,
+offsets, and digit windows, such that for every fixed
+nonnegative continuous compactly supported test \(\psi\),
+\[
+ c_0\,\EE\psi(G_N)-o(1)\ \le\ \int\psi\,d\nu_N\
+                   \le\ C_0\,\EE\psi(G_N)+o(1).
+\]
+The errors are uniform under the fixed bounds in
+\eqref{eq:parameters} as \(X,\min_i L_i\to\infty\).
+Consequently every fixed open neighborhood of the origin
+contains the vector of digital statistics for
+\(\gg H/(\phi(W)L^2)\) true Chen representations.
+The same conclusion holds for any fixed window with
+uniformly positive matched Gaussian mass and a continuous
+nonnegative minorant of uniformly positive expectation.
+\end{theorem}
+
+The same moment comparison gives the Gaussian approximation
+for the prime-only law in \(J\) and the fixed class.
+For the stated example take
+\[
+        r=.986,\qquad \delta=.001,\qquad a=.020,\qquad b=.960 .
+\]
+The first phase band is \((.018,.964)\).
+In each of any fixed collection of bases, the interval from
+depth \(.020\log_q X+O(1)\) to depth
+\(.960\log_q X+O(1)\) contains \(.940\log_q X+O(1)\) digits.
+One can use both entries \(p,N-p\) with those blocks at each
+base. This includes \(2,4,6,10,12,15,18\) taken together.
+At \(r=1\) the length fraction \(b-a\) can be any fixed value
+less than one. All the windows in the theorem are on the
+square-root fluctuation scale of the digit sums.
+
+\section{Separation of a fixed number of harmonics}
+
+We use the fixed-form \(p\)-adic subspace theorem
+\cite{Schlickewei}. The following lemma concerns a nonzero sum
+of rational harmonics. Let \(S\) be a fixed finite set of primes.
+
+\begin{lemma}\label{lem:frequency}
+Fix an integer \(m\ge1\), \(B,\beta>0\), and \(\eta>0\).
+Take positive integers \(P_i\le X^\beta\) supported on \(S\)
+and integers \(k_i\) with \(|k_i|\le(\log X)^B\), for
+\(1\le i\le m\). As soon as \(X\) is large enough, the sum
+\(\theta=\sum_i k_i/P_i\), when nonzero, satisfies
+\[
+                          |\theta|\ge X^{-\beta-\eta}.
+\]
+The threshold can be ineffective.
+\end{lemma}
+
+\begin{proof}
+Delete every term with \(k_i=0\). The case of one term
+follows from \(P_i\le X^\beta\). Write \(y_i=k_i/P_i\)
+and scale the vector \(y\) to a primitive integral vector
+\(w\). Clear the denominators by a positive \(S\)-integer,
+then divide by the common gcd. For each coordinate its
+\(S\)-free part is therefore at most \(|k_i|\), that is
+\(\prod_{v\in S\cup\{\infty\}}|w_i|_v\le |k_i|\).
+Moreover \(H(w)\le X^{m\beta}(\log X)^B\).
+
+Use coordinate forms at each finite place in \(S\).
+At infinity replace a largest coordinate form by the
+sum of all coordinates. The resulting forms are independent.
+Their product over these places has bound
+\[
+   (\log X)^{mB}\frac{|\theta|}{\max_i |y_i|}
+                    \le (\log X)^{mB}X^\beta |\theta|.
+\]
+If \(0<|\theta|<X^{-\beta-\eta}\), this is at most
+\(H(w)^{-\kappa}\) for some fixed \(\kappa>0\).
+There are finitely many choices of the largest index.
+The subspace theorem puts all these vectors in finitely
+many fixed proper rational subspaces. Hence there is a fixed
+equation \(\sum_i c_i y_i=0\) with some \(c_j\ne0\).
+After clearing the fixed coefficient denominators, elimination
+of the \(j\)-th term writes a nonzero fixed multiple of
+\(\theta\) as a sum of at most \(m-1\) of the same denominators
+with integer numerators \(O((\log X)^B)\).
+Induction with \(\eta/2\) contradicts the assumed size
+for all sufficiently large \(X\).
+\end{proof}
+
+\section{Transfer of polynomial moments on the three arms}
+
+Use the same \(D=X^{.477}\), \(z=X^{2/21}\),
+\(Y=X^{.310}\), and \(w_*=X^{.245}\) as in \cite{Waves}.
+The sequences \(f\) are the prime indicator and the two actual
+ordered triple-prime indicators in that proof. Their intervals
+are \(J_f=J,N-J,N-J\), and the strict classes \(b_f\) modulo \(W\)
+are \(b_0,N-b_0,N-b_0\), respectively.
+Write \(Z^f(n)=Z(n)\) on the prime arm and \(Z(N-n)\)
+on either switch. The weights \(\lambda\) are supported on
+squarefree \(d\le D\) coprime to \(WN\), and are
+\((D,Y)\)-factorable on the prime arm and \((D,1)\)-factorable
+on either switch in the sense of \cite[Section~2]{Waves}.
+That estimate gives \(O(HX^{-\delta+o(1)})\) for the
+signed exponential sum in each of these arms whenever
+\[
+               X^{-(2r-1-8\delta)}<|\theta|<X^{-18\delta}
+\]
+with a fixed positive margin in the exponents.
+The original congruences and product order stay in these
+signed sums. An interval of length comparable with \(H\)
+can be covered by a bounded partition into intervals of length
+at most \(H\).
+
+\begin{proposition}\label{pr:moments}
+For each fixed real polynomial \(P\) in the tested coordinates,
+write \(\mu_N(P)\) for its mean in the finite integer model.
+On each of the three arms,
+\[
+ \sum_d \lambda(d)
+   \sum_{\substack{n\in J_f,\ n\equiv N\ (d)\\n\equiv b_f\ (W)}}
+        f(n)\bigl(P(Z^f(n))-\mu_N(P)\bigr)
+                \ll_A H L^{-A}
+\]
+for every fixed \(A>0\), uniformly in the declared digit
+intervals and offsets.
+\end{proposition}
+
+\begin{proof}
+We can take \(P\) to be a monomial of degree \(m\).
+Approximate each centered digit by its Fej\'er polynomial,
+of degree \(R=\lfloor L^B\rfloor\) for a fixed \(B\)
+to be chosen. In its individual period \(P'=q_i^{j+1}\)
+the discrete mean absolute error is
+\(O(\log(2R)/R+1/P')\), by the variation estimate of
+\cite[Section~4]{Gauss}. It holds after any integral
+translation or reflection. Squared errors have the
+same bound, since every digit and its approximation
+are bounded. In each actual interval \(J_f\) the
+corresponding sum of squared errors is at most a constant
+times \(H\) times that bound. This follows by covering the
+interval with whole periods of length \(P'\le X^b\ll H\).
+
+The polynomial and its approximation each have
+coordinates bounded by \(O(\sqrt L)\).
+Consequently, by the triangle inequality and the polynomial
+difference bound on this cube, the mean square root error of
+the monomial on the physical interval is bounded by a fixed
+power of \(L\) times
+\((\log(2R)/R+X^{-a})^{1/2}\).
+At a given integer \(n\) the absolute divisor weight there
+is \(O(\tau(N-n)^C)\) for a fixed \(C\).
+Shiu's short-interval bound \cite{Shiu} for fixed powers of
+\(\tau\) gives \(\sum_{n\in J_f}\tau(N-n)^{2C}
+\ll H L^{C'}\) for a fixed \(C'\).
+Cauchy--Schwarz therefore discards the physical approximation
+error at cost \(O_A(H L^{-A})\) if \(B\) is large enough.
+The same approximation on the finite model costs any
+required log saving by the unweighted grid estimate.
+
+In the polynomial expansion every resulting frequency is
+a sum of at most \(m\) harmonics of the form \(k/P'\)
+with \(|k|\le R\) and \(P'\le X^b\).
+The offsets only change their coefficient phases.
+By the depth bound the magnitude is at most
+\(mR X^{-a}\). Lemma~\ref{lem:frequency} puts every nonzero
+frequency above \(X^{-b-\eta}\) for \(\eta>0\) as small as
+needed. These frequencies lie in the strict band of
+\eqref{eq:parameters}, with fixed positive margins.
+The finite model kills every such frequency because it is
+a nonzero rational of absolute value less than one with
+denominator dividing the true period. The surviving zero
+subtotal is exactly the model mean of the approximating
+polynomial. The Fourier coefficients of the expanded
+monomial have total absolute sum \(L^{O_{B,m}(1)}\).
+Applying the signed exponential estimate to all
+nonzero terms gives a power saving after that factor,
+which pays the asserted logarithmic error.
+\end{proof}
+
+Neither Lemma~\ref{lem:frequency} nor the application of
+Proposition~\ref{pr:moments} requires the joint period to
+fit in the observed physical interval. For \(6,10,15\) at
+end depth \(.960\), the joint period has exponent
+\(.960(1+\log 5/\log 10)>1.6\). Its exact mean still
+appears in each signed arithmetic sum.
+Taking \(\lambda(d)=\one_{\{d=1\}}\) and the ordinary
+short prime estimate also proves the stated prime-only
+moment comparison and limit law.
+
+\section{From polynomial tests to genuine Chen windows}
+
+Take any square \(P^2\) of a fixed real polynomial.
+Proposition~\ref{pr:moments}, with the ordinary models of
+\cite[Section~3]{Waves}, gives the prime model and the
+two switch models multiplied by the same number \(\mu_N(P^2)\).
+This number is bounded for fixed \(P\), since each individual
+integer score is the normalized sum of independent bounded
+digits. Signed remainder errors on the three arms are
+\(O_A(HL^{-A})\).
+Chen's pointwise comparison on the original \(z\)-sifted
+set applies to the nonnegative weight \(P^2\).
+The physical squareful and small-prime exclusions cost
+\(O((X/z+w_*)L^{C_P})=o(B_N)\), because the polynomial
+is bounded by a power of \(L\) on the whole bulk.
+The marked prime stays attached to the outer modulus factor.
+Thus the same linear lower sieve, marked half-sum, and two
+ordered upper switches as in \cite{Waves} give the positive
+constant of its sieve bracket, multiplied by \(\mu_N(P^2)\)
+after the normalization by \(B_N\).
+The argument gives an \emph{absolute} \(o(1)\) error in that
+normalization for every fixed \(P\), including a polynomial
+with zero model mean. The upper sieve on the entire
+\(z\)-sifted prime set gives the reverse bound with a larger
+constant. Consequently
+\begin{equation}\label{eq:squares}
+ c_0\,\EE P(G_N)^2-o(1)
+       \ \le\ \int P^2\,d\nu_N\
+       \le\ C_0\,\EE P(G_N)^2+o(1)
+\end{equation}
+with fixed positive \(c_0,C_0\).
+The replacement of \(\mu_N(P^2)\) by the Gaussian expectation
+uses the moment conclusion of \cite{Gauss}.
+The factor \(V_N(z)\) in the normalization retains
+the target dependence of the singular product.
+
+Here is the extension of \eqref{eq:squares} to the
+claimed fixed windows. Along any sequence take a
+subsequence on which the covariance of \(G_N\) converges,
+with limiting Gaussian \(\gamma\). By \(P=1\) and the
+coordinate tests the positive measures \(\nu_N\)
+have uniformly bounded mass and are tight.
+They therefore have a further weak limit \(\nu\).
+Higher powers in \eqref{eq:squares} give uniform
+integrability of every fixed polynomial moment, so the
+inequalities pass to \(\nu\) and \(\gamma\).
+Each \(\|x\|^{2k}\) is a positive sum of monomial squares.
+The upper bound implies that
+\(\int\exp(\alpha\|x\|^2)\,d\nu<\infty\) for some
+\(\alpha>0\), by the power series and the corresponding
+Gaussian bound. This also holds for \(\nu+\gamma\).
+
+Polynomials are dense in \(L^2(\nu+\gamma)\).
+Indeed, a function orthogonal to every polynomial gives
+a finite signed or complex measure, by multiplying it
+by \(\nu+\gamma\). Cauchy--Schwarz gives this measure
+absolute exponential moments of every linear order.
+Its Fourier transform is analytic with all Taylor
+coefficients at zero equal to zero. Uniqueness of the
+Fourier transform forces the function to vanish almost
+everywhere. Approximating \(\sqrt{\psi}\) in this common
+\(L^2\) space now transfers \eqref{eq:squares} to
+\(\int\psi\,d\nu\) and \(\int\psi\,d\gamma\).
+Since every countersequence to the asserted uniform
+bounds would admit such a subsequence, this proves
+Theorem~\ref{thm:chen}. Finally a centered Gaussian
+of bounded covariance has a uniform positive mass
+near zero, by writing it as a bounded linear map
+of a standard Gaussian.
+
+\begin{thebibliography}{9}
+\bibitem{Schlickewei}
+H. P. Schlickewei, On linear forms with algebraic coefficients
+and diophantine equations, \emph{J. Number Theory} 9 (1977), 381--392.
+\href{https://doi.org/10.1016/0022-314X(77)90073-7}{DOI}.
+
+\bibitem{Shiu}
+P. Shiu, A Brun--Titchmarsh theorem for multiplicative functions,
+\emph{J. Reine Angew. Math.} 313 (1980), 161--170.
+\href{https://doi.org/10.1515/crll.1980.313.161}{DOI}.
+
+\bibitem{Waves}
+Z. Shen, Chen representations with prescribed digit windows,
+Article IV research manuscript, 2026. In particular
+Sections~2 and~3 give the true physical signed phases and
+the original sieve budget.
+
+\bibitem{Gauss}
+Z. Shen, Gaussian laws for reflected digit blocks in several
+bases, Article IV research manuscript, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,584 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\title{Four digital counts in short Chen windows}
+\author{Zihao Shen}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A five-bit carry test gives an exact lattice certificate for the
+digit sum and adjacent \(11\) count on each of two reflected words.
+It yields a four-dimensional integer local limit theorem with
+the true covariance and either incoming borrow. Coupled with
+the signed four-vector comparison on the original arms, it gives
+prescribed central four-tuples on an observed block of
+\(.940\log_2N+O(1)\) bits in short physical windows.
+We also treat the singular case of a complementary borrow branch.
+Its two effective coordinates have a conditional local limit
+law with fixed physical end bits and yield a larger Chen lower
+bound. The same argument applies on fixed true repair cylinders
+when the target has a bounded number of runs.
+\end{abstract}
+
+\section{Physical words and statement}
+
+Take \(X=N\) even, \(6\mid W\) fixed and squarefree, and a strict class
+\(c_0\bmod W\) with \((c_0(N-c_0),W)=1\).
+Work in a bulk interval \(J\) of length \(\asymp H=X^{.986}\).
+Put \(u=\lceil.020\log_2X\rceil\), \(v=\lfloor.960\log_2X\rfloor\),
+and let \(T=2^u,\ P=2^v,\ m=v-u,\ K=2^m\).
+For \(x\) in the prime-coordinate interval define the two
+actual words
+\[
+ z=\lfloor x/T\rfloor\bmod K,\qquad
+ z'=\lfloor(N-x)/T\rfloor\bmod K
+     =C-\beta-z\bmod K ,
+\]
+where \(C=\lfloor N/T\rfloor\bmod K\) and
+\(\beta=\one_{\{x\bmod T>N\bmod T\}}\).
+For a word \(z\), let \(A(z)\) count its ones and \(R(z)\)
+its internal adjacent \(11\)'s. In the order used here,
+\[
+   \mathbf S(x)=(A(z),A(z'),R(z),R(z')).
+\]
+The centre is
+\(\mathbf m=(m/2,m/2,(m-1)/4,(m-1)/4)\).
+In period models, both words are always clipped to this
+same length, including at a borrow.
+
+Use the three signed forms \(\mathcal T_f\) of
+\cite[Section 1]{Switch}, at \(D=X^{.477}\).
+They have the genuine intervals \(J,N-J,N-J\), strict classes
+\(c_0,N-c_0,N-c_0\bmod W\), and the original joint
+factorable coefficients. In their usual notation the switched
+prime thresholds are \(z_0=X^{2/21}\), \(Y=X^{.310}\).
+When the prime coordinate is reflected, the angles on its
+two words are exchanged. Put \(\e(t)=\exp(2\pi i t)\).
+
+\begin{theorem}[Four exact central counts]\label{th:four}
+Suppose that the observed target word contains at least
+\(c_1m\) switches, where \(c_1>0\) is fixed.
+Then each \(\mathbf k\in\Z^4\) with
+\(\|\mathbf k-\mathbf m\|_\infty\le C_1\sqrt m\) occurs in
+\[
+                 \gg \frac{H}{\varphi(W)(\log X)^4}
+\]
+representations \(N=p+P_2\) with \(p\in J\),
+\(p\equiv c_0\bmod W\).
+The switch condition holds with a fixed \(c_1>0\) for
+all but \(O(X_0^{1-\epsilon})\) even \(N\in[X_0,2X_0]\),
+for some fixed \(\epsilon>0\).
+\end{theorem}
+
+\begin{theorem}[Two effective counts on a complementary branch]
+\label{th:comp}
+Suppose that a true lower-residue borrow strip of period
+density \(\xi\gg(\log X)^{-C_2}\) has \(C-\beta=K-1\bmod K\).
+Fix either pair of physical endpoint bits
+\((\varepsilon_0,\varepsilon_1)\) of \(z\).
+Then for each pair of integers \(k,h\) within
+\(C_1\sqrt m\) of \(m/2,(m-1)/4\), respectively,
+there are
+\[
+                 \gg \frac{\xi H}{\varphi(W)(\log X)^3}
+\]
+such Chen representations on that strip with the chosen
+endpoints and with
+\[
+ \mathbf S(p)=
+ \bigl(k,m-k,h,h+(m-1)-2k+\varepsilon_0+\varepsilon_1\bigr).
+\]
+For every sufficiently large power of two \(N\), the
+complementary branch holds for every odd prime coordinate.
+\end{theorem}
+
+\section{The exact local lattice}
+
+Read a binary word from low to high. Let an entry state
+\(s=(p,q,\beta)\) specify the two previous output bits and
+the incoming borrow. At a raw bit \(x\) and target bit \(d\)
+the reflected bit is \(y=d-x-\beta\bmod2\), with outgoing
+borrow \(\one_{\{d-x-\beta<0\}}\).
+One step contributes \((x,y,px,qy)\).
+For a block of length \(j\) the four accumulated rewards
+are denoted by \(V_s(w)\), with raw integer \(w\).
+
+\begin{lemma}[Five-bit lattice certificate]\label{lem:gate}
+For each five-bit target \(t\) whose lowest three bits are
+nonconstant, and for each of the eight entry states, the
+vectors
+\[
+       (V_s(w)-V_s(\widetilde w),\,w-\widetilde w)
+\]
+over raw word pairs with the same exact exit generate
+\(\Z^5\). The remaining eight five-bit target words fail
+this all-entry property.
+For the scalar rewards \((A,R)\) on one word, three free
+bits give the corresponding \(\Z^3\) certificate for
+either preceding bit.
+\end{lemma}
+
+\begin{proof}
+For the five-bit assertion, the following finite table
+gives the count of instances with rank five and index one
+out of the eight rows for each fixed target. The most
+significant two bits index the columns.
+\[
+\begin{array}{c|rrrr}
+ t\bmod8&00&01&10&11\\ \hline
+ 0&4&4&4&4\\
+ 1,2,3,4,5,6&8&8&8&8\\
+ 7&4&4&4&4
+\end{array}
+\]
+Here is an integer verification rule for the table, also
+implemented in the companion replay. For each of the 32
+raw words put \((V_s(w),w)\) into its exit class, with
+\(V_s\) obtained by the five bit transitions above. Subtract
+the first vector in each class from the others. Sweep the
+five columns in order. In a column use the first nonzero
+unused entry as pivot, and replace the pivot and each other
+row by the other row and their Euclidean remainder until
+the entries below the pivot vanish. These operations have
+determinant \(\pm1\). If there are five pivots, their
+absolute product is the lattice index. The table lists
+exactly the rows where all five pivots have magnitude one.
+
+For the scalar claim use \(w=0,1,2,3\), all with final bit
+zero. The differences from zero are
+\((1,p,1),(1,0,2),(2,p+1,3)\). Subtracting the first two
+rows from the third gives \((0,1,0)\), and the determinant
+has magnitude one.
+\end{proof}
+
+The rule in Lemma~\ref{lem:gate} uses the raw additive
+coordinate. For a complete block the norm deficit of a
+transfer at phase \((\theta,\alpha)\) is bounded below by
+a constant times its squared distance to \(\Z^5\).
+Indeed in each same-exit class a pair with phase difference
+\(t\) costs \(\gg\|t\|_{\T}^2\) in the row sum. The finitely
+many integer generators control the distance to their
+annihilator, here the integer lattice.
+On a block starting at position \(j\) an external additive
+frequency \(\omega\) gives local frequency \(2^j\omega\).
+The deficit can be small when the score phase is zero and
+these local frequencies are near integers. For instance
+at score phase zero the normalized complete sum of
+\(\e(2^{-m-2}w)\), \(0\le w<2^m\), tends in magnitude
+to \(2\sqrt2/\pi\). The lattice assertion excludes a
+nonzero score phase from a local mixed resonance.
+
+Every switch away from the last three positions anchors
+a certified five-bit block. Selecting disjoint such blocks
+retains a fixed fraction of the switches, up to \(O(1)\).
+The all-order same-end cube criterion in \cite{Vector}
+uses this augmented lattice. Its scalar version applies
+to the three-bit test on every long consecutive free
+word, uniformly in the preceding bit and bounded terminal
+tests. Below we use the four-vector signed comparison
+of \cite[Theorem 1]{Vector}.
+
+\section{An integer local limit with moving covariance}
+
+\begin{lemma}\label{lem:llt}
+Under either incoming borrow, if the observed word has
+at least \(c_2m\) target switches for fixed \(c_2>0\),
+its four-dimensional score law has mean \(\mathbf m\)
+and covariance matrix \(\Sigma\) with all eigenvalues
+\(\asymp m\). Uniformly for integer \(\mathbf k\),
+\[
+ \Pr(\mathbf S=\mathbf k)=
+ \frac{\exp(-(\mathbf k-\mathbf m)^{\!T}
+                      \Sigma^{-1}(\mathbf k-\mathbf m)/2)}
+      {(2\pi)^2\sqrt{\det\Sigma}}+O(m^{-5/2}).
+\]
+For the scalar pair \((A,R)\) the same statement has
+dimension two and error \(O(m^{-3/2})\).
+The scalar conclusion holds conditional on any fixed
+number of specified raw bits, with the true conditional
+mean and covariance.
+\end{lemma}
+
+\begin{proof}
+The raw word is uniform. For each incoming borrow the
+reflected word is also uniform by an affine permutation.
+This gives all four stated means. We give a uniform
+analytic expansion that permits a moving target.
+In a two-step block the raw choices
+\(x_0=1-d_0,\ x_1=0\) send every prior state to the
+same state. This follows because the first choice makes
+the new borrow \(1-d_0\) independently of the incoming
+borrow, and the second choice writes a common pair of bits.
+Consequently the stochastic two-step operator at zero
+has a common mass at least \(1/4\) in its rows.
+It contracts the one-norm of every zero-sum complex
+row vector by at least a factor \(3/4\).
+
+For each two-step tilted matrix \(B_i(\zeta)\), with
+complex score variable \(\zeta\), propagate the normalized
+row \(q_i(\zeta)\) by
+\[
+ Z_i(\zeta)=q_i(\zeta)B_i(\zeta)\mathbf1,\qquad
+ q_{i+1}(\zeta)=q_i(\zeta)B_i(\zeta)/Z_i(\zeta).
+\]
+All two-step rewards are bounded.
+The matrices differ from their stochastic values by
+\(O(\|\zeta\|)\) on a fixed polydisk.
+Subtract the corresponding zero-tilt recursion.
+The difference is the old zero-sum difference
+propagated by \(B_i(0)\), plus \(O(\|\zeta\|)\),
+as long as \(q_i(\zeta)\) has bounded one-norm.
+Induction using the contraction makes
+\(q_i(\zeta)-q_i(0)=O(\|\zeta\|)\) on a sufficiently
+small fixed polydisk, uniformly in the target and \(i\).
+Thus \(Z_i=1+O(\|\zeta\|)\).
+The possible last one-step factor obeys the same bound.
+Summing \(\log Z_i\) gives an analytic log moment-generating
+function of size \(O(m)\) in that polydisk.
+Its mean and covariance are the exact derivatives at zero.
+Cauchy's estimates give a cubic Taylor remainder
+\(O(m\|\zeta\|^3)\).
+
+The certificate and disjoint packing give the modulus
+bound \(\exp(-c m\|\theta\|^2)\) on the score torus,
+where the norm is distance to its integer point.
+At zero this bound implies the lower eigenvalue bound
+by twice differentiating the modulus. The analytic
+estimate gives the upper bound.
+Fourier inversion now uses the Gaussian expansion on
+\(\|\theta\|\le m^{-1/2}\log m\). The rest has
+exponentially small mass in \((\log m)^2\).
+The integrated cubic error in dimension \(d\) is
+\(O(m^{-(d+1)/2})\). This proves the formula for \(d=4\).
+
+For the scalar pair one free bit already resets the
+previous bit, and the three-bit determinant gives the
+same Fourier decay. Conditioning a fixed number of
+raw bits removes at most a fixed number of disjoint
+test blocks and introduces only a fixed number of
+noncontracting blocks in the tilted recursion.
+Their row norms at zero are at most one.
+The analytic induction therefore still has bounded
+constants and \(O(m)\) derivatives.
+This proves the conditional formula for \(d=2\).
+\end{proof}
+
+In the physical period the incoming borrow is chosen
+by the true lower-residue strip, independently of the
+uniform raw word. Thus the four-dimensional formula is
+the corresponding mixture of its two conditional laws.
+They have the same centre and comparable covariances.
+The central point mass is \(\asymp m^{-2}\), uniformly
+in the true mixture, even when one strip is empty.
+
+\section{Passing the two types of model to Chen's sieve}
+
+For a fixed point \(\mathbf k\), let \(M\) be a product
+of a true entering-borrow test, a first raw-bit test,
+and a true terminal state test, with any tests omitted.
+In particular fixing only the terminal raw bit can be
+implemented by summing the finitely many allowed terminal
+states. The signed distribution theorem
+\cite[Theorem 1]{Vector} gives
+\[
+ \mathcal T_f\bigl(M\,\one_{\{\mathbf S=\mathbf k\}}
+                              -\mu_{\mathbf k,M}\bigr)
+  = O(HX^{-\eta}),\qquad
+ \mu_{\mathbf k,M}=\E_{x\bmod P} M\,\one_{\{\mathbf S=\mathbf k\}}
+\]
+on every original arm. It retains the two true
+ordered product cutoffs and the original factorability,
+and is uniform in \(\mathbf k\).
+It includes the comparison close to the two-dimensional
+resonance torus, where the argument selects an internal
+upper digit cut and keeps its actual terminal state.
+Whenever \(\mu_{\mathbf k,M}\) is bounded below by a
+fixed inverse power of \(\log X\), the genuine positive
+Chen bracket gives a lower bound of order
+\(H\mu_{\mathbf k,M}/(\varphi(W)(\log X)^2)\).
+
+Applying this input with \(M=1\) and
+Lemma~\ref{lem:llt} proves the first assertion of
+Theorem~\ref{th:four}. Over any dyadic range the two
+integer cuts take only a fixed number of values.
+In each complete period of the even targets, the
+observed bits are independent fair bits.
+The certified five-bit blocks have probability \(3/4\)
+in a disjoint block partition. A binomial large deviation
+bound gives a power-small exceptional fraction for
+the required global switch condition. Since
+\(2^v\ll X_0^{.960}\), the two incomplete periods
+at the range endpoints also give a power-small
+fraction. This proves the density-one assertion.
+
+\begin{corollary}[Anisotropic central sites]\label{cor:slow}
+Suppose the number \(j_N\) of switches of the observed
+target word tends to infinity. In place of the central
+four-dimensional box in Theorem~\ref{th:four}, require
+that the site be central on the two scales
+\(\sqrt m\) for \(A(z),R(z)\), and \(\sqrt{j_N}\) for
+\[
+  D_1=A(z)+A(z')-m,\qquad
+  D_2=R(z')-R(z)+2A(z)-(m-1).
+\]
+The centres of the latter coordinates are \(0,1\).
+Each such integer site occurs in true Chen representations
+with count
+\[
+                    \gg \frac{H}{\varphi(W)(\log X)^3 j_N}.
+\]
+\end{corollary}
+
+\begin{proof}
+The anisotropic local limit \cite[Theorem 1]{Aniso}
+applies to the true mixture of the incoming borrows.
+The coordinate change is affine unimodular and the
+site mass on the indicated scales is \(\asymp (m j_N)^{-1}\).
+The signed comparison above and the same Chen bracket
+give the result.
+\end{proof}
+
+\paragraph{One-leg point selectors with actual finite bit gates.}
+Consider the scalar pair \((A(z),R(z))\) with an arbitrary
+fixed set of a bounded number of prescribed actual raw bits.
+Multiply by the indicator of one true lower borrow strip,
+of density bounded below.
+This permits the additional internal masks used below.
+The bit indicators and the lower-interval indicator
+have normalized Fourier one-norm \(O(\log X)\) apiece.
+Thus the off-origin scalar bound from the three-bit gate
+and the fixed-cut arithmetic in \cite[Theorem 1]{Switch}
+persists after imposing all
+these physical masks, using its uniform external twist.
+Indeed the scalar phase \((\lambda,0,\eta,0)\) stays off the
+resonance torus of \cite[Theorem 2]{Vector} away from zero.
+For the origin box include the bit tests in the small-angle
+one-norm of \cite[Lemma 4]{Small} and use the literal
+half-open strip lift of \cite[Theorem 2]{Parity}.
+A fixed bit test on the scalar word has one-norm
+\(O(\log(2K))\). After the Fej\'er completion of degree
+\(\lfloor KX^\epsilon\rfloor<P\) the exact zero mode is
+unchanged, and every retained nonzero physical frequency
+lies in the wave band of \cite[Proposition 2.1]{Waves}.
+The physical step has \(O(K)\) jumps, which gives a
+power-small smoothing error in the short interval divisor
+moment estimate of \cite[Theorem 2]{Parity}.
+This gives the exact comparison with the gated period
+mean at every scalar angle. The high-angle model mean
+is small by the scalar conditional Fourier estimate.
+The gated mass of each central point is \(\asymp 1/m\)
+by Lemma~\ref{lem:llt}, since the bit gates and the
+lower strip together have constant model mass.
+Reflection of the scalar phase to a switch reads the
+actual \(N-n\) coordinate. This is the opposite one-leg
+reading of the same fixed-cut proof.
+The positive Chen bracket therefore gives
+\(\gg H/(\varphi(W)(\log X)^3)\) for each such point
+and each chosen true gate.
+
+On the complementary branch \(z'=K-1-z\).
+Bitwise complementation gives the exact identities
+\[
+ A(z')=m-A(z),\qquad
+ R(z')-R(z)=(m-1)-2A(z)+\varepsilon_0+\varepsilon_1.
+\]
+Under the two fixed raw endpoint tests the scalar
+conditional model is uniform on the remaining bits.
+Lemma~\ref{lem:llt} therefore gives
+\(\mu_{\mathbf k,M}\asymp \xi/m\) in the
+four-vector comparison, with the indicated site and
+physical entrance and terminal masks.
+This proves Theorem~\ref{th:comp} at the stated
+inverse-logarithmic strip density.
+For \(N\) a power of two in the stated range the
+target word and the target lower part are both zero.
+The actual lower residue of an odd prime is positive,
+so the borrow is one on every physical point.
+
+\begin{corollary}[A growing repair on the wrong borrow strip]
+\label{cor:wrong}
+Let the target word be constant \(t\in\{0,1\}\) and take
+the true incoming borrow \(t\) on a strip of density
+\(\xi\gg(\log X)^{-C_2}\). Fix a repair position
+\(0\le j\le C_3\log\log X\), the next raw bit \(w\),
+and the last raw bit \(z_*\).
+For any central scalar pair \(k,h\), the four-score
+site determined by \(A(z)=k,R(z)=h\) and
+\[
+  D_1=(2t-1)(j-1),\qquad
+  D_2=D_1+\one_{\{w=t\}}+z_*
+\]
+occurs with these actual repair data in
+\(\gg \xi 2^{-j}H/(\varphi(W)(\log X)^3)\)
+representations.
+\end{corollary}
+
+\begin{proof}
+For an unstable entry both tracks agree until repair.
+Their first \(j\) bits are \(t\), and the next bit on
+both tracks is \(1-t\). Thereafter they complement each
+other. This gives \(D_1=(2t-1)(j-1)\). The two-track
+pair count in the complementary segment is determined
+by its first and last raw bits and the first-track sum.
+Adding the edge leaving the repair gives the displayed
+\(D_2\). No repair gives \(D_1=(2t-1)m\), and every
+other repair has a distinct \(D_1\).
+Thus specifying the site on the wrong borrow strip
+and specifying \(z_*\) by the terminal test forces
+both the repair position and \(w\) exactly.
+The probability of the prescribed prefix and two
+extra bits is \(2^{-j-3}\) within that strip.
+The remaining scalar law is a fair word of length
+\(m-j-1\) with two fixed endpoints plus a deterministic
+correction \(O(j+1)\). Its central mass is
+\(\asymp 1/m\) by Lemma~\ref{lem:llt}, since
+\(j=O(\log\log X)\).
+The joint model mass has the required inverse-logarithmic
+lower bound, and the signed comparison applies.
+\end{proof}
+
+Both constant-word branches have positive physical
+density along explicit even targets. For \(q\ge1\) take
+\[
+                      N=2^{50q+1}\pm 2^q.
+\]
+For large \(q\) the actual lower cut is \(u=q+1\) and
+the upper cut is \(v=48q\).
+The sign \(+\) gives the zero target word and the sign
+\(-\) the all-one word. In both cases \(N\bmod2^u=2^q\).
+Thus the two true lower strips each have density
+\(1/2+O(2^{-u})\).
+
+The ranks depend on the physical endpoint data.
+On the stable branch with free endpoints, \(D_1=0\)
+and \(D_2\) is the sum of the two endpoint bits.
+The affine rank is three, with two variances of order
+\(m\), one of order one, and one exactly zero.
+Fixing the endpoints leaves rank two.
+For the wrong borrow with free endpoints and free repair,
+both slow directions have variances of order one
+after allowing for the two fast coordinates.
+Indeed the repair length has geometric tails, and the
+cells with \(j=0,1\) and fixed next and last bits
+have fixed positive probabilities. Their slow marks
+span two affine dimensions, while their conditional
+fast means differ by \(O(1)\). The conditional fast
+covariance is of order \(m\) by Lemma~\ref{lem:llt}.
+The law of total variance then gives the lower bound
+\(c(m\|\lambda\|^2+\|\nu\|^2)\) for fast and slow
+linear coefficients \(\lambda,\nu\). The upper bound
+follows from the geometric tails and the one-word
+variance bound. Thus the unmasked wrong branch has
+rank four but its two slow eigenvalues are bounded.
+
+\begin{corollary}[Bounded true repairs]\label{cor:repair}
+Suppose the observed target has a bounded number of runs.
+On a true lower borrow strip of density bounded below,
+fix a literal carry record by forcing a repair at the
+first bit of each run that enters with the wrong borrow,
+and fix the first and last bits of each remaining
+complementary piece.
+Every compatible specification of those bits and every
+central scalar pair gives a four-tuple occurring on that
+record in \(\gg H/(\varphi(W)(\log X)^3)\) Chen representations.
+The two other counts are determined by the identities
+that \(A(z)+A(z')\) and \(R(z')-R(z)+2A(z)\) are constant
+on that record.
+\end{corollary}
+
+\begin{proof}
+Each repair fixes one raw bit and its reflected bit.
+All remaining pieces are exactly complementary and
+their endpoints have been fixed.
+The digit-sum identities on these pieces give the first
+constant. The adjacent-count identity on each piece gives
+the second, since every edge at a seam or a repair bit
+has both of its bits fixed. The total number of fixed
+positions is bounded.
+At least one of the two true lower strips has density
+at least \(1/2\), so there is always an admissible record
+of constant period density. The proved one-leg point
+selector result on each chosen record supplies the lower bound.
+\end{proof}
+
+\paragraph{Exact phase obstruction.}
+On a stable complementary block, away from boundary
+factors the effective angles are
+\(\theta_1-\theta_2-2\theta_4\) and \(\theta_3+\theta_4\).
+If both vanish modulo one, the remaining phase depends
+only on the prescribed endpoints and constant terms.
+Thus the singular law has a true two-dimensional
+continuous resonant subtorus. An all-target four-dimensional
+central lower bound at every lattice site is precluded
+already by these even power-of-two targets.
+The full-rank conditional theorem and the
+compatible two-coordinate law address different target
+geometries. The digit-sum local limit theorem along primes of
+Drmota, Mauduit and Rivat~\cite{DMR} and the multiple
+digit counts of Martin, Mauduit and Rivat~\cite{MMR}
+are prime-coordinate results. Here the complete law is
+for the true simultaneous reflection, and the arithmetic
+uses both genuine ordered switched forms.
+
+Menon~\cite[Theorems 1.4 and 1.8]{Menon} proves
+power-saving Gowers uniformity relative to the primes
+for a digit sum in a fixed class modulo a fixed \(k\)
+with \((k,q-1)=1\). The linear-system conclusion requires
+pairwise linearly independent homogeneous coefficient
+vectors. For each fixed \(N\), the two forms \(x,N-x\)
+have proportional coefficient vectors.
+His Theorem 1.7 also permits a small positive proportion
+of prescribed digits with the fixed-modulus condition.
+The sites here prescribe exact integer counts on the
+observed two words. The arithmetic comparison is on
+the fixed-target Chen sieve and its switched products.
+
+\begin{thebibliography}{10}
+\bibitem{Switch} Z. Shen, \emph{Local Chen switches for
+exact reflected binary word counts}, Article IV research
+record, v290, 2026.
+\path{v290_local_switches_for_exact_reflected_counts.tex}.
+\bibitem{Vector} Z. Shen, \emph{A reflected four-score law
+on the full Chen sieve}, companion Article IV research
+record, v291, 2026.
+\path{v291_four_vector_resonance_and_chen_transfer.tex}.
+\bibitem{Aniso} Z. Shen, \emph{Anisotropic local limits for
+reflected binary counts}, companion Article IV research
+record, v291, 2026.
+\path{v291_reflected_vector_model_local_limits.tex}.
+\bibitem{Waves} Z. Shen, \emph{Chen representations with
+prescribed digit windows}, Article IV research record,
+v285, 2026. \path{chen_representations_with_digit_windows.tex}.
+\bibitem{Small} Z. Shen, \emph{Exact counts and shrinking
+windows for digital statistics in Chen representations},
+Article IV research record, v288, 2026.
+\path{v288_exact_and_shrinking_digit_statistics_in_chen_sieve.tex}.
+\bibitem{Parity} Z. Shen, \emph{Sparse-target parity and
+exact counts in Chen's sieve}, Article IV research record,
+v289, 2026. \path{v289_sparse_parity_and_exact_binary_chen.tex}.
+\bibitem{DMR} M. Drmota, C. Mauduit and J. Rivat,
+Primes with an average sum of digits,
+\emph{Compos. Math.} 145 (2009), 271--292.
+\href{https://doi.org/10.1112/S0010437X08003898}{DOI}.
+\bibitem{MMR} B. Martin, C. Mauduit and J. Rivat,
+Nombres premiers avec contraintes digitales multiples,
+\emph{Bull. Soc. Math. France} 147 (2019), 259--287.
+\href{https://doi.org/10.24033/bsmf.2781}{DOI}.
+\bibitem{Menon} S. Menon, \emph{Gowers uniformity of primes
+with sum-of-digits restrictions}, 2026.
+\href{https://arxiv.org/abs/2611.37382}{arXiv:2611.37382}.
+\end{thebibliography}
+\end{document}

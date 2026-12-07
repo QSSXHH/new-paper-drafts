@@ -1,0 +1,483 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\BL}{d_{\rm BL}}
+\newcommand{\one}{\mathbf 1}
+\title{Gaussian laws for reflected synchronizing automata}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We sum bounded outputs of synchronizing finite automata reading digits of
+translated or reflected integers in moving windows. The automata may read
+in either direction. The law in the joint periodic integer model is
+asymptotically Gaussian, with the exact covariance within each
+multiplicative dependence class of bases and independent Gaussian blocks
+between classes. A finite test using two paths with common cut states
+characterizes vanishing normalized variance, even for a moving
+reflection target. A non-synchronizing example gives a non-Gaussian
+mixture despite a contracting transition matrix on each separate track.
+\end{abstract}
+
+\section{The integer model}
+
+For base \(q\) the \(j\)-th digit of any integer \(x\) means
+\(\lfloor x/q^j\rfloor\bmod q\), with values in \(0,\ldots,q-1\).
+A complete deterministic transducer assigns a next state to each
+state and input digit. It is synchronizing if some finite input word
+sends every starting state to one state.
+At position \(j\) we allow a deterministic edge reward of
+absolute value at most one. This includes state occupancies by
+taking a reward on the incoming or outgoing state. The reward may
+depend on the position and the prescribed target.
+
+Fix finitely many bases \(q_i\ge2\) and such transducers, allowing
+repetitions. Track \(i\) reads the first \(m_i\) digits of
+\(\epsilon_i x+A_i\), for a sign \(\epsilon_i\in\{1,-1\}\) and an
+integer \(A_i\). It reads these digits either low to high or high
+to low from a prescribed state. Denote its reward at position \(j\)
+by \(Y_{ij}\). On each track we test a window
+\(I_i=[u_i,v_i)\subset[0,m_i)\) of length \(L_i\), and set
+\[
+ S_i=L_i^{-1/2}\sum_{j\in I_i}(Y_{ij}-\EE Y_{ij}),\qquad
+ x\text{ uniform modulo }\operatorname{lcm}_i q_i^{m_i}.
+\]
+The high end of the read word can therefore differ from the high end
+of the tested window. Partition the bases by multiplicative
+dependence, so \(q,r\) are in the same class if some positive powers
+of \(q\) and \(r\) coincide. Write \(\Gamma\) for \(\Cov(S)\) within
+each class, with zero entries between distinct classes.
+
+\begin{theorem}\label{thm:all}
+As \(\min_i L_i\to\infty\), the law of \(S\) has bounded-Lipschitz
+distance \(o(1)\) to the centered Gaussian of covariance \(\Gamma\),
+and the expectations of every fixed polynomial differ by \(o(1)\).
+Both statements are uniform in the offsets, signs, starting states,
+reading directions, rewards, lengths and window depths. Here the
+transducers and bases form a fixed finite family. The Gaussian
+may be singular.
+\end{theorem}
+
+Heuberger, Kropf and Wagner give a Gaussian and a cycle criterion for
+the stationary final component of a single transducer under independent
+uniform native input \cite[Theorem~3.1 and Corollary~3.7]{HKW}.
+Sobolewski and Spiegelhofer give a local estimate for the difference
+of the binary \(11\)-counts of \(n+t\) and \(n\), governed by the
+number of \(01\) occurrences of \(t\) \cite[Theorem~2.1]{SS}.
+For moving windows the coupled state process need not have a
+stationary transition matrix. The covariance here is the one from
+the actual two-sided cut records.
+
+\section{A common root base}
+
+Within one class there is an integer \(b\ge2\) with \(q_i=b^{h_i}\)
+for each \(i\). The raw base-\(b\) alphabet is independent and
+uniform up to the highest read position. Put reward \(Y_{ij}\) at
+the raw position \(t=h_i(j+1)-1\), and denote it there by \(Y_{it}\).
+Set rewards to zero off the track's native positions. This placement
+also applies to a high-to-low reader. More generally we use deterministic
+weights \(w_{it}\), with \(\sum_t w_{it}^2\le1\), in the centered sum.
+Let \(e=\max_{i,t}|w_{it}|\).
+
+\begin{theorem}\label{thm:root}
+For a single class with arbitrary such weights, the distance to the
+centered Gaussian of the exact full covariance is
+\[
+ O\bigl((e^2\log(2/e))^{1/8}\bigr).
+\]
+If every transducer reads low to high, it is \(O(e^{1/4})\).
+All fixed moments of the centered vector are uniformly bounded.
+\end{theorem}
+
+With \(U_k\) the raw digit, \(a_{ik}\) the offset digit, and
+initial carry \(c_{i0}=0\), the transformed raw digit and carry are
+\begin{equation}\label{eq:carry}
+ D_{ik}=(a_{ik}+\epsilon_i U_k+c_{ik})\bmod b,\qquad
+ c_{i,k+1}=\left\lfloor (a_{ik}+\epsilon_i U_k+c_{ik})/b\right\rfloor .
+\end{equation}
+The carry belongs to \(\{0,\epsilon_i\}\). For a fixed offset
+digit and two distinct incoming carries, exactly one raw digit
+keeps the outgoing carries distinct. Equal incoming carries
+stay equal under shared raw input.
+Conditional on any incoming carry, a fresh raw word of length
+\(h_i\) maps bijectively to the native symbol by \eqref{eq:carry}.
+Over its full read word each transformed track thus has an
+independent uniform string of native symbols. These are marginal
+statements for each track. Several tracks can share the raw digits.
+
+\subsection{Localization for either direction}
+
+For every \(R\ge1\) each reward has an approximant \(Y_{it}^{(R)}\)
+depending only on raw digits within \(C R\) of \(t\). Its reward
+bound is one and
+\begin{equation}\label{eq:approx}
+   \PP(Y_{it}^{(R)}\ne Y_{it})\le C\exp(-cR).
+\end{equation}
+To construct it, use \(R\) previous native symbols in the reading
+direction, starting from a fixed state. If the read word starts
+within this range, take its true initial state instead. Compute the
+symbols required by this prescription with the exact offset and a
+provisional carry, initialized \(R\) raw digits below the lowest
+symbol needed. If this reaches the bottom of the word, use the
+exact initial carry. A provisional carry disagrees at the first
+needed digit with probability at most \(b^{-R}\). Among \(R\)
+true independent uniform native symbols, the probability of
+missing the fixed reset word in all disjoint trials is exponentially
+small. When the carry is correct and a reset occurs, the output
+is exact. This proves \eqref{eq:approx} uniformly in the target
+and the distance to either end.
+
+Let \(p\ge2\) be fixed. Center all rewards and their approximants.
+By \eqref{eq:approx}, the \(L^p\) norm of the difference of
+successive approximants is \(O_p(\exp(-c_pR))\).
+The difference at \(t\) depends on a raw interval of length \(O(R)\).
+Partition positions modulo an integer larger than twice that
+length. Within a residue class these differences are independent.
+The moment inequality for sums of independent centered variables
+in one class follows, for even \(p\), by expanding the moment and
+retaining terms where each index occurs twice or more. In
+particular the \(L^p\) norm is at most a constant times the
+square root of the sum of the squared \(L^p\) norms. Sum over the
+classes and then over \(R\), using Cauchy--Schwarz for the \(O(R)\)
+classes. This gives, for arbitrary weights,
+\begin{align}
+ \left\|\sum_t w_{it}(Y_{it}-\EE Y_{it})\right\|_p
+     &\ll_p \|w_i\|_2, \label{eq:p}\\
+ \left\|\sum_t w_{it}\bigl(Y_{it}-Y^{(R)}_{it}
+                    -\EE(Y_{it}-Y^{(R)}_{it})\bigr)\right\|_p
+     &\ll_p \exp(-c_p'R)\|w_i\|_2 . \label{eq:tailp}
+\end{align}
+The estimates hold when the weights are restricted to any subset.
+They also give the bound in \eqref{eq:p} for the approximants.
+
+For the Gaussian comparison divide the raw positions into cells of
+length \(h\gg R\), and drop strips of width \(C' R\) at their
+boundaries. A phase of this deterministic grid loses at most
+\(O(R/h)\) in the sum of squared weights on all tracks, by averaging
+over the \(h\) phases. The retained approximant sums are independent
+between cells. Equations \eqref{eq:p}--\eqref{eq:tailp} bound the
+\(L^2\) error from truncation and removal by
+\(O(\exp(-cR)+\sqrt{R/h})\).
+The sum of third moments of their centered cell vectors is
+\(O(\sqrt h\,e)\), again by \eqref{eq:p}, since a cell contains
+at most \(h\) weights on each track. Gaussian vectors of the same
+cell covariances have the same bound. Smoothing a bounded
+Lipschitz test at scale \(\eta\) and replacing the independent cells
+by these Gaussians costs \(O(\eta+\eta^{-2}\sqrt h\,e)\).
+The Gaussian with the retained covariance and the Gaussian with
+the full covariance can be coupled using the joint covariance of
+the retained and full random vectors. Their \(L^2\) difference is
+then the same as that of those vectors. This includes singular
+covariances. Taking \(R\asymp\log(2/e)\) with a sufficiently large
+constant, \(h\asymp R^{3/4}e^{-1/2}\), and
+\(\eta=(Re^2)^{1/8}\) proves the first bound.
+
+\subsection{Forward readers and conditional covariances}
+
+For low-to-high readers we can couple all states by a single
+prescribed raw word. The joint state \(X_t\) includes all carries,
+transducer states and partial native symbols at time \(t\).
+Completed tracks leave the state.
+For track \(i\), first choose a raw digit that makes its two
+possible carries coalesce. Advance to its next native boundary
+in at most \(h_i-1\) further digits. The partial symbols have
+then been discarded in that track. By the native-symbol
+bijection, prescribe the raw input that spells its reset word
+of length \(l_i\). This merges all of its states and does not
+split any track already merged. Repeat for all tracks. The
+total number of needed raw digits is at most
+\(\sum_i h_i(1+l_i)\). Padding to that length yields an event
+of fixed positive probability on which every joint starting state
+coalesces. Tracks ending inside this block can be skipped.
+In every block we can choose this word for the local target and
+phase. The resulting total variation bound for
+transition rows from time \(t\) to time \(v\) is
+\(C\theta^{v-t}\), for fixed \(0<\theta<1\).
+
+Define \(g_{it}(s)\) to be the conditional expected remaining
+weighted output from state \(s\) at time \(t\). Then
+\[
+ \operatorname{osc}g_{it}\ll B_{it},\qquad
+                  B_{it}=\sum_{v\ge t}\theta^{v-t}|w_{iv}|.
+\]
+The centered output is the sum of the martingale differences
+\(w_{it}Y_{it}+g_{i,t+1}(X_{t+1})-g_{it}(X_t)\).
+Each is bounded by \(C B_{it}\). The conditional covariance
+entry of a difference at \(t\), as a function of \(X_t\), is
+bounded by \(C B_{it}B_{jt}\) for tracks \(i,j\). In a cell
+starting at \(u\), the conditional covariance of the entire cell
+therefore differs from its unconditional covariance by at most
+\[
+ C\sum_{t\text{ in cell}}\theta^{t-u}B_{it}B_{jt}.
+\]
+Orthogonality of martingale differences gives the sum over
+times, and the transition row bound gives \(\theta^{t-u}\).
+Average the phases of a grid with cell length \(h\). A fixed
+position has average factor \(O(1/h)\). The first truncated
+cell starts at the deterministic initial state and has zero
+covariance error. Since \(\sum_t B_{it}^2\ll1\), one phase
+gives total covariance error \(O(h^{-1})\) for all entries.
+Conditional third moments summed over cells are
+\(O(\sqrt h\,e)\) by the bounded-increment martingale
+inequality and \(\max_t B_{it}\ll e\).
+Replace one cell at a time by an independent Gaussian of its
+unconditional covariance, keeping earlier actual cells and
+later Gaussian cells. Taylor expansion after smoothing gives
+\(O(\eta+\eta^{-1}h^{-1}+\eta^{-2}\sqrt h\,e)\).
+With \(h\asymp e^{-1/2}\) and \(\eta=e^{1/4}\) this is the
+second bound in Theorem~\ref{thm:root}.
+
+\section{Between distinct root bases}
+
+We use the following consequence of the fixed-form \(p\)-adic
+subspace theorem \cite{Schlickewei}. For a rational \(v=a/b\)
+in lowest terms, let \(H(v)=\max(|a|,|b|)\).
+
+\begin{lemma}\label{lem:unit}
+Fix a finite prime set and a number \(m\) of terms. In a minimal
+zero sum \(\sum_i a_i u_i=0\) of rational \(S\)-units \(u_i\)
+with rational coefficients \(H(a_i)\le R\), all ratios \(u_i/u_j\)
+have height at most \(C R^C\). Minimality means that no nonempty
+proper subsum vanishes.
+\end{lemma}
+
+\begin{proof}
+For \(m=2\) the assertion follows from the two coefficients.
+Scale \((a_iu_i)_i\) to a primitive integer vector \(y\).
+Its coordinate products over the finite places in \(S\) and
+infinity are bounded by \(R^{m+1}\), by clearing coefficient
+denominators first and then the \(S\)-unit denominators.
+On \(\sum_i y_i=0\) omit a largest coordinate form at each
+place. The remaining forms are independent, with finitely
+many choices, on the primitive vector \((y_1,\ldots,y_{m-1})\).
+The product bound is \(R^{m(m+1)}/H(y)\), where
+\(H(y)=\max_i|y_i|\) differs from the height of this shorter
+vector by at most a factor \(m-1\).
+If this height is at most \(R^{2m(m+1)}\), the result follows.
+Otherwise the subspace theorem gives a finite set of additional
+relations \(\sum_i c_i y_i=0\), with coefficients fixed and
+not all equal. Cancel one term using the original sum. A minimal
+subsum of the resulting shorter relation gives, by induction, a
+pair with height ratio \(\ll R^C\). Merge that pair in the
+original relation into \((a_i+a_j u_j/u_i)u_i\).
+Its coefficient is nonzero of height \(\ll R^C\) and the
+new relation is minimal. Induction again gives all ratios.
+\end{proof}
+
+For multiplicatively independent \(q,r\) the two prime
+valuation vectors are non-proportional, and hence
+\(\log H(q^{-n}r^{v})\gg n+v\) for \(n,v\ge1\).
+In a minimal sum of harmonics \(k_i/q_i^{j_i}\) of numerator
+bound \(R\), the presence of two distinct classes thus forces
+every exponent in that sum to be \(O(\log R)\).
+
+Fix a total moment order \(m\). On track \(i\), restart the
+transducer \(s_i=O_m(\log L_i)\) native symbols upstream of
+each tested output in its own reading direction, or at the
+true start if nearer. This time compute all these digits
+exactly. The normalized error is \(o(1)\) in \(L^m\)
+by the marginal reset probability and the triangle inequality.
+Each restarted reward is a bounded step function in a period
+\(P=q_i^n\), with at most \(q_i^{s_i+1}\) jumps.
+Here \(n\ge j+1\) for an observation at native position \(j\).
+Convolve that circle function with the Fej\'er kernel of degree
+\(R_i=\lfloor L_i^B\rfloor\). The mean absolute error on the
+periodic grid is
+\[
+ O\!\left(q_i^{s_i+1}(\log(2R_i)/R_i+1/P)\right).
+\]
+Indeed the shift of a bounded step function can change its
+value only near a jump, and the Fej\'er kernel has first
+absolute moment \(O(\log(2R_i)/R_i)\).
+Take \(B\) sufficiently large and discard positions
+\(j+1\le C_m\log(2R_i)\). These discarded terms cost
+\(O_m(\log(2L_i)/\sqrt{L_i})\) on that track. The discrete error
+then gives the requisite \(o(1)\) in \(L^m\).
+Centering by the true means changes the error by at most a
+constant factor. Theorem~\ref{thm:root} and H\"older's
+inequality justify these replacements in the mixed moments.
+
+In the Fourier expansion a term has frequency equal to a
+sum of at most \(m\) harmonics. Absolute values are less
+than one after the shallow cutoff. The full period average
+retains exactly the zero frequencies. Partition one of these
+zero sums into minimal subsums. If a minimal subsum used two
+classes, its exponents would be bounded by \(C_m'\log(2R)\),
+where \(R\) is the largest of the frequency degrees \(R_i\)
+in that subsum. Its term from a track with this largest \(R_i\)
+contradicts that track's cutoff. Thus the surviving terms are
+exactly those that survive separately by class. Their coefficients
+and phases already multiply by class. The mixed moments factor.
+The common-root result gives the exact limiting covariance
+within classes and uniform higher moments. On any subsequence
+where these covariance matrices converge, the mixed moments
+therefore identify the limit as the corresponding Gaussian.
+Gaussian moment determinacy and tightness prove Theorem~\ref{thm:all}.
+
+\section{Finite cut records and variance}
+
+Consider one class, one weighted real combination of its rewards,
+and write \(F=\sum_t F_t\), with \(|F_t|\le W_t\).
+The coefficients in a fixed linear combination of the normalized
+scores have \(\sum_t W_t^2=O(1)\). Use
+\(h_0=\operatorname{lcm}_i h_i\) and align all cuts at multiples
+of \(h_0\), extending the raw word if necessary by unused
+digits. A cut record contains each carry and the transducer
+state there in its own reading direction, on tracks whose read
+word straddles the cut. Deterministic starts are known. The
+outermost boundaries need only their prescribed initial
+information.
+
+Replace raw digit \(t\) by an independent copy, leaving all
+other raw digits fixed. If \(t\) lies in the \(h_0\)-cell numbered
+\(k\), take that cell and \(R\) neighboring cells on each side,
+clipped at the ends. Let \(B_t\) be this interval. Write \(E_R\)
+for one half the sum over \(t\) of the expected squared
+difference of the rewards in \(B_t\) between the two paths,
+restricted to equality of their cut records at both ends.
+
+\begin{theorem}\label{thm:gates}
+For fixed \(R\ge1\),
+\[
+ \frac{E_R}{2h_0(2R+1)}
+          \ \le\ \Var F\
+          \le\ E_R+C\exp(-cR)\sum_t W_t^2 .
+\]
+Along a sequence with bounded squared weight budget,
+vanishing variance is equivalent to \(E_R\to0\) for every fixed
+\(R\). A strictly positive lower limit of the variance is
+equivalent to a strictly positive lower limit for some fixed
+\(E_R\).
+\end{theorem}
+
+\begin{proof}
+Equal cut records make the two paths agree outside the interval
+\(B_t\). To see this, first reconstruct the transformed words
+using the low-to-high carry pass. Then apply each transducer from
+its own incoming boundary. With any fixed partition, conditioning
+on all cut records leaves independent uniform raw words in the
+admissible fibres of the cells. In fact the compatibility
+conditions consist of just the carry transitions and transducer
+transitions between fixed records, all evaluated separately
+inside each cell. This argument also works for different reading
+directions.
+
+Group the intervals \(B_t\) by the residue of \(t\) modulo
+\(h_0\) and the residue of \(k\) modulo \(2R+1\). For a single
+group these intervals are disjoint. Condition on their cut
+records and the raw digits outside the intervals. The conditional
+variance of the total is a sum of conditional cell variances.
+The conditional law in each cell depends only on its own cut
+records. For a cell with both paths in the same fibre, the square
+of the output difference is at most twice the sum of their squared
+deviations from the conditional mean. Both paths have the same
+marginal law. After the factor \(1/2\) in \(E_R\), each group
+therefore costs at most \(2\Var F\), which proves the lower bound.
+
+For the upper bound apply the Efron--Stein inequality to the raw
+digits. On the event that the cut records agree, its replacement
+energy is exactly the corresponding term of \(E_R\).
+At any cut that is interior there is at least \(R h_0\) raw
+distance from the replaced digit. Carries in the shared
+upper suffix coalesce with exponential probability. Any
+low-to-high reader subsequently forgets by a common reset word.
+A high-to-low reader forgets on the unchanged symbols below the
+pivot. Its incoming state above the interval is already common
+when the upper carry is common. Missing a reset in either shared
+string has exponentially small probability, by the marginal
+uniform word estimate. If a reader starts within such a string,
+its prescribed initial state gives the same conclusion.
+Thus the probability of failing a required cut equality is
+\(O(\exp(-cR))\).
+Also a replacement at \(t\) changes any reward at \(u\) with
+probability \(O(\exp(-c|u-t|))\), by applying the exact local
+approximation \eqref{eq:approx} to both paths away from \(t\).
+Minkowski's inequality bounds the \(L^2\) error on gate
+failure for the whole replacement by
+\[
+ C\sum_u W_u\exp\bigl(-c'\max(R,|t-u|)\bigr).
+\]
+Squaring and summing over \(t\) gives
+\(C\exp(-c''R)\sum_u W_u^2\) by convolution on the integers.
+This proves the upper bound and both consequences.
+\end{proof}
+
+\section{Two examples}
+
+In base two take the transducer that resets its state to zero on
+digit \(0\) and toggles it on digit \(1\). Reward its new state.
+The reward is the parity of a full trailing run of ones, so
+states can differ after any fixed number of identical input digits.
+Read \(x\) on the first track. On the second feed the digitwise
+complement of \(N-x\) to the same transducer. Both read low to
+high. At the binary target word \(010101\) in low-to-high order,
+the two pairs of raw words
+\[
+ (000000,000100),\qquad (011101,011111)
+\]
+have a common final state within each pair for every incoming
+pair of automaton states and borrow. The output differences are
+\((1,0)\) and \((0,1)\). These statements follow by the two-state
+transition rule and ordinary subtraction, and the accompanying
+exact replay checks all eight initial states. For a run of such
+disjoint six-digit cells inside a common window of length \(L\),
+each cell contributes at least \(2^{-12}(a^2+b^2)/L\) to the
+conditional variance of \(aS_1+bS_2\). Indeed conditional on its
+initial state each raw word has probability \(2^{-6}\). The two
+same-end pairs contribute their squared differences divided by
+their endpoint probabilities, which are at most one.
+A positive density of these cells gives a uniformly
+positive definite covariance. By contrast, for \(N=2^K-2\)
+the complemented second input is \(x+1\bmod 2^K\).
+The two rewards coincide after the initial carry and a common
+reset, with an exponential tail for this delay. On common
+long windows the difference has vanishing normalized variance.
+
+For a non-synchronizing example use base five and \(N=2\cdot5^K\).
+On both tracks use sign states, starting at \(+1\), and flip
+only on digit \(2\). Reward the resulting sign. Read the \(K\)
+low digits of \(x\) and \(N-x\) low to high.
+Conditional on the first nonzero raw digit being \(a\), its
+counterpart in \(N-x\bmod5^K\) is \(5-a\), and all later pairs
+are \(d,4-d\). The first nonzero digit is uniform on
+\(\{1,2,3,4\}\), apart from the zero word of probability \(5^{-K}\).
+The two signs thereafter coincide if \(a\) is \(1\) or \(4\)
+and are opposite if \(a\) is \(2\) or \(3\).
+Subsequent sign transitions have correlation parameter \(3/5\).
+For a single sign sequence \(Z_t\), the bounded martingale
+differences \(Z_{t+1}-(3/5)Z_t\) have conditional variance
+\(1-(3/5)^2\). Their sum equals \((1-3/5)\sum_t Z_t+O(1)\).
+The centered \(K^{-1/2}\)-scaled pair therefore converges to
+\((G,G)\) or \((G,-G)\) with equal probabilities, with
+\(G\sim N(0,4)\) independent of the choice. Each individual
+transition law contracts, while the joint limit has dependent
+coordinates and zero cross covariance.
+
+\begin{thebibliography}{9}
+\bibitem{HKW}
+C. Heuberger, S. Kropf and S. Wagner, Variances and covariances
+in the central limit theorem for the output of a transducer,
+\emph{European J. Combin.} 49 (2015), 167--187.
+\href{https://doi.org/10.1016/j.ejc.2015.03.004}{DOI}.
+\bibitem{SS}
+B. Sobolewski and L. Spiegelhofer, Block occurrences in the
+binary expansion, \emph{Int. J. Number Theory} 21 (2025), 391--414.
+\href{https://doi.org/10.1142/S1793042125500198}{DOI}.
+\bibitem{Schlickewei}
+H. P. Schlickewei, On linear forms with algebraic coefficients
+and diophantine equations, \emph{J. Number Theory} 9 (1977),
+381--392. \href{https://doi.org/10.1016/0022-314X(77)90073-7}{DOI}.
+\end{thebibliography}
+\end{document}

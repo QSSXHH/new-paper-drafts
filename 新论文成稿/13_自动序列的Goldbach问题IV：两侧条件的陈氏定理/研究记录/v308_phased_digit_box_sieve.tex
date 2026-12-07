@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\calT}{\mathcal T}
+\title{The Chen digit-box sieve with changing rational slopes}
+\author{Zihao Shen}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the three signed forms of the digit-box sieve to weights
+whose rational digit slope changes on a sparse set of boundaries.
+All slopes may have different numerators and share a fixed denominator
+prime to the base. Multiplication by that denominator gives uniform
+small-arc decay. The remaining arc centres add up exactly to a
+congruence projection. Thus the analytic comparison uses the
+ordinary mass of the actual phased box and the original two switched
+sets. We give an adaptive-record application to piecewise locked
+transducers and an example with independent digit parities on the two
+summands and a positive proportion of slope changes.
+\end{abstract}
+
+\section{Statement and analytic inputs}
+
+Write \(\e(t)=\exp(2\pi i t)\). Fix a base \(q\ge2\) and an
+integer \(M\ge1\) coprime to \(q\). Take a large even target \(N\)
+with \(q^{K-1}\le N<q^K\), and put \(L=\log N\).
+A digit box \(w\) in \([0,q^K)\) fixes \(F\) true positions
+of the ordinary integer \(x\), including position zero. Assume
+\(w\subseteq[cN,(1-c)N]\) for a fixed \(0<c<1/2\), and that its
+bottom digit \(e\) satisfies \((e(N-e),q)=1\).
+For a schedule \(\mu_j\in M^{-1}\Z/\Z\) let \(B\) be the number
+of changes between adjacent positions. Use the signed weight
+\begin{equation}\label{eq:b}
+ b(x)=\ind_w(x)\,h(x\bmod M)
+            \e\Big(\sum_{j<K}\mu_j q^j x_j\Big),
+ \qquad |h|\le1,\qquad
+ h(r)=0\ \text{if }(r(N-r),M)>1 .
+\end{equation}
+The sign of the linear phase is a convention. In particular a local
+slope \(\nu\) on a block starting at position \(a\) enters the
+schedule as \(q^{-a}\nu\), with inversion in \(M^{-1}\Z/\Z\).
+
+Use the three arms of the digit-box proof in Paper~IV \cite{iv}
+and its original sieve parameters from Paper~II \cite{ii}.
+Write \(f\) for the prime indicator or the indicator of one of
+the two original ordered switched sets \(\mathcal R_2,\mathcal R_2'\).
+In the prime arm put \(x=n\). In the switched arms put \(x=N-n\).
+The bulk interval \(I=[cN/2,(1-c/2)N]\) is symmetric in \(n\).
+Let \(\lambda\) run over the original permitted factorable
+weights at the corresponding levels
+\(D_A=N^{\vartheta_A}\) and \(D_B=N^{\vartheta_B}\),
+on squarefree \(d\) coprime to \(qMN\).
+The bound on their divisor growth is fixed. Write
+\[
+  T_{f,d}(b)=\sum_{\substack{n\in I\\ n\equiv N\ (d)}} f(n)b(x),
+  \qquad
+  \kappa_f=1,\ I_3(v),\ I_3'
+\]
+in the order of the three arms. The assumptions on the analytic
+estimates are those used in the original digit-box proof, including
+Dirichlet GRH in its short-interval and rational-arc inputs.
+
+\begin{theorem}\label{thm:box}
+For each \(A>0\) there is \(\rho_0>0\) such that for
+\(F+B\le\rho_0K\) one has exact scalar model masses \(m_f\),
+linear in \(b\), satisfying
+\begin{align}
+ \left|\sum_d\lambda(d)
+ \big(T_{f,d}(b)-m_f/\varphi(d)\big)\right|
+    &\ll_A \#w\,L^{-A},                                      \label{eq:rem}\\
+ m_f
+   &=\frac{qM}{\varphi(qM)}
+       \frac{\kappa_f}{L}\sum_{x\in w} b(x)
+       +o\left(\frac{\sum_{x\in w}|b(x)|}{L}\right).            \label{eq:model}
+\end{align}
+The constants are uniform in the actual box, schedule, and \(h\).
+The estimate extends by linearity to bounded finite combinations.
+For such a combination the right side of \eqref{eq:rem} is
+multiplied by the sum of the absolute coefficients. The model
+in \eqref{eq:model} can use the absolute mass of the combined
+weight.
+\end{theorem}
+
+We use three precise analytic inputs from \cite[\S\S4.3--4.4,
+labels \texttt{ts:lmm:nath}, \texttt{ts:prp:short},
+and \texttt{ts:lmm:A}]{iv}. The LaTeX labels identify the
+statements in the cited version.
+Take the parameters \(\alpha_0=10^{-4}\), \(c_2=1/500\),
+\(\ell=\lceil\alpha_0\log_q N\rceil\), \(Q_0=q^\ell\),
+\(U=N^\epsilon\), and \(H=N/U\) from its box proof.
+Here \(\epsilon>0\) is small in terms of \(q\) and the
+fixed sieve levels. The \(q\)-part of every \(r\le U\)
+divides \(Q_0\), \(4Q_0 U^3<N\), and
+\(\alpha_0+4\epsilon<c_2\).
+The inputs are as follows.
+
+\begin{enumerate}
+\item At an intermediate phase \(\theta=a/r+\beta\) with
+  \(r(1+N|\beta|)\) between \(N^{\epsilon/2}\) and
+  \(N^{1-\epsilon/2}\), and \(|\beta|<r^{-2}\), the
+  twisted signed form is \(O(N^{1-\nu})\) for some
+  fixed \(\nu>0\). This is the Nath estimate in its
+  three-arm form \cite{nath,iv}.
+\item On intervals of length at most \(H\), with the
+  original support of \(\lambda\), the ratio to the
+  unweighted \(f\)-count in a reduced residue class
+  modulo \(Q_0M\) is \(1/\varphi(d)\) in the signed
+  sieve mean. The remainder is
+  \(O_A(H/(\varphi(Q_0M)L^A))\) on any prefix,
+  with the usual coprimality exclusion from the comparison
+  count. The ordinary count has density
+  \(\kappa_f/(\varphi(Q_0M)L)\), with a uniform
+  \(o(H/(\varphi(Q_0M)L))\) error on any prefix.
+  The parameter conditions of the input hold for fixed \(M\):
+  \(Q_0M\le N^{\delta/4}\), its prime factors are \(<z\),
+  and \(H\) and the sieve levels are unchanged.
+\item On such prefixes with a reduced class modulo \(Q_0\),
+  the signed form twisted by the reduced fraction \(a/R\),
+  \((R,q)=1,\ R\le U\), is bounded by
+  \begin{equation}\label{eq:rat}
+    \ll \frac{H}{\varphi(Q_0)}R^{-1/2+\eta}L^{2^C}
+           +N^{1-c_2}R^{1/2+\eta}, \qquad \eta=1/16 .
+  \end{equation}
+  Here \(C\) is the fixed divisor-weight exponent. For a
+  switch use the reflected interval and residue and
+  the frequency \(-a/R\) on \(n\). The support coprime to
+  \(qMN\) is within the original support coprime to \(qN\).
+\end{enumerate}
+
+\section{Fourier estimates with a finite slope denominator}
+
+We use the digit-box sampling method of \cite{bour},
+tracking the additional boundaries where the slopes change.
+
+For this section the word length is \(k\). First omit \(h\).
+Set \(\varphi_q(t)=q^{-1}\sum_{0\le e<q}\e(et)\) and
+\[
+ S(\theta)=\sum_{x\in w}
+       \e\Big(\sum_j\mu_jq^jx_j-x\theta\Big),\qquad
+ E(\theta)=\frac{|S(\theta)|}{\#w}
+       =\prod_{j\ {\rm free}}|\varphi_q(q^j(\theta-\mu_j))|.
+\]
+Split the free digits into intervals on which \(\mu_j\) is
+constant. Their number is at most \(F+B+1\). If their lengths
+are \(u_1,\ldots,u_s\), successive complete blocks give
+\begin{equation}\label{eq:L1}
+ \int_0^1 |S(\theta)|\,d\theta\ \le\
+             \prod_{i=1}^s (3+u_i\log q).
+\end{equation}
+Indeed, when the first free interval has length \(u\), the
+remaining product depends only on \(q^u\theta\bmod1\).
+The normalized Dirichlet kernel on that interval satisfies,
+uniformly in a real shift \(\beta\),
+\[
+ \sum_{a<q^u}
+ \left|q^{-u}\!\sum_{v<q^u}\e(v(\beta+a/q^u))\right|
+       \le3+u\log q .
+\]
+The factor \(q^{-u}\) from integration pays its cardinality.
+For a fixed lowest digit the magnitude depends only on
+\(q\theta\bmod1\), and its step has no cost. Induction proves
+\eqref{eq:L1}. In particular the bound is \(q^{\omega(\rho)k}\)
+when \(F+B\le\rho k\) and \(k\) is large, for some
+\(\omega(\rho)\to0\) as \(\rho\to0\). This follows from
+\(\prod(3+u_i\log q)\le(3+k\log q/s)^s\).
+
+\begin{lemma}\label{lem:local}
+Suppose \(F+B\le\rho k\) and \(0<\rho\le 1/8\).
+For \(R\) on a dyadic shell, with
+\(2(\lceil2\log_q(2R)\rceil+1)\le k\), one has
+\[
+ \sum_{\substack{R\le r<2R\\(r,q)=1}}
+ \ \sum_{\substack{a\bmod r\\(a,r)=1}} E(a/r)
+          \ll_{q,\rho} R^{\omega_*(\rho)}
+\]
+where \(\omega_*(\rho)\) can be chosen tending to zero as
+\(\rho\to0\). For \(2\le r\le Z\), \((r,q)=1\),
+\((a,r)=1\) and \(r\nmid M\), if
+\(k\ge4(\log_q Z+3)\), then
+\begin{equation}\label{eq:small}
+              E(a/r)\le
+          \exp\big(-c_{q,M} k Z^{-16\rho}/\log(qZ)\big).
+\end{equation}
+Only the fixed-position bound \(F\le\rho k\) is required for
+\eqref{eq:small}.
+\end{lemma}
+
+\begin{proof}
+For the first assertion, take \(m=\lceil2\log_q(2R)\rceil+1\).
+One of the disjoint length-\(m\) windows has at most
+\(2\rho m\) fixed positions and slope cuts in total.
+Drop the factors outside this window starting at \(j_0\).
+Multiplication by \(q^{j_0}\) permutes the reduced fractions
+of each denominator coprime to \(q\). The new polynomial
+has degree at most \(q^m\) and cardinality at least
+\(q^{m-2\rho m}\). The sample bound for a trigonometric
+polynomial at \(1/(4R^2)\)-separated points, from
+\cite[Lemma \texttt{ts:lmm:sample}]{iv}, bounds the sum
+of its absolute values by \(O(q^m)\) times its integrated
+\(\ell^1\) norm. Apply \eqref{eq:L1} in this window and
+divide by its cardinality. The result is
+\(O(q^{(2\rho+\omega(2\rho))m})\), with any fixed
+small-\(m\) cases absorbed in the constant.
+
+For the second assertion put \(\beta=Ma/r\bmod1\).
+It has a reduced denominator between \(2\) and \(r\), prime
+to \(q\). Set \(h_0=\lceil\log_q r\rceil+2\). In every
+\(h_0\) consecutive positions some \(j\) satisfies
+\(\|q^j\beta\|\ge1/(2q)\).
+Otherwise the distances grow by a factor \(q\) at every step
+from an initial distance at least \(1/r\).
+In disjoint blocks of \(2h_0\) positions, at least half
+contain at most \(8\rho h_0\) fixed positions. In each such
+block take this \(j\) in the second half and go back to
+the nearest free \(j'\). It belongs to the block,
+\(j-j'\le8\rho h_0\), and
+\(\|q^{j'}\beta\|\ge q^{-(j-j')}/(2q)\).
+Since \(M\mu_{j'}=0\bmod1\), one has
+\[
+ \|q^{j'}(a/r-\mu_{j'})\|
+        \ \ge\ M^{-1}\|M q^{j'}(a/r-\mu_{j'})\|
+        \ =\ M^{-1}\|q^{j'}\beta\|.
+\]
+Using \(|\varphi_q(t)|\le1-c_q\|t\|^2\) at these
+distinct positions proves \eqref{eq:small}.
+\end{proof}
+
+\section{The congruence projection in the three sieve forms}
+
+Let \(k_H\) be the real even smoothing kernel used in
+\cite[\S4.4]{iv}, with Fourier cutoff of width \(2/H\),
+\(\int k_H=1\), and rapidly decreasing derivatives on scale \(H\).
+Use the same disjoint arcs centred at \(j_0/Q_0+a/R\),
+where \(j_0\bmod Q_0\), \(R\le U\), \((R,q)=1\), and
+\((a,R)=1\). The case \(R=1\) denotes the zero fraction.
+Fourier inversion for the weight \(b\) splits off the
+complement of these arcs. By the intermediate-frequency input
+and \eqref{eq:L1}, this part contributes
+\(O_A(\#w L^{-A})\) to all three signed forms.
+For \(h\) in \eqref{eq:b}, expand it in the finitely many
+characters of \(\Z/M\); each adds a common slope in
+\(M^{-1}\Z/\Z\), which does not increase \(B\).
+The standard Dirichlet approximation on the arc complement
+is the one in \cite[\S4.4, term \(U_2\)]{iv}.
+
+On the arcs, summing the \(j_0\) coordinate first gives
+\[
+  \sum_{a/R}\e(ax/R)W_{x\bmod Q_0,a/R}(x),
+  \qquad
+  W_{c_1,a/R}(t)=Q_0
+         \sum_{\substack{y\in w\\ y\equiv c_1\ (Q_0)}}
+                  b(y)\e(-ay/R)k_H(t-y).
+\]
+For \(R\mid M\) all these fractions occur once \(N\) is large.
+Their total is exactly
+\begin{equation}\label{eq:proj}
+       \mathcal M_b(x)=Q_0M
+       \sum_{\substack{y\in w\\y\equiv x\ (Q_0M)}}
+                   b(y) k_H(x-y).
+\end{equation}
+This follows because the reduced fractions with denominator
+dividing \(M\) enumerate the characters of \(\Z/M\) once.
+Use this identity before applying any arithmetic estimate.
+It shows that \(\mathcal M_b\) is supported on the strict
+classes modulo \(Q_0M\), even if individual Fourier summands
+of \(h\) had wider support.
+
+Here are the bounds for all other arcs. Let \(k_m=\lfloor K/2\rfloor\).
+On each class \(c_1\bmod Q_0\), group the integers of \(w\)
+by their digits at positions \([k_m,K)\). Within each such
+group the middle positions \([\ell,k_m)\) are a digit box of
+length \(k=k_m-\ell\), with inherited slopes and with any
+fixed positions retained. For a Fourier summand of \(h\)
+the absolute value of its sum against \(\e(-ay/R)\)
+within the group equals its size times
+\(E_{\rm mid}(q^\ell a/R)\), where local position \(i\)
+uses the slope \(q^\ell\mu_{\ell+i}\), including the shift
+from \(h\). Thus all local slopes still have denominator
+dividing \(M\); multiplying by \(q^\ell\) does not
+change reduced denominators coprime to \(q\).
+
+Denote by \(w_{c_1}\) the number of elements of \(w\) in
+the specified class modulo \(Q_0\). Use the constant part of
+\(k_H\) at one point of each group and bound the error by
+its derivative. For any partition into intervals \(J\)
+of length \(H\) this gives
+\begin{equation}\label{eq:BV}
+ \sum_J \big(\sup_J|W_{c_1,a/R}|+\Var_J W_{c_1,a/R}\big)
+ \ll \frac{Q_0}{H} w_{c_1}
+             \big(E_{\rm mid}(q^\ell a/R)+q^{k_m}/H\big).
+\end{equation}
+The estimate is per Fourier summand of \(h\).
+For clarity, a group has diameter at most \(q^{k_m}\ll H\).
+In the sup norm the frozen error is bounded by its size times
+\((q^{k_m}/H)H^{-1}\) times a summable spatial decay factor.
+For the variation use the same argument with \(k_H'\) and
+multiply the sup bound for that derivative by \(H\).
+The spatial decay factors sum to a constant over \(J\);
+summing the groups proves \eqref{eq:BV}.
+
+Apply summation by parts with \eqref{eq:rat} on each
+\(J\) and take the sum over \(c_1\). The contribution
+of one nonprojected fraction is at most a constant times
+\[
+ \#w\big(E_{\rm mid}(q^\ell a/R)+q^{k_m}/H\big)
+       \big(R^{-1/2+\eta}L^{2^C}
+                  +Q_0U N^{-c_2}R^{1/2+\eta}\big).
+\]
+The last term summed over all fractions contributes a
+power saving, since \(Q_0U^{7/2+\eta}N^{-c_2}\)
+is power-small. The explicit error \(q^{k_m}/H\)
+also saves a power after summation.
+
+For the remaining term take \(Z=L^{B_0}\) with
+\(B_0>4(2^C+A+2)\). For the middle block use
+\(F_{\rm mid}+B_{\rm mid}\le 2.1\rho_0 k\).
+Choose \(\rho_0\) small after \(B_0\), so that for
+\(\rho=2.1\rho_0\) one has \(16\rho B_0\le1/4\)
+and \(\omega_*(\rho)\le1/8\).
+If \(R\le Z\) and \(R\nmid M\), \eqref{eq:small}
+saves more than every negative power of \(L\).
+For \(R>Z\), apply the dyadic local bound of
+Lemma~\ref{lem:local} to obtain a saving at least
+\(R^{-1/4}\) per dyadic shell after the
+\(R^{-1/2+\eta}\) factor. The lengths for window selection
+are permitted since \(2\lceil 2\log_q(2U)\rceil+2<k\).
+This proves the claimed error \(O_A(\#w L^{-A})\)
+for all nonprojected arcs, on each of the original arms.
+
+For a class \(a_1\bmod Q_0M\) the smooth function in
+\eqref{eq:proj} has total local variation-plus-sup norm
+bounded by
+\[
+  O\left(\frac{Q_0M}{H}
+                \sum_{y\equiv a_1\ (Q_0M)} |b(y)|\right).
+\]
+This time no product structure is needed. Apply the
+short-interval input on that class, and reflect it on
+the two switched arms. Define the exact scalar
+\[
+           m_f=\sum_{n\in I}f(n)\mathcal M_b(x).
+\]
+When the input compares with the \((n,d)=1\) count,
+the additional error is zero on primes, and on a
+switch its total is \(O(N^{1-1/v+o(1)})\).
+Indeed \(|\mathcal M_b|\ll1\) by spacing modulo \(Q_0M\)
+and each excluded switched product is divisible by
+one of the prime factors of \(d\) of size at least
+\(z=N^{1/v}\). The divisor-weighted sum with
+\(1/\varphi(d)\) costs \(N^{o(1)}\). Reduce
+\(\rho_0<1/(2v)\) to absorb this error into
+\(\#w L^{-A}\). This proves \eqref{eq:rem}.
+For the density, partial summation in the same classes
+applies to the absolute mass displayed above.
+Integrating \eqref{eq:proj} over \(I\) separately in
+each class gives \(Q_0M\sum_{y\in{\rm class}}b(y)\)
+with negligible tail, because \(w\) is at distance
+at least \(cN/2\) from the boundary of \(I\).
+Together with \(Q_0M/\varphi(Q_0M)=qM/\varphi(qM)\),
+this proves \eqref{eq:model} and
+Theorem~\ref{thm:box}.
+
+\section{Using the same projection on disjoint boxes}
+
+\begin{corollary}\label{cor:sieve}
+Suppose a nonnegative weight bounded by one, supported
+in the fixed strict bulk, is given on disjoint good
+boxes by bounded finite combinations of
+\eqref{eq:b}, with a uniform bound on the coefficient
+sum and \(F+B\le\rho_0K\) on each box.
+Write \(Z\) for its ordinary integer mass
+and \(V\) for the sum of the box sizes.
+If \(Z\ge V L^{-C_0}\) for a fixed \(C_0\), take
+\(\rho_0\) for an \(A>C_0+3\) in Theorem~\ref{thm:box}.
+If also \(N^{1-1/v+o(1)}+N^{\vartheta_B/2}=o(Z/L^2)\),
+then the original Chen sieve gives at least
+\(\gg Z/L^2\) weighted representations with at most
+two prime factors on the other leg.
+\end{corollary}
+
+\begin{proof}
+Apply the exact model on each box and sum with the
+same \(\lambda\), which costs \(O_A(VL^{-A})\).
+Because the model is linear in the actual weight,
+the absolute mass for \eqref{eq:model} is now \(Z\).
+The three ratios converge to the original ratios
+\(1,I_3(v),I_3'\). Use the original positive Chen
+bracket with these exact masses, as in
+\cite[Proposition 4.5]{ii} and \cite[\S4.4]{iv}.
+The pointwise sieve can first be applied in each
+of the finitely many strict classes modulo \(qM\).
+Sum the lower bounds there, using the usual bound
+\(V(z)\gg L^{-1}\) and the stated global switching
+error. For a positive density \(Z\ge\kappa N\) the
+global error condition is automatic.
+\end{proof}
+
+\paragraph{Adaptive records.}
+A transducer lock on a segment is the following
+property. After a reset at the top, reading the
+segment gives a phase equal to a linear phase in its
+local integer coordinate times factors depending
+only on the two end states. This applies also to
+the subsegment below a reset actually found in
+the segment. Suppose the family of local slopes
+has denominators dividing the fixed \(M\).
+Assume that at each aligned block of \(\zeta\) positions
+one specified word of the raw digits resets all
+states of the transducer, and that the word is
+determined by the target digits of that block.
+For example the reflection construction of
+the resonance notes yields such reset words
+\cite{rx}.
+
+Fix the raw digits at all designated defect
+positions and expose each of the designated locked
+segments from its two ends in aligned \(\zeta\)-blocks
+until the first resetting block at each end, or
+until they meet. Include the top and bottom margins
+needed for strict bulk and initial data. The probe
+positions and both stopping decisions are functions
+of the recorded digits, so the classes of a record
+are disjoint digit boxes. On an unrevealed interval
+the top reset fixes the incoming state. The bottom
+record fixes the terminal state for the whole
+segment. To use a lock on the interval including
+the bottom reset, regard the recorded bottom
+digits as contributing a constant to its local
+linear phase. Hence the weight on each box
+is an actual piecewise linear digit phase.
+The free sections require at most one slope per
+locked segment. The intervening fixed digits
+can be assigned to the neighbouring slope at cost
+of a constant phase.
+
+There is a uniform exponential moment for the
+number of digits recorded in each segment from
+each end. For uniform raw digits every disjoint
+probe succeeds with probability \(q^{-\zeta}\).
+Truncation when the ends meet can only shorten the
+probes. For the two ends use Cauchy--Schwarz, so
+they need no independence from each other.
+Independence across the disjoint segments of a
+single target partition gives a product moment.
+For a fixed finite family of partitions, apply
+Hölder to the separate moment bounds and refine
+their boxes. Thus if the deterministic defect count
+and the number of locked segments are at most
+\(\sigma K\) for small enough fixed \(\sigma>0\),
+only \(O(q^{(1-\xi)K})\) raw words have record size
+plus the number of slope changes exceeding
+\(\rho_0K\), for some \(\xi>0\).
+The same bound holds on restricting \(x\) to
+the strict bulk. A weight with positive ordinary
+density there loses negligible mass upon discarding
+these boxes. This construction gives the sparse
+transport in Corollary~\ref{cor:sieve} whenever the
+weight is a fixed finite combination of such locked
+terms. In a mixed problem, the remaining dense
+terms require their own signed sieve estimates.
+
+\paragraph{A two-summand example.}
+Take \(q=3,\ M=2,\ N=3^K-1\), and fix
+\(x_{K-1}=x_0=1\). This is a bulk box with both
+summands prime to three. Split the middle digits
+into blocks of a fixed length \(J_0\), assigning
+the successive blocks cyclically to three groups.
+Write \(A_1,A_2,A_3\) for their sets of positions.
+The last shorter block can be put in any group.
+For all four pairs \((a_1,a_2)\) of parities, require
+\[
+ x\text{ odd},\qquad
+       \sum_{j\in A_1}x_j\equiv a_1\ (2),\qquad
+       \sum_{j\in A_2}(N-x)_j\equiv a_2\ (2).
+\]
+Here \((N-x)_j=2-x_j\), and \(3^j\equiv1\bmod2\).
+Fourier expansion of the two digit conditions
+therefore uses slopes \(0,1/2\), piecewise constant
+with at most \(K/J_0+O(1)\) changes. The odd class
+puts both summands in the strict units modulo two.
+The independent uniform middle digits give ordinary
+mass \((1+o(1))\#w/8\): the three group parities tend
+to independent unbiased bits, with error at most
+\(O(3^{-\min_i |A_i|})\). In particular the
+separate prescribed parities are visible within a
+fixed ordinary residue class. Taking \(J_0\) a
+sufficiently large fixed integer proves
+\(\gg 3^K/K^2\) representations for each pair,
+along this family of true targets. The
+indicator expansion here has a number of slope
+changes of order \(K\), which is permitted by
+Theorem~\ref{thm:box}.
+
+\begin{thebibliography}{9}
+\bibitem{iv}
+Z. Shen, \emph{Goldbach-type problems for automatic
+sequences IV}, research manuscript v1.8.0.
+See the digit-box proof and its three preceding analytic inputs.
+\bibitem{ii}
+Z. Shen, \emph{Goldbach-type problems for automatic sequences II},
+Proposition 4.5 and \S9, cited edition in Paper IV.
+\bibitem{rx}
+\emph{The resonance language of reflected components},
+accompanying research notes, December 2026.
+Use the common reset lemma and the whole-word locking
+criterion on reachable states.
+\bibitem{bour}
+J. Bourgain, \emph{Prescribing the binary digits of the primes, II}.
+\href{https://arxiv.org/abs/1307.0398}{arXiv:1307.0398}.
+\bibitem{nath}
+K. Nath, \emph{Primes with a missing digit: distribution
+in arithmetic progressions and an application in sieve theory}.
+\href{https://arxiv.org/abs/2108.09212v2}{arXiv:2108.09212v2}.
+\end{thebibliography}
+\end{document}

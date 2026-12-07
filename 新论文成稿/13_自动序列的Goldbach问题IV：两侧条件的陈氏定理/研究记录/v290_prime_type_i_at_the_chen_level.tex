@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\Cj}{\mathcal C}
+\title{Reflected binary phases in the prime Type I terms at the Chen level}
+\author{Zihao Shen}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the two adjacent-\(11\) counts of \(x,N-x\) between
+binary depths \(.020\log_2 X\) and \(.960\log_2 X\), we
+prove cancellation after averaging true integer progression
+rows of moduli up to \(X^{.811}\) in length \(X^{.986}\)
+intervals. At a prescribed top cut the range extends to
+\(X^{.978}\), including the Heath--Brown Type I rows of the
+prime arm at the sieve level \(X^{.477}\).
+In the digit removal argument, the last bit below each cut
+and both reflected borrow states are needed. They lead to
+a mixed Gowers average on the final free word. We give
+the separate scale constraints on applying the same-modulus
+Mauduit--Rivat Type II procedure to these short intervals.
+\end{abstract}
+
+\section{Progression estimate and prime Type I}
+
+Write \(\e(t)=\exp(2\pi i t)\), \(K=\log_2 X\), and set
+\[
+ u=\lceil .020K\rceil,\qquad v=\lfloor .960K\rfloor,
+ \qquad H=X^{.986},\qquad P=2^v .
+\]
+Let \(R_{a,b}(x)\) count adjacent pairs of ones whose two
+positions belong to \([a,b)\), using the residue modulo
+\(2^b\) for every integer \(x\). For a moving integer \(N\)
+and \(\theta\in\T^2\) put
+\[
+ F(x)=\e\big(\theta_1R_{u,v}(x)+\theta_2R_{u,v}(N-x)\big),
+ \qquad \Phi=P^{-1}\sum_{x\bmod P}F(x).
+\]
+Let \(\mathcal P=\{(0,0),(1/2,1/2)\}\).
+
+\begin{theorem}\label{th:rows}
+Fix \(d_0>0\). If \(\operatorname{dist}(\theta,\mathcal P)\ge d_0\),
+there is a \(c>0\) for which, uniformly in \(N,\theta\),
+\begin{equation}\label{eq:rows}
+ \sum_{q\le X^{.811}}\ 
+ \sup_{\substack{a\bmod q,\ J\subset\mathbb R,\ |J|\le H\\
+                 \xi\in\mathbb R}}
+ \left|\sum_{\substack{x\in J\cap\Z\\ x\equiv a\bmod q}}
+             F(x)\e(\xi x)\right|\ll H X^{-c}.
+\end{equation}
+Here \(J\) ranges over intervals.
+Fix \(\eta\in(0,1/2)\). If every subword of the target
+in \([u,v)\) of length at least \(10^{-4}K\) has at least
+\(\eta\) times its length many changes of digit, the same
+conclusion holds for \(\operatorname{dist}(\theta,0)\ge d_0\).
+In both cases one may replace \(F\) by \(F-\Phi\).
+\end{theorem}
+
+The additional target condition holds outside \(O(X_0^{1-\epsilon_\eta})\)
+of the even integers in an octave \([X_0,2X_0)\) when \(X=N\).
+For a fixed window away from the parity and leading bits,
+the change indicators of fair binary digits are independent.
+Apply a binomial lower-tail bound and sum over \(O(K^2)\)
+possible windows. The active band endpoints vary by \(O(1)\)
+within an octave.
+
+\begin{corollary}\label{co:prime}
+Fix a modulus \(W\) divisible by six and a strict class
+\((a(N-a),W)=1\). Let \(J\) be a bulk interval of length at most
+\(H\). In the angular regimes of Theorem~\ref{th:rows},
+each true Type I sum
+\begin{equation}\label{eq:prime}
+ \sum_{\substack{m\le X^{1/3},\,d\le X^{.477}\\(d,WN)=1}}
+ A(m,d)
+ \sum_{\substack{mn\in J\\mn\equiv a\bmod W\\mn\equiv N\bmod d}}
+       g(n)\,[F(mn)-\Phi]
+   \ll H X^{-c'}
+\end{equation}
+for some \(c'>0\). The inner variable \(n\) may be cut to an
+interval for each pair \((m,d)\).
+The coefficients \(A(m,d)\) can be divisor bounded, including
+the original factorable sieve coefficients times the outer
+Vaughan coefficients. The inner weight \(g\) may have bounded
+variation and supremum bounded by fixed powers of \(\log X\)
+on its support, as for \(1\) or \(\log n\).
+\end{corollary}
+
+\begin{proof}
+A nonempty row requires \((m,Wd)=1\). Its three congruences
+for the product \(x=mn\) give a single class modulo \(Wdm\).
+For large \(X\), this is at most \(X^{.811}\). There are
+at most \(\tau(q/W)\) choices with \(Wdm=q\). Use partial
+summation for \(g\), and apply \eqref{eq:rows} with the
+maximum over physical intervals. Divisor bounds and the
+number of representations of \(q\) cost \(X^{o(1)}\).
+\end{proof}
+
+\section{Cutting an actual progression}
+
+We use the continuous-angle bounds of \cite[Theorems 1 and 2]{Gate}.
+The Fourier bound allows any initial previous bits and borrow, and
+a terminal test bounded by one. The Gowers bound at order \(k\)
+holds for the whole cyclic word with any fixed previous bit pair
+and initial borrow. At a distance \(d_0\) from \(\mathcal P\) it gives
+a power of the word period. Away from the origin, the same holds
+if a fixed proportion of the target bits change. Both bounds are
+uniform in the actual target word.
+
+For \(q<2^{\lceil.024K\rceil}\), fix the lower
+\(\operatorname{ord}_2(q)\) bits and write the progression as a unit
+affine map on the free cycle of period \(P/2^{\operatorname{ord}_2(q)}\).
+The free part of \([u,v)\) has length at least \(.935K\) for large \(X\).
+The cited Fourier bound assigns \(O(X^{-c_1})\) to each
+normalized complete additive coefficient. Completion of a row
+of length at most \(H/q+1\), with any added linear frequency,
+costs \(O(H/q+P\log P)\) times that bound. In fact the part
+costing \(O(P\log P)\) can be summed trivially for these \(q\)
+as there are \(O(X^{.024})\) of them and \(.984<.986\).
+This proves the required estimate for small \(q\) and also
+\(\Phi=O(X^{-c_1})\).
+
+For \(q\in[Q,2Q)\), \(Q=2^\nu\), suppose that
+\(.024K\le\nu\le .811K\). Set \(B=\lceil H/Q\rceil+2\).
+It suffices to use a length-\(B\) sum
+\[
+ \mathcal S_q(\beta,\xi)=\sum_{0\le n<B}F(qn+\beta)\e(\xi n),
+ \qquad \beta\in\Z.
+\]
+A shorter row is represented by a prefix after translating \(\beta\).
+Completion of that prefix on \(\Z/B\Z\) costs \(O(\log(2B))\)
+in Fourier one-norm. Thus we can take the supremum of both
+\(\beta\) and \(\xi\) in the length-\(B\) bound.
+
+Here we use the integer progression argument of
+\cite[Proposition 3.1 and Section 5]{Sp}. We give the
+digit reduction with both of its true seams. Set \(l=23\) and
+\begin{equation}\label{eq:pars}
+ \mu=\left\lfloor\frac{\nu}{l+1+1/8}\right\rfloor,\quad
+ b_0=0,\quad b_i=(i+1)\mu\ (1\le i\le l),\quad
+ s=b_l,\quad \sigma=\lfloor\mu/4\rfloor .
+\end{equation}
+Choose positive integers \(\lambda>s,\gamma,R_0,T\) below, and
+write \(\rho=\lambda-s\), \(M=2^\rho\), \(R_i=M\) for \(1\le i\le l\).
+We will have \(u<s<\lambda<v\) and \(\rho<\sigma\).
+For a real \(\alpha\), write \(p_Q(\alpha)/q_Q(\alpha)\)
+for the Farey choice of order \(Q\) in \cite[(4.5)]{Sp}.
+For \(i<l\), choose \(p_i^*/q_i^*\) for
+\(q/2^{b_i}\) at order \(2^{2\mu+2\sigma}\), and \(P_i/Q_i\)
+for \(p_i^*/2^{s-b_i}\) at order \(2^\sigma\).
+Put
+\[
+ K_i=q_i^* Q_i,\qquad \Delta_i=2^{b_i}p_i^*Q_i.
+\]
+For \(i=l\), choose \(P_l/K_l\) for \(q/2^s\) at order
+\(2^{2\mu+\sigma}\) and put \(\Delta_l=2^sP_l\).
+Then
+\begin{equation}\label{eq:farey}
+ K_i\le 2^{2\mu+3\sigma},\qquad
+ |qK_i-\Delta_i|\le 2^{b_{i-1}-\sigma},\qquad
+ |\Delta_i-2^sP_i|\le 2^{s-\sigma}.
+\end{equation}
+These \(P_i\) are the integers in \cite[(5.5)]{Sp}.
+In particular \cite[Lemma 5.1]{Sp} gives
+\begin{equation}\label{eq:val}
+ \#\{0\le q<2^\lambda:\ 2^{3\gamma}\mid P_i(q)
+                  \text{ for some }i\}\ll_l 2^{\lambda-\gamma}
+\end{equation}
+if \(\mu\ge4\sigma\) and \(1\le\gamma\le\min(\rho,\sigma)\).
+We use only that numerical part of the lemma.
+
+\subsection{Differencing and cutting the upper digits}
+
+Use van der Corput first with shifts \(r_0\) in \(n\).
+The added frequency disappears on taking absolute values
+of the correlations. For \(1\le r_0<R_0\) the two products
+are \(x=qn+\beta\) and \(x+r_0q\).
+On either leg the change of the full count agrees with the
+change of the count in \([u,\lambda)\) whenever the true
+interval between the two inputs crosses no multiple of
+\(2^{\lambda-1}\). This fixes both ends of the edge from
+position \(\lambda-1\) to position \(\lambda\).
+Over \(n<B\), at most \(O(r_0(Bq/2^\lambda+1))\) indices
+cross a grid point on either \(x\) or \(N-x\). Each crossing
+grid point admits at most \(r_0+1\) such indices.
+
+Apply van der Corput a further \(l\) times, with increments
+\(r_iK_i\) in \(n\), \(0\le r_i<R_i\).
+At each step use Cauchy--Schwarz across \(q\) and the
+previous increments, retaining the supremum in \(\beta\).
+As in \cite[(5.1)]{Sp}, this bounds
+\[
+ \left(\frac1{QB}\sum_{Q\le q<2Q}
+                         \sup_{\beta,\xi}|\mathcal S_q(\beta,\xi)|\right)^{2^{l+1}}
+\]
+by a constant depending on \(l\) times
+\begin{equation}\label{eq:vdcerr}
+ R_0^{-1}+\frac{R_0 Q}{2^\lambda}+\frac{R_0}{B}
+       +\sum_{i=1}^l\frac{R_iK_i^{\max}}{B}
+\end{equation}
+plus the average absolute normalized cube of the function cut
+to \([u,\lambda)\), over the same \(q,r_0,\ldots,r_l\).
+Here \(K_i^{\max}\) is the maximum over the dyad. For this
+inequality assume \(R_0+\sum_i R_iK_i^{\max}\ll B\).
+One may omit the end conditions in each differencing at cost
+at most its shift divided by \(B\). A negative increment
+translates \(\beta\) and conjugates the cube. Subsequent
+zero increments are included in the average.
+
+\subsection{Cutting the lower digits with their previous bits}
+
+Use \(D_B(\alpha)\) for the interval discrepancy of
+\(\{n\alpha:0\le n<B\}\). Bounds for it hold with arbitrary
+translations. In the cube replace \(r_i q K_i\) by
+\(r_i\Delta_i\), successively for \(i=1,\ldots,l\).
+After the previous cut the remaining edges use positions at
+least \(\max(0,b_{i-1}-1)\). By \eqref{eq:farey} they are
+unaffected on both legs except at starting positions within
+relative width \(O(M2^{-\sigma})\) of the grids of this depth.
+Each other vertex offset is fixed as \(n\) varies, so the
+exceptional fraction is
+\[
+ O_l\!\left(M2^{-\sigma}
+      + D_B(q/2^{b_{i-1}-1})\right)\quad(i\ge2).
+\]
+For \(i=1\) the integer shift error is zero for large \(X\),
+since \(M2^{-\sigma}<1\). After this replacement, the pair
+along the \(i\)-th direction has identical lower \(b_i\)
+bits on both legs. Its rewards with both bits below \(b_i\)
+cancel. The edge across \(b_i\) still reads bit \(b_i-1\).
+
+After all \(l\) cuts the remaining phase reads positions
+\([s,\lambda)\) with the incoming bit at \(s-1\) on each leg.
+Now replace each \(r_i\Delta_i\) by \(2^s r_iP_i\).
+The last inequality in \eqref{eq:farey} and the same
+argument at depth \(s-1\) bound the additional exceptional
+fraction by \(O_l(M2^{-\sigma}+D_B(q/2^{s-1}))\).
+In the resulting cube every direction except the first
+is exactly an increment by a multiple of \(2^s\).
+
+\section{Completing the reflected cube}
+
+Write \(w=\lfloor(qn+\beta)/2^s\rfloor\bmod M\) and
+\(z=\{(qn+\beta)/2^s\}\), and put
+\(\delta_0=\lfloor z+r_0q/2^s\rfloor\).
+For the two first-direction inputs, their high words are
+\(w\) and \(w+\delta_0\). For each input its lower residue
+determines its previous raw bit, previous reflected bit,
+and reflected borrow. Indeed with \(x=2^s a+b\),
+\(0\le b<2^s\), the upper reflected integer is
+\[
+ \lfloor N/2^s\rfloor-a-\mathbf1_{\{b>N\bmod 2^s\}}.
+\]
+The previous reflected bit is the top bit of
+\((N\bmod2^s-b)\bmod2^s\). All three entries have a
+bounded number of cutpoints in the variable \(z\), for
+each of the two inputs. They are all unchanged by the
+increments \(2^s r_iP_i\).
+
+Partition \([0,1)\) into \(T\) equal bins. Discard the bounded
+number of bins touching cutpoints for those entries or for
+\(\delta_0\). Their aggregate fraction is
+\(O(T^{-1}+D_B(q/2^s))\).
+On a retained bin indexed by \(t\), the two entrance states
+\(a_0,a_1\) are fixed, and
+\(\delta_0=\lfloor t/T+r_0q/2^s\rfloor\).
+For each \(w\bmod M\) and each such bin, the proportion of
+\(n\) realizing both is \(1/(TM)+O(D_B(q/2^\lambda))\).
+This is interval discrepancy on the circle for the single
+arc starting at \((w+t/T)/M\).
+The total replacement error is \(O(TM D_B(q/2^\lambda))\).
+
+For an entrance state \(a\), denote its genuine word phase
+in \([s,\lambda)\), including the incoming edge, by
+\(G_a\) on \(\Z/M\Z\). The completed expression on a bin is
+an average in \(w\) of the product
+\[
+ \prod_{\epsilon\in\{0,1\}^{l+1}}
+   \Cj^{|\epsilon|}G_{a_{\epsilon_0}}
+   \left(w+\epsilon_0\delta_0+
+                   \sum_{i=1}^l\epsilon_i r_iP_i\right),
+\]
+where \(\Cj\) is conjugation.
+All sums and phases above use actual reflection.
+The two states may be different.
+
+We recall the averaging cost explicitly. Exclude the \(q\)'s
+in \eqref{eq:val}, paying \(O_l(2^{\lambda-\nu-\gamma})\).
+For each other \(q\), \(r_iP_i\bmod M\) has multiplicity at
+most \(2^{3\gamma}\) for \(0\le r_i<M\).
+Replace their averages by independent full averages,
+paying \(2^{3l\gamma}\) after taking the absolute values.
+For each \(t,r_0\), each residue \(\delta_0\bmod M\) occurs
+\(O(2^s)\) times among \(0\le q<2^\lambda\) if \(r_0\le2^s\).
+In fact it is attained in at most \(r_0+1\) intervals,
+each containing at most \(2^s/r_0+1\) integers.
+Sum over the at most \(8^2\) pairs of states separately.
+Thus the remaining cost is \(O_l(2^{3l\gamma+\lambda-\nu})\)
+times the largest mean absolute completed cube with all
+\(l+1\) increments uniform.
+
+Square this last mean by Cauchy--Schwarz in the increments.
+The two independent origins can be written \(w,w+h\), giving
+an \((l+2)\)-dimensional mixed cube. By the Gowers--Cauchy--Schwarz
+inequality its magnitude is bounded by
+\(\max_a\|G_a\|_{U^{l+2}}^{2^{l+2}}\).
+The phase estimate of \cite[Theorem 2]{Gate} therefore bounds
+the mean absolute cube by \(O(2^{-\chi\rho})\), for a \(\chi>0\)
+uniform in the specified angles and targets, provided
+\([s,\lambda)\) lies in the active band. For the change-rich
+case it suffices that \(\rho\ge10^{-4}K\).
+
+For clarity, summing the discrepancy errors uses
+\cite[Lemma 4.4]{Sp} on each period \(2^h\) of \(q\).
+For every occurrence here with \(2\mu-1\le h\le\lambda\),
+\[
+ Q^{-1}\sum_{Q\le q<2Q}D_B(q/2^h)
+ \ll (1+2^{\lambda-\nu})(\log(2B))^2
+                           (B^{-1}+2^{-2\mu+1}).
+\]
+The total multiplier of this estimate is \(O_l(1+TM)\).
+The other errors after \eqref{eq:vdcerr} are
+ \(O_l(M2^{-\sigma}+T^{-1}
+       +2^{\lambda-\nu-\gamma}
+       +2^{3l\gamma+\lambda-\nu-\chi\rho})\).
+
+\section{Parameter choices}
+
+Put \(\rho_0=\nu-s\), choose
+\[
+ \gamma=\left\lfloor
+      \frac{\min(1,\chi)\rho_0}{12(l+1)}\right\rfloor,\quad
+ \lambda=\nu+\lfloor\gamma/2\rfloor,\quad
+ R_0=\lfloor2^{\gamma/4}\rfloor,\qquad T=2^\gamma .
+\]
+Here \(\rho_0=\mu/8+O_l(1)\) and
+\(\rho_0\ge\nu/(8(l+1)+1)=\nu/193\).
+In particular \(s>.0238K\), \(\lambda<.812K\),
+and \(\rho>10^{-4}K\) for large \(X\).
+We have \(\rho<\mu/7\), \(\sigma\sim\mu/4\),
+and \(2^{\rho+2\mu+3\sigma}\le 2^{3\mu}< X^{.102}\).
+Since \(B>X^{.175}\), all the shift errors have power
+savings. The discrepancy multiplier and \(2^{\lambda-\nu}\)
+together cost less than \(2^{\mu/5}\).
+The last two displayed cube losses and the ratio \(R_0 Q/2^\lambda\)
+have power savings by the choice of \(\gamma\).
+Taking the fixed \(2^{l+1}\)-th root, then summing dyads and
+allowing logarithmic completion, proves \eqref{eq:rows}.
+Subtracting \(\Phi\) costs \(O(X^{-c_1}(H\log X+X^{.811}))\).
+
+\section{A prescribed top cut}
+
+The top cut can also be set in advance. This permits the use
+of a short terminal region of target changes irrespective
+of the size of the original step.
+
+\begin{theorem}\label{th:fixed}
+Let \(u<b\le v\) and let \(F_b\) be the phase on \([u,b)\),
+multiplied by an arbitrary weight of modulus at most one
+on the actual state at \(b\). The state records the two bits
+at \(b-1\) and the outgoing borrow. Fix \(d_0,\eta>0\).
+Suppose \(\operatorname{dist}(\theta,0)\ge d_0\) and the last
+\(\lfloor 2\cdot10^{-4}K\rfloor\) tested positions contain at least
+\(\eta K\) target changes. In this statement the last positions
+are intersected with \([u,b)\). Then \eqref{eq:rows} holds with
+the range \(q\le X^{.978}\), for \(F_b\) and its centered
+version. The constants are uniform in \(b,N,\theta\) and the
+terminal weight. One can instead assume
+\(\operatorname{dist}(\theta,\mathcal P)\ge d_0\) and \(b-u\ge\eta K\).
+\end{theorem}
+
+\begin{proof}
+Take \(P_b=2^b\). First average length-\(B'\) rows
+over a full residue system of slopes modulo \(P_b\),
+with any \(B'\gg X^{.008}\) and \(B'\ll H\).
+Use the proof above with
+\[
+ \lambda=\nu=b,\qquad l+1=\lceil b/(.002K)\rceil,\qquad
+ \mu=\lfloor b/(l+1+1/8)\rfloor .
+\]
+There are only finitely many values of \(l\).
+There is no upper carry error since the function is already
+periodic at the cut. In particular the term \(R_0Q/2^\lambda\)
+in \eqref{eq:vdcerr} can be omitted. The same discrepancy
+and Farey multiplicity bounds apply to the complete period.
+When small shift errors are removed on the two legs, the
+terminal state is preserved on each good point. Its two bits
+are at depth \(b-1\) and its borrow can only change at a
+boundary of depth \(b\) on one of the legs.
+
+The retained collar has length
+\(\rho=b-(l+1)\mu\ge b/(8(l+1)+1)>2.2\cdot10^{-4}K\).
+If the lower cut passes below \(u\), pass without rewards up
+to \(u\) and set the incoming preceding bits to zero there,
+which retains the actual borrow and counts only edges within
+the tested interval. In all cases the terminal active word
+therefore contains the stipulated changes, or has length
+at least \(\min(\eta K,\rho)\) in the alternative hypothesis.
+The mixed-cube proof works as above because the cited cube
+row bound permits any terminal weight. Each \(G_a\) in that
+proof now also includes the terminal weight. We get
+\(O(2^{-\chi\rho})\) for the average absolute mixed cube.
+
+Use the same choices of \(\gamma,R_0,T\), now with
+\(\rho_0=\rho\), and keep \(\lambda=b\) fixed.
+Here \(.00179K<\mu\le .002K\) for large \(X\). The shift
+lengths are \(O(2^{3\mu})\le O(X^{.006})\), and the
+discrepancy errors still save a power since \(B'\gg X^{.008}\).
+The complete average consequently
+satisfies
+\[
+ \sum_{h\bmod P_b}
+    \sup_{\beta,\xi}\left|\sum_{0\le n<B'}
+          F_b(hn+\beta)\e(\xi n)\right|
+\ll P_b B'X^{-c_2}.
+\]
+Its prefix versions cost a logarithm.
+
+It remains to lift smaller progression slopes. In a dyad
+\(q\in[Q,2Q)\) with \(Q<P_b\), set \(A=P_b/Q\), an integer.
+For each \(t\in[A,2A)\), split the true progression
+variable \(n\bmod t\). There are \(t\) subrows and each
+has step \(qt\in[P_b,4P_b)\). Take the common upper row
+length \(B'=\lceil H/P_b\rceil+2\).
+Every subrow is a prefix of a row of that length.
+Average over \(t\), so the factor \(t/A\) is bounded.
+Each new step has at most \(\tau(qt)\) representations,
+and modulo \(P_b\) the interval \([P_b,4P_b)\) is at most
+three full repetitions. The length-\(B'\) estimate
+therefore bounds the original dyad by
+\[
+ (P_b B') X^{-c_2+o(1)}=O(H X^{-c_2+o(1)}).
+\]
+If \(Q\ge P_b\), use \(B'=\lceil H/Q\rceil+2\) directly
+and at most \(1+Q/P_b\) repetitions of the slope residues.
+Here \(Q\le X^{.978}\), so the row length is still allowed.
+Finally the pure mean of \(F_b\) is power-small from its
+Fourier row bound on the terminal collar. Summing dyads
+and subtracting that mean prove the assertion.
+\end{proof}
+
+Corollary~\ref{co:prime} holds with the centered \(F_b\)
+under the assumptions of Theorem~\ref{th:fixed} and the
+larger bound \(m\ll X^{1/2}\), since \(Wdm\le X^{.978}\)
+for large \(X\). In a fixed-order Heath--Brown identity,
+a smooth factor exceeding the square-root scale then
+gives exactly this Type I sum. For example, order four
+puts every truncated M\"obius factor at most \(X^{1/4}\).
+
+\section{The fixed-modulus Type II constraint}
+
+The same-modulus use of the two differences of
+Mauduit--Rivat \cite[(51), (53), and (56)]{MR} faces a
+different scale restriction. Take both factors \(m,n\asymp X^{1/2}\)
+and a sieve modulus \(d\asymp X^{.477}\), coprime to \(WN\).
+With \(m\) fixed, any nonzero shift of \(n\) preserving
+\(mn\equiv N\bmod d\) changes the true product by at least
+\(md\asymp X^{.977}\). The sufficient no-boundary-crossing
+condition for truncating below depth \(v\) is empty, since
+\(2^v\ll X^{.960}\).
+One can take the full period at depth \(v\). In the second
+difference, a shift \(m\mapsto m+d\,2^\kappa j\), \(j\ne0\),
+must keep both products in the same length-\(H\) interval.
+Consequently
+\[
+ 2^\kappa\ll H/(nd)\asymp X^{.009}.
+\]
+This deletes digits only below the bottom of the tested band.
+The retained band has \(.940K+O(1)\) bits, whereas in the
+unmodulated argument the retained period of (56) is shorter
+even than the full second-factor interval.
+This identifies a failure of that fixed-modulus shortening
+argument. The Type II estimate with the original sieve
+weights still requires control across its coupled rows.
+
+\begin{thebibliography}{9}
+\bibitem{Sp}
+L. Spiegelhofer, \emph{The level of distribution of the
+Thue--Morse sequence}, Compos. Math. \textbf{156} (2020),
+2560--2587. \href{https://doi.org/10.1112/S0010437X20007563}{DOI}.
+\bibitem{MR}
+C. Mauduit and J. Rivat, \emph{Prime numbers along
+Rudin--Shapiro sequences}, J. Eur. Math. Soc.
+\textbf{17} (2015), 2595--2642.
+\href{https://doi.org/10.4171/JEMS/566}{DOI}.
+\bibitem{Gate}
+Z. Shen, \emph{Fourier and cube bounds for reflected binary
+word counts}, Article IV research record, 2026.
+\end{thebibliography}
+\end{document}

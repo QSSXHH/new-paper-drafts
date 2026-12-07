@@ -1,0 +1,595 @@
+\documentclass[11pt]{article}
+\usepackage[top=.72in,bottom=.70in,left=.88in,right=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ph}{\varphi}
+\title{Sparse defect atoms in reflected binary triple spectra}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a relative four-dimensional local law conditional
+on an exact slow atom of two reflected binary triple
+spectra. It applies to all arrangements with
+\(J=o(m/\log m)\) target changes in a word of length \(m\),
+including fixed \(J\), and to every slow atom of polynomial
+model mass. A single true switch can have the full primitive
+integer lattice with fixed boundaries and still forbid a
+whole half-space of sites. On separated runs the slow law
+has an independent geometric repair description. We
+transfer the exact slow atoms with true boundary records
+to the original signed Chen forms at the physical word
+endpoint. The full endpoint comparison also gives
+prescribed central fast scores at these atoms, including
+an outlying slow atom at distance
+\(\asymp J\) from its mean when \(J\asymp\log m\).
+\end{abstract}
+
+\section{The scores and the relative law}
+
+Let \(x_0,\ldots,x_{m-1}\) be fair independent raw bits
+and \(t_0,\ldots,t_{m-1}\) a fixed target. An initial
+borrow \(b_0\) is independent of the raw bits. Define
+\[
+ y_i=(t_i-x_i-b_i)\bmod 2,\qquad
+ b_{i+1}=\mathbf1_{\{t_i-x_i-b_i<0\}}.
+\]
+Thus this is the actual reflection of words modulo \(2^m\).
+For a word \(z\) use the four integer coordinates
+\[
+ F(z)=\left(\sum_i z_i,\ \sum_{i\ge1}z_{i-1}z_i,\
+       \sum_{i\ge2}z_{i-2}z_i,\
+       \sum_{i\ge2}z_{i-2}z_{i-1}z_i\right).
+\]
+Write \(E\) for the initial and terminal pairs of both legs
+and their incoming and outgoing borrows. As in
+\cite[Section 1]{model}, \(F(z)\) and the endpoints give
+all eight overlapping triple counts by integral
+inclusion--exclusion. The resulting lattice change uses
+no index. Put
+\[
+ A=\begin{pmatrix}
+  -1&0&0&0\\-2&1&0&0\\-2&0&1&0\\-3&2&1&-1
+ \end{pmatrix},\qquad
+ C_m=(m,m-1,m-2,m-2),\qquad D=F(y)-A F(x)-C_m .
+\]
+The fast coordinate is \(F(x)\), the slow coordinate
+is \(D\), and together they are an affine unimodular chart.
+For an unpinned raw word its mean and covariance are
+\(\mu_m=(m/2,(m-1)/4,(m-2)/4,(m-2)/8)\)
+and \(V_m=\Cov(F(x))\), respectively. Let \(g_V\) be
+the centered Gaussian density with covariance \(V\).
+Both words are marginally uniform before any raw pins,
+so \(\E D=(0,1,2,5/2)\).
+
+\begin{theorem}\label{thm:relative}
+Let \(J\) be the number of changes of the target, and
+assume \(J=o(m/\log m)\). The following holds also if
+at most \(O(\log m)\) raw bits are prescribed in
+advance (all remaining bits are independent fair bits
+and \(b_0\) remains independent).
+Let \(\mathcal E\) determine any fixed number of actual
+raw or reflected digits or borrows, including, if desired,
+the full record \(E\). For \(h\in\Z^4\) put
+\(\nu=\PP(D=h,\mathcal E)\) in this model.
+For fixed \(B,M>0\), whenever \(\nu\ge m^{-B}\) and
+\(\|k-\mu_m\|_\infty\le M\sqrt m\),
+\begin{equation}\label{eq:relative}
+ \PP(F(x)=k,D=h,\mathcal E)
+            =(1+o(1))\,\nu\,g_{V_m}(k-\mu_m).
+\end{equation}
+Uniformity is over the incoming law, the target, and
+all such atoms and sites, with a uniform \(o(m/\log m)\)
+bound on \(J\). The formula retains the actual joint
+slow and boundary probability.
+\end{theorem}
+
+For comparison, the moving eight-dimensional local law
+in \cite[Theorem 1]{model} gives an absolute error on
+scale \(m^{-2}J^{-2}\) as \(J\to\infty\), and
+\cite[Proposition 3]{model} resolves the constant target.
+Theorem~\ref{thm:relative} concerns relative probabilities
+at a prescribed atom, including ones well outside the
+central slow region and nonconstant targets with bounded \(J\).
+
+\section{The exact exposed digits}
+
+A run means a maximal constant target segment. On a run
+of type \(t\), the stable borrow \(1-t\) stays stable and
+gives \(y_i=1-x_i\). With wrong borrow \(t\), the first
+raw bit different from \(t\) repairs the borrow for the
+next position. At all positions up through that repair,
+the two emitted bits are equal. If there is no repair
+inside the run, the whole run has equal emitted bits.
+At a target change the two roles of the borrow are
+exchanged. This describes every path, including two
+consecutive runs in which the entry borrow differs.
+
+Write \(\mathcal W=\{i:y_i=x_i\}\); it is a union of
+prefixes of runs. On the complementary word \(1-x\)
+the exact identity is
+\begin{equation}\label{eq:b0}
+ F(1-x)-A F(x)-C_m=
+ B(a,b,c,d)=(0,\ a+d,\ a+b+c+d,\ 2a+b+c+2d-ab-cd),
+\end{equation}
+where \(a,b\) and \(c,d\) are the first and last raw
+pairs. It follows by expanding each complemented
+monomial and keeping the deleted boundary terms.
+Consequently
+\[
+ D=B(a,b,c,d)+\bigl(F(y)-F(1-x)\bigr).
+\]
+Every nonzero term in the last difference uses a
+position of \(\mathcal W\). Each monomial has diameter
+at most two. The difference, including terms created
+at run joins, is therefore determined once the raw
+bits at distance at most two from \(\mathcal W\) are known.
+
+Reveal \(b_0\). In increasing order of the runs, if a
+run enters wrong, reveal its raw prefix through the
+first repair or through the end. Stable entry needs
+no raw information to determine the next borrow.
+After this pass expose the raw halo of distance two
+on each side of those prefixes. Finally reveal the
+raw ends and any additionally tested raw positions or
+raw inputs of tested reflected positions. Borrow values
+are already determined by the run and repair record.
+The transcript determines \(D,\mathcal E\) exactly.
+Each possible transcript is a cylinder in the exposed
+raw coordinates \(\omega\), together with the initial
+borrow. All unexposed raw bits under that transcript
+remain independent and fair.
+
+Let \(R=J+1\). The count of newly revealed bits in a
+single wrong run has conditional tail
+\(\PP(L_r\ge j\mid\text{earlier information})\le2^{-(j-1)}\)
+for \(j\ge1\). Indeed the first \(j-1\) newly inspected
+fair bits must all equal the target. Prescribed bits
+may cause earlier stopping and are counted separately.
+There are at most four new halo positions per run,
+in addition to the initial prescriptions and a bounded
+number at explicit records.
+For a fixed positive small \(a\), the conditional
+exponential moments of \(L_r\) are uniformly bounded.
+Iteration and Markov's inequality show that, for every
+\(B_0>0\), the transcript exposes at most
+\begin{equation}\label{eq:expose}
+            C_{B_0}(R+\log m)
+\end{equation}
+bits except on a set of probability \(O(m^{-B_0})\).
+This estimate also permits very short runs and overlapping
+halos. It imposes a bound on the sum of the repair lengths.
+
+\section{Fast counts on an exposed cylinder}
+
+\begin{lemma}\label{lem:raw}
+Fix the values of \(f\le m/32\) arbitrary raw bits, leaving
+the rest independent and fair. Write \(\mu_\omega,V_\omega\)
+for the mean and covariance on this cylinder. Uniformly
+in \(k\in\Z^4\), its fast local law is
+\begin{equation}\label{eq:raw}
+   \PP_\omega(F(x)=k)=g_{V_\omega}(k-\mu_\omega)
+                            +O(m^{-2-c_0})
+\end{equation}
+for an absolute \(c_0>0\). The covariance eigenvalues
+are \(\asymp m\), and \(V_\omega=V_m+O(f)\) entrywise.
+\end{lemma}
+
+\begin{proof}
+In an intact free eight-bit tile put two zero buffers
+before and after four raw positions. Use the middle
+integers \(0,1,3,5,7\) in low-to-high reading order.
+They all have the same exit history. Their score
+differences against the zero word are
+\[
+(1,0,0,0),\quad (2,1,0,0),\quad
+(2,0,1,0),\quad (3,2,1,1).
+\]
+The determinant is one. At any torus angle a pair of
+paths with a common exit and score difference \(v\)
+gives absolute row deficit \(\gg|1-\e(\theta\cdot v)|^2\).
+The unit lattice yields a deficit \(\gg\|\theta\|_{\T^4}^2\).
+There are \(\gg m\) intact tiles in an aligned partition,
+since at most \(f\) meet a frozen bit. The other
+transition matrices have row norm at most one.
+Multiplication gives \(e^{-c m\|\theta\|_{\T^4}^2}\)
+for the absolute characteristic function, with leading
+constant one. This yields the covariance lower bound
+by expansion at zero. Each coordinate is a sum of
+bounded range-two rewards, giving the upper bound.
+Changing the law at one position changes \(O(1)\)
+local covariances, so changing \(f\) positions costs \(O(f)\).
+
+For completeness center the local rewards using their
+conditional means. Split into blocks of length
+\(\lfloor m^{1/8}\rfloor\), separated by two reward
+indices. The kept blocks are independent. The discarded
+centered sum has variance \(O(m^{7/8})\), by range-two
+dependence. At scaled frequency \(z/\sqrt m\) it costs
+\(O(|z|m^{-1/16})\) by Cauchy--Schwarz. The variance
+of the retained sum differs from \(V_\omega\) by
+\(O(m^{7/8})\). For every kept block the trivial
+bound on its centered score is \(O(m^{1/8})\).
+Taylor expansion of its characteristic function and
+multiplication, using the sum of third moments, have
+total error \(O((1+|z|)^3 m^{-1/4})\) for
+\(|z|\le C\sqrt{\log m}\), plus the variance error
+\(O(|z|^2m^{-1/8})\). All these bounds are uniform in
+the frozen positions and values. Outside this ball use
+the exponential torus bound just proved and the Gaussian
+tail, with \(C\) sufficiently large. Fourier inversion has
+Jacobian \(m^{-2}\). This proves \eqref{eq:raw}, for example
+with \(c_0=1/40\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relative}]
+Use the exposure in Section 2 with a deterministic
+stopping bound \(M_0=\lceil C_{B_0}(R+\log m)\rceil\).
+This includes the halos and the fixed records. The
+unstopped exceptional probability is \(O(m^{-B_0})\).
+At each step the next previously unseen index is a
+function of known data. For the Doob martingale of
+the final fast vector, the change in conditional mean
+upon its reveal is bounded: changing this one bit
+changes only the boundedly many monomials that contain
+it. Initially prescribed bits shift the prior mean by
+only \(O(\log m)\). Azuma's inequality, after the deterministic
+stop and padding with zero increments, therefore gives
+\begin{equation}\label{eq:meanshift}
+ \|\mu_\omega-\mu_m\| \ll_{B_0}
+               \sqrt{(R+\log m)\log m}
+\end{equation}
+outside a set of probability \(O(m^{-B_0})\).
+Because \(J=o(m/\log m)\), this is \(o(\sqrt m)\), while
+\(V_\omega-V_m=o(m)\) by Lemma~\ref{lem:raw}.
+On every remaining transcript the fast density at a
+central site is therefore \((1+o(1))g_{V_m}(k-\mu_m)\),
+including the local error in \eqref{eq:raw}.
+Sum over the transcripts realizing \(D=h,\mathcal E\).
+Before imposing a lower bound on \(\nu\), the result
+is a multiplicative \(1+o(1)\) on the displayed main
+term and an additive \(O(m^{-B_0})\).
+With \(B_0>B+3\) the latter is \(o(\nu m^{-2})\).
+\end{proof}
+
+\section{Separated repairs and a one-switch obstruction}
+
+In a wrong run of type \(t\), let \(j\) be the number
+of initial raw bits equal to \(t\) before the repair.
+Let \(l,r\) be the two-bit left and right halos in
+complemented (reflected stable) coordinates. Put
+\begin{equation}\label{eq:runmark}
+ \Delta_t(j;l,r)=F(l\,t^j(1-t)\,r)
+                         -F(l\,(1-t)^j t\,r).
+\end{equation}
+At the left end of the whole word one takes the empty
+left halo. This marker is the exact difference caused by
+the equal-emission prefix whenever the halos are present
+and disjoint from the other repairs.
+
+\begin{proposition}\label{prop:convolution}
+Suppose the \(R\) runs have lengths \(m_r\ge5\), with
+unconditioned independent raw bits and any independent
+incoming borrow. The slow vector and its true end record
+can be coupled to the following model at error probability
+\(\le\sum_r2^{-(m_r-4)}\).
+The first run is stable or wrong according to the true
+incoming law. Each subsequent run is wrong. Use independent
+geometric repair indices with law \(\PP(j=k)=2^{-k-1}\)
+and independent fair right halos for the wrong runs.
+The left halo at any interior wrong run is the complement
+of an independent final raw pair of the preceding run.
+These interior increments are mutually independent and
+independent of the end data and the first-run mark.
+Add the increments, the first-run term if present,
+and \(B(a,b,c,d)\) from \eqref{eq:b0}, using the actual
+first raw pair of the model and its independent final raw
+pair. The outgoing borrow in the model is stable.
+\end{proposition}
+
+\begin{proof}
+In run \(r\) generate its first \(m_r-2\) raw bits as a
+segment of an independent infinite fair word; generate its
+last raw pair independently. In a wrong run the geometric
+repair index and its two successors are contained in that
+segment whenever \(j\le m_r-5\).
+The chance of failure is \(2^{-(m_r-4)}\).
+On success the run reaches its stable borrow and the next
+run enters wrong. A left halo is exactly the previous run's
+separately generated terminal pair, hence is disjoint from
+the randomness deciding that run's mark. An interior
+mark uses this pair and its own fresh prefix and right
+halo. The first-run mark, including its first pair, is
+generated separately. The last pair enters \(B\), which
+splits into a left part and a right part. On simultaneous
+success the mismatch prefixes are separated by at least
+two stable digits between their affected monomials.
+Summing \eqref{eq:runmark} thus reconstructs every term of
+the difference, with no double counting. The real and
+model records then agree. A union bound pays failures.
+\end{proof}
+
+For each interior wrong-run mark the slow lattice is
+primitive. For \(t=0,j=1\) and both halos \(00\), the
+mark is zero. For \(t=0,j=0\), with left halo \(00\)
+and right halo \(00,01,10,11\), its values are
+\begin{equation}\label{eq:unit}
+ (1,0,0,0),\quad(1,0,1,0),\quad(1,1,0,0),\quad(1,1,1,1).
+\end{equation}
+These have determinant of absolute value one, and
+each mark has probability bounded below.
+Replacing \(t=0\) by \(t=1\) in \eqref{eq:runmark}
+negates each difference for fixed halos.
+In particular each interior geometric mark has a
+characteristic bound \(e^{-c\|\psi\|_{\T^4}^2}\) by a
+finite-pair argument.
+
+\begin{corollary}\label{cor:one}
+Consider a target with a long zero run followed by a
+long one run, entering the zero run stably. For every
+raw word, \(D_1\ge-1\). Nevertheless with both actual
+end pairs and both borrows fixed to any compatible
+record with complementary end pairs and stable end
+borrows, the slow affine lattice is
+\(\Z^4\), with all five marks above attainable up to
+the fixed endpoint offset. In particular the primitive
+lattice does not imply full central support at bounded
+\(J\).
+\end{corollary}
+
+\begin{proof}
+Only the final run can be wrong. A repair at position
+\(j\) there gives \(D_1=j-1\); a complete failure gives
+the full final run length. To realize the displayed
+five affine points with the same end records, put
+the halo bits and the first one or two tested repair
+bits strictly away from the global boundaries.
+Their stable terminal parts allow arbitrary compatible
+ends. Equation \eqref{eq:b0} is then a fixed offset, with
+first coordinate zero, and the negatives of
+\eqref{eq:unit} give the basis.
+\end{proof}
+
+\section{True short-window applications}
+
+Keep \(X=N\) even, \(.9732<s<.9735\), \(H=X^s\),
+\(u=\lceil .020\log_2 X\rceil\), \(v=\lfloor s\log_2 X\rfloor\),
+and \(P=2^v\), \(m=v-u\). Use the actual bulk interval
+\(\eta P\le |I|\le P\), the fixed squarefree \(6\mid W\)
+and the strict class \(a_0\bmod W\) of
+\cite[Section 1]{endpoint}. The two scored words are
+the true digit windows on \(x,N-x\). Let \(M_I\) be
+the exact mean on that physical progression, and \(T_f\)
+one of the original three signed forms, with
+\(D_{\rm sieve}=X^{.4732}\), \(z=X^{.0915}\), \(Y=X^{.303}\).
+In particular the switched products retain both original
+order cutoffs, the reflected interval and the product
+congruence \(n\equiv N\bmod d\).
+
+\begin{theorem}\label{thm:slow}
+If \(J=o(m)\), every exact slow atom
+\(\{D=h,\mathcal E\}\), with any fixed number of true
+digit or borrow records in the word, satisfies
+\[
+  T_f(\mathbf1_{\{D=h,\mathcal E\}})
+  =T_f(1)\,M_I(\mathbf1_{\{D=h,\mathcal E\}})
+                       +O_B(H(\log X)^{-B})
+\]
+uniformly on each of the three forms and \(B>0\).
+The same holds when \(J\le\gamma m\) for a sufficiently
+small fixed \(\gamma>0\). Every such atom of model mass
+\(\nu_I\ge(\log X)^{-B_1}\) has
+\(\gg H\nu_I/(\ph(W)(\log X)^2)\)
+actual Chen representations.
+\end{theorem}
+
+\begin{proof}
+In the eight-angle torus the slow characters are
+\((\theta_x,\theta_y)=(-A^t\psi,\psi)\).
+For a stable constant block \eqref{eq:b0} reduces their
+phase to an endpoint phase, also when up to two
+joining rewards are included from its actual input state.
+On an entering wrong borrow split by the first repair,
+including the never-repaired path. Each prefix through that
+repair is a low-digit cylinder. Expose at most two more
+raw bits to account for the two joining rewards.
+There are \(O(h+1)\) choices on a block of length \(h\).
+The terminal state consists of the top two bits on both
+legs and the exit borrow, giving at most a fixed number
+of intervals of raw block values for each terminal state.
+Each interval has shifted Fourier mass \(O(h+1)\).
+A low cylinder has ordinary mass one. Thus the maximum
+shifted row mass is \(O((h+1)^2)\) on every constant run,
+uniformly in all slow angles and the actual input state.
+This is the memory-two version of the run calculation in
+\cite[Section 2]{complement}.
+
+Under concatenation these row masses submultiply, by the
+split \(k=k_2+Q_2 k_1\) at a word of size \(Q_1Q_2\).
+Consequently the full word has shifted mass at most
+\[
+ C^R\prod_{r=1}^R (m_r+1)^2
+               \le C^R(1+m/R)^{2R}.
+\]
+Any fixed record is a bounded union of intervals on its
+own digit grid or a low-word cylinder. Its physical
+Fourier mass is \(O(\log(2P))\) for one record, so a
+fixed number adds only a logarithmic power.
+Paste the two true lower borrow strips at \(u\);
+completion in the low cell costs another \(O(\log(2P))\).
+The resulting phase is bounded by one and varies only
+on the two actual strips per cell of length \(2^u\),
+with cyclic variation \(O(P/2^u)\).
+If \(R=o(m)\), the Fourier mass bound is \(X^{o(1)}\).
+If \(J\le\gamma m\), choosing \(\gamma\) sufficiently
+small fits the fixed Fourier threshold. Apply the
+physical endpoint comparison of \cite[Theorem 1]{endpoint}
+uniformly in \(\psi\), and integrate over \(\T^4\).
+The original positive bracket gives the claimed count
+for inverse-logarithmic mass. All comparisons keep
+the ordinary mean on the actual interval.
+\end{proof}
+
+\paragraph{An outlying atom on an explicit true target.}
+Choose an even number \(R\) of runs, beginning with a
+long one run. Alternate, and end with a long zero run.
+Require \(2^u\mid N\), so every strict odd \(x\) enters
+with \(b_u=1\). Choose all run lengths \(\gg m/R\).
+In each one run force repair at its third bit by the
+raw prefix \(110\), and put two raw zeros immediately
+after it. In each zero run force repair at its first
+bit by raw input \(1\), followed by two zeros.
+At the end of every run except the final one put two
+raw zeros. These are compatible genuine digit
+prescriptions when every run has length at least seven.
+
+The terminal raw pair \(c,d\) on the final run can be
+chosen to fit the interval. Indeed choose a full aligned
+dyadic subcell of length \(\asymp_\eta P\) inside \(I\).
+It fixes only \(O_\eta(1)\) highest raw bits. Take a
+compatible final pair and fix any of its still free bits.
+This is disjoint from all repair prefixes for long runs.
+Then the strict model has the fixed true endpoint record
+and the slow atom
+\begin{equation}\label{eq:example}
+ D=\left(R,\ \tfrac32 R+d,\ 2R+c+d,\ 2R+c+2d-cd\right),
+ \qquad \nu_I\gg_\eta 2^{-6R}.
+\end{equation}
+To compute it, the interior mark on a one run is
+\((1,1,2,1)\); on a zero run it is \((1,2,2,3)\).
+The first-run mark without its left halo is
+\((1,0,0,-1)\), and the raw first pair is \(11\).
+Add \(B(1,1,c,d)\) to obtain \eqref{eq:example}.
+The model mass follows by counting the free raw bits
+in the subcell with the two true lower strips and
+the strict progression. The counting error relative
+to the raw-word model is \(O_W(2^{-u})\) absolutely,
+from the \(O_W(1)\) discrepancy per low strip.
+
+These are actual even targets. For example take \(K_0\)
+a large multiple of 50, set top bit \(K_0\), set all
+bits below \(u=K_0/50+1\) to zero, and prescribe the
+pattern up to \(v_0=\lfloor sK_0\rfloor\).
+If the actual \(v\) is \(v_0+1\), the additional zero
+only lengthens the last run. An optional bit at
+\(v_0+2\) or \(v_0+3\) can give \(N\equiv0\bmod6\)
+without changing these facts. Thus \(W=6,a_0=1\), for
+instance, is strict throughout.
+Take \(R\asymp\log m\) even, so \eqref{eq:example}
+is an inverse-polynomial atom with \(D_1\asymp J\),
+beyond the central \(\sqrt J\) region. One may also
+take \(R=2\) for a true \(J=1\) example. Theorem~\ref{thm:slow}
+realizes the four slow integers and their true record
+by \(\gg 2^{-6R}H/(\ph(W)(\log X)^2)\) Chen
+representations. Theorem~\ref{thm:relative} gives in
+addition a model mass \(\gg_M 2^{-6R}m^{-2}\) for every
+central fast site paired with this same atom. The next
+corollary realizes these full marked profiles on the
+same three arms.
+
+For the one-switch obstruction of Corollary~\ref{cor:one},
+use the same top and low construction but prescribe a
+zero run followed by a one run. Put an additional one
+at \(v_0\) so that a possible extra tested digit still
+belongs to the last run. This gives the strict exact
+inequality \(D_1\ge-1\) on every actual integer in any
+permitted window. Holding both raw endpoint pairs in a
+compatible subcell leaves all five primitive defect
+witnesses in its true model. The positive-barrier and
+the empty half-space are thus statements about actual
+integer reflection.
+
+\begin{corollary}\label{cor:full}
+Under the physical conditions of Theorem~\ref{thm:slow},
+assume \(J=o(m/\log m)\) and take a true atom
+\(\{D=h,\mathcal E\}\) of actual strict mass
+\(\nu_I\ge m^{-B}\). Then, for every integer
+\(\|k-\mu_m\|_\infty\le M\sqrt m\),
+\begin{equation}\label{eq:clip}
+    M_I(F(x)=k,D=h,\mathcal E)
+           =(1+o(1))\nu_I\,g_{V_m}(k-\mu_m).
+\end{equation}
+In particular the prescribed profile pair and its record
+have \(\gg_M H\nu_I/(\ph(W)(\log X)^2m^2)\) genuine
+Chen representations. If both end pairs are specified,
+this determines all eight counts on both legs.
+The result applies to the outlying atoms
+\eqref{eq:example}, with their complete end record.
+\end{corollary}
+
+\begin{proof}
+Partition the actual integers of \(I\) into maximal
+aligned dyadic cells. There are at most two per size.
+Discard cells of length less than \(P m^{-B-4}\).
+Their total strict probability is \(O_{\eta,W}(m^{-B-4})\).
+Each remaining cell prescribes only \(O_B(\log m)\)
+highest raw bits of the word. Each free word in the
+cell occupies a complete low-cell interval of length
+\(2^u\).
+The two true lower borrow strips have lengths independent
+of the high raw word. Their exact \(a_0\bmod W\) counts
+are the lengths divided by \(W\), to error \(O_W(1)\).
+On this dyadic cell the exact law of the raw bits and
+the incoming borrow thus differs in total variation by
+\(O_W(2^{-u})\) from fair independent free raw bits and
+an independent incoming borrow with the strip probabilities.
+All remaining true digits and borrows are deterministic
+from these data.
+
+Use the proof of Theorem~\ref{thm:relative} in each cell,
+before applying the lower bound to its slow probability.
+Its main term uses the same \(g_{V_m}(k-\mu_m)\)
+throughout and its additive error is \(O(m^{-B-4})\).
+Taking the strict weighted average of the cell equations
+therefore proves \eqref{eq:clip}, since
+\(g_{V_m}(k-\mu_m)\asymp_M m^{-2}\).
+
+Theorem 1 of \cite{finite} compares the full fixed-memory
+score and true record on this same interval and strict
+class. Here one applies it to \((F(x),F(y))\), then takes
+the indicator of the specified affine chart values and
+record. An incoming borrow at position \(j\) is
+\(t_j\oplus x_j\oplus y_j\), and the outgoing borrow
+follows from that digit subtraction. The theorem
+therefore includes the actual borrow and both raw and
+reflected end pairs. The absolute signed errors are
+arbitrarily small logarithmic powers relative to \(H\)
+on each arm. The unchanged positive bracket gives the
+claimed lower bound with \eqref{eq:clip}.
+\end{proof}
+
+Sobolewski \cite[Theorem 1.2]{sob} treats a scalar
+pattern-count difference under addition of a fixed
+shift. The result here conditions on four exact slow
+coordinates with true ends in finite reflection,
+including sparse noncentral support.
+
+\begin{thebibliography}{9}
+\bibitem{model} Z. Shen, \emph{Local limits for all reflected
+binary triple counts}, Article IV research record v292.
+\bibitem{endpoint} Z. Shen, \emph{Fourier mass at the physical
+endpoint of the Chen sieve}, Article IV research record v303.
+\bibitem{complement} Z. Shen, \emph{Complement invariants at
+the physical endpoint of the Chen sieve}, Article IV
+research record v304.
+\bibitem{finite} Z. Shen, \emph{Finite-memory statistics at
+the physical endpoint of the Chen sieve}, Article IV
+research record v305.
+\bibitem{sob} B. Sobolewski, \emph{On the behavior of binary
+block-counting functions under addition},
+\href{https://arxiv.org/abs/2412.15851}{arXiv:2412.15851}.
+\end{thebibliography}
+\end{document}

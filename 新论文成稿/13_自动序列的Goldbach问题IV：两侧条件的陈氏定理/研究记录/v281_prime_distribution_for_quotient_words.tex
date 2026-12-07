@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\linespread{.97}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ph}{\varphi}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\title{Prime distribution with two prescribed\\quotient words at comparable scales}
+\author{Zihao Shen}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed even target we prove a relative prime progression
+estimate for two independently
+prescribed binary and ternary quotient words of logarithmically growing
+length, with compatible reflected words selected by the genuine
+borrow branches. A bounded weight in the upper words can be retained.
+The estimates reach modulus level \(X^{.320}\) with upper
+cuts at \(X^{.990}\), and level \(X^{.312}\) with upper cuts at \(X^{.975}\).
+We use a shifted additive large sieve on medium Heath--Brown blocks.
+A reduced numerator count treats the complementary blocks with a
+long smooth factor, including the principal conductor at nonzero
+physical frequencies.
+\end{abstract}
+
+\section{Prime counts with the true words}
+
+Let \(X=N\) be even and let \(P=2^{a_0}\) and \(Q=3^{b_0}\) be
+both comparable to \(\sqrt X\). Write \(L=\log X\) and
+\(\e(t)=\exp(2\pi i t)\).
+Fix \(6\mid W\) and an admissible class \(x\equiv r\bmod W\),
+so that \((r(N-r),W)=1\).
+Let \(0<c<1/2\) be fixed and let \(g\) be a step function of
+modulus at most one supported on \([cX,(1-c)X]\).
+Use powers \(K_2=2^{j_2}\), \(K_3=3^{j_3}\) with
+\(K_2,K_3\asymp X^{.002}\).
+For \(T=P,Q\), take an interval \(I_T\subset[0,T)\) of length
+\(\ell_T\ge\gamma T\) for fixed \(\gamma>0\).
+For any two prescribed residues \(v_2\bmod K_2,v_3\bmod K_3\), put
+\[
+ \begin{split}
+ w(x)&=g(x)\one_{\lfloor x/P\rfloor\equiv v_2\ (K_2)}
+           \one_{\lfloor x/Q\rfloor\equiv v_3\ (K_3)}
+           \one_{x\bmod P\in I_P}\one_{x\bmod Q\in I_Q},\\
+ \mu&=\frac{\ell_P\ell_Q}{P Q K_2K_3}.
+ \end{split}
+\]
+For an integer \(x\), the reflected quotient in each base is
+\(\lfloor N/T\rfloor-\lfloor x/T\rfloor-\one_{x\bmod T>N\bmod T}\).
+Choosing \(I_T=[0,N\bmod T+1)\) or \([N\bmod T+1,T)\)
+fixes its incoming borrow and hence the genuine lower word
+on \(N-x\). At least one of these two intervals has length
+at least \(T/2\). When \(N=PQ\), the full intervals recover
+the complementary quotients of \cite{Shifted} on the strict class.
+The step multiplier can prescribe
+any joint function of the upper words on both legs and bases
+above cuts \(2^{k_2},3^{k_3}\asymp X^\rho\).
+Within each base cell the reflected upper quotient is the
+difference of upper quotients minus the actual incoming borrow.
+The latter changes at a single threshold determined by the
+remainder of \(N\). The two partitions together therefore
+have \(O(X^{1-\rho})\) pieces, as in \cite[Section~1]{Shifted}.
+
+\begin{theorem}\label{thm:prime}
+Let \(g\) have \(O(X^{1-\rho})\) jumps, including endpoints.
+For either \((\kappa,\rho)=(.320,.990)\) or \((.312,.975)\), and
+every fixed \(A,C>0\), one has
+\begin{align}
+ \sum_{\substack{d\le X^\kappa\\(d,WN)=1}}\tau(d)^C
+ \left|\sum_{\substack{p\equiv r\ (W)\\p\equiv N\ (d)}}
+           w(p)
+       -\frac1{\ph(Wd)}\int\frac{w(t)}{\log t}\dd t\right|
+ &\ll_{A,C} \mu X L^{-A}. \label{eq:unweighted}
+\end{align}
+The estimate is uniform in the two prescribed words, in the step
+values and in the positions of their jumps, with bounded constants
+in the support and comparability assumptions. Moreover,
+\[
+ \int\frac{w(t)}{\log t}\dd t
+     =\mu\int\frac{g(t)}{\log t}\dd t+O(X^{.994+o(1)}).
+\]
+It follows that this continuous mass is \(\asymp\mu X/L\)
+when \(g\ge0\) and \(\int g\gg X\). The result is unconditional,
+with a possibly ineffective large-\(X\) threshold.
+\end{theorem}
+
+We work first with log-weighted primes and with Lebesgue density.
+All estimates are uniform after truncating the support at a
+further physical endpoint. Partial summation then proves
+\eqref{eq:unweighted}.
+
+\section{Eliminating zero frequency and completing the moduli}
+
+Choose the upper smoothing length \(h=X^{.984}\) in the first box
+and \(h=X^{.968}\) in the second. Replace \(g\) by \(g_h\), using
+a smooth compactly supported probability kernel of width \(h\).
+Smooth the two periodic lower-word indicators separately at
+physical width \(X^{.480}\), as in \cite[Section~3]{Shifted}.
+Its changed set has \(O(X^{.980})\) integer points, and the two
+upper smoothing boundaries cost \(O(X^{.994})\) and \(O(X^{.993})\),
+respectively. These errors are counted once before using Fourier
+series. For fixed \(n\) in the enlarged bulk the original
+sieve moduli counted in its discrepancy divide \(N-n\ne0\).
+Their total divisor-bounded weight is \(X^{o(1)}\), so the
+integer boundary costs are power-small relative to \(\mu X\).
+The continuous boundary costs follow from the corresponding
+lengths and \(\sum_{d\le X^\kappa}\tau(d)^C/\ph(d)\ll L^{O_C(1)}\).
+
+In a single base the unsmoothed Fourier coefficient for the word
+\(v\bmod K\) and its strip \(I_T\) is
+\[
+  \frac{\e(-kv/K)}{TK}\int_{I_T}\e(-ks/(TK))\dd s .
+\]
+Thus smoothing yields absolute coefficient sum \(O(L)\) in that
+base, and the constant coefficient is exactly \(\ell_T/(TK)\).
+The product has absolute coefficient sum \(O(L^2)\)
+and constant coefficient \(\mu\). On dropping a uniformly
+power-small tail its frequencies are sums \(k_2/(P K_2)+k_3/(Q K_3)\),
+where each \(|k_i|\ll X^{.042}\).
+The coprimality of the two periods leaves only the simultaneous
+zero as the zero wave. The \(S\)-adic two-period estimate of
+\cite[Lemma~1]{Comparable} gives, at every retained nonzero frequency,
+\begin{equation}\label{eq:theta}
+             X^{-.550}\ll |\theta|\ll X^{-.460}.
+\end{equation}
+Both periods have size \(X^{.502}\). Thus the lower bound
+\(X^{-.544-\epsilon}\) from that result suffices here.
+That separation permits a possibly ineffective threshold.
+
+For the zero wave restore \(g\), since the smoothing cost is already
+admissible. The Perelli--Pintz--Salerno maximal short-interval
+Bombieri--Vinogradov theorem \cite[(2) and the theorem on p.~530]{PPS}
+applies on every bulk dyadic range. Use the power \(.970\) of
+the dyadic upper endpoint as its length parameter \(Y\asymp X^{.970}\).
+It allows moduli up to a constant times \(X^{.470}L^{-B}\),
+includes any interval of length at
+most \(Y\) in that range, and has error sum \(O_A(Y L^{-A})\).
+The actual modulus \(Wd\) lies within its allowed range with fixed
+power headroom. Cut the intervals of constancy of \(g\) into
+\(O(1+X/Y+X^{1-\rho})=O(X/Y)\) intervals of length at most \(Y\).
+The theorem also applies with \(\tau(d)^C\) in the sum, using
+Cauchy--Schwarz and the crude discrepancy \(O((Y/d+1)L)\).
+Indeed the second sum with \(\tau(d)^{2C}\) is \(O(Y L^{O_C(1)})\),
+and one can increase the logarithmic saving in the unweighted bound.
+The prime powers can be removed at cost \(X^{1/2+o(1)}\)
+before multiplying by \(\mu\), since each bulk integer pays
+only divisors of \(N-n\).
+Thus the zero wave is handled with error \(O(\mu X L^{-A})\).
+
+We explain the reduction for each nonzero wave. Take arbitrary
+signed \(\lambda(d)\) of modulus at most \(\tau(d)^C\), supported
+on the prescribed moduli, and define the primitive kernel
+\[
+ C_e(n)=\frac1{\ph(e)}
+       \sum_{\chi\bmod e}^{*}\overline{\chi(N)}\chi(n).
+\]
+The original primes in the bulk are units modulo all \(d\le X^\kappa\).
+Consequently their exact signed progression selector becomes
+\begin{equation}\label{eq:lift}
+      \one_{n\equiv r\ (W)}\sum_{e\le X^\kappa}\lambda_e C_e(n),
+ \qquad \lambda_e=\ph(e)\sum_{e\mid d}\frac{\lambda(d)}{\ph(d)}.
+\end{equation}
+Each \(\lambda_e\ll X^{o(1)}\) in modulus.
+For any bulk integer \(n\), primitive orthogonality and
+\(N-n\ne0\) give
+\[
+ \sum_{e\le X^\kappa} |\lambda_e C_e(n)|
+ \ll X^{o(1)}
+     \sum_{j\mid N-n}j\sum_{\substack{e\le X^\kappa\\j\mid e}}e^{-1}
+ \ll X^{o(1)} .
+\]
+If \(n\) is a nonunit modulo \(e\), its primitive kernel vanishes.
+The other terms in the displayed bound follow by expanding exact
+primitive orthogonality on the units. We may extend the prime
+log weight after \eqref{eq:lift} to \(\Lambda(n)\) at total cost
+\(X^{1/2+o(1)}\), by counting prime powers with exponent at least two.
+The nonzero-wave Lebesgue models are negligible since
+\(\int g_h(t)\e(\theta t)\dd t\ll (1+X^{1-\rho})/|\theta|\)
+by the total variation of \(g_h\) and \eqref{eq:theta}.
+
+\section{The two Heath--Brown configurations}
+
+Use Heath--Brown's identity with \(k=20\)
+\cite[Lemma~1]{HB}. In its finite expansion on \(n\le X\),
+each truncated M\"obius variable is at most \(X^{.05}\).
+All other factors have coefficients \(1\) or \(\log\), with
+one logarithm per term. Split each variable by a smooth dyadic
+partition. The contributing products of scales are comparable to
+\(X\), and the number of dyads is a fixed power of \(L\).
+
+Let \(u=.342\) in the first box and \(u=.350\) in the second.
+If there is an individual scale in \([X^{.090},X^u]\), use it as the
+first factor \(a\). If the product of scales smaller than \(X^{.090}\)
+exceeds \(X^{.090}\), one can take a subproduct reaching that
+lower threshold with size at most \(X^{.180}\).
+Either choice yields two divisor-bounded groups with
+\begin{equation}\label{eq:medium}
+            X^{.090}\ll U\ll X^u,\qquad UB\asymp X.
+\end{equation}
+Here \(U\) is the first group scale and \(B\) the remaining scale.
+If neither choice is available, some single unrestricted variable
+has scale \(B>X^u\). Use it as the second factor \(b\), combining
+all other variables into \(a\). In this case
+\begin{equation}\label{eq:long}
+ U\ll X^{1-u},\qquad UB\asymp X,
+\end{equation}
+and the coefficient of \(b\) is a smooth cutoff of scale \(B\)
+times \(1\) or \(\log b\).
+The hard M\"obius cutoffs in the identity stay in the grouped
+coefficients. Every term retains the product argument \(g_h(ab)\).
+
+\subsection{Medium blocks}
+
+For a conductor shell \(e\asymp R\) put \(F=X^{.001} U/h\).
+We use the shifted estimate from \cite[Section~2]{Shifted}
+in the following form, with arbitrary divisor-bounded dyadic
+coefficients \(\alpha_a,\beta_b\):
+\begin{align}
+ \mathcal B_R(\theta)&=
+     \sum_{ab\equiv r\ (W)}
+    \alpha_a\beta_b g_h(ab)\e(\theta ab)
+            \sum_{e\asymp R}\lambda_e C_e(ab),\notag\\
+ \frac{|\mathcal B_R(\theta)|}{X}
+  &\ll X^{o(1)}
+       \left(U^{-1/2}+R^{-1/2}
+         +\left(F+(U|\theta|+F)^2+\frac{FR^4}{B}
+                          +\frac1B\right)^{1/4}\right).
+ \label{eq:mediumLS}
+\end{align}
+For clarity, its proof needs \(U|\theta|+F\ll1\), which holds
+in \eqref{eq:medium}. The smaller \(U\) range in the application
+in \cite{Shifted} comes from the order of the three switched primes.
+In the Cauchy square over \(b\), a row pair \(a,a'\) has nonzero
+coefficient \(\ll X^{o(1)}/M\) at each reduced denominator
+\(M\le4R^2\), and its zero coefficients sum over all pairs to
+\(O(X^{o(1)}(U+U^2/R))\), by \cite[Lemma~3]{Conductor}.
+Poisson confines the nonzero frequencies to an interval of
+width \(O(F)\) centered at \(-W\theta(a-a')\).
+On \(M\asymp M_0\) the coefficient squared sum is
+\(O(X^{o(1)}(F+M_0^{-2}))\). The additive large sieve gives a
+squared transform sum \(O(B(B+M_0^2))\) on this shifted subset.
+Since \(M_0^{-1}\ll U|\theta|+F\), the two Cauchy steps give
+\eqref{eq:mediumLS}. The true guard merely selects the
+\(b\) progression for each \(a\bmod W\).
+
+On \(R\ge X^{.012}\) the two parameter boxes give
+\(F R^4/B\ll X^{-.019}\) by \eqref{eq:medium}.
+The other terms save more than the minimum saving of
+\(.019/4=.00475\). This beats the prescribed word mass
+exponent .004.
+
+For \(e\le X^{.012}\) expand the primitive kernel and the guard
+in additive Fourier series. The primitive kernel has absolute
+coefficient sum at most one, as follows from the local formulas
+in the next subsection. The phases have the form \(\alpha=\theta+j/q\)
+with \(q\ll_W X^{.012}\).
+By Dirichlet approximation there is a reduced \(a_*/m\)
+with \(m\le X^{.700}\) and
+\(|\alpha-a_*/m|\le (m\lfloor X^{.700}\rfloor)^{-1}\).
+If \(m<X^{.200}\) and \(a_*/m\ne j/q\), the rational separation
+\(\gg X^{-.212}\) contradicts \eqref{eq:theta}.
+If \(a_*/m=j/q\), the lower bound in \eqref{eq:theta}
+gives the contradiction. Therefore \(m\ge X^{.200}\).
+For products restricted to any physical interval, the bilinear
+geometric sum estimate \cite[equation~(8)]{Shifted} saves
+\[
+             \bigl(m^{-1}+U^{-1}+B^{-1}+m/X\bigr)^{1/2}
+                     \ll X^{-.045}
+\]
+in the normalized upper bound, since \(U\gg X^{.090}\).
+Its Cauchy step over \(a\) uses the intersection of two actual
+product intervals and the \(1/(2m)\) spacing on blocks of
+\(m/2\) successive differences. Partial summation for \(g_h\)
+costs at most its total variation \(O(1+X^{1-\rho})\).
+Summing the \(X^{.012}\) low conductors consequently leaves
+saving at least \(.045-.012-.025=.008\).
+This estimates the principal conductor as well when \(\theta\ne0\).
+
+\subsection{One long smooth factor}
+
+The additive Fourier coefficients of \(C_e\) on
+\(\mathbb Z/e\mathbb Z\) have primitive support and modulus
+\(O(X^{o(1)}/e)\). At \(p\) the kernel is
+\(\one_{n\equiv N\ (p)}-\one_{p\nmid n}/(p-1)\).
+Its zero coefficient vanishes and the others have modulus
+at most \(1/(p-1)\). At \(p^k\) for \(k\ge2\) the formula is
+\(\one_{n\equiv N\ (p^k)}-p^{-1}\one_{n\equiv N\ (p^{k-1})}\),
+which has Fourier support at the units and coefficients
+of modulus \(1/p^k\) there. CRT proves both claimed coefficient
+bounds, including absolute sum at most one.
+At \(e=1\) there is just the zero numerator and coefficient \(1\).
+
+Fix a row \(a\). The guard makes \(b\) range over one progression
+modulo \(W\). If \(a\) is a nonunit modulo \(e\), its primitive
+kernel is zero. Otherwise multiplication by \(Wa\) permutes the
+primitive numerators modulo \(e\). Poisson on the smooth
+\(b\)-factor keeps only frequencies within \(O(F)\) of zero
+on that progression, up to arbitrary power error.
+In fact the \(j\)-th derivative of the \(b\)-weight has integral
+\(O_j(BL(U/h)^j)\).
+For fixed \(e,a\), a surviving frequency corresponds to an integer
+\(j_0\) with
+\begin{equation}\label{eq:hit}
+            |W\theta a-j_0/e|\ll F,\qquad (j_0,e)=1.
+\end{equation}
+At \(e=1\) the coprimality includes \(j_0=0\).
+In both boxes \(eF\ll X^{-.005}\) uniformly by \eqref{eq:long}.
+So there is at most one surviving integer numerator per \(e,a\).
+For fixed \(e\) the interval of \(W e\theta a\) meets
+\(O(1+e|\theta|U)\) numerator neighborhoods, allowing arbitrary
+wraps. Each neighborhood contains \(O(1+F/|\theta|)\) possible
+integers \(a\).
+
+If \(U\ll X^{.090}\), every numerator in \eqref{eq:hit} is zero
+since \(e|\theta|U\) and \(eF\) are power-small.
+There is then no hit for \(e>1\). For \(e=1\) there is no hit
+either, as \(F/(U|\theta|)\ll X^{-.417}\).
+If \(U\gg X^{.090}\), use the trivial \(O(BL)\) bound for
+each retained transform. Multiply the numerator count by
+\(X^{o(1)}/e\), sum all \(e\le D=X^\kappa\), and divide by
+\(X\asymp UB\). The bound is
+\begin{equation}\label{eq:longbound}
+ X^{o(1)}\left(U^{-1}+\frac{F}{U|\theta|}
+                          +D|\theta|+DF\right).
+\end{equation}
+The \(DF\) exponent is at most \(-.005\) in both boxes.
+The other terms have greater savings by \eqref{eq:theta}.
+The estimates in this subsection cover every conductor
+for a nonzero wave on a long smooth block.
+
+Finally sum using the \(O(L^2)\) absolute Fourier norm and the
+fixed power of \(L\) bounding the number of dyads.
+Together with the zero wave and the boundary errors this proves
+the log-weighted form of Theorem~\ref{thm:prime}.
+The estimate for the continuous model follows from the same
+smoothing and integration by parts against \(1/\log t\).
+For the stated unweighted error use partial summation on the
+prime and continuous log-weighted discrepancies, retaining the
+interval endpoint in \(g\). Choosing the sign of each discrepancy
+in \(\lambda(d)\) yields the absolute modulus sum.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{0pt}
+\bibitem{HB} D. R. Heath-Brown,
+\href{https://www.numdam.org/item/AST_1982__94__61_0/}{\emph{Sieve identities and gaps between primes}},
+Ast\'erisque \textbf{94} (1982), 61--65.
+\bibitem{PPS} A. Perelli, J. Pintz and S. Salerno,
+\href{https://numdam.org/item/ASNSP_1984_4_11_4_529_0/}{\emph{Bombieri's theorem in short intervals}},
+Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{11} (1984), 529--539.
+\bibitem{Shifted} Z. Shen, \emph{Shifted conductor dispersion for
+binary and ternary quotient words in both Chen switches},
+research record v280.
+\bibitem{Conductor} Z. Shen, \emph{Conductor dispersion with a short
+first prime in the ordered Chen switch}, research record v279.
+\bibitem{Comparable} Z. Shen, \emph{Comparable radix words in short
+Chen windows}, research record v215.
+\end{thebibliography}
+\end{document}

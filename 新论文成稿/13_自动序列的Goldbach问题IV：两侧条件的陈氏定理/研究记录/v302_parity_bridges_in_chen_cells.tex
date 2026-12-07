@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zihao Shen},pdftitle={Parity transfer across a constant binary block in the Chen sieve}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\e}{\operatorname{e}}
+\newcommand{\TV}{\operatorname{Var}}
+\title{Parity transfer across a constant binary block\\in the Chen sieve}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a prescribed physical window in the three-arm Chen sieve,
+we transfer the complete reflected binary score at its
+parity peak and throughout the central-scale neighborhood
+of that peak. One macroscopic constant target run in a
+specified high digit band suffices. The target can vary
+arbitrarily outside that run. After a true borrow guard,
+the parity phase on the intervening digits is determined
+by its two boundary bits. A bounded physical amplitude is
+allowed at the natural scale of the high band. The result
+removes the second central neighborhood from the
+square-root modulus criterion for an exact score pair.
+\end{abstract}
+
+\section{Setup and statement}
+
+Let \(X=N\) be even, set \(L=\log X\), \(K=\log_2 X\), and fix
+\[
+ .9732<b_0<b_1<s<.9735,\qquad
+ u=\lceil .020K\rceil,\quad t=\lfloor sK\rfloor,\quad P=2^t .
+\]
+Use a specified bulk interval \(I\) with \(\eta P\le |I|\le P\)
+for fixed \(\eta>0\), and a fixed physical modulus \(W\)
+and strict class \(a_0\bmod W\) as in \cite{rootmod}.
+The expectation \(M_I\) is uniform on the actual strict
+class in \(I\). Use the two inner adjacent-\(11\) scores
+\(\mathbf S=(S_1,S_2)\) of \((x,N-x)\) on \([u,t)\),
+with \(\boldsymbol\mu=((t-u-1)/4,(t-u-1)/4)\) and
+\(\mathbf Z=(\mathbf S-\boldsymbol\mu)/\sqrt L\).
+Write
+\[
+  \e(a)=\exp(2\pi i a),\qquad
+  \varpi=(1/2,1/2),\qquad
+  \chi=\e(\varpi\cdot\mathbf S)=(-1)^{S_1+S_2}.
+\]
+Throughout, the binary carries are those of the actual
+subtraction \(N-x\).
+
+We retain the level \(D=X^{.4732}\), the three thresholds
+\(z=X^{.0915}\), \(Y=X^{.303}\), \(w_*=X^{.245}\),
+and the same arithmetic functionals \(T_0,T_1,T_2\)
+as in \cite[Section 1]{rootmod}.
+These are the marked and unmarked original prime arm and
+the two ordered triple arms on the actual intervals \(N-I\),
+with \(z\le p_1<Y\le p_2\le p_3\) and
+\(Y\le p_1\le p_2\le p_3\), respectively.
+The test on either switch sees \(x=N-p_1p_2p_3\).
+Put \(\mathcal C_I=T_0-\tfrac12 T_1-T_2\) and
+\(\Xi_I=\mathcal B_W(N)|I|L^{-2}\), with the strict local
+factor \(\mathcal B_W(N)\) of \cite{rootmod}.
+
+Fix a constant \(\delta>0\). Assume that the target bits
+contain a constant interval of at least \(\delta K\)
+positions inside \([b_0K,b_1K]\).
+The other bits can vary freely.
+For a physical amplitude \(B_I:I\to\mathbb C\) require
+\begin{equation}\label{eq:v302-bv}
+        |B_I|\le1,\qquad
+        \TV_I B_I\ll (P/X^{b_1})L^{C_0}
+\end{equation}
+with fixed \(C_0\). In particular one can take a linear
+twist \(\e(\xi x/P)\) with
+\(|\xi|\ll(P/X^{b_1})L^{C_0}\).
+
+\begin{theorem}\label{thm:v302-parity-compact}
+Under these conditions, for every fixed \(R>0\) and
+each of the three original arms, uniformly in the
+specified cells, amplitudes and targets,
+\begin{equation}\label{eq:v302-compact-transfer}
+ \sup_{\|\mathbf b\|_\infty\le R}
+ \left|
+ T_i(B_I\chi\,\e(\mathbf b\cdot\mathbf Z))-
+ T_i(1)M_I(B_I\chi\,\e(\mathbf b\cdot\mathbf Z))
+ \right|=o(\Xi_I).
+\end{equation}
+The reference characteristic function in this
+neighborhood is \(O_R((\log L)/\sqrt L)\).
+At the exact peak \(T_i(B_I\chi)=O_A(PL^{-A})\)
+for every fixed \(A>0\).
+For each fixed \(\epsilon>0\), throughout
+\(\|\mathbf b\|_\infty\le L^{-\epsilon}\), the difference
+inside \eqref{eq:v302-compact-transfer} is
+\(O_{\epsilon,A}(PL^{-A})\) for every fixed \(A>0\).
+\end{theorem}
+
+If the number of target runs in that high band is bounded,
+one can take \(\delta\) fixed by the bound on that number.
+The hypothesis also applies when the total number of runs
+is proportional to \(\log N\).
+For instance, take \(s=73/75\), let \(K_0\to\infty\)
+through multiples of \(150\), and write
+\(N=2^{K_0}+\sum_{1\le j<sK_0}t_j2^j\).
+Set the \(t_j\) in a fixed interior subinterval of the high
+band to zero, and alternate the lower \(t_j\)'s.
+Since \(\log_2N=K_0+O(2^{-(1-s)K_0})\), the fixed
+subinterval persists under the actual depth cutoffs.
+
+\section{A true low and high decomposition at parity}
+
+\begin{lemma}\label{lem:v302-probes}
+For any fixed \(d\ge0\), let \(F\) be a product of at most
+\(d\) actual bit indicators on either leg, at arbitrary
+positions of \([u,t)\). Under the assumptions above,
+\begin{equation}\label{eq:v302-probes}
+ T_i(B_I\chi F)
+       =T_i(1)M_I(B_I\chi F)+O_{d,A}(PL^{-A})
+                       \qquad(A>0).
+\end{equation}
+The same result holds if \(F\) is a fixed-degree polynomial
+in \(\mathbf Z\) with uniformly bounded coefficients.
+\end{lemma}
+
+\begin{proof}
+For each fixed \(d\) prechoose a grid in \([b_0,b_1]\)
+of small fixed mesh \(\Delta<\delta/(100(d+1))\).
+The constant target interval contains more than \(d+1\)
+entire grid cells for large \(X\), with a margin to its ends.
+Select a whole cell \([a,a+\Delta]\) containing none of
+the normalized probe positions. If the target digit on
+it is \(\tau\in\{0,1\}\), take
+\[
+  j=\lfloor(a+\Delta/3)K\rfloor,\qquad
+  k=\lfloor(a+2\Delta/3)K\rfloor,\qquad
+  \sigma=a+\Delta/2 .
+\]
+Both boundary bits at positions \(j-1,k-1\) are in the
+chosen cell. There is a guard of length \(\gg\Delta K\)
+before \(j-1\) within the constant cell.
+
+Let \(G\) be the event that the true borrow entering
+\(j-1\) is \(1-\tau\), its stable value.
+On the complement of \(G\), a wrong borrow must have
+survived the whole guard. It can persist at a constant
+target only while the raw input equals that target.
+Consequently \(M_I(1-1_G)\ll 2^{-c\Delta K}\).
+For completeness, the unrestricted full period has at
+most this probability, and restriction to our actual
+physical interval and fixed class costs a bounded factor.
+The indicator \(1-1_G\) is a legitimate lower borrow mark
+at cutoff \(j\). The shorter-reference estimate
+\cite[Lemmas 3--4]{window} compares it on every
+envelope term of \cite[proof of Theorem 2]{rootmod}.
+One partitions \(I\) into intervals of reference length
+at most \(X^\sigma\). Thus the envelope mass of \(1-1_G\)
+is \(O_{d,A}(PL^{-A})\) for every fixed \(A\).
+Here the unsigned envelope is the original nonnegative
+marked and switched terms and \(2B^+-U^-\) on the
+unmarked prime term, with the short Selberg square \(B^+\)
+of that source. Its ordinary total mass is \(O(\Xi_I)\).
+
+On \(G\), both legs have complementary bits at every
+position of \([j-1,k)\). If the raw bits are \(x_i\),
+each edge ending at \(i\in[j,k)\) contributes to
+the parity of \(S_1+S_2\) the value
+\[
+       x_{i-1}x_i+(1-x_{i-1})(1-x_i)
+               \equiv 1+x_{i-1}+x_i\pmod2 .
+\]
+The product of their signs is exactly
+\((-1)^{k-j+x_{j-1}+x_{k-1}}\).
+Partition the other edges by their ending positions.
+On the good branch we have the exact factorization
+\begin{equation}\label{eq:v302-factor}
+\begin{split}
+ 1_G\chi F={}&
+ \left(1_G(-1)^{S_{1,<j}+S_{2,<j}+x_{j-1}}F_{\rm low}\right)\\
+ &\quad{}\times
+ \left((-1)^{k-j+x_{k-1}+S_{1,\ge k}+S_{2,\ge k}}
+                          F_{\rm high}\right).
+\end{split}
+\end{equation}
+Here \(S_{i,<j}\) uses the edges entirely in \([u,j)\).
+The suffix scores \(S_{i,\ge k}\) include the edge
+from \(k-1\) to \(k\). This accounts for every internal
+edge in \eqref{eq:v302-factor}.
+
+All the factors on the left of the product are a true
+low-score and finite-record test at depth \(j\).
+The second factor reads the two actual upper words
+at depth \(k-1\), so its variation on \(I\) is at most
+\(O(1+P/2^{k-1})\). The changes occur on the two actual
+translated grids. Multiplying by \(B_I\) preserves the
+variation budget \(O((P/X^\sigma)L^{C_0}+1)\),
+by \eqref{eq:v302-bv} and \((k-1)/K>\sigma\).
+Apply the short-reference comparison of
+\cite[Lemmas 3--4]{window} and the Abel argument of
+\cite[Theorem 1]{window}, at reference \(X^\sigma\)
+and low digit cutoff \(a+\Delta/3<\sigma\).
+Each original prime or ordered triple cut is unchanged.
+The bound is \(O_{d,A}(PL^{-A})\), since the number of
+reference intervals and the total Abel cost multiply
+the short absolute error by \(O(P L^{C_0}/X^\sigma)\).
+Write \(V\) for the variation of the entire upper
+factor including \(B_I\). Passing to the actual
+strict-class mean costs \(O_W(2^j(1+V))\) integers
+in the ordinary numerator, by the low-period and
+strip count. This is power-small relative to \(P\).
+The discarded bad event is already paid on both sides.
+The cutoffs come from a finite list determined by the
+fixed data and \(d\), giving uniformity.
+
+A monomial in the two centered scores expands in bit
+probes since each edge is a product of two bits.
+The total number and sizes of its coefficients are
+bounded by a power of \(L\) for fixed degree.
+Increase \(A\) in the bit-probe result to pay them.
+\end{proof}
+
+\section{The whole central-scale parity neighborhood}
+
+\begin{proof}[Proof of Theorem~\ref{thm:v302-parity-compact}]
+As in \cite[proof of Theorem 2]{rootmod}, the unsigned
+envelope and the ordinary integer law give
+\[
+   T^{\rm env}(\|\mathbf Z\|^{2j})\ll \Xi_I(Cj)^j,
+   \qquad M_I(\|\mathbf Z\|^{2j})\ll (Cj)^j
+\]
+for every fixed positive integer \(j\) and sufficiently
+large \(X\) for that \(j\).
+The constant \(C\) is independent of \(j\).
+This follows from marginal concentration in the full
+period and true transfer of fixed even moments.
+Since \(|B_I\chi|\le1\), the Taylor remainder for
+\(\e(\mathbf b\cdot\mathbf Z)\) after degree \(2j-1\)
+is bounded in the two measures by \(O(\Xi_I)\) times
+\((C'\|\mathbf b\|^2/j)^j\). For each fixed \(j\), compare
+the polynomial by Lemma~\ref{lem:v302-probes}.
+First let \(X\) tend to infinity and then \(j\) tend to
+infinity to obtain \eqref{eq:v302-compact-transfer}.
+For \(\|\mathbf b\|_\infty\le L^{-\epsilon}\),
+choose \(j\) fixed large enough against \(A\), using
+\(\Xi_I\ll_W P L^{O(1)}\).
+
+We give the ordinary estimate with the amplitude, so its
+normalization remains on the same physical cells.
+Choose any fixed \(b'\) with \(.020<b'<b_1\) and partition
+into aligned blocks of size \(U=2^{\lfloor b'K\rfloor}\),
+with at most two incomplete blocks. Average the exact
+phase on the complete blocks after freezing \(B_I\)
+at one point in each block. The total normalized
+error is at most
+\[
+                O_W\!\left(\frac{U}{P}(1+\TV_I B_I)\right),
+\]
+which is power-small by \eqref{eq:v302-bv}.
+On a complete block, the upper raw bits are fixed.
+The true upper reflected bits and its seam are determined
+by the terminal state of the free low word.
+Under the odd law its length is \((b'-.020)K+O(1)\).
+The terminal-state parity envelope of
+\cite[Lemma 3]{rootmod}, in circle coordinates
+\(\varpi+\mathbf b/\sqrt L\), gives
+\[
+ O_{A,R}\bigl(\|\mathbf b\|\log L/\sqrt L + L^{-A}\bigr)
+\]
+uniformly on each block, after summing the finitely
+many terminal states and inserting the true upper score
+phase. Switching from the strict class to the odd
+class costs \(O_W(2^{-u})\) per normalized block,
+using the same two true borrow strips at the lower cut.
+The constant centering phase in \(\mathbf Z\) does not
+affect this bound. This proves the reference estimate
+and gives arbitrary logarithmic savings for it at
+\(\mathbf b=0\).
+Lemma~\ref{lem:v302-probes} at degree zero then yields
+the asserted exact-peak estimate for the true arms.
+\end{proof}
+
+\begin{corollary}\label{cor:v302-grid}
+Fix \(C>0\) and take \(q/\sqrt L\to C\).
+Under the same long-run condition, in
+\cite[Theorem 5]{rootmod} one can omit the modes with
+\(\|\mathbf h/q-\varpi\|_{\T,\infty}\le R/\sqrt L\),
+for every fixed \(R\) before passage to \(X\to\infty\).
+The only remaining input in that criterion is the
+signed tail outside the two scaled neighborhoods of
+\(0\) and \(\varpi\).
+More generally for every fixed \(c>0\) and every integer
+\(q\ge c\sqrt L\), the total contribution of this
+parity neighborhood after division by \(q^2\) is
+\(o(\Xi_I/L)\) uniformly, on each true arm and with
+any amplitude satisfying \eqref{eq:v302-bv}.
+\end{corollary}
+
+\begin{proof}
+There are \(O((1+Rq/\sqrt L)^2)\) such modes.
+By Theorem~\ref{thm:v302-parity-compact} each has
+\(o(\Xi_I)\) true mass uniformly for fixed \(R\).
+The reference term satisfies the same bound because
+its characteristic value is \(o(1)\) and
+\(T_i(1)=O(\Xi_I)\).
+After normalization their total is \(o(\Xi_I/L)\).
+The estimate also applies with the unit inverse phase
+of any specified score pair. One can therefore remove
+these modes from either tail version of that criterion,
+using the same order of limits.
+\end{proof}
+
+The long-run condition can be weakened without an effective rate.
+For each positive integer \(r\), the result is uniform for
+one run of length \(K/r\) in the band, if such a run fits.
+Take sufficiently increasing thresholds for \(r\) and then
+let \(r=r(X)\to\infty\) by a diagonal selection.
+In particular the number of runs within the high band
+may tend to infinity sufficiently slowly by the
+pigeonhole principle. Uniform effective rates as the
+run-length fraction vanishes remain open.
+
+\begin{corollary}[Both parity classes in each central neighborhood]
+\label{cor:v302-two-parities}
+Fix \(A>0\) and \(0<\epsilon\le1\), and choose
+\(\mathbf k\) with
+\(\|\mathbf k-\boldsymbol\mu\|_\infty\le A\sqrt L\).
+In each prescribed cell under the long-run condition, for
+each \(e\in\{0,1\}\) separately there are
+\(\gg_A\epsilon^2 L\) exact pairs \(\mathbf j\) with
+\[
+   \|\mathbf j-\mathbf k\|_\infty\le\epsilon\sqrt L,
+   \qquad j_1+j_2\equiv e\pmod2,\qquad
+   R_z(I;\mathbf j)\gg_A\Xi_I/L.
+\]
+The lower constants are independent of \(\epsilon\),
+with a sufficient size of \(X\) allowed to depend on it.
+\end{corollary}
+
+\begin{proof}
+Choose a smooth \(0\le\phi\le1\) supported on the unit
+square and equal to one on the concentric half square.
+Use
+\(\Phi(\mathbf Z)=
+\phi((\mathbf Z-(\mathbf k-\boldsymbol\mu)/\sqrt L)/\epsilon)\)
+and the nonnegative test
+\(F_e=\Phi(\mathbf Z)(1+(-1)^e\chi)/2\).
+The Fourier transform of \(\Phi\) is integrable, with
+tails uniform in the center for fixed \(\epsilon\).
+Apply the near-zero comparison of
+\cite[Theorem 2]{rootmod} and Theorem~\ref{thm:v302-parity-compact}
+with \(B_I=1\) on successively larger fixed frequency
+balls. The common unsigned envelope of mass \(O(\Xi_I)\)
+controls the two Fourier tails.
+The ordinary parity term is \(o(1)\) after integration
+by the reference bound in Theorem~\ref{thm:v302-parity-compact}.
+For each \(e\) this gives
+\[
+                 \mathcal C_I(F_e)
+       = \tfrac12\mathcal C_I(1)M_I(\Phi(\mathbf Z))+o(\Xi_I).
+\]
+In the half square there are \(\asymp\epsilon^2 L\) sites,
+and \(M_I(\mathbf S=\mathbf j)\gg_A L^{-1}\)
+at each by \cite[Lemma 4]{rootmod}.
+The signed bracket and power-small exceptions in
+\cite[Section 1]{rootmod} then give a genuine weighted
+count \(\gg_A\epsilon^2\Xi_I\) for this parity.
+Each exact site has genuine count \(O(\Xi_I/L)\)
+by the same source, and there are \(O(\epsilon^2L)\)
+sites in the support. Choosing a small fixed lower
+count threshold and removing the sites below it proves
+the conclusion.
+\end{proof}
+
+\section{Which characters can be read from the boundaries}
+
+\begin{proposition}\label{prop:v302-only-character}
+On a stable complementary binary segment, the only score
+characters \(\theta\in\T^2\) which depend on length and
+endpoints for all paths are \(0\) and \(\varpi\).
+More quantitatively, suppose \(n\) new raw bits in that
+segment are independent fair bits, with the starting bit
+fixed. Under a test \(F\), bounded by one and depending on
+at most \(r\) prescribed raw bits and any fixed exterior
+data, the characteristic integral is bounded by
+\begin{equation}\label{eq:v302-probe-loss}
+ \left|\E\!\left[F\,\e(\theta\cdot\mathbf S_{\rm segment})\right]\right|
+   \le
+ \exp\!\left(-c(n-2r-1)_+
+              \operatorname{dist}(\theta,\{0,\varpi\})^2\right).
+\end{equation}
+Thus far outside the two central-scale neighborhoods,
+such probes with \(r=o(n)\) cannot recover the phase even
+in the unrestricted stable integer model.
+\end{proposition}
+
+\begin{proof}
+On stable pairs the one-step matrix of edge phases, in raw
+bit states, is
+\[
+            K_\theta=\tfrac12
+                     \begin{pmatrix}\e(\theta_2)&1\\
+                                     1&\e(\theta_1)\end{pmatrix}.
+\]
+Comparing the two paths of length two from \(0\) to \(0\),
+from \(1\) to \(1\), and from \(0\) to \(1\), gives the phase
+differences \(2\theta_2,2\theta_1,\theta_1-\theta_2\).
+All vanish only at \(0,\varpi\). Both characters are
+determined by the endpoints, by the telescoping formula.
+In each row of \(K_\theta^2\), the distance of the diagonal
+phase difference and of \(\theta_1-\theta_2\) from integers
+controls \(\operatorname{dist}(\theta,\{0,\varpi\})\).
+Use the inequality
+\(|(1+\e(a))/2|\le1-c\|a\|_\T^2\)
+to obtain
+\(\|K_\theta^2\|_\infty\le
+\exp(-c\operatorname{dist}(\theta,\{0,\varpi\})^2)\),
+where the norm is the maximum absolute row sum.
+
+For each specification of the probed bits, the corresponding
+state matrices have norm \(1/2\) at each fixed input.
+There are at least \((n-2r-1)_+/2\) disjoint pairs of
+consecutive free inputs. Multiply their row-norm losses
+and sum the \(2^r\) specifications, canceling the factor
+\(2^{-r}\).
+This proves \eqref{eq:v302-probe-loss}.
+In particular, if \(\sqrt n\operatorname{dist}
+(\theta,\{0,\varpi\})\to\infty\), then the correlation
+with every such bounded probe test tends to zero.
+Taking the test to be the complex conjugate of any
+proposed bounded reconstruction makes its mean-square
+error at least \(1-o(1)\).
+\end{proof}
+
+The proposition concerns the finite-probe method on stable
+segments. The missing signed tail of Corollary~\ref{cor:v302-grid}
+requires arithmetic control also at these other characters.
+The prime result of Mauduit and Rivat \cite[Theorem 1]{mr}
+for a single digital function under carry and Fourier
+hypotheses and the local difference-of-counts result
+under a shift of Sobolewski and Spiegelhofer \cite{ss}
+have different averaging laws. Here the full parity phase is evaluated
+in one prescribed physical interval on the original
+prime and two ordered-product contributions.
+
+\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{window} Z. Shen, \emph{Actual-window comparison
+for the signed Chen sieve}, Article IV research record, v298.
+\bibitem{rootmod} Z. Shen, \emph{A square-root modulus criterion
+in a prescribed Chen cell}, Article IV research record, v301.
+\bibitem{mr} C. Mauduit and J. Rivat,
+\href{https://ems.press/journals/jems/articles/12389}{\emph{Prime
+numbers along Rudin--Shapiro sequences}}, J. Eur. Math. Soc.
+\textbf{17} (2015), 2595--2642.
+\bibitem{ss} B. Sobolewski and L. Spiegelhofer,
+\href{https://arxiv.org/abs/2309.00142}{\emph{Block occurrences in
+the binary expansion}}, arXiv:2309.00142.
+\end{thebibliography}
+
+\end{document}

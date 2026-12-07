@@ -1,0 +1,455 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\TV}{\operatorname{Var}}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calC}{\mathcal C}
+\title{Physical localisation of the endpoint Chen comparison}
+\author{Zihao Shen}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We retain the actual spatial position in the four-score endpoint
+comparison for the three original Chen forms. A complete-period
+padding argument gives an absolute estimate on arbitrarily clipped
+reference intervals. On a prescribed physical window the comparison
+accepts a different bounded-variation spatial weight for every
+digit-count vector. It follows that every admissible subinterval
+shorter by a fixed logarithmic power still contains \(p+P_2\)
+representations with any prescribed central pair of adjacent
+binary \(11\) counts. Joint tests of the higher raw and reflected
+words are included. The same localisation for fixed-memory
+rewards gives prescribed exact nonadjacent pair counts in
+those subintervals.
+\end{abstract}
+
+\section{The signed forms and the two physical scales}
+
+Write \(X=N\) for a sufficiently large even integer,
+\(L=\log X\), and \(K=\log_2 X\). Fix \(.9732<s<.9735\), set
+\[
+ H=X^s,\qquad t=\lfloor sK\rfloor,\qquad P=2^t,\qquad
+ u=\lceil .020K\rceil,\qquad m=t-u .
+\]
+An interval \(I\) is in a fixed bulk \([cX,(1-c)X]\), with
+\(\eta P\le |I|\le P\) for fixed positive \(\eta,c\).
+Intervals mean consecutive sets of integer points when used
+as discrete arguments. The precise real endpoint convention
+shifts the lengths and counts by \(O(1)\).
+Fix a squarefree \(W\) divisible by six, and a strict class
+\(a_0\bmod W\) with \((a_0(N-a_0),W)=1\).
+For \(I'\subseteq I\) define \(\calT_{f,I'}\) using the original
+weights at sieve level \(D=X^{.4732}\) and the original cuts
+\[
+ z=X^{.0915},\qquad Y=X^{.303},\qquad w_*=X^{.245}.
+\]
+The prime form uses the true interval \(I'\). The two switch
+forms use the actual ordered triple product in \(N-I'\) and
+evaluate their weight at its reflection. The switch supports
+are \(z\le p_1<Y\le p_2\le p_3\) and
+\(Y\le p_1\le p_2\le p_3\), respectively. We allow each original
+factorable form separately, including the marked prime weights.
+Restriction of the window keeps these coefficients fixed.
+Write \(M_I\) for the uniform mean over \(I\cap(a_0+W\Z)\).
+
+For the actual binary words of \(x\) and \(y=N-x\) on \([u,t)\)
+write
+\[
+ \mathbf V=(S_x,S_y,R_x,R_y),
+\]
+where \(S\) counts ones and \(R\) counts adjacent \(11\) pairs
+internal to its observed word. Their dependence on the physical
+integer \(x\) uses the genuine incoming borrow. The vector is
+\(P\)-periodic. For a finite \(I\cap\Z\), \(\TV_I B\) denotes
+the sum of the absolute increments of \(B\) along that ordered
+set.
+
+\section{Absolute completion of a clipped reference interval}
+
+The following lemma is a separate input to the two-scale
+argument. It applies at any fixed \(.9732<\gamma\le s\).
+Set \(H_\gamma=X^\gamma\) and \(Q=2^{\lfloor\gamma K\rfloor}\).
+There is a common physical bulk interval \(\mathcal J\)
+of length \(O(H)\) holding all test intervals and their
+completions by one period. One can enlarge the bulk by
+a fixed margin while using a common centre in it.
+
+\begin{lemma}\label{lem:absolute}
+For each fixed original arm there is a scalar \(c_f\) with
+\(|c_f|\ll L^{O(1)}\) such that for every consecutive set
+\(J\subseteq\mathcal J\) of at most \(Q\) integer points,
+\begin{equation}\label{eq:absolute}
+ \calT_{f,J}(G)=Wc_f\!\!\sum_{\substack{x\in J\\ x\equiv a_0\bmod W}}
+                    G(x)+O_B(H_\gamma L^{-B})
+ \qquad (B>0).
+\end{equation}
+Here \(G\) is \(Q\)-periodic, \(|G|\le1\),
+\(\|\widehat G\|_1\le X^a\) for a fixed sufficiently small
+\(a>0\), and \(\TV_{\rm cyc}G\ll Q X^{-.020}\).
+One may also multiply \(G\) by an indicator of a fixed number
+of true terminal history digits and the final borrow at
+depth \(\log_2 Q\), with the same bound after reserving part
+of the Fourier mass budget.
+The scalar is common to the different clipped pieces for the
+given form, coefficients and larger bulk window.
+\end{lemma}
+
+\begin{proof}
+The empty case is immediate. Complete \(J\) to \(Q\) consecutive
+integers \(I_J\) in the common bulk. The image \(\overline J\)
+of \(J\) in \(\Z/Q\Z\) is one cyclic interval.
+Its indicator has cyclic variation at most two and Fourier
+mass \(O(\log(2Q))\) by the geometric sum. On \(I_J\) the
+product \(G1_{\overline J}\) restricts the original form
+exactly to \(J\), including the reflected interval and
+the order cut on a switch. Since \(|G|\le1\), its cyclic
+variation meets the endpoint hypothesis. Its Fourier mass
+costs one logarithm, absorbed by reserving a fixed part of
+the power in the Fourier mass. Apply
+\cite[Theorem 1]{endpoint} on \(I_J\) at scale \(\gamma\).
+The result is
+\begin{equation}\label{eq:padded}
+ \calT_{f,J}(G)=
+   \frac{\calT_{f,I_J}(1)}{\#(I_J\cap(a_0+W\Z))}
+      \sum_{\substack{x\in J\\x\equiv a_0\bmod W}}G(x)
+      +O_B(H_\gamma L^{-B}).
+\end{equation}
+The factor \(\calT_{f,I_J}(1)\) equals \(c_f Q\) to
+\(O_B(H_\gamma L^{-B})\) by
+\cite[Lemma 4]{window}. The lemma freezes the prime
+logarithmic density at a common bulk centre and the switched
+density with the original two ordered prefixes. Its crossing
+prefix bound over a common \(O(X^{.9735})\) bulk interval gives
+one and the same coefficient on all the pads. An interval
+with \(Q\) integers has \(Q/W+O_W(1)\) strict points. The
+absolute size of the numerator sum in \eqref{eq:padded} is
+bounded by this denominator. Thus replacing the ratio by
+\(Wc_f\) costs \(O_B(H_\gamma L^{-B})\) on the actual
+sum, giving \eqref{eq:absolute}.
+
+The last \(R\) raw bits of a word are the interval containing
+its residue among the \(2^R\) equal subintervals of the
+period. For the reflected word take the preimage of the
+corresponding interval by \(x\mapsto N-x\bmod Q\).
+The final borrow is \(1_{x\bmod Q>N\bmod Q}\).
+Every combination of these fixed tests has boundedly many
+cyclic jumps. Multiplying by its indicator therefore preserves
+the variation and costs another factor \(O_R(\log(2Q))\)
+in Fourier mass. This proves the assertion with records.
+\end{proof}
+
+In particular, suppose that in a larger window of length
+\(O(H)\) one freezes both upper words
+\(\lfloor x/Q\rfloor,\lfloor(N-x)/Q\rfloor\).
+The two true physical grids of integer cut points are
+\(Q\Z\) and \(N+1-Q\Z\).
+Their common refinement has \(O(1+H/Q)\) pieces of size at
+most \(Q\). Equation \eqref{eq:absolute} can be summed over
+all these pieces. The absolute errors sum to \(O_B(H L^{-B})\).
+For a reward of fixed memory, each frozen upper score is a
+function of the actual lower terminal state on its piece.
+Lemma~\ref{lem:absolute} permits selecting each of those
+states. Thus arbitrary closeness of the two grid cut points
+is allowed when making this reduction.
+
+\section{A physical weight for every score}
+
+\begin{theorem}\label{thm:bv}
+There is a fixed \(\varepsilon>0\) depending on the bulk,
+scales and fixed sieve parameters with the following property.
+For each possible score \(\mathbf k\) choose a function
+\(B_{\mathbf k}:I\cap\Z\to\mathbb C\) satisfying
+\[
+ |B_{\mathbf k}|\le1,\qquad
+           \TV_I B_{\mathbf k}\le X^\varepsilon .
+\]
+Put \(A(x)=B_{\mathbf V(x)}(x)\). For each original form and
+every \(B_0>0\),
+\begin{equation}\label{eq:bv}
+    \calT_{f,I}(A)
+      =\calT_{f,I}(1)M_I(A)+O_{B_0}(HL^{-B_0}).
+\end{equation}
+The estimate is uniform in the allowed even targets, strict
+classes, physical intervals, and all these functions.
+\end{theorem}
+
+\begin{proof}
+We first consider a single physical weight \(B\) satisfying the
+stated bounds. Extend \(B\) to a \(P\)-periodic function from
+its values on \(I\cap\Z\), using zero on unrepresented
+residues. If a real endpoint convention supplies an extra
+representative in a complete period, take a half-open
+interval and pay the cost of one integer by the divisor
+bound. The periodic norm satisfies
+\begin{equation}\label{eq:bv-norm}
+  \|\widehat B\|_1\ll(1+\TV_I B)\log(2P),\qquad
+  \TV_{\rm cyc}B\le2+\TV_I B .
+\end{equation}
+For the first bound, summation by parts on the circle gives
+\(|\widehat B(k)|\le \TV_{\rm cyc}B/[P|1-\e(k/P)|]\)
+for \(k\ne0\). Sum this and use the bounded zero mode.
+
+Write \(F_\theta=\e(\theta\cdot\mathbf V)\).
+The proof of the endpoint all-angle comparison in
+\cite[Sections 1--6]{two} uses the following two types
+of estimates.
+\begin{enumerate}
+\item For some phases the open-cube calculation produces
+  \[
+   |\calT_{f,I}(F_\theta\e(\xi x))|\ll HX^{-\delta},
+   \qquad |M_I(F_\theta\e(\xi x))|\ll X^{-\delta}
+  \]
+  for every real \(\xi\). The same fixed \(\delta>0\) can
+  be used after shrinking it across these branches.
+\item For the other phases it proves
+  \(\|\widehat{F_\theta}\|_1\le X^{a_s/2}\), after reducing
+  the branch thresholds and reserving part of the endpoint
+  mass budget \(a_s\) of \cite[Theorem 1]{endpoint}.
+\end{enumerate}
+For clarity, in the first type the exterior of the fixed
+complementary-resonance tube is paid by the two-stage
+theorem. The high-switch case uses its prescribed cut
+and fixed interior collar. On the sparse high suffix in
+the tube, the highest contracting lower macroblock is
+handled by the fixed-collar comparison and Fourier
+expansion of the higher subword
+\cite[Section 3]{complement}. Each external twist is simply
+added to the frequencies of that higher factor.
+The ordinary estimate for all \(\xi\) follows by fixing the
+lower inputs before a contracting collar and using its
+linear Fourier estimate. At a cut \(j\) below \(t\), complete
+the collar for each lower prefix and bound the resulting
+sum by \(O(X^{-\sigma}(H+2^j\log(2P)))\), as in
+\cite[Section 3]{complement}. This holds after inserting
+the finitely many strict-class characters and paying the
+already reserved Fourier mass of the higher subword.
+In the second type we use the small-origin block argument
+or the noncontracting case in \cite[Section 3]{complement}.
+The polynomial shifted Fourier mass on the individual
+blocks makes its total budget adjustable. This allows the
+stated reserve \(a_s/2\).
+
+For the first type expand \(B\) by \eqref{eq:bv-norm}.
+Choose \(\varepsilon\) smaller than a fixed fraction of
+\(\delta\). Since \(|\calT_{f,I}(1)|\ll HX^{o(1)}\),
+the comparison for \(BF_\theta\) follows with a power saving.
+For the second type the product has Fourier mass at most
+\(X^{a_s/2}O(X^\varepsilon\log(2P))\).
+Also \(F_\theta\) is constant on the two genuine incoming
+borrow strips in every lower cell of length \(2^u\).
+Thus
+\[
+ \TV_{\rm cyc}(BF_\theta)\ll P/2^u+X^\varepsilon ,
+\]
+which fits the endpoint variation hypothesis on a further
+fixed decrease of \(\varepsilon\).
+Use \cite[Theorem 1]{endpoint} to compare this product on
+the actual interval. These arguments apply to every
+\(\theta\in\T^4\) with constants uniform in the stated data.
+
+Fourier inversion gives the comparison for \(B\) times a
+prescribed score indicator. Each coordinate has \(O(L)\)
+possible values. Apply this comparison to \(B_{\mathbf k}\)
+and sum over the \(O(L^4)\) feasible indices, starting with
+the requested logarithmic power increased by five.
+This gives \eqref{eq:bv}.
+\end{proof}
+
+An immediate instance is \(B_{\mathbf k}=1_J F(\mathbf k)\)
+for any consecutive \(J\subseteq I\), including a subinterval
+specified by high-word cuts. Another instance weights each
+score by an arbitrary bounded function of
+\[
+      \left(\lfloor x/P\rfloor,\lfloor(N-x)/P\rfloor\right)
+\]
+and of the physical cell of \(x\) in a partition with
+\(O(X^\varepsilon)\) pieces. The true high pair itself
+changes only a bounded number of times on \(I\). This
+gives an absolute comparison for the joint physical and
+digit-count data, with the same actual-integer reference.
+
+\section{Prescribing a central pair in every logarithmically short cell}
+
+Let \(\mathcal B_W(N)\) be the strict-class singular factor
+of \cite[Section 1]{criterion}, and
+\(\Xi_I=\mathcal B_W(N)|I|L^{-2}\).
+Use the original positive combination
+\(\calC_I=\calT_{0,I}-\frac12\calT_{1,I}-\calT_{2,I}\).
+By the usual pointwise sieve inequality of that source,
+for \(0\le A\le1\) the number of genuine \(z\)-rough
+representations counted with \(A\) is at least
+\(\calC_I(A)-O(X/z+w_*)\), and
+\(\calC_I(1)\gg\Xi_I\).
+
+\begin{corollary}\label{cor:cells}
+Fix \(A_0,C_0>0\). For each \(J\subseteq I\) of length at
+least \(H L^{-C_0}\), and each prescribed pair
+\[
+    \left\|\mathbf r-\big((m-1)/4,(m-1)/4\big)
+           \right\|_\infty\le A_0\sqrt L,
+\]
+there are
+\begin{equation}\label{eq:count}
+      \gg_{A_0,C_0}\frac{\mathcal B_W(N)|J|}{L^3}
+\end{equation}
+genuine \(p+P_2=N\) representations with \(p\in J\),
+\(p\equiv a_0\bmod W\), and \((R_p,R_{N-p})=\mathbf r\).
+Here both counts use the original full word \([u,t)\).
+In particular one may impose a genuine common upper-word
+cell for both legs if its intersection with the physical
+interval has this minimum length.
+\end{corollary}
+
+\begin{proof}
+The interval \(J\) contains a complete aligned raw dyadic
+cell of length comparable to \(|J|\).
+Its length is \(2^{t'}\), with \(t-t'=O_{C_0}(\log L)\).
+In the cell the raw word at depths \([t',t)\) is fixed.
+The corresponding reflected tail and the single seam
+are determined by the true terminal state \(\omega\)
+at \(t'\) of the free lower word \([u,t')\).
+For each state the two changes in the full counts when
+adjoining the tail and seam are \(O(t-t'+1)\).
+Their removal sends the prescribed central site into a
+central site for the free word, since \(\log L=o(\sqrt L)\)
+and the new length is \(m'=m-O(\log L)\).
+
+Counting the strict class on each of the at most two
+genuine lower-borrow strips per \(2^u\) interval perturbs
+the model by \(O_W(2^{-u})\) in normalized mass. The free
+raw word is then uniform, with an independent incoming
+borrow distribution. Choose a true terminal state
+\(\omega\) of ordinary probability at least \(1/8\).
+The terminal local mass in
+\cite[Lemma 3]{criterion} at the shifted site equals
+that terminal probability times the moving Gaussian
+density, with error \(O(m'^{-3/2}(1+\log m')^{5/2})\).
+The two eigenvalues of the covariance are of order
+\(m'\), so its mass is \(\gg L^{-1}\) at this site.
+It follows on the original interval \(I\) that
+\[
+ M_I(1_J1_{\{\mathbf S=\mathbf r\}})
+                      \gg \frac{|J|}{HL},
+       \qquad \mathbf S=(R_x,R_y).
+\]
+Apply \eqref{eq:bv} to this indicator and the three arms.
+For \(B_0>C_0+5\), the absolute error is smaller than the
+claimed quantity. The fixed \(W\) singular factor is
+bounded below on allowed even targets.
+The power-small sieve exception \(O(X/z+w_*)\) is also
+absorbed because \(X/z=X^{.9085}\) and \(s>.9732\).
+This proves \eqref{eq:count}.
+\end{proof}
+
+\section{Fixed-memory rewards in the same physical resolution}
+
+In the setup of \cite[Theorem 1]{finiteendpoint} let
+\(\mathbf U(x)\) be the vector of bounded integer rewards
+of a fixed memory on \([u,t)\), with position-dependent
+tables and any fixed number of genuine digit or borrow
+records. Keep the same short physical scale and all three
+original sieve forms.
+
+\begin{theorem}\label{thm:finite-bv}
+There is an \(\varepsilon>0\), now also depending on the
+fixed reward parameters, such that \eqref{eq:bv} holds for
+\(A(x)=B_{\mathbf U(x)}(x)\) with the same boundedness and
+variation assumptions on each \(B_{\mathbf k}\).
+\end{theorem}
+
+\begin{proof}
+For a single character of \(\mathbf U\), multiply its phase
+by \(B\) and apply the three branches of the proof in
+\cite[Section 3]{finiteendpoint}. If the monitored band
+contains a contracting block, use the prescribed cut on
+the full physical interval. Its estimate accepts a real
+linear twist before the first difference, as does the
+ordinary completion of the same block. Enlarge their
+Fourier costs by the factor \eqref{eq:bv-norm}.
+
+In the two other branches both upper words are frozen on
+each of the \(O(1+H/P_\gamma)\) true pieces \(J\).
+Extend \(B|_J\) on the circle of length \(P_\gamma\) by zero
+on the other residues. Its Fourier mass is at most
+\(O((1+\TV_I B)L)\) with variation at most \(2+\TV_I B\).
+If the lower word has small Fourier mass, the product with
+the physical weight fits the reserved endpoint budget and
+variation bound, since \(P_\gamma X^{-.020}\) exceeds
+\(X^\varepsilon\) by a fixed power. Apply
+Lemma~\ref{lem:absolute}. If there is a highest contracting
+lower block, expand the upper factor together with
+\(B|_J\). The uniform short-reference estimate and the
+ordinary completion each absorb the additional Fourier
+mass by choosing \(\varepsilon\) below their fixed savings.
+The sums of absolute errors have order \(HL^{-B_0}\).
+There are only \(L^{O(1)}\) score and record values,
+so character inversion with a larger logarithmic power
+handles a separate spatial weight for each of them.
+\end{proof}
+
+\begin{corollary}\label{cor:lag}
+Under the assumptions of Corollary~\ref{cor:cells}, fix an
+integer \(d\ge2\). For every integer \(k\) at distance at most
+\(A_0\sqrt L\) from \((m-d)/4\), there are
+\[
+       \gg_{A_0,C_0,d} \frac{\mathcal B_W(N)|J|}{L^{5/2}}
+\]
+genuine \(p+P_2\) representations with \(p\in J\) in the
+strict class for which the internal count of pairs \(11\)
+at distance \(d\) on the prime word \([u,t)\) equals \(k\).
+\end{corollary}
+
+\begin{proof}
+Use the aligned dyadic cell in the proof of
+Corollary~\ref{cor:cells}. Set the last \(d\) free raw bits
+to zero, an event of probability \(2^{-d}\) in the
+ordinary model. This removes cross-boundary pairs at
+distance \(d\). The remaining free bits separate into
+\(d\) independent binary chains by the residue of their
+position modulo \(d\). The statistic on one chain is its
+internal adjacent \(11\) count. The high tail contributes
+a known score of size \(O_{C_0,d}(\log L)\).
+This shifts the required free score by \(o(\sqrt L)\)
+relative to its own centre. Put \(d-1\) chains in central
+intervals of size \(\asymp\sqrt L\) and then prescribe the
+exact score of the remaining chain. The scalar adjacent
+pair local limit used in \cite[Corollary 5]{finiteendpoint}
+gives mass \(\gg L^{-1/2}\) after this conditioning.
+Counting in strict residue classes again changes the
+cell model by \(O_W(2^{-u})\). Apply
+Theorem~\ref{thm:finite-bv} and the original positive
+bracket to the joint interval and lag indicator.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{window}
+Z.~Shen, Actual-window comparison for the signed Chen sieve,
+Article IV research record v298.
+\bibitem{criterion}
+Z.~Shen, A square-root modulus criterion in a prescribed Chen cell,
+Article IV research record v301.
+\bibitem{endpoint}
+Z.~Shen, Fourier mass at the physical endpoint of the Chen sieve,
+Article IV research record v303.
+\bibitem{complement}
+Z.~Shen, Complement invariants at the physical endpoint of the
+Chen sieve, Article IV research record v304.
+\bibitem{two}
+Z.~Shen, Two-stage digit cuts in the Chen sieve,
+Article IV research record v304.
+\bibitem{finiteendpoint}
+Z.~Shen, Finite-memory statistics at the physical endpoint of the Chen sieve,
+Article IV research record v305.
+\end{thebibliography}
+\end{document}
+
