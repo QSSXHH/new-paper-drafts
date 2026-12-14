@@ -1,0 +1,761 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=0.85in,bottom=0.85in,left=0.9in,right=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfauthor={Anon.}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newenvironment{restated}[2]{%
+  \par\medskip\noindent\textbf{#1~\ref{#2}.}\itshape
+}{\par\medskip}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\CW}{\mathrm{(CW)}}
+\newcommand{\CWf}{\mathrm{(CW^\flat)}}
+\newcommand{\MP}{\mathrm{(MP)}}
+\newcommand{\MPs}{\mathrm{(MP^*)}}
+\newcommand{\chg}{\operatorname{chg}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+
+\title{Support Dichotomy and Power-Base Window Bounds for Reflected Automatic Sequences}
+\author{Anon.}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve two open questions from Problem~6.1 of Paper~IV (\texttt{v1.8.1}) on reflected automatic sequences.
+First, for any two deterministic base-$q$ automata, without assuming synchronization, the decidable Markov projection condition $\MP$ is equivalent both to its nested closure $\MPs$ and to the linear support dichotomy; an explicit three-state row-stochastic chain shows that row stochasticity alone does not yield this equivalence.
+Second, for a pair of strongly connected synchronizing one-dimensional components with finite additive phases, at least one nonlinear up to a coboundary, the change bound $\CW$ holds in a power base $q^t$ if and only if $\CWf$ holds in $q^t$, if and only if every primitive periodic resonant word in base $q$ has length dividing $t$, and all resonant periods admit a computable uniform upper bound independent of the Gowers order $k$.
+For the base-$5$ pair of Proposition~4.73, the exact stabilizer order is $2$, the valid power bases are $5^t$ with $t$ even, and an explicit finite-window certificate proves $\CWf$ in base~$25$ directly.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{Background and context}
+
+In Paper~IV~\cite{IV}, the two-sided Chen problem for base-$q$ automatic sequences relies on two structural inputs: a support dichotomy ensuring that every positive reflected count $Z(N)$ grows linearly in $N$, and a window change bound controlling the Gowers norms $\|\Psi_c\|_{U^k}$ along target words $c$ with many digit changes.
+Problem~6.1 of~\cite{IV} highlights two open questions in this programme:
+\begin{enumerate}
+  \item \emph{Problem~6.1(iv)(d).} Given two general base-$q$ deterministic automata reading digits from least to most significant, the Markov projection condition $\MP$ on the exact carry-state space $\Sigma$ is decidable and necessary for the linear support dichotomy. Is $\MP$ also sufficient without finite-memory or synchronization hypotheses?
+  \item \emph{Problem~6.1(i).} Proposition~4.73 of~\cite{IV} exhibits a pair of idempotent, infinite-memory, one-dimensional base-$5$ components that fail $\CW$ and $\CWf$ in base~$5$ along the alternating targets $(14\cdots 14)_5$, which are repdigits in base~$25$. Does every pair of one-dimensional uniform components with unbounded memory satisfy $\CW$ or $\CWf$ in some power base $q^t$, and does $\CW$ imply $\CWf$?
+\end{enumerate}
+
+Two companion research notes in this repository treat adjacent questions: \cite{v306} decides the reflected support dichotomy for synchronizing least-significant-digit automata and for leaktight chains, and \cite{v309} establishes reset-free cell windows assuming that all bi-infinite resonance labels of the finite resonance graph are $t$-periodic.
+The handoff note accompanying~\cite{v309} also mentions a period-finiteness argument in an external note \texttt{RX4}.
+The present note makes no priority claim regarding period finiteness and does not invoke \texttt{RX3} or \texttt{RX4}: Section~\ref{sec:cw} derives the computable period bound directly from a single borrow interval on the bidirectional solenoid $X_q$.
+Remaining parts of Conjecture~B of~\cite{I}---including the sieve main term, local arithmetic conditions, exceptional sets, non-abelian extensions, and the dense form of Problem~6.1(i)---stay open.
+
+Two geometric mechanisms resolve the two sub-problems; Figure~\ref{fig:mechanisms} displays both.
+For Problem~6.1(iv)(d), working on the enriched monoid $\Fcal(w)$ of deterministic maps generated by uniform free digits yields a uniform length $L := 1+|z_a|+|z_b|+2$ at which every target block attains the global minimum rank $r := r_a r_b$.
+Ramsey idempotents in the finite monoid $\{\Fcal(w)\}$ lift every recurrent edge of the projected relation $e_i^\#$ to a single-copy rank-$r$ map $FGH \in E_i^3 = E_i$, and coupling $l$ states on one shared random free word prevents exponential compounding across block separations.
+For Problem~6.1(i), passing to a bidirectional limit of bad windows produces a center $c \in X_q$ whose local increment difference $H(x) := G_{1,1}(x) - G_{2,1}(\sigma^j c - x - 1)$ is periodic modulo the $q$-coprime part $D_\perp$ of the finite-difference modulus $D(m,k)$; $q$-adic odometer invariance forces $H(x+1)=H(x)$ and hence $mH=0$, eliminating the dependence on $k$.
+Nonlinearity then forces the shift-invariant stabilizer $K \subseteq X_q$ to avoid an open arc of width $q^{-b_*}$ on $\R/\Z$, bounding $|K| = h \le q^{b_*}$ with $\gcd(q,h)=1$ and making every resonant center periodic of period at most $h$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  state/.style={circle,draw,minimum size=0.58cm,inner sep=1pt,font=\small}
+]
+  % Panel (a): Minimal-rank lift and coupled projection
+  \node[font=\small\bfseries] at (4.0, 2.35) {(a) Single-copy rank-$r$ lift and coupling};
+  \node[state] (a) at (1.1, 1.40) {$a$};
+  \node[state] (b) at (3.9, 1.40) {$b$};
+  \node[state] (d) at (6.7, 1.40) {$d$};
+  \draw[->] (a) -- node[above,font=\footnotesize] {$F \in E_i$} (b);
+  \draw[->,bend left=22] (b) to node[above,font=\footnotesize] {$G \in E_i$, $\rank r$} (d);
+  \draw[->,bend left=22] (d) to node[below,font=\footnotesize] {$H \in E_i$ (rec.)} (b);
+  \node[font=\footnotesize] at (4.0, 0.28) {$FGH \in E_i^3 = E_i,\quad a(FGH)=b,\quad \rank(FGH)=r$};
+
+  \draw[rounded corners=3pt,fill=black!4] (0.0,-1.25) rectangle (2.25,-0.32);
+  \node[font=\footnotesize] at (1.125,-0.60) {$I_i\ (|I_i|=r)$};
+  \node[font=\scriptsize] at (1.125,-1.00) {$l$ smallest $h_i$};
+  \draw[rounded corners=3pt,fill=black!4] (5.75,-1.25) rectangle (8.05,-0.32);
+  \node[font=\footnotesize] at (6.90,-0.60) {$I_j = G_j(X)$};
+  \node[font=\scriptsize] at (6.90,-1.00) {$l$ distinct images};
+  \draw[->,thick] (2.35,-0.78) -- node[above=2pt,font=\scriptsize] {shared random word} node[below=2pt,font=\scriptsize] {$b_l(j) \le C b_l(i)$} (5.65,-0.78);
+
+  % Divider
+  \draw[dashed,black!35] (8.55,-1.40) -- (8.55,2.55);
+
+  % Panel (b): Bidirectional solenoid stabilizer on R/Z
+  \node[font=\small\bfseries] at (12.15, 2.35) {(b) Stabilizer $K \subseteq X_q$ on $\R/\Z$};
+  \begin{scope}[shift={(11.55,0.62)}]
+    \draw[thick] (0,0) circle (1.18cm);
+    % Forbidden open arc of width q^{-b_*}
+    \draw[line width=3pt,red!65!black] (15:1.18cm) arc (15:55:1.18cm);
+    \draw[red!65!black,thin] (35:1.26cm) -- (35:1.58cm);
+    \node[font=\scriptsize,red!65!black,align=left,anchor=west] at (35:1.62cm) {forbidden arc\\width $q^{-b_*}$};
+    % Finite subgroup points pi_j(K)
+    \foreach \ang in {0,72,144,216,288} {
+      \fill (\ang:1.18cm) circle (2.0pt);
+    }
+    \node[font=\scriptsize] at (0,0.28) {$\pi_j(K)$ finite};
+    \node[font=\scriptsize] at (0,-0.08) {$|K| = h \le q^{b_*}$};
+    \node[font=\scriptsize] at (0,-0.44) {$\gcd(q,h)=1$};
+  \end{scope}
+  \node[font=\footnotesize,align=center] at (12.15,-1.08) {$\Rcal = c_0 + K$ shift-invariant $\implies$ period $\le h$};
+\end{tikzpicture}
+\caption{Overview of the two main mechanisms. (a) On an enriched idempotent $E_i = \Fcal(w_i)$ of length at least $L$, every $e_i^\#$-recurrent edge $a \to b$ lifts to a single-copy rank-$r$ map $FGH \in E_i$, and coupling $l$ states on one shared random free word avoids $j-i$ compounding. (b) On the solenoid $X_q$, avoiding an open arc of width $q^{-b_*}$ forces the shift-invariant stabilizer $K$ to have finite order $h \le q^{b_*}$ coprime to $q$, bounding all resonant periods uniformly in $k$.}
+\label{fig:mechanisms}
+\end{figure}
+
+\subsection{Main results}
+
+We summarize the exact conventions needed to state both main theorems; full formal definitions appear at the start of Sections~\ref{sec:mp} and~\ref{sec:cw}.
+
+Fix an integer base $q \ge 2$.
+In Section~\ref{sec:mp}, two arbitrary deterministic finite automata $(Q_a,\delta_a,\tau_a,s_a)$ and $(Q_b,\delta_b,\tau_b,s_b)$ read base-$q$ digits from least to most significant, with outputs invariant under padding by leading zeros.
+For prescribed outputs $(\alpha,\beta)$ and $N \ge 1$, the reflected count is
+\[
+  Z(N) := \#\{0 < x < N : a(x)=\alpha,\; b(N-x)=\beta\}.
+\]
+The carry-state space $\Sigma := \{0,1\} \times Q_a \times Q_b \times \{0,1\}^2$, the exact Boolean transition matrices $[w]$, the recurrent projections $e^\#$ on idempotents, and the condition $\MP$ follow Problem~6.1(iv)(d) of~\cite{IV}.
+The nested closure $\MPs$ (Definition~\ref{def:mpstar}) tracks pairs $(S,L)$ of exact and limit supports closed under multiplication and idempotent projection $(S,L) \mapsto (S,L^\#)$.
+
+\begin{restated}{Theorem}{thm:mp}
+For any two deterministic base-$q$ automata, without assuming synchronization on either automaton, the following assertions are equivalent:
+\begin{enumerate}
+  \item Condition $\MP$ holds on $\Sigma$.
+  \item Condition $\MPs$ holds on $\Sigma$.
+  \item There exists a constant $c_* > 0$ such that $Z(N) \ge c_* N$ for every $N \ge 1$ with $Z(N) > 0$.
+\end{enumerate}
+\end{restated}
+
+As a compact worked illustration (detailed in Examples~\ref{ex:stochastic-control} and~\ref{ex:binary-pairs}), for two binary parity automata ($|\Sigma|=32$, minimal rank $r=4$), $\MP$ holds with $0$ violating last steps and $Z(4^j-1)=4^j/2$; for binary powers of~$2$ paired with themselves ($|\Sigma|=72$, $r=1$), $\MP$ fails on $(0000)^j 1$ with $Z(2^j)=1$.
+By contrast, the three-state row-stochastic matrices $(P_a,P_b)$ in Example~\ref{ex:stochastic-control} pass every flat $\MP$ check yet fail $\MPs$ with positive acceptance probability converging to $0$ along $(a^n b)^n$, isolating uniform minimal-rank reachability as the distinguishing property of deterministic carry channels.
+
+In Section~\ref{sec:cw}, $T_1$ and $T_2$ are two strongly connected, synchronizing, one-dimensional components reading digits from most to least significant with additive phase labels $\lambda_i$ taking values in $A := m^{-1}\Z/\Z$ ($m \ge 2$).
+In a power base $b := q^t$, transitions and additive labels are grouped in blocks of $t$ consecutive base-$q$ digits.
+A component is \emph{linear up to a coboundary} in base~$b$ if there exist $\theta,\xi \in A$ with $(b-1)\xi=0$ and a potential $B : S \to A$ satisfying~\eqref{eq:coboundary}.
+For a target word $c$ of length $\rho$ in base~$b$ and kept factors $\varphi_i$, we write $\Psi_c(w) := \varphi_1(w)\varphi_2((c-w)\bmod b^\rho)$; conditions $\CW$ and $\CWf$ in base~$b$ are those of~\cite{IV} (Definition~\ref{def:cw-cwf}).
+A periodic bi-infinite base-$q$ word of minimal period $L \ge 1$ is \emph{resonant} if, when read as a single digit $\gamma$ in base $q^L$, the reflected product $\Lambda_\gamma$ is linear up to a coboundary on its unique synchronizing terminal component (Remark~\texttt{cw2:rmk:base} of~\cite{IV}).
+
+\begin{restated}{Theorem}{thm:cw}
+Let $T_1, T_2$ be strongly connected, synchronizing, one-dimensional components in base~$q$ with additive phase labels in $A = m^{-1}\Z/\Z$, and suppose that at least one of $T_1, T_2$ is not linear up to a coboundary.
+For every integer $t \ge 1$, the following assertions are equivalent:
+\begin{enumerate}
+  \item Condition $\CW$ holds in base $q^t$.
+  \item Condition $\CWf$ holds in base $q^t$.
+  \item Every primitive periodic resonant word in base~$q$ has minimal period dividing $t$ (with constant words given period $1$).
+\end{enumerate}
+Moreover, the minimal periods of all periodic resonant words admit a computable upper bound $q^{b_*}$ depending only on $T_1,T_2$, so $t = \lcm(1,2,\dots,q^{b_*})$ satisfies~\textup{(1)}--\textup{(3)} simultaneously for all Gowers orders $k \ge 2$.
+\end{restated}
+
+Applied to the base-$5$ pair of Proposition~4.73 of~\cite{IV} (Section~\ref{sec:base5}), Theorem~\ref{thm:cw} and length-$2$ increment cylinders give exact stabilizer order $h=2$, zero resonant digits in base~$5$, and precisely $\{9,21\}$ in base~$25$; hence $\CW$ and $\CWf$ hold in base $5^t$ if and only if $t$ is even.
+Proposition~\ref{prop:base25-cert} further supplies an explicit finite-window certificate in base~$25$ with block length $J_0 := 5 + a$ ($25^a \ge D(2,k)$) and change interval $[t_a, t_b] := [1, 2]$, proving $\CWf$ in base~$25$ without passing to a bidirectional limit.
+
+All general theorems in Sections~\ref{sec:mp}--\ref{sec:cw} are proved analytically in full.
+The standalone verification script \texttt{verify\_problem61.py} in the companion verification directory checks all finite examples, 3,056 single-copy lifts~\eqref{eq:lift}, 9,744 coupled partial-sum inequalities~\eqref{eq:coupled}, 41,600 reflection identities~\eqref{eq:refl-block}, the stabilizer order exclusion, and the six-digit base-$25$ local-window certificate using exact integer and rational arithmetic.
+No Lean formalisation has been carried out for these results.
+
+\section{Support dichotomy without synchronization}\label{sec:mp}
+
+\subsection{Deterministic carry maps and minimal rank}
+
+Fix an integer base $q \ge 2$ and two deterministic finite automata $(Q_a,\delta_a,\tau_a,s_a)$ and $(Q_b,\delta_b,\tau_b,s_b)$ reading digits from least to most significant, whose outputs do not change under padding by leading zeros.
+Fix target outputs $\alpha,\beta$ and set
+\[
+  X := \Sigma := \{0,1\} \times Q_a \times Q_b \times \{0,1\}^2.
+\]
+
+\begin{definition}\label{def:carry-maps}
+For a target digit $d \in \{0,\dots,q-1\}$ and a free digit $e \in \{0,\dots,q-1\}$, define the deterministic map $F_{d,e} : X \to X$ sending $(\varepsilon,s,t,\phi,\psi)$ to
+\[
+  (\varepsilon',\,\delta_a(s,e),\,\delta_b(t,y),\,\phi \vee [e \ne 0],\,\psi \vee [y \ne 0]),
+\]
+where $\varepsilon' := [e + \varepsilon > d] \in \{0,1\}$ and $y := d - e - \varepsilon + q\varepsilon' \in \{0,\dots,q-1\}$.
+For equal-length target and free words $w = d_0\cdots d_{K-1}$ and $x = e_0\cdots e_{K-1}$, define $F_{w,x} := F_{d_0,e_0} \circ_{\mathrm{R}} \cdots \circ_{\mathrm{R}} F_{d_{K-1},e_{K-1}}$ in reading order (acting on the right, so $s(FG) = (sF)G$), and set
+\[
+  \Fcal(w) := \{F_{w,x} : |x|=|w|\},
+  \qquad
+  P_w := q^{-|w|} \sum_{|x|=|w|} [F_{w,x}]_{\mathrm{mat}},
+  \qquad
+  [w] := \supp(P_w),
+\]
+where $[F]_{\mathrm{mat}}$ is the $0$-$1$ row-stochastic matrix of the deterministic map $F : X \to X$, and $[w]$ is the corresponding Boolean matrix.
+\end{definition}
+
+Set multiplication in reading order satisfies $\Fcal(uv) = \Fcal(u)\Fcal(v)$, and taking supports commutes with multiplication: $[uv] = [u][v]$.
+Let $u$ denote the indicator row vector of $(0,s_a,s_b,0,0)$ and $v$ the indicator column vector of the accepting states $\{(0,s,t,1,1) : \tau_a(s)=\alpha,\; \tau_b(t)=\beta\}$.
+For every integer $N \ge 1$ with canonical least-significant-first base-$q$ word $w$ of length $K$ ($q^{K-1} \le N < q^K$, final digit $N_{K-1} \ne 0$), reading $K$ digits satisfies $N - x = y - q^K \varepsilon_K$.
+Requiring $\varepsilon_K = 0$ and $\phi = \psi = 1$ isolates the strict interior $0 < x < N$, giving the exact count
+\begin{equation}\label{eq:exact-count}
+  Z(N) = q^K u^\top P_w v.
+\end{equation}
+
+For any Boolean idempotent $e$ ($e^2 = e$), recall from Problem~6.1(iv)(d) of~\cite{IV} that $e^\#(\sigma,\tau) := e(\sigma,\tau)$ if $\tau$ is $e$-recurrent (meaning $e(\tau,\tau')=1$ implies $e(\tau',\tau)=1$), and $e^\#(\sigma,\tau) := 0$ otherwise.
+Condition $\MP$ holds if $u[p_0][w_1][p_1]\cdots[w_k][p_k]v \ne 0$ implies $u[p_0][w_1]^\#[p_1]\cdots[w_k]^\#[p_k]v \ne 0$ for all words $p_0,w_1,\dots,w_k,p_k$ with each $[w_i]$ idempotent and the final digit of $p_k$ nonzero.
+
+\begin{definition}\label{def:mpstar}
+Let $\mathcal{M}_{\mathrm{nest}}$ be the smallest set of pairs $(S,L)$ of Boolean matrices on $X$ containing $(I,I)$ and $([d],[d])$ for all $d \in \{0,\dots,q-1\}$ that is closed under componentwise Boolean multiplication $(S_1,L_1)(S_2,L_2) := (S_1 S_2, L_1 L_2)$ and under the projection $(S,L) \mapsto (S,L^\#)$ whenever $S^2 = S$ and $L^2 = L$.
+Condition $\MPs$ holds if for every $(S,L) \in \mathcal{M}_{\mathrm{nest}}$ and every nonzero digit $d \in \{1,\dots,q-1\}$, $u S [d] v \ne 0$ implies $u L [d] v \ne 0$.
+\end{definition}
+
+Let $r_a := \min_w |\delta_a(Q_a, w)|$ and $r_b := \min_w |\delta_b(Q_b, w)|$ be the minimal image sizes of the two single automata, attained by words $z_a$ and $z_b$ (possibly empty).
+Define
+\[
+  r := r_a r_b, \qquad L := 1 + |z_a| + |z_b| + 2.
+\]
+Call any subset of $X$ of the form $I := G(X)$ with $G \in \Fcal(w)$ and $\rank(G) = r$ a \emph{minimal image}.
+
+\begin{lemma}\label{lem:minrank}
+Every joint map $F \in \Fcal(w)$ satisfies $\rank(F) \ge r$.
+Moreover, every target word $w$ of length $|w| \ge L$ admits a free word $x$ such that $\rank(F_{w,x}) = r$.
+If $I \subseteq X$ is a minimal image, then every map $H \in \Fcal(u)$ is injective on $I$, and every rank-$r$ map $G \in \Fcal(u)$ satisfies $G(I) = G(X)$.
+\end{lemma}
+
+\begin{proof}
+For the lower bound, fix any initial borrow and nonzero flags $(\varepsilon_0,\phi_0,\psi_0)$ and let $(s,t)$ vary over $Q_a \times Q_b$.
+Because the borrow sequence and reflected word $y$ depend only on $(w,x,\varepsilon_0)$, the image of $F_{w,x}$ contains a copy of $\delta_a(Q_a,x) \times \delta_b(Q_b,y)$, whose cardinality is at least $r_a r_b = r$.
+
+For the upper bound on any target word $w = d_0 \cdots d_{|w|-1}$ with $|w| \ge L$, construct $x$ in four stages.
+First, choose $e_0 \ne d_0$ (possible since $q \ge 2$): if $e_0 < d_0$, then $e_0 + \varepsilon \le d_0$ for both $\varepsilon \in \{0,1\}$, forcing $\varepsilon_1 = 0$; if $e_0 > d_0$, then $e_0 + \varepsilon > d_0$ for both $\varepsilon \in \{0,1\}$, forcing $\varepsilon_1 = 1$.
+Thus $\varepsilon_1$ is independent of the starting state.
+Second, on the next $|z_a|$ digits, let $x$ read $z_a$, collapsing the first coordinate to at most $r_a$ values while the borrow remains state-independent.
+Third, on the next $|z_b|$ digits, set $e_j := (d_j - \varepsilon_j - (z_b)_{j'}) \bmod q$ so that the reflected track reads $z_b$ (since $d_j - e_j - \varepsilon_j \in [-q, q-1]$), collapsing the second coordinate to at most $r_b$ values without increasing the image size on the first coordinate.
+Fourth, on the next two digits choose $e \ne 0$ and then $e := (d - \varepsilon - 1) \bmod q$ (yielding $y = 1 \ne 0$), forcing $\phi = \psi = 1$ on the entire image.
+Any remaining digits may be chosen arbitrarily.
+The final image has constant $(\varepsilon,\phi,\psi)$ and cardinality at most $r_a r_b$, hence exactly $r$.
+
+If $I = G_0(X)$ is a minimal image and $H \in \Fcal(u)$, then $|H(I)| = \rank(G_0 H) \ge r = |I|$, so $H$ is injective on $I$.
+In particular, if $\rank(G) = r$, then $G(I) \subseteq G(X)$ and $|G(I)| = r = |G(X)|$, whence $G(I) = G(X)$.
+\end{proof}
+
+\subsection{Coupled non-compounding bound and proof of Theorem~\texorpdfstring{\ref{thm:mp}}{2.5}}
+
+The next lemma upgrades an accepting path built from bounded-length rank-$r$ blocks into a uniform lower bound on the total acceptance probability without losing a factor per block.
+Given an integer $B \ge 1$ and a target word $w$, set $C := q^B$, $p := u^\top P_w v$, and $c_* := C^{-3}(C + C^2)^{-(r-1)}$.
+
+\begin{lemma}\label{lem:coupling}
+Suppose $w$ admits an accepting path from $(0,s_a,s_b,0,0)$ to $v$ along which $w$ decomposes into $m \ge 1$ consecutive blocks of lengths at most $B$, followed by a tail of length at most $B$, such that the deterministic map of the path on each of the $m$ blocks has rank $r$.
+Then
+\begin{equation}\label{eq:cstar}
+  p \ge \frac{1}{C^3 (C + C^2)^{r-1}} = c_*.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $1 \le i \le m$, let $x_i \in X$ be the state reached by the accepting path at the end of block~$i$, let $I_i \subseteq X$ be the minimal image of the path's rank-$r$ map on block~$i$ (so $x_i \in I_i$ and $|I_i|=r$), and let $h_i(s)$ be the probability of reaching $v$ when starting from $s$ at the end of block~$i$ and reading uniform random free digits over the remainder of $w$.
+Set $p_i := h_i(x_i)$, and for $1 \le l \le r$ let $b_l(i)$ denote the sum of the $l$ smallest values of $h_i$ on $I_i$.
+
+Forcing the free digits on block~$1$, block~$i+1$, or the tail to match the accepting path has probability at least $q^{-B} = C^{-1}$, yielding
+\begin{equation}\label{eq:one-step}
+  p_1 \le C p, \qquad p_{i+1} \le C p_i \quad (1 \le i < m), \qquad p_m \ge C^{-1}.
+\end{equation}
+We claim that for every $1 \le i < j \le m$ and every $1 \le l \le r$,
+\begin{equation}\label{eq:coupled}
+  b_l(j) \le C b_l(i).
+\end{equation}
+To prove~\eqref{eq:coupled}, choose $l$ distinct states $s_1,\dots,s_l \in I_i$ achieving $\sum_{t=1}^l h_i(s_t) = b_l(i)$, and evolve all $l$ states using one shared uniform random free word $U$ across blocks $i+1,\dots,j$.
+By linearity of expectation and the Markov property at block~$j$,
+\[
+  b_l(i) = \sum_{t=1}^l h_i(s_t) = \E_U \!\left[\sum_{t=1}^l h_j(s_t F_{w_{i+1\dots j}, U})\right].
+\]
+Consider the event $E$ that the portion of $U$ on block~$j$ equals the path's rank-$r$ free word on block~$j$, with blocks $i+1,\dots,j-1$ unconstrained.
+Then $\Pr(E) \ge C^{-1}$.
+On $E$, Lemma~\ref{lem:minrank} ensures that $F_{w_{i+1\dots j}, U}$ is injective on the minimal image $I_i$ and maps $I_i$ onto $I_j$.
+Hence the $l$ points $s_t F_{w_{i+1\dots j}, U}$ ($1 \le t \le l$) are distinct elements of $I_j$, so their $h_j$-sum is at least $b_l(j)$.
+Non-negativity of $h_j$ gives $b_l(i) \ge \Pr(E)\, b_l(j) \ge C^{-1} b_l(j)$, establishing~\eqref{eq:coupled}.
+
+Now run an inductive step starting from $(i, l, A) := (1, 1, C p)$.
+By~\eqref{eq:one-step} and $x_1 \in I_1$, we have $p_1 \le A$ and $b_1(1) \le h_1(x_1) = p_1 \le A$.
+Maintain the invariant $p_i \le A$ and $b_l(i) \le A$ with $1 \le l \le r$.
+If $p_j \le C A$ for all $j \in \{i+1,\dots,m\}$, then $p_m \le C A$ and the procedure stops.
+Otherwise, let $j > i$ be the least index with $p_j > C A$.
+By minimality of $j$ and~\eqref{eq:one-step}, we have $p_{j-1} \le C A$ and hence $p_j \le C^2 A$.
+By~\eqref{eq:coupled}, $b_l(j) \le C b_l(i) \le C A$, so each of the $l$ points in $I_j$ attaining $b_l(j)$ has $h_j$-value at most $C A < p_j = h_j(x_j)$ and therefore differs from $x_j$.
+Consequently $l + 1 \le |I_j| = r$, and adjoining $x_j$ gives $b_{l+1}(j) \le C A + C^2 A = (C + C^2) A$ while $p_j \le (C + C^2) A$.
+Updating $(i, l, A)$ to $(j, l+1, (C+C^2)A)$ strictly increases $l$, so at most $r - 1$ updates occur.
+Upon termination, $C^{-1} \le p_m \le C A \le C^2 (C+C^2)^{r-1} p$, proving~\eqref{eq:cstar}.
+\end{proof}
+
+\begin{theorem}\label{thm:mp}
+For any two deterministic base-$q$ automata, without assuming synchronization on either automaton, the following assertions are equivalent:
+\begin{enumerate}
+  \item Condition $\MP$ holds on $\Sigma$.
+  \item Condition $\MPs$ holds on $\Sigma$.
+  \item There exists a constant $c_* > 0$ such that $Z(N) \ge c_* N$ for every $N \ge 1$ with $Z(N) > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove $(1) \implies (3) \implies (2) \implies (1)$.
+
+\emph{$(1) \implies (3)$.}
+Let $s := |\{\Fcal(w) : w \in \{0,\dots,q-1\}^*\}|$, which is finite because $\Fcal(w) \subseteq X^X$.
+Set $R := 1 + s + \cdots + s^{s+1}$ and $B := (R - 1)L$.
+Every $s$-edge-colouring of the complete graph on $R$ ordered vertices contains a monochromatic triangle: repeatedly selecting the first surviving vertex and passing to its largest monochromatic out-neighbourhood leaves at least one vertex after $s+1$ leaders, two of which share a colour and form a monochromatic triangle with the surviving vertex.
+
+Let $N \ge 1$ satisfy $Z(N) > 0$, with canonical least-significant-first base-$q$ word $w$ of length $K$.
+If $K \le B$, forcing a single accepting free word gives $Z(N) \ge 1 > q^{-B} N \ge c_* N$, where $c_*$ is given by~\eqref{eq:cstar} with $C := q^B$.
+Suppose $K > B$.
+Keep the final nonzero digit $N_{K-1}$ in the tail, and partition the prefix $N_0 \cdots N_{K-2}$ from the low end into $m \ge 1$ consecutive blocks of length $B$ and a remainder of length at most $B - 1$; adjoining $N_{K-1}$ gives a tail of length at most $B$.
+Inside each length-$B$ block, place $R$ cut points spaced by $L$ and colour each pair of cut points by $\Fcal$ of the intervening subword.
+A monochromatic triangle $u,v,uv$ yields a factor $w_i$ of length at least $L$ inside block~$i$ whose enriched set $E_i := \Fcal(w_i)$ is idempotent: $E_i^2 = E_i$.
+In particular, its Boolean support $e_i := [w_i]$ is also idempotent ($e_i^2 = e_i$).
+
+Because the factors $w_1,\dots,w_m$ are pairwise disjoint and precede the nonzero final digit $N_{K-1}$, condition $\MP$ applies simultaneously to $w_1,\dots,w_m$ and guarantees an accepting path on $w$ in which each factor $w_i$ traverses an edge $a_i \to b_i$ of $e_i^\#$.
+Fix $i$ and write $a := a_i$, $b := b_i$.
+Since $e_i(a,b) = 1$, there exists $F \in E_i$ with $aF = b$.
+Since $|w_i| \ge L$, Lemma~\ref{lem:minrank} yields a map $G \in E_i$ with $\rank(G) = r$.
+Put $d := bG$; then $e_i(b,d) = 1$.
+Because $b$ is $e_i$-recurrent, $e_i(d,b) = 1$, so there exists $H \in E_i$ with $dH = b$.
+Therefore
+\begin{equation}\label{eq:lift}
+  FGH \in E_i^3 = E_i, \qquad a(FGH) = b, \qquad \rank(FGH) = r.
+\end{equation}
+Thus the edge $a \to b$ is realised on the single original copy of $w_i$ by a rank-$r$ free word.
+Composing with the remaining digits of block~$i$ along the accepting path produces a rank-$r$ deterministic map on each full block~$i$ ($1 \le i \le m$).
+By Lemma~\ref{lem:coupling} and~\eqref{eq:exact-count}, $Z(N) = q^K u^\top P_w v \ge c_* q^K > c_* N$.
+
+\emph{$(3) \implies (2)$.}
+We show by structural induction on $(S,L) \in \mathcal{M}_{\mathrm{nest}}$ that there exists a sequence of words $(u_n)_{n \ge 1}$ with $[u_n] = S$ for all $n$ and $\displaystyle\lim_{n \to \infty} P_{u_n} = P$ for a stochastic matrix $P$ with $\supp(P) = L$.
+Base generators $(I,I)$ and $([d],[d])$ use constant words; products $(S_1,L_1)(S_2,L_2)$ concatenate the corresponding sequences at the same index $n$.
+For a projection $(S,L) \mapsto (S,L^\#)$ with $S^2 = S$ and $L^2 = L$, let $(u_n)$ realise $(S,L)$ with limit $P$ ($\supp(P) = L$).
+Since $L^2 = L$, every closed communicating class of the Markov chain $P$ is aperiodic and every transient state loses all mass in the limit, so $\displaystyle\lim_{j \to \infty} P^j = P^\infty$ exists with $\supp(P^\infty) = L^\#$.
+In the maximum absolute row-sum norm $\|\cdot\|_\infty$, submultiplicativity and $\|P\|_\infty = \|P_{u_n}\|_\infty = 1$ give $\|P_{u_n}^j - P^j\|_\infty \le j \|P_{u_n} - P\|_\infty$.
+Choosing $n_j$ so that $\|P_{u_{n_j}} - P\|_\infty < j^{-2}$ and setting $v_j := u_{n_j}^j$ yields $[v_j] = S^j = S$ and $\displaystyle\lim_{j \to \infty} P_{v_j} = P^\infty$.
+Now suppose $\MPs$ fails on $(S,L) \in \mathcal{M}_{\mathrm{nest}}$ and $d \in \{1,\dots,q-1\}$.
+Since $u S [d] v \ne 0$ and $u L [d] v = 0$, we have $S \ne L$, so the derivation of $(S,L)$ applies at least one nontrivial projection to a non-identity idempotent; the resulting $j$-th powers force $\displaystyle\lim_{n \to \infty} |u_n| = \infty$.
+The canonical words $u_n d$ define targets $N_n \ge q^{|u_n|}$ with $\displaystyle\lim_{n \to \infty} N_n = \infty$, $Z(N_n) > 0$ (as $u S [d] v \ne 0$), and
+\[
+  \lim_{n \to \infty} \frac{Z(N_n)}{N_n} \le q \lim_{n \to \infty} u^\top P_{u_n} P_d v = q\, u^\top P P_d v = 0
+\]
+because $u L [d] v = 0$, contradicting~(3).
+
+\emph{$(2) \implies (1)$.}
+Every word product in $\MP$ belongs to $\mathcal{M}_{\mathrm{nest}}$, so $\MPs$ implies $\MP$.
+\end{proof}
+
+\subsection{Worked examples and the row-stochastic boundary}
+
+\begin{example}\label{ex:stochastic-control}
+Minimal-rank reachability cannot be dropped in favour of row stochasticity alone.
+On three states $A,B,C$ with initial state $A$ and unique accepting state $A$, define the two row-stochastic matrices
+\[
+  P_a := \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1/2 & 1/2 \\ 0 & 0 & 1 \end{pmatrix},
+  \qquad
+  P_b := \begin{pmatrix} 1/2 & 1/2 & 0 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}.
+\]
+Their Boolean support monoid has $10$ elements and $4$ idempotents.
+Every word preserves the $A \to A$ entry in its exact support, and every single idempotent $e$ preserves $e^\#(A,A)=1$, so flat $\MP$ holds.
+Yet $a^n b$ maps $\{A,B\}$ into itself and updates the mass $p$ at $A$ by $p \mapsto 2^{-n} + (1/2 - 2^{-n})p$.
+Iterating $n$ times gives the exact acceptance probability
+\[
+  (P_a^n P_b)^n_{AA} = \frac{2^{-n}}{1/2 + 2^{-n}} + \left(1 - \frac{2^{-n}}{1/2 + 2^{-n}}\right)\left(\frac{1}{2} - 2^{-n}\right)^n,
+\]
+which is strictly positive for all $n \ge 1$ and satisfies $\displaystyle\lim_{n \to \infty} (P_a^n P_b)^n_{AA} = 0$.
+In $\MPs$, the nested pair $(([a][b])^2,\, ([a]^\#[b])^2)$ consists of two idempotents, and projecting its second coordinate deletes $A \to A$.
+Although $b^2$ admits a rank-$1$ deterministic selection, $a^n$ keeps $A$ and $C$ separate for every $n \ge 1$, violating the uniform minimal-rank property of Lemma~\ref{lem:minrank}.
+\end{example}
+
+\begin{example}\label{ex:binary-pairs}
+Take $q = 2$ with initial state $0$ and accepting output at state $1$.
+The odd digit-sum automaton has transition rows $(0,1), (1,0)$ (minimal rank $r_a = 2$, $|z_a| = 0$), and the power-of-$2$ automaton has rows $(0,1), (1,2), (2,2)$ (minimal rank $r_b = 1$, $z_b = 11$ of length $2$).
+Evaluating Theorem~\ref{thm:mp} across the full state space $\Sigma$ (checked in \texttt{verify\_problem61.py}) gives Table~\ref{tab:binary-mp}.
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Exact monoid data and Theorem~\ref{thm:mp} checks for three binary pairs.}
+\label{tab:binary-mp}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Automaton pair & $|\Sigma|$ & Bool.\ / idem. & Rows / bad & $\Fcal$ / $r$ & \eqref{eq:lift} edges & \eqref{eq:coupled} checks \\
+\midrule
+odd / odd     & 32 & 52 / 5 & 65 / 0  & 111 / 4 &  704 & 1152 \\
+power / power & 72 & 35 / 5 & 42 / 7  &  37 / 1 &  432 & 5904 \\
+odd / power   & 48 & 59 / 9 & 70 / 30 &  80 / 2 & 1920 & 2688 \\
+\bottomrule
+\end{tabular}
+\end{table}
+For odd/odd, $N = 4^j - 1$ complements digits bitwise and has $Z(4^j-1) = 4^j/2$, matching the $0$ bad last steps in $\MP$.
+For power/power and odd/power, $\MP$ detects the failing family $(0000)^j 1$ (least-significant-first), corresponding to $N = 2^j$, where $Z(2^j) = 1$ and $Z(2^j) = \lceil j/2 \rceil$ respectively.
+\end{example}
+
+\section{Power-base change bounds and bidirectional stabilizers}\label{sec:cw}
+
+\subsection{Bidirectional phase increments and elimination of \texorpdfstring{$k$}{k}}
+
+Throughout this section, fix $q \ge 2$ and two strongly connected, synchronizing, one-dimensional components $T_1, T_2$ reading digits from most to least significant, with additive phase labels $\lambda_i(s,d) \in A := m^{-1}\Z/\Z$ for a common denominator $m \ge 2$.
+Write $\e(x) := \exp(2\pi i x)$ and $\lambda(s,uv) := \lambda(s,u) + \lambda(\delta(s,u),v)$.
+For any base $b := q^t$, transitions and labels are merged over blocks of $t$ base-$q$ digits.
+
+\begin{definition}\label{def:coboundary}
+A component $T = (S,\delta,\lambda)$ in base~$b$ is \emph{linear up to a coboundary} if there exist $\theta, \xi \in A$ with $(b-1)\xi = 0$ and a function $B : S \to A$ such that
+\begin{equation}\label{eq:coboundary}
+  \lambda(s,d) = \theta + \xi d + B(s) - B(\delta(s,d))
+  \qquad (s \in S,\; 0 \le d < b).
+\end{equation}
+\end{definition}
+
+\begin{definition}\label{def:cw-cwf}
+For fixed length $\rho$, base $b := q^t$, and kept factors $\varphi_i(w) := \ind{\delta_i(p_i,w)=p'_i}\,\e(\lambda_i(p_i,w))$, set $\Psi_c(w) := \varphi_1(w)\varphi_2((c-w)\bmod b^\rho)$.
+Condition $\CW$ in base~$b$ asserts that for each integer $k \ge 2$ there exist constants $C_k > 0$ and $\kappa_k \in (0,1)$ such that
+\[
+  \|\Psi_c\|_{U^k}^{2^k} \le C_k (1 - \kappa_k)^{\chg_b(c)}
+\]
+uniformly over all lengths $\rho$, targets $c$, and kept endpoints $(p_i,p'_i)$, where $\chg_b(c)$ is the number of adjacent unequal base-$b$ digits in $c$.
+Condition $\CWf$ in base~$b$ (Definition~\texttt{cw2:def:flat} of~\cite{IV}) asserts that for each $k \ge 2$ there exist a fixed block length $J_0$ and a fixed inner interval $[t_a,t_b]$ such that whenever the target block changes inside $[t_a,t_b]$, the reset-free cell window of~\cite{IV} (without the optional position $j_r$) is good.
+\end{definition}
+
+Consider a free block of length $J_0$ in base $b = q^t$, put $J := b^{J_0}$, let $C \in [0, J)$ be the integer value of the target block, and let $\beta \in \{0,1\}$ be the incoming bottom borrow.
+For $n \in [0,J)$, the reflected block value is $y := (C - \beta - n) \bmod J$, with borrow split at $n + \beta > C$.
+With upper entry states $s_1,s_2$ and lower synchronizing suffixes $\tau_1,\tau_2$ determined by the cell zones of~\cite{IV}, set
+\[
+  E(n) := \lambda_1(s_1, [n]_{J_0}\tau_1) + \lambda_2(s_2, [y]_{J_0}\tau_2),
+  \qquad
+  D := D(m,k) := \prod_{p \mid m} p^{v_p(m) + \lfloor \log_p(k-1) \rfloor}.
+\]
+For every positive multiple $h$ of $D$ and every $1 \le i < k$, Legendre's identity $\binom{h}{i} = \frac{h}{i}\binom{h-1}{i-1}$ gives $v_p(\binom{h}{i}) \ge v_p(h) - v_p(i) \ge v_p(m)$ for all $p \mid m$, so $m \mid \binom{h}{i}$.
+Expanding $(1+\Delta)^h$ shows that if all $k$-th unit differences of $E$ vanish on a single borrow interval ($n + \beta \le C$ or $n + \beta > C$), then on that same borrow interval
+\begin{equation}\label{eq:mod-D}
+  n \equiv n' \pmod{D} \implies E(n) = E(n').
+\end{equation}
+Conversely, if~\eqref{eq:mod-D} fails on a single borrow interval, some $k$-th unit difference at $a$ is nonzero while $a,\dots,a+k$ remain inside the same borrow interval; comparing the cube vertices $(h_1,\dots,h_k) = (1,\dots,1)$ and $(0,\dots,0)$ from $x = a$ produces the pair of witnessing paths with common end states and non-trivial $m$-th root of unity phase ratio required by the cell-window lemmas (\texttt{tg:lmm:window} and \texttt{tg:lmm:cell}) of~\cite{IV}.
+The argument below uses~\eqref{eq:mod-D} on one borrow interval at a time and never compares values across the borrow boundary.
+
+To pass to a limit, define the bidirectional base-$q$ solenoid
+\[
+  X_q := \bigl\{(r_j)_{j \in \Z} \in (\R/\Z)^{\Z} : q r_{j+1} = r_j \text{ for all } j \in \Z\bigr\},
+\]
+equipped with coordinatewise addition and the shift $(\sigma r)_j := r_{j+1}$.
+A bi-infinite digit sequence $x = (x_i)_{i \in \Z} \in \{0,\dots,q-1\}^{\Z}$ (larger index $i$ meaning more significant digit) projects to $X_q$ via $\pi_j(x) := \sum_{i < j} x_i q^{i-j} \bmod 1$, satisfying $\pi_j(\sigma x) = \pi_{j+1}(x)$.
+The uniform product measure on $\{0,\dots,q-1\}^\Z$ pushes forward to Haar measure on $X_q$ and is invariant under translation by any element of $X_q$ and under integer addition $x \mapsto x + a q^i$ (adding $a$ at digit position $i$, whose $j$-th coordinate is $a q^{i-j} \bmod 1$).
+For almost every $x$, addition of any integer $a \ge 1$ generates only finitely many carries, and both directions contain arbitrarily many occurrences of any fixed synchronizing word of $T$.
+
+\begin{definition}\label{def:increment}
+For a strongly connected synchronizing component $T$ and an integer $a \ge 1$, define the local phase increment $G_{T,a}(x) \in A$ for almost every $x \in X_q$ by choosing a finite digit window containing all digits altered between $x$ and $x+a$ and flanked at both its high and low ends by a common synchronizing word of $T$, reading both finite words from any common high entry state, and subtracting the label of $x$ from that of $x+a$.
+\end{definition}
+
+Because common prefixes above the window cancel and common synchronizing suffixes below the window yield identical exit states and cancelling lower tails, $G_{T,a}(x)$ is well-defined almost everywhere, independent of the chosen window and entry state, and satisfies the cocycle and scaling identities
+\begin{equation}\label{eq:cocycle}
+  G_{T,a+b}(x) = G_{T,a}(x) + G_{T,b}(x+a),
+  \qquad
+  G_{T,a q^e}(x) = G_{T,a}(\sigma^e x) \qquad (e \ge 0).
+\end{equation}
+
+\begin{lemma}\label{lem:const-coboundary}
+Let $T$ be a strongly connected synchronizing component in base~$q$ with additive labels in $A = m^{-1}\Z/\Z$.
+If $G_{T,d}$ is almost everywhere constant for some integer $d \ge 1$, then $T$ is linear up to a coboundary~\eqref{eq:coboundary}.
+Conversely, \eqref{eq:coboundary} implies $G_{T,m} = 0$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Suppose $G_{T,d}$ is almost everywhere constant.
+Iterating~\eqref{eq:cocycle} $m$ times gives $G_{T,md} = 0$ almost everywhere in $A$.
+Factor $md$ to extract its $q$-coprime part $D_0$, choose $e \ge 0$ with $md \mid q^e D_0$, and apply~\eqref{eq:cocycle} and shift invariance to obtain $G_{T,D_0} = 0$ almost everywhere.
+
+Fix a synchronizing word $z$ of $T$ with unique exit state $s_z$.
+Every state $s$ is reached from $s_z$ by some word $y_s$, so placing $z y_s$ above a finite block forces entry state $s$ on a cylinder of positive measure.
+For any length $l \ge 1$ and $0 \le u < q^l - D_0$, placing cut~$0$ directly below $[u]_l$ and appending $z$ below cut~$0$ yields a positive-measure cylinder on which $G_{T,D_0}(x) = \lambda(s,[u+D_0]_l z) - \lambda(s,[u]_l z) = 0$.
+Stepping by $D_0$ inside $[0, q^l)$ shows that for fixed $s$ and $l$,
+\begin{equation}\label{eq:mod-D0}
+  \lambda(s, [u]_l z) \text{ depends only on } u \bmod D_0.
+\end{equation}
+For any equal-length words $w, w'$ and any prefix $v$, subtracting $\lambda(s,vw'z)$ from $\lambda(s,vwz)$ cancels $\lambda(s,v)$ and gives $\lambda(\delta(s,v), wz) - \lambda(\delta(s,v), w'z)$, which by~\eqref{eq:mod-D0} depends only on $v \bmod D_0$ once $|v|$ is fixed.
+Since $\gcd(q, D_0) = 1$, for every state $t$ there exist long prefixes $v$ ending in $z y_t$ in every residue class modulo $D_0$.
+Hence $\lambda(t, wz) - \lambda(t, w'z)$ is independent of $t$ for all equal-length $w, w'$.
+
+For an arbitrary word $w$, compare $w z 0^{|z|} z$ with $z 0^{|w|+|z|} z$: both prefixes $w z$ and $z$ end at $s_z$, so
+\[
+  \lambda(t, wz) - \lambda(t, z)
+  = \bigl(\lambda(t, w z 0^{|z|} z) - \lambda(t, z 0^{|w|+|z|} z)\bigr)
+  - \bigl(\lambda(s_z, 0^{|z|} z) - \lambda(s_z, 0^{|w|+|z|} z)\bigr)
+\]
+is independent of $t$.
+Setting $B(t) := \lambda(t,z)$ and specialising to single digits $w = d$ gives $\lambda(t,d) = \theta(d) + B(t) - B(\delta(t,d))$.
+Let $S(u)$ be the sum of $\theta(d) - \theta(0)$ over the base-$q$ digits of $u \ge 0$.
+By~\eqref{eq:mod-D0}, $S(u)$ is $D_0$-periodic.
+For any integers $a, b \ge 0$, choose $e$ large enough that $q^e \equiv 1 \pmod{D_0}$ and $q^e > a$; then the digits of $a$ and $q^e b$ do not overlap, so $S(a+b) = S(a+q^e b) = S(a) + S(b)$.
+Thus $S(a) = a \xi$ with $\xi := S(1)$, and $S(q) = S(1)$ forces $(q-1)\xi = 0$, proving~\eqref{eq:coboundary} with $\theta := \theta(0)$.
+
+Conversely, under~\eqref{eq:coboundary}, comparing $0z$ and $1z$ from any state shows $q^{|z|}\xi = \xi$, and telescoping~\eqref{eq:coboundary} between two synchronizing endpoints yields $G_{T,a}(x) = a\xi$ almost everywhere; taking $a = m$ gives $G_{T,m} = 0$.
+\end{proof}
+
+Write $G_{i,a} := G_{T_i, a}$ for $i \in \{1,2\}$, and define the bidirectional resonance set
+\begin{equation}\label{eq:res-set}
+  \Rcal := \bigl\{c \in X_q : G_{1,m}(x) = G_{2,m}(\sigma^j c - x - m) \text{ for all } j \in \Z \text{ and a.e.\ } x \in X_q\bigr\}.
+\end{equation}
+
+\begin{lemma}\label{lem:elim-k}
+Fix integers $t \ge 1$ and $k \ge 2$.
+Suppose there exist arbitrarily long bad cell windows in base $q^t$ at order $k$.
+Choose an origin cut inside each window whose distances to both ends tend to infinity, and pass to a subsequence along which every fixed base-$q$ digit relative to the origin stabilizes.
+Then the resulting bi-infinite target word represents a center $c \in \Rcal$.
+\end{lemma}
+
+\begin{proof}
+Unpack each base-$q^t$ block into base-$q$ digits, and let $D_\perp$ be the $q$-coprime part of $D = D(m,k)$.
+Fix any relative cut $j \in \Z$, and let $l$ be its distance to the bottom of the free block (so $l$ tends to $\infty$ along the subsequence).
+For $h := D_\perp q^l$, we have $D \mid h$ once $l$ is large enough.
+Sampling $n$ from the uniform bi-infinite word $x$ shifted to cut~$j$, the proportion of $n$ within $h$ of the block ends or of the borrow threshold $n + \beta = C$ tends to $0$.
+Outside the zero-measure set where the lower tails of $x$ and $\sigma^j c$ coincide, the borrow at cut~$j$ stabilizes, and for any fixed finite radius enclosing all carries and both pairs of synchronizing words, the enclosing window lies inside the free block with probability tending to $1$.
+Applying~\eqref{eq:mod-D} with step $h = D_\perp q^l$ yields
+\begin{equation}\label{eq:Dperp-eq}
+  G_{1,D_\perp}(x) = G_{2,D_\perp}(\sigma^j c - x - D_\perp) \qquad \text{for a.e.\ } x \in X_q.
+\end{equation}
+
+Fix $j \in \Z$, set $c' := \sigma^j c$, and define $H(x) := G_{1,1}(x) - G_{2,1}(c' - x - 1) \in A$.
+By~\eqref{eq:cocycle}, identity~\eqref{eq:Dperp-eq} reads $\sum_{u=0}^{D_\perp - 1} H(x+u) = 0$ almost everywhere; subtracting the same identity at $x+1$ gives $H(x + D_\perp) = H(x)$ almost everywhere.
+Write $x = (x_{<0}, u, x_{\ge a})$ with $u \in \{0,\dots,q^a-1\}$ encoding digits $0,\dots,a-1$.
+Adding $D_\perp$ leaves $x_{<0}$ unchanged, sends $u$ to $(u + D_\perp) \bmod q^a$, and adds $0$ or $1$ to the $q$-adic tail $x_{\ge a}$.
+Because adding $1$ on $\Z_q$ preserves the uniform distribution of $x_{\ge a}$, for every $\alpha \in A$ the conditional expectation $f_a(x_{<0}, u) := \E[\ind{H(x)=\alpha} \mid x_{<0}, u]$ satisfies $f_a(x_{<0}, u + D_\perp \bmod q^a) = f_a(x_{<0}, u)$.
+Since $\gcd(D_\perp, q) = 1$, translation by $D_\perp$ acts transitively on $\Z/q^a\Z$, so $f_a(x_{<0}, u)$ is independent of $u$.
+Taking $\displaystyle\lim_{a \to \infty} f_a = \ind{H = \alpha}$ almost everywhere shows that $H(x)$ depends only on $x_{<0}$ almost everywhere, whence $H(x+1) = H(x)$ almost everywhere.
+Summing $m$ consecutive shifts gives $G_{1,m}(x) - G_{2,m}(c'-x-m) = m H(x) = 0$ in $A$, proving $c \in \Rcal$.
+\end{proof}
+
+Assuming without loss of generality that $T_2$ is not linear up to a coboundary (the symmetry $x \mapsto \sigma^j c - x - m$ handles $T_1$), define the shift-invariant stabilizer
+\begin{equation}\label{eq:stabilizer}
+  K := \bigl\{z \in X_q : G_{2,m}(x + \sigma^j z) = G_{2,m}(x) \text{ for all } j \in \Z \text{ and a.e.\ } x \in X_q\bigr\}.
+\end{equation}
+
+\begin{proposition}\label{prop:stabilizer}
+Assume $T_2$ is not linear up to a coboundary.
+There exists a computable integer $b_* \ge 1$, depending only on $T_2$, such that $K$ is a finite cyclic subgroup of $X_q$ of order $h = |K| \le q^{b_*}$ with $\gcd(q, h) = 1$.
+Consequently, $\Rcal$ is either empty or a single shift-invariant coset of $K$ of cardinality $h$; every $c \in \Rcal$ is periodic of minimal period dividing $\lcm(1, 2, \dots, q^{b_*})$, and its period divides the multiplicative order of $q$ modulo $(q-1)h$ (taken as $1$ when $(q-1)h = 1$).
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:res-set} and~\eqref{eq:stabilizer}, the difference of any two elements of $\Rcal$ belongs to $K$, and $\Rcal + K = \Rcal$, so $\Rcal$ is empty or a shift-invariant coset of $K$.
+By Lemma~\ref{lem:const-coboundary}, $G_{2,m}$ is not almost everywhere constant.
+Enumerating finite digit blocks flanked at both ends by a synchronizing word of $T_2$ whose $+m$ addition produces no outgoing carry eventually finds two blocks of some equal length $b_* \ge 1$ yielding distinct values of $G_{2,m}$.
+These two blocks correspond to two open arcs of length $q^{-b_*}$ under $\pi_j$ on $\R/\Z$.
+Any $z \in K$ with $\pi_j(z)$ lying in the difference of these two open arcs would map a positive-measure subinterval of the first arc into the second, contradicting $G_{2,m}(x + \sigma^j z) = G_{2,m}(x)$ almost everywhere.
+Hence the subgroup $\pi_j(K) \subseteq \R/\Z$ avoids an open arc of length $q^{-b_*}$.
+Every infinite subgroup of $\R/\Z$ is dense, so $\pi_j(K)$ is finite of order $h \le q^{b_*}$.
+
+By shift invariance of $K$, $\pi_j(K)$ is independent of $j$, and multiplication by $q$ maps $\pi_{j+1}(K)$ onto $\pi_j(K) = \pi_{j+1}(K)$.
+A surjection on a finite group is a bijection, so $\gcd(q, h) = 1$.
+Moreover, $\pi_0 : K \to \pi_0(K)$ is injective: if $\pi_0(z) = 0$, then $\pi_j(z) = q^{-j}\pi_0(z) = 0$ for $j < 0$, while $q^j \pi_j(z) = 0$ in $\pi_j(K)$ forces $\pi_j(z) = 0$ for $j > 0$.
+Thus $|K| = h \le q^{b_*}$.
+If $\Rcal \ne \emptyset$, the shift $\sigma$ permutes the $h$-element set $\Rcal$, so every $c \in \Rcal$ has period at most $h$, dividing $\lcm(1, 2, \dots, q^{b_*})$.
+Furthermore, $\sigma c - c \in K$ gives $h(\sigma c - c) = 0$; combining with $q \sigma c = c$ yields $(q-1)h c = 0$, so the period of $c$ divides the multiplicative order of $q$ modulo $(q-1)h$.
+
+Finally, regarding bi-infinite digit encodings, if a periodic point $c \in X_q$ has one coordinate $r_j = 0$, then $q r_{j+1} = r_j$ and periodicity force $r_j = 0$ for all $j$; the zero point has only the all-$0$ and all-$(q-1)$ bi-infinite encodings because an infinite lower tail sums to $0$ or $1$, ruling out isolated transitions between $0$ and $q-1$.
+Every nonzero periodic point has unique representatives $0 < r_j < 1$, whose digits $q r_{j+1} - r_j$ have the same period.
+\end{proof}
+
+\subsection{Reflected products and equivalence of \texorpdfstring{$\CW$}{(CW)} and \texorpdfstring{$\CWf$}{(CW-flat)}}
+
+Let $c$ be a periodic bi-infinite base-$q$ word of period $L$, merged into a single digit $\gamma \in \{0,\dots,b-1\}$ in base $b := q^L$ with cut~$0$ at a block boundary.
+Recall the $\gamma$-reflection product $\Pcal_\gamma$ of Definition~\texttt{cw2:def:refl} of~\cite{IV} on states $(a, s_0, s_1, \Delta) \in S_1 \times S_2^2 \times A$: on input digit $d \in \{0,\dots,b-1\}$, track~$1$ advances from $a$ along $d$ with label $g_1$; if $d = \gamma$, then $s_0, s_1$ read $0, b-1$ with labels $l_0, l_1$, producing output $g_1 + l_0$ and updated difference $\Delta' := \Delta + l_1 - l_0$; if $d \ne \gamma$, set $h := [d > \gamma]$, let $s_h$ read $(\gamma - d - i) \bmod b$ for $i \in \{0,1\}$ with labels $l_0, l_1$, producing output $g_1 + h\Delta + l_0$ and updated difference $\Delta' := l_1 - l_0$.
+Write $\Lambda_\gamma$ for the total output label of $\Pcal_\gamma$.
+
+For any base-$b$ word $w$ of length $a_0$, let $C := \gamma(b^{a_0}-1)/(b-1)$, bottom borrow $\beta \in \{0,1\}$, top borrow $h := [w + \beta > C]$, and $y := (C - w - \beta) \bmod b^{a_0}$.
+Induction on $a_0$ cancels every interior borrow correction and gives the exact block reflection identity
+\begin{equation}\label{eq:refl-block}
+  \Lambda_\gamma(\sigma_0, [w]) + \beta \Delta' = \lambda_1(a, [w]) + h\Delta + \lambda_2(s_h, [y]),
+  \qquad
+  s'_\beta = \delta_2(s_h, [y]).
+\end{equation}
+If $z_1, z_2$ are synchronizing words of $T_1, T_2$ in base~$b$, choosing $d^* \ne \gamma$ and the $|z_2|$-digit word $\xi_*$ such that subtracting $\xi_*$ with incoming borrow $[d^* > \gamma]$ reads $z_2$ yields a synchronizing word $z_\gamma := z_1 \xi_* d^*$ for $\Pcal_\gamma$ (the final digit $d^* \ne \gamma$ erases $\Delta$).
+Hence $\Pcal_\gamma$ has a unique strongly connected synchronizing terminal component $P$.
+
+\begin{lemma}\label{lem:refl-char}
+For the periodic word $c$ of period $L$, base $b = q^L$, and unique terminal component $P$ of $\Pcal_\gamma$,
+\begin{equation}\label{eq:refl-equiv}
+  c \in \Rcal \iff \Lambda_\gamma \text{ is linear up to a coboundary on } P.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For almost every $x \in X_q$, compare $x$ and $x + m$ on a finite block aligned to base-$b$ boundaries whose upper and lower ends lie past all carries and past copies of the synchronizing words of $T_1, T_2, P$, with a common digit $d \ne \gamma$ above the altered region.
+Then the bottom borrow $\beta$, top borrow $h$, and exit state of $P$ coincide for $x$ and $x + m$, so $h\Delta$ and $\beta\Delta'$ cancel upon subtracting~\eqref{eq:refl-block} for $x$ and $x + m$, leaving
+\begin{equation}\label{eq:GP-diff}
+  G_{P,m}(x) = G_{1,m}(x) - G_{2,m}(c - x - m) \qquad \text{for a.e.\ } x \in X_q.
+\end{equation}
+If $c \in \Rcal$, then $G_{P,m} = 0$ almost everywhere by~\eqref{eq:GP-diff}, so Lemma~\ref{lem:const-coboundary} yields coboundary linearity of $\Lambda_\gamma$ on $P$.
+Conversely, if $\Lambda_\gamma$ is linear up to a coboundary on $P$, then Lemma~\ref{lem:const-coboundary} gives $G_{P, m q^i} = 0$ almost everywhere for every $0 \le i < L$; applying~\eqref{eq:GP-diff} and~\eqref{eq:cocycle} recovers~\eqref{eq:res-set} at all $L$ cut phases, and periodicity covers all $j \in \Z$.
+\end{proof}
+
+\begin{theorem}\label{thm:cw}
+Let $T_1, T_2$ be strongly connected, synchronizing, one-dimensional components in base~$q$ with additive phase labels in $A = m^{-1}\Z/\Z$, and suppose that at least one of $T_1, T_2$ is not linear up to a coboundary.
+For every integer $t \ge 1$, the following assertions are equivalent:
+\begin{enumerate}
+  \item Condition $\CW$ holds in base $q^t$.
+  \item Condition $\CWf$ holds in base $q^t$.
+  \item Every primitive periodic resonant word in base~$q$ has minimal period dividing $t$ (with constant words given period $1$).
+\end{enumerate}
+Moreover, the minimal periods of all periodic resonant words admit a computable upper bound $q^{b_*}$ depending only on $T_1,T_2$, so $t = \lcm(1,2,\dots,q^{b_*})$ satisfies~\textup{(1)}--\textup{(3)} simultaneously for all Gowers orders $k \ge 2$.
+\end{theorem}
+
+\begin{proof}
+We establish $(3) \implies (2) \implies (1) \implies (3)$.
+
+\emph{$(3) \implies (2)$.}
+Suppose $\CWf$ fails in base $q^t$ at some order $k \ge 2$.
+Taking arbitrarily large block lengths and selecting the central two adjacent base-$q^t$ digits as the change interval $[t_a,t_b]$ yields bad windows whose two central base-$q^t$ digits are unequal.
+Placing the origin at the boundary between these two digits and passing to a stabilizing subsequence produces a limit center $c \in \Rcal$ by Lemma~\ref{lem:elim-k}.
+By Proposition~\ref{prop:stabilizer} and Lemma~\ref{lem:refl-char}, $c$ is a periodic resonant word (and cannot be an isolated $0$/$(q-1)$ switch); by~(3), its minimal period divides $t$, forcing the two central base-$q^t$ digits to be equal, a contradiction.
+
+\emph{$(2) \implies (1)$.}
+Let $\ell$ be the full length of the good cell window provided by $\CWf$ in base $b := q^t$, and set $\eta_m := \min_{1 \le u < m}(2 - |1 + \e(u/m)|) > 0$.
+Place a window around every digit change at distance at least $\ell$ from both ends of $c$, and greedily select a pairwise disjoint family; at least $(\chg_b(c) - 2\ell)_+ / (2\ell)$ disjoint windows are selected.
+In the order-$k$ cube average, each window carries $b^{(k+1)\ell}$ equiprobable paths.
+For each incoming borrow state, the good witnessing pair has identical outgoing borrow state, identical automaton exit column for every upper automaton state, and a fixed nontrivial $m$-th root-of-unity phase ratio, so combining that pair reduces its row norm from $2$ to at most $2 - \eta_m$, while all other paths have row norm at most $1$.
+Taking the maximum over automaton states and summing over borrow states multiplies the cube-transfer mass of Lemma~\texttt{tg:lmm:mass} of~\cite{IV} by at most $1 - \eta_m b^{-(k+1)\ell}$ on each selected window.
+Remaining digits do not increase the mass, yielding $\CW$ in base $q^t$.
+
+\emph{$(1) \implies (3)$.}
+Suppose there exists a primitive periodic resonant word $c$ of minimal period $L \nmid t$ (hence $L > 1$).
+Set $l := \lcm(L, t)$ and merge $c$ into a single digit $\gamma$ in base $b := q^l$.
+By Lemma~\ref{lem:refl-char}, $\Lambda_\gamma$ is linear up to a coboundary on the terminal component of $\Pcal_\gamma$.
+By Theorem~\texttt{cw2:thm:refl}(a) of~\cite{IV}, for every length $a_0 \ge 2|z_\gamma|$ there exist kept endpoints satisfying
+\begin{equation}\label{eq:u2-lower}
+  \|\Psi_c\|_{U^2} \ge b^{-2|z_\gamma|} (3 + a_0 \log b)^{-2}.
+\end{equation}
+Explicitly, restricting the top and bottom blocks to read $z_\gamma$ from $(p_1, p_2, p_2, 0)$ with synchronized exit states fixes $\beta = 0$ in~\eqref{eq:refl-block}, making $\Psi_c(w)$ a constant multiple of $\e(\xi w)$ on a subset of density $b^{-2|z_\gamma|}$ defined by a congruence class at the bottom and an interval at the top; bounding the Fourier $L^1$-norm of the interval by a harmonic sum gives~\eqref{eq:u2-lower}.
+Re-reading the same word in base $q^t$ leaves the kept functions and cyclic group unchanged, whereas each $l$-digit block contains at least one base-$q^t$ change because $L \nmid t$, so $\chg_{q^t}(c) \ge a_0$.
+Exponential decay in $\CW$ contradicts~\eqref{eq:u2-lower} as $a_0$ tends to $\infty$.
+
+Finally, Proposition~\ref{prop:stabilizer} furnishes the computable bound $q^{b_*}$ and the universal power $t_0 := \lcm(1,2,\dots,q^{b_*})$.
+\end{proof}
+
+\subsection{Phase-cancellation contraction count}
+
+The literal change count $\chg_b(c)$ is base-dependent, whereas pathwise phase cancellation inside a cell window is intrinsic.
+Fix $k \ge 2$ and a window word $W$ in base~$b$.
+For each incoming borrow state, partition the $b^{(k+1)|W|}$ cube paths $P$ over $W$ into classes $D$ sharing the same outgoing borrow state, the same exit-state map from all upper automaton states, and the same vector of row phase differences relative to a fixed reference row.
+Paths within one class $D$ differ only by a scalar phase $\e(\alpha_P)$, where $\alpha_P \in A$ is the reference-row label of $P$.
+Define the local contraction quantity
+\begin{equation}\label{eq:delta-k}
+  \delta_k(W) := b^{-(k+1)|W|} \min_{\text{in-borrow}} \sum_D \left(|D| - \left|\sum_{P \in D} \e(\alpha_P)\right|\right),
+\end{equation}
+and let $L_k(c)$ be the maximum sum of $-\log(1 - \delta_k(W))$ over pairwise disjoint subwords $W$ of $c$ (taking $-\log 0 := +\infty$).
+
+\begin{proposition}\label{prop:delta-k}
+For every target word $c$ and every order $k \ge 2$,
+\[
+  \|\Psi_c\|_{U^k}^{2^k} \le \exp(-L_k(c)).
+\]
+Along a repdigit word $\gamma^\rho$ of length $\rho$, $L_k(\gamma^\rho)$ grows at least linearly in $\rho$ if $\gamma$ is non-resonant, whereas $\delta_k(\gamma^r) = 0$ for every $r \ge 1$ and $L_k(\gamma^\rho) = 0$ if $\gamma$ is resonant.
+\end{proposition}
+
+\begin{proof}
+Summing row norms over classes $D$ multiplies the cube-transfer mass across any window $W$ by at most $1 - \delta_k(W)$, and disjoint windows multiply independently.
+If $\gamma$ is non-resonant, Lemma~\ref{lem:elim-k} and Lemma~\ref{lem:refl-char} rule out arbitrarily long bad blocks $\gamma^r$, so some fixed length $r$ satisfies $\delta_k(\gamma^r) > 0$, making $L_k(\gamma^\rho)$ grow linearly in $\rho$.
+If $\gamma$ is resonant and some subblock $\gamma^r$ satisfied $\delta_k(\gamma^r) > 0$, concatenating copies of $\gamma^r$ would force exponential decay of $\|\Psi_{\gamma^\rho}\|_{U^k} \ge \|\Psi_{\gamma^\rho}\|_{U^2}$, contradicting~\eqref{eq:u2-lower}.
+\end{proof}
+
+\section{Worked analysis of the base-5 pair of Proposition 4.73}\label{sec:base5}
+
+We now evaluate Theorem~\ref{thm:cw} explicitly on the base-$5$ pair $(T_1, T_2)$ of Proposition~4.73 (\texttt{cw2:prp:b5}) of~\cite{IV} and construct a direct base-$25$ finite-window certificate.
+
+\subsection{Component data, exact stabilizer order, and resonant digits}
+
+Reading digits from most to least significant with column order $0,1,2,3,4$ and additive phases $2\lambda_i \in \Z/2\Z$, the transition and label tables of $T_1$ (states $0,1,2,3$, root $2$) and $T_2$ (states $0,1$, root $0$) are
+\[
+  \delta_1 := \begin{pmatrix} 2&2&3&2&1\\ 2&0&3&2&1\\ 2&2&3&2&0\\ 2&0&3&2&0 \end{pmatrix},
+  \qquad
+  2\lambda_1 := \begin{pmatrix} 0&0&0&1&1\\ 0&0&1&0&0\\ 0&0&0&1&1\\ 0&0&1&0&0 \end{pmatrix},
+\]
+\[
+  \delta_2 := \begin{pmatrix} 0&0&0&0&1\\ 0&0&1&0&1 \end{pmatrix},
+  \qquad
+  2\lambda_2 := \begin{pmatrix} 0&0&1&1&1\\ 0&0&1&0&0 \end{pmatrix}.
+\]
+Digit~$0$ synchronizes $T_1$ to $2$ and $T_2$ to $0$ with label $0$.
+From the roots, all states are reached by the words $\emptyset, 2, 4, 44$ in $T_1$ and $\emptyset, 4$ in $T_2$; the suffixes $20, 420$ distinguish all four states of $T_1$, and $30$ distinguishes both states of $T_2$.
+The loops $14$ on $T_1$ and $2$ on $T_2$ fix $\{0,1\}$ pointwise, giving unbounded memory on both sides.
+At each root, digits $0$ and $1$ are zero-label self-loops forcing $\theta = \xi = 0$ in~\eqref{eq:coboundary}, whereas the self-loops $3$ (in $T_1$) and $2$ (in $T_2$) have phase $1/2$; hence neither component is linear up to a coboundary.
+For every length $l \ge 5$, words of the form $00 u v$ (with $v$ one of the root-to-state paths of length at most $2$ and $u$ filled by the root self-loops of labels $0$ and $1$) and $01 u v$ (differing in value by $5^{l-2}$) verify conditions (T1)--(T3) of Proposition~4.73(b) of~\cite{IV} with $G_0 = G = \Z/2\Z$.
+
+Checking the block reflection identity~\eqref{eq:refl-block} over all states, target digits, raw digits, and both bottom borrows (41,600 exact instances in \texttt{verify\_problem61.py}) and testing coboundary linearity~\eqref{eq:coboundary} on the unique terminal component of $\Pcal_\gamma$ yields:
+\begin{itemize}
+  \item in base~$5$, no digit $\gamma \in \{0,\dots,4\}$ is resonant;
+  \item in base~$25$, the resonant digits are precisely $\gamma \in \{9, 21\}$.
+\end{itemize}
+For $\gamma = 9 = (14)_5$, the six states reachable from $(2,0,0,0)$ in $\Pcal_9$ are
+\[
+  (2,0,0,0),\; (2,1,0,0),\; (0,0,1,1),\; (1,0,1,0),\; (3,0,0,1),\; (3,1,0,1),
+\]
+and all $150$ transitions carry label $2\Lambda_9 = 1$.
+With $c_K := 9(25^K - 1)/24$, identity~\eqref{eq:refl-block} yields $f_1(w) f_2((c_K - w) \bmod 25^K) = (-1)^K$ for every $0 \le w < 25^K$.
+
+To exclude all longer periods, enumerate two-digit base-$5$ integers $x \in [0, 22]$ for which $T_2$ produces the same exit state on $x$ and $x+2$ from every entry state, and the same phase difference $2G_{2,2}(x) \in \{0,1\}$ independently of the entry state.
+This gives length-$1/25$ cylinders
+\[
+  I_0 := \{8, 21\}, \qquad I_1 := \{0, 1, 3, 5, 6, 13, 15, 16, 18, 22\}.
+\]
+By Proposition~\ref{prop:stabilizer}, the stabilizer order $h = |K|$ satisfies $1 \le h \le 25$ and $\gcd(h,5) = 1$, and must satisfy $|(y-x)h - 25j| \ge h$ for all $x \in I_0$, $y \in I_1$, and $|j| \le h$ (otherwise an element of $\pi_2(K)$ shifts an arc of $I_0$ into overlap with an arc of $I_1$).
+Testing all $h \in [1,25]$ coprime to $5$ eliminates every value except $h \in \{1, 2\}$.
+Because the two base-$25$ resonant centers $9/24$ and $21/24$ differ by $1/2$, both belong to $\Rcal$, forcing $h = 2$ and $\Rcal = \{9/24, 21/24\}$.
+Therefore, by Theorem~\ref{thm:cw}, conditions $\CW$ and $\CWf$ hold in base $5^t$ if and only if $t$ is even.
+
+\subsection{Direct finite-window certificate in base 25}
+
+We conclude with a direct finitary proof of $\CWf$ in base~$25$ for Proposition~4.73 that avoids the compactness limit of Lemma~\ref{lem:elim-k}.
+For each integer $k \ge 2$, set $D := 2^{1 + \lfloor \log_2(k-1) \rfloor}$, let $a \ge 1$ be least with $25^a \ge D$, and define $J_0 := 5 + a$ and $[t_a, t_b] := [1, 2]$ (indexing base-$25$ digits of the free block from $0$ at the low end).
+
+\begin{proposition}\label{prop:base25-cert}
+For the base-$5$ pair $(T_1, T_2)$ of Proposition~4.73 of~\cite{IV} and every integer $k \ge 2$, condition $\CWf$ holds in base~$25$ with block length $J_0 = 5 + a$ and change interval $[t_a, t_b] = [1, 2]$.
+\end{proposition}
+
+\begin{proof}
+Work in the underlying base-$5$ expansion of the $J_0$-digit base-$25$ free block (which has $10 + 2a$ base-$5$ digits).
+Enumerating length-$3$ base-$5$ cylinders on $T_1$ and $T_2$ with state-independent $+2$ increment and matching exit states produces pairs $(x, y)$ with opposite phase differences whose target residue $(x + y + 2) \bmod 125$ covers all $125$ residues except the twelve values
+\[
+  2, 27, 34, 45, 46, 52, 77, 102, 108, 109, 112, 120.
+\]
+For each six-digit base-$5$ low block $C_6 \in [0, 5^6)$ and bottom borrow $\beta \in \{0,1\}$, test the four three-digit windows starting at $j \in \{0,1,2,3\}$ with $P := 5^j$ and lower raw choice $u \in \{0, P-1\}$ (which realise both possible borrows into digit~$j$).
+Whenever $\lfloor (C_6 - \beta - u)/P \rfloor \bmod 125$ avoids the twelve residuals, choosing $x_0 := u + P x$ yields three points $x_0, x_0 + P, x_0 + 2P$ whose base-$5$ alterations on both tracks remain strictly inside the three-digit window $[j, j+2]$ (so the borrow entering digit~$6$ is identical for all three points) and whose net phase difference between $x_0$ and $x_0 + 2P$ is $1/2$ independently of all entry states.
+
+Exhaustive enumeration over all $2 \cdot 5^6 = 31250$ pairs $(C_6, \beta)$ (\texttt{verify\_problem61.py}) finds a valid witness at $j = 0, 1, 2, 3$ in $28250, 2800, 160, 32$ cases respectively, leaving exactly $8$ surviving pairs $(C_6, \beta)$, whose six-digit base-$5$ words $C_6$ (most-significant-first) are
+\[
+  141413,\; 141414,\; 141420,\; 414140,\; 414141,\; 414142.
+\]
+Every surviving word has equal base-$25$ digits at positions~$1$ and~$2$ (the top four base-$5$ digits of $C_6$ are $1414$ or $4141$).
+Hence any target block with unequal base-$25$ digits in $[1, 2]$ admits a local witness $(x_0, P)$ inside the low six base-$5$ digits.
+
+On the next two base-$5$ digits (positions~$6$ and~$7$), set the higher raw digit (position~$7$) to $0$ and choose the lower raw digit (position~$6$) so that the reflected track reads $0$ at position~$6$ (verified for all $50$ pairs of target block and incoming borrow).
+Since digit~$0$ synchronizes both $T_1$ and $T_2$, the entry states entering the low six digits are independent of all higher digits.
+Let $b_0 \in [0, 5^8)$ be the resulting fixed low eight base-$5$ digits of the raw input, and vary the upper $2a+2$ base-$5$ digits $v \in [0, 25^{a+1})$.
+Set
+\[
+  n_v := b_0 + 5^8 v, \qquad n_v + P, \qquad n_v + 2P.
+\]
+Because the borrow entering position~$6$ is identical for all three points, all three lie in the same top-borrow interval for every $v$, and on either top-borrow interval the phase differences $E(n_v + P) - E(n_v)$ and $E(n_v + 2P) - E(n_v + P)$ are independent of $v$ while $E(n_v + 2P) - E(n_v) = 1/2$.
+The single top-borrow threshold splits $[0, 25^{a+1})$ into at most two subintervals, so the longer subinterval contains at least $\lceil 25^{a+1}/2 \rceil \ge 12 D \ge D$ consecutive integers $v$.
+Since $\gcd(5^8, D) = 1$, the values $n_v$ on that subinterval traverse every residue class modulo $D$.
+If the cell window were not good, \eqref{eq:mod-D} would represent $E(n)$ on that subinterval by a function $F$ modulo $D$; then $F(r + P) - F(r)$ would be independent of $r \in \Z/D\Z$, forcing $F(r + 2P) - F(r) = 2(F(r + P) - F(r)) = 0$ in $\frac{1}{2}\Z/\Z$, contradicting $E(n_v + 2P) - E(n_v) = 1/2$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{I} Z.~Shen, \emph{Goldbach-type problems for automatic sequences I}, v0.8.1, Conjecture~B.
+\bibitem{IV} Z.~Shen, \emph{Goldbach-type problems for automatic sequences IV}, v1.8.1 (\path{goldbach_automatic_IV_v1.8.1_clean.tex}), Proposition~4.73 (\texttt{cw2:prp:b5}) and Problem~6.1.
+\bibitem{v306} Z.~Shen, \emph{Deciding the support of reflected synchronizing automata}, research note \path{v306_deciding_reflected_automatic_support.tex}, December 2026.
+\bibitem{v309} Z.~Shen, \emph{Cell windows without the optional reset in a power of the base}, research note \path{v309_reset_free_resonance_windows.tex}, December 2026.
+\end{thebibliography}
+
+\end{document}
